@@ -32,6 +32,7 @@ export function sewCard(app: App): HTMLElement {
     'div',
     { class: 'sew-card' },
     [1, 2, 3, 4, 5, 6].map((i) => h('p', null, t(`help.sew${i}` as 'help.sew1'))),
+    autoSewButton(app),
     field(t('show.table_seams'), toggle(shown, (table_seams) => app.run('view.show', { table_seams }), t('show.table_seams'))),
     field(t('sewing.pleats'), toggle(app.ui.sewPleats, (sewPleats) => app.setUi({ sewPleats }), t('sewing.pleats')), t('sewing.pleatsHint')),
     field(t('sewing.check'), toggle(c.on, (on) => set({ on }), t('sewing.check')), t('sewing.checkHint')),
@@ -87,6 +88,24 @@ export function sewBar(app: App): HTMLElement {
   app.subscribe((change) => change !== 'frame' && render());
   render();
   return bar;
+}
+
+/** Sews the free edges that lie together as the pieces are arranged; with pieces selected, only theirs. */
+export function autoSewButton(app: App): HTMLElement {
+  const s = app.ui.selection;
+  const patterns = s?.kind === 'pattern' ? [s.id, ...app.ui.also] : [];
+  return h(
+    'div',
+    { class: 'row sew-auto' },
+    button(
+      t(patterns.length > 0 ? 'sewing.autoChosen' : 'sewing.auto'),
+      () => {
+        const made = app.run<{ seams: number[] }>('seam.auto', patterns.length > 0 ? { patterns } : {});
+        if (made) app.say(t('sewing.autoMade', { count: made.seams.length }));
+      },
+      { icon: 'sew', title: t('sewing.autoHint') },
+    ),
+  );
 }
 
 /** Doubles the pieces selected with a linked copy over them or under, sewn all round. */

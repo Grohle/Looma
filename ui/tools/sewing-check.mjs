@@ -249,6 +249,20 @@ async function main() {
     const many = Number((await foundText()).match(/(\d+) found/)?.[1] ?? -1);
     check('a closer limit finds more of them', many > 0, await foundText());
     await picture('table-check');
+    // Three seams unpicked from the list, and sewn again in one go from it.
+    await run("[...document.querySelectorAll('.tab')].find((b) => b.textContent.startsWith('Seams')).click()");
+    await sleep(200);
+    const whole = await seams();
+    for (let i = 0; i < 3; i++) {
+      await run("document.querySelectorAll('.panel-left .list-row')[0].click()");
+      await sleep(150);
+      await press('Unpick', '.panel-right');
+    }
+    check('three seams are unpicked', (await seams()) === whole - 3, String(await seams()));
+    await press('Sew what lies together', '.panel-left');
+    check('what lies together is sewn again from the seams list', (await seams()) === whole, `${await seams()} of ${whole}`);
+    await picture('table-auto-sewn');
+
     // Pleats sewn fold by fold: with no folds the second edge is refused, saying why.
     check('the sewing card offers pleats fold by fold', await toggleIn('Pleats, fold by fold'));
     check('seams can be taken off the table', await toggleIn('Seams on the table'));

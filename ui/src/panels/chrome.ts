@@ -15,7 +15,7 @@ import { t } from '../strings';
 import type { View2d } from '../view2d';
 import type { View3d } from '../view3d';
 import { rail, resizer, togglePanel, togglePanels } from './frame';
-import { sewCard } from './sewing';
+import { autoSewButton, sewCard } from './sewing';
 import { trimCard, trimsList } from './trims';
 import { openPictures } from './pictures';
 import { openReview } from './review';
@@ -278,6 +278,7 @@ export function leftPanel(app: App): HTMLElement {
     } else if (app.ui.tab === 'seams') {
       setChildren(
         list,
+        autoSewButton(app),
         g.seams.length === 0
           ? h('div', { class: 'empty' }, h('p', null, t('left.noSeams')))
           : g.seams.map((seam, i) => {
