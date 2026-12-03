@@ -11,7 +11,7 @@ use cc_core::json::Json;
 use cc_core::math::{v2, Vec2};
 use cc_core::more::{on_table, Guide, MAX_GUIDES};
 
-pub const STYLES: &[&str] = &["translucent", "fabric", "plain", "pieces", "mesh", "empty"];
+pub const STYLES: &[&str] = &["translucent", "fabric", "plain", "pieces", "empty"];
 /// What can be shown or hidden on the table, each a switch of `table.show`, and whether it starts on.
 pub const SHOWN: &[&str] = &[
     "names",
@@ -31,14 +31,13 @@ pub const SHOWN: &[&str] = &[
     "rulers",
     "grid",
     "linked",
-    "maps",
     "reference",
     "modular",
     "seam_rows",
 ];
-const ON: [bool; 21] = [
+const ON: [bool; 20] = [
     true, true, true, true, true, true, true, false, false, true, true, false, false, true, false, true,
-    true, false, true, true, false,
+    true, true, true, false,
 ];
 pub const NOTCHES: &[&str] = &["actual", "fixed"];
 pub const LOCKS: &[&str] = &["outlines", "lines", "baselines", "guides"];
@@ -46,15 +45,13 @@ pub const LOCKS: &[&str] = &["outlines", "lines", "baselines", "guides"];
 #[derive(Clone, Debug, PartialEq)]
 pub struct Table {
     pub style: usize,
-    pub shown: [bool; 21],
+    pub shown: [bool; 20],
     /// Millimetres between the lines of the grid, and whether they get further apart as one moves away.
     pub step: f32,
     pub adapt: bool,
     /// What the pointer is drawn to: the grid, the points of other pieces, the points and lines of the
     /// piece being worked on.
     pub snap_grid: bool,
-    pub smart: bool,
-    pub snap_pattern: bool,
     /// The table moves by itself when something is drawn or dragged to its edge.
     pub pan: bool,
     /// The rulers' own unit; none is the garment's.
@@ -78,8 +75,6 @@ impl Default for Table {
             step: 10.0,
             adapt: true,
             snap_grid: false,
-            smart: false,
-            snap_pattern: true,
             pan: true,
             unit: None,
             origin: Vec2::ZERO,
@@ -112,8 +107,6 @@ impl Table {
             .with("grid", Json::f32(self.step))
             .with("adapt", self.adapt.into())
             .with("snap_grid", self.snap_grid.into())
-            .with("smart", self.smart.into())
-            .with("snap_pattern", self.snap_pattern.into())
             .with("pan", self.pan.into())
             .with("ruler_unit", self.unit.map_or(Json::Null, |u| Json::str(UNITS[u])))
             .with("origin", points(&[self.origin]))
@@ -145,8 +138,6 @@ impl Session {
         t.step = a.number("grid", 0.5, 1000.0)?.unwrap_or(t.step);
         t.adapt = a.flag("adapt")?.unwrap_or(t.adapt);
         t.snap_grid = a.flag("snap_grid")?.unwrap_or(t.snap_grid);
-        t.smart = a.flag("smart")?.unwrap_or(t.smart);
-        t.snap_pattern = a.flag("snap_pattern")?.unwrap_or(t.snap_pattern);
         t.pan = a.flag("pan")?.unwrap_or(t.pan);
         t.unit = match a.choice("ruler_unit")? {
             None => t.unit,

@@ -570,7 +570,7 @@ fn settings_travel_and_damaged_ones_change_nothing() {
     );
     run(&mut s, "session.shortcut", args(r#"{"function":"sim.drape","keys":"ctrl+shift+d"}"#));
     run(&mut s, "table.show", args(r#"{"rulers":true}"#));
-    run(&mut s, "table.style", args(r#"{"style":"mesh"}"#));
+    run(&mut s, "table.style", args(r#"{"style":"plain"}"#));
     run(&mut s, "table.settings", args(r#"{"grid":20,"origin_x":5,"origin_y":6}"#));
     run(&mut s, "toolbar.arrange", args(r#"{"preset":"designer"}"#));
     run(&mut s, "toolbar.arrange", args(r#"{"hide":"trim","keep":"Draw"}"#));
