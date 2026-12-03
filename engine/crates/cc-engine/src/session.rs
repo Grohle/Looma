@@ -309,12 +309,18 @@ impl Session {
             Some(e) => Json::obj().with("en", Json::str(e.label.0)).with("es", Json::str(e.label.1)),
             None => Json::Null,
         };
+        let mut garment = project::document_json(&self.doc);
+        // The lights a render is made with, which need not be the garment's own.
+        let lit = cc_core::stage::Stage { lights: self.lighting(), ..Default::default() }.to_json(false);
+        let mut stage = self.doc.stage.to_json(false);
+        stage.set("lighting", lit.get("lights").cloned().unwrap_or(Json::Null));
+        garment.set("stage", stage);
         Json::obj()
             .with("revision", Json::num(self.revision as f64))
             .with("dirty", self.is_dirty().into())
             .with("undo", label(self.undo.last()))
             .with("redo", label(self.redo.last()))
-            .with("garment", project::document_json(&self.doc))
+            .with("garment", garment)
             .with("cloth", self.cloth_json())
             .with("mannequin", self.moving_json())
             .with("view", self.look_json())

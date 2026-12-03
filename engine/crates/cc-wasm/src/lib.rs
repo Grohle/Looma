@@ -12,10 +12,25 @@
 //! moves bytes across the boundary.
 
 use cc_core::math::Vec2;
+use cc_engine::trace::film::{Develop, Film};
+use cc_engine::trace::{Frame, Scene};
+use cc_engine::video::Video;
 use cc_engine::{Json, Session};
 
 /// The session and the buffers the page reads from.
+#[derive(Default)]
+struct Studio {
+    /// What is being rendered, and what its tiles gave last.
+    scene: Option<Scene>,
+    tile: Vec<f32>,
+    film: Option<Film>,
+    develop: Develop,
+    pixels: Vec<u8>,
+    video: Option<Video>,
+}
+
 pub struct Engine {
+    studio: Studio,
     session: Session,
     result: Vec<u8>,
     cloth_positions: Vec<f32>,
@@ -60,6 +75,7 @@ impl Engine {
         // drags a measurement, so it has to be quick.
         session.body_cell = 12.0;
         Engine {
+            studio: Studio::default(),
             session,
             result: Vec::new(),
             cloth_positions: Vec::new(),
@@ -363,6 +379,121 @@ impl Engine {
     }
 }
 
+impl Engine {
+    fn fail(&mut self, message: impl Into<String>) -> u32 {
+        let error = cc_engine::CommandError::refused(message);
+        let answer = Json::obj().with("ok", false.into()).with("error", error.to_json());
+        self.result = answer.to_compact().into_bytes();
+        0
+    }
+
+    /// Gets a render ready: `{"width", "height", "x", "y", "w", "h", "camera", "focus"}`, the last five the
+    /// part of the picture that is drawn and from where, or all of it as the fitting room looks. Then
+    /// `trace_tile` draws any rectangle. Returns 0 with the reason in the result buffer, or 1.
+    pub fn trace_begin(&mut self, request: &str) -> u32 {
+        let Ok(json) = Json::parse(request) else { return self.fail("the request is not JSON") };
+        let n = |k: &str, or: u32| json.get(k).and_then(Json::as_u32).unwrap_or(or);
+        let (width, height) = (n("width", 0), n("height", 0));
+        let (x, y) = (n("x", 0), n("y", 0));
+        let (w, h) = (n("w", width), n("h", height));
+        let inside =
+            |from: u32, size: u32, all: u32| size > 0 && from.checked_add(size).is_some_and(|e| e <= all);
+        if width > 16_384 || height > 16_384 || !inside(x, w, width) || !inside(y, h, height) {
+            return self.fail("that is no part of a picture");
+        }
+        let mut camera = self.session.look().camera;
+        if let Some(c) = json.get("camera").filter(|c| !c.is_null()) {
+            match cc_engine::look::read_camera(c, camera) {
+                Ok(c) => camera = c,
+                Err(e) => return self.fail(e),
+            }
+        }
+        let focus = json.get("focus").and_then(Json::as_f32);
+        let frame = Frame { width, height, x, y, w, h };
+        self.studio.scene = Some(self.session.trace_scene(camera, frame, focus));
+        self.studio.develop = self.session.developing();
+        1
+    }
+
+    /// Draws the samples `from..from + count` of a rectangle. Returns how many numbers there are.
+    pub fn trace_tile(&mut self, tile: (u32, u32, u32, u32), from: u32, count: u32) -> usize {
+        self.studio.tile.clear();
+        if let Some(s) = &self.studio.scene {
+            if tile.0 + tile.2 <= s.frame.w && tile.1 + tile.3 <= s.frame.h {
+                s.tile(tile, from, count, &mut self.studio.tile);
+            }
+        }
+        self.studio.tile.len()
+    }
+
+    pub fn film_begin(&mut self, width: u32, height: u32) -> bool {
+        // As large as the settings let a render be.
+        let fits = width > 0 && height > 0 && u64::from(width) * u64::from(height) <= 24_000_000;
+        self.studio.film = fits.then(|| Film::new(width, height));
+        self.studio.develop = self.session.developing();
+        fits
+    }
+
+    pub fn film_add(&mut self, tile: (u32, u32, u32, u32), count: u32, numbers: &[f32]) -> bool {
+        self.studio.film.as_mut().is_some_and(|f| f.add(tile, count, numbers))
+    }
+
+    pub fn film_noise(&self, tile: (u32, u32, u32, u32)) -> f32 {
+        self.studio.film.as_ref().map_or(1.0, |f| f.noise(tile))
+    }
+
+    /// The film as a picture: RGBA bytes. With `clean` false the noise is left, which is quick.
+    pub fn film_develop(&mut self, clean: bool) -> usize {
+        let mut how = self.session.developing();
+        if !clean {
+            how.clean = 0.0;
+        }
+        self.studio.pixels = self.studio.film.as_ref().map_or(Vec::new(), |f| f.develop(&how));
+        self.studio.pixels.len()
+    }
+
+    /// The file of a picture, as the settings ask: PNG or JPG, see-through or not. In the result buffer.
+    pub fn picture_file(&mut self, rgba: &[u8], width: u32, height: u32, jpg: bool) -> bool {
+        if rgba.len() as u64 != u64::from(width) * u64::from(height) * 4 || rgba.is_empty() {
+            return false;
+        }
+        let s = &self.session.doc().stage.studio;
+        self.result =
+            cc_engine::session::stage::picture_file(rgba, (width, height), s.clear && !jpg, jpg, s.ppi).0;
+        true
+    }
+
+    pub fn video_begin(&mut self, kind: &str, width: u32, height: u32, fps: f32) -> u32 {
+        match Video::new(kind, width, height, fps) {
+            Ok(v) => {
+                self.studio.video = Some(v);
+                1
+            }
+            Err(e) => self.fail(e),
+        }
+    }
+
+    pub fn video_push(&mut self, rgba: &[u8]) -> u32 {
+        match self.studio.video.as_mut().map(|v| v.push(rgba)) {
+            Some(Ok(())) => 1,
+            Some(Err(e)) => self.fail(e),
+            None => self.fail("no film was begun"),
+        }
+    }
+
+    /// The film's file in the result buffer.
+    pub fn video_end(&mut self) -> u32 {
+        match self.studio.video.take().map(Video::finish) {
+            Some(Ok((bytes, _))) => {
+                self.result = bytes;
+                1
+            }
+            Some(Err(e)) => self.fail(e),
+            None => self.fail("no film was begun"),
+        }
+    }
+}
+
 #[cfg(target_arch = "wasm32")]
 #[allow(unsafe_code)]
 mod ffi {
@@ -597,6 +728,109 @@ mod ffi {
     pub extern "C" fn cc_body_triangles() -> *const u32 {
         engine().body_triangles.as_ptr()
     }
+
+    /// # Safety
+    /// `ptr` must point to `len` readable bytes.
+    unsafe fn text<'a>(ptr: *const u8, len: usize) -> &'a str {
+        // SAFETY: by this function's contract the bytes are readable for the call.
+        std::str::from_utf8(unsafe { std::slice::from_raw_parts(ptr, len) }).unwrap_or("")
+    }
+
+    /// # Safety
+    /// `ptr` must point to `len` readable bytes.
+    #[no_mangle]
+    pub unsafe extern "C" fn cc_trace_begin(ptr: *const u8, len: usize) -> u32 {
+        // SAFETY: the same contract.
+        engine().trace_begin(unsafe { text(ptr, len) })
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_trace_tile(x: u32, y: u32, w: u32, h: u32, from: u32, count: u32) -> usize {
+        engine().trace_tile((x, y, w, h), from, count)
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_trace_numbers() -> *const f32 {
+        engine().studio.tile.as_ptr()
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_film_begin(width: u32, height: u32) -> u32 {
+        u32::from(engine().film_begin(width, height))
+    }
+
+    /// Adds to the film what the page wrote in the room `cc_numbers` gave.
+    #[no_mangle]
+    pub extern "C" fn cc_film_add(x: u32, y: u32, w: u32, h: u32, count: u32) -> u32 {
+        let numbers = std::mem::take(&mut engine().studio.tile);
+        u32::from(engine().film_add((x, y, w, h), count, &numbers))
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_film_noise(x: u32, y: u32, w: u32, h: u32) -> f32 {
+        engine().film_noise((x, y, w, h))
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_film_develop(clean: u32) -> usize {
+        engine().film_develop(clean != 0)
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_film_pixels() -> *const u8 {
+        engine().studio.pixels.as_ptr()
+    }
+
+    /// # Safety
+    /// `ptr` must point to `len` readable bytes.
+    #[no_mangle]
+    pub unsafe extern "C" fn cc_picture_file(
+        ptr: *const u8,
+        len: usize,
+        width: u32,
+        height: u32,
+        jpg: u32,
+    ) -> u32 {
+        // SAFETY: by this function's contract the bytes are readable for the call.
+        let rgba = unsafe { std::slice::from_raw_parts(ptr, len) };
+        u32::from(engine().picture_file(rgba, width, height, jpg != 0))
+    }
+
+    /// # Safety
+    /// `ptr` must point to `len` readable bytes.
+    #[no_mangle]
+    pub unsafe extern "C" fn cc_video_begin(
+        ptr: *const u8,
+        len: usize,
+        width: u32,
+        height: u32,
+        fps: f32,
+    ) -> u32 {
+        // SAFETY: the same contract.
+        engine().video_begin(unsafe { text(ptr, len) }, width, height, fps)
+    }
+
+    /// # Safety
+    /// `ptr` must point to `len` readable bytes.
+    #[no_mangle]
+    pub unsafe extern "C" fn cc_video_push(ptr: *const u8, len: usize) -> u32 {
+        // SAFETY: by this function's contract the bytes are readable for the call.
+        engine().video_push(unsafe { std::slice::from_raw_parts(ptr, len) })
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_video_end() -> u32 {
+        engine().video_end()
+    }
+
+    /// Room for `len` numbers the page writes a tile into; it stays until the next call.
+    #[no_mangle]
+    pub extern "C" fn cc_numbers(len: usize) -> *mut f32 {
+        let tile = &mut engine().studio.tile;
+        tile.clear();
+        tile.resize(len, 0.0);
+        tile.as_mut_ptr()
+    }
 }
 
 #[cfg(test)]
@@ -689,6 +923,30 @@ mod tests {
         let count = e.lines_update();
         assert!(count > 0 && e.line_positions.len() == 3 * count as usize);
         assert!(String::from_utf8_lossy(e.result()).contains("volumes"));
+    }
+
+    #[test]
+    fn a_render_is_drawn_in_tiles_and_developed_and_films_are_written() {
+        let mut e = Engine::new();
+        e.session.body_cell = 30.0;
+        assert_eq!(e.trace_begin(r#"{"width":40,"height":40,"x":30,"w":20}"#), 0);
+        assert!(String::from_utf8_lossy(e.result()).contains("no part"));
+        assert_eq!(e.trace_begin(r#"{"width":40,"height":60}"#), 1);
+        assert!(e.film_begin(40, 60) && !e.film_begin(10_000, 10_000) && e.film_begin(40, 60));
+        for y in [0, 30] {
+            assert_eq!(e.trace_tile((0, y, 40, 30), 0, 2), 40 * 30 * cc_engine::trace::CHANNELS);
+            let numbers = e.studio.tile.clone();
+            assert!(e.film_add((0, y, 40, 30), 2, &numbers));
+        }
+        assert_eq!(e.trace_tile((20, 0, 40, 30), 0, 2), 0);
+        assert!(e.film_noise((0, 0, 40, 60)) < 1.0 && e.film_develop(true) == 40 * 60 * 4);
+        let pixels = e.studio.pixels.clone();
+        assert!(e.picture_file(&pixels, 40, 60, false) && e.result().starts_with(b"\x89PNG"));
+        assert!(e.picture_file(&pixels, 40, 60, true) && e.result().starts_with(&[0xff, 0xd8]));
+        assert!(!e.picture_file(&pixels, 41, 60, true));
+        assert_eq!((e.video_push(&pixels), e.video_begin("mp4", 40, 60, 10.0)), (0, 0));
+        assert_eq!((e.video_begin("gif", 40, 60, 10.0), e.video_push(&pixels), e.video_end()), (1, 1, 1));
+        assert!(e.result().starts_with(b"GIF89a"));
     }
 
     #[test]

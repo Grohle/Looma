@@ -84,6 +84,8 @@ const ICONS = {
   plus: ['M12 5v14', 'M5 12h14'],
   close: ['M6 6l12 12', 'M18 6 6 18'],
   play: ['M8 5l11 7-11 7Z'],
+  toStart: ['M18 6l-9 6 9 6Z', 'M6 6v12'],
+  toEnd: ['M6 6l9 6-9 6Z', 'M18 6v12'],
   pause: ['M8 5v14', 'M16 5v14'],
   reset: ['M5 12a7 7 0 1 0 2.200-5.100', 'M5 4v4h4'],
   trash: ['M5 7h14', 'M9 7V5h6v2', 'M7 7l1 13h8l1-13'],

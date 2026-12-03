@@ -190,12 +190,13 @@ mod tests {
     fn moving(frames: usize) -> Recording {
         let mut r = Recording::new(30.0, 8, 77);
         let bent = Pose::of(&[(3, [20.0, 0.0, 0.0])]);
+        let still = Pose::default();
         for f in 0..frames {
             let t = f as f32;
             let points: Vec<Vec3> = (0..50)
                 .map(|i| v3(i as f32 * 20.0 + t * 1.23, 900.0 - t * t * 0.1, (t * 0.3).sin() * 90.0))
                 .collect();
-            assert!(r.push(&points, if f < 5 { &bent } else { &Pose::default() }));
+            assert!(r.push(&points, if f < 5 { &bent } else { &still }));
         }
         r
     }

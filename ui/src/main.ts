@@ -16,6 +16,7 @@ import './styles/mannequin.css';
 import './styles/nest.css';
 import './styles/files.css';
 import './styles/wares.css';
+import './styles/stage.css';
 import './styles/responsive.css';
 
 import { App, type Layout, type Theme, TOOLS } from './app';
@@ -30,7 +31,11 @@ import { mountPalette, openForm } from './panels/palette';
 import { openPictures } from './panels/pictures';
 import { offerRecovery, openPreferences, restorePreferences } from './panels/preferences';
 import { type RoomOverlay, roomOverlayLayer } from './panels/room';
+import { renderUi } from './panels/render';
+import { openReview } from './panels/review';
 import { roomCard } from './panels/seeing';
+import { type StageRoom, stageRoom } from './panels/stage-room';
+import { timelinePanel } from './panels/timeline';
 import { applyFrame, togglePanels, viewSplitter } from './panels/frame';
 import { pluginsUi } from './panels/plugins';
 import { productionPanel } from './panels/production';
@@ -89,7 +94,7 @@ async function boot(): Promise<void> {
   const queryTheme = params.get('theme');
   if (queryTheme === 'dark' || queryTheme === 'light') app.ui.theme = queryTheme;
   const queryLayout = params.get('layout');
-  if (queryLayout === 'both' || queryLayout === 'table' || queryLayout === 'room' || queryLayout === 'nest') app.ui.layout = queryLayout as Layout;
+  if (queryLayout === 'both' || queryLayout === 'table' || queryLayout === 'room' || queryLayout === 'nest' || queryLayout === 'render') app.ui.layout = queryLayout as Layout;
   // What the address asks for is for this visit, like a choice made in the window.
   engine.execute('session.preferences', { theme: app.ui.theme });
   app.applyLang();
@@ -106,6 +111,7 @@ async function boot(): Promise<void> {
   let roomNote: HTMLElement | null = null;
   let joints: JointsLayer | null = null;
   let overlay: RoomOverlay | null = null;
+  let stage: StageRoom | null = null;
   try {
     view3d = new View3d(roomCanvas);
   } catch {
@@ -213,6 +219,14 @@ async function boot(): Promise<void> {
     try {
       const info = engine.execute<ClothInfo>('sim.step', { frames: 1 });
       app.state.cloth = info;
+      if (app.state.film.recording) {
+        app.state.film = engine.execute<typeof app.state.film>('timeline.film');
+        if (!app.state.film.recording) {
+          stopDraping();
+          return;
+        }
+        calm = 0;
+      }
       if (info.moves || app.state.mannequin.moves) showBody();
       app.state.mannequin.moves = info.moves ?? false;
       showCloth(false);
@@ -268,6 +282,7 @@ async function boot(): Promise<void> {
   const rayArgs = (ray: Ray) => ({ ox: ray.origin[0], oy: ray.origin[1], oz: ray.origin[2], dx: ray.direction[0], dy: ray.direction[1], dz: ray.direction[2] });
   const grab = (ray: Ray): Hold | null => {
     if (!view3d) return null;
+    if (stage?.click(ray)) return { move: () => undefined, end: () => undefined };
     const own = overlay?.grab(ray);
     if (own !== undefined) return own;
     if (app.state.garment.patterns.length === 0) return null;
@@ -364,12 +379,35 @@ async function boot(): Promise<void> {
   startUpdates(app);
 
   const nesting = new Nesting(app);
+  const rendering = renderUi(app);
+  if (view3d) {
+    const marks = stageRoom(app, view3d, rendering.light, rendering.choose);
+    stage = marks;
+    const drawn = view3d.onDraw;
+    view3d.onDraw = () => {
+      drawn?.();
+      marks.draw();
+    };
+    app.subscribe(() => marks.refresh());
+  }
+  // Recording is simulating with the film running; whichever ends first ends the other.
+  const recordFilm = (on: boolean): boolean => {
+    if (on) {
+      if (!showCloth(true) || !app.run('timeline.record', { on: true })) return false;
+      if (!app.ui.draping) toggleDrape();
+      return true;
+    }
+    stopDraping();
+    return app.run('timeline.record', { on: false }) !== null;
+  };
+  const timeline = timelinePanel(app, () => view3d, recordFilm);
 
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, joints?.node ?? null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
   const nestPane = nestView(app, nesting, menu);
-  const views: HTMLElement = h('main', { class: 'views' }, tablePane, viewSplitter(app, () => views), roomPane, nestPane.root);
+  const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
     'div',
     { class: 'app' },
@@ -378,7 +416,8 @@ async function boot(): Promise<void> {
     nestPanel(app, nesting),
     views,
     productionPanel(app, () => view3d),
-    inspectorPanel(app, () => nestInspector(app, nesting)),
+    timeline.root,
+    inspectorPanel(app, () => nestInspector(app, nesting), rendering.inspector),
     bottomBar(app, toggleDrape, resetDrape, nesting),
     toasts(app),
     mountPalette(app, () => [
@@ -391,6 +430,8 @@ async function boot(): Promise<void> {
       { title: t('file.exportSvg'), about: '', group: t('palette.file'), run: () => void app.exportAs('svg') },
       { title: t('file.exportDxf'), about: '', group: t('palette.file'), run: () => void app.exportAs('dxf') },
       { title: t('picture.open'), about: t('picture.about'), group: t('palette.file'), run: () => openPictures(app) },
+      { title: t('timeline.title'), about: '', group: t('palette.view'), run: timeline.toggle },
+      { title: t('review.open'), about: '', group: t('palette.view'), run: () => openReview(app) },
       { title: t('prefs.open'), about: '', group: '', run: () => openPreferences(app, functions, autosave) },
       { title: t('prefs.shortcuts'), about: t('prefs.shortcutsHint'), group: t('prefs.title'), run: () => openPreferences(app, functions, autosave, 'shortcuts') },
       { title: t('files.dwg'), about: '', group: t('palette.file'), run: () => void app.exportAs('dwg') },
@@ -401,7 +442,7 @@ async function boot(): Promise<void> {
       { title: t('catalog.open'), about: t('catalog.about'), group: '', run: () => app.setUi({ catalog: true }) },
       ...(app.updates ? [{ title: t('update.open'), about: '', group: '', run: () => app.updates?.open() }] : []),
       ...TOOLS.map((tool) => ({ title: t(`tool.${tool}`), about: t(`help.${`${tool}1` as 'pen1'}`), group: t('palette.tools'), run: () => app.setUi({ tool, sewFrom: null }) })),
-      ...(['table', 'both', 'room', 'nest'] as const).map((layout) => ({ title: t(`layout.${layout}`), about: '', group: t('palette.view'), run: () => app.setUi({ layout }) })),
+      ...(['table', 'both', 'room', 'nest', 'render'] as const).map((layout) => ({ title: t(`layout.${layout}`), about: '', group: t('palette.view'), run: () => app.setUi({ layout }) })),
       { title: 'English', about: '', group: '', run: () => app.setUi({ lang: 'en' }) },
       { title: 'Español', about: '', group: '', run: () => app.setUi({ lang: 'es' }) },
       { title: t('theme.dark'), about: '', group: '', run: () => app.setUi({ theme: 'dark' }) },
@@ -422,7 +463,8 @@ async function boot(): Promise<void> {
   const sync = (change: string) => {
     if (change === 'frame') return;
     applyFrame(app, shell);
-    if (app.ui.bench) shell.dataset.bench = app.ui.bench;
+    if (app.ui.bench && app.ui.timeline) app.ui.timeline = false;
+    if (app.ui.bench || app.ui.timeline) shell.dataset.bench = app.ui.bench ?? 'timeline';
     else delete shell.dataset.bench;
     shell.dataset.layout = app.ui.layout;
     shell.dataset.tool = app.ui.tool;

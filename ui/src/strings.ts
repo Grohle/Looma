@@ -5,6 +5,7 @@ import { MANNEQUIN_STRINGS } from './strings-mannequin';
 import { PLUGIN_STRINGS } from './strings-plugins';
 import { SEEING_STRINGS } from './strings-seeing';
 import { NEST_STRINGS } from './strings-nest';
+import { STAGE_STRINGS } from './strings-stage';
 import { TRIM_STRINGS } from './strings-trims';
 import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
@@ -18,6 +19,7 @@ const TABLE = {
   ...PLUGIN_STRINGS,
   ...TRIM_STRINGS,
   ...SEEING_STRINGS,
+  ...STAGE_STRINGS,
   ...PRODUCTION_STRINGS,
   ...NEST_STRINGS,
   ...FILE_STRINGS,

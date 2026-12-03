@@ -24,6 +24,7 @@ export interface SavedView {
   name: string;
   camera: CameraData;
   display?: unknown;
+  focus?: number;
 }
 
 export interface LookData {

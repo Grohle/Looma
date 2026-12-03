@@ -117,15 +117,18 @@ pub fn jpeg(width: u32, height: u32, rgba: &[u8], quality: u32) -> Vec<u8> {
     let mut before = [0i32; 3];
     for by in (0..h).step_by(8) {
         for bx in (0..w).step_by(8) {
-            let mut blocks = [[0.0f32; 64]; 3];
-            for i in 0..64 {
-                // Past the edge the last row and column go on.
-                let at = ((by + i / 8).min(h - 1) * w + (bx + i % 8).min(w - 1)) * 4;
-                let [r, g, b] = [0, 1, 2].map(|k| f32::from(rgba[at + k]));
-                blocks[0][i] = 0.299 * r + 0.587 * g + 0.114 * b - 128.0;
-                blocks[1][i] = -0.168_736 * r - 0.331_264 * g + 0.5 * b;
-                blocks[2][i] = 0.5 * r - 0.418_688 * g - 0.081_312 * b;
-            }
+            let blocks: [[f32; 64]; 3] = std::array::from_fn(|c| {
+                std::array::from_fn(|i| {
+                    // Past the edge the last row and column go on.
+                    let at = ((by + i / 8).min(h - 1) * w + (bx + i % 8).min(w - 1)) * 4;
+                    let [r, g, b] = [0, 1, 2].map(|k| f32::from(rgba[at + k]));
+                    match c {
+                        0 => 0.299 * r + 0.587 * g + 0.114 * b - 128.0,
+                        1 => -0.168_736 * r - 0.331_264 * g + 0.5 * b,
+                        _ => 0.5 * r - 0.418_688 * g - 0.081_312 * b,
+                    }
+                })
+            });
             for (c, block) in blocks.iter().enumerate() {
                 let t = usize::from(c > 0);
                 let mut rows = [0.0f32; 64];

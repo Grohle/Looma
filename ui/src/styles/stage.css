@@ -1,0 +1,440 @@
+/* The final render beside the fitting room, the timeline under the views, what both mark in the room, and
+   versions side by side. */
+
+.app:not([data-layout='render']) .view-render,
+.app[data-layout='render'] .view-table {
+  display: none;
+}
+
+.render-frame {
+  position: absolute;
+  inset: var(--s3);
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 2 * var(--s3));
+  max-height: calc(100% - 2 * var(--s3));
+  display: flex;
+}
+
+.render-frame[hidden] {
+  display: none;
+}
+
+.render-frame[data-hand='1'] {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.render-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100cqh - 2 * var(--s3));
+  background: repeating-conic-gradient(#bdbdbd 0 25%, #e2e2e2 0 50%) 0 0 / 16px 16px;
+}
+
+.render-region {
+  position: absolute;
+  border: 1px solid var(--bg-0);
+  outline: 1px solid var(--ink-0);
+  pointer-events: none;
+}
+
+.render-prompt {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.render-prompt[hidden],
+.render-status[hidden] {
+  display: none;
+}
+
+.light-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.light-list .list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  cursor: pointer;
+}
+
+.panel-body > .tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-1);
+}
+
+.lamp-line {
+  fill: none;
+  stroke: var(--ink-1);
+  stroke-width: 1.5;
+}
+
+.lamp-body,
+.lamp-turn {
+  fill: var(--overlay);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  pointer-events: all;
+  cursor: grab;
+}
+
+.lamp.chosen .lamp-body {
+  fill: var(--ink-0);
+}
+
+.lamp.off {
+  opacity: 0.4;
+}
+
+.lamp-name,
+.remark-number {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-0);
+  stroke: var(--bg-0);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+.remark-line {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 2.5;
+}
+
+.remark-pin {
+  fill: var(--bg-0);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.remark-pin.remark-draft {
+  pointer-events: none;
+}
+
+.remark-number {
+  text-anchor: middle;
+  stroke: none;
+  pointer-events: none;
+}
+
+.remark-box,
+.mark-form {
+  position: absolute;
+  z-index: 6;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--s2);
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.remark-box[hidden],
+.mark-form[hidden] {
+  display: none;
+}
+
+.remark-box textarea,
+.review-side textarea {
+  height: auto;
+  resize: vertical;
+}
+
+.mark-form {
+  left: var(--s4);
+  bottom: var(--s4);
+}
+
+/* ---- the timeline */
+
+.timeline {
+  position: relative;
+}
+
+.track-tools {
+  padding: var(--s1) var(--s2);
+  border-bottom: 1px solid var(--line);
+  max-height: 40%;
+  overflow-y: auto;
+}
+
+.track-tools > .btn,
+.track-field {
+  flex: none;
+}
+
+.track-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--fs-label);
+  color: var(--ink-2);
+}
+
+.track-field .num-wrap {
+  width: 70px;
+}
+
+.record-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.track-note {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.track-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 400px) minmax(0, 1fr);
+  overflow-y: auto;
+}
+
+.track-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  height: 34px;
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.track-names {
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+
+.track-name {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 22px;
+  padding: 0 var(--s2);
+  font-size: var(--fs-label);
+  cursor: default;
+}
+
+.track-name.is-layer {
+  padding-left: var(--s5);
+}
+
+.track-name.chosen {
+  background: var(--soft);
+}
+
+.track-name .icon-btn,
+.track-name .text-input {
+  height: 20px;
+}
+
+.track-name .icon-btn {
+  width: 20px;
+  flex: none;
+}
+
+.track-name .row-name {
+  flex: 1 1 40px;
+  min-width: 40px;
+}
+
+.track-values {
+  display: flex;
+  gap: var(--s1);
+}
+
+.track-values .text-input {
+  width: 58px;
+  padding: 0 var(--s1);
+}
+
+.track-steps {
+  display: flex;
+  flex: none;
+}
+
+.track-scroll {
+  min-width: 0;
+}
+
+.track {
+  display: block;
+  width: 100%;
+  outline: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.track-range {
+  fill: var(--soft);
+}
+
+.track-tick,
+.track-row {
+  stroke: var(--line);
+  fill: none;
+}
+
+.track-number {
+  font-family: var(--font);
+  font-size: 10px;
+  fill: var(--ink-2);
+  pointer-events: none;
+}
+
+.track-film,
+.track-bar {
+  fill: var(--ink-2);
+}
+
+.track-bar {
+  opacity: 0.3;
+  cursor: grab;
+}
+
+.track-grip,
+.track-scale {
+  fill: transparent;
+  cursor: ew-resize;
+}
+
+.track-scale {
+  stroke: var(--ink-1);
+  stroke-width: 4;
+  stroke-opacity: 0.6;
+}
+
+.track-key {
+  fill: var(--bg-1);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  cursor: grab;
+}
+
+.track-key.chosen {
+  fill: var(--ink-0);
+}
+
+.track-key.off {
+  opacity: 0.35;
+}
+
+.track-mark path {
+  fill: var(--ink-1);
+  cursor: grab;
+}
+
+.track-mark.chosen path {
+  fill: var(--ink-0);
+  stroke: var(--ink-0);
+  stroke-width: 2;
+}
+
+.track-now {
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.track-box {
+  fill: var(--soft);
+  stroke: var(--ink-1);
+  pointer-events: none;
+}
+
+/* ---- versions side by side */
+
+.review-window {
+  width: min(1500px, calc(100vw - 2 * var(--s4)));
+  height: calc(100vh - 2 * var(--s4));
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.review-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s3);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s2);
+  min-height: 0;
+}
+
+.review-pane {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 160px;
+  border: 1px solid var(--line);
+}
+
+.review-picture {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.review-pane figcaption {
+  padding: var(--s1) var(--s2);
+  font-size: var(--fs-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-grid[data-what='room'] canvas + canvas,
+.review-grid[data-what='table'] canvas:first-child {
+  visibility: hidden;
+}
+
+.review-side {
+  overflow-y: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 1099px) {
+  .review-body {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .track-body {
+    grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+  }
+}
+
+.render-note {
+  margin: 0;
+  padding: var(--s2) var(--pad);
+  border-bottom: 1px solid var(--line);
+}

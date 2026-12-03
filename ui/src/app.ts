@@ -35,7 +35,7 @@ export type Selection =
 /** The tools of the pattern table, with the names and keys a drawing program gives them. */
 export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'trim', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
 export type Tool = (typeof TOOLS)[number];
-export type Layout = 'both' | 'table' | 'room' | 'nest';
+export type Layout = 'both' | 'table' | 'room' | 'nest' | 'render';
 export type Theme = 'dark' | 'light' | 'system';
 export type Tab = 'pieces' | 'seams' | 'fabrics' | 'graphics' | 'trims' | 'objects';
 
@@ -53,7 +53,7 @@ export interface UiState {
    * What a click does in the fitting room: take hold of the cloth, put a pin in it, measure it (between
    * two points, round it, up from the floor), read the map at a point, or stand the selection there.
    */
-  roomTool: 'hand' | 'pin' | 'line' | 'ring' | 'height' | 'probe' | 'place';
+  roomTool: 'hand' | 'pin' | 'line' | 'ring' | 'height' | 'probe' | 'place' | 'note' | 'sketch';
   /** The card open over the fitting room. */
   roomCard: 'view' | 'map' | 'measures' | 'arrange' | null;
   /** Which handle is out when moving and turning have one each. */
@@ -90,6 +90,11 @@ export interface UiState {
   trim: TrimUi;
   /** The tools of textures and graphics, and the list of fabrics. See artwork.ts. */
   art: ArtUi;
+  /** The timeline, under the views, and what the stage marks in the fitting room. */
+  timeline: boolean;
+  cameraPath: boolean;
+  lamps: boolean;
+  remarks: boolean;
   palette: boolean;
   catalog: boolean;
   /** The production panel: which of its tabs is open, and what is picked in them. */
@@ -189,6 +194,10 @@ export class App {
       help: saved.help ?? true,
       trim: freshTrimUi(),
       art: freshArtUi(),
+      timeline: false,
+      cameraPath: true,
+      lamps: true,
+      remarks: true,
       palette: false,
       catalog: false,
       bench: null,
@@ -219,7 +228,7 @@ export class App {
       const out: Partial<Pick<UiState, Kept>> = {};
       if (raw.lang === 'en' || raw.lang === 'es') out.lang = raw.lang;
       if (raw.theme === 'dark' || raw.theme === 'light' || raw.theme === 'system') out.theme = raw.theme;
-      if (raw.layout === 'both' || raw.layout === 'table' || raw.layout === 'room' || raw.layout === 'nest') out.layout = raw.layout;
+      if (raw.layout === 'both' || raw.layout === 'table' || raw.layout === 'room' || raw.layout === 'nest' || raw.layout === 'render') out.layout = raw.layout;
       const measure = (key: 'leftWidth' | 'rightWidth' | 'split', range: { min: number; max: number }) => {
         const v = raw[key];
         if (typeof v === 'number' && Number.isFinite(v)) out[key] = clamp(v, range.min, range.max);

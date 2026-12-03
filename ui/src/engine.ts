@@ -10,6 +10,7 @@ import type { LookData, Preferences } from './seeing';
 import type { ProductionData } from './production';
 import type { DeskData, MoreData, TableLook } from './desk';
 import type { WareData } from './wares';
+import type { FilmData, StageData } from './stage';
 
 export interface Label {
   en: string;
@@ -353,6 +354,7 @@ export interface GarmentData {
   /** The sheet, the states, the guidelines and the blocks (desk.ts). */
   more: MoreData;
   artwork: ArtworkData;
+  stage: StageData;
 }
 
 export interface ClothInfo {
@@ -406,6 +408,7 @@ export interface EngineState {
   version: string;
   /** How the fitting room is shown, and what the person prefers. */
   view: LookData;
+  film: FilmData;
   preferences: Preferences;
   /** How the table is shown, and what is kept between garments (desk.ts). */
   table: TableLook;
@@ -509,7 +512,23 @@ interface Exports {
   cc_body_positions(): number;
   cc_body_normals(): number;
   cc_body_triangles(): number;
+  cc_trace_begin(ptr: number, len: number): number;
+  cc_trace_tile(x: number, y: number, w: number, h: number, from: number, count: number): number;
+  cc_trace_numbers(): number;
+  cc_numbers(len: number): number;
+  cc_film_begin(w: number, h: number): number;
+  cc_film_add(x: number, y: number, w: number, h: number, count: number): number;
+  cc_film_noise(x: number, y: number, w: number, h: number): number;
+  cc_film_develop(clean: number): number;
+  cc_film_pixels(): number;
+  cc_picture_file(ptr: number, len: number, w: number, h: number, jpg: number): number;
+  cc_video_begin(ptr: number, len: number, w: number, h: number, fps: number): number;
+  cc_video_push(ptr: number, len: number): number;
+  cc_video_end(): number;
 }
+
+/** A rectangle of a render: left, top, width, height. */
+export type Tile = [number, number, number, number];
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -527,6 +546,87 @@ export class Engine {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`cannot load the engine (${response.status})`);
     return Engine.fromBytes(await response.arrayBuffer());
+  }
+
+  /** The same from a module compiled once, for several engines. */
+  static async fromModule(module: WebAssembly.Module): Promise<Engine> {
+    return new Engine((await WebAssembly.instantiate(module, {})).exports as unknown as Exports);
+  }
+
+  // ---- final renders and films ---------------------------------------------------------------
+
+  /** Calls with some bytes in the engine's memory, for the length of the call. */
+  private give<T>(bytes: Uint8Array, call: (ptr: number) => T): T {
+    const ptr = this.x.cc_alloc(bytes.length);
+    new Uint8Array(this.x.memory.buffer, ptr, bytes.length).set(bytes);
+    try {
+      return call(ptr);
+    } finally {
+      this.x.cc_free(ptr, bytes.length);
+    }
+  }
+
+  private must(done: number): void {
+    if (done) return;
+    const answer = JSON.parse(this.result()) as { error?: { code: string; message: string } };
+    throw new CommandError(answer.error?.code ?? 'failed', answer.error?.message ?? 'the engine refused');
+  }
+
+  private bytes(): Uint8Array {
+    return new Uint8Array(this.x.memory.buffer, this.x.cc_result_ptr(), this.x.cc_result_len()).slice();
+  }
+
+  /** Gets a render ready (see `trace_begin` in cc-wasm). */
+  traceBegin(request: Record<string, unknown>): void {
+    const bytes = encoder.encode(JSON.stringify(request));
+    this.must(this.give(bytes, (ptr) => this.x.cc_trace_begin(ptr, bytes.length)));
+  }
+
+  traceTile(tile: Tile, from: number, count: number): Float32Array {
+    const length = this.x.cc_trace_tile(...tile, from, count);
+    return new Float32Array(this.x.memory.buffer, this.x.cc_trace_numbers(), length).slice();
+  }
+
+  filmBegin(width: number, height: number): boolean {
+    return this.x.cc_film_begin(width, height) !== 0;
+  }
+
+  filmAdd(tile: Tile, count: number, numbers: Float32Array): void {
+    const at = this.x.cc_numbers(numbers.length);
+    new Float32Array(this.x.memory.buffer, at, numbers.length).set(numbers);
+    this.x.cc_film_add(...tile, count);
+  }
+
+  filmNoise(tile: Tile): number {
+    return this.x.cc_film_noise(...tile);
+  }
+
+  filmDevelop(clean: boolean): Uint8ClampedArray {
+    const length = this.x.cc_film_develop(clean ? 1 : 0);
+    return new Uint8ClampedArray(this.x.memory.buffer, this.x.cc_film_pixels(), length).slice();
+  }
+
+  /** A picture as a file: PNG, see-through when the settings say so, or JPG. */
+  pictureFile(rgba: Uint8Array | Uint8ClampedArray, width: number, height: number, jpg: boolean): Uint8Array {
+    const pixels = new Uint8Array(rgba.buffer, rgba.byteOffset, rgba.length);
+    const done = this.give(pixels, (ptr) => this.x.cc_picture_file(ptr, pixels.length, width, height, jpg ? 1 : 0));
+    if (!done) throw new CommandError('failed', 'the picture is not of its size');
+    return this.bytes();
+  }
+
+  videoBegin(kind: string, width: number, height: number, fps: number): void {
+    const bytes = encoder.encode(kind);
+    this.must(this.give(bytes, (ptr) => this.x.cc_video_begin(ptr, bytes.length, width, height, fps)));
+  }
+
+  videoPush(rgba: Uint8Array | Uint8ClampedArray): void {
+    const pixels = new Uint8Array(rgba.buffer, rgba.byteOffset, rgba.length);
+    this.must(this.give(pixels, (ptr) => this.x.cc_video_push(ptr, pixels.length)));
+  }
+
+  videoEnd(): Uint8Array {
+    this.must(this.x.cc_video_end());
+    return this.bytes();
   }
 
   private result(): string {

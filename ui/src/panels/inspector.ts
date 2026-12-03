@@ -695,7 +695,7 @@ function fabric(app: App, f: FabricData): HTMLElement[] {
   ];
 }
 
-export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string]): HTMLElement {
+export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string], rendering?: () => [HTMLElement[], string]): HTMLElement {
   const body = h('div', { class: 'panel-body' });
   const title = h('h2', { class: 'panel-title' });
   const root = h(
@@ -722,6 +722,7 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string]): 
     let content: HTMLElement[] = [];
     let heading = t('garment.title');
     if (app.ui.layout === 'nest' && nest) [content, heading] = nest();
+    else if (app.ui.layout === 'render' && rendering) [content, heading] = rendering();
     else if (s?.kind === 'pattern' && app.ui.also.length > 0) [content, heading] = [several(app, [...app.ui.also, s.id]), t('align.count', { count: app.ui.also.length + 1 })];
     else if (s?.kind === 'pattern' && p) [content, heading] = [pattern(app, p), p.name];
     else if (s?.kind === 'point' && p) [content, heading] = [point(app, p, s.point), t('point.title')];

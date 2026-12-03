@@ -779,6 +779,7 @@ impl Session {
     pub(super) fn query_timeline(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         Some(match id {
             "timeline.list" => Ok(self.timeline_list()),
+            "timeline.film" => Ok(self.film_json()),
             "timeline.save-camera" => {
                 let t = &self.doc.stage.timeline;
                 let row = t.row(Target::Camera);

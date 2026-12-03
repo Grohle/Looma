@@ -17,6 +17,7 @@ import type { View3d } from '../view3d';
 import { rail, resizer, togglePanel, togglePanels } from './frame';
 import { trimCard, trimsList } from './trims';
 import { openPictures } from './pictures';
+import { openReview } from './review';
 import { cardButton } from './room';
 import { doctorIssues, formatLength, patternName, seamLengths } from './inspector';
 import { objectsList } from './wares';
@@ -127,6 +128,13 @@ export function header(app: App, view3d: () => View3d | null, openPlugins: () =>
       { heading: t('bench.title') },
       ...BENCHES.map((bench) => ({ label: t(`bench.${bench}`), run: () => app.setUi({ bench }) })),
       'line',
+      { label: t('timeline.title'), icon: 'play', run: () => app.setUi({ timeline: !app.ui.timeline, bench: null }) },
+      { label: t('review.open'), icon: 'layers', run: () => openReview(app) },
+      { label: t('remark.note'), icon: 'pin', run: () => app.setUi({ roomTool: 'note', remarks: true, layout: app.ui.layout === 'table' ? 'both' : app.ui.layout }) },
+      { label: t('remark.sketch'), icon: 'pen', run: () => app.setUi({ roomTool: 'sketch', remarks: true, layout: app.ui.layout === 'table' ? 'both' : app.ui.layout }) },
+      { label: t('remark.show'), icon: app.ui.remarks ? 'eye' : 'eyeOff', run: () => app.setUi({ remarks: !app.ui.remarks }) },
+      { label: t('light.marks'), icon: app.ui.lamps ? 'eye' : 'eyeOff', run: () => app.setUi({ lamps: !app.ui.lamps }) },
+      'line',
       { heading: t('frame.view') },
       { label: t('frame.left'), icon: 'panelLeft', run: () => togglePanel(app, 'left') },
       { label: t('frame.right'), icon: 'panelRight', run: () => togglePanel(app, 'right') },
@@ -190,6 +198,7 @@ export function header(app: App, view3d: () => View3d | null, openPlugins: () =>
           { value: 'both', label: t('layout.both'), icon: 'split' },
           { value: 'room', label: t('layout.room'), icon: 'room' },
           { value: 'nest', label: t('layout.nest'), icon: 'nest' },
+          { value: 'render', label: t('layout.render'), icon: 'camera' },
         ],
         app.ui.layout,
         (value) => app.setUi({ layout: value }),
@@ -469,7 +478,7 @@ export function roomOverlay(app: App, view: View3d): HTMLElement[] {
   const render = () => {
     title.textContent = t('layout.room');
     const pinning = app.ui.roomTool === 'pin';
-    hint.textContent = t(pinning ? 'room.pinHint' : 'room.hint');
+    hint.textContent = t(pinning ? 'room.pinHint' : app.ui.roomTool === 'note' ? 'remark.noteHint' : app.ui.roomTool === 'sketch' ? 'remark.sketchHint' : 'room.hint');
     const visible = app.state.garment.avatar.visible && app.state.view.show.mannequin;
     setChildren(
       bar,

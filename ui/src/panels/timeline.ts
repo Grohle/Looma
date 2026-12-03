@@ -1,0 +1,642 @@
+// The timeline, under the views: recording the garment as it is simulated, playing it, the keys of the
+// camera, the lights, the forces and what holds the cloth, marks, and films of it all.
+
+import type { App } from '../app';
+import { button, iconButton, numberField, select, textField } from '../controls';
+import { h, setChildren } from '../dom';
+import { safeFileName } from '../host';
+import type { KeyData, LayerData, RowData, TargetData, TimelineData, Way } from '../stage';
+import { t } from '../strings';
+import type { View3d } from '../view3d';
+import { menu } from './chrome';
+import { saveText } from './seeing';
+
+const SPEEDS = [0.25, 0.5, 1, 2, 4, 8];
+const WAYS: Way[] = ['linear', 'cubic', 'constant'];
+const ROW = 22;
+const RULER = 34;
+
+/** The frames a person sees, and what is picked. */
+export interface TimelineUi {
+  root: HTMLElement;
+  toggle: () => void;
+  stop: () => void;
+}
+
+export function timelinePanel(app: App, view: () => View3d | null, record: (on: boolean) => boolean): TimelineUi {
+  let playing = false;
+  let repeat = false;
+  let speed = 1;
+  let real = true;
+  let auto = false;
+  let film: 'avi' | 'apng' | 'gif' = 'avi';
+  let seen: [number, number] = [0, 160];
+  /** The frames seen are those of the whole timeline when it is first opened. */
+  let fitted = false;
+  let filming: { stop: boolean } | null = null;
+  const open = new Set<string>(['camera']);
+  const keys = new Set<string>();
+  const marks = new Set<number>();
+  const rows = new Set<string>();
+  let copied: string[] = [];
+  let targets: TargetData[] = [];
+  let readout = '';
+
+  const line = (): TimelineData => app.state.garment.stage.timeline;
+  const frame = () => app.state.film.frame ?? 0;
+  const nameOf = (r: { of: string; id?: number | null }) => (r.id ? `${r.of}:${r.id}` : r.of);
+  const args = (r: { of: string; id?: number | null }) => ({ of: r.of, ...(r.id ? { id: r.id } : {}) });
+  const keyName = (r: RowData, l: LayerData, k: KeyData) => `${nameOf(r)}/${l.property}@${k[0]}`;
+  const title = (r: { of: string; id?: number | null }) => {
+    const found = targets.find((x) => x.of === r.of && (x.id ?? undefined) === (r.id ?? undefined));
+    return found?.name || `${t(`target.${r.of as 'camera'}`)}${r.id ? ` ${r.id}` : ''}`;
+  };
+  const list = (set: Iterable<string>) => [...set].join(', ');
+
+  const seek = (f: number) => {
+    if (app.ui.draping || app.state.film.recording) return false;
+    return app.run('timeline.seek', { frame: Math.max(0, Math.min(line().length, f)) }) !== null;
+  };
+
+  // ---- playing --------------------------------------------------------------------------------------
+  const play = (on: boolean) => {
+    playing = on;
+    if (!on) return render();
+    const l = line();
+    let at = frame() >= l.end || frame() < l.start ? l.start : frame();
+    let before = performance.now();
+    const tick = (now: number) => {
+      if (!playing) return;
+      const t0 = line();
+      at += real ? ((now - before) / 1000) * t0.fps * speed : Math.max(1, speed);
+      before = now;
+      if (at > t0.end) {
+        if (repeat) at = t0.start;
+        else {
+          seek(t0.end);
+          return play(false);
+        }
+      }
+      if (!seek(real ? at : Math.round(at))) return play(false);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    render();
+  };
+  const stop = () => {
+    playing = false;
+    if (filming) filming.stop = true;
+  };
+
+  /** Plays it from its start while the fitting room's canvas is kept, picture by picture. */
+  const capture = async () => {
+    const v = view();
+    if (!v || filming) return;
+    const l = line();
+    const was = app.state.film.frame;
+    filming = { stop: false };
+    const mine = filming;
+    playing = false;
+    render();
+    const [w, hh] = [v.canvas.width & ~1, v.canvas.height & ~1];
+    const still = document.createElement('canvas');
+    [still.width, still.height] = [w, hh];
+    const ctx = still.getContext('2d', { willReadFrequently: true });
+    try {
+      app.engine.videoBegin(film, w, hh, l.fps);
+      for (let f = l.start; f <= l.end && !mine.stop; f++) {
+        if (!seek(f)) break;
+        v.draw();
+        ctx?.drawImage(v.canvas, 0, 0);
+        const data = ctx?.getImageData(0, 0, w, hh).data;
+        if (data) app.engine.videoPush(data);
+        readout = t('timeline.filming', { frame: f, last: l.end });
+        await new Promise((r) => setTimeout(r));
+      }
+      const bytes = app.engine.videoEnd();
+      const target = await app.host.save(safeFileName(app.state.garment.name, film === 'apng' ? 'png' : film), bytes);
+      if (target) app.say(t('file.saved', { name: target.name }));
+    } catch (error) {
+      app.say(error instanceof Error ? error.message : String(error), true);
+    } finally {
+      filming = null;
+      readout = '';
+      if (was === null) app.run('timeline.leave');
+      else seek(was);
+    }
+  };
+
+  // ---- the ruler and the tracks ----------------------------------------------------------------------
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.classList.add('track');
+  svg.setAttribute('tabindex', '0');
+  const width = () => Math.max(svg.clientWidth, 100);
+  // A little room at each end, so that the marks of the first and the last frame are whole.
+  const EDGE = 10;
+  const x = (f: number) => EDGE + ((f - seen[0]) / (seen[1] - seen[0])) * (width() - 2 * EDGE);
+  const at = (px: number) => seen[0] + ((px - EDGE) / (width() - 2 * EDGE)) * (seen[1] - seen[0]);
+  const el = (name: string, a: Record<string, string | number>, parent: Element = svg): SVGElement => {
+    const e = document.createElementNS(NS, name);
+    for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v));
+    parent.appendChild(e);
+    return e;
+  };
+  /** What is drawn in each row: an object, or one of its layers. */
+  const shown = (): { row: RowData; layer: LayerData | null }[] => line().rows.flatMap((row) => [{ row, layer: null }, ...(open.has(nameOf(row)) ? row.layers.map((layer) => ({ row, layer })) : [])]);
+
+  const follow = (e: PointerEvent, move: (px: number, py: number, ev: PointerEvent) => void, end: (cancelled: boolean) => void) => {
+    e.preventDefault();
+    e.stopPropagation();
+    svg.focus();
+    const go = (ev: PointerEvent) => {
+      const r = svg.getBoundingClientRect();
+      move(ev.clientX - r.left, ev.clientY - r.top, ev);
+    };
+    const finish = (cancelled: boolean) => {
+      window.removeEventListener('pointermove', go);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('keydown', esc, true);
+      window.removeEventListener('contextmenu', right, true);
+      end(cancelled);
+    };
+    const up = () => finish(false);
+    const esc = (ev: KeyboardEvent) => {
+      if (ev.key !== 'Escape') return;
+      ev.stopPropagation();
+      finish(true);
+    };
+    const right = (ev: Event) => {
+      ev.preventDefault();
+      finish(true);
+    };
+    window.addEventListener('pointermove', go);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('keydown', esc, true);
+    window.addEventListener('contextmenu', right, true);
+  };
+  let shift = 0;
+  let squeeze: { pivot: number; factor: number } | null = null;
+  const placed = (name: string, f: number) => (keys.has(name) ? (squeeze ? squeeze.pivot + (f - squeeze.pivot) * squeeze.factor : f + shift) : f);
+
+  const dragKeys = (e: PointerEvent) => {
+    const r = svg.getBoundingClientRect();
+    const from = at(e.clientX - r.left);
+    const first = Math.min(...[...keys].map((k) => Number(k.split('@')[1])));
+    follow(
+      e,
+      (px) => {
+        shift = Math.max(-first, Math.round(at(px) - from));
+        readout = t('timeline.offset', { by: `${shift < 0 ? '' : '+'}${shift}`, seconds: (Math.abs(shift) / line().fps).toFixed(2), frame: first + shift });
+        draw();
+      },
+      (cancelled) => {
+        const by = shift;
+        shift = 0;
+        readout = '';
+        if (!cancelled && by !== 0) {
+          const before = list(keys);
+          const moved = [...keys].map((k) => `${k.split('@')[0]}@${Number(k.split('@')[1]) + by}`);
+          if (app.run('timeline.move-keys', { keys: before, by })) {
+            keys.clear();
+            moved.forEach((k) => keys.add(k));
+          }
+        }
+        render();
+      },
+    );
+  };
+  const dragGrip = (e: PointerEvent, lo: number, hi: number, right: boolean) =>
+    follow(
+      e,
+      (px, _, ev) => {
+        const pivot = ev.altKey ? (lo + hi) / 2 : right ? lo : hi;
+        const held = right ? hi : lo;
+        const factor = Math.max(0.02, (Math.round(at(px)) - pivot) / (held - pivot));
+        squeeze = { pivot, factor };
+        readout = t('timeline.scale', { factor: factor.toFixed(2), before: Math.round(hi - lo), after: Math.round((hi - lo) * factor) });
+        draw();
+      },
+      (cancelled) => {
+        const s = squeeze;
+        squeeze = null;
+        readout = '';
+        if (!cancelled && s && s.factor !== 1 && app.run('timeline.scale-keys', { keys: list(keys), ...s })) keys.clear();
+        render();
+      },
+    );
+
+  const draw = () => {
+    svg.replaceChildren();
+    const l = line();
+    const all = shown();
+    svg.setAttribute('height', String(RULER + Math.max(all.length, 3) * ROW));
+    const high = RULER + Math.max(all.length, 3) * ROW;
+    el('rect', { class: 'track-range', x: x(l.start), y: 0, width: Math.max(0, x(l.end) - x(l.start)), height: high });
+    const step = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10_000].find((s) => (s / (seen[1] - seen[0])) * width() > 46) ?? 25_000;
+    for (let f = Math.ceil(seen[0] / step) * step; f <= seen[1]; f += step) {
+      el('path', { class: 'track-tick', d: `M${x(f)} ${RULER - 8}V${high}` });
+      el('text', { class: 'track-number', x: x(f) + 3, y: RULER - 10 }).textContent = String(f);
+    }
+    if (app.state.film.frames > 0) el('rect', { class: 'track-film', x: x(0), y: RULER - 4, width: Math.max(0, x((app.state.film.frames * l.fps) / app.state.film.fps) - x(0)), height: 4 });
+    all.forEach(({ row, layer }, i) => {
+      const y = RULER + i * ROW;
+      el('path', { class: 'track-row', d: `M0 ${y + ROW}H${width()}` });
+      const own = (layer ? [layer] : row.layers).flatMap((q) => q.keys.map((k) => ({ name: keyName(row, q, k), k })));
+      const dead = !row.on || (layer !== null && !layer.on);
+      if (!layer && own.length > 1) {
+        const f = own.map((o) => placed(o.name, o.k[0]));
+        const [lo, hi] = [Math.min(...f), Math.max(...f)];
+        const bar = el('rect', { class: 'track-bar', x: x(lo), y: y + 5, width: Math.max(1, x(hi) - x(lo)), height: ROW - 10 });
+        const pick = () => {
+          keys.clear();
+          own.forEach((o) => keys.add(o.name));
+        };
+        bar.addEventListener('pointerdown', (e) => {
+          pick();
+          dragKeys(e as PointerEvent);
+        });
+        for (const right of [false, true]) el('rect', { class: 'track-grip', x: x(right ? hi : lo) - 4, y: y + 3, width: 8, height: ROW - 6 }).addEventListener('pointerdown', (e) => {
+          pick();
+          dragGrip(e as PointerEvent, lo, hi, right);
+        });
+      }
+      // One mark for the keys of an object on the same frame: picking it picks them all.
+      const groups = new Map<number, string[]>();
+      for (const o of own) groups.set(o.k[0], [...(groups.get(o.k[0]) ?? []), o.name]);
+      for (const [f, names] of groups) {
+        const px = x(placed(names[0]!, f));
+        const on = names.every((n) => keys.has(n));
+        const key = el('path', { class: `track-key${on ? ' chosen' : ''}${dead ? ' off' : ''}`, d: `M${px} ${y + 4}l7 7l-7 7l-7 -7Z` });
+        el('title', {}, key).textContent = `${f}`;
+        key.addEventListener('pointerdown', (e) => {
+          const ev = e as PointerEvent;
+          if (ev.button !== 0) return ev.stopPropagation();
+          if (ev.ctrlKey || ev.metaKey) names.forEach((n) => (on ? keys.delete(n) : keys.add(n)));
+          else if (ev.shiftKey) names.forEach((n) => keys.add(n));
+          else if (!on) {
+            keys.clear();
+            names.forEach((n) => keys.add(n));
+          }
+          draw();
+          if (names.some((n) => keys.has(n))) dragKeys(ev);
+        });
+        key.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!on) {
+            keys.clear();
+            names.forEach((n) => keys.add(n));
+            draw();
+          }
+          keyMenu(key as unknown as HTMLElement);
+        });
+      }
+    });
+    const picked = [...keys].map((k) => Number(k.split('@')[1]));
+    const [lo, hi] = [Math.min(...picked), Math.max(...picked)];
+    if (keys.size > 1 && hi > lo) for (const right of [false, true]) {
+      const f = right ? hi : lo;
+      const px = x(squeeze ? squeeze.pivot + (f - squeeze.pivot) * squeeze.factor : f + shift);
+      el('path', { class: 'track-scale', d: `M${px} ${RULER}V${high}` }).addEventListener('pointerdown', (e) => dragGrip(e as PointerEvent, lo, hi, right));
+    }
+    for (const m of l.markers) {
+      const g = el('g', { class: `track-mark${marks.has(m.id) ? ' chosen' : ''}` });
+      const px = x(m.frame);
+      el('path', { d: `M${px} ${RULER - 20}l6 -6v-8h-12v8Z` }, g);
+      el('title', {}, g).textContent = `${m.name} (${m.frame})`;
+      el('text', { class: 'track-number', x: px + 9, y: 11 }, g).textContent = m.name;
+      g.addEventListener('pointerdown', (e) => {
+        const ev = e as PointerEvent;
+        ev.stopPropagation();
+        if (ev.button !== 0) return;
+        if (!ev.shiftKey && !ev.ctrlKey && !marks.has(m.id)) marks.clear();
+        marks.add(m.id);
+        let to = m.frame;
+        const gesture = app.gesture();
+        follow(ev, (p) => {
+          const f = Math.max(0, Math.round(at(p)));
+          if (f !== to && app.run('timeline.change-mark', { mark: m.id, frame: f, gesture }, true)) to = f;
+        }, (cancelled) => {
+          if (cancelled) app.run('timeline.change-mark', { mark: m.id, frame: m.frame, gesture });
+          draw();
+        });
+      });
+      g.addEventListener('dblclick', () => markForm(m.id, m.name, m.frame));
+      g.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        marks.add(m.id);
+        menu(g as unknown as HTMLElement, [
+          { label: t('mark.edit'), run: () => markForm(m.id, m.name, m.frame) },
+          { label: t('mark.copy'), run: () => app.run('timeline.copy-marks', { marks: [...marks], frame: frame() }) },
+          { label: t('mark.delete'), run: () => { if (app.run('timeline.delete-marks', { marks: [...marks] })) marks.clear(); } },
+        ]);
+      });
+    }
+    const now = x(frame());
+    el('path', { class: 'track-now', d: `M${now} 0V${high}` });
+    note.textContent = readout;
+  };
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button === 1) {
+      const from = seen;
+      const start = e.clientX;
+      return follow(e, (_, __, ev) => {
+        const by = ((start - ev.clientX) / width()) * (from[1] - from[0]);
+        const back = Math.max(-from[0], by);
+        seen = [from[0] + back, from[1] + back];
+        draw();
+      }, () => undefined);
+    }
+    if (e.button !== 0) return;
+    const r = svg.getBoundingClientRect();
+    const [x0, y0] = [e.clientX - r.left, e.clientY - r.top];
+    if (y0 < RULER) {
+      const go = (px: number) => seek(Math.round(at(px)));
+      go(x0);
+      return follow(e, go, () => undefined);
+    }
+    // A frame drawn from an empty place picks the keys in it.
+    const before = new Set(keys);
+    const box = el('rect', { class: 'track-box' });
+    const add = e.shiftKey || e.ctrlKey;
+    let used = false;
+    follow(e, (px, py) => {
+      used = true;
+      const [a, b, c, d] = [Math.min(x0, px), Math.max(x0, px), Math.min(y0, py), Math.max(y0, py)];
+      keys.clear();
+      if (add) before.forEach((k) => keys.add(k));
+      shown().forEach(({ row, layer }, i) => {
+        const y = RULER + i * ROW + ROW / 2;
+        if (!layer || y < c || y > d) return;
+        for (const k of layer.keys) if (x(k[0]) >= a && x(k[0]) <= b) {
+          const n = keyName(row, layer, k);
+          if (e.ctrlKey && before.has(n)) keys.delete(n);
+          else keys.add(n);
+        }
+      });
+      draw();
+      svg.appendChild(box);
+      for (const [k, v] of Object.entries({ x: a, y: c, width: b - a, height: d - c })) box.setAttribute(k, String(v));
+    }, (cancelled) => {
+      if (cancelled) {
+        keys.clear();
+        before.forEach((k) => keys.add(k));
+      } else if (!used && !add) keys.clear();
+      render();
+    });
+  });
+  svg.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const c = at(e.clientX - svg.getBoundingClientRect().left);
+    const k = Math.exp(e.deltaY * 0.002);
+    const lo = Math.max(0, c + (seen[0] - c) * k);
+    seen = [lo, Math.max(lo + 5, c + (seen[1] - c) * k)];
+    draw();
+  }, { passive: false });
+  svg.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const f = Math.max(0, Math.round(at(e.clientX - r.left)));
+    const where = h('span', { style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px` });
+    document.body.appendChild(where);
+    const l = line();
+    const all = [...l.rows.flatMap((q) => q.layers.flatMap((y) => y.keys.map((k) => k[0])))];
+    menu(where, [
+      { label: t('mark.add'), run: () => markForm(0, '', f) },
+      { label: t('mark.paste'), disabled: marks.size === 0, run: () => app.run('timeline.copy-marks', { marks: [...marks], frame: frame() }) },
+      { label: t('timeline.paste'), disabled: copied.length === 0, run: paste },
+      'line',
+      { label: t('timeline.setStart'), disabled: frame() > l.end, run: () => app.run('timeline.settings', { start: Math.round(frame()) }) },
+      { label: t('timeline.setEnd'), disabled: frame() < l.start, run: () => app.run('timeline.settings', { end: Math.round(frame()) }) },
+      { label: t('timeline.fitKeys'), run: () => app.run('timeline.settings', { fit: true }) },
+      'line',
+      { label: t('timeline.seeAll'), run: () => { seen = [0, l.length]; draw(); } },
+      { label: t('timeline.seeRange'), run: () => { seen = [l.start, Math.max(l.start + 5, l.end)]; draw(); } },
+      { label: t('timeline.seeKeys'), disabled: all.length === 0, run: () => { const lo = Math.min(...all); seen = [lo, Math.max(lo + 5, ...all)]; draw(); } },
+    ]);
+    where.remove();
+  });
+  svg.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    const ctrl = e.ctrlKey || e.metaKey;
+    if ((key === 'delete' || key === 'backspace') && keys.size > 0) removeKeys();
+    else if (key === 'delete' && marks.size > 0) { if (app.run('timeline.delete-marks', { marks: [...marks] })) marks.clear(); }
+    else if (ctrl && key === 'c' && keys.size > 0) copied = [...keys];
+    else if (ctrl && key === 'v' && copied.length > 0) paste();
+    else if (ctrl && key === 'a') {
+      for (const row of line().rows) for (const l of row.layers) for (const k of l.keys) keys.add(keyName(row, l, k));
+      draw();
+    } else if (key === 'escape') {
+      keys.clear();
+      marks.clear();
+      draw();
+    } else if (key === 'arrowleft' || key === 'arrowright') seek(Math.round(frame()) + (key === 'arrowleft' ? -1 : 1));
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  const removeKeys = () => { if (app.run('timeline.delete-keys', { keys: list(keys) })) keys.clear(); };
+  const paste = () => app.run('timeline.move-keys', { keys: list(copied), to: Math.round(frame()), copy: true });
+  const keyMenu = (anchor: HTMLElement) =>
+    menu(anchor, [
+      { label: t('timeline.copy'), kbd: 'Ctrl+C', run: () => { copied = [...keys]; } },
+      { label: t('timeline.paste'), kbd: 'Ctrl+V', disabled: copied.length === 0, run: paste },
+      { label: t('timeline.deleteKeys'), kbd: 'Del', run: removeKeys },
+      'line',
+      { heading: t('timeline.way') },
+      ...WAYS.map((way) => ({ label: t(`way.${way}`), run: () => app.run('timeline.key-way', { keys: list(keys), way }) })),
+    ]);
+
+  // ---- marks ------------------------------------------------------------------------------------------
+  const form = h('div', { class: 'mark-form floating', hidden: true });
+  const markForm = (id: number, name: string, f: number) => {
+    let [text, at0] = [name, f];
+    const close = () => (form.hidden = true);
+    const nameField = textField(text, (v) => (text = v), t('mark.name'));
+    setChildren(form, h('strong', null, t(id ? 'mark.edit' : 'mark.add')), nameField, numberField(at0, { min: 0, max: 108_000 }, (v) => (at0 = v)), h('div', { class: 'row row-end' }, button(t('common.cancel'), close), button(t('common.ok'), () => {
+      const given = nameField.value.trim();
+      app.run(id ? 'timeline.change-mark' : 'timeline.mark', { ...(id ? { mark: id } : {}), ...(given ? { name: given } : {}), frame: Math.round(at0) });
+      close();
+    }, { primary: true })));
+    form.hidden = false;
+    nameField.focus();
+  };
+
+  // ---- the rows on the left ----------------------------------------------------------------------------
+  const names = h('div', { class: 'track-names' });
+  const note = h('span', { class: 'muted track-note' });
+  const bar = h('div', { class: 'bench-row track-tools' });
+  const root = h('section', { class: 'bench timeline', hidden: true }, bar, h('div', { class: 'bench-body track-body' }, names, h('div', { class: 'track-scroll' }, svg)), form);
+
+  const value = (r: RowData, l: LayerData): HTMLElement | null => {
+    const p = targets.find((x) => x.of === r.of && (x.id ?? undefined) === r.id)?.properties.find((q) => q.property === l.property);
+    if (!p) return null;
+    const put = (v: number[]) => app.run('timeline.key', { ...args(r), property: l.property, frame: Math.round(frame()), a: v[0], ...(p.parts.length > 1 ? { b: v[1] } : {}), ...(p.parts.length > 2 ? { c: v[2] } : {}) });
+    if (p.unit === 'bool') return h('input', { type: 'checkbox', checked: p.value[0]! >= 0.5, 'aria-label': l.property, onchange: (e: Event) => put([(e.target as HTMLInputElement).checked ? 1 : 0]) });
+    if (p.unit === 'color') {
+      const hex = `#${p.value.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`;
+      const input = h('input', { class: 'color', type: 'color', value: hex, 'aria-label': l.property, onchange: () => put([1, 3, 5].map((i) => parseInt(input.value.slice(i, i + 2), 16) / 255)) });
+      return input;
+    }
+    return h('span', { class: 'track-values' }, p.value.map((v, i) => {
+      const e = h('input', { class: 'text-input num', type: 'number', step: 'any', value: String(Math.round(v * 100) / 100), title: p.parts[i], 'aria-label': `${l.property} ${p.parts[i]}`, onchange: () => {
+        const n = Number(e.value);
+        if (Number.isFinite(n)) put(p.value.map((w, k) => (k === i ? n : w)));
+      } });
+      return e;
+    }));
+  };
+  const step = (l: LayerData, way: -1 | 1) => {
+    const all = l.keys.map((k) => k[0]).filter((f) => (way < 0 ? f < frame() - 0.01 : f > frame() + 0.01));
+    if (all.length > 0) seek(way < 0 ? Math.max(...all) : Math.min(...all));
+  };
+  const rowMenu = (anchor: HTMLElement, r: RowData, l: LayerData | null) => {
+    const one = { ...args(r), ...(l ? { property: l.property } : {}) };
+    const found = targets.find((x) => x.of === r.of && (x.id ?? undefined) === r.id);
+    const lost = (found?.properties ?? []).filter((p) => !r.layers.some((q) => q.property === p.property));
+    const picked = [...rows];
+    const every = (command: string) => {
+      const gesture = app.gesture();
+      const own = `${nameOf(r)}${l ? `/${l.property}` : ''}`;
+      const many = picked.includes(own) ? picked : [own];
+      for (const n of many) {
+        const [place, property] = n.split('/');
+        const [of, id] = place!.split(':');
+        app.run(command, { of, ...(id ? { id: Number(id) } : {}), ...(property ? { property } : {}), gesture });
+      }
+      rows.clear();
+    };
+    menu(anchor, [
+      ...(l ? [] : lost.map((p) => ({ label: `${t('timeline.addLayer')}: ${t(`property.${p.property}` as 'property.aim')}`, run: () => app.run('timeline.add-row', { ...one, property: p.property }) }))),
+      { label: t('timeline.fitThese'), run: () => app.run('timeline.settings', { fit: true, ...args(r) }) },
+      { label: t('timeline.delete'), run: () => every('timeline.remove-row') },
+      'line',
+      { label: t('timeline.bake'), disabled: !(l ? [l] : r.layers).some((q) => q.keys.length > 1), run: () => every('timeline.bake') },
+      { label: t('timeline.whole'), disabled: !(l ? [l] : r.layers).some((q) => q.keys.some((k) => k[0] % 1 !== 0)), run: () => every('timeline.whole-frames') },
+    ]);
+  };
+
+  const render = () => {
+    root.hidden = !app.ui.timeline;
+    if (!app.ui.timeline) return stop();
+    const l = line();
+    if (!fitted) [seen, fitted] = [[0, Math.max(10, l.length)], true];
+    targets = app.engine.execute<{ targets: TargetData[] }>('timeline.list').targets;
+    for (const k of [...keys]) {
+      const [place, f] = k.split('@');
+      const there = l.rows.some((r) => r.layers.some((y) => `${nameOf(r)}/${y.property}` === place && y.keys.some((q) => Math.abs(q[0] - Number(f)) < 0.006)));
+      if (!there) keys.delete(k);
+    }
+    const f = app.state.film;
+    const busy = !!filming;
+    const addRow = iconButton('plus', t('timeline.add'), () => menu(addRow, [
+      ...targets.filter((x) => !l.rows.some((r) => r.of === x.of && (r.id ?? null) === x.id)).map((x) => ({ label: title(x), run: () => { if (app.run('timeline.add-row', args(x))) open.add(nameOf(x)); } })),
+      'line',
+      { label: t('timeline.addAll'), run: () => app.run('timeline.add-all') },
+    ]));
+    const more = iconButton('menu', t('timeline.more'), () => menu(more, [
+      { label: t('timeline.trim'), disabled: f.frames === 0, run: () => app.run('timeline.trim', { from: l.start, to: Math.min(l.end, (f.frames - 1) * (l.fps / (f.fps || 1))) }) },
+      { label: t('timeline.erase'), disabled: f.frames === 0, run: () => window.confirm(t('timeline.eraseSure')) && app.run('timeline.erase') },
+      'line',
+      { label: t('timeline.path'), icon: app.ui.cameraPath ? 'check' : undefined, run: () => app.setUi({ cameraPath: !app.ui.cameraPath }) },
+      { label: t('timeline.saveCamera'), run: () => void saveText(app, 'timeline.save-camera') },
+      { label: t('timeline.openCamera'), run: () => void app.host.openBinary(['lcamera']).then((x) => x && app.run('timeline.load-camera', { text: new TextDecoder().decode(x.bytes) })) },
+      'line',
+      { heading: t('timeline.filmAs') },
+      ...(['avi', 'apng', 'gif'] as const).map((k) => ({ label: t(`film.${k}`), icon: film === k ? ('check' as const) : undefined, run: () => { film = k; } })),
+    ]));
+    setChildren(
+      bar,
+      h('button', { class: 'btn', type: 'button', 'aria-pressed': String(f.recording), disabled: busy || playing, onclick: () => record(!f.recording) }, h('span', { class: 'record-dot' }), t(f.recording ? 'timeline.stopRecord' : 'timeline.record')),
+      h('span', { class: 'ov-gap' }),
+      iconButton('toStart', t('timeline.toStart'), () => seek(l.start), { disabled: busy }),
+      iconButton(playing ? 'pause' : 'play', t(playing ? 'timeline.pause' : 'timeline.play'), () => play(!playing), { disabled: busy || f.recording }),
+      iconButton('toEnd', t('timeline.toEnd'), () => seek(l.end), { disabled: busy }),
+      iconButton('reset', t('timeline.repeat'), () => { repeat = !repeat; render(); }, { pressed: repeat }),
+      select(SPEEDS.map((v) => ({ value: v, label: `${v < 1 ? `1/${1 / v}` : v}×` })), speed, (v) => { speed = v; }),
+      select([{ value: 'real', label: t('timeline.real') }, { value: 'step', label: t('timeline.step') }], real ? 'real' : 'step', (v) => { real = v === 'real'; }),
+      h('span', { class: 'ov-gap' }),
+      h('label', { class: 'track-field' }, t('timeline.frame'), numberField(frame(), { min: 0, max: l.length, digits: frame() % 1 ? 2 : 0 }, seek)),
+      h('label', { class: 'track-field' }, t('timeline.start'), numberField(l.start, { min: 0, max: l.end }, (start) => app.run('timeline.settings', { start }))),
+      h('label', { class: 'track-field' }, t('timeline.end'), numberField(l.end, { min: l.start, max: l.length }, (end) => app.run('timeline.settings', { end }))),
+      h('label', { class: 'track-field' }, t('timeline.length'), numberField(l.length, { min: 1, max: 108_000 }, (length) => app.run('timeline.settings', { length }))),
+      h('label', { class: 'track-field' }, 'fps', numberField(l.fps, { min: 1, max: 240 }, (fps) => app.run('timeline.settings', { fps }))),
+      h('label', { class: 'track-field', title: t('timeline.warpHint') }, t('timeline.warp'), numberField(1, { min: 0.05, max: 20, step: 0.1, digits: 2 }, (v) => v !== 1 && app.run('timeline.warp', { speed: v }))),
+      h('span', { class: 'ov-gap' }),
+      h('button', { class: 'btn', type: 'button', 'aria-pressed': String(auto), title: t('timeline.autoHint'), onclick: () => { auto = !auto; render(); } }, t('timeline.auto')),
+      iconButton('pin', t('timeline.keyAll'), () => app.run('timeline.key', { all: true, frame: Math.round(frame()) }), { disabled: l.rows.length === 0 }),
+      iconButton('camera', t('timeline.keyCamera'), () => { if (app.run('timeline.key', { of: 'camera', frame: Math.round(frame()) })) open.add('camera'); }),
+      button(t('timeline.keyPicked'), () => {
+        const gesture = app.gesture();
+        for (const n of rows) {
+          const [place, property] = n.split('/');
+          const [of, id] = place!.split(':');
+          app.run('timeline.key', { of, ...(id ? { id: Number(id) } : {}), ...(property ? { property } : {}), frame: Math.round(frame()), gesture });
+        }
+      }, { disabled: rows.size === 0 }),
+      h('span', { class: 'ov-gap' }),
+      button(t(busy ? 'timeline.stopFilm' : 'timeline.capture'), () => (filming ? (filming.stop = true) : void capture()), { icon: 'camera', disabled: f.recording || (f.frames === 0 && l.rows.length === 0) }),
+      more,
+      note,
+      h('span', { class: 'spacer' }),
+      f.frame !== null ? button(t('timeline.leave'), () => { stop(); app.run('timeline.leave'); }) : null,
+      iconButton('close', t('frame.hide'), () => { stop(); if (app.state.film.frame !== null) app.run('timeline.leave'); app.setUi({ timeline: false }); }),
+    );
+    setChildren(
+      names,
+      h('div', { class: 'track-head' }, addRow, h('span', { class: 'muted' }, f.frames > 0 ? t('timeline.recorded', { frames: f.frames, size: (f.bytes / 1e6).toFixed(1) }) : t('timeline.nothing'))),
+      shown().map(({ row, layer }) => {
+        const n = `${nameOf(row)}${layer ? `/${layer.property}` : ''}`;
+        const on = layer ? layer.on : row.on;
+        const e = h(
+          'div',
+          { class: `track-name${layer ? ' is-layer' : ''}${rows.has(n) ? ' chosen' : ''}`, onclick: (ev: MouseEvent) => { if ((ev.target as HTMLElement).closest('input, button')) return; if (!ev.shiftKey && !ev.ctrlKey) rows.clear(); if (!rows.delete(n)) rows.add(n); render(); }, oncontextmenu: (ev: Event) => { ev.preventDefault(); rowMenu(e, row, layer); } },
+          layer ? null : iconButton('caret', t('timeline.open'), () => { if (!open.delete(nameOf(row))) open.add(nameOf(row)); render(); }, { pressed: open.has(nameOf(row)) }),
+          iconButton(on ? 'eye' : 'eyeOff', t('timeline.active'), () => app.run('timeline.update-row', { ...args(row), ...(layer ? { property: layer.property } : {}), on: !on }), { pressed: on }),
+          h('span', { class: 'row-name' }, layer ? t(`property.${layer.property}` as 'property.aim') : title(row)),
+          layer ? value(row, layer) : null,
+          layer ? h('span', { class: 'track-steps' }, iconButton('toStart', t('timeline.before'), () => step(layer, -1), { size: 12 }), iconButton('plus', t('timeline.insert'), () => app.run('timeline.key', { ...args(row), property: layer.property, frame: Math.round(frame()) }), { size: 12 }), iconButton('toEnd', t('timeline.after'), () => step(layer, 1), { size: 12 })) : null,
+        );
+        return e;
+      }),
+    );
+    draw();
+  };
+
+  // With automatic keys, moving the camera or a light that has a key writes another.
+  let last = '';
+  const automatic = () => {
+    const l = line();
+    const c = app.state.view.camera;
+    const lights = app.state.garment.stage.lights.map((x) => JSON.stringify(x));
+    const now = JSON.stringify([c, lights]);
+    const before = last;
+    last = now;
+    if (!auto || playing || filming || !before || before === now || app.state.film.frame === null) return;
+    const [c0, lights0] = JSON.parse(before) as [unknown, string[]];
+    const at0 = Math.round(frame());
+    const write = (r: RowData) => {
+      for (const q of r.layers) if (q.keys.length > 0) app.engine.execute('timeline.key', { ...args(r), property: q.property, frame: at0 });
+    };
+    if (seeking !== app.state.film.shown) return void (seeking = app.state.film.shown);
+    if (JSON.stringify(c0) !== JSON.stringify(c)) l.rows.filter((r) => r.of === 'camera').forEach(write);
+    app.state.garment.stage.lights.forEach((x, i) => { if (lights0[i] !== lights[i]) l.rows.filter((r) => r.of === 'light' && r.id === x.id).forEach(write); });
+    app.state = app.engine.state();
+    last = JSON.stringify([app.state.view.camera, app.state.garment.stage.lights.map((x) => JSON.stringify(x))]);
+  };
+  let seeking = -1;
+
+  app.subscribe((change) => {
+    if (change === 'frame') {
+      if (app.ui.timeline && app.state.film.recording) note.textContent = t('timeline.recorded', { frames: app.state.film.frames, size: (app.state.film.bytes / 1e6).toFixed(1) });
+      return;
+    }
+    if (change === 'state' && app.ui.timeline) automatic();
+    render();
+  });
+  new ResizeObserver(() => app.ui.timeline && draw()).observe(svg);
+  return { root, toggle: () => app.setUi({ timeline: !app.ui.timeline, bench: null }), stop };
+}
