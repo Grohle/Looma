@@ -46,9 +46,13 @@ fn known(shape: &str) -> Option<(&'static str, f32, bool)> {
     })
 }
 
-/// A rod along some points, all in the plane.
+/// A rod along some points, all in the plane. A closed one comes back to its first point: a tube
+/// is closed by repeating it.
 fn rod(out: &mut Solid, points: &[Vec3], radius: f32, closed: bool) {
-    let path: Vec<(Vec3, Vec3, f32)> = points.iter().map(|&p| (p, Vec3::Z, radius)).collect();
+    let mut path: Vec<(Vec3, Vec3, f32)> = points.iter().map(|&p| (p, Vec3::Z, radius)).collect();
+    if let (true, Some(&first)) = (closed, path.first()) {
+        path.push(first);
+    }
     out.tube(&path, 12, closed, !closed);
 }
 
@@ -156,4 +160,34 @@ pub fn make(shape: &str, width: Option<f32>) -> Option<Made> {
         // Cubic millimetres, and milligrams in each.
         weight: (volume.abs() * 0.001 * if metal { 6.6 } else { 1.14 } * 10.0).round() / 10.0,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use cc_sim::surface::Surface;
+    use cc_sim::tape::Skin;
+
+    fn area(m: &TriMesh) -> f32 {
+        let corner = |t: &[u32; 3]| t.map(|i| m.positions[i as usize]);
+        m.triangles.iter().map(corner).map(|[a, b, c]| 0.5 * (b - a).cross(c - a).length()).sum()
+    }
+
+    #[test]
+    fn closed_rods_go_all_the_way_round() {
+        // A ring of 25 mm: a torus whose skin is 4 pi^2 R r, less what twelve sides round a rod lose.
+        let ring = make("ring", None).unwrap().mesh;
+        let (r, big) = (25.0 * 0.055, 12.5 - 25.0 * 0.055);
+        let whole = 4.0 * PI * PI * big * r * (PI / 12.0).sin() / (PI / 12.0);
+        assert!((area(&ring) / whole - 1.0).abs() < 0.005, "{} of {whole} mm2", area(&ring));
+        // Every frame has its right-hand bar, which is where its rod comes back to where it began.
+        for shape in ["square-ring", "tri-glide", "buckle"] {
+            let m = make(shape, Some(40.0)).unwrap().mesh;
+            let skin = Skin::of_body(&Surface::new(m.positions, m.triangles));
+            // The rod's middle line runs 20 - 2.2 mm from the middle; a ray down through it, above where a
+            // buckle's tongue rests, meets it.
+            let met = skin.hit(v3(17.8, 8.0, 50.0), v3(0.0, 0.0, -1.0));
+            assert!(met.is_some_and(|(_, p, _)| (p.z - 2.2).abs() < 0.2), "{shape} has no bar on its right");
+        }
+    }
 }
