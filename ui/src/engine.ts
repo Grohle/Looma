@@ -291,6 +291,8 @@ export interface AvatarData {
   visible: boolean;
   /** True when the body came from a file rather than from measurements. */
   imported: boolean;
+  /** An imported body that was given a skeleton. */
+  rigged?: boolean;
   /** What of it is not as it comes: its pose, finer measurements, skin. */
   figure?: FigureData;
 }

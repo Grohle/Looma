@@ -137,3 +137,41 @@
   font-size: var(--fs-label);
   color: var(--ink-2);
 }
+
+.size-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.size-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--fs-label);
+}
+
+.size-table th {
+  padding: var(--s1);
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.size-table th:first-child {
+  text-align: left;
+}
+
+.size-table td {
+  padding: 0 var(--s1);
+  border-top: 1px solid var(--line);
+}
+
+.size-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+}
+
+.size-table tr.worn td.num {
+  color: var(--ink-0);
+  font-weight: 600;
+}

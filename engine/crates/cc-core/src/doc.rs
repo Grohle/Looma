@@ -808,6 +808,7 @@ impl Avatar {
             == (o.body, o.height, o.bust, o.waist, o.hip, o.inseam)
             && self.figure.details == o.figure.details
             && self.custom == o.custom
+            && self.figure.rig == o.figure.rig
     }
 }
 

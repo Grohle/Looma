@@ -42,6 +42,7 @@ export interface FigureData {
   skin?: { hold: number; slide: number; color?: string };
   solid?: boolean;
   details?: Record<string, number>;
+  table?: import('./panels/size-table').SizeRow[];
 }
 
 export const ANGLES = ['bend', 'side', 'twist'] as const;
@@ -69,7 +70,8 @@ export const posing = (): Posing => ({ on: false, joint: '', names: false, xray:
 
 /** The joints, or none when the mannequin has no skeleton. */
 export function jointsOf(app: App): JointData[] {
-  if (app.state.garment.avatar.imported) return [];
+  const av = app.state.garment.avatar;
+  if (av.imported && !av.rigged) return [];
   return app.engine.execute<{ joints: JointData[] }>('avatar.joints').joints;
 }
 

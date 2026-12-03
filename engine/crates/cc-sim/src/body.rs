@@ -5,12 +5,13 @@
 //! whether the body is the built-in mannequin or one imported from a file.
 
 use crate::human;
-use crate::pose::{self, Joints, Skeleton, Stance};
+use crate::pose::{self, Joints, Rig, Skeleton, Stance};
 pub use crate::surface::Landmarks;
 use crate::surface::{scan, settle_on_floor, Surface};
 use cc_core::doc::{Avatar, Body, Placement};
 use cc_core::figure::{Pose, DETAIL_COUNT};
 use cc_core::math::{v3, Frame, Vec3};
+use std::sync::Arc;
 
 /// Distances are exact within this many cells of the surface; further away the grid only knows
 /// "far outside" or "deep inside", which is all a collision needs.
@@ -42,8 +43,11 @@ pub struct BodyModel {
 pub struct Standing {
     pub surface: Surface,
     pub landmarks: Landmarks,
-    /// Where its skeleton is; a body brought from a file has none.
+    /// Where its skeleton is; a body brought from a file has none until it is given one.
     pub joints: Option<Joints>,
+    /// The skeleton a body brought from a file was given, with how its own skin follows it; the
+    /// built-in mannequin's is `human::rig`.
+    pub own: Option<Arc<Rig>>,
 }
 
 impl Standing {
@@ -53,35 +57,59 @@ impl Standing {
         match &avatar.custom {
             Some(mesh) => {
                 let mut surface = Surface::new(mesh.positions.clone(), mesh.triangles.clone());
-                settle_on_floor(&mut surface);
+                // A body given a skeleton stands as the skeleton does, which is where it was put.
+                if avatar.figure.rig.is_none() {
+                    settle_on_floor(&mut surface);
+                }
                 // An imported body was scanned when it was brought in; should that ever fail
                 // here, proportions stand in so the garment can still be opened.
                 let landmarks =
                     scan(&surface).unwrap_or_else(|_| human::fallback_landmarks(surface.bounds().1.y));
-                Standing { surface, landmarks, joints: None }
+                match &avatar.figure.rig {
+                    Some(rig) if rig.weights.len() == surface.positions.len() => {
+                        let h = human::rig();
+                        let own = Rig {
+                            bones: h.bones.clone(),
+                            marks: h.marks.clone(),
+                            weights: rig.weights.clone(),
+                        };
+                        Standing {
+                            surface,
+                            landmarks,
+                            joints: Some(rig.joints.clone()),
+                            own: Some(Arc::new(own)),
+                        }
+                    }
+                    _ => Standing { surface, landmarks, joints: None, own: None },
+                }
             }
             None => {
                 let (surface, landmarks, joints) = human::build_whole(avatar);
-                Standing { surface, landmarks, joints: Some(joints) }
+                Standing { surface, landmarks, joints: Some(joints), own: None }
             }
         }
     }
 
+    /// The skeleton's bones and how the skin follows them.
+    pub fn rig(&self) -> &Rig {
+        self.own.as_deref().unwrap_or_else(|| human::rig())
+    }
+
     /// Its skeleton, if it has one.
     pub fn skeleton(&self) -> Option<Skeleton<'_>> {
-        self.joints.as_ref().map(|joints| Skeleton::new(human::rig(), joints))
+        self.joints.as_ref().map(|joints| Skeleton::new(self.rig(), joints))
     }
 
     /// Where its bones are in a pose, standing on the floor.
     pub fn stance(&self, pose: &Pose) -> Option<Stance> {
         let joints = self.joints.as_ref()?;
-        Some(pose::pose_body(human::rig(), joints, &self.surface, &self.landmarks, pose).stance)
+        Some(pose::pose_body(self.rig(), joints, &self.surface, &self.landmarks, pose).stance)
     }
 
     /// Where a piece placed round the body goes when its pose changes.
     pub fn carry_placement(&self, from: &Stance, to: &Stance, placement: &Placement) -> Placement {
         match &self.joints {
-            Some(joints) => pose::carry_placement(human::rig(), joints, from, to, placement),
+            Some(joints) => pose::carry_placement(self.rig(), joints, from, to, placement),
             None => *placement,
         }
     }
@@ -90,23 +118,26 @@ impl Standing {
     pub fn volume_frame(&self, key: &str, pose: &Pose) -> Frame {
         match (&self.joints, self.stance(pose)) {
             (Some(joints), Some(stance)) if !pose.is_standing() => {
-                pose::volume_frame(human::rig(), joints, &stance, key)
+                pose::volume_frame(self.rig(), joints, &stance, key)
             }
             _ => Frame::IDENTITY,
         }
     }
 
-    /// What a tape reads for each of `cc_core::figure::DETAILS`; nothing on a body without a skeleton,
-    /// which does not say where its wrists are.
+    /// What a tape reads for each of `cc_core::figure::DETAILS`: only on the built-in mannequin, whose
+    /// skin the tapes know their way on.
     pub fn tapes(&self, body: Body) -> Option<[f32; DETAIL_COUNT]> {
-        self.joints.as_ref().map(|joints| human::tapes(body, &self.surface, joints))
+        match (&self.joints, &self.own) {
+            (Some(joints), None) => Some(human::tapes(body, &self.surface, joints)),
+            _ => None,
+        }
     }
 
     /// The body in a pose, and where its landmarks are then. One without a skeleton stays as it is.
     pub fn posed(&self, pose: &Pose) -> (Surface, Landmarks) {
         match &self.joints {
             Some(joints) => {
-                let p = pose::pose_body(human::rig(), joints, &self.surface, &self.landmarks, pose);
+                let p = pose::pose_body(self.rig(), joints, &self.surface, &self.landmarks, pose);
                 (p.surface, p.landmarks)
             }
             None => (self.surface.clone(), self.landmarks),

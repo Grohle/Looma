@@ -7,9 +7,10 @@ import { h } from '../dom';
 import { ANGLES, type FigureData, jointsOf, loadFile, type MeasurementData, type PosesData, type Posing } from '../mannequin';
 import { t } from '../strings';
 import { formatLength, lengthField } from './inspector';
+import { sizeTable } from './size-table';
 
 /** Parts a person folded open stay open while the panel is drawn again. */
-const open = new Set<string>(['pose']);
+const open = new Set<string>(['pose', 'convert']);
 
 function part(key: string, title: string, content: () => (Node | null | false)[]): HTMLElement {
   const body = h('div', { class: 'fold-body' }, open.has(key) ? content() : null);
@@ -24,20 +25,50 @@ function part(key: string, title: string, content: () => (Node | null | false)[]
 }
 
 export function mannequinParts(app: App): HTMLElement {
-  const imported = app.state.garment.avatar.imported;
+  const av = app.state.garment.avatar;
+  const imported = av.imported;
+  const posable = !imported || Boolean(av.rigged);
   return h(
     'section',
     { class: 'section mannequin-parts' },
     h(
       'div',
       { class: 'section-body' },
-    imported ? h('p', { class: 'muted' }, t('pose.noSkeleton')) : part('pose', t('pose.title'), () => pose(app)),
-    imported ? null : part('joints', t('joint.title'), () => joints(app)),
-    imported ? null : part('motion', t('motion.title'), () => motion(app)),
+    posable ? null : part('convert', t('rig.title'), () => convert(app)),
+    posable ? part('pose', t('pose.title'), () => pose(app)) : null,
+    posable ? part('joints', t('joint.title'), () => joints(app)) : null,
+    posable ? part('motion', t('motion.title'), () => motion(app)) : null,
     imported ? null : part('details', t('detail.title'), () => details(app)),
+    part('table', t('table.title'), () => sizeTable(app)),
     part('skin', t('skin.title'), () => skin(app)),
     ),
   );
+}
+
+/** The built-in body whose skeleton an imported one is given. */
+let rigAs: 'female' | 'male' | null = null;
+
+function convert(app: App): (Node | null)[] {
+  const body = rigAs ?? app.state.garment.avatar.body;
+  return [
+    h('p', { class: 'muted' }, t('pose.noSkeleton')),
+    field(
+      t('rig.as'),
+      segmented(
+        [
+          { value: 'female', label: t('avatar.female') },
+          { value: 'male', label: t('avatar.male') },
+        ],
+        body,
+        (b) => {
+          rigAs = b;
+          app.setUi({});
+        },
+      ),
+    ),
+    h('div', { class: 'row' }, button(t('rig.give'), () => app.run('avatar.rig', { body }), { icon: 'joints', primary: true })),
+    h('p', { class: 'muted' }, t('rig.hint')),
+  ];
 }
 
 let handsOnly = false;

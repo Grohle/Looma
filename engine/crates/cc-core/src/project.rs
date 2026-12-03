@@ -9,7 +9,7 @@ use crate::doc::{
     Measured, Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings,
     Solver, Stage, Tack, TackEnd, Taper, Twin, Unit, Weave,
 };
-use crate::figure::{Figure, Pose};
+use crate::figure::{Figure, Pose, Rigging};
 use crate::json::Json;
 use crate::math::{v2, v3, Vec2, Vec3};
 use crate::meshio::TriMesh;
@@ -467,7 +467,12 @@ fn described(doc: &Document) -> Json {
         .with("elastics", Json::Arr(doc.elastics.iter().map(elastic_json).collect()))
         .with("tacks", Json::Arr(doc.tacks.iter().map(tack_json).collect()))
         .with("twins", Json::Arr(doc.twins.iter().map(twin_json).collect()))
-        .with("avatar", avatar_json(&doc.avatar).with("imported", doc.avatar.custom.is_some().into()))
+        .with(
+            "avatar",
+            avatar_json(&doc.avatar)
+                .with("imported", doc.avatar.custom.is_some().into())
+                .with("rigged", doc.avatar.figure.rig.is_some().into()),
+        )
         .with("simulation", sim_json(&doc.sim))
         .with("trims", doc.trims.to_json())
         .with("production", doc.production.to_json())
@@ -483,6 +488,9 @@ fn stored_json(doc: &Document) -> Json {
     let mut avatar = avatar_json(&doc.avatar);
     if let Some(mesh) = &doc.avatar.custom {
         avatar.set("mesh", mesh_json(mesh));
+        if let Some(rig) = &doc.avatar.figure.rig {
+            avatar.set("rig", rig.to_json());
+        }
     }
     json.set("avatar", avatar);
     json.set("more", doc.more.stored_json());
@@ -1261,6 +1269,19 @@ fn read_avatar(o: &Obj<'_>) -> Result<Avatar, ProjectError> {
     let body = Body::from_key(body_key).ok_or_else(|| damaged(&o.at("body"), "is not female or male"))?;
     let base = Avatar::preset(body);
     let girth = |key: &str, default: f32| o.num_or(key, limits::GIRTH.0, limits::GIRTH.1, default);
+    let custom = match o.json.get("mesh") {
+        None | Some(Json::Null) => None,
+        Some(m) => Some(read_mesh(m, &o.at("mesh"))?),
+    };
+    let mut figure = match o.json.get("figure") {
+        None | Some(Json::Null) => Figure::default(),
+        Some(f) => Figure::read(f, &o.at("figure"))?,
+    };
+    figure.rig = match (o.json.get("rig"), &custom) {
+        (None, _) => None,
+        (Some(r), Some(mesh)) => Some(Arc::new(Rigging::read(r, &o.at("rig"), mesh.positions.len())?)),
+        (Some(_), None) => return Err(damaged(&o.at("rig"), "is a skeleton for a body that is not there")),
+    };
     Ok(Avatar {
         body,
         height: o.num_or("height", limits::HEIGHT.0, limits::HEIGHT.1, base.height)?,
@@ -1269,14 +1290,8 @@ fn read_avatar(o: &Obj<'_>) -> Result<Avatar, ProjectError> {
         hip: girth("hip", base.hip)?,
         inseam: o.num_or("inseam", 400.0, 1200.0, base.inseam)?,
         visible: o.flag_or("visible", true)?,
-        custom: match o.json.get("mesh") {
-            None | Some(Json::Null) => None,
-            Some(m) => Some(read_mesh(m, &o.at("mesh"))?),
-        },
-        figure: match o.json.get("figure") {
-            None | Some(Json::Null) => Figure::default(),
-            Some(f) => Figure::read(f, &o.at("figure"))?,
-        },
+        custom,
+        figure,
     })
 }
 

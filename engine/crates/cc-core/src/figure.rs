@@ -5,6 +5,7 @@
 //! it, so a mannequin without a pose is all zeros. The angles of a right joint mean the mirror image
 //! of those of the left one: two arms held alike have the same numbers.
 
+use crate::doc::{limits, Body};
 use crate::json::Json;
 use crate::math::{v3, Vec3};
 use crate::project::{clean_name, color_from_hex, color_to_hex, damaged, Obj, ProjectError};
@@ -265,9 +266,24 @@ pub const DETAILS: &[Detail] = &[
     form("crotch", "Crotch volume", "Volumen de la entrepierna"),
     form("hands", "Size of the hands", "Tamaño de las manos"),
     form("head", "Size of the head", "Tamaño de la cabeza"),
+    length("front-waist", "Centre front neck to waist", "Talle delantero", 200.0, 620.0),
+    length("neck-wrist", "Centre front neck to wrist", "Del centro del cuello a la muñeca", 450.0, 1100.0),
+    length("neck-apex", "Neck to bust point", "Del cuello al ápice del pecho", 120.0, 480.0),
 ];
 
-pub const DETAIL_COUNT: usize = 24;
+pub const DETAIL_COUNT: usize = 27;
+
+/// Measurements that move the body by the same means: asking for one gives up what was asked of the
+/// others, which it would otherwise pull against.
+pub fn rivals(k: usize) -> &'static [usize] {
+    match DETAILS[k].key {
+        "back-waist" => &[24],
+        "front-waist" => &[13],
+        "arm-upper" | "arm-lower" => &[25],
+        "neck-wrist" => &[6, 7],
+        _ => &[],
+    }
+}
 
 pub const DETAIL_KEYS: &[&str] = &{
     let mut keys = [""; DETAIL_COUNT];
@@ -383,6 +399,306 @@ impl Default for Skin {
     }
 }
 
+/// A bust cup: its name, and how much larger the bust is than the band under it, in millimetres.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Cup {
+    pub name: String,
+    pub ease: f32,
+}
+
+pub const CUP_EASE: (f32, f32) = (0.0, 600.0);
+pub const MAX_CUPS: usize = 30;
+
+/// The cups of European bra sizes: from AA, whose bust is 10 to 12 cm larger than the band, in steps
+/// of 2 cm; each is told by the middle of its step.
+pub fn european_cups() -> Vec<Cup> {
+    ["AA", "A", "B", "C", "D", "E", "F", "G", "H"]
+        .iter()
+        .enumerate()
+        .map(|(k, name)| Cup { name: name.to_string(), ease: 110.0 + 20.0 * k as f32 })
+        .collect()
+}
+
+/// What the overall width of the body is given by.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Width {
+    /// The bust girth.
+    #[default]
+    Bust,
+    /// The girth under the bust, with the bust as a cup above it.
+    UnderBust,
+    /// The body's weight: its girths grow or shrink together.
+    Weight,
+}
+
+impl Width {
+    pub const KEYS: &'static [&'static str] = &["bust", "under-bust", "weight"];
+
+    pub fn key(self) -> &'static str {
+        Self::KEYS[self as usize]
+    }
+
+    pub fn from_key(key: &str) -> Option<Width> {
+        [Width::Bust, Width::UnderBust, Width::Weight].into_iter().find(|w| w.key() == key)
+    }
+}
+
+/// What the overall height of the body is given by.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Stature {
+    /// From the floor to the top of the head.
+    #[default]
+    Total,
+    /// From the floor to the side of the neck, where the shoulder starts: heads differ from one
+    /// person to another, so this says more of the body a garment hangs from.
+    Neck,
+    /// From the floor to the crotch.
+    Inseam,
+}
+
+impl Stature {
+    pub const KEYS: &'static [&'static str] = &["total", "neck", "inseam"];
+
+    pub fn key(self) -> &'static str {
+        Self::KEYS[self as usize]
+    }
+
+    pub fn from_key(key: &str) -> Option<Stature> {
+        [Stature::Total, Stature::Neck, Stature::Inseam].into_iter().find(|s| s.key() == key)
+    }
+}
+
+/// How the mannequin is sized: what its width and its height are given by, whether its detailed
+/// measurements follow when those change, and the cups its bust can be chosen from.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Sizing {
+    pub width: Width,
+    pub stature: Stature,
+    /// The detailed measurements asked for grow and shrink with the overall ones.
+    pub linked: bool,
+    pub cups: Vec<Cup>,
+}
+
+impl Default for Sizing {
+    fn default() -> Self {
+        Sizing { width: Width::Bust, stature: Stature::Total, linked: false, cups: european_cups() }
+    }
+}
+
+impl Sizing {
+    /// The cup nearest to a difference between bust and under bust, and how far from it that is.
+    pub fn cup_of(&self, ease: f32) -> Option<(&Cup, f32)> {
+        self.cups.iter().map(|c| (c, ease - c.ease)).min_by(|a, b| a.1.abs().total_cmp(&b.1.abs()))
+    }
+
+    /// Only what is not as it comes.
+    pub fn to_json(&self) -> Json {
+        let base = Sizing::default();
+        let mut o = Json::obj();
+        if self.width != base.width {
+            o.set("width", Json::str(self.width.key()));
+        }
+        if self.stature != base.stature {
+            o.set("stature", Json::str(self.stature.key()));
+        }
+        if self.linked {
+            o.set("linked", true.into());
+        }
+        if self.cups != base.cups {
+            let cup = |c: &Cup| Json::obj().with("name", Json::str(&c.name)).with("ease", c.ease.into());
+            o.set("cups", Json::Arr(self.cups.iter().map(cup).collect()));
+        }
+        o
+    }
+
+    pub fn read(json: &Json, path: &str) -> Result<Sizing, ProjectError> {
+        let o = Obj::new(json, path)?;
+        let base = Sizing::default();
+        let word = |key: &str| -> Result<Option<&str>, ProjectError> {
+            match o.json.get(key) {
+                None => Ok(None),
+                Some(v) => v.as_str().map(Some).ok_or_else(|| damaged(&o.at(key), "is not a word")),
+            }
+        };
+        let width = match word("width")? {
+            None => base.width,
+            Some(w) => Width::from_key(w)
+                .ok_or_else(|| damaged(&o.at("width"), "is not bust, under-bust or weight"))?,
+        };
+        let stature = match word("stature")? {
+            None => base.stature,
+            Some(w) => Stature::from_key(w)
+                .ok_or_else(|| damaged(&o.at("stature"), "is not total, neck or inseam"))?,
+        };
+        let cups = match o.json.get("cups") {
+            None => base.cups,
+            Some(_) => {
+                let mut cups: Vec<Cup> = Vec::new();
+                for (i, c) in o.list("cups", MAX_CUPS)?.iter().enumerate() {
+                    let c = Obj::new(c, format!("{path}.cups[{i}]"))?;
+                    let name = c.text("name")?;
+                    if cups.iter().any(|x| x.name == name) {
+                        return Err(damaged(&c.at("name"), "names two cups"));
+                    }
+                    let ease = match c.json.get("ease").and_then(Json::as_f32) {
+                        Some(v) if (CUP_EASE.0..=CUP_EASE.1).contains(&v) => v,
+                        _ => {
+                            return Err(damaged(
+                                &c.at("ease"),
+                                &format!("is not between {} and {}", CUP_EASE.0, CUP_EASE.1),
+                            ))
+                        }
+                    };
+                    cups.push(Cup { name, ease });
+                }
+                cups
+            }
+        };
+        Ok(Sizing { width, stature, linked: o.flag_or("linked", false)?, cups })
+    }
+}
+
+/// The skeleton given to a body brought from a file: where the built-in mannequin's bones and marks are
+/// in it, and which of them each point of its skin follows. Its skin is kept as the skeleton stands by
+/// itself; the pose it was brought in with is the mannequin's pose.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Rigging {
+    pub joints: Vec<Vec3>,
+    /// Per point of the skin, bones and their parts, which add up to 255.
+    pub weights: Vec<Vec<(u8, u8)>>,
+}
+
+/// The bones of the built-in skeleton, and its bones and marks together.
+pub const RIG_BONES: usize = 68;
+pub const RIG_POINTS: usize = 73;
+
+impl Rigging {
+    /// Its compact binary form, in base64.
+    pub fn to_json(&self) -> Json {
+        let mut b: Vec<u8> = Vec::new();
+        b.extend((self.joints.len() as u32).to_le_bytes());
+        for p in &self.joints {
+            for c in [p.x, p.y, p.z] {
+                b.extend(c.to_le_bytes());
+            }
+        }
+        b.extend((self.weights.len() as u32).to_le_bytes());
+        for w in &self.weights {
+            b.push(w.len() as u8);
+            for &(bone, part) in w {
+                b.extend([bone, part]);
+            }
+        }
+        Json::str(crate::base64::encode(&b))
+    }
+
+    /// Reads it back, for a skin of `points` points.
+    pub fn read(json: &Json, path: &str, points: usize) -> Result<Rigging, ProjectError> {
+        let bad = |why: &str| damaged(path, why);
+        let bytes = json
+            .as_str()
+            .and_then(|t| crate::base64::decode(t).ok())
+            .ok_or_else(|| bad("is not a skeleton"))?;
+        let mut at = 0usize;
+        let mut take = |n: usize| -> Result<&[u8], ProjectError> {
+            let slice = bytes.get(at..at + n).ok_or_else(|| bad("is cut short"))?;
+            at += n;
+            Ok(slice)
+        };
+        let u32_of = |s: &[u8]| u32::from_le_bytes([s[0], s[1], s[2], s[3]]) as usize;
+        if u32_of(take(4)?) != RIG_POINTS {
+            return Err(bad("is not the built-in mannequin's skeleton"));
+        }
+        let mut joints = Vec::with_capacity(RIG_POINTS);
+        for _ in 0..RIG_POINTS {
+            let s = take(12)?;
+            let c = |k: usize| f32::from_le_bytes([s[k], s[k + 1], s[k + 2], s[k + 3]]);
+            let p = v3(c(0), c(4), c(8));
+            if ![p.x, p.y, p.z].iter().all(|v| v.is_finite() && v.abs() < 10_000.0) {
+                return Err(bad("puts a bone out of the room"));
+            }
+            joints.push(p);
+        }
+        if u32_of(take(4)?) != points {
+            return Err(bad("is not for this body's skin"));
+        }
+        let mut weights = Vec::with_capacity(points);
+        for _ in 0..points {
+            let n = take(1)?[0] as usize;
+            if n == 0 || n > 8 {
+                return Err(bad("ties a point of the skin to no bone"));
+            }
+            let parts: Vec<(u8, u8)> = take(n * 2)?.chunks(2).map(|c| (c[0], c[1])).collect();
+            let whole: u32 = parts.iter().map(|p| p.1 as u32).sum();
+            if whole != 255 || parts.iter().any(|p| p.0 as usize >= RIG_BONES) {
+                return Err(bad("ties a point of the skin to bones that are not there"));
+            }
+            weights.push(parts);
+        }
+        if at != bytes.len() {
+            return Err(bad("has more than a skeleton"));
+        }
+        Ok(Rigging { joints, weights })
+    }
+}
+
+/// A size of a table of sizes: the mannequin's measurements under a label.
+#[derive(Clone, Debug, PartialEq)]
+pub struct SizeRow {
+    pub label: String,
+    pub body: Body,
+    pub height: f32,
+    pub bust: f32,
+    pub waist: f32,
+    pub hip: f32,
+    pub inseam: f32,
+    pub details: Details,
+}
+
+pub const MAX_ROWS: usize = 80;
+pub const INSEAM: (f32, f32) = (400.0, 1200.0);
+
+impl SizeRow {
+    pub fn to_json(&self) -> Json {
+        let mut o = Json::obj()
+            .with("label", Json::str(&self.label))
+            .with("body", Json::str(self.body.key()))
+            .with("height", self.height.into())
+            .with("bust", self.bust.into())
+            .with("waist", self.waist.into())
+            .with("hip", self.hip.into())
+            .with("inseam", self.inseam.into());
+        if self.details != [None; DETAIL_COUNT] {
+            o.set("details", details_json(&self.details));
+        }
+        o
+    }
+
+    pub fn read(json: &Json, path: &str) -> Result<SizeRow, ProjectError> {
+        let o = Obj::new(json, path)?;
+        let body = o.req("body")?.as_str().and_then(Body::from_key);
+        let number = |key: &str, (lo, hi): (f32, f32)| -> Result<f32, ProjectError> {
+            match o.req(key)?.as_f32() {
+                Some(v) if v >= lo && v <= hi => Ok(v),
+                _ => Err(damaged(&o.at(key), &format!("is not between {lo} and {hi}"))),
+            }
+        };
+        Ok(SizeRow {
+            label: o.text("label")?,
+            body: body.ok_or_else(|| damaged(&o.at("body"), "is not female or male"))?,
+            height: number("height", limits::HEIGHT)?,
+            bust: number("bust", limits::GIRTH)?,
+            waist: number("waist", limits::GIRTH)?,
+            hip: number("hip", limits::GIRTH)?,
+            inseam: number("inseam", INSEAM)?,
+            details: match o.json.get("details") {
+                Some(d) => read_details(d, &o.at("details"))?,
+                None => [None; DETAIL_COUNT],
+            },
+        })
+    }
+}
+
 /// Everything about the mannequin that is not its main measurements.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Figure {
@@ -393,6 +709,12 @@ pub struct Figure {
     pub solid: bool,
     pub poses: Vec<SavedPose>,
     pub motion: Option<Motion>,
+    pub sizing: Sizing,
+    /// Sizes kept with the garment, to put the mannequin in one or another.
+    pub table: Vec<SizeRow>,
+    /// The skeleton of a body brought from a file, once it has been given one. It is stored with the
+    /// body's mesh, not with the rest of the figure.
+    pub rig: Option<std::sync::Arc<Rigging>>,
 }
 
 impl Default for Figure {
@@ -404,6 +726,9 @@ impl Default for Figure {
             solid: true,
             poses: Vec::new(),
             motion: None,
+            sizing: Sizing::default(),
+            table: Vec::new(),
+            rig: None,
         }
     }
 }
@@ -437,6 +762,12 @@ impl Figure {
         }
         if let Some(motion) = &self.motion {
             o.set("motion", motion.to_json());
+        }
+        if self.sizing != base.sizing {
+            o.set("sizing", self.sizing.to_json());
+        }
+        if !self.table.is_empty() {
+            o.set("table", Json::Arr(self.table.iter().map(SizeRow::to_json).collect()));
         }
         o
     }
@@ -488,6 +819,24 @@ impl Figure {
                 Some(m) => Some(Motion::read(m, &o.at("motion"))?),
                 None => None,
             },
+            sizing: match o.json.get("sizing") {
+                Some(z) => Sizing::read(z, &o.at("sizing"))?,
+                None => base.sizing,
+            },
+            table: {
+                let mut rows: Vec<SizeRow> = Vec::new();
+                if o.json.get("table").is_some() {
+                    for (i, r) in o.list("table", MAX_ROWS)?.iter().enumerate() {
+                        let row = SizeRow::read(r, &format!("{path}.table[{i}]"))?;
+                        if rows.iter().any(|x| x.label.eq_ignore_ascii_case(&row.label)) {
+                            return Err(damaged(&format!("{path}.table[{i}].label"), "names two sizes"));
+                        }
+                        rows.push(row);
+                    }
+                }
+                rows
+            },
+            rig: None,
         })
     }
 
@@ -531,6 +880,16 @@ mod tests {
             assert!(joint.limits.iter().all(|(lo, hi)| *lo <= 0.0 && *hi >= 0.0));
         }
         assert_eq!((0..JOINT_COUNT).filter(|&j| is_finger(j)).count(), 10);
+        for (k, d) in DETAILS.iter().enumerate() {
+            assert!(rivals(k).iter().all(|&r| r != k && rivals(r).contains(&k)), "{}", d.key);
+        }
+        let cups = european_cups();
+        assert_eq!(
+            (cups[0].name.as_str(), cups[0].ease, cups[3].name.as_str(), cups[3].ease),
+            ("AA", 110.0, "C", 170.0)
+        );
+        let sizing = Sizing::default();
+        assert_eq!(sizing.cup_of(176.0).map(|(c, off)| (c.name.as_str(), off)), Some(("C", 6.0)));
     }
 
     #[test]
@@ -562,6 +921,23 @@ mod tests {
             beats: vec![Beat { pose: figure.pose.clone(), seconds: 0.5 }],
             loops: true,
         });
+        figure.details[24] = Some(400.0);
+        figure.sizing = Sizing {
+            width: Width::UnderBust,
+            stature: Stature::Neck,
+            linked: true,
+            cups: vec![Cup { name: "Mine".into(), ease: 145.0 }],
+        };
+        figure.table.push(SizeRow {
+            label: "M".into(),
+            body: Body::Male,
+            height: 1760.0,
+            bust: 960.0,
+            waist: 820.0,
+            hip: 980.0,
+            inseam: 810.0,
+            details: figure.details,
+        });
         let text = figure.to_json().to_compact();
         assert_eq!(Figure::read(&Json::parse(&text).unwrap(), "f").unwrap(), figure);
         for (bad, place) in [
@@ -575,6 +951,26 @@ mod tests {
             (r#"{"poses":[{"name":"a","pose":{}},{"name":"a","pose":{}}]}"#, "f.poses[1].name"),
             (r#"{"motion":{"name":"a","beats":[]}}"#, "f.motion.beats"),
             (r#"{"motion":{"name":"a","beats":[{"pose":{},"seconds":0}]}}"#, "f.motion.beats[0].seconds"),
+            (r#"{"sizing":{"width":"girth"}}"#, "f.sizing.width"),
+            (r#"{"sizing":{"stature":3}}"#, "f.sizing.stature"),
+            (
+                r#"{"sizing":{"cups":[{"name":"A","ease":130},{"name":"A","ease":150}]}}"#,
+                "f.sizing.cups[1].name",
+            ),
+            (r#"{"sizing":{"cups":[{"name":"A","ease":-5}]}}"#, "f.sizing.cups[0].ease"),
+            (r#"{"details":{"neck-apex":20}}"#, "f.details.neck-apex"),
+            (
+                r#"{"table":[{"label":"S","body":"female","height":1600,"bust":80,"waist":700,"hip":900,"inseam":700}]}"#,
+                "f.table[0].bust",
+            ),
+            (
+                r#"{"table":[{"label":"S","body":"cat","height":1600,"bust":800,"waist":700,"hip":900,"inseam":700}]}"#,
+                "f.table[0].body",
+            ),
+            (
+                r#"{"table":[{"label":"S","body":"female","height":1600,"bust":800,"waist":700,"hip":900,"inseam":700},{"label":"s","body":"female","height":1600,"bust":800,"waist":700,"hip":900,"inseam":700}]}"#,
+                "f.table[1].label",
+            ),
         ] {
             let e = Figure::read(&Json::parse(bad).unwrap(), "f").unwrap_err().to_string();
             assert!(e.contains(place), "{bad}: {e}");

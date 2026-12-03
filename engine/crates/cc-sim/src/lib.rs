@@ -13,5 +13,6 @@ pub mod mesh;
 pub mod objects;
 pub mod pose;
 pub mod repackshot;
+pub mod rigging;
 pub mod surface;
 pub mod tape;

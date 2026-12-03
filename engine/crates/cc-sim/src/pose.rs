@@ -13,12 +13,14 @@ use cc_core::math::{v3, Frame, Vec3};
 use rt_cloth::fmath;
 
 /// A bone of the skeleton: its name, and the one that carries it.
+#[derive(Clone, Debug)]
 pub struct Bone {
     pub name: String,
     pub parent: Option<usize>,
 }
 
 /// What the skeleton of every built-in mannequin has alike.
+#[derive(Clone, Debug)]
 pub struct Rig {
     /// Each after the one that carries it.
     pub bones: Vec<Bone>,

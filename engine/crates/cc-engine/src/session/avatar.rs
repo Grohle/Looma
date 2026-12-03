@@ -9,15 +9,17 @@ use crate::command::{Args, CommandError, CommandResult};
 use crate::poses;
 use cc_core::doc::{limits, Avatar, Body, Document};
 use cc_core::figure::{
-    detail_index, details_json, joint_index, read_details, Beat, Figure, Motion, Pose, Skin, BEAT, DETAILS,
-    DETAIL_COUNT, FRICTION, JOINTS, JOINT_COUNT, MAX_BEATS, PLACE,
+    detail_index, details_json, joint_index, read_details, Beat, Figure, Motion, Pose, Sizing, Skin, BEAT,
+    DETAILS, DETAIL_COUNT, FRICTION, JOINTS, JOINT_COUNT, MAX_BEATS, PLACE,
 };
 use cc_core::json::Json;
 use cc_core::math::{v3, Vec3};
+use cc_core::meshio::TriMesh;
 use cc_core::project;
 use cc_sim::body::{BodyGrid, Landmarks, Standing};
 use cc_sim::pose::{reach, Reach};
 use cc_sim::surface::Surface;
+use std::sync::Arc;
 
 pub const RANGES: &[&str] = &["part", "body"];
 pub const PLACES: &[&str] = &["center", "ground"];
@@ -104,7 +106,7 @@ fn refused(message: &str) -> CommandError {
 }
 
 fn no_joints() -> CommandError {
-    refused("this mannequin was imported from a file and has no skeleton, so it cannot be posed; go back to the built-in one (avatar.builtin) to pose it")
+    refused("this mannequin was imported from a file and has no skeleton, so it cannot be posed; give it one (avatar.rig) or go back to the built-in one (avatar.builtin) to pose it")
 }
 
 fn joint_of(a: &Args<'_>) -> Result<usize, CommandError> {
@@ -164,6 +166,9 @@ impl Session {
         let sewn = self.moving.sewn;
         self.moving.stands(pose);
         self.moving.sewn = sewn;
+    /// Whether the mannequin has joints: the built-in one, or one from a file that was given a skeleton.
+    pub(super) fn has_skeleton(&self) -> bool {
+        self.doc.avatar.custom.is_none() || self.doc.avatar.figure.rig.is_some()
     }
 
     pub(super) fn hangs(&self) -> bool {
@@ -377,7 +382,7 @@ impl Session {
             | "avatar.flip-pose"
             | "avatar.reset-joints"
             | "avatar.load-pose" => {
-                if self.doc.avatar.custom.is_some() {
+                if !self.has_skeleton() {
                     return Some(Err(no_joints()));
                 }
                 let before = self.doc.avatar.figure.pose.clone();
@@ -399,7 +404,8 @@ impl Session {
             "avatar.add-beat" => self.add_beat(a),
             "avatar.remove-beat" => self.remove_beat(a),
             "avatar.load-motion" => self.load_motion(a),
-            _ => return None,
+            "avatar.rig" => self.rig_body(a),
+            _ => return self.edit_sizing(id, a),
         };
         Some(result)
     }
@@ -570,6 +576,33 @@ impl Session {
         Ok(Json::obj())
     }
 
+    /// Gives a body brought from a file the built-in skeleton, standing as it came.
+    fn rig_body(&mut self, a: &Args<'_>) -> CommandResult {
+        let Some(mesh) = self.doc.avatar.custom.clone() else {
+            return Err(refused(
+                "the built-in mannequin has its skeleton already; this is for a body brought from a file",
+            ));
+        };
+        if self.doc.avatar.figure.rig.is_some() {
+            return Err(refused("this body has been given a skeleton already"));
+        }
+        let body = match a.choice("body")? {
+            Some(key) => Body::from_key(key).ok_or_else(|| CommandError::bad("female or male"))?,
+            None => self.doc.avatar.body,
+        };
+        let skin = Surface::new(mesh.positions.clone(), mesh.triangles.clone());
+        let rigged = cc_sim::rigging::rig(&skin, body)
+            .map_err(|e| refused(&format!("no skeleton fits this body: {e}")))?;
+        let av = &mut self.doc.avatar;
+        av.body = body;
+        av.custom = Some(Arc::new(TriMesh { positions: rigged.rest, triangles: skin.triangles }));
+        av.figure.rig = Some(Arc::new(rigged.rigging));
+        av.figure.pose = rigged.pose.clone();
+        // It stands as it came at once: nothing moved.
+        self.moving.stands(rigged.pose);
+        self.pose_json()
+    }
+
     // ---- measurements ------------------------------------------------------------------------
 
     fn no_measures(&self) -> Result<(), CommandError> {
@@ -588,14 +621,17 @@ impl Session {
             .and_then(detail_index)
             .ok_or_else(|| CommandError::bad("unknown measurement"))?;
         let d = &DETAILS[k];
-        self.doc.avatar.figure.details[k] = a.number("value", d.limits.0, d.limits.1)?;
+        let value = a.number("value", d.limits.0, d.limits.1)?;
+        self.ask_detail(k, value);
         self.ensure_shape();
         Ok(Json::obj().with("measurements", self.measurements_json()))
     }
 
     fn reset_size(&mut self) -> CommandResult {
         let av = &self.doc.avatar;
-        let figure = Figure { details: [None; DETAIL_COUNT], ..av.figure.clone() };
+        // The cups are a list one sets up, not a size: they stay.
+        let sizing = Sizing { cups: av.figure.sizing.cups.clone(), ..Sizing::default() };
+        let figure = Figure { details: [None; DETAIL_COUNT], sizing, rig: None, ..av.figure.clone() };
         self.doc.avatar = Avatar { visible: av.visible, figure, ..Avatar::preset(av.body) };
         Ok(Json::obj().with("avatar", project::avatar_json(&self.doc.avatar)))
     }
@@ -613,6 +649,11 @@ impl Session {
             None => [None; DETAIL_COUNT],
         };
         let av = &self.doc.avatar;
+        // A file from before sizing was kept in it leaves the mannequin's as it is.
+        let sizing = match json.get("sizing") {
+            Some(z) => Sizing::read(z, "size.sizing").map_err(|e| refused(&e.to_string()))?,
+            None => av.figure.sizing.clone(),
+        };
         self.doc.avatar = Avatar {
             body,
             height: number("height", limits::HEIGHT)?,
@@ -622,7 +663,7 @@ impl Session {
             inseam: number("inseam", (400.0, 1200.0))?,
             visible: av.visible,
             custom: None,
-            figure: Figure { details, ..av.figure.clone() },
+            figure: Figure { details, sizing, rig: None, ..av.figure.clone() },
         };
         Ok(Json::obj().with("avatar", project::avatar_json(&self.doc.avatar)))
     }
@@ -668,7 +709,10 @@ impl Session {
             }
             list.push(o);
         }
-        Json::obj().with("editable", editable.into()).with("list", Json::Arr(list))
+        Json::obj()
+            .with("editable", editable.into())
+            .with("list", Json::Arr(list))
+            .with("sizing", self.sizing_json())
     }
 
     // ---- skin --------------------------------------------------------------------------------
@@ -700,7 +744,7 @@ impl Session {
     // ---- movements ---------------------------------------------------------------------------
 
     fn choose_motion(&mut self, a: &Args<'_>) -> CommandResult {
-        if self.doc.avatar.custom.is_some() {
+        if !self.has_skeleton() {
             return Err(no_joints());
         }
         let motion = match a.choice("motion")? {
@@ -713,7 +757,7 @@ impl Session {
     }
 
     fn add_beat(&mut self, a: &Args<'_>) -> CommandResult {
-        if self.doc.avatar.custom.is_some() {
+        if !self.has_skeleton() {
             return Err(no_joints());
         }
         let seconds = a.number("seconds", BEAT.0, BEAT.1)?.unwrap_or(1.0);
@@ -748,7 +792,7 @@ impl Session {
     }
 
     fn load_motion(&mut self, a: &Args<'_>) -> CommandResult {
-        if self.doc.avatar.custom.is_some() {
+        if !self.has_skeleton() {
             return Err(no_joints());
         }
         let json = read_file(a.text("text")?.unwrap_or(""), MOTION_FILE)?;
@@ -766,7 +810,7 @@ impl Session {
     pub(super) fn session_avatar(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         (id == "avatar.play").then(|| {
             let on = a.flag("on")?.unwrap_or(true);
-            if on && self.doc.avatar.custom.is_some() {
+            if on && !self.has_skeleton() {
                 return Err(no_joints());
             }
             if on && self.doc.avatar.figure.motion.is_none() {
@@ -811,14 +855,15 @@ impl Session {
                     .with("waist", av.waist.into())
                     .with("hip", av.hip.into())
                     .with("inseam", av.inseam.into())
-                    .with("details", details_json(&av.figure.details));
+                    .with("details", details_json(&av.figure.details))
+                    .with("sizing", av.figure.sizing.to_json());
                 self.no_measures().and_then(|()| file_of(SIZE_FILE, "lsize", size))
             }
             "avatar.save-motion" => match &self.doc.avatar.figure.motion {
                 Some(motion) => file_of(MOTION_FILE, "lmotion", motion.to_json()),
                 None => Err(refused("there is no movement to save")),
             },
-            _ => return None,
+            _ => return self.query_table(id),
         };
         Some(result)
     }
@@ -878,5 +923,9 @@ impl Session {
     }
 }
 
+pub mod sizing;
+#[cfg(test)]
+mod sizing_tests;
+pub mod table;
 #[cfg(test)]
 mod tests;

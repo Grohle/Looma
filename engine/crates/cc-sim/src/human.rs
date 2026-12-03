@@ -184,6 +184,9 @@ const BEHIND: [&str; DETAIL_COUNT] = [
     "bulge",
     "",
     "",
+    "napetowaist-dist",
+    "",
+    "breast-height",
 ];
 
 /// The skin's points and the skeleton's, mixed alike.
@@ -267,6 +270,9 @@ fn shape(body: Body, mix: Mix, height: f32) -> (Surface, Joints) {
     for (name, amount) in BEHIND.iter().zip(mix.more) {
         s.add_signed(name, amount);
     }
+    // From the neck to the wrist is the arm's whole length: both of its parts at once.
+    s.add_signed("upperarm-length", mix.more[NECK_WRIST]);
+    s.add_signed("lowerarm-length", mix.more[NECK_WRIST]);
     for side in ["hand.L", "hand.R"] {
         s.scale_from(side, 1.0 + mix.more[HAND] + 0.25 * mix.more[HANDS]);
     }
@@ -292,6 +298,10 @@ fn shape(body: Body, mix: Mix, height: f32) -> (Surface, Joints) {
 const HAND: usize = 8;
 const HANDS: usize = 22;
 const HEAD: usize = 23;
+/// And of the lengths that move the body as a shape does.
+const BREAST_HEIGHT: usize = 16;
+const NECK_WRIST: usize = 25;
+const NECK_APEX: usize = 26;
 
 /// A body, its landmarks and its skeleton.
 type Built = (Surface, Landmarks, Joints);
@@ -305,6 +315,8 @@ struct Spots {
     shoulder: [usize; 2],
     /// Down the middle of the back, from the nape to the waist.
     back: Vec<usize>,
+    /// Down the middle of the front, from the hollow at the base of the neck to the waist.
+    front: Vec<usize>,
     /// At the side of the waist, of the hip and of the neck.
     waist: usize,
     hip: usize,
@@ -346,10 +358,20 @@ fn spots(body: Body) -> &'static Spots {
             })
             .collect();
         back.sort_by(|&a, &b| surface.positions[b].y.total_cmp(&surface.positions[a].y));
+        // The collarbones start at the hollow of the neck.
+        let notch = joint("clavicle.L").y;
+        let mut front: Vec<usize> = (0..surface.positions.len())
+            .filter(|&i| {
+                let p = surface.positions[i];
+                p.x.abs() < 0.8 && p.z > joint("spine03").z && p.y <= notch && p.y >= l.waist_y
+            })
+            .collect();
+        front.sort_by(|&a, &b| surface.positions[b].y.total_cmp(&surface.positions[a].y));
         Spots {
             apex,
             shoulder,
             back,
+            front,
             waist: level(l.waist_y, l.waist.x + 8.0),
             hip: level(l.hip_y, l.hip.x + 8.0),
             neck: level(l.neck_y, l.shoulder.x * 0.6),
@@ -414,6 +436,12 @@ pub fn tapes(body: Body, surface: &Surface, joints: &Joints) -> [f32; DETAIL_COU
             "calf" => most(between("lowerleg01.L", "lowerleg02.L", &[0.3, 0.5, 0.7, 0.9])),
             "ankle" => least(between("lowerleg02.L", "foot.L", &[0.5, 0.65, 0.8, 0.92])),
             "back-waist" => spots.back.windows(2).map(|w| skin(w[0]).distance(skin(w[1]))).sum(),
+            "front-waist" => spots.front.windows(2).map(|w| skin(w[0]).distance(skin(w[1]))).sum(),
+            "neck-wrist" => {
+                let notch = spots.front.first().map_or(shoulder, |&i| skin(i));
+                notch.distance(shoulder) + shoulder.distance(elbow) + elbow.distance(wrist)
+            }
+            "neck-apex" => skin(spots.neck).distance(apex[0]),
             "waist-hip" => skin(spots.waist).y - skin(spots.hip).y,
             "neck-height" => skin(spots.neck).y,
             _ => 0.0,
@@ -525,6 +553,10 @@ fn refine(avatar: &Avatar, (built, mut mix): (Built, Mix)) -> Built {
     if asked[HAND].is_some() {
         mix.more[HANDS] = 0.0;
     }
+    // A length from the neck to the bust point puts the breasts where it says.
+    if asked[NECK_APEX].is_some() {
+        mix.more[BREAST_HEIGHT] = 0.0;
+    }
     let lengths: Vec<usize> =
         (0..DETAIL_COUNT).filter(|&k| DETAILS[k].length && asked[k].is_some()).collect();
     let main = [avatar.bust, avatar.waist, avatar.hip, avatar.inseam];
@@ -543,6 +575,7 @@ fn refine(avatar: &Avatar, (built, mut mix): (Built, Mix)) -> Built {
         0..=2 => 2.0f32,
         3 => 1.2,
         _ if lengths[k - 4] == HAND => 0.45,
+        _ if lengths[k - 4] == NECK_APEX => 1.2,
         _ => 1.8,
     };
     let measure = |mix: &Mix| -> Option<(Built, Vec<f32>)> {
@@ -578,6 +611,8 @@ fn refine(avatar: &Avatar, (built, mut mix): (Built, Mix)) -> Built {
             // brings the shoulders of a body of the same height down.
             let first = match k.checked_sub(4).map(|k| DETAILS[lengths[k]].key) {
                 Some("neck-height") => -30.0,
+                // Breasts set higher are nearer the neck.
+                Some("neck-apex") => -35.0,
                 Some("hand") => now[k],
                 _ => wanted[k] * 0.14,
             };

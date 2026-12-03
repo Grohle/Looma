@@ -495,7 +495,7 @@ export function roomOverlay(app: App, view: View3d): HTMLElement[] {
         if (!visible && !app.state.garment.avatar.visible) app.run('avatar.set', { visible: true });
         app.run('view.show', { mannequin: !visible });
       }, { pressed: visible, size: 20 }),
-      iconButton('joints', t('joint.show'), () => app.setUi({ posing: { ...app.ui.posing, on: !app.ui.posing.on } }), { pressed: app.ui.posing.on, disabled: app.state.garment.avatar.imported, size: 20 }),
+      iconButton('joints', t('joint.show'), () => app.setUi({ posing: { ...app.ui.posing, on: !app.ui.posing.on } }), { pressed: app.ui.posing.on, disabled: app.state.garment.avatar.imported && !app.state.garment.avatar.rigged, size: 20 }),
       iconButton('body', t('avatar.title'), () => app.select(null), { size: 20 }),
       h('span', { class: 'ov-gap' }),
       cardButton(app, 'view', 'layers', t('card.view')),

@@ -1139,6 +1139,7 @@ impl Session {
                     ));
                 }
                 let av = &mut self.doc.avatar;
+                let was = (av.height, av.bust + av.waist + av.hip);
                 let set = |name: &str, lo: f32, hi: f32, slot: &mut f32| -> Result<(), CommandError> {
                     if let Some(v) = a.number(name, lo, hi)? {
                         *slot = v;
@@ -1153,6 +1154,8 @@ impl Session {
                 if let Some(v) = a.flag("visible")? {
                     av.visible = v;
                 }
+                let is = (av.height / was.0, (av.bust + av.waist + av.hip) / was.1);
+                self.details_follow(is.0, is.1);
                 ok()
             }
             "avatar.preset" => {
@@ -1168,6 +1171,7 @@ impl Session {
                 let av = &mut self.doc.avatar;
                 av.figure = av.figure.for_another_size();
                 av.custom = None;
+                av.figure.rig = None;
                 av.body = Body::from_key(&size.body).unwrap_or(av.body);
                 let mut given = Vec::new();
                 for (name, value, slot) in [
@@ -1198,6 +1202,7 @@ impl Session {
                 .map_err(CommandError::refused)?;
                 let av = &mut self.doc.avatar;
                 av.custom = Some(Arc::new(mesh));
+                av.figure.rig = None;
                 // Its measurements are what the tape reads on it.
                 av.height = l.height.clamp(limits::HEIGHT.0, limits::HEIGHT.1);
                 av.bust = l.bust_girth.clamp(limits::GIRTH.0, limits::GIRTH.1);
@@ -1208,6 +1213,7 @@ impl Session {
             }
             "avatar.builtin" => {
                 self.doc.avatar.custom = None;
+                self.doc.avatar.figure.rig = None;
                 ok()
             }
             "prop.add" => {

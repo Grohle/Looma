@@ -2,6 +2,7 @@
 
 import { simulationFiles, tableSection } from './files';
 import { mannequinParts } from './mannequin';
+import { overallSize } from './sizing';
 import { type App, points } from '../app';
 import { button, field, numberField, section, segmented, select, slider, textField, toggle, iconButton } from '../controls';
 import { h, setChildren } from '../dom';
@@ -105,7 +106,6 @@ function doctorSection(app: App): HTMLElement {
 /** Choosing the mannequin: by the size of a sizing standard, by measurements, or from a file. */
 function mannequin(app: App): HTMLElement {
   const av = app.state.garment.avatar;
-  const girth = { min: 300, max: 2000 };
   const measure = (key: string, label: string, value: number, range: { min: number; max: number }) =>
     field(
       label,
@@ -163,11 +163,7 @@ function mannequin(app: App): HTMLElement {
         ),
     av.imported ? null : sizes,
     av.imported ? null : about,
-    measure('height', t('avatar.height'), av.height, { min: 1200, max: 2200 }),
-    measure('bust', t('avatar.bust'), av.bust, girth),
-    measure('waist', t('avatar.waist'), av.waist, girth),
-    measure('hip', t('avatar.hip'), av.hip, girth),
-    measure('inseam', t('avatar.inseam'), av.inseam, { min: 400, max: 1200 }),
+    ...overallSize(app, measure),
     h('div', { class: 'row' }, button(t('left.importMannequin'), () => void app.importModel('mannequin'), { icon: 'open' })),
     h('p', { class: 'muted' }, t('avatar.importHint')),
   );
