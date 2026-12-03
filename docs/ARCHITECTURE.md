@@ -127,6 +127,13 @@ stand; `session/avatar.rs` takes it there. While a garment hangs, the body moves
 frame, its grid is made again, coarser, and `Cloth::carry` takes each point of the cloth where the
 skin it faces went.
 
+A body brought from a file can be given the same skeleton (`rigging`): the built-in mannequin is made
+to its measurements and stood as it stands, each point of the file's skin takes the bones of the
+nearest points of the mannequin's that face the same way, and the skin is taken back to how the
+skeleton stands by itself; the stance it came in becomes its pose. Hair and shoes (`accessories`) are
+shells over chosen points of the skin, chosen on the body standing by itself and made over the posed
+one, so they follow it; they are drawn and exported as objects of the room.
+
 `body` turns the mesh into a grid of signed distances: exact within a band
 of the surface, with the sign decided by three axis-aligned parity scans
 voting. The cloth collides with that grid, so what is drawn is exactly what

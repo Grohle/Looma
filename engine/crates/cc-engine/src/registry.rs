@@ -1822,7 +1822,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     command!("avatar.hair", Edit, ["Mannequin's hair", "Pelo del maniquí"],
         ["Gives the mannequin hair of a simple shape over its head, or takes it away. It goes with the head and is drawn and exported with the mannequin.", "Da al maniquí pelo de forma sencilla sobre la cabeza, o se lo quita. Va con la cabeza y se dibuja y exporta con el maniquí."],
         [opt("style", ParamKind::Choice(crate::session::avatar::HAIRS), "none, short, bob or bun.", "none, short, bob o bun."), opt("color", ParamKind::Color, "Its colour, as #a1b2c3.", "Su color, como #a1b2c3.")],
-        ["avatar.style-configurator", "avatar.style-configurator.color"]),
+        []),
     command!("avatar.shoes", Edit, ["Mannequin's shoes", "Zapatos del maniquí"],
         ["Gives the mannequin shoes made round its feet, low or up the calf, with a heel of some height, or takes them away.", "Da al maniquí zapatos hechos alrededor de los pies, bajos o hasta la pantorrilla, con un tacón de cierta altura, o se los quita."],
         [opt("style", ParamKind::Choice(crate::session::avatar::SHOES), "none, low or boots.", "none, low o boots."), opt("heel", ParamKind::Length, "How high the heel is, 0 to 150 mm.", "Altura del tacón, de 0 a 150 mm."), opt("color", ParamKind::Color, "Their colour, as #a1b2c3.", "Su color, como #a1b2c3.")], []),
