@@ -8,6 +8,7 @@ pub mod cloth;
 pub mod contact;
 pub mod delaunay;
 pub mod fasten;
+pub mod flatten;
 pub mod human;
 pub mod maps;
 pub mod mesh;

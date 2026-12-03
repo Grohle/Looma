@@ -4,9 +4,11 @@
 
 pub mod artwork;
 pub mod base64;
+pub mod design;
 pub mod doc;
 pub mod figure;
 pub mod gather;
+pub mod fit;
 pub mod geom;
 pub mod grade;
 pub mod image;

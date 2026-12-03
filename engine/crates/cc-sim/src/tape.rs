@@ -129,7 +129,8 @@ impl Skin {
         }
     }
 
-    fn spot(&self, t: usize, p: Vec3) -> Spot {
+    /// A place of the surface as a spot of one of its triangles.
+    pub fn spot(&self, t: usize, p: Vec3) -> Spot {
         let [a, b, c] = self.corners(t);
         let n = (b - a).cross(c - a);
         let all = n.length_sq().max(1e-12);

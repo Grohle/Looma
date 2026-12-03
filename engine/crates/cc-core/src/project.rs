@@ -141,7 +141,7 @@ pub fn inner_json(l: &Inner) -> Json {
         .with("guide", l.guide.into())
 }
 
-fn points_json(list: &[Point]) -> Json {
+pub(crate) fn points_json(list: &[Point]) -> Json {
     let point = |pt: &Point| {
         let mut o = Json::obj().with("id", pt.id.into()).with("p", vec2_json(pt.p));
         if !pt.curve.is_empty() {
@@ -478,6 +478,7 @@ fn described(doc: &Document) -> Json {
         .with("production", doc.production.to_json())
         .with("more", doc.more.to_json())
         .with("artwork", doc.artwork.to_json(false))
+        .with("design", doc.design.to_json(false))
 }
 
 /// The document as it is stored: like `document_json`, with the shapes of props and of an
@@ -498,6 +499,7 @@ fn stored_json(doc: &Document) -> Json {
     if doc.stage != crate::stage::Stage::default() {
         json.set("stage", doc.stage.to_json(true));
     }
+    json.set("design", doc.design.to_json(true));
     json
 }
 
@@ -1018,6 +1020,16 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         None => Default::default(),
     };
 
+    let avatar = match g.json.get("avatar") {
+        Some(a) => read_avatar(&Obj::new(a, "garment.avatar")?)?,
+        None => Avatar::preset(Body::Female),
+    };
+    let imported = avatar.custom.as_ref().map_or(0, |m| m.triangles.len() as u32);
+    let design = match g.json.get("design") {
+        Some(d) => crate::design::Design::read(d, &patterns, imported, &mut ids)?,
+        None => Default::default(),
+    };
+
     ids.sort_unstable();
     if ids.windows(2).any(|w| w[0] == w[1]) {
         return Err(damaged("garment", "uses the same identifier twice"));
@@ -1028,10 +1040,6 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         _ => highest.checked_add(1).ok_or_else(|| damaged("garment", "has run out of identifiers"))?,
     };
 
-    let avatar = match g.json.get("avatar") {
-        Some(a) => read_avatar(&Obj::new(a, "garment.avatar")?)?,
-        None => Avatar::preset(Body::Female),
-    };
     let sim = match g.json.get("simulation") {
         Some(s) => read_sim(&Obj::new(s, "garment.simulation")?)?,
         None => SimSettings::default(),
@@ -1052,6 +1060,7 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         more,
         artwork,
         stage: Default::default(),
+        design,
         avatar,
         sim,
         next_id,
@@ -1166,7 +1175,7 @@ pub(crate) fn read_fabric(o: &Obj<'_>, images: &[Id]) -> Result<Fabric, ProjectE
 }
 
 /// The points of an outline, or of a line inside a piece.
-fn read_points(o: &Obj<'_>) -> Result<Vec<Point>, ProjectError> {
+pub(crate) fn read_points(o: &Obj<'_>) -> Result<Vec<Point>, ProjectError> {
     let mut points = Vec::new();
     for (i, p) in o.list("points", limits::MAX_POINTS)?.iter().enumerate() {
         let po = Obj::new(p, format!("{}.points[{i}]", o.path))?;

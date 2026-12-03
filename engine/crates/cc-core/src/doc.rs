@@ -35,6 +35,8 @@ pub struct Document {
     /// Pictures, graphics and how the designs of the fabrics lie. See `artwork`.
     pub artwork: crate::artwork::Artwork,
     pub stage: crate::stage::Stage,
+    /// What is drawn in three dimensions, how pieces start there, and drafts.
+    pub design: crate::design::Design,
     pub avatar: Avatar,
     pub sim: SimSettings,
     /// The next identifier `new_id` hands out.
@@ -911,6 +913,7 @@ impl Document {
             more: Default::default(),
             artwork: Default::default(),
             stage: Default::default(),
+            design: Default::default(),
             avatar: Avatar::preset(Body::Female),
             sim: SimSettings::default(),
             next_id: 1,
@@ -1002,7 +1005,12 @@ impl Document {
         self.trims.copy_piece(original, p.id, &renamed, &mut fresh);
         self.artwork.copy_piece(original, p.id, &mut fresh);
         let now = |old: Id| renamed.iter().find(|(o, _)| *o == old).map_or(old, |(_, n)| *n);
-        p.inner.iter_mut().for_each(|l| l.id = self.new_id());
+        let mut names = renamed.clone();
+        for l in &mut p.inner {
+            let new = self.new_id();
+            names.push((std::mem::replace(&mut l.id, new), new));
+        }
+        self.design.copied(original, p.id, &names);
         for n in &mut p.cutting.notches {
             (n.id, n.point) = (self.new_id(), now(n.point));
         }
@@ -1089,6 +1097,8 @@ impl Document {
             *next - 1
         });
         self.production.hand_over(from, to, edges, there);
+        let lines = self.pattern(to).map_or(Default::default(), |p| p.inner.iter().map(|l| l.id).collect());
+        self.design.hand_over(from, to, edges, &lines);
     }
 
     pub fn edge_length(&self, edge: EdgeRef) -> Option<f32> {
@@ -1127,6 +1137,8 @@ impl Document {
         self.trims.settle(&self.patterns, &self.fabrics);
         self.settle_wares();
         self.artwork.settle(&self.patterns, &self.fabrics);
+        let imported = self.avatar.custom.as_ref().map_or(0, |m| m.triangles.len() as u32);
+        self.design.settle(&self.patterns, imported);
     }
 }
 

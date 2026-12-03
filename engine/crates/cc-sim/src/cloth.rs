@@ -451,8 +451,9 @@ impl Cloth {
                 cloth.damping.resize(first as usize + mesh.points.len(), own);
             }
             let added = doc.artwork.piece(pattern.id).collision;
+            let start = doc.start(pattern);
             for &p in &mesh.points {
-                cloth.pos.push(pattern.placement.apply(p) * 0.001);
+                cloth.pos.push(start.at(p) * 0.001);
                 cloth.flat.push(p);
                 cloth.held.friction.push(fabric.friction.clamp(0.0, 1.0));
                 cloth.held.over.push(pattern.layer.max(0) as f32 * LAYER_GAP * 0.001);
@@ -842,6 +843,18 @@ impl Cloth {
         self.repackshot = None;
         self.held.sewing = self.seam_gap().1 > SEWN_GAP;
         true
+    }
+
+    /// Holds points of the mesh at places of the room (millimetres), as pins do; asked again, elsewhere.
+    pub fn hold(&mut self, points: &[(u32, Vec3)]) {
+        for &(i, to) in points {
+            self.inv_mass[i as usize] = 0.0;
+            match self.held.pins.iter_mut().find(|p| p.0 == i) {
+                Some(pin) => pin.1 = to * 0.001,
+                None => self.held.pins.push((i, to * 0.001)),
+            }
+        }
+        self.repackshot = None;
     }
 
     /// Draws the cloth between two neighbouring points to a share of its length.
