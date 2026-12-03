@@ -31,7 +31,7 @@
 }
 
 /* A lower view: the tools take a second column, and the card moves over to leave it room. */
-@container view (max-height: 640px) {
+@container view (max-height: 790px) {
   .help-card {
     left: calc(2 * var(--control-lg) + var(--s5) + var(--s4));
     max-width: min(360px, calc(100% - 2 * var(--control-lg) - var(--s5) - var(--s5)));

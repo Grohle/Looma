@@ -74,7 +74,7 @@ async function main() {
       await sleep(80);
     };
     const tool = (name) => press('.panel-left .trim-tools .chip', name);
-    const count = async () => Number(await run("return document.querySelectorAll('.tab .count')[3].textContent"));
+    const count = async () => Number(await run("return [...document.querySelectorAll('.tab')].find((x) => x.querySelector('.tab-name').textContent === 'Trims').querySelector('.count').textContent"));
     const list = () => run("return [...document.querySelectorAll('.panel-left .list-row')].map((e) => e.textContent)");
     const inspector = () => run("const e = document.querySelector('.panel-right .panel-body'); if (!e) throw new Error(location.href + ' ' + document.readyState + ' ' + document.body.innerText.slice(0, 300)); return e.innerText");
     const value = (label) => run(`const f = [...document.querySelectorAll('.panel-right .field')].find((e) => e.querySelector('.field-label').textContent === ${JSON.stringify(label)}); return f?.querySelector('input, select')?.value ?? f?.querySelector('[aria-checked]')?.getAttribute('aria-checked');`);
