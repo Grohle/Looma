@@ -288,3 +288,139 @@
   align-items: center;
   gap: var(--s1);
 }
+
+/* The colour window: the colour field and its numbers beside the palettes, one above the other when narrow. */
+.window.color-window {
+  container-type: inline-size;
+  width: min(860px, 100%);
+}
+
+.color-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  min-height: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+@container (min-width: 640px) {
+  .color-body {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+}
+
+.color-browser,
+.color-sets,
+.color-palette,
+.color-library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.color-area,
+.color-hue {
+  width: 100%;
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.color-area {
+  aspect-ratio: 3 / 2;
+}
+
+.color-hue {
+  height: 14px;
+}
+
+.color-before,
+.color-now {
+  flex: 1 1 0;
+  height: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.color-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--s1) var(--s2);
+}
+
+.color-numbers .field {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.color-numbers .field:first-child {
+  grid-column: 1 / -1;
+}
+
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  max-height: 220px;
+  padding: var(--s1);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.color-swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0;
+  color: var(--ink-1);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: var(--fs-label);
+  cursor: pointer;
+}
+
+.color-swatch.view-list,
+.color-swatch.view-detail {
+  flex: 1 1 100%;
+}
+
+.color-swatch.is-on {
+  border-color: var(--ink-0);
+  color: var(--ink-0);
+}
+
+.color-chip {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.color-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.color-code {
+  font-family: var(--mono);
+  color: var(--ink-2);
+}
+
+.color-size {
+  width: 80px;
+}
+
+.is-sampling,
+.is-sampling * {
+  cursor: crosshair !important;
+}
+
+.color-size {
+  accent-color: var(--ink-0);
+}

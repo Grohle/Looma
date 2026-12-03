@@ -6,6 +6,7 @@
 //! and the interface gets it as data (`fabric.drawing`) with the sheets it names (`sheet`), so the table,
 //! the fitting room and the pictures show the same.
 
+mod colors;
 mod export;
 mod files;
 mod graphics;
@@ -30,6 +31,7 @@ use cc_core::math::{v2, Vec2};
 use cc_core::project::{color_from_hex, color_to_hex};
 use cc_core::trims::Face;
 
+pub use colors::MODES as COLOR_MODES;
 pub use files::PARTS;
 pub use graphics::ORDERS;
 pub use looks::SIDES;
@@ -58,7 +60,8 @@ impl Session {
             .or_else(|| self.edit_shelf(id, a))
             .or_else(|| self.edit_on_pieces(id, a))
             .or_else(|| self.edit_graphics(id, a))
-            .or_else(|| self.edit_uv(id, a));
+            .or_else(|| self.edit_uv(id, a))
+            .or_else(|| self.edit_colors(id, a));
         // Whatever changed how a fabric's design repeats, a picture or a print, the roll repeats with it;
         // a repeat typed for the roll stays until then.
         if matches!(out, Some(Ok(_))) {
@@ -98,6 +101,7 @@ impl Session {
                 return self
                     .query_shelf(id, a)
                     .or_else(|| self.query_roll(id, a))
+                    .or_else(|| self.query_colors(id, a))
                     .or_else(|| self.query_graphics(id, a))
                     .or_else(|| self.query_uv(id, a))
             }

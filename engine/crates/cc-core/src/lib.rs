@@ -24,6 +24,7 @@ pub mod project;
 pub mod recording;
 pub mod region;
 pub mod stage;
+pub mod swatches;
 pub mod trims;
 pub mod ware;
 

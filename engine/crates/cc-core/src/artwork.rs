@@ -189,6 +189,8 @@ pub struct Artwork {
     /// The part of the table that is the first sheet, by its lower left and upper right corners; none is
     /// the box round all the pieces.
     pub uv_area: Option<[Vec2; 2]>,
+    /// The custom palette and the palettes of the library.
+    pub colors: crate::swatches::Colors,
 }
 
 impl OnPiece {
@@ -520,6 +522,7 @@ impl Artwork {
         });
         list("uv", uv.collect());
         list("uvArea", self.uv_area.iter().flatten().map(|p| vec2_json(*p)).collect());
+        self.colors.write(&mut out);
         out
     }
 
@@ -706,6 +709,7 @@ impl Artwork {
             }
             self.uv_area = Some([lo, hi]);
         }
+        self.colors = crate::swatches::Colors::read(&root)?;
         Ok(())
     }
 }

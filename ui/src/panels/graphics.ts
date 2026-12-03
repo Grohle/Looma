@@ -110,7 +110,7 @@ function graphic(app: App, g: GraphicData): HTMLElement[] {
       t('art.graphic'),
       h('p', { class: 'muted' }, t('point.of', { name: patternName(app, g.pattern) })),
       field(t('trims.style'), h('span', { class: 'map-field' }, h('span', { class: 'readout' }, styleOf(app, g.style)?.name ?? ''), iconButton('chevron', t('art.editStyle'), () => app.setUi({ selection: { kind: 'graphicStyle', id: g.style } })))),
-      field(t('face.title'), segmented(words('face', ['front', 'back', 'both'] as const), g.face, (face) => set({ face }))),
+      field(t('face.title'), segmented(words('artFace', ['front', 'back', 'both'] as const), g.face, (face) => set({ face }))),
       field(t('art.tile'), select(words('tile', ['none', 'row', 'column', 'all'] as const), g.tile, (tile) => set({ tile }))),
       field(t('art.over'), toggle(g.over, (over_seams) => set({ over_seams }), t('art.over')), t('art.overHint')),
     ),
@@ -227,7 +227,7 @@ function print(app: App, p: PrintData): HTMLElement[] {
         const added = x && addPicture(app, x);
         if (added) set({ image: added.image });
       })))),
-      field(t('face.title'), segmented(words('face', ['front', 'back', 'both'] as const), p.face, (face) => set({ face }))),
+      field(t('face.title'), segmented(words('artFace', ['front', 'back', 'both'] as const), p.face, (face) => set({ face }))),
       field(t('prints.repeat'), select(words('repeat', ['block', 'half-drop', 'brick', 'diamond', 'stripe'] as const), p.repeat, (repeat) => set({ repeat }))),
       ...(['space_x', 'space_y', 'shift_x', 'shift_y'] as const).map((key, k) => field(t(`prints.${key}`), lengthField(app, (k < 2 ? p.space : p.shift)[k % 2]!, { min: k < 2 ? 0 : -5000, max: 5000 }, (v) => set({ [key]: v })))),
     ),

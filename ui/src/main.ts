@@ -57,6 +57,7 @@ import { artGizmo, artGrab } from './art-tools';
 import { chosenGraphics, copyGraphics } from './artwork';
 import { copyFabric, pasteFabric } from './panels/fabrics';
 import { type DesignLayer, designLayer } from './design3d';
+import { installColorWindow } from './panels/colors';
 import { View2d } from './view2d';
 import { numberHelp } from './controls';
 import { restoreDesk, startingGarment } from './desk';
@@ -87,6 +88,7 @@ async function boot(): Promise<void> {
   await host.detect();
   const engine = await Engine.load(new URL('./engine/looma.wasm', document.baseURI).href);
   const app = new App(engine, host);
+  installColorWindow(app);
   engine.execute('session.preferences', { theme: app.ui.theme });
   restorePreferences(app);
   const startLayout = await restoreDesk(app);
