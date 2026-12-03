@@ -143,7 +143,12 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     return e;
   };
   /** What is drawn in each row: an object, or one of its layers. */
-  const shown = (): { row: RowData; layer: LayerData | null }[] => line().rows.flatMap((row) => [{ row, layer: null }, ...(open.has(nameOf(row)) ? row.layers.map((layer) => ({ row, layer })) : [])]);
+  const shown = (): { row: RowData; layer: LayerData | null }[] => line().rows.flatMap((row) => [{ row, layer: null }, ...(open.has(nameOf(row)) ? row.layers.filter((layer) => keyedNow(row, layer)).map((layer) => ({ row, layer })) : [])]);
+  /** A layer whose property cannot be keyed now (a dome's distance while it is not finite) waits hidden. */
+  const keyedNow = (row: RowData, layer: LayerData) => {
+    const found = targets.find((x) => x.of === row.of && (x.id ?? undefined) === row.id);
+    return !found || found.properties.some((p) => p.property === layer.property);
+  };
 
   const follow = (e: PointerEvent, move: (px: number, py: number, ev: PointerEvent) => void, end: (cancelled: boolean) => void) => {
     e.preventDefault();
@@ -420,6 +425,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
       { label: t('timeline.setStart'), disabled: frame() > l.end, run: () => app.run('timeline.settings', { start: Math.round(frame()) }) },
       { label: t('timeline.setEnd'), disabled: frame() < l.start, run: () => app.run('timeline.settings', { end: Math.round(frame()) }) },
       { label: t('timeline.fitKeys'), run: () => app.run('timeline.settings', { fit: true }) },
+      { label: t('timeline.fitChosen'), disabled: chosenFrames().length === 0, run: () => { const f = chosenFrames(); app.run('timeline.settings', { start: Math.floor(Math.min(...f)), end: Math.ceil(Math.max(...f)) }); } },
       'line',
       { label: t('timeline.seeAll'), run: () => { seen = [0, l.length]; draw(); } },
       { label: t('timeline.seeRange'), run: () => { seen = [l.start, Math.max(l.start + 5, l.end)]; draw(); } },
@@ -446,6 +452,9 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     e.preventDefault();
     e.stopPropagation();
   });
+  /** The frames of the keys of the rows chosen: a whole object, or some of its layers. */
+  const chosenFrames = (): number[] =>
+    line().rows.flatMap((r) => r.layers.filter((l) => rows.has(nameOf(r)) || rows.has(`${nameOf(r)}/${l.property}`)).flatMap((l) => l.keys.map((k) => k[0])));
   const removeKeys = () => { if (app.run('timeline.delete-keys', { keys: list(keys) })) keys.clear(); };
   const paste = () => app.run('timeline.move-keys', { keys: list(copied), to: Math.round(frame()), copy: true });
   const keyMenu = (anchor: HTMLElement) =>

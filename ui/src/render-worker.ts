@@ -17,7 +17,8 @@ export type ToWorker =
   | { type: 'file'; rgba: Uint8ClampedArray; width: number; height: number; jpg: boolean }
   | { type: 'video'; kind: string; width: number; height: number; fps: number }
   | { type: 'frame'; rgba: Uint8ClampedArray }
-  | { type: 'videoEnd' };
+  | { type: 'videoEnd' }
+  | { type: 'text' };
 
 export interface FromWorker {
   id: number;
@@ -63,6 +64,8 @@ async function answer(m: ToWorker): Promise<unknown> {
       return e.videoPush(m.rgba);
     case 'videoEnd':
       return e.videoEnd();
+    case 'text':
+      return e.execute<{ text: string }>('project.save').text;
   }
 }
 

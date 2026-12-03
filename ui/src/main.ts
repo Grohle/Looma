@@ -35,6 +35,7 @@ import { offerRecovery, openPreferences, restorePreferences } from './panels/pre
 import { type RoomOverlay, roomOverlayLayer } from './panels/room';
 import { renderUi } from './panels/render';
 import { openReview } from './panels/review';
+import { openSizeReview } from './panels/size-review';
 import { roomCard } from './panels/seeing';
 import { type StageRoom, stageRoom } from './panels/stage-room';
 import { timelinePanel } from './panels/timeline';
@@ -462,6 +463,7 @@ async function boot(): Promise<void> {
       { title: t('picture.open'), about: t('picture.about'), group: t('palette.file'), run: () => openPictures(app) },
       { title: t('timeline.title'), about: '', group: t('palette.view'), run: timeline.toggle },
       { title: t('review.open'), about: '', group: t('palette.view'), run: () => openReview(app) },
+      { title: t('sizeReview.open'), about: '', group: t('palette.view'), run: () => openSizeReview(app) },
       { title: t('prefs.open'), about: '', group: '', run: () => openPreferences(app, functions, autosave) },
       { title: t('prefs.shortcuts'), about: t('prefs.shortcutsHint'), group: t('prefs.title'), run: () => openPreferences(app, functions, autosave, 'shortcuts') },
       { title: t('files.dwg'), about: '', group: t('palette.file'), run: () => void app.exportAs('dwg') },

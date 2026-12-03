@@ -440,3 +440,89 @@ fn damaged_stages_are_refused_with_their_place() {
         assert!(e.contains(place), "{e}");
     }
 }
+
+#[test]
+fn a_finite_dome_is_met_at_its_distance_and_on_the_floor() {
+    let mut b = Bench::new();
+    b.run("avatar.set", r#"{"visible":true}"#);
+    let dome = b.0.lighting().iter().find(|l| l.kind == cc_core::stage::LightKind::Dome).unwrap().id;
+    let key = b.0.lighting().iter().find(|l| l.kind != cc_core::stage::LightKind::Dome).unwrap().id;
+    b.run("light.update", &format!(r#"{{"light":{key},"on":false}}"#));
+    let far = lit(&mut b, 8);
+    b.run(
+        "light.update",
+        &format!(r#"{{"light":{dome},"finite":true,"reach":2500,"projection":6000,"blend":0.4}}"#),
+    );
+    let l = b.doc().stage.lights.iter().find(|l| l.id == dome).unwrap();
+    assert_eq!((l.finite, l.reach, l.projection, l.blend), (true, 2500.0, 6000.0, 0.4));
+    // Seen from high above, the room's sides are read from the dome's lower half: another light.
+    let near = lit(&mut b, 8);
+    assert!((near - far).abs() > 2.0, "{far} {near}");
+    let keyed = |b: &mut Bench| {
+        let all = b.run("timeline.list", "{}");
+        let me = all
+            .get("targets")
+            .and_then(Json::as_array)
+            .unwrap()
+            .iter()
+            .find(|t| t.get("id").and_then(Json::as_f32) == Some(dome as f32))
+            .cloned()
+            .unwrap();
+        me.get("properties")
+            .and_then(Json::as_array)
+            .unwrap()
+            .iter()
+            .filter_map(|p| p.get("property").and_then(Json::as_str).map(str::to_string))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(keyed(&mut b), ["on", "strength", "turn", "reach", "projection", "blend"]);
+    b.run("timeline.key", &format!(r#"{{"of":"light","id":{dome},"property":"reach","frame":0,"a":4000}}"#));
+    b.run("light.update", &format!(r#"{{"light":{dome},"finite":false}}"#));
+    // Not finite, its distance cannot be keyed, but the keys it had are kept.
+    assert_eq!(keyed(&mut b), ["on", "strength", "turn"]);
+    assert!(b
+        .doc()
+        .stage
+        .timeline
+        .rows
+        .iter()
+        .any(|r| r.layers.iter().any(|l| l.property == "reach" && l.keys.len() == 1)));
+    for (args, why) in [
+        (format!(r#"{{"light":{key},"finite":true}}"#), "only a dome"),
+        (format!(r#"{{"light":{dome},"blend":2}}"#), "blend"),
+        (format!(r#"{{"light":{dome},"reach":10}}"#), "reach"),
+    ] {
+        let m = b.fails("light.update", &args);
+        assert!(m.contains(why), "{m}");
+    }
+}
+
+#[test]
+fn the_sizes_to_review_are_those_of_the_grading() {
+    let mut b = Bench::new();
+    assert_eq!(b.run("review.sizes", "{}").get("sizes").and_then(Json::as_array).map(<[Json]>::len), Some(0));
+    let (piece, _) = b.piece(300.0, 400.0);
+    b.run(
+        "size-group.add",
+        &format!(r#"{{"name":"Tops","sizes":"S, M, L","base":"M","patterns":[{piece}]}}"#),
+    );
+    let sizes = b.run("review.sizes", "{}");
+    let list = sizes.get("sizes").and_then(Json::as_array).unwrap();
+    let names: Vec<&str> = list.iter().map(|s| text(s, "name")).collect();
+    assert_eq!(names, ["S", "M", "L"]);
+    assert_eq!(
+        list.iter().map(|s| s.get("base") == Some(&Json::Bool(true))).collect::<Vec<_>>(),
+        [false, true, false]
+    );
+    // What each one says is what makes the garment in it.
+    let small = list[0].get("wear").unwrap().to_compact();
+    b.run("grade.wear", &small);
+    let s = b.doc().production.groups[0].sizes[0].id;
+    assert_eq!(b.doc().production.worn, [s]);
+    // Pairs of sizes, when there are any, are what is reviewed.
+    b.run("size-pair.add", &format!(r#"{{"sizes":[{s}]}}"#));
+    let pairs = b.run("review.sizes", "{}");
+    let list = pairs.get("sizes").and_then(Json::as_array).unwrap();
+    assert_eq!((list.len(), text(&list[0], "name")), (1, "S"));
+    assert!(text(&list[0], "key").starts_with("pair:"));
+}

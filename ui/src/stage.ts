@@ -29,6 +29,10 @@ export interface LightData {
   picture?: boolean;
   profile?: boolean;
   lumens?: number;
+  finite?: boolean;
+  reach?: number;
+  projection?: number;
+  blend?: number;
 }
 
 export interface StudioData {

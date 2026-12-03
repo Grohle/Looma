@@ -187,6 +187,15 @@ pub struct Dome {
     /// Running sums of how likely each row, and each place of a row, is.
     rows: Vec<f32>,
     cells: Vec<f32>,
+    finite: Option<Finite>,
+}
+
+/// A dome that is not infinitely far (see `Light::finite`): millimetres.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Finite {
+    pub reach: f32,
+    pub projection: f32,
+    pub blend: f32,
 }
 
 /// A soft-edged rectangle of light on the dome: where its middle is (degrees round and up), half its
@@ -288,7 +297,47 @@ impl Dome {
             all += sum * size;
             rows.push(all);
         }
-        Dome { width, height, rgb, rows, cells }
+        Dome { width, height, rgb, rows, cells, finite: None }
+    }
+
+    /// The same surroundings, at a distance or not.
+    pub fn with_finite(mut self, finite: Option<Finite>) -> Dome {
+        self.finite = finite;
+        self
+    }
+
+    /// The direction of the picture that light leaving `from` along `d` comes from. Infinitely far, the
+    /// same; a finite dome is met by the ray on its sphere, or, going down, on the floor, and is read from
+    /// its projection centre towards that point, the two blended near the horizon.
+    pub fn seen_from(&self, from: Vec3, d: Vec3) -> Vec3 {
+        let Some(f) = self.finite else { return d };
+        let r = f.reach;
+        // The point stays inside the sphere: there is one meeting ahead.
+        let b = from.dot(d);
+        let c = from.length_sq() - r * r;
+        let t = (-b + (b * b - c).max(0.0).sqrt()).max(0.0);
+        let on_sphere = from + d * t;
+        let met = if d.y < 0.0 && from.y > 0.0 {
+            let on_floor = from + d * (-from.y / d.y).min(t);
+            // Down to the horizon the floor gives way to the sphere over the blend's band.
+            let band = f.blend * 0.5;
+            let k = if band > 0.0 { ((d.y + band) / band).clamp(0.0, 1.0) } else { 0.0 };
+            let k = k * k * (3.0 - 2.0 * k);
+            on_floor + (on_sphere - on_floor) * k
+        } else {
+            on_sphere
+        };
+        let seen = met - v3(0.0, f.projection, 0.0);
+        if seen.length_sq() > 1e-6 {
+            seen.normalized()
+        } else {
+            d
+        }
+    }
+
+    /// The light from `d` that reaches `from`.
+    pub fn look_from(&self, from: Vec3, d: Vec3) -> Rgb {
+        self.look(self.seen_from(from, d))
     }
 
     pub fn is_dark(&self) -> bool {
@@ -476,5 +525,24 @@ mod tests {
         let frame = Frame { origin: Vec3::ZERO, x: Vec3::X, y: Vec3::Z, z: -Vec3::Y };
         let lamp = white(Shape::Profile(frame, Arc::new(p)), v3(0.0, 1000.0, 0.0));
         assert!((irradiance(&lamp, Vec3::ZERO, Vec3::Y) - 1.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn a_finite_dome_is_read_where_the_ray_meets_it() {
+        let dome = Dome::new(&[(Source::Ready(0), 0.0, [1.0; 3])]);
+        let up = v3(0.0, 1.0, 0.0);
+        // Infinitely far, every direction is itself.
+        assert_eq!(dome.seen_from(v3(0.0, 1000.0, 0.0), v3(1.0, 0.0, 0.0)), v3(1.0, 0.0, 0.0));
+        let dome = dome.with_finite(Some(Finite { reach: 2000.0, projection: 1700.0, blend: 0.0 }));
+        // Straight up from under the centre, still up; level from below the centre, met lower down.
+        assert!((dome.seen_from(v3(0.0, 1000.0, 0.0), up) - up).length() < 1e-5);
+        let level = dome.seen_from(v3(0.0, 1000.0, 0.0), v3(1.0, 0.0, 0.0));
+        let met = v3(3.0f32.sqrt() * 1000.0, 1000.0 - 1700.0, 0.0).normalized();
+        assert!((level - met).length() < 1e-4, "{level:?}");
+        // Going down it meets the floor: straight down is still straight down from above the point.
+        let down = dome.seen_from(v3(0.0, 1000.0, 0.0), v3(0.0, -1.0, 0.0));
+        assert!((down - v3(0.0, -1.0, 0.0)).length() < 1e-5);
+        let slant = dome.seen_from(v3(0.0, 1000.0, 0.0), v3(1.0, -1.0, 0.0).normalized());
+        assert!((slant - v3(1000.0, -1700.0, 0.0).normalized()).length() < 1e-4, "{slant:?}");
     }
 }

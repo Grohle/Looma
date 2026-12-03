@@ -131,6 +131,7 @@ impl Session {
     pub(super) fn query_review(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         Some(match id {
             "remark.list" => Ok(self.remark_list()),
+            "review.sizes" => Ok(self.review_sizes()),
             "version.open" => (|| {
                 let v = self.version(a.need_id("version")?)?;
                 let text = project::write_with(&v.garment, v.drape.as_deref());
@@ -142,6 +143,54 @@ impl Session {
             })(),
             _ => return None,
         })
+    }
+
+    /// The sizes the garment is graded in, as a review of them shows them: the pairs of sizes, each with
+    /// its own mannequin, when there are any; otherwise every size of every group. Each says what
+    /// `grade.wear` is given to make the garment in it.
+    fn review_sizes(&self) -> Json {
+        let p = &self.doc.production;
+        let name = |s: Id| {
+            p.group_of(s).and_then(|g| g.sizes.iter().find(|z| z.id == s)).map_or("", |z| z.name.as_str())
+        };
+        let list: Vec<Json> = if p.pairs.is_empty() {
+            let many = p.groups.len() > 1;
+            p.groups
+                .iter()
+                .flat_map(|g| {
+                    g.sizes.iter().map(move |s| {
+                        let shown = if many { format!("{} {}", g.name, s.name) } else { s.name.clone() };
+                        Json::obj()
+                            .with("key", Json::str(format!("size:{}", s.id)))
+                            .with("name", Json::str(&shown))
+                            .with("base", (s.id == g.base).into())
+                            .with("wear", Json::obj().with("sizes", Json::Arr(vec![s.id.into()])))
+                    })
+                })
+                .collect()
+        } else {
+            p.pairs
+                .iter()
+                .map(|x| {
+                    let names: Vec<&str> = x.sizes.iter().map(|s| name(s.1)).collect();
+                    let shown = names.join(" · ");
+                    let shown = if shown.is_empty() {
+                        x.body.as_ref().map_or(String::new(), |b| b.label.clone())
+                    } else {
+                        shown
+                    };
+                    Json::obj()
+                        .with("key", Json::str(format!("pair:{}", x.id)))
+                        .with("name", Json::str(&shown))
+                        .with(
+                            "base",
+                            x.sizes.iter().all(|s| p.group(s.0).is_some_and(|g| g.base == s.1)).into(),
+                        )
+                        .with("wear", Json::obj().with("pair", x.id.into()))
+                })
+                .collect()
+        };
+        Json::obj().with("sizes", Json::Arr(list))
     }
 
     /// Every remark where it is on the cloth now: its place, or the line it draws.

@@ -83,6 +83,13 @@ pub struct Light {
     /// A measured lamp's file, and the lumens asked of it instead of its own.
     pub profile: Option<Arc<(String, Profile)>>,
     pub lumens: Option<f32>,
+    /// A dome that is not infinitely far: its surroundings are a sphere `reach` millimetres round the
+    /// floor's middle, seen from `projection` millimetres up, and its lower half lies on the floor, the
+    /// two blended near the horizon by `blend` (0 to 1).
+    pub finite: bool,
+    pub reach: f32,
+    pub projection: f32,
+    pub blend: f32,
 }
 
 impl Light {
@@ -109,12 +116,16 @@ impl Light {
             picture: None,
             profile: None,
             lumens: None,
+            finite: false,
+            reach: 20_000.0,
+            projection: 1700.0,
+            blend: 0.25,
         }
     }
 
     /// The numbers a light has and may be given, with their limits: what commands set, files hold and
     /// keys change. `strength` is a multiplier for a dome.
-    pub fn numbers(&mut self) -> [(&'static str, &mut f32, f32, f32); 12] {
+    pub fn numbers(&mut self) -> [(&'static str, &mut f32, f32, f32); 15] {
         [
             ("strength", &mut self.strength, 0.0, 10_000.0),
             ("turn", &mut self.turn, -36_000.0, 36_000.0),
@@ -128,6 +139,9 @@ impl Light {
             ("x", &mut self.at.x, -limits::COORD, limits::COORD),
             ("y", &mut self.at.y, -limits::COORD, limits::COORD),
             ("z", &mut self.at.z, -limits::COORD, limits::COORD),
+            ("reach", &mut self.reach, 1000.0, 1_000_000.0),
+            ("projection", &mut self.projection, 0.0, 100_000.0),
+            ("blend", &mut self.blend, 0.0, 1.0),
         ]
     }
 
@@ -140,6 +154,7 @@ impl Light {
             .with("on", self.on.into())
             .with("shown", self.shown.into())
             .with("seen", self.seen.into())
+            .with("finite", self.finite.into())
             .with("color", Json::str(color_to_hex(self.color)))
             .with("surroundings", self.surroundings.into());
         for (key, v, _, _) in copy.numbers() {
@@ -173,6 +188,7 @@ impl Light {
         let mut l = Light::new(o.id("id")?, &o.text("name")?, kind);
         (l.on, l.shown, l.seen) =
             (o.flag_or("on", true)?, o.flag_or("shown", true)?, o.flag_or("seen", false)?);
+        l.finite = o.flag_or("finite", false)?;
         l.color = color(o, "color")?;
         for (key, v, lo, hi) in l.numbers() {
             *v = o.num_or(key, lo, hi, *v)?;
@@ -509,11 +525,38 @@ pub fn properties(doc: &Document, target: Target) -> &'static [Property] {
             }
             Some(LightKind::Directional) => &[ON, STRENGTH, COLOR, POINTING],
             Some(LightKind::Ies) => &[ON, COLOR, LUMENS, PLACE, POINTING],
-            Some(LightKind::Dome) => &[ON, STRENGTH, TURN],
+            // A dome's distance is held by keys even while it is not finite: `keyable` leaves it out then.
+            Some(LightKind::Dome) => {
+                const {
+                    &[
+                        ON,
+                        STRENGTH,
+                        TURN,
+                        one("reach", Unit::Length, 1000.0, 1_000_000.0),
+                        one("projection", Unit::Length, 0.0, 100_000.0),
+                        one("blend", Unit::Number, 0.0, 1.0),
+                    ]
+                }
+            }
             None => &[],
         },
         _ => &[],
     }
+}
+
+/// What can be keyed of a target now: what it holds, less a dome's distance while it is not finite (its
+/// keys wait, hidden, until it is again).
+pub fn keyable(doc: &Document, target: Target) -> Vec<&'static Property> {
+    let waits = match target {
+        Target::Light(id) => {
+            doc.stage.lights.iter().any(|l| l.id == id && l.kind == LightKind::Dome && !l.finite)
+        }
+        _ => false,
+    };
+    properties(doc, target)
+        .iter()
+        .filter(|p| !(waits && ["reach", "projection", "blend"].contains(&p.key)))
+        .collect()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

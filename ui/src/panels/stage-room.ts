@@ -150,9 +150,26 @@ export function stageRoom(app: App, view: View3d, light: () => number, choose: (
       const at = p[0]!;
       const pin = el('circle', { class: 'remark-pin', cx: at[0], cy: at[1], r: 8 }, g);
       el('text', { class: 'remark-number', x: at[0], y: at[1] + 4 }, g).textContent = String(s.remarks.indexOf(data) + 1);
+      // A click opens it to be written again; a drag moves the whole remark over the cloth.
       pin.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
-        edit(data.id, at);
+        e.preventDefault();
+        const ev = e as PointerEvent;
+        const [sx, sy] = [ev.clientX, ev.clientY];
+        let moved = false;
+        const go = (m: PointerEvent) => {
+          const [dx, dy] = [m.clientX - sx, m.clientY - sy];
+          moved ||= Math.hypot(dx, dy) > 4;
+          if (moved) g.setAttribute('transform', `translate(${dx} ${dy})`);
+        };
+        const up = (m: PointerEvent) => {
+          window.removeEventListener('pointermove', go);
+          window.removeEventListener('pointerup', up);
+          if (!moved) return edit(data.id, at);
+          shift(data, r.line, m.clientX - sx, m.clientY - sy);
+        };
+        window.addEventListener('pointermove', go);
+        window.addEventListener('pointerup', up);
       });
       if (data.text) el('text', { class: 'lamp-name', x: at[0] + 13, y: at[1] + 4 }, g).textContent = data.text.split('\n')[0]!.slice(0, 48);
     }
@@ -181,6 +198,18 @@ export function stageRoom(app: App, view: View3d, light: () => number, choose: (
     const w = view.canvas.clientWidth;
     box.setAttribute('style', `left:${Math.max(8, Math.min(w - 268, at[0] + 12))}px;top:${Math.max(8, Math.min(view.canvas.clientHeight - 150, at[1] + 12))}px`);
     area.focus();
+  };
+  /** Moves every place of a remark by as much on the screen, onto the cloth found there. */
+  const shift = (data: { id: number; places: [number, number, number][]; curved: boolean }, line: number[], dx: number, dy: number) => {
+    const box = view.canvas.getBoundingClientRect();
+    const places = data.places.map((old, i) => {
+      const k = (data.curved && data.places.length > 2 ? i * 8 : i) * 3;
+      const p = view.project([line[k]!, line[k + 1]!, line[k + 2]!]);
+      const ray = view.rayAt(box.left + p[0] + dx, box.top + p[1] + dy);
+      const hit = app.engine.execute<{ hit: boolean; pattern: number; u: number; v: number }>('sim.pick', { ox: ray.origin[0], oy: ray.origin[1], oz: ray.origin[2], dx: ray.direction[0], dy: ray.direction[1], dz: ray.direction[2] });
+      return hit.hit ? `${hit.pattern} ${hit.u.toFixed(2)} ${hit.v.toFixed(2)}` : `${old[0]} ${old[1]} ${old[2]}`;
+    });
+    app.run('remark.update', { remark: data.id, places: places.join('; ') });
   };
   const click = (ray: Ray): boolean => {
     const tool = app.ui.roomTool;

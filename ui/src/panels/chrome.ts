@@ -21,6 +21,7 @@ import { openPictures } from './pictures';
 import { openReview } from './review';
 import { openDrafter } from './drafter';
 import { startDrafting } from '../drafts2d';
+import { openSizeReview } from './size-review';
 import { cardButton } from './room';
 import { doctorIssues, formatLength, patternName, seamLengths } from './inspector';
 import { objectsList } from './wares';
@@ -133,6 +134,7 @@ export function header(app: App, view3d: () => View3d | null, openPlugins: () =>
       'line',
       { label: t('timeline.title'), icon: 'play', run: () => app.setUi({ timeline: !app.ui.timeline, bench: null }) },
       { label: t('review.open'), icon: 'layers', run: () => openReview(app) },
+      { label: t('sizeReview.open'), icon: 'grade', run: () => openSizeReview(app) },
       { label: t('remark.note'), icon: 'pin', run: () => app.setUi({ roomTool: 'note', remarks: true, layout: app.ui.layout === 'table' ? 'both' : app.ui.layout }) },
       { label: t('remark.sketch'), icon: 'pen', run: () => app.setUi({ roomTool: 'sketch', remarks: true, layout: app.ui.layout === 'table' ? 'both' : app.ui.layout }) },
       { label: t('remark.show'), icon: app.ui.remarks ? 'eye' : 'eyeOff', run: () => app.setUi({ remarks: !app.ui.remarks }) },

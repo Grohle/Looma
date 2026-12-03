@@ -5,7 +5,7 @@ use super::Session;
 use crate::look::MANNEQUIN;
 use crate::render::Camera;
 use crate::trace::bvh::{Bvh, Ray};
-use crate::trace::lamps::{lumens, Dome, Lamp, Shape, Source, DOMES};
+use crate::trace::lamps::{lumens, Dome, Finite, Lamp, Shape, Source, DOMES};
 use crate::trace::shade::{Cloth as Fabric3d, Plain};
 use crate::trace::{Frame, Lens, Point, Scene, Stuff};
 use cc_core::math::{v3, Frame as Axes, Vec3};
@@ -34,6 +34,7 @@ pub fn axes(l: &Light) -> Axes {
 impl Session {
     fn lamps(&self, lights: &[Light]) -> (Vec<Lamp>, Dome) {
         let (mut lamps, mut domes) = (Vec::new(), Vec::new());
+        let mut finite: Option<Finite> = None;
         for l in lights.iter().filter(|l| l.on) {
             let color = l.color.map(crate::render::to_linear);
             let mut power = color.map(|c| c * l.strength);
@@ -60,12 +61,16 @@ impl Session {
                         None => Source::Ready(l.surroundings.min(DOMES.len() - 1)),
                     };
                     domes.push((source, l.turn, power));
+                    if l.finite && finite.is_none() {
+                        finite = Some(Finite { reach: l.reach, projection: l.projection, blend: l.blend });
+                    }
                     continue;
                 }
             };
             lamps.push(Lamp { at: l.at, shape, power, seen: l.seen });
         }
-        (lamps, Dome::new(&domes))
+        // The domes are one picture: the first finite one says how far it is.
+        (lamps, Dome::new(&domes).with_finite(finite))
     }
 
     /// The whole room ready to be rendered by `camera`, with what is sharp `focus` millimetres away.

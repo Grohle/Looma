@@ -62,7 +62,9 @@ impl Session {
         if let Some(name) = a.text("name")? {
             l.name = clean_name(name);
         }
-        for (key, flag) in [("on", &mut l.on), ("shown", &mut l.shown), ("seen", &mut l.seen)] {
+        for (key, flag) in
+            [("on", &mut l.on), ("shown", &mut l.shown), ("seen", &mut l.seen), ("finite", &mut l.finite)]
+        {
             *flag = a.flag(key)?.unwrap_or(*flag);
         }
         l.color = color(a, "color")?.unwrap_or(l.color);
@@ -91,6 +93,9 @@ impl Session {
             l.lumens = None;
         }
         l.lumens = a.number("lumens", 0.0, 1e7)?.or(l.lumens);
+        if l.finite && l.kind != LightKind::Dome {
+            return Err(CommandError::refused("only a dome light can be finite"));
+        }
         Ok(())
     }
 

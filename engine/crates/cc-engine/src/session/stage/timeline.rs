@@ -16,8 +16,8 @@ use cc_core::math::{v3, Vec3};
 use cc_core::project::clean_name;
 use cc_core::recording::Recording;
 use cc_core::stage::{
-    properties, Key, Layer, Light, Marker, Property, Row, Target, Way, MAX_FRAMES, MAX_KEYS, MAX_MARKERS,
-    MAX_ROWS, SAME,
+    keyable, properties, Key, Layer, Light, Marker, Property, Row, Target, Way, MAX_FRAMES, MAX_KEYS,
+    MAX_MARKERS, MAX_ROWS, SAME,
 };
 use cc_sim::cloth::Cloth;
 
@@ -331,11 +331,11 @@ impl Session {
     }
 
     fn property(&self, target: Target, name: &str) -> Result<&'static Property, CommandError> {
-        let known = properties(&self.doc, target);
+        let known = keyable(&self.doc, target);
         if known.is_empty() {
             return refused("there is no such thing in the garment to animate");
         }
-        known.iter().find(|p| p.key == name).ok_or_else(|| {
+        known.iter().copied().find(|p| p.key == name).ok_or_else(|| {
             let names: Vec<&str> = known.iter().map(|p| p.key).collect();
             CommandError::bad(format!("'{name}' cannot be animated there; these can: {}", names.join(", ")))
         })
@@ -476,7 +476,7 @@ impl Session {
                     .chain(tacks)
                     .collect();
                 for t in all {
-                    for p in properties(&self.doc, t) {
+                    for p in keyable(&self.doc, t) {
                         self.layer_mut(t, p.key)?;
                     }
                 }
@@ -541,7 +541,7 @@ impl Session {
                     if given {
                         return Err(CommandError::bad("a value needs its 'property'"));
                     }
-                    for p in properties(&self.doc, t) {
+                    for p in keyable(&self.doc, t) {
                         self.put_key(t, p.key, frame, None, way)?;
                     }
                     return nothing();
@@ -843,7 +843,7 @@ impl Session {
         let rows = all.map(|t| {
             let (of, id) = t.parts();
             let name = lights.iter().find(|l| t == Target::Light(l.id)).map_or("", |l| &l.name);
-            let list = properties(&doc, t).iter().map(|p| {
+            let list = keyable(&doc, t).into_iter().map(|p| {
                 let frame = self.film.frame;
                 let now = frame.and_then(|f| self.doc.stage.timeline.at(t, p.key, f));
                 let now = now.or_else(|| self.value_now(t, p.key)).unwrap_or_default();

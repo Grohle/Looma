@@ -132,6 +132,13 @@ pub const FLOOR: f32 = 1.0;
 pub const LAMP: f32 = 2.0;
 pub const FIRST: f32 = 3.0;
 
+/// A direction taken from the dome, with the light that comes along it to `from`: sampled by direction,
+/// it is read where a finite dome is met.
+fn from_dome(dome: &Dome, from: Vec3, mut l: Incoming) -> Incoming {
+    l.radiance = dome.look_from(from, l.direction);
+    l
+}
+
 /// How far from a surface the rays that leave it start, in millimetres.
 const OFF: f32 = 0.03;
 /// Surfaces that may be gone through (thin cloth, what a section hides) without counting.
@@ -339,7 +346,7 @@ impl Scene {
                 let uv = s.two();
                 let light = match self.lamps.get(source) {
                     Some(lamp) => lamp.sample(m.from, uv),
-                    None => self.dome.sample(uv),
+                    None => self.dome.sample(uv).map(|l| from_dome(&self.dome, m.from, l)),
                 };
                 let Some(light) = light else { continue };
                 let (f, chance) = m.surface.eval(wo, light.direction);
@@ -376,7 +383,7 @@ impl Scene {
             let uv = s.two();
             let light = match self.lamps.get(source) {
                 Some(lamp) => lamp.sample(from, uv),
-                None => self.dome.sample(uv),
+                None => self.dome.sample(uv).map(|l| from_dome(&self.dome, from, l)),
             };
             let Some(light) = light.filter(|l| l.direction.y > 0.0) else { continue };
             let k =
@@ -436,7 +443,7 @@ impl Scene {
             }
             let Some((m, _)) = met else {
                 if !camera {
-                    let radiance = self.dome.look(ray.direction);
+                    let radiance = self.dome.look_from(ray.origin, ray.direction);
                     let k = weigh(self.dome.pdf(ray.direction));
                     add(&mut seen.color, [0, 1, 2].map(|i| left[i] * radiance[i] * k), self.brightest);
                 }

@@ -9,6 +9,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { deflateSync } from 'node:zlib';
 import { connect, sleep } from './browser.mjs';
 import { findChrome, serve } from './screenshot.mjs';
 
@@ -190,6 +191,37 @@ async function main() {
     };
     const sky = [];
     for (let y = 0; y < 8; y++) for (let x = 0; x < 16; x++) sky.push(...(y < 4 ? rgbe(4, 1.2, 0.2) : rgbe(0.1, 0.3, 1.2)));
+    const stripes = (() => {
+      const [w, hh] = [64, 48];
+      const rows = [];
+      for (let y = 0; y < hh; y++) {
+        const row = [0];
+        for (let x = 0; x < w; x++) row.push(...(x < w / 2 ? [200, 30, 30] : [30, 160, 40]));
+        rows.push(...row);
+      }
+      const chunk = (type, data) => {
+        const b = Buffer.alloc(12 + data.length);
+        b.writeUInt32BE(data.length, 0);
+        b.write(type, 4);
+        data.copy(b, 8);
+        const crc = (buf) => {
+          let c = ~0;
+          for (const byte of buf) {
+            c ^= byte;
+            for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+          }
+          return ~c >>> 0;
+        };
+        b.writeUInt32BE(crc(Buffer.concat([Buffer.from(type), data])), 8 + data.length);
+        return b;
+      };
+      const head = Buffer.alloc(13);
+      head.writeUInt32BE(w, 0);
+      head.writeUInt32BE(hh, 4);
+      head.set([8, 2, 0, 0, 0], 8);
+      return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(Buffer.from(rows))), chunk('IEND', Buffer.alloc(0))]);
+    })();
+    writeFileSync(join(files, 'behind.png'), stripes);
     writeFileSync(join(files, 'sky.hdr'), Buffer.concat([Buffer.from('#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 8 +X 16\n'), Buffer.from(sky)]));
 
     /** The size and kind of a PNG file. */
@@ -199,6 +231,7 @@ async function main() {
     };
     /** How many pictures a file holds, as the browser decodes it. */
     const frames = (file, type) => run(`const d = await (await fetch('data:${type};base64,${readFileSync(file).toString('base64')}')).arrayBuffer(); const k = new ImageDecoder({ data: d, type: '${type}' }); await k.tracks.ready; return k.tracks.selectedTrack.frameCount;`);
+    const pixelOf = (file, x, y) => run(`const i = await createImageBitmap(await (await fetch('data:image/png;base64,${readFileSync(file).toString('base64')}')).blob()); const c = document.createElement('canvas'); [c.width, c.height] = [i.width, i.height]; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return [...g.getImageData(${x}, ${y}, 1, 1).data];`);
     const zipNames = (file) => {
       const d = readFileSync(file);
       const names = [];
@@ -520,6 +553,12 @@ async function main() {
     const skyLit = await again('the surroundings of a picture');
     await picture('light-sky');
     check('and they colour the light', skyLit.hue > lit.hue, `${lit.hue} to ${skyLit.hue}`);
+    await set('At a distance', true);
+    check('a dome can be finite, with its radius, height and blend', (await value('Radius')) !== null && (await value('Seen from a height of')) !== null);
+    await set('Radius', 2500);
+    await set('Seen from a height of', 6000);
+    const finite = await again('a finite dome');
+    check('a finite dome lights the garment otherwise', finite.sum !== skyLit.sum);
 
     // ---- what comes out ----------------------------------------------------------------------------
     await set('Preset', 'Studio, low contrast');
@@ -576,8 +615,22 @@ async function main() {
     made = await make('every colourway', '.zip');
     const ways = made.length === 1 ? zipNames(made[0]) : [];
     check('a picture is made in each colourway, and one of them side by side', ways.length === 3, ways.join());
-    await set('Colourways', 'The one worn');
     await set('Colourways side by side', false);
+    await set('Colourways', 'The ones ticked');
+    const wayNames = await run("return [...document.querySelectorAll('.render-picks label')].map((l) => l.textContent.trim())");
+    await run("document.querySelectorAll('.render-picks input')[1].click()");
+    made = await make('one colourway ticked', '.png');
+    // The second colourway is the one whose fabric was made red: only it is rendered.
+    const worn = made.length === 1 ? await pixelOf(made[0], Math.floor(png(made[0]).width / 2), Math.floor(png(made[0]).height * 0.42)) : [0, 0, 0];
+    check('only the colourways ticked are rendered', wayNames.length === 2 && made.length === 1 && worn[0] > worn[1] + 25, `${wayNames} ${made} ${worn}`);
+    await set('Colourways', 'The one worn');
+    // A picture behind the garment, fitted to the frame.
+    await give(join(files, 'behind.png'), () => press('Open picture…', '.panel-right'));
+    check('a picture is put behind the garment', (await run("return document.querySelector('.render-frame').style.background")).includes('blob:'));
+    made = await make('a picture with another behind it', '.png');
+    const [westPx, eastPx] = [await pixelOf(made[0], 2, 2), await pixelOf(made[0], png(made[0]).width - 3, 2)];
+    check('the render is laid over the picture, fitted to the frame', westPx[0] > 150 && westPx[1] < 80 && eastPx[1] > 120 && eastPx[0] < 80, JSON.stringify([westPx, eastPx]));
+    await press('No picture behind', '.panel-right');
     // A turn.
     await set('Make', 'Pictures of a turn');
     await set('How many', 4);
@@ -756,6 +809,11 @@ async function main() {
     check('the range starts at the frame looked at', number(await frameField('Start')) === 10);
     await menuAt('Play from the first key to the last');
     check('the range is fitted to the keys', number(await frameField('Start')) === 0 && number(await frameField('End')) === 60, `${await frameField('Start')} ${await frameField('End')}`);
+    await run("[...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.includes('Field of view')).click()");
+    await sleep(100);
+    await menuAt('Play from the first key to the last of the rows chosen');
+    check('the range is fitted to the keys of the rows chosen', number(await frameField('Start')) === 0 && number(await frameField('End')) === 60, `${await frameField('Start')} ${await frameField('End')}`);
+    await run("[...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.includes('Field of view')).click()");
     const numbers = () => run("return [...document.querySelectorAll('.timeline .track-number')].map((t) => Number(t.textContent)).filter((n) => !Number.isNaN(n))");
     await menuAt('See all of it');
     const all = await numbers();
@@ -796,9 +854,20 @@ async function main() {
     await sleep(150);
     await choose('Add: Gravity');
     check('and added back under its object', await run("return [...document.querySelectorAll('.timeline .track-name')].some((e) => e.textContent.includes('Gravity'))"));
+    // A measured lamp and a finite dome to animate too (the preset of the output replaced the lights).
+    await tab('Lights');
+    await press('Add light', '.panel-right');
+    await give(join(files, 'lamp.ies'), () => choose('Measured (IES)'));
+    await run("[...document.querySelectorAll('.light-list .list-row')].find((r) => r.textContent.includes('Dome')).click()");
+    await sleep(150);
+    await set('At a distance', true);
     await press('Animate something', '.timeline');
     await choose('Everything');
     check('everything can be animated at once', await run("return [...document.querySelectorAll('.timeline .track-name:not(.is-layer)')].length >= 4"));
+    await run("for (const r of document.querySelectorAll('.timeline .track-name:not(.is-layer)')) if (/Measured|Dome/.test(r.textContent) && r.querySelector('[title=\"Open or close\"]')?.getAttribute('aria-pressed') !== 'true') r.querySelector('[title=\"Open or close\"]').click()");
+    await sleep(200);
+    const layerNames = await run("return [...document.querySelectorAll('.timeline .track-name.is-layer')].map((e) => e.querySelector('.row-name').textContent)");
+    check('a measured light keys its lumens, and a finite dome its radius', layerNames.includes('Lumens') && layerNames.includes('Radius'), layerNames.join());
     await setFrameField('Frame', 45);
     await press('Key on every layer', '.timeline');
     check('a key on every layer', (await trackKeys()).filter((f) => f === 45).length >= 4, JSON.stringify(await trackKeys()));
@@ -873,7 +942,13 @@ async function main() {
     await sleep(300);
     const pinAt = await run("const r = document.querySelector('.remark-pin').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]");
     check('and goes round with the garment', pinAt[0] < 690 || pinAt[0] > 710);
+    const pinNow = await run("const r = document.querySelector('.remark-pin').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]");
+    await drag(pinNow, [pinNow[0] + 30, pinNow[1] + 20]);
+    await sleep(300);
+    const pinMoved = await run("const r = document.querySelector('.remark-pin').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]");
+    check('a remark is dragged to another place on the cloth', Math.hypot(pinMoved[0] - pinNow[0] - 30, pinMoved[1] - pinNow[1] - 20) < 8 && (await run("return document.querySelectorAll('.remark').length")) === 1, JSON.stringify([pinNow, pinMoved]));
     await run("document.querySelector('.remark-pin').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))");
+    await run("window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }))");
     await sleep(150);
     await run("const b = document.querySelector('.remark-box'); b.querySelector('textarea').value = 'Take in the waist by 2 cm'; [...b.querySelectorAll('button')].find((x) => x.textContent.trim() === 'OK').click()");
     await sleep(200);
@@ -893,6 +968,7 @@ async function main() {
     check('remarks can be hidden', (await run("return document.querySelectorAll('.remark').length")) === 0);
     await fromMenu('Show remarks');
     await run("document.querySelector('.remark-pin').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))");
+    await run("window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }))");
     await sleep(150);
     await run("[...document.querySelectorAll('.remark-box button')].find((x) => x.textContent.trim() === 'Delete').click()");
     await sleep(200);
@@ -930,6 +1006,117 @@ async function main() {
     await run("document.querySelector('.panel-left .list-row').click()");
     await sleep(200);
     check('going back to a version restores it', (await run("return document.querySelector('.panel-right input.color').value")) === cotton);
+
+    // ---- graded sizes ------------------------------------------------------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=render&settle=1&view=front&bench=sizes');
+    await run("let s = document.querySelectorAll('.bench select')[0]; s.selectedIndex = [...s.options].findIndex((o) => o.textContent.includes('S-M-L')); s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(200);
+    await run("const s = document.querySelectorAll('.bench select')[1]; s.selectedIndex = [...s.options].findIndex((o) => o.textContent === 'M'); s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await press('Grade', '.bench');
+    await tab('Quality');
+    await set('Noise is under', 0.08);
+    await tab('Output');
+    await set('Width', 150);
+    await set('Sizes', 'The ones ticked');
+    await run("for (const l of document.querySelectorAll('.render-picks label')) if (['S', 'L'].includes(l.textContent.trim())) l.querySelector('input').click()");
+    made = await make('two sizes', '.zip');
+    const inSizes = made.length === 1 ? zipNames(made[0]) : [];
+    check('the sizes ticked are rendered, each draped in its size', inSizes.length === 2 && inSizes.some((n) => n.includes(' S.')) && inSizes.some((n) => n.includes(' L.')), inSizes.join());
+    await set('Sizes', 'All of them');
+    made = await make('every size', '.zip');
+    check('or every size', made.length === 1 && zipNames(made[0]).length === 5, made.join());
+    await set('Sizes', 'The one worn');
+    // The review: every size draped side by side.
+    await fromMenu('Sizes side by side');
+    await until('every size is draped', "return document.querySelectorAll('.sizes-pane:not([data-waiting=\"1\"])').length === 5", 180_000);
+    await sleep(800);
+    await picture('sizes-room');
+    await inspect('the sizes window');
+    const paneLook = (i, kind = 'sizes-room') => run(LOOK(`.sizes-pane:nth-child(${i + 1}) .${kind}`));
+    const [small, large] = [await paneLook(0), await paneLook(4)];
+    check('each size is draped on its own mannequin', !!small && !!large && small.sum !== large.sum, JSON.stringify([small?.sum, large?.sum]));
+    const layoutSelect = async (i) => {
+      await run(`const s = document.querySelectorAll('.sizes-bar select')[1]; s.selectedIndex = ${i}; s.dispatchEvent(new Event('change', { bubbles: true }))`);
+      await sleep(400);
+    };
+    const tops = () => run("return [...document.querySelectorAll('.sizes-pane')].map((p) => Math.round(p.getBoundingClientRect().top))");
+    const lefts = () => run("return [...document.querySelectorAll('.sizes-pane')].map((p) => Math.round(p.getBoundingClientRect().left))");
+    await layoutSelect(1);
+    check('in a row, every size at one height', new Set(await tops()).size === 1, JSON.stringify(await tops()));
+    await layoutSelect(2);
+    check('in a column, one under another', new Set(await lefts()).size === 1 && new Set(await tops()).size === 5, JSON.stringify(await lefts()));
+    await layoutSelect(0);
+    await run("const i = [...document.querySelectorAll('.sizes-bar .track-field')].find((l) => l.textContent.startsWith('Width')).querySelector('input'); i.value = '200'; i.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(300);
+    check('the width typed is every window’s', (await run("return [...document.querySelectorAll('.sizes-pane')].map((p) => Math.round(p.getBoundingClientRect().width))")).every((w) => w === 200));
+    await press('Reset layout', '.sizes-bar');
+    check('resetting the layout gives the windows their size back', (await run("return Math.round(document.querySelector('.sizes-pane').getBoundingClientRect().width)")) === 280);
+    await run("document.querySelectorAll('.sizes-pane')[1].dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))");
+    await sleep(150);
+    await choose('Hide this size');
+    check('a size is hidden', (await run("return document.querySelectorAll('.sizes-pane').length")) === 4);
+    await run("document.querySelector('.sizes-pane').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))");
+    await sleep(150);
+    await choose('Show all sizes');
+    check('and every size shown again', (await run("return document.querySelectorAll('.sizes-pane').length")) === 5);
+    // Turning one turns all, unless each is on its own.
+    const pane0 = await box('.sizes-pane:nth-child(1) .sizes-room');
+    const before3 = (await paneLook(2)).sum;
+    await move(pane0[0] + 100, pane0[1] + 100);
+    await drag([pane0[0] + 100, pane0[1] + 100], [pane0[0] + 160, pane0[1] + 100]);
+    await sleep(300);
+    check('turning one size turns them all', (await paneLook(2)).sum !== before3);
+    await press('Each on its own', '.sizes-bar');
+    const before4 = (await paneLook(2)).sum;
+    await move(pane0[0] + 100, pane0[1] + 100);
+    await drag([pane0[0] + 100, pane0[1] + 100], [pane0[0] + 160, pane0[1] + 100]);
+    await sleep(300);
+    check('each on its own, the others stay', (await paneLook(2)).sum === before4);
+    await press('Each on its own', '.sizes-bar');
+    await press('Pressure', '.sizes-bar');
+    await sleep(600);
+    await picture('sizes-pressure');
+    check('the pressure map is shown in every size', (await paneLook(0)).hue > small.hue + 0.01, `${small.hue} to ${(await paneLook(0)).hue}`);
+    await press('Pressure', '.sizes-bar');
+    await layoutSelect(3);
+    await sleep(600);
+    await picture('sizes-panoramic');
+    check('all the sizes in one room', (await run("return document.querySelectorAll('.sizes-pane').length")) === 1 && (await run(LOOK('.sizes-wide canvas'))).spread > 5);
+    await layoutSelect(0);
+    // On the table.
+    await run("const s = document.querySelectorAll('.sizes-bar select')[0]; s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(500);
+    await picture('sizes-table');
+    const flatS = await paneLook(0, 'sizes-table');
+    check('the pieces of each size are drawn on the table', flatS.spread > 5 && flatS.sum !== (await paneLook(4, 'sizes-table')).sum);
+    await press('Lengths', '.sizes-bar');
+    check('the lengths of the edges are written', (await paneLook(0, 'sizes-table')).sum !== flatS.sum);
+    await press('Lengths', '.sizes-bar');
+    await run("const s = document.querySelectorAll('.sizes-bar select')[2]; s.selectedIndex = 2; s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(300);
+    check('a colour per piece', (await paneLook(0, 'sizes-table')).hue > 0.01);
+    const t0 = await box('.sizes-pane:nth-child(1) .sizes-table');
+    const other = (await paneLook(3, 'sizes-table')).sum;
+    await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: t0[0] + t0[2] / 2, y: t0[1] + t0[3] / 2, deltaX: 0, deltaY: -400 });
+    await sleep(300);
+    check('zooming one table zooms them all', (await paneLook(3, 'sizes-table')).sum !== other);
+    // Saved as the window shows it, or each size apart.
+    clean();
+    await press('Save picture', '.sizes-bar');
+    await run("[...document.querySelectorAll('.sizes-save button')].find((b) => b.textContent.trim() === 'Save').click()");
+    await sleep(1500);
+    const sheetFile = saved('.png');
+    check('the review is saved as one picture', sheetFile.length === 1 && png(join(downloads, sheetFile[0])).width > 600, sheetFile.join());
+    clean();
+    await press('Save picture', '.sizes-bar');
+    await run("const f = document.querySelector('.sizes-save'); f.querySelectorAll('input[type=checkbox]')[0].click(); f.querySelectorAll('input[type=checkbox]')[1].click(); [...f.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Save').click()");
+    await sleep(1500);
+    const apartFiles = saved('.zip');
+    check('or each size in a file of its own, with nothing behind', apartFiles.length === 1 && zipNames(join(downloads, apartFiles[0])).length === 5, readdirSync(downloads).join());
+    await press('Full screen', '.sizes-bar');
+    await sleep(300);
+    check('the review goes full screen', await run('return !!document.fullscreenElement'));
+    await run('await document.exitFullscreen().catch(() => undefined)');
 
     // ---- in Spanish, and narrower ------------------------------------------------------------------
     for (const [width, height] of [[1060, 760], [760, 900], [390, 800]]) {

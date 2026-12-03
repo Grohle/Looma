@@ -11,7 +11,8 @@ const TILE = 48;
 /** The most samples a pixel gets, whatever the noise. */
 const MOST = 4096;
 
-class Helper {
+/** An engine of its own in a worker, asked one thing at a time. */
+export class Helper {
   private worker = new Worker(new URL('./render-worker.ts', import.meta.url), { type: 'module', name: 'looma-render' });
   private waiting = new Map<number, { done: (v: unknown) => void; fail: (e: Error) => void }>();
   private next = 0;
@@ -47,6 +48,13 @@ class Helper {
 
 export class Stopped extends Error {}
 
+let compiledModule: Promise<WebAssembly.Module> | null = null;
+/** The engine, compiled once for every helper. */
+export function engineModule(): Promise<WebAssembly.Module> {
+  compiledModule ??= (async () => WebAssembly.compile(await (await fetch(new URL('./engine/looma.wasm', document.baseURI).href)).arrayBuffer()))();
+  return compiledModule;
+}
+
 export interface Shot {
   width: number;
   height: number;
@@ -56,6 +64,8 @@ export interface Shot {
   focus?: number | null;
   /** Commands run in the helpers before it: wearing a colourway, going to a frame. */
   before?: [string, Record<string, unknown>][];
+  /** The helpers' garment is kept as the shot before left it (a size draped once for a whole turn). */
+  keep?: boolean;
 }
 
 export interface Progress {
@@ -73,10 +83,11 @@ export interface Progress {
 export class Rendering {
   private helpers: Helper[] = [];
   private film: Helper | null = null;
-  private module: Promise<WebAssembly.Module> | null = null;
   private garment = '';
   /** Commands of a shot changed the helpers' garment: it is not the window's any more. */
   private changed = false;
+  /** A size was worn and draped in the helpers by the shots before. */
+  private sized = false;
   private turn = 0;
   progress: Progress | null = null;
   /** What is on show, and its size. */
@@ -91,8 +102,7 @@ export class Rendering {
 
   private async start(): Promise<void> {
     if (this.film) return;
-    this.module ??= (async () => WebAssembly.compile(await (await fetch(new URL('./engine/looma.wasm', document.baseURI).href)).arrayBuffer()))();
-    const module = await this.module;
+    const module = await engineModule();
     // One core is left for the window.
     const count = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 2) - 1));
     this.helpers = Array.from({ length: count }, () => new Helper());
@@ -107,6 +117,7 @@ export class Rendering {
     const key = JSON.stringify([state.revision, state.cloth.seconds, state.film, { ...state.view, camera: 0, draw: 0 }]);
     if (key === this.garment && (keep || !this.changed)) return;
     this.changed = false;
+    this.sized = false;
     // Not `project.save`'s business: that the garment is read here does not mean it was saved.
     const text = engine.execute<{ text: string }>('project.save').text;
     const view = engine.execute<{ text: string }>('view.settings').text;
@@ -148,13 +159,15 @@ export class Rendering {
     this.onChange();
     await this.start();
     alive();
-    await this.dress((shot.before?.length ?? 0) > 0);
+    // Commands alone are run on the helpers' garment as it is, unless a size was draped there.
+    await this.dress(!!shot.keep || ((shot.before?.length ?? 0) > 0 && !this.sized));
     alive();
     const film = this.film!;
     if (shot.before?.length) {
       this.changed = true;
       await Promise.all([...this.helpers, film].map((h) => h.ask({ type: 'run', commands: shot.before! })));
       alive();
+      if (shot.keep) this.sized = true;
     }
     const request = { width: shot.width, height: shot.height, ...region, ...(shot.camera ? { camera: shot.camera } : {}), ...(shot.focus ? { focus: shot.focus } : {}) };
     await Promise.all(this.helpers.map((h) => h.ask({ type: 'begin', request })));

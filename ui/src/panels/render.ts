@@ -6,6 +6,7 @@ import { button, field, iconButton, numberField, section, select, slider, textFi
 import { h, setChildren } from '../dom';
 import { safeFileName, toBase64 } from '../host';
 import { production } from '../production';
+import { type Graded, gradedSizes } from './size-review';
 import { Rendering, type Shot, Stopped } from '../rendering';
 import type { CameraData } from '../seeing';
 import { DOMES, LIGHT_KINDS, type LightData, LIGHTINGS, type StudioData } from '../stage';
@@ -28,7 +29,10 @@ const SIZES: { name: string; width: number; height: number; ppi: number }[] = [
 interface Output {
   what: 'image' | 'turntable' | 'video' | 'animation';
   views: 'current' | 'saved';
-  ways: 'worn' | 'all';
+  ways: 'worn' | 'all' | 'chosen';
+  chosenWays: Set<number>;
+  sizes: 'worn' | 'all' | 'chosen';
+  chosenSizes: Set<string>;
   sheetWays: boolean;
   sheetViews: boolean;
   format: 'png' | 'jpg';
@@ -40,6 +44,8 @@ interface Output {
   fps: number;
   name: 'garment' | 'own';
   own: string;
+  /** A picture behind the garment, fitted to the frame; the render is made see-through and laid over it. */
+  backdrop: { name: string; image: ImageBitmap; url: string } | null;
 }
 
 export interface RenderUi {
@@ -53,7 +59,7 @@ export interface RenderUi {
 
 export function renderUi(app: App): RenderUi {
   const r = new Rendering(app);
-  const out: Output = { what: 'image', views: 'current', ways: 'worn', sheetWays: false, sheetViews: false, format: 'png', film: 'avi', count: 48, seconds: 4, direction: 'counterclockwise', region: 'play', fps: 24, name: 'garment', own: '' };
+  const out: Output = { what: 'image', views: 'current', ways: 'worn', chosenWays: new Set(), sizes: 'worn', chosenSizes: new Set(), sheetWays: false, sheetViews: false, format: 'png', film: 'avi', count: 48, seconds: 4, direction: 'counterclockwise', region: 'play', fps: 24, name: 'garment', own: '', backdrop: null };
   let chosen = 0;
   let live = false;
   let picking = false;
@@ -77,12 +83,47 @@ export function renderUi(app: App): RenderUi {
   const tools = h('div', { class: 'ov ov-tl' });
   const view = h('div', { class: 'view view-render' }, frame, prompt, tools, status);
 
+  /** With a picture behind, the helpers render see-through: only their copy of the garment is changed. */
+  const see = (): [string, Record<string, unknown>][] => (out.backdrop && !studio().clear ? [['render.settings', { clear: true }]] : []);
+  /** Lays a see-through render over the picture behind, fitted to the whole frame as it covers it. */
+  const behind = (rgba: Uint8ClampedArray, w: number, hh: number, part: { x: number; y: number } | null = null, whole: [number, number] = [studio().width, studio().height]): Uint8ClampedArray => {
+    const b = out.backdrop;
+    if (!b || studio().clear) return rgba;
+    const s = { width: whole[0], height: whole[1] };
+    const c = document.createElement('canvas');
+    [c.width, c.height] = [w, hh];
+    const g = c.getContext('2d', { willReadFrequently: true })!;
+    const k = Math.max(s.width / b.image.width, s.height / b.image.height);
+    const [iw, ih] = [b.image.width * k, b.image.height * k];
+    g.drawImage(b.image, (s.width - iw) / 2 - (part?.x ?? 0), (s.height - ih) / 2 - (part?.y ?? 0), iw, ih);
+    const over = document.createElement('canvas');
+    [over.width, over.height] = [w, hh];
+    over.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(rgba) as Uint8ClampedArray<ArrayBuffer>, w, hh), 0, 0);
+    g.drawImage(over, 0, 0);
+    return g.getImageData(0, 0, w, hh).data;
+  };
+  const openBackdrop = async () => {
+    const f = await app.host.openBinary(['png', 'jpg', 'jpeg', 'webp']).catch(() => null);
+    if (!f) return;
+    try {
+      const blob = new Blob([new Uint8Array(f.bytes)]);
+      const image = await createImageBitmap(blob);
+      if (out.backdrop) URL.revokeObjectURL(out.backdrop.url);
+      out.backdrop = { name: f.name, image, url: URL.createObjectURL(blob) };
+      key = '';
+      app.setUi({});
+      watch();
+    } catch {
+      app.say(t('render.notPicture'), true);
+    }
+  };
+
   /** The live render's size: that of the picture, no larger than the view shows. */
   const liveShot = (): Shot => {
     const s = studio();
     const room = view.getBoundingClientRect();
     const k = Math.min(1, (Math.max(room.width - 24, 64) * scale) / s.width, (Math.max(room.height - 24, 64) * scale) / s.height);
-    return { width: Math.max(16, Math.round(s.width * k)), height: Math.max(16, Math.round(s.height * k)), camera: camera() };
+    return { width: Math.max(16, Math.round(s.width * k)), height: Math.max(16, Math.round(s.height * k)), camera: camera(), before: see() };
   };
 
   const paint = () => {
@@ -92,6 +133,7 @@ export function renderUi(app: App): RenderUi {
       canvas.getContext('2d')?.putImageData(new ImageData(p.rgba as Uint8ClampedArray<ArrayBuffer>, p.width, p.height), 0, 0);
     }
     frame.hidden = !p;
+    frame.style.background = out.backdrop && !studio().clear ? `center / cover no-repeat url("${out.backdrop.url}")` : '';
     prompt.hidden = !!p || r.running;
     const g = r.progress;
     status.hidden = !g;
@@ -137,7 +179,11 @@ export function renderUi(app: App): RenderUi {
     const views = out.views === 'saved' && out.what === 'image' ? app.state.view.views : [];
     if (out.views === 'saved' && out.what === 'image' && views.length === 0) return app.say(t('picture.noViews'), true);
     const all = production(app).colorways ?? [];
-    const ways: ((typeof all)[number] | null)[] = out.ways === 'all' && all.length > 0 ? all : [null];
+    const ways: ((typeof all)[number] | null)[] = out.ways === 'all' && all.length > 0 ? all : out.ways === 'chosen' ? all.filter((c) => out.chosenWays.has(c.id)) : [null];
+    if (ways.length === 0) return app.say(t('render.noneChosen'), true);
+    const graded = gradedSizes(app);
+    const sizes: (Graded | null)[] = out.sizes === 'all' && graded.length > 0 ? graded : out.sizes === 'chosen' ? graded.filter((g) => out.chosenSizes.has(g.key)) : [null];
+    if (sizes.length === 0) return app.say(t('render.noneChosen'), true);
     const part = region && out.what === 'image' ? { x: Math.round(region.x0 * s.width), y: Math.round(region.y0 * s.height), w: Math.max(1, Math.round((region.x1 - region.x0) * s.width)), h: Math.max(1, Math.round((region.y1 - region.y0) * s.height)) } : null;
     const [w, hh] = part ? [part.w, part.h] : [s.width, s.height];
     live = false;
@@ -150,38 +196,48 @@ export function renderUi(app: App): RenderUi {
     const turning = out.what === 'turntable' || out.what === 'video';
     const filming = out.what === 'video' || out.what === 'animation';
     try {
-      for (const way of ways) {
-        const wear: [string, Record<string, unknown>][] = way ? [['colorway.switch', { colorway: way.id }]] : [];
-        const tail = way ? ` ${way.name}` : '';
-        if (out.what === 'image') {
-          const shots = views.length > 0 ? views.map((v) => ({ name: v.name, camera: v.camera, focus: v.focus ?? null })) : [{ name: '', camera: start, focus: null }];
-          for (const [i, shot] of shots.entries()) {
-            making = t('picture.working', { done: files.length + 1, total: shots.length * ways.length });
-            const rgba = await r.render({ width: s.width, height: s.height, ...(part ? { region: part } : {}), camera: shot.camera, focus: shot.focus, before: wear });
-            files.push({ name: `${String(i + 1).padStart(2, '0')} ${shot.name || baseName()}${tail}.${out.format}`, bytes: await r.file(rgba, w, hh, jpg) });
-            if ((out.sheetWays && ways.length > 1) || (out.sheetViews && shots.length > 1)) sheet.push({ way: ways.indexOf(way), view: i, rgba });
+      for (const [z, size] of sizes.entries()) {
+        // A size is draped once in the helpers, and kept for every picture made of it.
+        let fitting: [string, Record<string, unknown>][] = size ? [['grade.wear', size.wear], ['sim.drape', {}]] : [];
+        const fit = (): [string, Record<string, unknown>][] => {
+          const now = fitting;
+          fitting = [];
+          return now;
+        };
+        for (const way of ways) {
+          const wear: [string, Record<string, unknown>][] = way ? [['colorway.switch', { colorway: way.id }]] : [];
+          const tail = `${size ? ` ${size.name}` : ''}${way ? ` ${way.name}` : ''}`;
+          if (out.what === 'image') {
+            const shots = views.length > 0 ? views.map((v) => ({ name: v.name, camera: v.camera, focus: v.focus ?? null })) : [{ name: '', camera: start, focus: null }];
+            for (const [i, shot] of shots.entries()) {
+              making = t('picture.working', { done: files.length + 1, total: shots.length * ways.length * sizes.length });
+              const rgba = await r.render({ width: s.width, height: s.height, ...(part ? { region: part } : {}), camera: shot.camera, focus: shot.focus, before: [...fit(), ...wear, ...see()], keep: !!size });
+              const laid = behind(rgba, w, hh, part);
+              files.push({ name: `${String(i + 1).padStart(2, '0')} ${shot.name || baseName()}${tail}.${out.format}`, bytes: await r.file(laid, w, hh, jpg) });
+              if ((out.sheetWays && ways.length > 1) || (out.sheetViews && shots.length > 1)) sheet.push({ way: ways.indexOf(way), view: i, size: z, rgba: laid });
+            }
+            continue;
           }
-          continue;
+          const line = app.state.garment.stage.timeline;
+          const [from, to] = out.region === 'play' ? [line.start, line.end] : [0, line.length];
+          const fps = out.what === 'animation' ? out.fps : out.count / out.seconds;
+          const count = turning ? out.count : Math.floor(((to - from) * out.fps) / line.fps) + 1;
+          const film = filming && out.film !== 'zip';
+          if (film) await r.videoBegin(out.film, w, hh, fps);
+          for (let k = 0; k < count; k++) {
+            making = t('picture.working', { done: k + 1, total: count });
+            const sign = out.direction === 'clockwise' ? 1 : -1;
+            const shot: Shot = { width: s.width, height: s.height, before: [...fit(), ...wear, ...see()], keep: !!size };
+            if (turning) shot.camera = { ...start, yaw: start.yaw + (sign * 360 * k) / count };
+            else shot.before!.push(['timeline.seek', { frame: Math.min(to, from + (k * line.fps) / out.fps) }]);
+            const rgba = behind(await r.render(shot), w, hh);
+            if (film) await r.videoPush(rgba);
+            else files.push({ name: `${baseName()}${tail}-${String(k + 1).padStart(4, '0')}.${out.format}`, bytes: await r.file(rgba, w, hh, jpg) });
+          }
+          if (film) files.push({ name: `${baseName()}${tail}.${out.film === 'apng' ? 'png' : out.film}`, bytes: await r.videoEnd() });
         }
-        const line = app.state.garment.stage.timeline;
-        const [from, to] = out.region === 'play' ? [line.start, line.end] : [0, line.length];
-        const fps = out.what === 'animation' ? out.fps : out.count / out.seconds;
-        const count = turning ? out.count : Math.floor(((to - from) * out.fps) / line.fps) + 1;
-        const film = filming && out.film !== 'zip';
-        if (film) await r.videoBegin(out.film, w, hh, fps);
-        for (let k = 0; k < count; k++) {
-          making = t('picture.working', { done: k + 1, total: count });
-          const sign = out.direction === 'clockwise' ? 1 : -1;
-          const shot: Shot = { width: s.width, height: s.height, before: [...wear] };
-          if (turning) shot.camera = { ...start, yaw: start.yaw + (sign * 360 * k) / count };
-          else shot.before!.push(['timeline.seek', { frame: Math.min(to, from + (k * line.fps) / out.fps) }]);
-          const rgba = await r.render(shot);
-          if (film) await r.videoPush(rgba);
-          else files.push({ name: `${baseName()}${tail}-${String(k + 1).padStart(4, '0')}.${out.format}`, bytes: await r.file(rgba, w, hh, jpg) });
-        }
-        if (film) files.push({ name: `${baseName()}${tail}.${out.film === 'apng' ? 'png' : out.film}`, bytes: await r.videoEnd() });
       }
-      for (const made of sheets(w, hh, ways.length)) files.push({ name: made.name, bytes: await r.file(made.rgba, made.width, hh, jpg) });
+      for (const made of sheets(w, hh, ways.length, sizes)) files.push({ name: made.name, bytes: await r.file(made.rgba, made.width, hh, jpg) });
       if (files.length === 0) return;
       const single = files.length === 1 ? files[0]! : null;
       const extension = single ? (single.name.split('.').pop() ?? 'png') : 'zip';
@@ -196,8 +252,8 @@ export function renderUi(app: App): RenderUi {
     }
   };
   /** The pictures kept to be laid side by side, and the sheets they make. */
-  const sheet: { way: number; view: number; rgba: Uint8ClampedArray }[] = [];
-  const sheets = (w: number, hh: number, ways: number) => {
+  const sheet: { way: number; view: number; size: number; rgba: Uint8ClampedArray }[] = [];
+  const sheets = (w: number, hh: number, ways: number, sizes: (Graded | null)[]) => {
     const row = (name: string, list: Uint8ClampedArray[]) => {
       const rgba = new Uint8ClampedArray(w * list.length * hh * 4);
       list.forEach((p, i) => {
@@ -206,8 +262,12 @@ export function renderUi(app: App): RenderUi {
       return { name: `${name}.${out.format}`, width: w * list.length, rgba };
     };
     const made: { name: string; width: number; rgba: Uint8ClampedArray }[] = [];
-    if (out.sheetWays) for (const v of new Set(sheet.map((s) => s.view))) made.push(row(`${t('render.sheetWays')} ${v + 1}`, sheet.filter((s) => s.view === v).map((s) => s.rgba)));
-    if (out.sheetViews) for (let c = 0; c < ways; c++) made.push(row(`${t('render.sheetViews')} ${c + 1}`, sheet.filter((s) => s.way === c).map((s) => s.rgba)));
+    sizes.forEach((size, z) => {
+      const own = sheet.filter((s) => s.size === z);
+      const tail = size ? ` ${size.name}` : '';
+      if (out.sheetWays) for (const v of new Set(own.map((s) => s.view))) made.push(row(`${t('render.sheetWays')} ${v + 1}${tail}`, own.filter((s) => s.view === v).map((s) => s.rgba)));
+      if (out.sheetViews) for (let c = 0; c < ways; c++) made.push(row(`${t('render.sheetViews')} ${c + 1}${tail}`, own.filter((s) => s.way === c).map((s) => s.rgba)));
+    });
     return made.filter((m) => m.rgba.length > 0 && m.width * hh <= 60e6);
   };
 
@@ -216,12 +276,15 @@ export function renderUi(app: App): RenderUi {
     if (!p) return;
     try {
       if (copy) {
-        const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
+        const shown = document.createElement('canvas');
+        [shown.width, shown.height] = [p.width, p.height];
+        shown.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(behind(p.rgba, p.width, p.height, null, [p.width, p.height])) as Uint8ClampedArray<ArrayBuffer>, p.width, p.height), 0, 0);
+        const blob = await new Promise<Blob | null>((done) => shown.toBlob(done, 'image/png'));
         if (blob) await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         app.say(t('render.copied'));
         return;
       }
-      const target = await app.host.save(safeFileName(baseName(), 'png'), app.engine.pictureFile(p.rgba, p.width, p.height, false));
+      const target = await app.host.save(safeFileName(baseName(), 'png'), app.engine.pictureFile(behind(p.rgba, p.width, p.height, null, [p.width, p.height]), p.width, p.height, false));
       if (target) app.say(t('file.saved', { name: target.name }));
     } catch (error) {
       fail(error);
@@ -331,6 +394,10 @@ export function renderUi(app: App): RenderUi {
       l.kind === 'ies' ? button(t('light.openIes'), () => void file('ies', 'profile'), { icon: 'open' }) : null,
       l.kind === 'dome' ? field(t('light.surroundings'), select([...DOMES.map((d) => ({ value: d as string, label: t(`dome.${d}`) })), ...(l.picture ? [{ value: 'picture', label: t('light.ownPicture') }] : [])], l.picture ? 'picture' : DOMES[l.surroundings]!, (v) => v !== 'picture' && up({ surroundings: v }))) : null,
       l.kind === 'dome' ? button(t('light.openHdr'), () => void file('hdr', 'picture'), { icon: 'open' }) : null,
+      l.kind === 'dome' ? field(t('light.finite'), toggle(!!l.finite, (finite) => up({ finite }), t('light.finite'))) : null,
+      l.kind === 'dome' && l.finite ? n(t('light.reach'), 'reach', { min: 1000, max: 1_000_000, unit: 'mm' }) : null,
+      l.kind === 'dome' && l.finite ? n(t('light.projection'), 'projection', { min: 0, max: 100_000, unit: 'mm' }) : null,
+      l.kind === 'dome' && l.finite ? field(t('light.blend'), slider(app, l.blend ?? 0.25, { min: 0, max: 1, step: 0.05, digits: 2 }, (blend, g) => up({ blend, gesture: g }))) : null,
       l.kind === 'sphere' ? null : n(l.kind === 'dome' ? t('light.angle') : t('light.turn'), 'turn', { min: -360, max: 360, unit: '°' }),
       l.kind === 'sphere' || l.kind === 'dome' ? null : n(t('light.tilt'), 'tilt', { min: -90, max: 90, unit: '°' }),
       placed ? n('X', 'x', mm) : null,
@@ -430,7 +497,10 @@ export function renderUi(app: App): RenderUi {
           t('render.what'),
           field(t('render.what'), select((['image', 'turntable', 'video', 'animation'] as const).map((value) => ({ value, label: t(`makes.${value}`) })), out.what, (what) => put({ what }))),
           out.what === 'image' ? field(t('render.viewpoint'), select((['current', 'saved'] as const).map((value) => ({ value, label: t(`viewpoint.${value}`) })), out.views, (views) => put({ views }))) : null,
-          field(t('render.ways'), select((['worn', 'all'] as const).map((value) => ({ value, label: t(`ways.${value}`) })), out.ways, (ways) => put({ ways }))),
+          field(t('render.ways'), select((['worn', 'all', 'chosen'] as const).map((value) => ({ value, label: t(`ways.${value}`) })), out.ways, (ways) => put({ ways }))),
+          out.ways === 'chosen' ? picks((production(app).colorways ?? []).map((c) => ({ key: c.id, name: c.name })), out.chosenWays) : null,
+          gradedSizes(app).length > 0 ? field(t('render.sizes'), select((['worn', 'all', 'chosen'] as const).map((value) => ({ value, label: t(`sizesOf.${value}`) })), out.sizes, (sizes) => put({ sizes }))) : null,
+          out.sizes === 'chosen' ? picks(gradedSizes(app).map((g) => ({ key: g.key, name: g.name })), out.chosenSizes) : null,
           out.what === 'image' ? field(t('render.sheetWays'), toggle(out.sheetWays, (sheetWays) => put({ sheetWays }), t('render.sheetWays'))) : null,
           out.what === 'image' ? field(t('render.sheetViews'), toggle(out.sheetViews, (sheetViews) => put({ sheetViews }), t('render.sheetViews'))) : null,
           turning ? field(t('picture.count'), numberField(out.count, { min: 2, max: 720 }, (count) => put({ count: Math.round(count) }))) : null,
@@ -452,8 +522,9 @@ export function renderUi(app: App): RenderUi {
         section(
           t('picture.background'),
           flag(t('render.clear'), 'clear'),
-          s.clear ? null : field(t('render.top'), colorField(s.top, t('render.top'), (top) => set({ top }))),
-          s.clear ? null : field(t('render.bottom'), colorField(s.bottom, t('render.bottom'), (bottom) => set({ bottom }))),
+          s.clear ? null : field(t('render.backdrop'), h('div', { class: 'row' }, button(out.backdrop ? out.backdrop.name : t('render.openBackdrop'), () => void openBackdrop(), { icon: 'open' }), out.backdrop ? iconButton('close', t('render.noBackdrop'), () => { if (out.backdrop) URL.revokeObjectURL(out.backdrop.url); put({ backdrop: null }); key = ''; watch(); }) : null)),
+          s.clear || out.backdrop ? null : field(t('render.top'), colorField(s.top, t('render.top'), (top) => set({ top }))),
+          s.clear || out.backdrop ? null : field(t('render.bottom'), colorField(s.bottom, t('render.bottom'), (bottom) => set({ bottom }))),
         ),
         section(
           t('render.files'),
@@ -468,6 +539,9 @@ export function renderUi(app: App): RenderUi {
     return [body, t('layout.render')];
   };
   let keepRatio = true;
+  /** Boxes to tick the ones that are rendered. */
+  const picks = <K,>(items: { key: K; name: string }[], chosen: Set<K>): HTMLElement =>
+    h('div', { class: 'render-picks' }, items.map((item) => h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: chosen.has(item.key), onchange: (e: Event) => { if ((e.target as HTMLInputElement).checked) chosen.add(item.key); else chosen.delete(item.key); } }), item.name)));
   const choose = (light: number) => {
     chosen = light;
     if (light) tab.open = 'lights';

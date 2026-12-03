@@ -87,6 +87,7 @@ const ICONS = {
   toStart: ['M18 6l-9 6 9 6Z', 'M6 6v12'],
   toEnd: ['M6 6l9 6-9 6Z', 'M18 6v12'],
   pause: ['M8 5v14', 'M16 5v14'],
+  fullscreen: ['M4 9V4h5', 'M20 9V4h-5', 'M4 15v5h5', 'M20 15v5h-5'],
   reset: ['M5 12a7 7 0 1 0 2.200-5.100', 'M5 4v4h4'],
   trash: ['M5 7h14', 'M9 7V5h6v2', 'M7 7l1 13h8l1-13'],
   duplicate: ['M8 8h11v11H8Z', 'M5 16V5h11'],
