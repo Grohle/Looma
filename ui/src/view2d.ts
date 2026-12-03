@@ -473,14 +473,15 @@ export class View2d {
     // Their numbers would crowd a small piece, so they show only while seams are what is being
     // looked at: the sewing tool in hand, the seams list open, or a seam selected.
     const numbered = ui.tool === 'sew' || ui.tab === 'seams' || sel?.kind === 'seam';
-    if (shows('sewing') && !shows('seam_rows')) garment.seams.forEach((seam, index) => this.drawSeam(seam, index + 1, sel?.kind === 'seam' && sel.id === seam.id, numbered, path));
     const look = this.app.state.view;
     const uneven = new Map(unevenSeams(this.app).map((x) => [x.seam, x]));
+    // Sewn to the boxes of a modular garment, ties are drawn instead (table-look.ts).
+    const rows = shows('seam_rows');
     garment.seams.forEach((seam, index) => {
       // With the sewing tool in hand every seam is there to be picked, except those hidden one by one.
-      const there = (look.show.table_seams || ui.tool === 'sew') && !look.hiddenSeams.includes(seam.id);
+      const there = ((shows('sewing') && look.show.table_seams) || ui.tool === 'sew') && !look.hiddenSeams.includes(seam.id);
       const chosen = sel?.kind === 'seam' && (sel.id === seam.id || ui.also.includes(seam.id));
-      if (there || chosen) this.drawSeam(seam, index + 1, chosen, numbered, uneven.get(seam.id), path);
+      if (!rows && (there || chosen)) this.drawSeam(seam, index + 1, chosen, numbered, uneven.get(seam.id), path);
     });
 
     this.trims.draw(ctx, path);

@@ -10,7 +10,6 @@ import { toSeams } from '../sewing';
 import { t } from '../strings';
 import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
-import { seamActions } from './sewing';
 import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';

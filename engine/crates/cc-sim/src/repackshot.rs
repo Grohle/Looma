@@ -176,8 +176,6 @@ impl Sheet {
         pos: &mut [Vec3],
         vel: &mut [Vec3],
     ) {
-        contacts.gather(pos, vel, world.triangles, FRAME, true);
-    pub fn frame(&mut self, world: &World<'_>, contacts: &mut Contacts, pos: &mut [Vec3], vel: &mut [Vec3]) {
         contacts.gather(pos, vel, world.triangles, FRAME, !self.close);
         let mut garment = Garment {
             world,
@@ -255,11 +253,10 @@ impl Hook for Garment<'_> {
             self.pos[i] = back(x[i]);
             self.prev[i] = back(prev[i]);
         }
-        self.contacts.solve(&mut self.pos, &self.prev, w, self.world.triangles);
-        self.objects.touch(&mut self.pos, &self.prev, w);
-        self.objects.stand(self.world.body);
         self.eased.fill(Vec3::ZERO);
         self.contacts.solve(&mut self.pos, &self.prev, &mut self.eased, w, self.world.triangles, h);
+        self.objects.touch(&mut self.pos, &self.prev, w);
+        self.objects.stand(self.world.body);
         self.world.held.touch(
             &mut self.pos,
             &self.prev,

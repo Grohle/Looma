@@ -404,6 +404,7 @@ impl Session {
         }
         if !same_cloth_shape(&was, &self.doc.as_worn()) {
             self.cloth = None;
+            self.carry_drape();
         } else if !same_behaviour(&before.fabrics, &self.doc.fabrics)
             || before.artwork.pieces.iter().map(|p| (p.pattern, p.collision)).ne(self
                 .doc
@@ -411,8 +412,6 @@ impl Session {
                 .pieces
                 .iter()
                 .map(|p| (p.pattern, p.collision)))
-            self.carry_drape();
-        } else if before.fabrics != self.doc.fabrics
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
@@ -564,9 +563,9 @@ impl Session {
             }
             other => self
                 .session_avatar(other, a)
+                .or_else(|| self.session_sewing(other, a))
                 .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_files(other, a))
-                .or_else(|| self.session_sewing(other, a))
                 .or_else(|| self.session_timeline(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))

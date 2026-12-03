@@ -462,8 +462,7 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
       card,
       h('div', { class: 'help-head' }, h('strong', null, t(`tool.${tool}`)), h('kbd', null, key), iconButton('close', t('help.hide'), () => app.setUi({ help: false }), { size: 14 })),
       app.ui.inside && (tool === 'pen' || tool === 'rectangle' || tool === 'ellipse') ? h('p', null, t(tool === 'pen' ? 'help.insidePen' : 'help.inside')) : null,
-      tool === 'trim' ? trimCard(app) : tool === 'graphic' ? graphicCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
-      tool === 'trim' ? trimCard(app) : tool === 'sew' && !waiting ? sewCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
+      tool === 'trim' ? trimCard(app) : tool === 'graphic' ? graphicCard(app) : tool === 'sew' && !waiting ? sewCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
     );
   };
   app.subscribe((change) => {

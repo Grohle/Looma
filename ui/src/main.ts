@@ -548,8 +548,7 @@ async function boot(): Promise<void> {
 
   // ---- keyboard -------------------------------------------------------------------------------
   const s = () => app.ui.selection;
-  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : tool === 'texture' ? app.setUi({ tool }) : tool === 'graphic' ? app.setUi({ tool, tab: 'graphics' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }));
-  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' && tool !== 'sew' ? 'both' : app.ui.layout }));
+  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : tool === 'texture' ? app.setUi({ tool }) : tool === 'graphic' ? app.setUi({ tool, tab: 'graphics' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' && tool !== 'sew' ? 'both' : app.ui.layout }));
   /** Makes the last change again on what is selected now. */
   const repeat = () => {
     const x = s();
@@ -698,7 +697,6 @@ async function boot(): Promise<void> {
       else if (x?.kind === 'graphic') app.run('graphic.delete', { graphics: chosenGraphics(app) });
       else if (x?.kind === 'print') app.run('print.delete', { print: x.id });
       else if (x?.kind === 'fabric' && !app.state.garment.patterns.some((p) => p.fabric === x.id)) app.run('fabric.delete', { fabric: x.id });
-      else if (x?.kind === 'seam') app.run('seam.delete', { seam: x.id });
       else if (x?.kind === 'seam') toSeams(app, 'seam.delete');
       else if (x?.kind === 'line') app.run('line.delete', { line: x.id });
       else if (x?.kind === 'edge') app.run('edge.set-curve', { pattern: x.pattern, point: x.point, through: [] });

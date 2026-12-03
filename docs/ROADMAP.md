@@ -49,41 +49,11 @@ Known limits of 0.1.0, each of which a phase below removes:
 - The desktop window is a browser's application window, not our own.
 - The catalogue's Spanish summaries are machine-translated and unreviewed; options and behaviour
   notes are in English only.
-- The catalogue's Spanish summaries are machine-translated and unreviewed;
-  options and behaviour notes are in English only.
-
-### 0.1.1
-
-Cloth on cloth (phase 1): collisions of the cloth with itself, layers, pins,
-frozen pieces, the drape stored in the project, elastics on an edge. With it,
-Repackshot's simulator and materials and its project files, plugins, updating
-from inside the application, the pen and its tools, and a window whose panels
-are resized and folded. Sewing by stretches and by rows, seams that are switched
-off or drawn in, and tacks (much of phase 2); and from phase 3, arranging pieces,
-measured changes to outlines, darts, notches, seam allowances, grain and notes.
-
-Known limits of it: two edges of cloth can cross where no corner meets a
-triangle; cloth that starts tangled stays tangled; with Repackshot's simulator
-narrow shoulder straps may settle a little high.
-
-With its usual 12 passes a frame the quick simulator leaves long garments longer than their cloth is: the
-T-shirt's hem hangs 28 mm lower and the dress's 113 mm lower than with 48 passes (mean strain 1.0 and
-0.9 % against 0.1 %). A coarse second mesh and over-relaxed links were tried and won back only a sixth
-of that, at the cost of every garment hanging otherwise, so they were left out.
-
-Since then, on the main branch: lines inside a piece, and much of phases 9 and 10
-(colourways, grading, points of measure, markers, bill of materials, DXF, SVG and HPGL
-both ways, PDF, glTF, STL and PLY). Known limits of these: nesting looks for good markers,
-not for the best there is, and does not fold the fabric; a copy in DXF follows the public
-descriptions of the AAMA and ASTM layers and has not been tried in other CAD programs; the
-corners a mirrored half gains when it is unfolded have no grading rule of their own until
-they are given one; trims made of parameters are not in the bill yet.
-
-Known limits of what is seen: stress and pressure come from the strain and the fabric's
-stiffness (estimated from its 0 to 100 resistances when it was not measured) on a body that
-does not give, and have not been compared with a measured garment; the distance to the body is
-known up to 25 mm; measures and views belong to the session and are kept in files of their own;
-mannequins have one pose.
+- With its usual 12 passes a frame the quick simulator leaves long garments longer than their cloth
+  is: the T-shirt's hem hangs 28 mm lower and the dress's 113 mm lower than with 48 passes (mean
+  strain 1.0 and 0.9 % against 0.1 %). A coarse second mesh and over-relaxed links were tried and
+  won back only a sixth of that, at the cost of every garment hanging otherwise, so they were left
+  out.
 
 ## Next, in order
 

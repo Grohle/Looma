@@ -310,8 +310,7 @@ impl Session {
     /// The lines drawn in the room besides the surfaces, each kind as pairs of points.
     pub fn room_lines(&mut self) -> Vec<(&'static str, Vec<Vec3>)> {
         let mut out = Vec::new();
-        let look = &self.seeing.look;
-        let (seams, sewing) = (look.shows("seams"), self.seeing.sewing);
+        let (seams, sewing) = (self.seeing.look.shows("seams"), self.seeing.sewing);
         if seams || sewing {
             let edges = self.laid_edges();
             let pairs = |line: &[Vec3]| line.windows(2).flat_map(|w| [w[0], w[1]]).collect::<Vec<_>>();
@@ -326,6 +325,7 @@ impl Session {
                 out.push(("edges", edges.iter().flat_map(|l| pairs(&l.1)).collect()));
             }
         }
+        let look = &self.seeing.look;
         if let Some(cloth) = self.cloth.as_ref().filter(|_| look.shows("threads")) {
             // From each point of a seam to the one it is drawn to, until they meet.
             let pos = cloth.positions_mm();
