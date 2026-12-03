@@ -83,7 +83,7 @@ export const FABRIC_STRINGS = {
   'mapHint.roughness': ['Light is matte, dark shines.', 'Lo claro es mate, lo oscuro brilla.'],
   'mapHint.metalness': ['White is metal.', 'Lo blanco es metal.'],
   'mapHint.opacity': ['White is cloth, black is a hole.', 'Lo blanco es tela, lo negro es un agujero.'],
-  'mapHint.height': ['Light is raised: it is shaded as relief; the surface itself is not moved.', 'Lo claro sobresale: se sombrea como relieve; la superficie no se mueve.'],
+  'mapHint.height': ['Light is raised: shaded as relief here, and in the engine’s pictures the face of the cloth is really moved out by it.', 'Lo claro sobresale: aquí se sombrea como relieve, y en las imágenes del motor la cara de la tela se desplaza de verdad.'],
   'mapHint.wash': ['Where the wash works: white the most.', 'Dónde actúa el lavado: en lo blanco, más.'],
 
   'texture.title': ['Size on the cloth', 'Tamaño en la tela'],

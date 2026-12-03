@@ -457,6 +457,42 @@ async function main() {
     await press('.color-window .btn', 'Cancel');
     check('Cancel closes it', (await run("return !!document.querySelector('.color-window')")) === false);
 
+    // ---- a height map raises the cloth in the engine's pictures
+    writeFileSync(join(out, 'quilt.png'), png(64, 64, (x, y) => {
+      const v = Math.round(255 * Math.max(0, Math.cos(((x - 32) / 64) * Math.PI) * Math.cos(((y - 32) / 64) * Math.PI)));
+      return [v, v, v, 255];
+    }));
+    await open('block=t-shirt&lang=en&theme=dark&layout=both');
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    await press('.panel-right .seg button', 'Front');
+    next = ['quilt.png'];
+    await run("[...document.querySelectorAll('.panel-right .field')].find((e) => e.querySelector('.field-label').textContent === 'Height map').querySelector('.map-field .icon-btn').click()");
+    await sleep(600);
+    check('a picture becomes the height map', /quilt/.test(await value('Height map')), await value('Height map'));
+    // Lengths are typed in centimetres here.
+    await type('Width', '4');
+    check('the relief repeats every 40 mm', Math.abs(Number(await value('Width')) - 4) < 0.01, await value('Width'));
+    const shoot = async (name) => {
+      const n = await run('return window.kept.length');
+      await run("document.querySelector('.brand').click()");
+      await sleep(150);
+      await press('.menu-item', 'Pictures…');
+      await sleep(200);
+      await run("const s = [...document.querySelectorAll('.picture-form .field')].find((e) => e.querySelector('.field-label').textContent === 'What').querySelector('select'); s.selectedIndex = [...s.options].findIndex((o) => o.textContent === 'Four sides'); s.dispatchEvent(new Event('change'));");
+      await sleep(100);
+      await press('.form-window .btn', 'Make and save…');
+      await until('the picture is made', `return window.kept.length > ${n}`, 120_000);
+      const bytes = await run('const b = await window.kept.at(-1).arrayBuffer(); return [...new Uint8Array(b)];');
+      writeFileSync(join(out, `${name}.png`), Buffer.from(bytes));
+      return bytes.length;
+    };
+    await type('Height of white', '0.01');
+    const flatSize = await shoot('relief-off');
+    await type('Height of white', '6');
+    const raisedSize = await shoot('relief-on');
+    check('the engine’s picture shows the raised cloth', flatSize !== raisedSize, `${flatSize} ${raisedSize}`);
+
     // ---- the fabric library
     const fabricCount = () => run("return Number([...document.querySelectorAll('.panel-left .tab')].find((x) => x.querySelector('.tab-name').textContent === 'Fabrics').querySelector('.count').textContent)");
     const items = () => run("return [...document.querySelectorAll('.library-item .row-name')].map((e) => e.textContent)");

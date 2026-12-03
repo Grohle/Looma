@@ -13,6 +13,7 @@ mod graphics;
 mod looks;
 mod measured;
 mod pieces;
+mod relief;
 mod roll;
 mod uv;
 

@@ -121,8 +121,15 @@ impl Session {
         let body_shown = self.body_shown();
         self.ensure_shape();
         let worn: Vec<render::Worn> = match &dressed {
+        self.ensure_body();
+        let mut worn: Vec<render::Worn> = match &dressed {
             Some(d) if d.colors.is_empty() => d.runs.iter().map(|r| self.worn(r, true)).collect(),
             _ => Vec::new(),
+        };
+        // Fabrics with a height map have their relief raised (session/fabrics/relief.rs).
+        let raised = match &dressed {
+            Some(d) if d.colors.is_empty() => self.raised(d, &mut worn),
+            _ => None,
         };
         let (look, body) = (&self.seeing.look, &self.body.as_ref().expect("the body was just built").mesh);
         let mut surfaces: Vec<Surface<'_>> = Vec::new();
@@ -140,12 +147,16 @@ impl Session {
             });
         }
         if let Some(d) = &dressed {
+            let (positions, normals, triangles, flat) = match &raised {
+                Some(r) => (&r.positions, &r.normals, &r.triangles, &r.flat),
+                None => (&d.positions, &d.normals, &d.triangles, &d.flat),
+            };
             let paint =
-                if d.colors.is_empty() { Paint::Fabrics(&worn, &d.flat) } else { Paint::Points(&d.colors) };
+                if d.colors.is_empty() { Paint::Fabrics(&worn, flat) } else { Paint::Points(&d.colors) };
             surfaces.push(Surface {
-                positions: &d.positions,
-                normals: &d.normals,
-                triangles: &d.triangles,
+                positions,
+                normals,
+                triangles,
                 paint,
                 faces: look.cloth_faces(),
                 back: look.back(),
