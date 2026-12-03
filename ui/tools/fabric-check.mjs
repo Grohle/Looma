@@ -288,6 +288,52 @@ async function main() {
     check('and opened', (await run("return document.querySelectorAll('.panel-left .fabric-row').length")) === 3);
     await picture('library');
 
+    // ---- the emulator: a fabric from measurements of three strips
+    const fill = async (name, v) => {
+      const done = await run(`const i = [...document.querySelectorAll('.emulator input')].find((x) => x.getAttribute('aria-label') === ${JSON.stringify(name)}); if (!i) return false; i.value = ${JSON.stringify(String(v))}; i.dispatchEvent(new Event('input')); return true;`);
+      if (!done) throw new Error(`the emulator has no "${name}"`);
+    };
+    const strips = { 'Weft (across)': [60, 80, [[1, 0.5], [2, 1], [3, 1.5]]], 'Warp (along)': [70, 80, [[1, 1], [2, 2], [3, 3]]], Bias: [50, 75, [[2, 0.1], [4, 0.2], [6, 0.3]]] };
+    await press('.panel-left .btn', 'Fabric from measurements…');
+    check('the emulator opens on what to cut and weigh', /220 × 30 mm/.test(await run("return document.querySelector('.emulator-help')?.textContent ?? ''")));
+    await fill('Weight of the three strips', 2.97);
+    await fill('Thickness', 0.3);
+    await press('.emulator .btn', 'Next');
+    check('next is bending, one strip after another', (await run("return document.querySelectorAll('.emulator .emulator-strip').length")) === 3 && /Contact/.test(await run("return document.querySelector('.emulator-fields').textContent")));
+    for (const [way, [contact, length]] of Object.entries(strips)) {
+      await fill(`${way} Contact (A)`, contact);
+      await fill(`${way} Length (B)`, length);
+    }
+    await press('.emulator .btn', 'Next');
+    for (const [way, [, , pairs]] of Object.entries(strips)) {
+      for (const [k, [mm, kgf]] of pairs.entries()) {
+        await fill(`${way} Elongation ${k + 1}`, mm);
+        await fill(`${way} Force ${k + 1}`, kgf);
+      }
+    }
+    await picture('emulator-stretch');
+    await press('.emulator .btn', 'Next');
+    await run("const i = document.querySelector('.emulator-fields input[type=text]'); i.value = 'Measured poplin'; i.dispatchEvent(new Event('change'));");
+    await press('.emulator .btn', 'Compute');
+    const outcome = await run("return document.querySelector('.emulator-result')?.textContent ?? ''");
+    check('computing makes the fabric: 2.97 g over three strips is 150 g/m²', /150 g\/m²/.test(outcome) && /kN\/m/.test(outcome), outcome.slice(0, 120));
+    check('and it is in the library', await run("return [...document.querySelectorAll('.panel-left .row-name')].some((e) => e.textContent === 'Measured poplin')"));
+    await picture('emulator');
+    await press('.emulator .btn', 'Close');
+    check('closing selects it', (await run("return document.querySelector('.panel-left .list-row.selected .row-name')?.textContent")) === 'Measured poplin');
+    await press('.panel-right .btn', 'Measure this fabric…');
+    await press('.emulator .btn', 'Enter all values');
+    check('all the values can be typed on one page', (await run("return document.querySelectorAll('.emulator-fields input[type=number]').length")) === 2 + 6 + 30);
+    check('it gives the result to the fabric it was opened from', (await run("return document.querySelector('.emulator-fields select')?.selectedOptions[0]?.textContent")) === 'Measured poplin');
+    await press('.emulator .btn', 'Compute');
+    check('what is missing is said', /Missing: Weight/.test(await run("return document.querySelector('.toast')?.textContent ?? ''")));
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
+    await sleep(300);
+    check('on a phone it fits across', await run("const w = document.querySelector('.window.emulator'); return w.scrollWidth <= w.clientWidth + 1 && w.getBoundingClientRect().right <= innerWidth + 1;"));
+    await picture('emulator-phone');
+    await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await press('.emulator .btn', 'Cancel');
+
     // ---- Spanish, light, and a phone
     await open('block=t-shirt&lang=es&theme=light&layout=both');
     await press('.panel-left .tab', 'Tejidos1');

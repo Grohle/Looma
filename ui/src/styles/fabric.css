@@ -115,3 +115,105 @@
   position: fixed;
   z-index: 60;
 }
+
+/* The fabric emulator: what to measure beside where it is typed, one above the other when narrow. */
+.emulator-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  padding: 0 var(--s4) var(--s3);
+  list-style: none;
+  font-size: var(--fs-label);
+  color: var(--ink-2);
+  counter-reset: step;
+}
+
+.emulator-steps li::before {
+  counter-increment: step;
+  content: counter(step) '. ';
+}
+
+.emulator-steps .is-current {
+  color: var(--ink-0);
+  font-weight: 600;
+}
+
+.emulator-steps .is-done {
+  color: var(--ink-1);
+}
+
+.window.emulator {
+  container-type: inline-size;
+  width: min(780px, 100%);
+}
+
+.emulator-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  min-height: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+@container (min-width: 600px) {
+  .emulator-body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+.emulator-help p {
+  margin: 0 0 var(--s2);
+  font-size: var(--fs-label);
+  color: var(--ink-1);
+}
+
+.emulator-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.emulator-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin: 0;
+  padding: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.emulator-strip legend {
+  padding: 0 var(--s1);
+  font-size: var(--fs-label);
+  color: var(--ink-0);
+}
+
+.emulator-pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s1);
+}
+
+.emulator-sub {
+  margin: var(--s2) 0 0;
+  font-size: var(--fs-label);
+  color: var(--ink-0);
+}
+
+.emulator-result dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s1) var(--s3);
+  margin: 0 0 var(--s2);
+  font-size: var(--fs-label);
+}
+
+.emulator-result dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-0);
+}

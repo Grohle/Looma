@@ -7,6 +7,7 @@ import { h } from '../dom';
 import { type FabricData, KINDS, type MaterialJson, type Slot, SLOTS } from '../engine';
 import { safeFileName } from '../host';
 import { t } from '../strings';
+import { openEmulator } from './emulator';
 import { lengthField } from './inspector';
 
 type Row = (selected: boolean, onClick: () => void, ...children: (Node | string | null)[]) => HTMLElement;
@@ -172,6 +173,7 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
         button(t('fabrics.open'), () => void openFabric(app), { icon: 'open' }),
         button(t('fabrics.saveAll'), () => void saveFabric(app, null), { icon: 'save' }),
         button(t('fabrics.folder'), () => app.run('fabric.add-folder')),
+        button(t('emulator.open'), () => openEmulator(app)),
         app.ui.art.copied ? button(t('fabrics.paste'), () => pasteFabric(app)) : null,
         h('p', { class: 'muted' }, t('fabrics.dropHint')),
       ),
@@ -407,6 +409,7 @@ export function fabricActions(app: App, f: FabricData): HTMLElement[] {
       button(t('fabrics.save'), () => void saveFabric(app, f), { icon: 'save' }),
       button(t('fabrics.saveGlb'), () => void app.saveResult('fabric.export-gltf', { fabric: f.id })),
       button(t('fabrics.load'), () => void openFabric(app, f.id), { icon: 'open' }),
+      button(t('emulator.measure'), () => openEmulator(app, f.id)),
     ),
     field(
       t('fabrics.parts'),

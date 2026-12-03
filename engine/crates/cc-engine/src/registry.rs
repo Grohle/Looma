@@ -1226,7 +1226,7 @@ pub const COMMANDS: &[CommandSpec] = &[
          req("bias_stretch", ParamKind::Points, "Stretch on the bias: three to five pairs of elongation (mm) and force (kgf).", "Estiramiento al bies: de tres a cinco pares de alargamiento (mm) y fuerza (kgf)."),
          opt("fabric", ParamKind::Id, "Give it to this fabric.", "Dárselo a este tejido."),
          NAME_OPT],
-        []),
+        ["emulator.mode", "emulator.compute", "emulator.enter-all-values", "emulator.fabric-weight", "emulator.fabric-thickness", "emulator.bending-test", "emulator.stretch-test"]),
     command!("fabric.add-folder", Edit, ["New fabric folder", "Nueva carpeta de tejidos"],
         ["Adds a folder to the list of fabrics.", "Añade una carpeta a la lista de tejidos."],
         [NAME_OPT],
