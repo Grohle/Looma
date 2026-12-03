@@ -424,3 +424,119 @@
 .color-size {
   accent-color: var(--ink-0);
 }
+
+/* The fabric library: a window beside the views, which leaves the list of fabrics free to drop on. */
+.window.library-window {
+  position: fixed;
+  top: calc(var(--header-h) + var(--s2));
+  right: var(--s4);
+  z-index: 40;
+  width: min(380px, calc(100% - 2 * var(--s4)));
+  max-height: calc(100% - var(--header-h) - 2 * var(--s4));
+  overflow: visible;
+}
+
+.library-window .window-head {
+  padding-right: var(--s2);
+}
+
+.library-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: 0 var(--s4) var(--s2);
+}
+
+.library-tools .row > .text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.library-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  min-height: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+.library-item {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  padding: 0 var(--s2);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: grab;
+}
+
+.library-item:hover,
+.library-item:focus-visible {
+  border-color: var(--line-strong);
+  background: var(--hover);
+}
+
+.library-item.is-icon {
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 84px;
+  padding: var(--s1);
+  font-size: var(--fs-aux);
+  text-align: center;
+}
+
+.library-item.is-icon .library-swatch {
+  width: 56px;
+  height: 56px;
+}
+
+.library-item .row-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-item.is-icon .row-name {
+  width: 100%;
+}
+
+.library-preview {
+  position: absolute;
+  right: calc(100% + var(--s2));
+  width: 220px;
+  padding: var(--s3);
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  font-size: var(--fs-label);
+}
+
+.library-preview dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s1) var(--s2);
+  margin: 0;
+}
+
+.library-preview dt {
+  color: var(--ink-2);
+}
+
+.library-preview dd {
+  margin: 0;
+  color: var(--ink-0);
+  overflow-wrap: anywhere;
+}
+
+.library-preview.is-under {
+  position: static;
+  width: auto;
+  margin: 0 var(--s4) var(--s3);
+  box-shadow: none;
+}

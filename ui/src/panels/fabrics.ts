@@ -8,6 +8,7 @@ import { type FabricData, KINDS, type MaterialJson, type Slot, SLOTS } from '../
 import { safeFileName } from '../host';
 import { t } from '../strings';
 import { openEmulator } from './emulator';
+import { openLibrary, takesLibrary } from './library';
 import { lengthField } from './inspector';
 import { openUvEditor } from './uv';
 
@@ -107,12 +108,15 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
     el.title = [f.name, f.item && `${t('trims.item')} ${f.item}`, f.classification, f.supplier, f.owner, `${Math.round(f.weight)} g/m²`, t('fabric.usedBy', { count: used(f) })].filter(Boolean).join('\n');
     el.draggable = true;
     el.addEventListener('dragstart', (e) => e.dataTransfer?.setData('looma/fabric', String(f.id)));
-    return h(
+    return takesLibrary(
+      app,
+      h(
       'div',
       { class: 'fabric-row' },
       takesFiles(el, (files) => bringIn(app, files, f.id)),
       pieces.length > 0 ? iconButton('check', t('fabrics.assign'), () => app.run('fabric.assign', { fabric: f.id, patterns: pieces })) : null,
       used(f) === 0 && g.fabrics.length > 1 ? iconButton('trash', t('common.delete'), () => app.run('fabric.delete', { fabric: f.id })) : null,
+      ),
     );
   };
   const folders = (artwork(app).folders ?? []).map((x) => {
@@ -147,7 +151,7 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
         app.run('fabric.set-folder', { fabric: id, folder: x.id });
       }
     });
-    return h('div', null, takesFiles(head, (files) => bringIn(app, files, undefined, x.id)), open ? inside.map(line) : null);
+    return h('div', null, takesLibrary(app, takesFiles(head, (files) => bringIn(app, files, undefined, x.id)), x.id), open ? inside.map(line) : null);
   });
   const find = h('input', { class: 'text-input', type: 'search', value: search, placeholder: t('fabrics.search'), 'aria-label': t('fabrics.search'), onchange: () => setArt(app, { search: find.value }) });
   const add = () => {
@@ -160,7 +164,9 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
     ...folders,
     ...shown.filter((f) => f.folder === undefined).map(line),
     shown.length === 0 ? h('div', { class: 'empty' }, h('p', null, t('fabrics.none'))) : null,
-    takesFiles(
+    takesLibrary(
+      app,
+      takesFiles(
       h(
         'div',
         { class: 'list-foot row' },
@@ -174,12 +180,14 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
         button(t('fabrics.open'), () => void openFabric(app), { icon: 'open' }),
         button(t('fabrics.saveAll'), () => void saveFabric(app, null), { icon: 'save' }),
         button(t('fabrics.folder'), () => app.run('fabric.add-folder')),
+        button(t('library.open'), () => openLibrary(app), { icon: 'catalog' }),
         button(t('emulator.open'), () => openEmulator(app)),
         button(t('uv.open'), () => openUvEditor(app)),
         app.ui.art.copied ? button(t('fabrics.paste'), () => pasteFabric(app)) : null,
         h('p', { class: 'muted' }, t('fabrics.dropHint')),
       ),
       (files) => bringIn(app, files),
+      ),
     ),
   ];
 }

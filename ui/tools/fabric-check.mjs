@@ -457,6 +457,56 @@ async function main() {
     await press('.color-window .btn', 'Cancel');
     check('Cancel closes it', (await run("return !!document.querySelector('.color-window')")) === false);
 
+    // ---- the fabric library
+    const fabricCount = () => run("return Number([...document.querySelectorAll('.panel-left .tab')].find((x) => x.querySelector('.tab-name').textContent === 'Fabrics').querySelector('.count').textContent)");
+    const items = () => run("return [...document.querySelectorAll('.library-item .row-name')].map((e) => e.textContent)");
+    await press('.panel-left .btn', 'Library…');
+    const ready = await items();
+    check('the library shows the ready-made fabrics', ready.length >= 5, String(ready.length));
+    await run("const i = document.querySelector('.library-window input[type=search]'); i.value = 'denim'; i.dispatchEvent(new Event('change'));");
+    await sleep(100);
+    const denims = await items();
+    check('and finds them by name', denims.length >= 1 && denims.length < ready.length && denims.every((n) => /denim/i.test(n)), denims.join());
+    await run("document.querySelector('.library-item').dispatchEvent(new MouseEvent('mouseenter'))");
+    await sleep(700);
+    check('resting on one shows what it is', await run("const p = document.querySelector('.library-preview'); return !p.hidden && p.textContent.includes('Weight') && p.textContent.includes('g/m²');"));
+    const fabricsBefore = await fabricCount();
+    await run("document.querySelector('.library-item').dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
+    await sleep(300);
+    check('a double click brings it into the garment, and says so', (await fabricCount()) === fabricsBefore + 1 && (await run("return document.querySelector('.toast')?.textContent ?? ''")).includes('is now one of the fabrics') && (await run("return document.querySelector('.panel-left .list-row.selected .row-name')?.textContent")) === denims[0], `${fabricsBefore} ${await fabricCount()}`);
+    await run("const i = document.querySelector('.library-window input[type=search]'); i.value = ''; i.dispatchEvent(new Event('change'));");
+    await sleep(100);
+    await run("const d = new DataTransfer(); document.querySelectorAll('.library-item')[1].dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: d })); const to = document.querySelector('.panel-left .list-foot'); to.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: d })); to.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: d }));");
+    await sleep(300);
+    check('so does dragging one onto the list of fabrics', (await fabricCount()) === fabricsBefore + 2);
+    await press('.library-window .tab', 'My fabrics');
+    check('my fabrics start empty', (await items()).length === 0);
+    await press('.library-window .btn', 'Keep the selected fabric here');
+    await sleep(300);
+    next = [join('saved', 'cotton.looma')];
+    await press('.library-window .btn', 'Add fabric files…');
+    await sleep(600);
+    check('fabrics of the garment and fabric files are kept in it', JSON.stringify(await items()) === JSON.stringify(['Cotton copy', ready[1]].sort((x, y) => x.localeCompare(y))), JSON.stringify(await items()));
+    await picture('library-window');
+    await open('block=t-shirt&lang=en&theme=dark&layout=both');
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .btn', 'Library…');
+    await press('.library-window .tab', 'My fabrics');
+    await sleep(300);
+    check('and are still there for another garment', (await items()).length === 2);
+    await run("document.querySelector('.library-item .row-name').closest('.library-item').dispatchEvent(new MouseEvent('mouseenter'))");
+    await sleep(700);
+    check('their preview tells their information', await run("return document.querySelector('.library-preview').textContent.includes('Item number')"));
+    await run("[...document.querySelectorAll('.library-item')].find((e) => e.textContent.includes('Cotton')).dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
+    await sleep(400);
+    check('one of mine comes into the garment with its pictures', (await fabricCount()) === 2);
+    await run("document.querySelector('.library-item .icon-btn').click()");
+    await sleep(300);
+    check('and one is taken out of the library', (await items()).length === 1);
+    await run("document.querySelector('.library-item .icon-btn').click()");
+    await sleep(300);
+    await press('.library-window .icon-btn', 'Close the library');
+
     // ---- a colourway's colour from the library
     await open('block=t-shirt&lang=en&theme=dark&layout=both&bench=colors');
     await run("[...document.querySelectorAll('.bench .btn')].find((b) => b.textContent.trim() === 'New colourway').click()");
