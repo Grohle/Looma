@@ -1561,6 +1561,7 @@ impl Session {
                 self.ensure_cloth()?;
                 let body = if with_avatar { Some(self.ensure_body().mesh.clone()) } else { None };
                 let trims = self.trim_parts(true);
+                let (parts, pictures) = self.dressed_parts(body.as_ref(), false, true)?;
                 let cloth = self.cloth.as_ref().expect("the cloth was just built");
                 Ok(Json::obj()
                     .with(
@@ -1571,6 +1572,7 @@ impl Session {
                             body.as_ref(),
                             &self.prop_surfaces(),
                             &trims,
+                            (&parts, &pictures),
                         )),
                     )
                     .with("extension", Json::str("repack")))

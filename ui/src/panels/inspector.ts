@@ -7,6 +7,8 @@ import { button, field, numberField, section, segmented, select, slider, textFie
 import { h, setChildren } from '../dom';
 import type { EdgeRef, FabricData, InnerData, PatternData, PropData, SeamData } from '../engine';
 import { t } from '../strings';
+import { fabricActions, fabricLooks, onPiece } from './fabrics';
+import { artInspector } from './graphics';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
 import { pickedProps } from '../wares';
@@ -405,6 +407,7 @@ function pattern(app: App, p: PatternData): HTMLElement[] {
       ),
     ),
     section(t('choose.title'), h('div', { class: 'row' }, ...(['sewn', 'fabric', 'layer', 'particle-distance'] as const).map((how) => button(t(`choose.${how}`), () => app.choose(how))))),
+    onPiece(app, p.id, p.cutting?.grain ?? 0),
     cutting(app, p),
     section(
       t('pattern.arrange'),
@@ -492,6 +495,7 @@ function edge(app: App, p: PatternData, pointId: number): HTMLElement[] {
             { class: 'row' },
             h('span', { class: 'readout' }, seamSentence(app, sewn)),
             button(t('seam.show'), () => app.select({ kind: 'seam', id: sewn.id })),
+            button(t('piece.match'), () => app.run('texture.match', { ...ref })),
           )
         : h(
             'div',
@@ -660,8 +664,8 @@ function fabric(app: App, f: FabricData): HTMLElement[] {
       f.weave === 'smooth' ? null : field(t('fabric.threads'), numberField(f.threads, { min: 1, max: 200 }, (threads) => app.run('fabric.update', { fabric: f.id, threads }))),
       f.weave === 'smooth' ? null : field(t('fabric.depth'), slider(app, f.depth, { min: 0, max: 1, step: 0.01, digits: 2 }, set('depth'))),
       field(t('fabric.fuzz'), slider(app, f.fuzz, { min: 0, max: 1, step: 0.01, digits: 2 }, set('fuzz'))),
-      field(t('fabric.roughness'), slider(app, f.roughness, { min: 0, max: 1, step: 0.01, digits: 2 }, set('roughness'))),
     ),
+    ...fabricLooks(app, f),
     section(
       t('fabric.behaviour'),
       f.measured ? h('p', { class: 'muted' }, t('fabric.measured')) : null,
@@ -674,10 +678,14 @@ function fabric(app: App, f: FabricData): HTMLElement[] {
       resistance('shear', t('fabric.shear'), f.shear, t('fabric.shearHint')),
       resistance('bend_weft', t('fabric.bendWeft'), f.bendWeft, t('fabric.bendHint')),
       resistance('bend_warp', t('fabric.bendWarp'), f.bendWarp, t('fabric.bendHint')),
+      resistance('bend_bias', t('fabric.bendBias'), f.bendBias ?? (f.bendWeft + f.bendWarp) / 2, t('fabric.bendBiasHint')),
+      resistance('damping', t('fabric.damping'), f.damping ?? 0, t('fabric.dampingHint')),
+      field(t('fabric.thickness'), numberField(f.thickness, { min: 0.05, max: 20, step: 0.05, digits: 2, unit: 'mm' }, (thickness) => app.run('fabric.update', { fabric: f.id, thickness })), t('piece.drawnHint')),
       field(t('fabric.friction'), slider(app, f.friction, { min: 0, max: 1, step: 0.01, digits: 2 }, set('friction')), t('fabric.frictionHint')),
     ),
     section(
       t('common.actions'),
+      ...fabricActions(app, f),
       h(
         'div',
         { class: 'row' },
@@ -733,6 +741,7 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string]): 
       const found = g.fabrics.find((x) => x.id === s.id);
       if (found) [content, heading] = [fabric(app, found), found.name];
     }
+    if (s?.kind === 'graphic' || s?.kind === 'graphicStyle' || s?.kind === 'print') [content, heading] = artInspector(app, s);
     if (s?.kind === 'trim' || s?.kind === 'trimStyle') [content, heading] = trimInspector(app, s);
     if (content.length === 0) content = garment(app);
     title.textContent = heading;

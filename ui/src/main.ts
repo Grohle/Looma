@@ -9,6 +9,7 @@ import { nestView } from './view-nest';
 import './styles/components.css';
 import './styles/plugins.css';
 import './styles/trims.css';
+import './styles/fabric.css';
 import './styles/seeing.css';
 import './styles/production.css';
 import './styles/mannequin.css';
@@ -40,6 +41,9 @@ import { type Lang, setLang, t } from './strings';
 import { cancelTrim, deleteTrims, setTrim } from './trims';
 import { trimGrab } from './trims3d';
 import { tieGrab, tintProps } from './wares';
+import { artGizmo, artGrab } from './art-tools';
+import { chosenGraphics, copyGraphics } from './artwork';
+import { copyFabric, pasteFabric } from './panels/fabrics';
 import { View2d } from './view2d';
 import { numberHelp } from './controls';
 import { restoreDesk, startingGarment } from './desk';
@@ -273,6 +277,7 @@ async function boot(): Promise<void> {
     try {
       if (app.ui.ware.tying) return tieGrab(app, rayArgs, ray);
       if (app.ui.tool === 'trim') return trimGrab(app, rayArgs, ray);
+      if (app.ui.tool === 'texture' || app.ui.tool === 'graphic') return artGrab(app, rayArgs, ray);
       if (app.ui.roomTool === 'pin') {
         const hit = engine.execute<Picked>('sim.pick', rayArgs(ray));
         if (!hit.hit) return null;
@@ -363,6 +368,7 @@ async function boot(): Promise<void> {
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
@@ -489,11 +495,11 @@ async function boot(): Promise<void> {
 
   // ---- keyboard -------------------------------------------------------------------------------
   const s = () => app.ui.selection;
-  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }));
+  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : tool === 'texture' ? app.setUi({ tool }) : tool === 'graphic' ? app.setUi({ tool, tab: 'graphics' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }));
   /** Makes the last change again on what is selected now. */
   const repeat = () => {
     const x = s();
-    const args = !x || x.kind === 'avatar' || x.kind === 'line' || x.kind === 'trim' || x.kind === 'trimStyle' ? {} : 'point' in x ? { pattern: x.pattern, point: x.point } : { [x.kind]: x.id };
+    const args = !x || x.kind === 'avatar' || x.kind === 'line' || x.kind === 'trim' || x.kind === 'trimStyle' || x.kind === 'graphic' || x.kind === 'graphicStyle' || x.kind === 'print' ? {} : 'point' in x ? { pattern: x.pattern, point: x.point } : { [x.kind]: x.id };
     const done = app.run<{ en: string; es: string }>('edit.repeat', args);
     if (done) app.say(app.label(done));
   };
@@ -523,8 +529,11 @@ async function boot(): Promise<void> {
       run: () => {
         const x = s();
         if (x?.kind === 'trim' && x.of === 'fastener') setTrim(app, { paste: { ids: x.ids, mirror: false } });
+        else if (x?.kind === 'graphic') copyGraphics(app);
+        else if (x?.kind === 'fabric') copyFabric(app, x.id);
       },
     },
+    { id: 'ui.paste', title: 'fabrics.paste', keys: ['ctrl+v'], run: () => void pasteFabric(app, app.ui.selection?.kind === 'fabric' ? app.ui.selection.id : undefined) },
     { id: 'ui.choose-all', title: 'choose.all', keys: ['ctrl+a'], run: () => app.choose('all') },
     { id: 'ui.choose-others', title: 'choose.others', keys: ['ctrl+shift+i'], run: () => app.choose('others') },
     { id: 'ui.drape', title: 'drape.start', keys: ['space'], run: () => (app.ui.layout === 'nest' ? nesting.start() : toggleDrape()) },
@@ -584,7 +593,8 @@ async function boot(): Promise<void> {
     } else if (x.kind === 'pattern') {
       const gesture = app.gesture();
       for (const pattern of [x.id, ...app.ui.also]) app.run('pattern.move', { pattern, dx: dx! * flat, dy: dy! * flat, gesture });
-    } else if (x.kind === 'point') app.run('point.move', { pattern: x.pattern, point: x.point, dx: dx! * flat, dy: dy! * flat });
+    } else if (x.kind === 'graphic') app.run('graphic.move', { graphics: chosenGraphics(app), dx: dx! * flat, dy: dy! * flat });
+    else if (x.kind === 'point') app.run('point.move', { pattern: x.pattern, point: x.point, dx: dx! * flat, dy: dy! * flat });
     else return false;
     return true;
   };
@@ -631,6 +641,9 @@ async function boot(): Promise<void> {
       if (x?.kind === 'pattern') app.run('pattern.delete', { pattern: x.id });
       else if (x?.kind === 'point') app.run('point.delete', { pattern: x.pattern, point: x.point });
       else if (x?.kind === 'trim') deleteTrims(app, x);
+      else if (x?.kind === 'graphic') app.run('graphic.delete', { graphics: chosenGraphics(app) });
+      else if (x?.kind === 'print') app.run('print.delete', { print: x.id });
+      else if (x?.kind === 'fabric' && !app.state.garment.patterns.some((p) => p.fabric === x.id)) app.run('fabric.delete', { fabric: x.id });
       else if (x?.kind === 'seam') app.run('seam.delete', { seam: x.id });
       else if (x?.kind === 'line') app.run('line.delete', { line: x.id });
       else if (x?.kind === 'edge') app.run('edge.set-curve', { pattern: x.pattern, point: x.point, through: [] });

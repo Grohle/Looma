@@ -6,6 +6,7 @@ import { PLUGIN_STRINGS } from './strings-plugins';
 import { SEEING_STRINGS } from './strings-seeing';
 import { NEST_STRINGS } from './strings-nest';
 import { TRIM_STRINGS } from './strings-trims';
+import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
 import { FILE_STRINGS } from './strings-files';
 import { WARE_STRINGS } from './strings-wares';
@@ -21,6 +22,7 @@ const TABLE = {
   ...NEST_STRINGS,
   ...FILE_STRINGS,
   ...WARE_STRINGS,
+  ...FABRIC_STRINGS,
   'boot.loading': ['Loading the engine…', 'Cargando el motor…'],
   'boot.failed': ['Looma could not start: {reason}', 'Looma no pudo arrancar: {reason}'],
   'boot.noWebgl': ['This device has no WebGL 2, so the fitting room cannot be drawn. The pattern table still works.', 'Este dispositivo no tiene WebGL 2, así que el probador no se puede dibujar. La mesa de patrones sí funciona.'],

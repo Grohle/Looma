@@ -564,3 +564,71 @@ fn what_is_drawn_comes_with_the_sheets_it_names() {
     assert!(b.0.sheet("nothing").is_none());
     assert_eq!(piece.get("decals").and_then(Json::as_array).map(<[Json]>::len), Some(1));
 }
+
+#[test]
+fn other_programs_get_the_pictures_too() {
+    let mut b = Bench::new();
+    b.run("avatar.set", r#"{"visible":false}"#);
+    b.run("sim.settings", r#"{"particle_distance":40}"#);
+    let (p, _) = b.piece(300.0, 400.0);
+    let f = b.doc().fabrics[0].id;
+    let image = add(&mut b, &quarters(), "q.png");
+    b.run("fabric.set-map", &format!(r#"{{"fabric":{f},"image":{image}}}"#));
+    b.run("fabric.set-texture", &format!(r#"{{"fabric":{f},"width":100}}"#));
+    b.run("graphic.add", &format!(r#"{{"pattern":{p},"image":{image},"x":140,"width":100}}"#));
+    let glb = b.run("export.model", r#"{"format":"glb"}"#);
+    let bytes = cc_core::base64::decode(glb.get("data").and_then(Json::as_str).unwrap()).unwrap();
+    let length = u32::from_le_bytes(bytes[12..16].try_into().unwrap()) as usize;
+    let root = Json::parse(std::str::from_utf8(&bytes[20..20 + length]).unwrap()).unwrap();
+    let count = |key: &str| root.get(key).and_then(Json::as_array).map_or(0, <[Json]>::len);
+    // One picture for both, and the graphic as a sheet of its own.
+    assert_eq!((count("meshes"), count("images"), count("textures"), count("materials")), (2, 1, 1, 2));
+    let own = &root.get("materials").unwrap().as_array().unwrap()[0];
+    assert!(own.get("pbrMetallicRoughness").unwrap().get("baseColorTexture").is_some());
+    // The OBJ: places on the picture by the size of the repeat, the graphic cut where the piece ends.
+    let set = b.run("export.obj-set", "{}");
+    let files = set.get("files").and_then(Json::as_array).unwrap();
+    let text = |k: usize| {
+        let data = cc_core::base64::decode(files[k].get("data").and_then(Json::as_str).unwrap()).unwrap();
+        String::from_utf8_lossy(&data).to_string()
+    };
+    assert_eq!(files.len(), 3);
+    let (obj, mtl) = (text(0), text(1));
+    assert!(mtl.contains("map_Kd picture1.png") && obj.contains("usemtl m2"));
+    let sheet = obj.split("\no ").last().unwrap();
+    let xs: Vec<f32> = sheet
+        .lines()
+        .filter_map(|l| l.strip_prefix("v "))
+        .map(|l| l.split(' ').next().unwrap().parse().unwrap())
+        .collect();
+    let (lo, hi) = xs.iter().fold((f32::MAX, f32::MIN), |m, x| (m.0.min(*x), m.1.max(*x)));
+    assert!((lo - 90.0).abs() < 0.5 && (hi - 150.0).abs() < 0.5, "{lo} {hi}");
+    let repack = b.run("export.repackshot", r#"{"avatar":false}"#);
+    let repack = Json::parse(repack.get("text").and_then(Json::as_str).unwrap()).unwrap();
+    assert_eq!(repack.get("images").and_then(Json::as_array).map(<[Json]>::len), Some(1));
+}
+
+#[test]
+fn a_fabric_goes_to_gltf_and_back() {
+    let mut b = Bench::new();
+    let f = b.doc().fabrics[0].id;
+    let image = add(&mut b, &quarters(), "q.png");
+    b.run("fabric.set-map", &format!(r#"{{"fabric":{f},"image":{image}}}"#));
+    b.run("fabric.generate-maps", &format!(r#"{{"fabric":{f}}}"#));
+    b.run("fabric.set-texture", &format!(r#"{{"fabric":{f},"width":64}}"#));
+    b.run("fabric.update", &format!(r##"{{"fabric":{f},"name":"Check","weight":321,"bend_warp":77}}"##));
+    let out = b.run("fabric.export-gltf", &format!(r#"{{"fabric":{f}}}"#));
+    let data = out.get("data").and_then(Json::as_str).unwrap();
+    let mut other = Bench::new();
+    other.run("fabric.import-gltf", &format!(r#"{{"data":"{data}"}}"#));
+    let g = other.doc().fabrics.last().unwrap();
+    assert_eq!((g.name.as_str(), g.weight, g.bend_warp, g.color), ("Check", 321.0, 77.0, [1.0; 3]));
+    let m = g.look.material;
+    assert!(
+        m.map(Slot::Color).is_some() && m.map(Slot::Normal).is_some() && m.map(Slot::Roughness).is_some()
+    );
+    assert!(near(m.size, 64.0, 64.0), "{:?}", m.size);
+    for bad in ["", "AAAA", "eyJhIjoxfQ=="] {
+        assert!(other.fails("fabric.import-gltf", &format!(r#"{{"data":"{bad}"}}"#)).contains("glTF"));
+    }
+}

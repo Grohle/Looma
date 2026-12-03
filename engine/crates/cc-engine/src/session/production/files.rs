@@ -47,12 +47,11 @@ impl Session {
         self.ensure_cloth()?;
         let body =
             if a.flag("avatar")?.unwrap_or(false) { Some(self.ensure_body().mesh.clone()) } else { None };
-        let cloth = self.cloth.as_ref().ok_or_else(|| refused("there is nothing to export"))?;
-        let parts = mesh3d::parts(&self.doc, cloth, body.as_ref(), &self.prop_surfaces(), thick);
+        let (parts, pictures) = self.dressed_parts(body.as_ref(), thick, format == "glb")?;
         let bytes = match format.as_str() {
             "stl" => mesh3d::stl(&parts),
             "ply" => mesh3d::ply(&self.doc.name, &parts),
-            _ => mesh3d::glb(&self.doc.name, &parts),
+            _ => mesh3d::glb(&self.doc.name, &parts, &pictures),
         };
         binary_file(&bytes, &format)
     }

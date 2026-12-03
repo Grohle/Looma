@@ -1,0 +1,117 @@
+/* Fabrics, their pictures, graphics, and the gizmo that scales and turns them. */
+.fabric-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.fabric-row > .list-row {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.fabric-find {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s1) 0 var(--s2);
+}
+
+.fabric-find > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.folder-head {
+  gap: var(--s1);
+}
+
+.folder-name {
+  flex: 1 1 0;
+  min-width: 0;
+  background: transparent;
+  border-color: transparent;
+}
+
+.is-over {
+  outline: 2px solid var(--ink-0);
+  outline-offset: -2px;
+}
+
+.map-thumb {
+  background: var(--bg-3) center / cover no-repeat;
+}
+
+.map-field {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.map-field > .select,
+.map-field > .text-input,
+.map-field > .readout {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.art-gizmo {
+  top: 48px;
+  right: var(--s2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s2);
+}
+
+.art-gizmo[hidden] {
+  display: none;
+}
+
+.view-room .art-gizmo {
+  top: auto;
+  bottom: var(--s2);
+}
+
+.gizmo-line {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gizmo-reach {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+}
+
+.gizmo-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.gizmo-handle:hover .gizmo-line {
+  stroke-width: 3.5;
+}
+
+.gizmo-read {
+  font-size: var(--fs-aux);
+}
+
+.art-ask {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.art-ask .text-input {
+  width: 80px;
+}
+
+.art-pick {
+  position: fixed;
+  z-index: 60;
+}

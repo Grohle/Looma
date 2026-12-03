@@ -5,6 +5,7 @@
 // itself.
 
 import type { App, Stretch, Tool } from './app';
+import { ArtTable } from './art-tools';
 import { paintPiece } from './dress';
 import type { EdgeRef, InnerData, PatternData, SeamData } from './engine';
 import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, dragHandle, type Drawn, edgesOf, type EdgeNodes, insertInner, locate, moveInner, type P, pathArgs, removeInner, setHandles, type Side } from './nodes';
@@ -149,6 +150,8 @@ export class View2d {
   /** Told when a piece dragged on the table is let go (a garment of blocks puts it in the box it lands in). */
   onDropped: (pattern: number) => void = () => undefined;
   readonly trims: TrimTable;
+  /** The tools of textures and graphics. */
+  readonly art: ArtTable;
   // What the trims are drawn and picked with.
   readonly toTable = toTable;
   readonly fromTable = fromTable;
@@ -165,6 +168,7 @@ export class View2d {
     this.ctx = ctx;
     this.more = new TableTools(app, this);
     this.look = new TableLookLayer(app, this);
+    this.art = new ArtTable(app, this);
     this.listen();
     new ResizeObserver(() => {
       if (!this.fitted) this.fit();
@@ -439,6 +443,16 @@ export class View2d {
       let name = p.name;
       while (name.length > 3 && ctx.measureText(name).width > room) name = `${name.replace(/…$/, '').slice(0, -1).trimEnd()}…`;
       if (shows('names') && ctx.measureText(name).width <= room) ctx.fillText(name, cx, cy);
+      if (ctx.measureText(name).width <= room) {
+        if (this.app.dress.piece(p.id)?.sides[0].color) {
+          // Over a picture, letters need something of their own behind them.
+          ctx.strokeStyle = this.paper;
+          ctx.lineWidth = 4;
+          ctx.lineJoin = 'round';
+          ctx.strokeText(name, cx, cy);
+        }
+        ctx.fillText(name, cx, cy);
+      }
     }
 
     // Seams: both edges drawn heavier, each carrying the seam's number, so a pair is found by eye.
@@ -568,6 +582,7 @@ export class View2d {
       ctx.setLineDash([]);
     }
     this.more.draw(ctx, path);
+    this.art.draw(ctx, path);
     if (this.path.length > 0) this.drawPath(path);
     this.look.draw(ctx, path);
   }
@@ -815,7 +830,7 @@ export class View2d {
 
   /** Abandons whatever is half done: a piece being drawn, an edge waiting for its partner. */
   cancel(): boolean {
-    if (this.more.cancel()) return true;
+    if (this.more.cancel() || this.art.cancel()) return true;
     const busy = this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst !== null || this.path.length > 0 || this.app.ui.sewFrom !== null || this.drag !== null || this.chosen.size > 0;
     const trims = this.trims.cancel();
     this.path = [];
@@ -973,6 +988,10 @@ export class View2d {
     if (tool === 'hand') return pan();
     if (tool === 'trim') {
       if (!this.trims.down(q, e)) pan();
+      return;
+    }
+    if (this.art.active()) {
+      if (!this.art.down(q, e)) pan();
       return;
     }
     if (tool === 'rectangle' || tool === 'ellipse') {
@@ -1188,6 +1207,10 @@ export class View2d {
 
   private move(q: P, x: number, y: number): void {
     if (!this.drag && this.more.move(q)) return;
+    if (!this.drag && this.art.active()) {
+      this.canvas.style.cursor = this.art.move(q, { shiftKey: this.shift }) ? 'grabbing' : this.app.ui.tool === 'texture' ? 'grab' : 'default';
+      return;
+    }
     const app = this.app;
     const drag = this.drag;
     if (!drag && app.ui.tool === 'trim') {
@@ -1353,6 +1376,7 @@ export class View2d {
 
   private up(): void {
     this.more.up();
+    this.art.up();
     const drag = this.drag;
     this.drag = null;
     if (!drag && this.app.ui.tool === 'trim') return this.trims.up();

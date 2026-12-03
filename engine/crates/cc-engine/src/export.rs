@@ -9,7 +9,7 @@ use cc_sim::surface::Surface;
 use std::fmt::Write as _;
 
 /// A name that is safe as an OBJ group or an SVG id: letters, digits, `-` and `_`.
-fn slug(name: &str) -> String {
+pub(crate) fn slug(name: &str) -> String {
     let s: String = name
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' })

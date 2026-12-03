@@ -7,10 +7,11 @@
 //!
 //! There lengths are millimetres with z up, and colours linear.
 
+use crate::mesh3d::{Part, Picture};
 use cc_core::base64;
 use cc_core::doc::{Document, Fabric, Weave};
 use cc_core::json::Json;
-use cc_core::math::{v3, Vec2, Vec3};
+use cc_core::math::{v2, v3, Vec2, Vec3};
 use cc_core::meshio::{self, TriMesh, MAX_TRIANGLES, MAX_VERTICES};
 use cc_sim::cloth::Cloth;
 use cc_sim::surface::Surface;
@@ -240,6 +241,39 @@ fn plain_params(color: [f32; 3], roughness: f32) -> Json {
     Json::obj().with("baseColor", linear(color)).with("roughness", Json::f32(roughness))
 }
 
+fn part_params(p: &Part) -> Json {
+    plain_params(p.color, p.roughness).with("metallic", Json::f32(p.metalness))
+}
+
+/// A material of the template with the pictures of a part in its slots.
+fn with_pictures(template: &Json, p: &Part, pictures: &[Picture]) -> Json {
+    let mut out = template.clone();
+    let mut textures = template.get("textures").cloned().unwrap_or(Json::obj());
+    let mut put = |slot: &str, picture: Option<usize>, channel: &str| {
+        let Some(i) = picture else { return };
+        let image = Json::obj()
+            .with("id", Json::str(format!("tex:looma{i}")))
+            .with("name", Json::str(&pictures[i].name))
+            .with("width", pictures[i].size[0].into())
+            .with("height", pictures[i].size[1].into());
+        let read = Json::obj()
+            .with("image", image)
+            .with("mapping", Json::Null)
+            .with("channel", Json::str(channel))
+            .with("strength", 1.0.into());
+        textures.set(slot, read);
+    };
+    put("color", p.pictures[0], "L");
+    put("roughness", p.pictures[1], "G");
+    put("metal", p.pictures[1], "B");
+    put("normal", p.pictures[2], "L");
+    if p.clear {
+        put("alpha", p.pictures[0], "A");
+    }
+    out.set("textures", textures);
+    out
+}
+
 fn fabric_params(fabric: &Fabric) -> Json {
     let look = &fabric.look;
     Json::obj()
@@ -281,6 +315,7 @@ pub fn project(
     body: Option<&Surface>,
     props: &[(u32, [f32; 3], Surface)],
     trims: &[crate::trims::TrimPart],
+    (dressed, pictures): (&[Part], &[Picture]),
 ) -> String {
     let template = Json::parse(TEMPLATE).unwrap_or(Json::obj());
     let blank = |key: &str| template.get(key).cloned().unwrap_or(Json::obj());
@@ -295,12 +330,16 @@ pub fn project(
     let fallback = Fabric::new(0, "");
     let mut worn: Vec<(u32, String)> = Vec::new();
     let (positions, normals) = (cloth.positions_mm(), cloth.normals());
-    for piece in &cloth.pieces {
+    for (k, piece) in cloth.pieces.iter().enumerate() {
         let fabric = doc.fabric(piece.fabric).unwrap_or(&fallback);
+        // A fabric with pictures is drawn with them, wherever its design lies on the piece.
+        let pictured = dressed.get(k).filter(|p| p.pictures != [None; 3]);
         let material = match worn.iter().find(|(id, _)| *id == piece.fabric) {
             Some((_, material)) => material.clone(),
             None => {
-                let material = if fabric.look.weave == Weave::Smooth {
+                let material = if let Some(p) = pictured {
+                    out.material(&with_pictures(&plain_blank, p, pictures), &fabric.name, part_params(p))
+                } else if fabric.look.weave == Weave::Smooth {
                     let params = plain_params(fabric.color, fabric.look.roughness);
                     out.material(&plain_blank, &fabric.name, params)
                 } else {
@@ -316,11 +355,24 @@ pub fn project(
             positions: positions[points.clone()].iter().map(|&p| zup(p)).collect(),
             normals: normals[points.clone()].iter().map(|&n| zup(n)).collect(),
             // One unit of texture is one metre of cloth.
-            uvs: Some(cloth.flat[points].iter().map(|&p| p * 0.001).collect()),
+            uvs: Some(match pictured {
+                Some(p) => p.uv.iter().map(|q| v2(q.x, 1.0 - q.y)).collect(),
+                None => cloth.flat[points].iter().map(|&p| p * 0.001).collect(),
+            }),
             triangles: cloth.triangles[triangles].iter().map(|t| t.map(|i| i - piece.first_point)).collect(),
         };
         let name = doc.pattern(piece.pattern).map_or("", |p| p.name.as_str());
         out.part(name, &mesh, &material, Some(physics(fabric)));
+    }
+    for p in dressed.iter().filter(|p| p.printed) {
+        let material = out.material(&with_pictures(&plain_blank, p, pictures), &p.name, part_params(p));
+        let mesh = Mesh {
+            positions: p.positions.iter().map(|&q| zup(q)).collect(),
+            normals: p.normals.iter().map(|&n| zup(n)).collect(),
+            uvs: Some(p.uv.iter().map(|q| v2(q.x, 1.0 - q.y)).collect()),
+            triangles: p.triangles.clone(),
+        };
+        out.part(&p.name, &mesh, &material, None);
     }
     for (id, color, surface) in props {
         let name = doc.props.iter().find(|p| p.id == *id).map_or("", |p| p.name.as_str());
@@ -362,12 +414,21 @@ pub fn project(
     let mut meta = state.get("meta").cloned().unwrap_or(Json::obj());
     meta.set("name", Json::str(&doc.name));
     state.set("meta", meta);
-    Json::obj()
+    let mut root = Json::obj()
         .with("format", Json::str(FORMAT))
         .with("schema", SCHEMA.into())
         .with("state", state)
-        .with("meshes", Json::Arr(out.meshes))
-        .to_compact()
+        .with("meshes", Json::Arr(out.meshes));
+    if !pictures.is_empty() {
+        let files = pictures.iter().enumerate().map(|(i, p)| {
+            Json::obj()
+                .with("id", Json::str(format!("tex:looma{i}")))
+                .with("name", Json::str(&p.name))
+                .with("file", Json::str(base64::encode(&p.png)))
+        });
+        root.set("images", Json::Arr(files.collect()));
+    }
+    root.to_compact()
 }
 
 /// Whether a file is a Repackshot project, by how it starts.

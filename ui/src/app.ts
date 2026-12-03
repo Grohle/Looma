@@ -7,6 +7,7 @@
 
 import { clamp, PANEL, SPLIT } from './panels/frame';
 import { CommandError, type CommandSpec, type EdgeRef, type Engine, type EngineState, type Label, type MaterialData, type PatternData, type PointData, type SizeStandard } from './engine';
+import { artGone, type ArtSelection, type ArtUi, freshArtUi } from './artwork';
 import { Dress } from './dress';
 import { type FileTarget, type Host, safeFileName, toBase64 } from './host';
 import { type Posing, posing } from './mannequin';
@@ -27,15 +28,16 @@ export type Selection =
   | { kind: 'prop'; id: number }
   | TrimSelection
   | StyleSelection
+  | ArtSelection
   | { kind: 'avatar' }
   | null;
 
 /** The tools of the pattern table, with the names and keys a drawing program gives them. */
-export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'trim', 'grade', 'measure', 'hand'] as const;
+export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'trim', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
 export type Tool = (typeof TOOLS)[number];
 export type Layout = 'both' | 'table' | 'room' | 'nest';
 export type Theme = 'dark' | 'light' | 'system';
-export type Tab = 'pieces' | 'seams' | 'fabrics' | 'trims' | 'objects';
+export type Tab = 'pieces' | 'seams' | 'fabrics' | 'graphics' | 'trims' | 'objects';
 
 /** Part of an edge: where it starts and ends as shares of the edge's length. */
 export interface Stretch extends EdgeRef {
@@ -86,6 +88,8 @@ export interface UiState {
   help: boolean;
   /** What the trims tool is doing. See trims.ts. */
   trim: TrimUi;
+  /** The tools of textures and graphics, and the list of fabrics. See artwork.ts. */
+  art: ArtUi;
   palette: boolean;
   catalog: boolean;
   /** The production panel: which of its tabs is open, and what is picked in them. */
@@ -184,6 +188,7 @@ export class App {
       rightHidden: saved.rightHidden ?? false,
       help: saved.help ?? true,
       trim: freshTrimUi(),
+      art: freshArtUi(),
       palette: false,
       catalog: false,
       bench: null,
@@ -298,6 +303,7 @@ export class App {
         (s.kind === 'line' && !pattern(s.pattern)?.inner?.some((l) => l.id === s.id)) ||
         (s.kind === 'seam' && !g.seams.some((x) => x.id === s.id)) ||
         (s.kind === 'fabric' && !g.fabrics.some((x) => x.id === s.id)) ||
+        ((s.kind === 'graphic' || s.kind === 'graphicStyle' || s.kind === 'print') && artGone(g.artwork, s)) ||
         ((s.kind === 'trim' || s.kind === 'trimStyle') && trimGone(g, s)) ||
         (s.kind === 'prop' && !g.props.some((x) => x.id === s.id)));
     if (gone) this.ui.selection = null;

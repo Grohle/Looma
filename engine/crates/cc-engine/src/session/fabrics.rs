@@ -6,6 +6,7 @@
 //! and the interface gets it as data (`fabric.drawing`) with the sheets it names (`sheet`), so the table,
 //! the fitting room and the pictures show the same.
 
+mod export;
 mod files;
 mod graphics;
 mod looks;
@@ -57,6 +58,8 @@ impl Session {
         Some(match id {
             "fabric.drawing" => self.drawing(a),
             "fabric.design" => self.design_of(a),
+            "fabric.export-gltf" => self.fabric_export_gltf(a),
+            "export.obj-set" => self.export_obj_set(a),
             _ => return self.query_shelf(id, a).or_else(|| self.query_graphics(id, a)),
         })
     }
@@ -480,6 +483,13 @@ fn turned(c: [f32; 3], degrees: f32) -> [f32; 3] {
     let root = s * (1.0f32 / 3.0).sqrt();
     let m = [k + third, third - root, third + root];
     [0, 1, 2].map(|i| (c[i] * m[0] + c[(i + 1) % 3] * m[1] + c[(i + 2) % 3] * m[2]).clamp(0.0, 1.0))
+}
+
+/// Two numbers of a list.
+fn text_fields(json: &Json) -> Option<[f32; 2]> {
+    let list = json.as_array()?;
+    let [a, b] = list else { return None };
+    Some([a.as_f32().filter(|v| *v > 0.0)?, b.as_f32().filter(|v| *v > 0.0)?])
 }
 
 /// Gives ink the relief and the shine of the cloth it is on.
