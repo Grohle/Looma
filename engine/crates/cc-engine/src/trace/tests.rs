@@ -220,13 +220,13 @@ fn the_lens_blurs_what_is_not_in_focus_and_stretches() {
 fn thin_cloth_is_seen_through_and_seams_are_seen() {
     let look = || Material { weave: 1, threads_per_mm: 4.0, ..Material::flat([0.8; 3]) };
     let cover = |weight: f32| {
-        let s = scene(Stuff::Cloth(Cloth { look: look(), weight, alpha: 1.0 }), even());
+        let s = scene(Stuff::Cloth(Box::new(Cloth { look: look(), weight, alpha: 1.0 })), even());
         let mut out = Vec::new();
         s.tile((28, 28, 8, 8), 0, 32, &mut out);
         out.chunks_exact(CHANNELS).map(|p| p[3]).sum::<f32>() / (64.0 * 32.0)
     };
     assert!((0.6..0.85).contains(&cover(40.0)) && cover(200.0) == 1.0, "{}", cover(40.0));
-    let mut s = scene(Stuff::Cloth(Cloth { look: look(), weight: 200.0, alpha: 1.0 }), even());
+    let mut s = scene(Stuff::Cloth(Box::new(Cloth { look: look(), weight: 200.0, alpha: 1.0 })), even());
     s.camera.distance = 60.0;
     let plain = middle(&s, 32);
     // The side both triangles share.

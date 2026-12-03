@@ -209,7 +209,7 @@ impl Session {
             let f = self.doc.fabric(r.fabric).unwrap_or(&fallback);
             let part = scene.parts.len().min(60_000) as u16;
             scene.parts.push(if paint.is_empty() {
-                Stuff::Cloth(Fabric3d { look: super::super::seeing::material(f), weight: f.weight, alpha })
+                Stuff::Cloth(Box::new(Fabric3d { look: woven(f), weight: f.weight, alpha }))
             } else {
                 Stuff::Painted
             });
@@ -320,4 +320,18 @@ fn tucked(body: &Surface, cloth: &Bvh) -> Surface {
     let positions =
         body.positions.iter().zip(&body.normals).zip(&push).map(|((&p, &n), &d)| p - n * d).collect();
     Surface::new(positions, body.triangles.clone())
+}
+
+/// How a fabric takes the light in a final render: its colours and weave. Its pictures are not traced.
+fn woven(f: &cc_core::doc::Fabric) -> crate::render::Material {
+    let look = &f.look;
+    crate::render::Material {
+        weft: look.weft_color,
+        weave: crate::render::weave_number(look.weave),
+        threads_per_mm: look.threads_per_cm * 0.1,
+        depth: look.depth,
+        fuzz: look.fuzz,
+        roughness: look.roughness,
+        ..crate::render::Material::flat(f.color)
+    }
 }

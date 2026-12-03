@@ -56,7 +56,6 @@ pub struct Engine {
     body_version: u32,
     /// Which of the session's meshes the buffers hold.
     body_stamp: Option<u32>,
-    body_avatar: Option<cc_core::doc::Avatar>,
     /// The picture asked for last, and how wide and high it is.
     sheet: Vec<u8>,
     sheet_size: [u32; 2],
@@ -98,7 +97,6 @@ impl Engine {
             body_triangles: Vec::new(),
             body_version: 0,
             body_stamp: None,
-            body_avatar: None,
             sheet: Vec::new(),
             sheet_size: [0; 2],
         }

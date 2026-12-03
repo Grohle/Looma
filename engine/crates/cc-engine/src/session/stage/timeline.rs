@@ -220,7 +220,14 @@ impl Session {
             if self.film.frame.is_none() && cloth.time > 0.0 {
                 self.film.rest = Some(cc_core::project::Drape { pose: Some(standing), ..cloth.drape() });
             }
-            let drape = cc_core::project::Drape { triangles, checksum, positions, pose: None, sewn: true };
+            let drape = cc_core::project::Drape {
+                triangles,
+                checksum,
+                positions,
+                pose: None,
+                sewn: true,
+                objects: Vec::new(),
+            };
             cloth.hang(&drape);
             self.stand(pose);
         }

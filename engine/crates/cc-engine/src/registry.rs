@@ -273,7 +273,7 @@ const ROW: Param = req("row", ParamKind::Integer, "The row, from 1.", "La fila, 
 const STATE: Param = req("state", ParamKind::Id, "The state.", "El estado.");
 const GUIDE: Param = req("guide", ParamKind::Id, "The guideline.", "La guía.");
 const BOX: Param = req("box", ParamKind::Id, "The box.", "La caja.");
-const SIDE: Param = req("side", ParamKind::Integer, "Its side, from 1.", "Su lado, desde 1.");
+const BOX_SIDE: Param = req("side", ParamKind::Integer, "Its side, from 1.", "Su lado, desde 1.");
 const PRESET: Param = req("preset", ParamKind::Id, "The kept options.", "Las opciones guardadas.");
 const BLOCK_ID: Param =
     req("block", ParamKind::Id, "The block of the library.", "El bloque de la biblioteca.");
@@ -2482,9 +2482,9 @@ pub const COMMANDS: &[CommandSpec] = &[
         ["Pieces stop being part of a block. They stay in the garment.", "Las piezas dejan de formar parte de un bloque. Siguen en la prenda."], [req("patterns", ParamKind::Ids, "The pieces.", "Las piezas.")], ["modular.block.replace-patterns"]),
     command!("module.tie", Edit, ["Tie edges to a side", "Atar bordes a un lado"],
         ["Says which edges of the pieces lie along a side of a box, in the order the outline runs.", "Indica qué bordes de las piezas van a lo largo de un lado de la caja, en el orden del contorno."],
-        [BOX, SIDE, req("patterns", ParamKind::Ids, "The piece of each edge.", "La pieza de cada borde."), req("points", ParamKind::Ids, "The point each edge starts at.", "El punto donde empieza cada borde."), opt("spans", ParamKind::Points, "The stretch of each, as two shares.", "El tramo de cada uno, como dos proporciones.")], ["modular.block.sew"]),
+        [BOX, BOX_SIDE, req("patterns", ParamKind::Ids, "The piece of each edge.", "La pieza de cada borde."), req("points", ParamKind::Ids, "The point each edge starts at.", "El punto donde empieza cada borde."), opt("spans", ParamKind::Points, "The stretch of each, as two shares.", "El tramo de cada uno, como dos proporciones.")], ["modular.block.sew"]),
     command!("module.untie", Edit, ["Untie a side", "Desatar un lado"],
-        ["Forgets which edges lie along a side.", "Olvida qué bordes van a lo largo de un lado."], [BOX, SIDE], []),
+        ["Forgets which edges lie along a side.", "Olvida qué bordes van a lo largo de un lado."], [BOX, BOX_SIDE], []),
     command!("module.sew", Edit, ["Sew the structure", "Coser la estructura"],
         ["Sews the pieces to each other where the sides they are tied to are joined.", "Cose las piezas entre sí donde están unidos los lados a los que están atadas."], [], ["modular.module-structure"]),
     command!("module.edit", Edit, ["Work on one block", "Trabajar en un bloque"],
@@ -2508,7 +2508,7 @@ pub const COMMANDS: &[CommandSpec] = &[
         ["Two sides will be sewn to each other, whatever is put in their boxes.", "Dos lados se coserán entre sí, se ponga lo que se ponga en sus cajas."],
         [req("box_a", ParamKind::Id, "The first box.", "La primera caja."), req("side_a", ParamKind::Integer, "Its side, from 1.", "Su lado, desde 1."), req("box_b", ParamKind::Id, "The other box.", "La otra caja."), req("side_b", ParamKind::Integer, "Its side, from 1.", "Su lado, desde 1."), opt("flip", ParamKind::Bool, "The other way round.", "Al revés.")], []),
     command!("box.unjoin", Edit, ["Unjoin a side", "Separar un lado"],
-        ["A side is no longer sewn to another.", "Un lado deja de coserse a otro."], [BOX, SIDE], []),
+        ["A side is no longer sewn to another.", "Un lado deja de coserse a otro."], [BOX, BOX_SIDE], []),
     command!("library.list", Query, ["Library of blocks", "Biblioteca de bloques"],
         ["Groups, categories, lines, styles, places and blocks, with their pictures.", "Grupos, categorías, líneas, estilos, lugares y bloques, con sus imágenes."], [], []),
     command!("library.add", Session, ["Add to the library", "Añadir a la biblioteca"],

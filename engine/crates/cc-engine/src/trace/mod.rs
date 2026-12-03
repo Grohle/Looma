@@ -23,7 +23,8 @@ use sampler::Sampler;
 use shade::{Cloth, Plain, Surface};
 
 pub enum Stuff {
-    Cloth(Cloth),
+    /// Boxed: its look is large beside the others.
+    Cloth(Box<Cloth>),
     Plain(Plain),
     /// Every point has its colour: a map.
     Painted,

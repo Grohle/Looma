@@ -4,7 +4,8 @@
 import type { App } from '../app';
 import { button, iconButton, select, textField } from '../controls';
 import { h, setChildren } from '../dom';
-import { Engine, type EngineState, type FabricData } from '../engine';
+import type { Drawing } from '../dress';
+import { Engine, type EngineState } from '../engine';
 import { safeFileName } from '../host';
 import { t } from '../strings';
 import { View3d } from '../view3d';
@@ -102,7 +103,7 @@ export function openReview(app: App): void {
         view.background = [0.5, 0.5, 0.5];
         view.setLook(app.state.view);
         view.setBody(engine.body(), state.garment.avatar.visible);
-        view.setCloth(state.garment.patterns.length > 0 ? engine.cloth(true) : null, new Map(state.garment.fabrics.map((f: FabricData) => [f.id, f])));
+        view.setCloth(state.garment.patterns.length > 0 ? engine.cloth(true) : null, engine.execute<Drawing>('fabric.drawing'));
         const trims = engine.trims(true);
         view.setTrims(trims.mesh, trims.ranges);
         const props = engine.props();

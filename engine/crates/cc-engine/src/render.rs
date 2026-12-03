@@ -165,9 +165,6 @@ impl Material {
     fn is_clear(&self) -> bool {
         let holes = self.sheets[0].as_ref().and_then(|s| s.texture.as_ref());
         self.opacity < 1.0 || self.kind == GLASS || holes.is_some_and(|t| t.levels[0].has_alpha())
-    pub(crate) fn flat(color: [f32; 3]) -> Material {
-        let (warp, weft) = (color, color);
-        Material { warp, weft, weave: 0, threads_per_mm: 0.0, depth: 0.0, fuzz: 0.0, roughness: 1.0 }
     }
 }
 

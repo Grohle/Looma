@@ -35,7 +35,7 @@ impl Session {
         }
     }
 
-    fn sheet(&mut self, id: &str, a: &Args<'_>) -> CommandResult {
+    fn sheet_command(&mut self, id: &str, a: &Args<'_>) -> CommandResult {
         let category = || {
             Ok::<_, CommandError>(a.choice("category")?.and_then(|c| CATEGORIES.iter().position(|x| *x == c)))
         };
@@ -294,7 +294,7 @@ impl Session {
     pub(super) fn edit_project(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         Some(match id {
             "sheet.add" | "sheet.update" | "sheet.delete" | "sheet.move" | "sheet.show" | "sheet.open" => {
-                self.sheet(id, a)
+                self.sheet_command(id, a)
             }
             "state.keep" => self.keep_state(a),
             "state.rename" => (|| {

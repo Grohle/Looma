@@ -1,7 +1,7 @@
 # Progress
 
-**939 of 3064** catalogued functions are built: **30.6 %**. Left: 2125,
-**69.4 %**.
+**1261 of 3064** catalogued functions are built: **41.2 %**. Left: 1803,
+**58.8 %**.
 
 Written by `tools/progress.sh`, never by hand. A function counts as built when a command of the
 engine names its catalogue key, so this is what `looma-cli catalog stats` says. The functions are not
@@ -24,6 +24,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | 2026-12-03 | 0.1.0 | 730 | 23.8 % | 76.2 % |
 | 2026-12-03 | 0.1.0 | 736 | 24.0 % | 76.0 % |
 | 2026-12-03 | 0.1.0 | 939 | 30.6 % | 69.4 % |
+| 2026-12-03 | 0.1.0 | 1261 | 41.2 % | 58.8 % |
 
 ## By area
 
@@ -31,7 +32,7 @@ than something to build, so the share is a measure of the way, not of the work.
 |---|---|---|---|
 | `account` | 29 | 0 | 0.0 % |
 | `ai` | 22 | 0 | 0.0 % |
-| `animation` | 130 | 0 | 0.0 % |
+| `animation` | 130 | 70 | 53.8 % |
 | `api` | 40 | 11 | 27.5 % |
 | `appendix` | 14 | 0 | 0.0 % |
 | `arrangement2d` | 36 | 28 | 77.8 % |
@@ -47,15 +48,15 @@ than something to build, so the share is a measure of the way, not of the work.
 | `dart-pleat` | 21 | 5 | 23.8 % |
 | `design3d` | 130 | 0 | 0.0 % |
 | `details3d` | 119 | 3 | 2.5 % |
-| `display` | 80 | 47 | 58.8 % |
-| `emulator` | 16 | 0 | 0.0 % |
+| `display` | 80 | 49 | 61.2 % |
+| `emulator` | 16 | 7 | 43.8 % |
 | `export` | 24 | 5 | 20.8 % |
-| `fabric` | 296 | 15 | 5.1 % |
+| `fabric` | 296 | 99 | 33.4 % |
 | `file` | 182 | 40 | 22.0 % |
 | `fit` | 12 | 10 | 83.3 % |
 | `gluing` | 40 | 0 | 0.0 % |
 | `grading` | 57 | 42 | 73.7 % |
-| `graphic` | 62 | 0 | 0.0 % |
+| `graphic` | 62 | 42 | 67.7 % |
 | `guide` | 9 | 0 | 0.0 % |
 | `import` | 30 | 8 | 26.7 % |
 | `install` | 36 | 0 | 0.0 % |
@@ -73,11 +74,11 @@ than something to build, so the share is a measure of the way, not of the work.
 | `preferences` | 107 | 47 | 43.9 % |
 | `print-layout` | 47 | 35 | 74.5 % |
 | `puckering` | 40 | 0 | 0.0 % |
-| `render` | 103 | 5 | 4.9 % |
-| `review` | 32 | 0 | 0.0 % |
+| `render` | 103 | 83 | 80.6 % |
+| `review` | 32 | 4 | 12.5 % |
 | `sewing` | 74 | 27 | 36.5 % |
 | `simulation` | 48 | 9 | 18.8 % |
 | `topstitch` | 62 | 42 | 67.7 % |
-| `trim` | 32 | 7 | 21.9 % |
-| `uv` | 29 | 0 | 0.0 % |
+| `trim` | 32 | 25 | 78.1 % |
+| `uv` | 29 | 17 | 58.6 % |
 | `zipper` | 55 | 24 | 43.6 % |

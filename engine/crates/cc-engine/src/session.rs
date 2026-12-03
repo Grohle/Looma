@@ -25,8 +25,8 @@ const HISTORY_LIMIT: usize = 200;
 pub(crate) mod avatar;
 pub mod desk;
 mod drafting;
-pub mod files;
 pub mod fabrics;
+pub mod files;
 mod inner;
 pub mod library;
 mod modular;
@@ -37,8 +37,8 @@ pub mod scripts;
 pub mod seeing;
 mod sewing;
 mod shapes;
-pub mod table;
 pub mod stage;
+pub mod table;
 mod trims;
 mod twins;
 pub(crate) mod wares;
@@ -155,14 +155,13 @@ impl Session {
     pub fn load(&mut self, text: &str) -> Result<(), project::ProjectError> {
         let (doc, drape, recording) = project::read_all(text)?;
         self.replace(doc);
+        self.film = stage::Film::of(recording);
         self.hang(drape);
         Ok(())
     }
 
     /// Hangs the garment as it was when it was saved, if that is still how it would be meshed.
     fn hang(&mut self, drape: Option<project::Drape>) {
-        self.film = stage::Film::of(recording);
-        // How it hung when it was saved, if that is still how it would be meshed.
         if let Some(drape) = drape {
             if let Ok(mut cloth) = Cloth::build(&self.doc.as_worn()) {
                 if cloth.hang(&drape) {
