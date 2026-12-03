@@ -164,6 +164,10 @@ pub struct ZipStyle {
     pub color: [f32; 3],
     pub tape_color: [f32; 3],
     pub pull_color: [f32; 3],
+    /// Grams of the slider, of the puller and of each stopper, which the cloth carries.
+    pub weights: [f32; 3],
+    /// What each part is called: tape, teeth, slider, puller and stoppers.
+    pub parts: [String; 5],
 }
 
 const fn grey(v: u8) -> [f32; 3] {
@@ -289,6 +293,8 @@ impl ZipStyle {
             color: grey(60),
             tape_color: grey(40),
             pull_color: grey(170),
+            weights: [0.0; 3],
+            parts: Default::default(),
         }
     }
 }
@@ -658,6 +664,10 @@ pub struct StyleItem {
     pub more: [Option<[f32; 3]>; 2],
 }
 
+/// What the simulation feels of a zipper in use: its halves, how they run, where the slider is, its
+/// gauge and what its hardware weighs.
+type HeldZip = (Run, Run, [bool; 2], f32, (f32, [f32; 3]));
+
 impl Trims {
     /// The styles the garment uses, each kind in its order.
     pub fn style_items(&self) -> Vec<StyleItem> {
@@ -776,11 +786,19 @@ impl Trims {
             .collect();
         let closed: Vec<(Id, Vec2, Id, Vec2)> =
             self.fastenings().map(|(f, to)| (f.pattern, f.at, to.pattern, self.hold_point(to))).collect();
-        let zips: Vec<(Run, Run, [bool; 2], f32, f32)> = self
+        let zips: Vec<HeldZip> = self
             .zippers
             .iter()
             .filter(|z| z.active)
-            .map(|z| (z.a, z.b, [z.flip, z.reverse], z.slider, self.zip_style(z.style).gauge))
+            .map(|z| {
+                (
+                    z.a,
+                    z.b,
+                    [z.flip, z.reverse],
+                    z.slider,
+                    (self.zip_style(z.style).gauge, self.zip_style(z.style).weights),
+                )
+            })
             .collect();
         let frozen: Vec<(Id, Vec2)> =
             self.fasteners.iter().filter(|f| f.frozen).map(|f| (f.pattern, f.at)).collect();
@@ -1319,7 +1337,9 @@ style_io!(
         .with("stopper", s.stopper.into())
         .with("color", color_json(s.color))
         .with("tapeColor", color_json(s.tape_color))
-        .with("pullColor", color_json(s.pull_color)),
+        .with("pullColor", color_json(s.pull_color))
+        .with("weights", Json::Arr(s.weights.map(Json::from).to_vec()))
+        .with("parts", Json::Arr(s.parts.iter().map(Json::str).collect())),
     |o, d| {
         item: o.text("item"),
         supplier: o.text("supplier"),
@@ -1332,6 +1352,27 @@ style_io!(
         color: o.color("color", d.color)?,
         tape_color: o.color("tapeColor", d.tape_color)?,
         pull_color: o.color("pullColor", d.pull_color)?,
+        weights: match o.json.get("weights") {
+            None => d.weights,
+            Some(Json::Arr(list)) if list.len() == 3 => {
+                let mut w = [0.0; 3];
+                for (k, v) in list.iter().enumerate() {
+                    match v.as_f32() {
+                        Some(g) if g.is_finite() && (ranges::WEIGHT.0..=ranges::WEIGHT.1).contains(&g) => w[k] = g,
+                        _ => return o.wrong("weights", "are not three weights in grams"),
+                    }
+                }
+                w
+            }
+            Some(_) => return o.wrong("weights", "are not three weights in grams"),
+        },
+        parts: match o.json.get("parts") {
+            None => d.parts.clone(),
+            Some(Json::Arr(list)) if list.len() == 5 && list.iter().all(|v| v.as_str().is_some()) => {
+                std::array::from_fn(|k| crate::ware::plain(list[k].as_str().unwrap_or("")))
+            }
+            Some(_) => return o.wrong("parts", "are not five names"),
+        },
     }
 );
 

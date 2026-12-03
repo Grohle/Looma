@@ -256,6 +256,7 @@ impl Session {
             "zipper.add" => self.zipper_add(a),
             "zipper.update" => self.zipper_update(a),
             "zipper.delete" => self.zipper_delete(a),
+            "zipper.copy-symmetric" => self.zipper_symmetric(a),
             "trims.show" => self.trims_show(a),
             _ => return None,
         })
@@ -588,6 +589,15 @@ impl Session {
         set!(s.color, color(a, "color")?);
         set!(s.tape_color, color(a, "tape_color")?);
         set!(s.pull_color, color(a, "pull_color")?);
+        let (lo, hi) = ranges::WEIGHT;
+        for (k, name) in ["slider_weight", "puller_weight", "stopper_weight"].into_iter().enumerate() {
+            set!(s.weights[k], a.number(name, lo, hi)?);
+        }
+        for (k, name) in
+            ["tape_name", "teeth_name", "slider_name", "puller_name", "stopper_name"].into_iter().enumerate()
+        {
+            set!(s.parts[k], line(a, name)?);
+        }
         done()
     }
 
@@ -911,6 +921,53 @@ impl Session {
 
     /// The piece that is the mirror image of another, as `pattern.duplicate` makes them, and by how
     /// much they are apart: `-x + dx, y + dy`. A piece that is its own mirror image is its own.
+    /// The same stretch of edge on the mirror piece. A mirror image runs the other way round.
+    fn mirror_run(&self, r: &Run) -> Result<Run, CommandError> {
+        let (to, shift) = self.mirror_piece(r.pattern)?;
+        let (p, q) = (self.pattern(r.pattern)?, self.pattern(to)?);
+        let image = |edge: Id, share: f32| -> Option<Vec2> {
+            let at = cc_core::trims::geom_at(&p.line_of(edge)?, share).0;
+            Some(v2(-at.x, at.y) + shift)
+        };
+        let (Some(a), Some(b)) = (image(r.from, r.from_at), image(r.to, r.to_at)) else {
+            return Err(refused("that part of the edge has no image"));
+        };
+        // The edge and the place on it nearest a point; at a corner, the edge that starts there for a
+        // start, the one that ends there for an end.
+        let edges = q.all_edges();
+        let find = |at: Vec2, start: bool| -> Option<(Id, f32)> {
+            let near: Vec<(f32, Id, f32)> = edges
+                .iter()
+                .map(|(e, line)| {
+                    let (d, share) = geom::distance_to_polyline(at, line);
+                    (d, *e, share)
+                })
+                .collect();
+            let best = near.iter().map(|x| x.0).fold(f32::INFINITY, f32::min);
+            let close = near.into_iter().filter(|x| x.0 <= best + 0.01 && x.0 < 1.0);
+            let key = |x: &(f32, Id, f32)| if start { -x.2 } else { x.2 };
+            close.max_by(|x, y| key(x).total_cmp(&key(y))).map(|x| (x.1, x.2))
+        };
+        let (Some((from, from_at)), Some((end, to_at))) = (find(b, true), find(a, false)) else {
+            return Err(refused("the mirror piece has no edge there"));
+        };
+        Ok(Run { pattern: to, from, from_at, to: end, to_at }.tidy(q))
+    }
+
+    fn zipper_symmetric(&mut self, a: &Args<'_>) -> CommandResult {
+        let id = a.need_id("zipper")?;
+        let z = self.doc.trims.zippers.iter().find(|z| z.id == id).cloned();
+        let z = z.ok_or_else(|| CommandError::not_found("zipper", id))?;
+        let (one, two) = (self.mirror_run(&z.a)?, self.mirror_run(&z.b)?);
+        if [z.a.pattern, z.b.pattern].contains(&one.pattern) && one == z.a {
+            return Err(refused("the zipper is on the middle of a piece that is its own mirror image"));
+        }
+        let copy = self.doc.new_id();
+        // Both halves turned round: it still closes from the same end.
+        self.doc.trims.zippers.push(Zipper { id: copy, a: one, b: two, reverse: !z.reverse, ..z });
+        Ok(Json::obj().with("zipper", copy.into()))
+    }
+
     pub(super) fn mirror_piece(&self, pattern: Id) -> Result<(Id, Vec2), CommandError> {
         let p = self.pattern(pattern)?;
         // A linked mirror image has the same coordinates, turned over.
@@ -1471,6 +1528,30 @@ impl Session {
             set!(z.hide[k], a.flag(name)?);
         }
         set!(z.flip, a.flag("flip")?);
+        // Longer or shorter at one end, both halves alike.
+        if let Some(by) = a.number("extend", -limits::COORD, limits::COORD)? {
+            // Where it closes from is its start; closing from the other end, that end is.
+            let at_end = !matches!(a.choice("at")?, Some("start")) != z.reverse;
+            let back = !z.flip;
+            for (run, backwards) in [(&mut z.a, false), (&mut z.b, back)] {
+                let edge = EdgeRef { pattern: run.pattern, point: run.from };
+                if run.from != run.to {
+                    return Err(CommandError::refused(
+                        "only a zipper along one edge is lengthened at an end",
+                    ));
+                }
+                let d = by / self.doc.edge_length(edge).unwrap_or(1.0);
+                // Its end is at the far end of a half walked forwards, at its start for one walked back.
+                match at_end != backwards {
+                    true => run.to_at += d,
+                    false => run.from_at -= d,
+                }
+                if run.from_at < -1e-4 || run.to_at > 1.0 + 1e-4 || run.to_at - run.from_at < 0.005 {
+                    return Err(CommandError::refused("the edge it is on does not go that far"));
+                }
+                (run.from_at, run.to_at) = (run.from_at.max(0.0), run.to_at.min(1.0));
+            }
+        }
         if let Some(length) = a.number("length", SHORTEST, limits::COORD)? {
             // From the same start, on both sides, as far as the edges go.
             let back = !z.flip;
@@ -2923,5 +3004,118 @@ mod tests {
         run(&mut s, "piping.update", &format!(r#"{{"piping":{cord},"active":false}}"#));
         assert!(s.cloth().unwrap().pieces.iter().all(|x| x.pattern != cord));
         fails(&mut s, "piping.refresh", "{}");
+    }
+
+    #[test]
+    fn a_zippers_hardware_weighs_and_its_parts_have_names() {
+        // Two pieces hung by their tops, zipped closed: how low the middle of the zipper hangs.
+        let low = |grams: f32| {
+            let (mut s, t) = fronts();
+            let (p, q) = (t[0].0, t[1].0);
+            run(&mut s, "sim.settings", r#"{"gravity":9.8}"#);
+            run(&mut s, "avatar.set", r#"{"visible":false}"#);
+            for (piece, x) in [(p, -100), (q, 100)] {
+                run(&mut s, "pin.add", &format!(r#"{{"pattern":{piece},"x":{x},"y":150}}"#));
+            }
+            let halves =
+                format!(r#""pattern_a":{p},"point_a":{},"pattern_b":{q},"point_b":{}"#, t[0].1[1], t[1].1[3]);
+            run(&mut s, "zipper.add", &format!(r#"{{{halves},"slider":0.5}}"#));
+            let w = format!(r#"{{"slider_weight":{grams},"puller_weight":{grams},"stopper_weight":2}}"#);
+            run(&mut s, "zipper-style.update", &w);
+            run(&mut s, "sim.step", r#"{"frames":240}"#);
+            exact(&s, p, v2(99.99, 0.0)).y
+        };
+        let (light, heavy) = (low(0.0), low(40.0));
+        assert!(heavy < light - 2.0 && heavy > light - 80.0, "{light} {heavy}");
+        let (mut s, _) = fronts();
+        let names = r#"{"tape_name":"Tape A","teeth_name":"Coil","slider_name":"Auto lock","puller_name":"Tab","stopper_name":"Stop"}"#;
+        run(&mut s, "zipper-style.update", names);
+        assert_eq!(s.doc().trims.zip_styles[0].parts[2], "Auto lock");
+        fails(&mut s, "zipper-style.update", r#"{"slider_weight":-1}"#);
+        let text = s.project_text();
+        let at = text.find(r#""parts""#).unwrap();
+        let end = at + text[at..].find(']').unwrap() + 1;
+        let wrong = format!(r#"{}"parts":["x"]{}"#, &text[..at], &text[end..]);
+        assert!(cc_core::project::read(&wrong).unwrap_err().to_string().contains("parts"));
+    }
+
+    #[test]
+    fn a_zipper_is_lengthened_at_either_end() {
+        let (mut s, t) = fronts();
+        let (p, q) = (t[0].0, t[1].0);
+        let halves =
+            format!(r#""pattern_a":{p},"point_a":{},"pattern_b":{q},"point_b":{}"#, t[0].1[1], t[1].1[3]);
+        let z = id_of(
+            &run(
+                &mut s,
+                "zipper.add",
+                &format!(r#"{{{halves},"from_a":0.2,"to_a":0.7,"from_b":0.3,"to_b":0.8}}"#),
+            ),
+            "zipper",
+        );
+        let ends = |s: &Session| {
+            let z = &s.doc().trims.zippers[0];
+            let (a, b) = (z.a, z.b);
+            ((a.from_at * 300.0, a.to_at * 300.0), (b.from_at * 300.0, b.to_at * 300.0))
+        };
+        // 150 mm, from 60 to 210 up the first edge; the second runs down its edge the other way.
+        let ((a0, a1), (b0, b1)) = ends(&s);
+        assert!((a0 - 60.0).abs() < 0.1 && (a1 - 210.0).abs() < 0.1 && (b1 - b0 - 150.0).abs() < 0.1);
+        run(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"extend":30}}"#));
+        let ((a2, a3), (b2, b3)) = ends(&s);
+        assert!((a2 - a0).abs() < 0.1 && (a3 - 240.0).abs() < 0.1, "{a2} {a3}");
+        assert!(
+            (b3 - b2 - 180.0).abs() < 0.1 && (b3 - b1).abs() < 0.1,
+            "the other half grows at its far end"
+        );
+        run(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"extend":40,"at":"start"}}"#));
+        let ((a4, _), _) = ends(&s);
+        assert!((a4 - 20.0).abs() < 0.1, "{a4}");
+        // Closing from the other end, that end is its start.
+        run(
+            &mut s,
+            "zipper.update",
+            &format!(r#"{{"zipper":{z},"reverse":true,"extend":-20,"at":"start"}}"#),
+        );
+        let ((a5, a6), _) = ends(&s);
+        assert!((a5 - 20.0).abs() < 0.1 && (a6 - 220.0).abs() < 0.1, "{a5} {a6}");
+        fails(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"extend":200}}"#));
+        fails(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"extend":-300}}"#));
+    }
+
+    #[test]
+    fn a_zipper_is_copied_to_the_mirror_pieces() {
+        let (mut s, t) = fronts();
+        let (p, q) = (t[0].0, t[1].0);
+        // Neither piece is its own mirror image, nor the other's.
+        run(&mut s, "point.move", &format!(r#"{{"pattern":{p},"point":{},"dx":30}}"#, t[0].1[3]));
+        run(&mut s, "point.move", &format!(r#"{{"pattern":{q},"point":{},"dx":40}}"#, t[1].1[3]));
+        let halves =
+            format!(r#""pattern_a":{p},"point_a":{},"pattern_b":{q},"point_b":{}"#, t[0].1[1], t[1].1[3]);
+        let z =
+            id_of(&run(&mut s, "zipper.add", &format!(r#"{{{halves},"to_a":0.6,"slider":0.4}}"#)), "zipper");
+        fails(&mut s, "zipper.copy-symmetric", &format!(r#"{{"zipper":{z}}}"#));
+        let mut images = Vec::new();
+        for piece in [p, q] {
+            let made = run(&mut s, "pattern.duplicate", &format!(r#"{{"pattern":{piece},"mirror":true}}"#));
+            images.push(id_of(&made, "pattern"));
+        }
+        let copy = id_of(&run(&mut s, "zipper.copy-symmetric", &format!(r#"{{"zipper":{z}}}"#)), "zipper");
+        let (orig, made) = (s.doc().trims.zippers[0].clone(), s.doc().trims.zippers[1].clone());
+        assert_eq!((made.id, made.a.pattern, made.b.pattern), (copy, images[0], images[1]));
+        assert_eq!((made.slider, made.style, made.reverse), (orig.slider, orig.style, !orig.reverse));
+        // As long, and where the first half was, seen in a mirror: on the image's edge, 0 to 180 up.
+        let len = |r: &Run| r.length(s.doc().pattern(r.pattern).unwrap());
+        assert!((len(&made.a) - len(&orig.a)).abs() < 0.1 && (len(&made.b) - len(&orig.b)).abs() < 0.1);
+        let image = s.doc().pattern(images[0]).unwrap();
+        let line = made.a.line(image);
+        let (lo, hi) = cc_core::geom::bounds(&line);
+        let shown = s.doc().pattern(p).unwrap().bounds();
+        assert!((hi.y - lo.y - 180.0).abs() < 0.2 && (lo.y - shown.0.y).abs() < 0.2, "{lo:?} {hi:?}");
+        assert!(
+            (lo.x - image.bounds().0.x).abs() < 0.2 && (hi.x - lo.x).abs() < 0.2,
+            "on its left edge: {lo:?}"
+        );
+        fails(&mut s, "zipper.copy-symmetric", r#"{"zipper":999}"#);
     }
 }

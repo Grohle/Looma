@@ -197,6 +197,42 @@ pub fn frozen(doc: &Document, meshes: &[PatternMesh], firsts: &[u32]) -> Vec<u32
     out
 }
 
+/// What zippers that are in use weigh on a piece: the slider and its puller where the slider is, on
+/// both halves, and a stopper at each end of each half. Kilograms for points of its mesh.
+pub fn zip_loads(doc: &Document, pattern: &Pattern, mesh: &PatternMesh) -> Vec<(u32, f32)> {
+    let mut out = Vec::new();
+    for zip in doc.trims.zippers.iter().filter(|z| z.active) {
+        let style = doc.trims.zip_style(zip.style);
+        let [slider, puller, stopper] = style.weights;
+        if slider + puller + stopper <= 0.0 {
+            continue;
+        }
+        let (Some(p), Some(q)) = (doc.pattern(zip.a.pattern), doc.pattern(zip.b.pattern)) else { continue };
+        let length = zip.a.length(p).min(zip.b.length(q));
+        for (run, back) in [(&zip.a, false), (&zip.b, !zip.flip)] {
+            if run.pattern != pattern.id {
+                continue;
+            }
+            let points = along(mesh, pattern, run, back);
+            // The point nearest a place along the zipper, measured from where it closes.
+            let at = |s: f32| {
+                let s = if zip.reverse { length - s } else { s };
+                points.iter().min_by(|x, y| (x.1 - s).abs().total_cmp(&(y.1 - s).abs())).map(|x| x.0)
+            };
+            // The slider rides both halves: half of it on each.
+            let mut put = |s: f32, grams: f32| {
+                if let Some(i) = at(s).filter(|_| grams > 0.0) {
+                    out.push((i, grams * 0.001));
+                }
+            };
+            put(length * zip.slider, (slider + puller) * 0.5);
+            put(0.0, stopper);
+            put(length, stopper);
+        }
+    }
+    out
+}
+
 /// What buttons and snaps weigh: for each point of a piece's mesh near one, kilograms to add to it.
 pub fn loads(trims: &Trims, pattern: Id, mesh: &PatternMesh) -> Vec<(u32, f32)> {
     /// The weight is spread over the cloth this far round, in millimetres: more than a button's own

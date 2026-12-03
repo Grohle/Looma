@@ -116,6 +116,29 @@ async function main() {
     await type('Slider at', '0.5');
     await flip('Frozen');
     check('a zipper freezes', (await value('Frozen')) === 'true');
+    // Lengthened at one end: shortened by a centimetre where it closes from.
+    const long = Number(await value('Length'));
+    await type('By', '-1');
+    await press('.panel-right button', 'Where it closes from');
+    check('a zipper is shortened at one end', Math.abs(Number(await value('Length')) - (long - 1)) < 0.05, `${long} ${await value('Length')}`);
+    const zippers = async () => run("return [...document.querySelectorAll('.panel-left .list-row')].filter((e) => e.textContent.startsWith('Zipper')).length");
+    await press('.panel-right button', 'Copy to the mirror pieces');
+    check('and copied to the mirror pieces', (await zippers()) === 2, await zippers());
+    await key('z', 'KeyZ');
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'z', code: 'KeyZ', modifiers: 2 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'z', code: 'KeyZ', modifiers: 2 });
+    await sleep(150);
+    // Its style: what its hardware weighs and what its parts are called.
+    await run("[...document.querySelectorAll('.panel-left .list-row')].find((e) => e.textContent.startsWith('Default zipper')).click()");
+    await sleep(150);
+    await type('Slider weight', '12');
+    await type('Stopper weight', '1.5');
+    await type('Slider called', 'Auto lock');
+    check('its hardware weighs', Number(await value('Slider weight')) === 12 && Number(await value('Stopper weight')) === 1.5);
+    check('and its parts have names', (await value('Slider called')) === 'Auto lock', await value('Slider called'));
+    await picture('zipper-style');
+    await run("[...document.querySelectorAll('.panel-left .list-row')].find((e) => e.textContent.startsWith('Zipper')).click()");
+    await sleep(150);
     await tool('Select');
 
     // Its hardware in the fitting room, seen from the front and close.

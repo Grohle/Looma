@@ -472,7 +472,10 @@ impl Cloth {
                 cloth.triangles.push([t[0] + first, t[1] + first, t[2] + first]);
             }
             let objects = crate::objects::loads(doc, pattern.id, mesh);
-            for (i, kg) in crate::fasten::loads(&doc.trims, pattern.id, mesh).into_iter().chain(objects) {
+            let zips = crate::fasten::zip_loads(doc, pattern, mesh);
+            for (i, kg) in
+                crate::fasten::loads(&doc.trims, pattern.id, mesh).into_iter().chain(objects).chain(zips)
+            {
                 mass[i as usize] += kg;
                 cloth.laden.push((i + first, kg));
             }

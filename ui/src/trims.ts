@@ -73,6 +73,10 @@ export interface ZipStyle {
   color: string;
   tapeColor: string;
   pullColor: string;
+  /** Grams of the slider, the puller and each stopper. */
+  weights: [number, number, number];
+  /** Names of the tape, teeth, slider, puller and stoppers. */
+  parts: [string, string, string, string, string];
 }
 
 export interface Fastener {

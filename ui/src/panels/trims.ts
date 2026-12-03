@@ -247,8 +247,16 @@ function styleFields(app: App, kind: StyleKind, style: object & { id: number; na
     colour('pull_color', s.pullColor, t('trims.pullColor')),
     field(t('trims.item'), textField(s.item, (item) => set({ item }))),
     field(t('trims.supplier'), textField(s.supplier, (supplier) => set({ supplier }))),
+    // What each part weighs on the cloth, and what it is called.
+    ...(['slider', 'puller', 'stopper'] as const).map((part, k) =>
+      field(t(`trims.weightOf.${part}`), numberField(s.weights[k]!, { min: 0, max: 200, step: 0.1, digits: 1, unit: 'g' }, (v) => set({ [`${part}_weight`]: v }))),
+    ),
+    ...(['tape', 'teeth', 'slider', 'puller', 'stopper'] as const).map((part, k) => field(t(`trims.nameOf.${part}`), textField(s.parts[k]!, (v) => set({ [`${part}_name`]: v })))),
   ];
 }
+
+/** How much the lengthen buttons add, for this visit. */
+let zipStep = 10;
 
 type ThreadUnit = 'mm' | 'tex' | 'tkt' | 'nm' | 'den';
 /** The unit threads are shown in, for this visit. */
@@ -425,7 +433,26 @@ function itemInspector(app: App, s: TrimSelection): HTMLElement[] {
           return field(label, toggle(!z.hide[k], (shown) => set({ [`hide_${part}`]: !shown }), label));
         }),
       ),
-      section(t('common.actions'), h('div', { class: 'row' }, button(t('trims.giveNew'), () => app.run('trim-style.assign-new', { kind: 'zipper', items: [id] })), button(t('common.delete'), () => app.run('zipper.delete', { zipper: id }), { icon: 'trash' }))),
+      section(
+        t('trims.lengthen'),
+        field(t('trims.lengthenBy'), lengthField(app, zipStep, { min: -1000, max: 1000 }, (v) => {
+          zipStep = v;
+        })),
+        h('div', { class: 'row' }, button(t('trims.atStart'), () => set({ extend: zipStep, at: 'start' })), button(t('trims.atEnd'), () => set({ extend: zipStep, at: 'end' }))),
+      ),
+      section(
+        t('common.actions'),
+        h(
+          'div',
+          { class: 'row' },
+          button(t('trims.giveNew'), () => app.run('trim-style.assign-new', { kind: 'zipper', items: [id] })),
+          button(t('trims.zipToMirror'), () => {
+            const made = app.run<{ zipper: number }>('zipper.copy-symmetric', { zipper: id });
+            if (made) app.setUi({ selection: { kind: 'trim', of: 'zipper', ids: [made.zipper] } });
+          }),
+          button(t('common.delete'), () => app.run('zipper.delete', { zipper: id }), { icon: 'trash' }),
+        ),
+      ),
     ];
   }
   const piping = s.of === 'piping' ? g.trims.pipings.find((y) => y.id === id) : undefined;
