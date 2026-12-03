@@ -1,0 +1,1087 @@
+{
+  "file": "print-layout",
+  "entries": [
+    {
+      "key": "print-layout.align.bottom",
+      "area": "print-layout",
+      "name": "Align patterns bottom in print layout",
+      "name_es": "Alinear patrones abajo en disposición de impresión",
+      "ref": "Align ▶ Bottom",
+      "kind": "action",
+      "summary": "Aligns the selected patterns on the print layout to the bottom.",
+      "summary_es": "Alinea los patrones seleccionados del diseño de impresión a la parte inferior.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ select multiple patterns ▶ right-click ▶ Align ▶ Bottom",
+      "behaviour": [
+        "Needs several patterns selected; the command is in the right-click menu of the selection."
+      ],
+      "sources": [
+        360001060707
+      ]
+    },
+    {
+      "key": "print-layout.align.center",
+      "area": "print-layout",
+      "name": "Align patterns center in print layout",
+      "name_es": "Alinear patrones al centro en disposición de impresión",
+      "ref": "Align ▶ Center",
+      "kind": "action",
+      "summary": "Aligns the selected patterns on the print layout to the center.",
+      "summary_es": "Alinea los patrones seleccionados del diseño de impresión al centro.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ select multiple patterns ▶ right-click ▶ Align ▶ Center",
+      "behaviour": [
+        "Needs several patterns selected; the command is in the right-click menu of the selection."
+      ],
+      "sources": [
+        360001060707
+      ]
+    },
+    {
+      "key": "print-layout.align.left",
+      "area": "print-layout",
+      "name": "Align patterns left in print layout",
+      "name_es": "Alinear patrones a la izquierda en disposición de impresión",
+      "ref": "Align ▶ Left",
+      "kind": "action",
+      "summary": "Aligns the selected patterns on the print layout to the left.",
+      "summary_es": "Alinea los patrones seleccionados del diseño de impresión a la izquierda.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ select multiple patterns ▶ right-click ▶ Align ▶ Left",
+      "behaviour": [
+        "Needs several patterns selected; the command is in the right-click menu of the selection."
+      ],
+      "sources": [
+        360001060707
+      ]
+    },
+    {
+      "key": "print-layout.align.middle",
+      "area": "print-layout",
+      "name": "Align patterns middle in print layout",
+      "name_es": "Alinear patrones al medio en disposición de impresión",
+      "ref": "Align ▶ Middle",
+      "kind": "action",
+      "summary": "Aligns the selected patterns on the print layout to the middle.",
+      "summary_es": "Alinea los patrones seleccionados del diseño de impresión al medio.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ select multiple patterns ▶ right-click ▶ Align ▶ Middle",
+      "behaviour": [
+        "Needs several patterns selected; the command is in the right-click menu of the selection."
+      ],
+      "sources": [
+        360001060707
+      ]
+    },
+    {
+      "key": "print-layout.align.right",
+      "area": "print-layout",
+      "name": "Align patterns right in print layout",
+      "name_es": "Alinear patrones a la derecha en disposición de impresión",
+      "ref": "Align ▶ Right",
+      "kind": "action",
+      "summary": "Aligns the selected patterns on the print layout to the right.",
+      "summary_es": "Alinea los patrones seleccionados del diseño de impresión a la derecha.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ select multiple patterns ▶ right-click ▶ Align ▶ Right",
+      "behaviour": [
+        "Needs several patterns selected; the command is in the right-click menu of the selection."
+      ],
+      "sources": [
+        360001060707
+      ]
+    },
+    {
+      "key": "print-layout.align.top",
+      "area": "print-layout",
+      "name": "Align patterns top in print layout",
+      "name_es": "Alinear patrones arriba en disposición de impresión",
+      "ref": "Align ▶ Top",
+      "kind": "action",
+      "summary": "Aligns the selected patterns on the print layout to the top.",
+      "summary_es": "Alinea los patrones seleccionados del diseño de impresión a la parte superior.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ select multiple patterns ▶ right-click ▶ Align ▶ Top",
+      "behaviour": [
+        "Needs several patterns selected; the command is in the right-click menu of the selection."
+      ],
+      "sources": [
+        360001060707
+      ]
+    },
+    {
+      "key": "print-layout.auto-arrange-labels",
+      "area": "print-layout",
+      "name": "Auto-arrange labels",
+      "name_es": "Reorganizar etiquetas automáticamente",
+      "ref": "Auto-Arrange Labels",
+      "kind": "action",
+      "summary": "Moves annotations and information labels so that each sits inside the outline of its own pattern.",
+      "summary_es": "Mueve las anotaciones y las etiquetas de información para que cada una quede dentro del contorno de su propio patrón.",
+      "where": "Print Layout mode ▶ toolbar ▶ Auto-Arrange Labels",
+      "behaviour": [
+        "Text and formatting are best adjusted with the Edit Annotation tool before running it."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.display.grading-color",
+      "area": "print-layout",
+      "name": "Colour pieces by graded size",
+      "name_es": "Colorear piezas por talla",
+      "ref": "Show Grading Random Color",
+      "kind": "mode",
+      "summary": "Display toggle that gives the pieces of each graded size a different colour in the marker.",
+      "summary_es": "Opción de visualización que da un color distinto a las piezas de cada talla escalada en el marcador.",
+      "where": "2D Pattern Display ▶ Show Grading Random Color",
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.display.grading-size",
+      "area": "print-layout",
+      "name": "Show size names on pieces",
+      "name_es": "Mostrar nombres de talla en las piezas",
+      "ref": "Show Grading Size",
+      "kind": "mode",
+      "summary": "Display toggle that writes the graded size name on each piece in the marker.",
+      "summary_es": "Opción de visualización que escribe el nombre de la talla escalada en cada pieza del marcador.",
+      "where": "2D Information Display ▶ Show Grading Size",
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.fabric.description",
+      "area": "print-layout",
+      "name": "Fabric description",
+      "name_es": "Descripción del tejido",
+      "ref": "Description",
+      "kind": "property",
+      "summary": "Free text describing the fabric file.",
+      "summary_es": "Texto libre que describe el archivo de tejido.",
+      "where": "Print Layout mode ▶ Main Menu ▶ Materials ▶ Edit Texture; 3D Toolbar ▶ Edit Texture ▶ select a Fabric ▶ Property Editor ▶ Description",
+      "params": [
+        {
+          "name": "Description",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115013408108
+      ]
+    },
+    {
+      "key": "print-layout.fabric.edit-texture",
+      "area": "print-layout",
+      "name": "Edit texture in print layout",
+      "name_es": "Editar la textura en la distribución de impresión",
+      "ref": "Edit Texture (Print Layout Mode)",
+      "kind": "tool",
+      "summary": "Uses the texture editing tool inside Print Layout mode to move, turn and scale a fabric's print on selected patterns.",
+      "summary_es": "Usa la herramienta de edición de texturas dentro del modo Print Layout para mover, girar y escalar el estampado de un tejido en los patrones seleccionados.",
+      "where": "Print Layout mode ▶ Main Menu ▶ Materials ▶ Edit Texture; 3D Toolbar ▶ Edit Texture",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Specular Color",
+          "type": "color"
+        }
+      ],
+      "behaviour": [
+        "Selecting patterns shows the texture gizmo and the grainline exactly as in Simulation mode.",
+        "Selecting a fabric shows its print/texture properties in the Property Editor.",
+        "Pattern placement in the marker is kept after the texture is modified or replaced (from version 4.0.0).",
+        "The manual says the patterns are selected in the 3D window, although the context is Print Layout mode."
+      ],
+      "sources": [
+        115013408108
+      ]
+    },
+    {
+      "key": "print-layout.fabric.roll-position",
+      "area": "print-layout",
+      "name": "Fabric roll position",
+      "name_es": "Posición del rollo de tejido",
+      "ref": "Roll ▶ Position",
+      "kind": "property",
+      "summary": "Adjusts the placement of the fabric on the roll.",
+      "summary_es": "Ajusta la posición del tejido en el rollo.",
+      "where": "Print Layout mode ▶ Main Menu ▶ Materials ▶ Edit Texture; 3D Toolbar ▶ Edit Texture ▶ select a Fabric ▶ Property Editor ▶ Roll",
+      "params": [
+        {
+          "name": "Position",
+          "type": "length"
+        }
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115013408108
+      ]
+    },
+    {
+      "key": "print-layout.fabric.roll-width",
+      "area": "print-layout",
+      "name": "Fabric roll width",
+      "name_es": "Ancho del rollo de tejido",
+      "ref": "Roll ▶ Width",
+      "kind": "property",
+      "summary": "Width of the roll of the selected fabric, as used by the marker.",
+      "summary_es": "Ancho del rollo del tejido seleccionado, tal como lo usa el marcador.",
+      "where": "Print Layout mode ▶ Main Menu ▶ Materials ▶ Edit Texture; 3D Toolbar ▶ Edit Texture ▶ select a Fabric ▶ Property Editor ▶ Roll",
+      "params": [
+        {
+          "name": "Width (preset)",
+          "type": "choice-list",
+          "note": "Drop-down of preset widths beside the field."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Typed in inches (in) or millimetres (mm)."
+        }
+      ],
+      "behaviour": [
+        "Edited from Print Layout mode with the Edit Texture tool active and the fabric selected.",
+        "The roll in the layout is resized to the chosen or typed value."
+      ],
+      "sources": [
+        115013408108
+      ]
+    },
+    {
+      "key": "print-layout.faq-print-patterns",
+      "area": "print-layout",
+      "name": "Printing patterns",
+      "name_es": "Imprimir patrones",
+      "ref": "Can I print Patterns from CLO?",
+      "kind": "concept",
+      "summary": "FAQ entry asking whether patterns can be printed; the published answer is empty.",
+      "summary_es": "Entrada de preguntas frecuentes que pregunta si se pueden imprimir los patrones; la respuesta publicada está vacía.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "The article has a question but no answer text in the manual dump.",
+        "Related documented functions are Print Layout mode and its Snapshot."
+      ],
+      "sources": [
+        115013821788
+      ]
+    },
+    {
+      "key": "print-layout.group.group",
+      "area": "print-layout",
+      "name": "Group patterns for nesting",
+      "name_es": "Agrupar patrones para el anidado",
+      "ref": "Group ▶ Group",
+      "kind": "action",
+      "summary": "Binds the selected patterns so nesting treats them as a single block with fixed relative positions.",
+      "summary_es": "Agrupa los patrones seleccionados para que el anidado los trate como un solo bloque con posiciones relativas fijas.",
+      "where": "Print Layout mode ▶ select patterns ▶ right-click ▶ Group ▶ Group",
+      "behaviour": [
+        "During nesting the group is placed as one unit and the patterns keep their positions relative to each other.",
+        "With multi-size nesting, the grouping is applied automatically to the matching patterns of the other sizes."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.group.ungroup",
+      "area": "print-layout",
+      "name": "Ungroup nested patterns",
+      "name_es": "Desagrupar patrones anidados",
+      "ref": "Group ▶ Ungroup",
+      "kind": "action",
+      "summary": "Dissolves a nesting group so its patterns are placed independently again.",
+      "summary_es": "Deshace un grupo de anidado para que sus patrones vuelvan a colocarse de forma independiente.",
+      "where": "Print Layout mode ▶ right-click ▶ Group ▶ Ungroup",
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.manual-nesting",
+      "area": "print-layout",
+      "name": "Manual nesting mode",
+      "name_es": "Modo de anidado manual",
+      "ref": "Manual Nesting",
+      "kind": "mode",
+      "summary": "Interactive packing mode in which patterns cannot overlap and cannot leave the fabric roll.",
+      "summary_es": "Modo de colocación interactivo en el que los patrones no pueden solaparse ni salirse del rollo de tejido.",
+      "where": "Print Layout mode ▶ toolbar ▶ Manual Nesting",
+      "params": [
+        {
+          "name": "Drag (Free Move)",
+          "type": "modifier",
+          "note": "Press and drag a pattern with the pointer."
+        },
+        {
+          "name": "Arrow keys (Nudge Move)",
+          "type": "modifier",
+          "note": "Shift the selected patterns step by step."
+        },
+        {
+          "name": "Shift+Arrow (Switch Selection)",
+          "type": "modifier",
+          "note": "Moves the selection to the neighbouring pattern in that direction."
+        }
+      ],
+      "behaviour": [
+        "While active, patterns pack against each other without overlapping.",
+        "All patterns stay inside the roll boundary.",
+        "Buffer Spacing is honoured."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.marker-orientation",
+      "area": "print-layout",
+      "name": "Marker orientation",
+      "name_es": "Orientación de la marcada",
+      "ref": "Rotate (Vertical / Horizontal)",
+      "kind": "action",
+      "summary": "Switches the marker between vertical and horizontal presentation.",
+      "summary_es": "Cambia la presentación del marcador entre vertical y horizontal.",
+      "where": "Print Layout mode ▶ Rotate button at the bottom-right corner",
+      "params": [
+        {
+          "name": "Orientation",
+          "type": "enum",
+          "range": "Vertical | Horizontal"
+        }
+      ],
+      "behaviour": [
+        "Vertical: fabric Width runs along the X axis and Length along the Y axis.",
+        "Horizontal: the two axes are swapped.",
+        "Pattern placement and grainline alignment are preserved by the switch."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.mode.switch",
+      "area": "print-layout",
+      "name": "Print layout mode",
+      "name_es": "Modo de distribución de impresión",
+      "ref": "Print Layout",
+      "kind": "mode",
+      "summary": "Workspace in which patterns are laid out on their fabric rolls to make a marker and to read fabric consumption.",
+      "summary_es": "Espacio de trabajo en el que los patrones se colocan sobre sus rollos de tejido para hacer un marcador y leer el consumo de tejido.",
+      "where": "Mode selector at the top-right corner of the application",
+      "behaviour": [
+        "Seam allowances can be shown or hidden here as in the 2D window.",
+        "Patterns and internal shapes that carry adhesion/bonding are listed separately in a Bond tab.",
+        "The mode has its own toolbar: Nest, Stop Nesting, Nest Setting, Auto-Arrange Labels, Manual Nesting, Sync with Simulation, Reset Default Arrangement, Snapshot and Tape Measure."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.nest.all-fabrics",
+      "area": "print-layout",
+      "name": "Nest all fabrics",
+      "name_es": "Anidar todos los tejidos",
+      "ref": "Nest Pattern / Nest All Fabrics",
+      "kind": "action",
+      "summary": "Automatically packs the patterns of every fabric onto its roll as tightly as it can and reports the resulting consumption.",
+      "summary_es": "Coloca automáticamente los patrones de cada tejido en su rollo lo más ajustados posible e indica el consumo resultante.",
+      "where": "Print Layout mode ▶ toolbar ▶ Nest tool",
+      "behaviour": [
+        "Runs in the nesting mode currently chosen (Sample or Costing).",
+        "The calculated values are displayed when patterns have been placed.",
+        "The calculation is iterative: each step of the progress bar is one completed calculation.",
+        "The number of calculations depends on the number of patterns; more calculations give a better arrangement but more patterns take longer.",
+        "It can be stopped at any moment and the current placement kept.",
+        "Grouped patterns are placed as one unit.",
+        "Pressing and holding the tool opens the menu with nesting modes and fabric options; the tool icon changes to show the chosen combination."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.nest.current-fabric",
+      "area": "print-layout",
+      "name": "Nest current fabric only",
+      "name_es": "Anidar solo el tejido actual",
+      "ref": "Nest Current Fabric",
+      "kind": "action",
+      "summary": "Re-nests only the fabric selected in the Print Layout Editor and leaves the layouts of all other fabrics untouched.",
+      "summary_es": "Vuelve a anidar solo el tejido seleccionado en el Print Layout Editor y deja intactas las disposiciones de los demás tejidos.",
+      "where": "Print Layout mode ▶ toolbar ▶ press and hold the Nest tool ▶ Nest Current Fabric",
+      "behaviour": [
+        "Chosen as the fabric option of the Nest tool; it then stays the tool's behaviour until changed.",
+        "Results of the other fabrics are preserved."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.nest.mode",
+      "area": "print-layout",
+      "name": "Nesting mode",
+      "name_es": "Modo de anidado",
+      "ref": "Nesting Mode: Sample (Default) / Costing (Estimate)",
+      "kind": "setting",
+      "summary": "Chooses between accurate nesting for the final marker and fast nesting for a rough consumption estimate.",
+      "summary_es": "Elige entre un anidado preciso para el marcador final y un anidado rápido para una estimación aproximada del consumo.",
+      "where": "Print Layout mode ▶ toolbar ▶ press and hold the Nest tool",
+      "params": [
+        {
+          "name": "Nesting Mode",
+          "type": "enum",
+          "range": "Sample (Default) | Costing (Estimate)",
+          "default": "Sample (Default)"
+        }
+      ],
+      "behaviour": [
+        "One nesting mode is combined with one fabric option (Nest All Fabrics or Nest Current Fabric); nesting runs with that combination.",
+        "Sample: accurate, used to obtain the final marker layout.",
+        "Costing: fast, for a rough estimate of fabric consumption; the tool icon shows a lightning bolt.",
+        "Costing is quicker for large orders but its result is an estimate, not a final marker."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.nest.stop",
+      "area": "print-layout",
+      "name": "Stop nesting",
+      "name_es": "Detener el anidado",
+      "ref": "Stop Nesting",
+      "kind": "action",
+      "summary": "Interrupts a running nesting calculation and keeps the placement reached so far.",
+      "summary_es": "Interrumpe el cálculo de anidado en curso y mantiene la colocación alcanzada hasta ese momento.",
+      "where": "Print Layout mode ▶ toolbar ▶ Stop Nesting",
+      "behaviour": [
+        "Stopping early and finishing by hand is suggested as a way to save nesting time."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.pattern.place",
+      "area": "print-layout",
+      "name": "Place patterns by hand",
+      "name_es": "Colocar patrones a mano",
+      "ref": "Drag pattern / Align and Distribute (Print Layout)",
+      "kind": "action",
+      "summary": "Patterns in the marker can be clicked and dragged to a place within the fabric width, or positioned with the Align and Distribute commands.",
+      "summary_es": "Los patrones del marcador se pueden pulsar y arrastrar a un lugar dentro del ancho del tejido, o colocar con los comandos Align y Distribute.",
+      "where": "Print Layout mode",
+      "behaviour": [
+        "Dragging is limited to the set fabric width.",
+        "By default moving or rotating a pattern here also changes its grainline in Simulation mode; see Sync with Simulation."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.reset-arrangement",
+      "area": "print-layout",
+      "name": "Reset default arrangement",
+      "name_es": "Restablecer la disposición inicial",
+      "ref": "Reset Default Arrangement",
+      "kind": "action",
+      "summary": "Returns all patterns in the marker to their initial arrangement.",
+      "summary_es": "Devuelve todos los patrones del marcador a su disposición inicial.",
+      "where": "Print Layout mode ▶ toolbar ▶ Reset Default Arrangement",
+      "behaviour": [
+        "With Sync with Simulation off, this also restores the original grainline orientation."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.reset-default-arrangement",
+      "area": "print-layout",
+      "name": "Automatic pattern placement on the print",
+      "name_es": "Colocación automática de patrones sobre el estampado",
+      "ref": "Reset to Default Arrangement",
+      "kind": "action",
+      "summary": "In print layout mode, lays the patterns out automatically according to the texture image.",
+      "summary_es": "En el modo de diseño de impresión, coloca los patrones automáticamente según la imagen de textura.",
+      "where": "PRINT LAYOUT mode (Change Mode button, top right) ▶ right-click the 2D window ▶ Reset to Default Arrangement",
+      "sources": [
+        360001060087
+      ]
+    },
+    {
+      "key": "print-layout.settings.area",
+      "area": "print-layout",
+      "name": "Marker area read-out",
+      "name_es": "Indicador de áreas de la marcada",
+      "ref": "Area ▶ Pattern Placed / Remnant",
+      "kind": "property",
+      "summary": "Reports the area of fabric covered by patterns and the area left empty.",
+      "summary_es": "Indica la superficie de tejido cubierta por los patrones y la superficie que queda vacía.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Area",
+      "params": [
+        {
+          "name": "Pattern Placed",
+          "type": "number",
+          "note": "Area of the patterns placed on the fabric."
+        },
+        {
+          "name": "Remnant",
+          "type": "number",
+          "note": "Area where no pattern is placed."
+        }
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.buffer-spacing",
+      "area": "print-layout",
+      "name": "Buffer spacing around patterns",
+      "name_es": "Separación de seguridad alrededor de los patrones",
+      "ref": "Buffer Spacing",
+      "kind": "property",
+      "summary": "Reserves a margin on each side of every pattern that other pieces may not enter.",
+      "summary_es": "Reserva un margen a cada lado de cada patrón en el que no pueden entrar otras piezas.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Left / Right",
+          "type": "length",
+          "note": "Buffer along the width axis."
+        },
+        {
+          "name": "Top / Bottom",
+          "type": "length",
+          "note": "Buffer along the length axis."
+        },
+        {
+          "name": "Link",
+          "type": "bool",
+          "note": "Applies one value to all four sides."
+        },
+        {
+          "name": "Outline color",
+          "type": "color",
+          "note": "Colour chip or hex value for the buffer outline."
+        }
+      ],
+      "behaviour": [
+        "The four sides can have different values.",
+        "The buffer stays attached to the pattern when the pattern is rotated.",
+        "The buffer boundary is respected both in Manual Nesting and in automatic nesting."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.colorway",
+      "area": "print-layout",
+      "name": "Colorways to nest",
+      "name_es": "Variantes de color que anidar",
+      "ref": "Colorway / Select Colorway",
+      "kind": "property",
+      "summary": "Nests the patterns of all colorways, or only of the colorways picked with Select Colorway.",
+      "summary_es": "Anida los patrones de todas las combinaciones de color, o solo los de las combinaciones elegidas con Select Colorway.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting ▶ Colorway",
+      "params": [
+        {
+          "name": "Colorway",
+          "type": "choice-list",
+          "note": "All colorways by default; Select Colorway restricts the marker to chosen ones."
+        }
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.efficiency",
+      "area": "print-layout",
+      "name": "Marker efficiency read-out",
+      "name_es": "Indicador de eficiencia de la marcada",
+      "ref": "Efficiency ▶ Consumption / Remnant",
+      "kind": "property",
+      "summary": "Reports what share of the total fabric area is covered by patterns and what share is left over.",
+      "summary_es": "Indica qué porcentaje de la superficie total del tejido cubren los patrones y qué porcentaje queda libre.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Efficiency",
+      "params": [
+        {
+          "name": "Consumption",
+          "type": "percent",
+          "note": "Pattern area as a percentage of the whole fabric taken as 100%."
+        },
+        {
+          "name": "Remnant",
+          "type": "percent",
+          "note": "What is left after subtracting the consumed area."
+        }
+      ],
+      "behaviour": [
+        "Read-only results of the current layout; Consumption and Remnant add up to 100%."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.fabric-length",
+      "area": "print-layout",
+      "name": "Fabric length used",
+      "name_es": "Longitud de tejido utilizada",
+      "ref": "Fabric ▶ Length",
+      "kind": "property",
+      "summary": "Read-out of the total length of fabric taken up by the placed patterns.",
+      "summary_es": "Indica la longitud total de tejido que ocupan los patrones colocados.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Fabric",
+      "behaviour": [
+        "A result to check, not a value to enter; use Marker Length to impose a length."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.fabric-width",
+      "area": "print-layout",
+      "name": "Fabric width for the marker",
+      "name_es": "Ancho del tejido para la marcada",
+      "ref": "Fabric ▶ Width",
+      "kind": "property",
+      "summary": "Usable width of the fabric roll onto which patterns are nested.",
+      "summary_es": "Ancho útil del rollo de tejido sobre el que se anidan los patrones.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Fabric",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.grain-direction",
+      "area": "print-layout",
+      "name": "Allowed grain directions",
+      "name_es": "Direcciones de hilo permitidas",
+      "ref": "Grain Direction",
+      "kind": "property",
+      "summary": "Limits the orientations in which nesting may place a pattern relative to its grainline.",
+      "summary_es": "Limita las orientaciones en las que el anidado puede colocar un patrón respecto a su línea de hilo.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Grain Direction",
+          "type": "enum",
+          "range": "1-way | 2-way | 4-way"
+        }
+      ],
+      "behaviour": [
+        "1-way: only the original orientation along the grain.",
+        "2-way: the original orientation or the one turned 180 degrees.",
+        "4-way: four orientations, each 90 degrees apart from the original."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.group-each-sizes",
+      "area": "print-layout",
+      "name": "Group each size when nesting",
+      "name_es": "Agrupar cada talla al anidar",
+      "ref": "Group Each Sizes",
+      "kind": "property",
+      "summary": "Nests the pieces of each graded size as a separate group instead of mixing sizes.",
+      "summary_es": "Anida las piezas de cada talla escalada como un grupo aparte en lugar de mezclar tallas.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Group Each Sizes",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.marker-length",
+      "area": "print-layout",
+      "name": "Marker length limit",
+      "name_es": "Límite de longitud de la marcada",
+      "ref": "Marker Length",
+      "kind": "property",
+      "summary": "Fixes the fabric length by hand so that nesting only fills the marker up to that length.",
+      "summary_es": "Fija a mano la longitud de tejido para que el anidado solo llene el marcador hasta esa longitud.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Fabric",
+      "params": [
+        {
+          "name": "Marker Length",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.number-of-garments",
+      "area": "print-layout",
+      "name": "Number of garments per size",
+      "name_es": "Número de prendas por talla",
+      "ref": "Number of Garments / Select Grading",
+      "kind": "property",
+      "summary": "Sets which graded sizes are nested and how many garments of each, for a production marker.",
+      "summary_es": "Define qué tallas escaladas se anidan y cuántas prendas de cada una, para un marcador de producción.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting ▶ Number of Garments ▶ Select Grading",
+      "params": [
+        {
+          "name": "Size and quantity",
+          "type": "choice-list",
+          "note": "Chosen per graded size through the Select Grading button."
+        }
+      ],
+      "behaviour": [
+        "Each graded size can be drawn in its own colour on the fabric: 2D Pattern Display ▶ Show Grading Random Color.",
+        "Size names can be shown on the pieces: 2D Information Display ▶ Show Grading Size."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.one-bundle-one-direction",
+      "area": "print-layout",
+      "name": "One bundle, one direction",
+      "name_es": "Un lote, una dirección",
+      "ref": "One Bundle One Direction",
+      "kind": "property",
+      "summary": "Forces all pieces of one garment size (a bundle) to share the same orientation in the marker.",
+      "summary_es": "Obliga a que todas las piezas de una talla (un paquete) tengan la misma orientación en el marcador.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "One Bundle One Direction",
+          "type": "bool",
+          "default": "OFF"
+        }
+      ],
+      "behaviour": [
+        "Off: pieces of the same size or bundle may take different orientations for maximum fabric efficiency.",
+        "On: the nest as a whole still uses the 2-way or 4-way rule, but each bundle keeps one consistent direction."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.panel",
+      "area": "print-layout",
+      "name": "Nesting options",
+      "name_es": "Opciones de anidado",
+      "ref": "Nest Setting / Nesting Options",
+      "kind": "panel",
+      "summary": "Property panel holding everything that steers nesting and reports its result: quantities, orientation rules, spacing, fabric size and efficiency.",
+      "summary_es": "Panel de propiedades que reúne todo lo que controla el anidado y muestra su resultado: cantidades, reglas de orientación, separación, tamaño del tejido y eficiencia.",
+      "where": "Print Layout mode ▶ toolbar ▶ Nest Setting",
+      "behaviour": [
+        "Sections: Nesting, Information, Fabric, Efficiency, Area.",
+        "All Nest Settings values are saved in the .zprj project file and restored when the project is opened."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.pattern-dimension",
+      "area": "print-layout",
+      "name": "Pattern dimension for nesting (removed)",
+      "name_es": "Dimensión del patrón al anidar (retirado)",
+      "ref": "Pattern Dimension",
+      "kind": "property",
+      "summary": "Chose whether patterns were laid out at actual size or with the fabric's shrinkage or growth applied.",
+      "summary_es": "Elige si los patrones se colocan a tamaño real o con el encogimiento o el crecimiento del tejido aplicados.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Pattern Dimension",
+          "type": "enum",
+          "range": "Actual | Shrinkage/Growth"
+        }
+      ],
+      "behaviour": [
+        "Actual: the pattern at its real size.",
+        "Shrinkage/Growth: the pattern with the shrinkage rate applied.",
+        "The feature was removed in version 2026.1."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.preferred-outline",
+      "area": "print-layout",
+      "name": "Outline used as nesting boundary",
+      "name_es": "Contorno usado como límite de anidado",
+      "ref": "Preferred Outline",
+      "kind": "property",
+      "summary": "Selects which outline of a pattern is taken as its boundary when nesting.",
+      "summary_es": "Selecciona qué contorno del patrón se toma como límite al anidar.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Preferred Outline",
+          "type": "enum",
+          "note": "Pattern Outline and Shrinkage are named in the manual; the full list is not given."
+        }
+      ],
+      "behaviour": [
+        "From version 2026.1 a shrinkage line was added as a choice and the baseline choice was removed.",
+        "With Pattern Outline or Shrinkage, patterns whose wedge notches were flattened are nested on their original wedge outline."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.rotation-tolerance",
+      "area": "print-layout",
+      "name": "Rotation tolerance",
+      "name_es": "Tolerancia de rotación",
+      "ref": "Rotation Tolerance",
+      "kind": "property",
+      "summary": "Lets nesting tilt patterns a few degrees either way from their grainline to save fabric.",
+      "summary_es": "Permite que el nesting incline los patrones unos grados en un sentido u otro respecto a su línea de hilo para ahorrar tejido.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Rotation Tolerance",
+          "type": "enum",
+          "range": "None(Default) | Global | Individual",
+          "default": "None"
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Shown in the Nest Settings when the mode is Global; one angle for every pattern on every fabric."
+        },
+        {
+          "name": "Rotation Tolerance (per pattern)",
+          "type": "angle",
+          "note": "In Individual mode: entered in the Property Editor with a pattern, or a whole fabric, selected in Print Layout."
+        }
+      ],
+      "behaviour": [
+        "None: patterns are never rotated beyond what Grain Direction allows.",
+        "Global: the same tolerance angle applies to all patterns of all fabrics.",
+        "Individual: each pattern has its own tolerance; selecting a fabric and typing a value sets all its patterns at once.",
+        "Graded and bulk copies follow the tolerance of their source pattern.",
+        "The tolerance applies in both rotation directions."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.seam-allowance-position",
+      "area": "print-layout",
+      "name": "Seam allowance position for nesting",
+      "name_es": "Posición del margen de costura al anidar",
+      "ref": "Seam Allowance Position",
+      "kind": "property",
+      "summary": "Places the seam allowance on the original pattern or on the shrinkage-compensated pattern.",
+      "summary_es": "Coloca el margen de costura en el patrón original o en el patrón compensado por encogimiento.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Nesting",
+      "params": [
+        {
+          "name": "Seam Allowance Position",
+          "type": "enum",
+          "note": "Original pattern or shrinkage pattern."
+        }
+      ],
+      "behaviour": [
+        "Disabled when no fabric shrinkage is applied."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.settings.unit",
+      "area": "print-layout",
+      "name": "Nesting information unit",
+      "name_es": "Unidad de la información de anidado",
+      "ref": "Information ▶ Unit",
+      "kind": "property",
+      "summary": "Unit in which marker dimensions are shown.",
+      "summary_es": "Unidad en la que se muestran las dimensiones del marcador.",
+      "where": "Print Layout mode ▶ Nest Setting tool ▶ Property Editor (Nesting Options) ▶ Information",
+      "params": [
+        {
+          "name": "Unit",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.show-seam-allowance",
+      "area": "print-layout",
+      "name": "Show or hide seam allowances (print layout)",
+      "name_es": "Mostrar u ocultar márgenes (modo de impresión)",
+      "ref": "Show Seam Allowance (Print Layout Mode)",
+      "kind": "mode",
+      "summary": "The same show/hide toggle for seam allowances, available from the context menu while in the print layout mode.",
+      "summary_es": "El mismo botón de mostrar/ocultar los márgenes de costura, disponible en el menú contextual mientras estás en el modo Print Layout.",
+      "where": "Print Layout Mode: right click on the 2D window ▶ Show Seam Allowance",
+      "behaviour": [
+        "Visible by default; the first use hides the allowances and the next one shows them again."
+      ],
+      "sources": [
+        115015632207
+      ]
+    },
+    {
+      "key": "print-layout.snapshot",
+      "area": "print-layout",
+      "name": "Marker snapshot",
+      "name_es": "Instantánea de la marcada",
+      "ref": "Snapshot (2D Snapshot)",
+      "kind": "action",
+      "summary": "Exports an image of the print layout at a chosen paper size and resolution, with selectable information, lines and images.",
+      "summary_es": "Exporta una imagen del Print Layout con el tamaño de papel y la resolución que elijas, con información, líneas e imágenes seleccionables.",
+      "where": "Print Layout mode ▶ toolbar ▶ Snapshot",
+      "params": [
+        {
+          "name": "Size ▶ Preset",
+          "type": "choice-list",
+          "note": "Predefined paper sizes."
+        },
+        {
+          "name": "Size ▶ Orientation",
+          "type": "enum",
+          "note": "Paper orientation."
+        },
+        {
+          "name": "Size ▶ Width",
+          "type": "length"
+        },
+        {
+          "name": "Size ▶ Height",
+          "type": "length"
+        },
+        {
+          "name": "Size ▶ Unit",
+          "type": "enum",
+          "note": "Unit of the print paper."
+        },
+        {
+          "name": "Size ▶ Resolution",
+          "type": "number"
+        },
+        {
+          "name": "Add'l Information",
+          "type": "choice-list",
+          "note": "Which information appears in the snapshot."
+        },
+        {
+          "name": "Line Options",
+          "type": "choice-list",
+          "note": "Which lines appear in the snapshot."
+        },
+        {
+          "name": "Line Style",
+          "type": "enum",
+          "range": "Solid Line | Dotted Line | Dashed Line",
+          "default": "Solid Line"
+        },
+        {
+          "name": "Line Color",
+          "type": "color"
+        },
+        {
+          "name": "Show Images",
+          "type": "choice-list",
+          "note": "Which images appear in the snapshot."
+        },
+        {
+          "name": "Fabric Texture Opacity",
+          "type": "percent",
+          "note": "Opacity of fabric and texture."
+        }
+      ],
+      "behaviour": [
+        "Opens the 2D Snapshot window.",
+        "Patterns and internal shapes with adhesion/bonding are classified separately in the Bond tab."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.sync-with-simulation",
+      "area": "print-layout",
+      "name": "Sync layout with simulation",
+      "name_es": "Sincronizar distribución con la simulación",
+      "ref": "Sync with Simulation",
+      "kind": "setting",
+      "summary": "Decides whether moving and rotating patterns in Print Layout also changes them in Simulation mode.",
+      "summary_es": "Determina si al mover y girar patrones en Print Layout también se modifican en el modo Simulation.",
+      "where": "Print Layout mode ▶ Sync with Simulation toggle",
+      "params": [
+        {
+          "name": "Sync with Simulation",
+          "type": "bool",
+          "default": "ON"
+        }
+      ],
+      "behaviour": [
+        "On: moving or rotating a pattern in Print Layout also changes its grainline and fabric texture in Simulation mode, in both the 2D and the 3D window.",
+        "Off: the marker placement is kept separate; grainline and texture set in Simulation mode stay as they are even when patterns are moved or rotated here, nesting included.",
+        "Set it before nesting.",
+        "Off: Reset Default Arrangement returns the patterns to their original grainline.",
+        "Off: the fabric texture display is turned off automatically and texture-based matching functions are unavailable."
+      ],
+      "sources": [
+        115000565568
+      ]
+    },
+    {
+      "key": "print-layout.tape-measure",
+      "area": "print-layout",
+      "name": "Tape measure in the marker",
+      "name_es": "Cinta métrica en la marcada",
+      "ref": "Tape Measure (Point-to-Point)",
+      "kind": "tool",
+      "summary": "Measures the straight distance between two clicked positions on the fabric layout, to check alignment, matching or spacing between nested pieces.",
+      "summary_es": "Mide la distancia en línea recta entre dos puntos marcados con clic en la disposición del tejido, para comprobar la alineación, el casado o la separación entre piezas encajadas.",
+      "where": "Print Layout Editor ▶ Vertical Toolbar ▶ Tape Measure (Point-to-Point)",
+      "behaviour": [
+        "First click sets the start on a point, an edge or any place of a pattern piece; second click sets the end, on the same piece or another.",
+        "The result is a dashed green line labelled with the distance in the current unit of measure.",
+        "Clicking again starts a new measurement.",
+        "Only one measurement exists at a time: a new start point clears the previous one."
+      ],
+      "sources": [
+        55718294120217
+      ]
+    }
+  ]
+}

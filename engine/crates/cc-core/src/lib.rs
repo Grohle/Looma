@@ -1,0 +1,19 @@
+//! Looma foundation: maths, JSON, 2D geometry, the garment document and its file format.
+//!
+//! Nothing here touches the operating system: the same code runs natively and as WebAssembly.
+
+pub mod base64;
+pub mod doc;
+pub mod figure;
+pub mod geom;
+pub mod grade;
+pub mod json;
+pub mod math;
+pub mod meshio;
+pub mod production;
+pub mod project;
+pub mod region;
+pub mod trims;
+
+/// Version of the application, the same for every crate of the workspace.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

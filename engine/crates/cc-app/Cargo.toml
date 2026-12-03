@@ -1,0 +1,19 @@
+[package]
+name = "cc-app"
+description = "looma: the desktop shell for Linux and Windows, a local server that shows the interface in an application window."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "looma"
+path = "src/main.rs"
+
+[dependencies]
+cc-core = { path = "../cc-core" }
+cc-engine = { path = "../cc-engine" }
+
+[lints]
+workspace = true

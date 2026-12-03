@@ -1,0 +1,2100 @@
+{
+  "file": "button",
+  "entries": [
+    {
+      "key": "button.activate-deactivate",
+      "area": "button",
+      "name": "Activate or deactivate button",
+      "name_es": "Activar o desactivar botón",
+      "ref": "Activate/Deactivate",
+      "kind": "action",
+      "summary": "Switches the selected button between its active and inactive states.",
+      "summary_es": "Alterna el botón seleccionado entre su estado activo y su estado inactivo.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "sources": [
+        115002227747
+      ]
+    },
+    {
+      "key": "button.align",
+      "area": "button",
+      "name": "Align buttons",
+      "name_es": "Alinear botones",
+      "ref": "Align",
+      "kind": "action",
+      "summary": "Lines up the selected buttons according to the alignment option chosen in the submenu.",
+      "summary_es": "Alinea los botones seleccionados según la opción de alineación elegida en el submenú.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "behaviour": [
+        "The manual does not list the alignment options."
+      ],
+      "sources": [
+        115002227747
+      ]
+    },
+    {
+      "key": "button.angle",
+      "area": "button",
+      "name": "Button angle",
+      "name_es": "Ángulo del botón",
+      "ref": "Angle (button)",
+      "kind": "property",
+      "summary": "Rotation of a placed button.",
+      "summary_es": "Rotación de un botón colocado.",
+      "where": "Property Editor (button selected with Select/Move Button) ▶ Angle",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "The same rotation can be made with the gizmo in the 3D window."
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "button.convert-to-buttonhole",
+      "area": "button",
+      "name": "Convert button to buttonhole",
+      "name_es": "Convertir botón en ojal",
+      "ref": "Convert to Buttonhole",
+      "kind": "action",
+      "summary": "Replaces the selected button with a buttonhole at the same place.",
+      "summary_es": "Sustituye el botón seleccionado por un ojal en el mismo sitio.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "behaviour": [
+        "Available in the 2D and the 3D window."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115002227747,
+        115012338448
+      ]
+    },
+    {
+      "key": "button.copy",
+      "area": "button",
+      "name": "Copy button",
+      "name_es": "Copiar botón",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Copies the selected button so that it can be pasted elsewhere.",
+      "summary_es": "Copia el botón seleccionado para poder pegarlo en otro lugar.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "shortcut": "Ctrl+C",
+      "behaviour": [
+        "Also offered for snap studs and sockets.",
+        "Followed by Paste or Mirror Paste (Position Only) from the same menu."
+      ],
+      "sources": [
+        115000528307,
+        115002227747,
+        115012338448,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.create",
+      "area": "button",
+      "name": "Place button",
+      "name_es": "Colocar botón",
+      "ref": "Button",
+      "kind": "tool",
+      "summary": "Places a button at the clicked point of a pattern, working either on the draped garment or on the flat pattern.",
+      "summary_es": "Coloca un botón en el punto del patrón donde se hace clic, tanto si se trabaja sobre la prenda drapeada como sobre el patrón plano.",
+      "where": "Main Menu > Materials > Button > Button; 3D Toolbar > Button",
+      "params": [
+        {
+          "name": "Right-click on a 2D pattern",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window for placement by measurement."
+        },
+        {
+          "name": "Right-click on an outline or internal line",
+          "type": "modifier",
+          "note": "Opens the window that creates a row of buttons along that line."
+        },
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Moving Distance window: shifts the button to the right by this amount."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Moving Distance window: places the button at an exact location."
+        }
+      ],
+      "behaviour": [
+        "One left click creates one button at that point.",
+        "Works in both the 2D and the 3D window.",
+        "A new button takes the Default Button style unless another style is chosen.",
+        "A red dot under the pointer marks where the button will go; a click creates it there.",
+        "In the 2D window smart guidelines appear while hovering.",
+        "Right-clicking the wanted spot in the 2D window opens the Moving Distance window; OK creates the button with the typed values."
+      ],
+      "sources": [
+        115002325648,
+        115002325848,
+        360000647747
+      ]
+    },
+    {
+      "key": "button.create-along-outline",
+      "area": "button",
+      "name": "Create buttons along a line",
+      "name_es": "Crear botones a lo largo de una línea",
+      "ref": "Create Buttons along Pattern Outline",
+      "kind": "action",
+      "summary": "Creates a row of evenly spaced buttons that follows a pattern outline or internal line, at a set offset from it. The result is a linked group tied to that line.",
+      "summary_es": "Crea una fila de botones equidistantes que sigue el contorno de un patrón o una línea interior, a una distancia fija de ella. El resultado es un grupo vinculado a esa línea.",
+      "where": "Button tool > right-click a pattern outline or internal line",
+      "params": [
+        {
+          "name": "Shift + left-click on segments",
+          "type": "modifier",
+          "note": "Adds more segments to the selection before opening the window."
+        },
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Start Position | Distribute",
+          "note": "Start Position repeats buttons from a starting point at a fixed spacing; Distribute spreads a given number evenly between a start and an end."
+        },
+        {
+          "name": "Start Position > Distance",
+          "type": "length",
+          "note": "Start Position type. Offset between the clicked segment and the button centre."
+        },
+        {
+          "name": "Start Position > Interval",
+          "type": "length",
+          "note": "Start Position type. Spacing between the pattern outline and the centre of the first button."
+        },
+        {
+          "name": "Reverse",
+          "type": "bool",
+          "note": "Start Position type. Swaps the end the row starts from and the direction it is replicated in."
+        },
+        {
+          "name": "Replicate > Interval",
+          "type": "length",
+          "note": "Start Position type. Distance from one button to the next."
+        },
+        {
+          "name": "Replicate > Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many are created."
+        },
+        {
+          "name": "Position > Distance",
+          "type": "length",
+          "note": "Distribute type. Offset between the clicked segment and the button centre."
+        },
+        {
+          "name": "Position > Start/End Interval",
+          "type": "length",
+          "note": "Distribute type. Spacing between the pattern outline and the centre of the first and last button."
+        }
+      ],
+      "behaviour": [
+        "The window is shared with buttonholes (its counters are labelled Buttons/Buttonholes).",
+        "In Distribute type the only replicate field is the number to fit between start and end.",
+        "The buttons created form a group (see grouped buttons).",
+        "The two offsets are described almost identically in the manual: one runs across the line (how far in from it) and the other along it (where the row starts), but which label is which is not stated unambiguously."
+      ],
+      "sources": [
+        360025286854
+      ]
+    },
+    {
+      "key": "button.create.by-measurement",
+      "area": "button",
+      "name": "Place button by measurement",
+      "name_es": "Colocar botón por medidas",
+      "ref": "Moving Distance (Input Measurement for Button Position)",
+      "kind": "action",
+      "summary": "With the Button tool active, a right click on a 2D pattern opens a window where the position is typed in, so the button lands at exact distances instead of where the pointer happens to be.",
+      "summary_es": "Con la herramienta Botón activa, al hacer clic derecho sobre un patrón 2D se abre una ventana para escribir la posición, de modo que el botón quede a distancias exactas y no donde esté el puntero.",
+      "where": "Button tool > right-click on a 2D pattern > Moving Distance window",
+      "behaviour": [
+        "While values are typed, a preview of the placement follows the pointer in the 2D window.",
+        "OK creates the button; the manual does not list the fields of the window for creation (the same window is documented for moving, with Distance Moved and Position).",
+        "Available on the 2D pattern only."
+      ],
+      "sources": [
+        115002325848
+      ]
+    },
+    {
+      "key": "button.deactivate",
+      "area": "button",
+      "name": "Deactivate or activate button",
+      "name_es": "Desactivar o activar botón",
+      "ref": "Deactivate (Button)",
+      "kind": "action",
+      "summary": "Switches the selected button off, or back on.",
+      "summary_es": "Desactiva el botón seleccionado o lo vuelve a activar.",
+      "where": "2D or 3D window ▶ Select/Move Button tool ▶ right-click on a Button ▶ Deactivate",
+      "behaviour": [
+        "One menu item serves both directions: it deactivates an active button and activates a deactivated one."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "button.delete",
+      "area": "button",
+      "name": "Delete button",
+      "name_es": "Eliminar botón",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected button.",
+      "summary_es": "Elimina el botón seleccionado.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "shortcut": "Del",
+      "behaviour": [
+        "Deleting a snap part also removes the fastening it belonged to.",
+        "The Del shortcut is documented for snap parts."
+      ],
+      "sources": [
+        115002227747,
+        115012338448,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.distribute",
+      "area": "button",
+      "name": "Distribute buttons evenly",
+      "name_es": "Distribuir botones uniformemente",
+      "ref": "Distribute",
+      "kind": "action",
+      "summary": "Spaces the selected buttons at equal intervals, horizontally or vertically.",
+      "summary_es": "Distribuye los botones seleccionados a intervalos iguales, en horizontal o en vertical.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "params": [
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Horizontal | Vertical"
+        }
+      ],
+      "sources": [
+        115002227747
+      ]
+    },
+    {
+      "key": "button.duplicate-as-buttonhole-symmetric",
+      "area": "button",
+      "name": "Duplicate button as buttonhole, mirrored",
+      "name_es": "Duplicar botón como ojal en el simétrico",
+      "ref": "Duplicate as Buttonhole to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates a buttonhole on the symmetric pattern at the mirrored position of the selected button, which is the quick way to make matching closures on left and right fronts.",
+      "summary_es": "Crea un ojal en el patrón simétrico en la posición reflejada del botón seleccionado, que es la forma rápida de hacer cierres iguales en los delanteros izquierdo y derecho.",
+      "where": "Main Menu > Materials > Button > Select/Move Button; 3D Toolbar > Select/Move Button > right-click a selected button",
+      "behaviour": [
+        "The menu item changes with the selection: on a buttonhole it reads Duplicate as Button to Symmetric Pattern.",
+        "The selected item is highlighted in yellow.",
+        "Run from the right-click menu of the button to duplicate, with the Select/Move Button tool active."
+      ],
+      "sources": [
+        115008891027,
+        115012338448
+      ]
+    },
+    {
+      "key": "button.duplicate-symmetric",
+      "area": "button",
+      "name": "Duplicate button to symmetric pattern",
+      "name_es": "Duplicar botón en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates the same button at the mirrored spot of the pattern that is symmetric to the one it sits on.",
+      "summary_es": "Crea el mismo botón en el punto reflejado del patrón simétrico al que lo contiene.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "behaviour": [
+        "The selected button is highlighted in yellow before the menu is opened.",
+        "The copy lands at the same height as the original.",
+        "For snap parts the copy is of the same kind (stud stays stud)."
+      ],
+      "sources": [
+        115000528307,
+        115002227747,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.duplicate-to-symmetric-pattern",
+      "area": "button",
+      "name": "Duplicate button to symmetric pattern",
+      "name_es": "Duplicar botón en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern (Button)",
+      "kind": "action",
+      "summary": "Copies the button onto the pattern that is the symmetric linked-editing partner of the pattern it sits on.",
+      "summary_es": "Copia el botón al patrón que es la pareja de edición vinculada simétrica del patrón en el que está.",
+      "where": "2D or 3D window ▶ Select/Move Button tool ▶ right-click on a Button ▶ Duplicate to Symmetric Pattern",
+      "behaviour": [
+        "Needs a pattern with symmetric linked editing.",
+        "The manual refers to a separate index page, Duplicate to Symmetric Pattern, for the detailed steps."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "button.fasten",
+      "area": "button",
+      "name": "Fasten button to buttonhole",
+      "name_es": "Abrochar botón en ojal",
+      "ref": "Fasten Button",
+      "kind": "tool",
+      "summary": "Pairs a button with a buttonhole by clicking the button and then the buttonhole, which closes the garment at that point.",
+      "summary_es": "Empareja un botón con un ojal haciendo clic primero en el botón y luego en el ojal, lo que cierra la prenda en ese punto.",
+      "where": "Main Menu > Materials > Button > Fasten Button; 3D Toolbar > Fasten Button",
+      "params": [
+        {
+          "name": "Drag a box in the 2D window",
+          "type": "modifier",
+          "note": "Selects several buttons at once; then click the first buttonhole they should pair with."
+        }
+      ],
+      "behaviour": [
+        "Click a button, then its buttonhole; repeat for the remaining pairs without leaving the tool.",
+        "Works in the 2D and the 3D window.",
+        "On fastening, the button jumps to sit over its buttonhole.",
+        "A lock icon appears beside the fastened button and buttonhole in the 3D window (since 2.5.0).",
+        "Batch fastening by box selection exists since 4.0.0.",
+        "Fastened buttons and buttonholes can still be moved (since 4.0.0).",
+        "The same tool fastens snap studs to snap sockets.",
+        "While the tool is active the garment turns translucent so buttons and buttonholes stand out.",
+        "Click the button, then the buttonhole it goes into; this works in the 2D or the 3D window.",
+        "The pair closes when the simulation is switched on, the button settling over the buttonhole.",
+        "A lock icon over the button shows that the pair is fastened correctly."
+      ],
+      "since": "2.5.0 (lock icons), 4.0.0 (batch fastening)",
+      "sources": [
+        115000932327,
+        115015753867,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.fasten.multiple",
+      "area": "button",
+      "name": "Fasten several buttons at once",
+      "name_es": "Abrochar varios botones a la vez",
+      "ref": "Fasten Multiple Pairs",
+      "kind": "action",
+      "summary": "Fastens a row of buttons to a row of buttonholes in one gesture.",
+      "summary_es": "Abrocha una fila de botones con una fila de ojales en un solo gesto.",
+      "where": "3D Toolbar ▶ Fasten Button ▶ 2D Window",
+      "behaviour": [
+        "Drag a box in the 2D window around all the buttons to fasten.",
+        "Then click the first buttonhole of the series that the selected buttons pair with."
+      ],
+      "sources": [
+        115015753867
+      ]
+    },
+    {
+      "key": "button.flip",
+      "area": "button",
+      "name": "Flip button to the other face",
+      "name_es": "Pasar botón a la otra cara",
+      "ref": "Flip",
+      "kind": "action",
+      "summary": "Moves the selected button to the opposite side of the fabric.",
+      "summary_es": "Lleva el botón seleccionado al lado opuesto del tejido.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "sources": [
+        115002227747,
+        115012338448
+      ]
+    },
+    {
+      "key": "button.format.btn",
+      "area": "button",
+      "name": "Button shape file (.btn)",
+      "name_es": "Archivo de forma de botón (.btn)",
+      "ref": ".btn",
+      "kind": "format",
+      "summary": "The file a registered button shape is saved as; it is what the button library and the snap button importer read.",
+      "summary_es": "El archivo en el que se guarda una forma de botón registrada; es el que leen la biblioteca de botones y el importador de botones de presión.",
+      "where": "CLO > Assets > Materials > Hardware_and_Trims > Button & Buttonhole > Button",
+      "behaviour": [
+        "Produced by Register Button.",
+        "Accepted, alongside .obj, for each part of a snap button set."
+      ],
+      "sources": [
+        115013216107,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.format.sbtn",
+      "area": "button",
+      "name": "Snap button set file (.sbtn)",
+      "name_es": "Archivo de conjunto de broche (.sbtn)",
+      "ref": ".sbtn",
+      "kind": "format",
+      "summary": "The file in which a registered snap button set (its four part models and spacing) is stored.",
+      "summary_es": "El archivo en el que se guarda un conjunto de botones de presión registrado (sus cuatro modelos de pieza y la separación).",
+      "where": "Register Snap Button dialog",
+      "behaviour": [
+        "Built from .obj or .btn part files."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.freeze",
+      "area": "button",
+      "name": "Freeze or unfreeze button",
+      "name_es": "Congelar o descongelar botón",
+      "ref": "Freeze (Button)",
+      "kind": "action",
+      "summary": "Freezes the selected button, or unfreezes it.",
+      "summary_es": "Congela el botón seleccionado o lo descongela.",
+      "where": "2D or 3D window ▶ Select/Move Button tool ▶ right-click on a Button ▶ Freeze",
+      "behaviour": [
+        "One menu item serves both directions."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "button.freeze-unfreeze",
+      "area": "button",
+      "name": "Freeze or unfreeze button",
+      "name_es": "Congelar o descongelar botón",
+      "ref": "Freeze/Unfreeze",
+      "kind": "action",
+      "summary": "Switches the selected button between frozen and unfrozen.",
+      "summary_es": "Alterna el botón seleccionado entre congelado y descongelado.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "sources": [
+        115002227747
+      ]
+    },
+    {
+      "key": "button.gizmo",
+      "area": "button",
+      "name": "Button gizmo",
+      "name_es": "Manipulador del botón",
+      "ref": "Gizmo (Select/Move Button)",
+      "kind": "tool",
+      "summary": "A 3D manipulator on a selected button with handles for moving it along each direction, moving it freely and rotating it.",
+      "summary_es": "Un manipulador 3D sobre un botón seleccionado, con tiradores para moverlo en cada dirección, moverlo libremente y girarlo.",
+      "where": "3D Toolbar ▶ Select/Move Button ▶ click a button in the 3D Window",
+      "behaviour": [
+        "Green arrow: moves the button vertically.",
+        "Red arrow: moves the button horizontally.",
+        "Blue arrow: dragged downwards it pulls the button forwards, dragged upwards it pushes it backwards.",
+        "Yellow box: moves the button freely.",
+        "Green circle: rotates the button about the X axis.",
+        "Red circle: rotates the button about the Y axis.",
+        "Blue circle: turns the button clockwise or anticlockwise."
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "button.group.select",
+      "area": "button",
+      "name": "Select a linked button group",
+      "name_es": "Seleccionar un grupo de botones enlazados",
+      "ref": "Select (group button)",
+      "kind": "action",
+      "summary": "Clicking any button of a row made along a line, or the line itself, selects the whole group so that property, style and right-click changes apply to all of them.",
+      "summary_es": "Al hacer clic en cualquier botón de una fila creada a lo largo de una línea, o en la propia línea, se selecciona todo el grupo, de modo que los cambios de propiedades, de estilo y del menú contextual se aplican a todos.",
+      "where": "Button tool > click a grouped button or its segment",
+      "behaviour": [
+        "A second click on an already selected group narrows the selection to the single button clicked.",
+        "Grouped buttons cannot be moved.",
+        "Group membership is not carried by copy and paste: pasted copies are independent buttons."
+      ],
+      "sources": [
+        360025286854
+      ]
+    },
+    {
+      "key": "button.group.unlink",
+      "area": "button",
+      "name": "Unlink a button group",
+      "name_es": "Desenlazar un grupo de botones",
+      "ref": "Unlink Buttons/Buttonholes",
+      "kind": "action",
+      "summary": "Dissolves the link of a row created along a line, leaving ordinary independent buttons that can be moved one by one.",
+      "summary_es": "Disuelve el vínculo de una fila creada a lo largo de una línea y deja botones independientes normales que se pueden mover uno a uno.",
+      "where": "Right-click a grouped button or its segment > Unlink Buttons/Buttonholes",
+      "sources": [
+        360025286854
+      ]
+    },
+    {
+      "key": "button.item-style",
+      "area": "button",
+      "name": "Button style of a placed button",
+      "name_es": "Estilo de un botón colocado",
+      "ref": "Style (button)",
+      "kind": "property",
+      "summary": "Swaps the button style used by a placed button.",
+      "summary_es": "Cambia el estilo de botón que usa un botón colocado.",
+      "where": "Property Editor (button selected with Select/Move Button) ▶ Style",
+      "params": [
+        {
+          "name": "Style",
+          "type": "choice-list",
+          "note": "Drop-down of the available button styles."
+        }
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "button.mirror-paste",
+      "area": "button",
+      "name": "Mirror-paste button position",
+      "name_es": "Pegar botón en espejo (solo posición)",
+      "ref": "Mirror Paste (Position Only)",
+      "kind": "action",
+      "summary": "Pastes copied buttons at mirrored positions; a preview follows the pointer in the 2D window until a click confirms the place.",
+      "summary_es": "Pega los botones copiados en posiciones reflejadas; una previsualización sigue al puntero en la ventana 2D hasta que un clic confirma el lugar.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move > Mirror Paste",
+      "shortcut": "Ctrl+R",
+      "params": [
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Spacing between the pasted items when several are created."
+        },
+        {
+          "name": "Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many are created in one paste."
+        },
+        {
+          "name": "Position",
+          "type": "number",
+          "note": "2D window only: exact place of the pasted item. The manual does not describe the form of the value."
+        }
+      ],
+      "behaviour": [
+        "Requires a Copy first.",
+        "Only the positions are mirrored; other properties such as Angle are pasted unchanged.",
+        "A right click before placing opens the Paste window for interval and count.",
+        "Several buttons can be selected, copied and mirror pasted together.",
+        "After choosing the command, click the pattern that should receive the mirrored buttons.",
+        "Right-clicking the pattern instead opens the Paste window to create more buttons at an Interval; in the 2D window it also has Position."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000565428,
+        115002227747,
+        115012338448
+      ]
+    },
+    {
+      "key": "button.move-by-value",
+      "area": "button",
+      "name": "Move button by typed distance",
+      "name_es": "Mover botón por distancia introducida",
+      "ref": "Moving Distance (button)",
+      "kind": "action",
+      "summary": "Moves a button in the 2D window to a position given in numbers.",
+      "summary_es": "Mueve un botón en la ventana 2D a una posición indicada con números.",
+      "where": "3D Toolbar ▶ Select/Move Button ▶ 2D Window ▶ drag the button and right-click while still holding the left button",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length"
+        },
+        {
+          "name": "Position",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Either field can be used to fix the location."
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "button.move-fastened",
+      "area": "button",
+      "name": "Move fastened buttons and buttonholes",
+      "name_es": "Mover botones y ojales abrochados",
+      "ref": "Move Fastened Button/Buttonhole",
+      "kind": "action",
+      "summary": "A fastened button, or a fastened button together with its buttonhole, can be dragged elsewhere without coming undone.",
+      "summary_es": "Un botón abrochado, o un botón abrochado junto con su ojal, se puede arrastrar a otro lugar sin que se desabroche.",
+      "where": "3D Toolbar ▶ Select/Move Button; Main Menu ▶ Materials ▶ Button ▶ Select/Move Button",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held to select both the button and the buttonhole before dragging."
+        }
+      ],
+      "behaviour": [
+        "Dragging just the button in the 2D or 3D window moves it to where the mouse is released; it stays fastened.",
+        "Dragging a Shift-selected button and buttonhole moves both; the pair remains fastened."
+      ],
+      "sources": [
+        115015834428
+      ]
+    },
+    {
+      "key": "button.move.by-distance",
+      "area": "button",
+      "name": "Move button by distance",
+      "name_es": "Mover botón por distancia",
+      "ref": "Moving Distance (Move Buttons with Distance Input)",
+      "kind": "action",
+      "summary": "While a button is being dragged, a right click opens a window where the move is given as numbers: either how far it travels or where its centre sits relative to the pattern edges.",
+      "summary_es": "Mientras se arrastra un botón, al hacer clic derecho se abre una ventana para indicar el movimiento con números: cuánto se desplaza o dónde queda su centro respecto a los bordes del patrón.",
+      "where": "Select/Move Button > drag with left button, then right-click in the 2D or 3D window",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "How far the item travels from its original place."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Distance of the item centre from the left, right, top or bottom of the pattern outline."
+        }
+      ],
+      "behaviour": [
+        "On macOS the window is opened with the Control key or F1 instead of the right mouse button.",
+        "OK applies the typed values to the dragged selection."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000832867
+      ]
+    },
+    {
+      "key": "button.paste",
+      "area": "button",
+      "name": "Paste button",
+      "name_es": "Pegar botón",
+      "ref": "Paste",
+      "kind": "action",
+      "summary": "After a copy, a left click drops a duplicate of the button at the clicked point.",
+      "summary_es": "Después de una copia, al hacer clic izquierdo se coloca un duplicado del botón en el punto donde se hace clic.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "shortcut": "Ctrl+V",
+      "params": [
+        {
+          "name": "Right-click instead of left-click",
+          "type": "modifier",
+          "note": "Opens the Paste window for repeated, measured pasting."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Spacing between the pasted items when several are created."
+        },
+        {
+          "name": "Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many are created in one paste."
+        },
+        {
+          "name": "Position",
+          "type": "number",
+          "note": "2D window only: exact place of the pasted item. The manual does not describe the form of the value."
+        }
+      ],
+      "behaviour": [
+        "A pasted snap part keeps the type (stud or socket) and style of the original.",
+        "Group links of buttons made along a line are not pasted.",
+        "Single copy: after Paste, click the pattern that should receive the button.",
+        "Several copies: after Paste, right-click the pattern to open the Paste window, enter Interval and Number of Buttons/Buttonholes, and confirm.",
+        "In the 2D window the Paste window additionally has Position fields to set the exact location of the pasted button.",
+        "In the 3D window the Paste window offers only Interval and Number of Buttons/Buttonholes."
+      ],
+      "sources": [
+        115000528307,
+        115002227747,
+        115012338448,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.paste.window",
+      "area": "button",
+      "name": "Paste several buttons at intervals",
+      "name_es": "Pegar varios botones a intervalos",
+      "ref": "Paste (Input Interval/Number/Position)",
+      "kind": "panel",
+      "summary": "A window, opened by right-clicking the target spot after Paste, that pastes a series of copies with a fixed spacing and an exact position.",
+      "summary_es": "Una ventana que se abre al hacer clic derecho en el punto de destino después de Pegar y que pega una serie de copias con una separación fija y una posición exacta.",
+      "where": "Select/Move Button > Copy > Paste > right-click the target location",
+      "params": [
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Distance between consecutive copies."
+        },
+        {
+          "name": "Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many copies to create."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Distance of the copy centre from the left, right, top or bottom of the pattern outline (since 2.5.0)."
+        }
+      ],
+      "behaviour": [
+        "Also reachable during a mirror paste, by right-clicking before the copies are dropped."
+      ],
+      "sources": [
+        115000528307,
+        115000565428
+      ]
+    },
+    {
+      "key": "button.per-size.assign",
+      "area": "button",
+      "name": "Buttons present per graded size",
+      "name_es": "Botones presentes por talla",
+      "ref": "Assign per Size",
+      "kind": "property",
+      "summary": "Lets each graded size carry a different number of buttons or buttonholes by switching individual ones off for the sizes that do not need them.",
+      "summary_es": "Permite que cada talla escalada tenga un número distinto de botones u ojales, desactivando los individuales en las tallas que no los necesitan.",
+      "where": "Edit Grading tool > select a button or buttonhole > Property Editor > Assign per Size",
+      "params": [
+        {
+          "name": "Size checkbox (one per graded size)",
+          "type": "bool",
+          "note": "Whether the selected button exists in that size."
+        },
+        {
+          "name": "Select All",
+          "type": "bool",
+          "note": "Switches every size on or off together."
+        }
+      ],
+      "behaviour": [
+        "Workflow: pick the largest size in the Object Browser, add the maximum number of buttons needed, then switch the extra ones off for smaller sizes.",
+        "The section appears only when a button or buttonhole is selected with the Edit Grading tool.",
+        "A button switched off for a size is left out of that size in both the 2D and the 3D window.",
+        "Applies equally to buttonholes."
+      ],
+      "sources": [
+        63664765347737
+      ]
+    },
+    {
+      "key": "button.per-size.restore",
+      "area": "button",
+      "name": "Restore a button switched off for a size",
+      "name_es": "Recuperar un botón desactivado en una talla",
+      "ref": "Restore a Switched-Off Button",
+      "kind": "action",
+      "summary": "With the Edit Grading tool active, buttons that are off for the current size show as placement markers on the flat pattern; selecting a marker and ticking the size brings the button back.",
+      "summary_es": "Con la herramienta Editar escalado activa, los botones desactivados para la talla actual aparecen como marcadores de colocación en el patrón plano; al seleccionar un marcador y marcar la casilla de la talla, el botón vuelve.",
+      "where": "Edit Grading tool > 2D Window marker > Property Editor > Assign per Size",
+      "behaviour": [
+        "The markers are visible only while the Edit Grading tool is active."
+      ],
+      "sources": [
+        63664765347737
+      ]
+    },
+    {
+      "key": "button.popup-menu",
+      "area": "button",
+      "name": "Button and buttonhole right-click menu",
+      "name_es": "Menú contextual de botones y ojales",
+      "ref": "Button/Buttonhole Pop-Up Menu",
+      "kind": "panel",
+      "summary": "Context menu with the management commands for a placed button or buttonhole: copy and paste, mirror paste, delete, duplicate to the symmetric pattern, convert between button and buttonhole, and simulation and sewing options.",
+      "summary_es": "Menú contextual con los comandos de gestión de un botón o un ojal colocado: copiar y pegar, pegar reflejado, eliminar, duplicar al patrón simétrico, convertir entre botón y ojal, y opciones de simulación y costura.",
+      "where": "3D toolbar ▶ Select/Move Button ▶ right-click a Button or Buttonhole in the 2D or 3D window",
+      "behaviour": [
+        "The menu commands do not apply to buttons and buttonholes that are fastened to each other.",
+        "Opened with the Select/Move Button tool, in either window.",
+        "Button items: Reset 3D Position, Copy, Paste, Mirror Paste (Position Only), Delete, Duplicate to Symmetric Pattern, Duplicate as Buttonhole to Symmetric Pattern, Convert to Buttonhole, Deactivate, Freeze, Set Number of Sewing Layers, Flip.",
+        "Buttonhole items: Copy, Paste, Mirror Paste (Position Only), Delete, Duplicate to Symmetric Pattern, Duplicate as Button to Symmetric Pattern, Set Number of Sewing Layers, Convert to Button."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "button.prop.angle",
+      "area": "button",
+      "name": "Button rotation angle",
+      "name_es": "Ángulo de giro del botón",
+      "ref": "Angle",
+      "kind": "property",
+      "summary": "Rotates one placed button about its own axis by the angle entered.",
+      "summary_es": "Gira un botón colocado sobre su propio eje el ángulo introducido.",
+      "where": "Property Editor of a button selected with Select/Move or Select/Move Button",
+      "sources": [
+        115005617768
+      ]
+    },
+    {
+      "key": "button.prop.collision",
+      "area": "button",
+      "name": "Button collision switch",
+      "name_es": "Colisión del botón",
+      "ref": "Collision",
+      "kind": "property",
+      "summary": "Turns collision between a button and the patterns on or off.",
+      "summary_es": "Activa o desactiva la colisión entre un botón y los patrones.",
+      "where": "Property Editor of a button selected with Select/Move or Select/Move Button",
+      "params": [
+        {
+          "name": "Collision",
+          "type": "bool",
+          "range": "On | Off"
+        }
+      ],
+      "behaviour": [
+        "Switching it off pins the button where it is, which avoids the button and the cloth pushing each other around.",
+        "Off: the button is left out of the collision calculation and stays fixed at the place where it was created."
+      ],
+      "sources": [
+        115005617768,
+        360000512488
+      ]
+    },
+    {
+      "key": "button.prop.measurements-2d",
+      "area": "button",
+      "name": "Button position measurements in 2D",
+      "name_es": "Medidas de posición del botón en 2D",
+      "ref": "2D Measurements > To Center",
+      "kind": "property",
+      "summary": "Shows, on the flat pattern, the distance from the centre of a button to the pattern edges, with one switch per direction.",
+      "summary_es": "Muestra, en el patrón plano, la distancia del centro de un botón a los bordes del patrón, con un interruptor por dirección.",
+      "where": "Object Browser > Button Property Editor > 2D Measurements > To Center",
+      "params": [
+        {
+          "name": "Left",
+          "type": "bool"
+        },
+        {
+          "name": "Right",
+          "type": "bool"
+        },
+        {
+          "name": "Up",
+          "type": "bool"
+        },
+        {
+          "name": "Down",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Each checkbox shows or hides the measurement towards that side of the pattern outline.",
+        "The button is selected first with the Select/Move Button tool."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000573607,
+        115005617768
+      ]
+    },
+    {
+      "key": "button.prop.style",
+      "area": "button",
+      "name": "Style of a placed button",
+      "name_es": "Estilo de un botón colocado",
+      "ref": "Style",
+      "kind": "property",
+      "summary": "Chooses which button style from the list a placed button uses.",
+      "summary_es": "Elige qué estilo de botón de la lista usa un botón colocado.",
+      "where": "Property Editor of a button selected with Select/Move or Select/Move Button",
+      "behaviour": [
+        "Changing it re-skins only the selected button; the style itself is edited in the Object Browser."
+      ],
+      "sources": [
+        115002273487,
+        115005617768
+      ]
+    },
+    {
+      "key": "button.prop.thread-length",
+      "area": "button",
+      "name": "Button thread length",
+      "name_es": "Longitud del hilo del botón",
+      "ref": "Thread Length (cm)",
+      "kind": "property",
+      "summary": "Sets how far the button stands off the fabric on its thread shank.",
+      "summary_es": "Define cuánto se separa el botón del tejido sobre su pie de hilo.",
+      "where": "Property Editor of a button selected with Select/Move or Select/Move Button",
+      "params": [
+        {
+          "name": "Thread Length (cm)",
+          "type": "length",
+          "range": "-1.00 to 1.00 cm"
+        }
+      ],
+      "behaviour": [
+        "Entered in centimetres.",
+        "This is the control to use when a custom button model does not rest at zero distance from the ground plane."
+      ],
+      "sources": [
+        115005617768,
+        115013216107
+      ]
+    },
+    {
+      "key": "button.register",
+      "area": "button",
+      "name": "Register a custom 3D model as a button",
+      "name_es": "Registrar un modelo 3D como botón",
+      "ref": "Register Button",
+      "kind": "panel",
+      "summary": "Turns one or more OBJ models into a reusable button shape with named sizes, saved in the button library.",
+      "summary_es": "Convierte uno o varios modelos OBJ en una forma de botón reutilizable con tallas con nombre, guardada en la biblioteca de botones.",
+      "where": "Main Menu > Materials > Button > Register Button; Property Editor > Shape > + button",
+      "params": [
+        {
+          "name": "Basic (name)",
+          "type": "text",
+          "note": "Name of the button file."
+        },
+        {
+          "name": "Size (+ button)",
+          "type": "choice-list",
+          "note": "Adds another size entry when the model differs between button sizes."
+        },
+        {
+          "name": "Size Name",
+          "type": "text"
+        },
+        {
+          "name": "OBJ",
+          "type": "file",
+          "note": "The model loaded for that size."
+        },
+        {
+          "name": "Select Mesh",
+          "type": "choice-list",
+          "note": "Marks which meshes of the file are the button and which the thread (since 7.3)."
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Thickness",
+          "type": "length"
+        },
+        {
+          "name": "Weight",
+          "type": "number"
+        },
+        {
+          "name": "Set as Default",
+          "type": "bool",
+          "note": "The size applied by default when the shape is chosen."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "enum",
+          "note": "Re-orients the model axes, updating live (since 7.3)."
+        },
+        {
+          "name": "Preview",
+          "type": "bool",
+          "note": "Shows the imported model (since 7.3)."
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Thumbnail",
+          "type": "file",
+          "note": "Image loaded with the + button."
+        }
+      ],
+      "behaviour": [
+        "The model must be in millimetres.",
+        "Before 7.3 the model had to face along the Y axis and have its attachment point at the origin (0,0,0); from 7.3 both can be fixed during registration.",
+        "Recommended: fewer than 1000 vertices, to keep things fast.",
+        "Recommended: zero distance between model and ground; any remaining gap is corrected later with Thread Length.",
+        "The result is stored under Assets > Materials > Hardware_and_Trims > Button & Buttonhole > Button.",
+        "The Register Button window is confirmed with OK.",
+        "The registered button then appears in the Shape list of button styles.",
+        "It is also stored in the library under Hardware and Trims ▶ Button & Buttonhole ▶ Button."
+      ],
+      "since": "7.3 (mesh selection, axis conversion, preview)",
+      "sources": [
+        115013216107,
+        115015820408
+      ]
+    },
+    {
+      "key": "button.register.thread-type-models",
+      "area": "button",
+      "name": "Custom button models per thread type",
+      "name_es": "Modelos de botón por tipo de cosido",
+      "ref": "Create Button OBJ by Thread Type",
+      "kind": "concept",
+      "summary": "A custom button can react to the Thread Type property if three models are supplied, one for each thread layout, following a file-name convention.",
+      "summary_es": "Un botón personalizado puede reaccionar a la propiedad Thread Type si se proporcionan tres modelos, uno para cada disposición del hilo, siguiendo una convención de nombres de archivo.",
+      "where": "",
+      "behaviour": [
+        "The OBJ files are named with the suffixes _Cross, _Parallel and _Square.",
+        "Each is registered as a button, giving _Cross.btn, _Parallel.btn and _Square.btn.",
+        "The three .btn files are placed in the button library folder (C:\\Users\\Public\\Documents\\CLO\\Assets\\Materials\\Hardware_and_Trims\\Button & Buttonhole\\Button).",
+        "After a restart, changing Thread Type in the button properties switches between them."
+      ],
+      "sources": [
+        115013216107
+      ]
+    },
+    {
+      "key": "button.reset-3d-position",
+      "area": "button",
+      "name": "Reset button 3D position",
+      "name_es": "Restablecer posición 3D del botón",
+      "ref": "Reset 3D Position",
+      "kind": "action",
+      "summary": "Returns a button to where it was before simulation moved it.",
+      "summary_es": "Devuelve un botón al lugar donde estaba antes de que la simulación lo moviera.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "sources": [
+        115002227747,
+        115012338448
+      ]
+    },
+    {
+      "key": "button.select-move",
+      "area": "button",
+      "name": "Select and move buttons",
+      "name_es": "Seleccionar y mover botones",
+      "ref": "Select/Move Button",
+      "kind": "tool",
+      "summary": "Selects buttons, buttonholes and snap parts and drags them to a new place on the flat pattern or on the garment.",
+      "summary_es": "Selecciona botones, ojales y piezas de broche, y los arrastra a otro lugar del patrón plano o de la prenda.",
+      "where": "Main Menu > Materials > Button > Select/Move Button; 3D Toolbar > Select/Move Button",
+      "params": [
+        {
+          "name": "Shift + click",
+          "type": "modifier",
+          "note": "Adds buttons and buttonholes to the selection, in the 2D or 3D window."
+        },
+        {
+          "name": "Right-click while dragging",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window. On macOS press Control or F1 instead."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds to the selection, for example a button together with its buttonhole."
+        }
+      ],
+      "behaviour": [
+        "Dragging works in both the 2D and the 3D window.",
+        "Several buttons can be selected and moved together in the 2D window (since 2.4.0).",
+        "Since 3.1.0 the tool shows a 3D translation gizmo; earlier it showed a 2D rotation gizmo.",
+        "A fastened button dragged on its own moves to the release point and stays fastened.",
+        "To move a fastened button together with its buttonhole, Shift-click both and drag the selection; both stay fastened.",
+        "Selecting a button shows its properties in the Property Editor.",
+        "Dragging a button in the 3D or the 2D window moves it.",
+        "Clicking a button in the 3D window shows a gizmo for precise moves and rotations.",
+        "In the 2D window, a right-click made while the left button is still held during a drag opens the Moving Distance window.",
+        "Selecting a button shows Angle, Thread Length, Style and Collision in the Property Editor.",
+        "Selecting a buttonhole shows Angle, Bind Position and Style."
+      ],
+      "since": "2.4.0 (multi-select), 3.1.0 (3D gizmo), 4.0.0 (moving fastened buttons)",
+      "sources": [
+        115000832867,
+        115013407668,
+        115015834428,
+        360000512488
+      ]
+    },
+    {
+      "key": "button.set-number-of-sewing-layers",
+      "area": "button",
+      "name": "Set number of sewing layers (button)",
+      "name_es": "Definir número de capas cosidas (botón)",
+      "ref": "Set Number of Sewing Layers (Button)",
+      "kind": "action",
+      "summary": "Sets through how many layers of cloth the button is sewn.",
+      "summary_es": "Fija por cuántas capas de tejido se cose el botón.",
+      "where": "2D or 3D window ▶ Select/Move Button tool ▶ right-click on a Button ▶ Set Number of Sewing Layers",
+      "params": [
+        {
+          "name": "Number of layers",
+          "type": "int",
+          "note": "The manual's example: a button placket that is folded, or made of two pattern pieces, counts as 2."
+        }
+      ],
+      "behaviour": [
+        "A pop-up asks for the number of layers.",
+        "The connections between the layers are worked out automatically from the drape in the 3D window.",
+        "Those connections can afterwards be set again or repositioned by dragging with the Select/Move Button tool.",
+        "The command can be run on either the button or the buttonhole of the pair that should come together."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "button.sewing-layers",
+      "area": "button",
+      "name": "Set sewing layers of a button",
+      "name_es": "Fijar capas de costura del botón",
+      "ref": "Set Number of Sewing Layers",
+      "kind": "action",
+      "summary": "Tells a button how many layers of pattern it is stitched through.",
+      "summary_es": "Indica por cuántas capas de patrón va cosido un botón.",
+      "where": "Right-click a button in the 2D or 3D window with Select/Move Button or Select/Move",
+      "params": [
+        {
+          "name": "Number of Sewing Layers",
+          "type": "int"
+        }
+      ],
+      "behaviour": [
+        "After setting the count, the Select/Move Button tool is used to place the button's attachment point on each of the patterns involved."
+      ],
+      "sources": [
+        115002227747
+      ]
+    },
+    {
+      "key": "button.show",
+      "area": "button",
+      "name": "Show or hide buttons and buttonholes",
+      "name_es": "Mostrar u ocultar botones y ojales",
+      "ref": "Show Button",
+      "kind": "mode",
+      "summary": "A display toggle that hides every button and buttonhole in the 3D view, and shows them again when used a second time.",
+      "summary_es": "Un conmutador de visualización que oculta todos los botones y ojales en la vista 3D y los vuelve a mostrar al usarlo por segunda vez.",
+      "where": "3D Window > 3D Garment Display (mouse-over) > Show Button",
+      "behaviour": [
+        "One toggle covers both buttons and buttonholes."
+      ],
+      "sources": [
+        115002224327,
+        115008249048
+      ]
+    },
+    {
+      "key": "button.snap",
+      "area": "button",
+      "name": "Snap fastener model",
+      "name_es": "Modelo de broche de presión",
+      "ref": "Snap Button",
+      "kind": "concept",
+      "summary": "A snap fastener style is one object made of four parts: cap and socket on one fabric layer, stud and post on the other. The stud locks into the socket.",
+      "summary_es": "Un estilo de broche de presión es un solo objeto formado por cuatro piezas: tapa y hembra en una capa de tejido, macho y poste en la otra. El macho encaja en la hembra.",
+      "where": "Button tool group",
+      "behaviour": [
+        "Cap sits on top of the socket, on the same layer.",
+        "Stud sits on top of the post, on the other layer, and locks into the socket.",
+        "Stud and socket are a fixed pair: a stud fastens only to the socket of its own style.",
+        "One default snap style is supplied.",
+        "Placing, fastening and unfastening follow the same two-click logic as buttons and buttonholes.",
+        "Snap buttons are graded like other trims (the manual points to a Trim Grading article)."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.convert-opposite",
+      "area": "button",
+      "name": "Convert snap part to its counterpart",
+      "name_es": "Convertir pieza de broche en su pareja",
+      "ref": "Convert to Stud/Socket Snap Button",
+      "kind": "action",
+      "summary": "Swaps a placed stud for a socket, or the reverse, in place, assigning the paired style.",
+      "summary_es": "Intercambia un macho ya colocado por una hembra, o al revés, sin moverlo de sitio, y le asigna el estilo emparejado.",
+      "where": "Right-click a placed stud or socket",
+      "behaviour": [
+        "Any fastening the part had is removed.",
+        "The menu text names the opposite part."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.duplicate-opposite-symmetric",
+      "area": "button",
+      "name": "Duplicate snap part as its counterpart",
+      "name_es": "Duplicar pieza de broche como su pareja",
+      "ref": "Duplicate as Stud/Socket Snap Button to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates the opposite half (a stud for a socket, a socket for a stud) at the mirrored position on the symmetric pattern, already set to the paired style.",
+      "summary_es": "Crea la mitad opuesta (un macho para una hembra, una hembra para un macho) en la posición espejada del patrón simétrico, ya con el estilo emparejado asignado.",
+      "where": "Right-click a placed stud or socket",
+      "behaviour": [
+        "The menu text names the opposite part: Stud Snap Button when a socket is right-clicked, Socket Snap Button for a stud."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.fasten",
+      "area": "button",
+      "name": "Fasten snap stud to socket",
+      "name_es": "Abrochar macho y hembra del broche",
+      "ref": "Fasten Button (Snap Button)",
+      "kind": "action",
+      "summary": "Using the Fasten Button tool, a click on a stud and a click on a socket, in either order, locks them together.",
+      "summary_es": "Con la herramienta Fasten Button, un clic en un macho y un clic en una hembra, en cualquier orden, los encaja entre sí.",
+      "where": "Main Menu > Materials > Button > Fasten Button; 3D Toolbar > Fasten Button",
+      "params": [
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Fastens several studs and sockets in one action."
+        }
+      ],
+      "behaviour": [
+        "After the first click, the matching counterpart is highlighted in blue.",
+        "Only stud and socket of the same style can be fastened.",
+        "If the second click is on the same kind of part as the first (two studs or two sockets), it is ignored.",
+        "Fastened pairs show a connector marker between them in the 2D window and a lock icon on each part in the 3D window.",
+        "Clicking a fastened stud or socket with the same tool unfastens the pair."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.placed-props",
+      "area": "button",
+      "name": "Placed snap part properties",
+      "name_es": "Propiedades de una pieza de broche colocada",
+      "ref": "Style / Face (placed Stud or Socket)",
+      "kind": "property",
+      "summary": "Per-instance settings of a placed stud or socket: which style it uses and which face of the pattern it sits on.",
+      "summary_es": "Ajustes de cada instancia de un macho o una hembra colocados: qué estilo usa y sobre qué cara del patrón se asienta.",
+      "where": "Select a placed stud or socket > Property Editor",
+      "params": [
+        {
+          "name": "Style",
+          "type": "choice-list",
+          "note": "Reassigns the part to another snap style."
+        },
+        {
+          "name": "Face",
+          "type": "enum",
+          "note": "The side of the pattern the part is placed on."
+        }
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.register",
+      "area": "button",
+      "name": "Register a snap button set",
+      "name_es": "Registrar un conjunto de broche",
+      "ref": "Register Snap Button",
+      "kind": "panel",
+      "summary": "A dialog that builds a custom snap set from four imported models, one each for cap, socket, stud and post, with a stacked 3D preview.",
+      "summary_es": "Un cuadro de diálogo que crea un conjunto de broche personalizado a partir de cuatro modelos importados, uno para la tapa, otro para la hembra, otro para el macho y otro para el poste, con una vista previa 3D apilada.",
+      "where": "Snap style > Property Editor > Shape source > + button",
+      "params": [
+        {
+          "name": "Tab",
+          "type": "enum",
+          "range": "Cap | Socket | Stud | Post"
+        },
+        {
+          "name": "Import",
+          "type": "file",
+          "range": ".obj | .btn",
+          "note": "One model per tab."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Read from the mesh, editable; the part rescales in the preview."
+        },
+        {
+          "name": "Thickness",
+          "type": "length",
+          "note": "Read from the mesh, editable."
+        },
+        {
+          "name": "Stud-Socket Spacing",
+          "type": "length"
+        },
+        {
+          "name": "3D Preview",
+          "type": "bool",
+          "note": "Parts stacked in the order cap, socket, stud, post; the active tab at full strength, the others dimmed."
+        }
+      ],
+      "behaviour": [
+        "OK saves the set as a new entry and applies it to the style being edited.",
+        "An existing set is never overwritten.",
+        "The cap-socket and stud-post gaps are not set here; they come later from Z-Offset."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.shape-source",
+      "area": "button",
+      "name": "Snap shape source",
+      "name_es": "Origen de la forma del broche",
+      "ref": "Shape source",
+      "kind": "property",
+      "summary": "Chooses which registered set of part models a snap style uses, or the built-in default.",
+      "summary_es": "Elige qué conjunto registrado de modelos de piezas usa un estilo de broche, o el predeterminado integrado.",
+      "where": "Snap style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Shape source",
+          "type": "choice-list",
+          "note": "Default or any registered set."
+        },
+        {
+          "name": "+ button",
+          "type": "modifier",
+          "note": "Opens the Register Snap Button dialog."
+        }
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.size-width",
+      "area": "button",
+      "name": "Snap overall size",
+      "name_es": "Tamaño global del broche",
+      "ref": "Size (Width) (mm)",
+      "kind": "property",
+      "summary": "Scales the whole snap style from the cap width; socket, stud and post follow in proportion.",
+      "summary_es": "Escala todo el estilo de broche a partir del ancho de la tapa; la hembra, el macho y el poste se ajustan en proporción.",
+      "where": "Snap style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Size (Width)",
+          "type": "length",
+          "note": "Millimetres; the cap width is the reference."
+        }
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.socket",
+      "area": "button",
+      "name": "Place snap socket",
+      "name_es": "Colocar hembra de broche",
+      "ref": "Snap Button - Socket",
+      "kind": "tool",
+      "summary": "Places the socket half of a snap fastener with one click on a pattern.",
+      "summary_es": "Coloca la mitad hembra de un broche de presión con un clic en el patrón.",
+      "where": "Button tool group > long-press Snap Button > Snap Button - Socket",
+      "behaviour": [
+        "Works in the 2D and the 3D window.",
+        "Sockets can also be created in a row along a pattern outline, like buttons.",
+        "Placed sockets are selected and moved with the ordinary Select/Move Button tool."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.stud",
+      "area": "button",
+      "name": "Place snap stud",
+      "name_es": "Colocar macho de broche",
+      "ref": "Snap Button - Stud",
+      "kind": "tool",
+      "summary": "Places the stud half of a snap fastener with one click on a pattern.",
+      "summary_es": "Coloca la mitad macho de un broche de presión con un clic en el patrón.",
+      "where": "Button tool group > long-press Snap Button > Snap Button - Stud",
+      "behaviour": [
+        "Works in the 2D and the 3D window.",
+        "Studs can also be created in a row along a pattern outline, like buttons.",
+        "Placed studs are selected and moved with the ordinary Select/Move Button tool."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.stud-socket-spacing",
+      "area": "button",
+      "name": "Stud to socket spacing",
+      "name_es": "Separación entre macho y hembra",
+      "ref": "Stud-Socket Spacing (mm)",
+      "kind": "property",
+      "summary": "Sets the gap left between stud and socket when fastened.",
+      "summary_es": "Fija la separación que queda entre el macho y la hembra cuando están abrochados.",
+      "where": "Snap style > Property Editor > Shape; also in the Register Snap Button dialog",
+      "params": [
+        {
+          "name": "Stud-Socket Spacing",
+          "type": "length",
+          "note": "Millimetres."
+        }
+      ],
+      "behaviour": [
+        "It belongs to the style, so it changes every placed part using that style."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.style",
+      "area": "button",
+      "name": "Snap style editor",
+      "name_es": "Editor de estilo de broche",
+      "ref": "Snap Button style (Cap / Socket / Stud / Post tabs)",
+      "kind": "panel",
+      "summary": "Selecting a snap style in the Object Browser shows four tabs under Shape, one per part, where identification, dimensions and material are edited.",
+      "summary_es": "Al seleccionar un estilo de broche en el Object Browser aparecen cuatro pestañas bajo Shape, una por pieza, donde se editan la identificación, las dimensiones y el material.",
+      "where": "Object Browser > select a Snap Button > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Tab",
+          "type": "enum",
+          "range": "Cap | Socket | Stud | Post"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Of the selected part."
+        },
+        {
+          "name": "Item No.",
+          "type": "text",
+          "note": "Of the selected part."
+        },
+        {
+          "name": "Tech Pack",
+          "type": "bool",
+          "note": "Whether the part is listed in the Tech Pack with its cost."
+        },
+        {
+          "name": "Width (mm)",
+          "type": "length",
+          "note": "Selected tab only."
+        },
+        {
+          "name": "Thickness (mm)",
+          "type": "length",
+          "note": "Selected tab only."
+        },
+        {
+          "name": "Weight (g)",
+          "type": "number",
+          "note": "Selected tab only."
+        },
+        {
+          "name": "Material",
+          "type": "choice-list",
+          "note": "PBR, Base Color and Map fields, as for other trims."
+        }
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.snap.z-offset",
+      "area": "button",
+      "name": "Snap part Z offset",
+      "name_es": "Desplazamiento Z de la pieza de broche",
+      "ref": "Z-Offset (mm)",
+      "kind": "property",
+      "summary": "Sets the gap between cap and socket, and between stud and post, that is, how much fabric the two halves of each side sandwich.",
+      "summary_es": "Fija la separación entre la tapa y la hembra, y entre el macho y el poste, es decir, cuánto tejido queda prensado entre las dos mitades de cada lado.",
+      "where": "Select a placed stud or socket > Property Editor",
+      "params": [
+        {
+          "name": "Z-Offset",
+          "type": "length",
+          "note": "Millimetres."
+        }
+      ],
+      "behaviour": [
+        "The gaps follow the fabric thickness and its additional thickness automatically.",
+        "With fur or displacement maps the automatic value is not enough and the offset is set by hand."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.style",
+      "area": "button",
+      "name": "Button style name",
+      "name_es": "Nombre del estilo de botón",
+      "ref": "Button Name",
+      "kind": "property",
+      "summary": "A button style is selected in the Object Browser and edited in the Property Editor; its first field is the style name.",
+      "summary_es": "Un estilo de botón se selecciona en el Object Browser y se edita en el Property Editor; su primer campo es el nombre del estilo.",
+      "where": "Object Browser ▶ Button tab ▶ select a button style ▶ Property Editor",
+      "params": [
+        {
+          "name": "Button Name",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "The other style fields are Shape, Width, Thickness and Weight."
+      ],
+      "sources": [
+        115015832688
+      ]
+    },
+    {
+      "key": "button.style-list",
+      "area": "button",
+      "name": "Button style list",
+      "name_es": "Lista de estilos de botón",
+      "ref": "Button List Window (Object Browser > Button Tab)",
+      "kind": "panel",
+      "summary": "The list of button styles of the document. Every placed button points to one style, and editing a style changes all buttons that use it.",
+      "summary_es": "La lista de estilos de botón del documento. Cada botón colocado apunta a un estilo, y al editar un estilo cambian todos los botones que lo usan.",
+      "where": "Object Browser > Button Tab",
+      "behaviour": [
+        "A Default Button style always exists and is what new buttons get.",
+        "The Default Button cannot be deleted.",
+        "Edits to the Default Button last only until the program is restarted."
+      ],
+      "sources": [
+        115002273487,
+        115002325648
+      ]
+    },
+    {
+      "key": "button.style.add",
+      "area": "button",
+      "name": "Add button style",
+      "name_es": "Añadir estilo de botón",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Creates a new button style in the list.",
+      "summary_es": "Crea un nuevo estilo de botón en la lista.",
+      "where": "Object Browser > Button Tab > Add",
+      "behaviour": [
+        "New styles are named Button 1, Button 2 and so on."
+      ],
+      "sources": [
+        115000573167
+      ]
+    },
+    {
+      "key": "button.style.assign-new",
+      "area": "button",
+      "name": "Assign a new style to selection",
+      "name_es": "Asignar un estilo nuevo a la selección",
+      "ref": "Assigned to New Fabric",
+      "kind": "action",
+      "summary": "Creates a fresh style, adds it to the list and applies it to the selected buttons in one step.",
+      "summary_es": "Crea un estilo nuevo, lo añade a la lista y lo aplica a los botones seleccionados en un solo paso.",
+      "where": "Object Browser > Button Tab > Assigned to New Fabric",
+      "sources": [
+        115002273487
+      ]
+    },
+    {
+      "key": "button.style.assign-selected",
+      "area": "button",
+      "name": "Assign style to selected buttons",
+      "name_es": "Asignar estilo a los botones seleccionados",
+      "ref": "Assigned to Selected Patterns",
+      "kind": "action",
+      "summary": "Applies the style highlighted in the list to the buttons currently selected.",
+      "summary_es": "Aplica a los botones seleccionados en ese momento el estilo resaltado en la lista.",
+      "where": "Object Browser > Button Tab > Assigned to Selected Patterns",
+      "behaviour": [
+        "The label says Patterns although here it acts on the selected buttons."
+      ],
+      "sources": [
+        115002273487
+      ]
+    },
+    {
+      "key": "button.style.copy",
+      "area": "button",
+      "name": "Duplicate button style",
+      "name_es": "Duplicar estilo de botón",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Makes a new style with the same properties as the selected one, as a starting point for a variation.",
+      "summary_es": "Crea un estilo nuevo con las mismas propiedades que el seleccionado, como punto de partida para una variante.",
+      "where": "Object Browser > Button Tab > Copy",
+      "sources": [
+        115000573227
+      ]
+    },
+    {
+      "key": "button.style.delete",
+      "area": "button",
+      "name": "Delete button style",
+      "name_es": "Eliminar estilo de botón",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a button style that is no longer needed.",
+      "summary_es": "Elimina un estilo de botón que ya no se necesita.",
+      "where": "Object Browser > Button Tab > select a style > Delete key, or right-click > Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "The Default Button style cannot be deleted.",
+        "The article's result line says the style is not deleted, which contradicts its purpose and reads as a typing slip."
+      ],
+      "sources": [
+        115000615108
+      ]
+    },
+    {
+      "key": "button.style.drag-drop",
+      "area": "button",
+      "name": "Apply button style by drag and drop",
+      "name_es": "Aplicar estilo de botón arrastrando",
+      "ref": "Apply a Button Style by Drag-and-Drop",
+      "kind": "action",
+      "summary": "Dragging a style row from the list and dropping it on a button in the 3D window gives that button the style.",
+      "summary_es": "Al arrastrar una fila de estilo desde la lista y soltarla sobre un botón en la ventana 3D, ese botón recibe el estilo.",
+      "where": "Object Browser > Button Tab > drag a style onto a button in the 3D Window",
+      "behaviour": [
+        "Snap buttons change or update their style the same way, by dragging a style row from the Object Browser."
+      ],
+      "sources": [
+        115002273487,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.style.info",
+      "area": "button",
+      "name": "Button style name and item number",
+      "name_es": "Nombre y número de artículo del estilo",
+      "ref": "Information > Name / Item No.",
+      "kind": "property",
+      "summary": "Text identifiers of a button style: its name and its item number.",
+      "summary_es": "Los identificadores de texto de un estilo de botón: su nombre y su número de artículo.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Information",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Item No.",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115000573587
+      ]
+    },
+    {
+      "key": "button.style.link-fastened-buttonhole",
+      "area": "button",
+      "name": "Link width to fastened buttonhole",
+      "name_es": "Vincular ancho al ojal abrochado",
+      "ref": "Link to Fastened Buttonhole",
+      "kind": "property",
+      "summary": "When on, a width change of a fastened button is passed on automatically to the buttonhole it is fastened to.",
+      "summary_es": "Cuando está activado, un cambio de ancho de un botón abrochado se traslada automáticamente al ojal al que está abrochado.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Link to Fastened Buttonhole",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Only has an effect on buttons that are fastened."
+      ],
+      "since": "2024.1",
+      "sources": [
+        115000573587
+      ]
+    },
+    {
+      "key": "button.style.material",
+      "area": "button",
+      "name": "Button material",
+      "name_es": "Material del botón",
+      "ref": "Material",
+      "kind": "property",
+      "summary": "Sets the surface material (colour, texture, material type) of the button, and optionally a different one for its thread.",
+      "summary_es": "Fija el material de la superficie del botón (color, textura, tipo de material) y, opcionalmente, otro distinto para su hilo.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Material",
+      "params": [
+        {
+          "name": "Use Same Material as Button",
+          "type": "bool",
+          "note": "In the Thread tab. Off lets the thread have its own material."
+        },
+        {
+          "name": "Texture",
+          "type": "file",
+          "note": "An image painted over the button's UV layout."
+        }
+      ],
+      "behaviour": [
+        "Button and thread share one material unless Use Same Material as Button is switched off in the Thread tab.",
+        "Metal looks can be applied from ready-made metal presets."
+      ],
+      "sources": [
+        115000573587,
+        115005850587
+      ]
+    },
+    {
+      "key": "button.style.open",
+      "area": "button",
+      "name": "Open button style",
+      "name_es": "Abrir estilo de botón",
+      "ref": "Open (button style)",
+      "kind": "action",
+      "summary": "Loads a button style saved earlier.",
+      "summary_es": "Carga un estilo de botón guardado antes.",
+      "where": "Object Browser ▶ Button tab ▶ select a button style ▶ Property Editor ▶ Open button at the top",
+      "sources": [
+        115015832688
+      ]
+    },
+    {
+      "key": "button.style.reset",
+      "area": "button",
+      "name": "Reset button style",
+      "name_es": "Restablecer estilo de botón",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Returns all properties of a button style to their default values.",
+      "summary_es": "Devuelve todas las propiedades de un estilo de botón a sus valores predeterminados.",
+      "where": "Object Browser > Button Tab > right-click a style > Reset",
+      "since": "2.5.0",
+      "sources": [
+        115000573407
+      ]
+    },
+    {
+      "key": "button.style.save",
+      "area": "button",
+      "name": "Save button style",
+      "name_es": "Guardar estilo de botón",
+      "ref": "Save (button style)",
+      "kind": "action",
+      "summary": "Saves the configured button style for reuse.",
+      "summary_es": "Guarda el estilo de botón configurado para reutilizarlo.",
+      "where": "Object Browser ▶ Button tab ▶ select a button style ▶ Property Editor ▶ Save button at the top",
+      "sources": [
+        115015832688
+      ]
+    },
+    {
+      "key": "button.style.shape",
+      "area": "button",
+      "name": "Button style shape",
+      "name_es": "Forma del estilo de botón",
+      "ref": "Shape (button style)",
+      "kind": "property",
+      "summary": "The 3D shape used by a button style.",
+      "summary_es": "La forma 3D que usa un estilo de botón.",
+      "where": "Object Browser ▶ Button tab ▶ select a button style ▶ Property Editor ▶ Shape",
+      "params": [
+        {
+          "name": "Shape",
+          "type": "choice-list",
+          "note": "The drop-down shows all default button shapes, plus registered ones."
+        }
+      ],
+      "behaviour": [
+        "Picking a shape applies it to the button.",
+        "Buttons registered from custom OBJ files are added to this list."
+      ],
+      "sources": [
+        115015820408,
+        115015832688
+      ]
+    },
+    {
+      "key": "button.style.tech-pack",
+      "area": "button",
+      "name": "Include button in the tech pack",
+      "name_es": "Incluir botón en la ficha técnica",
+      "ref": "Tech Pack (CLO-SET)",
+      "kind": "property",
+      "summary": "Decides whether the button style is listed in the Tech Pack.",
+      "summary_es": "Decide si el estilo de botón aparece en el Tech Pack.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Information",
+      "params": [
+        {
+          "name": "Tech Pack",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The Tech Pack is produced through the vendor's online service (CLO-SET)."
+      ],
+      "sources": [
+        115000573587
+      ]
+    },
+    {
+      "key": "button.style.thickness",
+      "area": "button",
+      "name": "Button thickness",
+      "name_es": "Grosor del botón",
+      "ref": "Thickness",
+      "kind": "property",
+      "summary": "Sets how thick the buttons of the style are.",
+      "summary_es": "Fija el grosor de los botones del estilo.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Thickness",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000573587,
+        115015832688
+      ]
+    },
+    {
+      "key": "button.style.thread-type",
+      "area": "button",
+      "name": "Button thread pattern",
+      "name_es": "Tipo de cosido del botón",
+      "ref": "Thread Type",
+      "kind": "property",
+      "summary": "Chooses how the sewing thread crosses the holes of the button.",
+      "summary_es": "Elige cómo cruza el hilo de coser los agujeros del botón.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Thread Type",
+          "type": "enum",
+          "range": "Cross | Parallel | Square"
+        }
+      ],
+      "behaviour": [
+        "A custom button can provide one model per thread type; the matching model is then swapped in when this value changes."
+      ],
+      "sources": [
+        115000573587,
+        115013216107
+      ]
+    },
+    {
+      "key": "button.style.weight",
+      "area": "button",
+      "name": "Button weight",
+      "name_es": "Peso del botón",
+      "ref": "Weight",
+      "kind": "property",
+      "summary": "Sets the weight of each button of the style.",
+      "summary_es": "Fija el peso de cada botón del estilo.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Weight",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115000573587,
+        115015832688
+      ]
+    },
+    {
+      "key": "button.style.width",
+      "area": "button",
+      "name": "Button width",
+      "name_es": "Ancho del botón",
+      "ref": "Width",
+      "kind": "property",
+      "summary": "Sets the diameter of all buttons of the style.",
+      "summary_es": "Fija el diámetro de todos los botones del estilo.",
+      "where": "Object Browser > Button Tab > select a style > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "The unit can be switched to ligne (L) in User Settings.",
+        "Textures mapped through the button's UV layout scale with the button when width, ligne or thickness change.",
+        "The unit follows the unit chosen in the user settings.",
+        "Ligne (L) becomes the width unit when the Use Ligne (L) for Button Width setting is on."
+      ],
+      "sources": [
+        115000573587,
+        115005850587,
+        115015832688
+      ]
+    },
+    {
+      "key": "button.texture.uv-template",
+      "area": "button",
+      "name": "Button texture templates",
+      "name_es": "Plantillas de textura para botones",
+      "ref": "Create Button Texture (UV maps)",
+      "kind": "asset",
+      "summary": "The library ships a layered Photoshop file with the UV layout of every default button, so a logo or pattern can be painted in the right place and loaded as the button texture.",
+      "summary_es": "La biblioteca incluye un archivo de Photoshop por capas con el desplegado UV de todos los botones predeterminados, para poder pintar un logotipo o un motivo en el lugar correcto y cargarlo como textura del botón.",
+      "where": "Library window > Button; then Property Editor > Texture of the button style",
+      "behaviour": [
+        "The UV files are .psd and exist in four layout types.",
+        "Each part of the button has its own layer with a shape marking the region to fill; images, pattern fills and type can be added.",
+        "The outline and text layers are hidden before the image is saved.",
+        "JPEG is the recommended format for the saved texture.",
+        "The saved image is loaded in the Texture section of the button properties.",
+        "Artwork scales with the button whenever its width, ligne or thickness changes.",
+        "Asset folder: C:\\Users\\Public\\Documents\\CLO\\Assets on Windows, User/Library/Application Support/CLO on macOS.",
+        "On Windows, right-clicking a folder name in the Library offers Copy the path."
+      ],
+      "sources": [
+        115005850587
+      ]
+    },
+    {
+      "key": "button.thread-length",
+      "area": "button",
+      "name": "Button thread length",
+      "name_es": "Longitud del hilo del botón",
+      "ref": "Thread Length",
+      "kind": "property",
+      "summary": "How far the button stands off the garment surface.",
+      "summary_es": "Cuánto sobresale el botón de la superficie de la prenda.",
+      "where": "Property Editor (button selected with Select/Move Button) ▶ Thread Length",
+      "params": [
+        {
+          "name": "Thread Length",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "button.thread-material",
+      "area": "button",
+      "name": "Button thread material",
+      "name_es": "Material del hilo del botón",
+      "ref": "Material ▶ Thread tab (Use Same Material as Button)",
+      "kind": "property",
+      "summary": "Gives the thread of a button style its own material and colour instead of sharing the button's.",
+      "summary_es": "Hace que el hilo de un estilo de botón tenga su propio material y color en lugar de compartir los del botón.",
+      "where": "Object Browser ▶ Button tab ▶ Property Editor ▶ Material ▶ Thread tab",
+      "params": [
+        {
+          "name": "Use Same Material as Button",
+          "type": "bool",
+          "note": "Must be off for the thread to take a different material."
+        }
+      ],
+      "behaviour": [
+        "Thread type, thread material and thread colour can all be changed for a button style."
+      ],
+      "sources": [
+        360001749447
+      ]
+    },
+    {
+      "key": "button.thread-type",
+      "area": "button",
+      "name": "Button thread type",
+      "name_es": "Tipo de hilo del botón",
+      "ref": "Thread Type (Button)",
+      "kind": "property",
+      "summary": "Chooses the thread type of a button style.",
+      "summary_es": "Elige el tipo de hilo de un estilo de botón.",
+      "where": "Object Browser ▶ Button tab ▶ Property Editor",
+      "params": [
+        {
+          "name": "Thread type",
+          "type": "choice-list",
+          "note": "Pick the desired thread type."
+        }
+      ],
+      "sources": [
+        360001749447
+      ]
+    },
+    {
+      "key": "button.unfasten",
+      "area": "button",
+      "name": "Unfasten button",
+      "name_es": "Desabrochar botón",
+      "ref": "Unfasten Button",
+      "kind": "action",
+      "summary": "With the Fasten Button tool, clicking an already fastened button or buttonhole releases the pair.",
+      "summary_es": "Con la herramienta Fasten Button, al hacer clic en un botón o ojal ya abrochado se suelta el par.",
+      "where": "Main Menu > Materials > Button > Fasten Button; 3D Toolbar > Fasten Button",
+      "params": [
+        {
+          "name": "Drag a box over fastened items",
+          "type": "modifier",
+          "note": "Releases all the fastened pairs inside the box."
+        }
+      ],
+      "behaviour": [
+        "The button returns to the position it had before fastening.",
+        "The lock icons in the 3D window disappear.",
+        "For snap buttons, clicking either the stud or the socket of a fastened pair releases it.",
+        "Works in the 2D or the 3D window.",
+        "The lock icon disappears and the garment simulates open."
+      ],
+      "sources": [
+        115000932327,
+        115015753867,
+        63548546090265
+      ]
+    },
+    {
+      "key": "button.unfasten.multiple",
+      "area": "button",
+      "name": "Unfasten several buttons at once",
+      "name_es": "Desabrochar varios botones a la vez",
+      "ref": "Unfasten Multiple Pairs",
+      "kind": "action",
+      "summary": "Releases several fastened pairs in one gesture.",
+      "summary_es": "Suelta varios pares abrochados en un solo gesto.",
+      "where": "3D Toolbar ▶ Fasten Button ▶ 2D Window",
+      "behaviour": [
+        "Dragging a box in the 2D window over the buttons unfastens all of them at once."
+      ],
+      "sources": [
+        115015753867
+      ]
+    }
+  ]
+}

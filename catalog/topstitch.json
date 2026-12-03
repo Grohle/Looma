@@ -1,0 +1,1460 @@
+{
+  "file": "topstitch",
+  "entries": [
+    {
+      "key": "topstitch.add-internal-line",
+      "area": "topstitch",
+      "name": "Add internal line on a topstitch",
+      "name_es": "Añadir línea interna sobre el pespunte",
+      "ref": "Add Internal Line on Topstitch",
+      "kind": "action",
+      "summary": "Creates an internal shape exactly where the selected topstitch runs.",
+      "summary_es": "Crea una forma interna exactamente donde discurre el pespunte seleccionado.",
+      "where": "Edit Topstitch tool > right-click a topstitch",
+      "since": "4.2.0",
+      "sources": [
+        360001527447,
+        360001748347
+      ]
+    },
+    {
+      "key": "topstitch.assign-new",
+      "area": "topstitch",
+      "name": "Give selection a new topstitch style",
+      "name_es": "Asignar un estilo de pespunte nuevo",
+      "ref": "Assign to New Topstitch",
+      "kind": "action",
+      "summary": "Creates a new style in the Topstitch tab and applies it to the selected topstitches in one step.",
+      "summary_es": "Crea un estilo nuevo en la pestaña Topstitch y lo aplica a los pespuntes seleccionados en un solo paso.",
+      "where": "Edit Topstitch tool > right-click a topstitch > Assign to New Topstitch; Object Browser > Topstitch Tab > Assign to New Fabric",
+      "behaviour": [
+        "The new item appears in the list already assigned to that line."
+      ],
+      "sources": [
+        115000497967,
+        115013590827,
+        360001527447,
+        360001748347
+      ]
+    },
+    {
+      "key": "topstitch.delete",
+      "area": "topstitch",
+      "name": "Delete topstitch",
+      "name_es": "Eliminar pespunte",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the right-clicked topstitch from the pattern.",
+      "summary_es": "Elimina del patrón el pespunte sobre el que se ha hecho clic con el botón derecho.",
+      "where": "Edit Topstitch tool > right-click a topstitch",
+      "shortcut": "Delete",
+      "sources": [
+        360000655808,
+        360001527447,
+        360001748347
+      ]
+    },
+    {
+      "key": "topstitch.edit",
+      "area": "topstitch",
+      "name": "Edit topstitch",
+      "name_es": "Editar pespunte",
+      "ref": "Edit Topstitch",
+      "kind": "tool",
+      "summary": "Selects topstitches in the 2D window, shows their properties and lets an end point or the whole stretch be dragged along its line to shorten, lengthen or shift it.",
+      "summary_es": "Selecciona pespuntes en la ventana 2D, muestra sus propiedades y permite arrastrar un punto final o todo el tramo a lo largo de su línea para acortar, alargar o desplazar el pespunte.",
+      "where": "Main Menu > Materials > Topstitch > Edit Topstitch; 2D Toolbar > Edit Topstitch",
+      "behaviour": [
+        "Dragging an end point changes where the topstitch starts or ends; dragging the segment moves it as a whole.",
+        "Selecting a topstitch shows its individual properties in the Property Editor.",
+        "A right click on a topstitch opens its pop-up menu.",
+        "A click selects a topstitch; the selected one is highlighted in pink.",
+        "If several topstitches share the clicked segment, a pop-up menu lists them all so one can be chosen.",
+        "Dragging a selected topstitch moves it.",
+        "Dragging either end of a topstitch changes its length freely.",
+        "The right-click menu offers Select All With Same Property, Assign to New Topstitch, Delete and Add Internal Line on Topstitch."
+      ],
+      "sources": [
+        115002752908,
+        360000655808,
+        360001527447,
+        360001748347
+      ]
+    },
+    {
+      "key": "topstitch.format.sst",
+      "area": "topstitch",
+      "name": "Topstitch style file (.sst)",
+      "name_es": "Archivo de estilo de pespunte (.sst)",
+      "ref": "*.sst",
+      "kind": "format",
+      "summary": "The file format of a saved topstitch style. It carries every property of the style and, for texture stitches, the set of five thread-thickness images.",
+      "summary_es": "El formato de archivo de un estilo de pespunte guardado. Contiene todas las propiedades del estilo y, en las puntadas de textura, el conjunto de cinco imágenes de grosor de hilo.",
+      "where": "Topstitch Property Editor > Open / Save; Library > Hardware and Trims > Topstitch",
+      "behaviour": [
+        "When a custom image is loaded and the style saved, all five images of the set are packed into the file automatically, found by their naming rule.",
+        "The five images must sit in the same folder or the file is not written correctly."
+      ],
+      "sources": [
+        115002224287,
+        115004681168,
+        115012914327
+      ]
+    },
+    {
+      "key": "topstitch.free",
+      "area": "topstitch",
+      "name": "Topstitch between two free points",
+      "name_es": "Pespunte libre",
+      "ref": "Free Topstitch",
+      "kind": "tool",
+      "summary": "Adds stitching along part of a line, from any start point to any end point, independent of where the pattern's own points are.",
+      "summary_es": "Añade puntadas a lo largo de parte de una línea, desde cualquier punto inicial hasta cualquier punto final, independientemente de dónde estén los puntos propios del patrón.",
+      "where": "Main Menu > Materials > Topstitch > Free Topstitch; 2D Toolbar > Free Topstitch",
+      "params": [
+        {
+          "name": "Right-click while creating",
+          "type": "modifier",
+          "note": "Lets an exact length be typed (since 4.2.0)."
+        },
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Applies to all segments enclosed."
+        },
+        {
+          "name": "Lasso selection",
+          "type": "modifier",
+          "note": "Picks outlines and internal lines freely."
+        }
+      ],
+      "behaviour": [
+        "First click sets the start, moving the pointer shows the covered stretch in red, second click sets the end.",
+        "The first click counts as the start of the topstitch for the Extend Start and Extend End properties.",
+        "The new topstitch is shown highlighted.",
+        "Dragging a box in the 2D window puts a topstitch on every segment inside it (since 3.2.0).",
+        "A lasso selection can be used to pick the pattern outlines and internal lines that receive topstitches (since 3.2.0).",
+        "Topstitches of type OBJ are hidden while simulation is running and come back when it stops (since 3.2.0).",
+        "Hovering over an outline or internal line shows a blue guide point.",
+        "Click, move along the line, and click again to finish.",
+        "The created topstitch is highlighted in pink."
+      ],
+      "since": "3.2.0 (box and lasso selection), 4.2.0 (length input)",
+      "sources": [
+        115000497027,
+        115002224527,
+        360000656248
+      ]
+    },
+    {
+      "key": "topstitch.image-set",
+      "area": "topstitch",
+      "name": "Custom stitch image set",
+      "name_es": "Juego de imágenes de puntada a medida",
+      "ref": "Create Topstitch Image File",
+      "kind": "asset",
+      "summary": "A texture stitch is drawn from five PNG pictures of the same stitch, one per thread-thickness band, named by a fixed suffix rule. Supplying such a set defines a custom stitch.",
+      "summary_es": "Una puntada de textura se dibuja a partir de cinco imágenes PNG de la misma puntada, una por banda de grosor de hilo, con nombres según una regla de sufijos fija. Aportar un conjunto así define una puntada personalizada.",
+      "where": "",
+      "behaviour": [
+        "The five files share a base name: name_verythin.png for 0.2-0.4 mm, name_thin.png for 0.5-0.6 mm, name.png for 0.7-1.0 mm, name_thick.png for 1.0-1.5 mm, name_verythick.png above 1.5 mm.",
+        "The manual's table spells the first suffix 'vertythin'; the bands for the base and thick images both include 1.0 mm.",
+        "Format is PNG with an alpha channel, which gives the transparent background.",
+        "All five must be in one folder.",
+        "If the set is incomplete, editing Thread Thickness has no visible effect.",
+        "The vendor offers a sample set as layered Photoshop files to start from.",
+        "Images are authored larger than life so they do not blur when enlarged."
+      ],
+      "sources": [
+        115004681008,
+        115004681168
+      ]
+    },
+    {
+      "key": "topstitch.iso-preset",
+      "area": "topstitch",
+      "name": "ISO standard topstitch presets",
+      "name_es": "Ajustes predefinidos de pespunte ISO",
+      "ref": "ISO Topstitch Preset",
+      "kind": "asset",
+      "summary": "A downloadable set of topstitch styles following the ISO stitch standard, added to a project by dragging them from the library.",
+      "summary_es": "Un conjunto descargable de estilos de pespunte que sigue la norma de puntadas ISO, que se añade a un proyecto arrastrándolos desde la biblioteca.",
+      "where": "Library ▶ Download ▶ Hardware and Trims ▶ Topstitch ▶ ISO_Standard",
+      "behaviour": [
+        "The presets are obtained through the Download area of the Library window.",
+        "Dragging a preset onto the Object Browser adds it there as a topstitch."
+      ],
+      "sources": [
+        360001243107
+      ]
+    },
+    {
+      "key": "topstitch.item-file",
+      "area": "topstitch",
+      "name": "Topstitch item file (.sst)",
+      "name_es": "Archivo de pespunte (.sst)",
+      "ref": "Save/Open Topstitch Item (.sst)",
+      "kind": "format",
+      "summary": "A topstitch style can be saved to its own file and loaded into another project.",
+      "summary_es": "Un estilo de pespunte se puede guardar en su propio archivo y cargar en otro proyecto.",
+      "where": "Object Browser ▶ Topstitch tab ▶ Save / Open buttons at the top of the item properties",
+      "params": [
+        {
+          "name": "Save",
+          "type": "file",
+          "note": "Writes the selected item as .sst after asking for name and folder."
+        },
+        {
+          "name": "Open",
+          "type": "file",
+          "note": "Loads an .sst file chosen in a file browser."
+        }
+      ],
+      "behaviour": [
+        "The file extension is .sst."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item-list",
+      "area": "topstitch",
+      "name": "Topstitch item list",
+      "name_es": "Lista de pespuntes",
+      "ref": "Object Browser - Topstitch Tab",
+      "kind": "panel",
+      "summary": "List of the topstitch styles of the project. Each item is a reusable definition that topstitch lines on patterns point to.",
+      "summary_es": "Lista de los estilos de pespunte del proyecto. Cada elemento es una definición reutilizable a la que hacen referencia las líneas de pespunte de los patrones.",
+      "where": "Object Browser ▶ Topstitch tab",
+      "behaviour": [
+        "Default_Topstitch is a built-in item created with the program's assets; it stays in the list and cannot be deleted.",
+        "Selecting an item shows its properties for editing.",
+        "The list has Add and Copy buttons above it and a Delete icon on the right of each item.",
+        "Topstitch lines on patterns are assigned to an item of this list and take their look from it."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.add",
+      "area": "topstitch",
+      "name": "Add a topstitch item",
+      "name_es": "Añadir un pespunte a la lista",
+      "ref": "Add (Topstitch item)",
+      "kind": "action",
+      "summary": "Creates a new topstitch style in the list.",
+      "summary_es": "Crea un estilo de pespunte nuevo en la lista.",
+      "where": "Object Browser ▶ Topstitch tab ▶ Add button",
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.assign",
+      "area": "topstitch",
+      "name": "Assign a topstitch item to a line",
+      "name_es": "Asignar un pespunte a una línea",
+      "ref": "Assign (Topstitch)",
+      "kind": "action",
+      "summary": "Applies the selected topstitch style to the topstitch lines selected on the 2D patterns.",
+      "summary_es": "Aplica el estilo de pespunte seleccionado a las líneas de pespunte seleccionadas en los patrones 2D.",
+      "where": "2D toolbar ▶ Edit Topstitch to select the line; Object Browser ▶ Topstitch tab ▶ Assign button",
+      "behaviour": [
+        "The line is selected with the Edit Topstitch tool and is highlighted in pink.",
+        "Pressing Assign makes the selected line use the item selected in the list."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.color",
+      "area": "topstitch",
+      "name": "Topstitch thread colour",
+      "name_es": "Color del hilo del pespunte",
+      "ref": "Color (Topstitch Material)",
+      "kind": "property",
+      "summary": "Colour of the thread, with ambient and diffuse intensity as child fields.",
+      "summary_es": "Color del hilo, con la intensidad ambiental y la difusa como subcampos.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Material ▶ Color",
+      "params": [
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Set by clicking the colour chip."
+        },
+        {
+          "name": "Ambient Intensity",
+          "type": "number",
+          "note": "Child field, opened with the arrow next to Color."
+        },
+        {
+          "name": "Diffuse Intensity",
+          "type": "number",
+          "note": "Child field, opened with the arrow next to Color."
+        }
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.delete",
+      "area": "topstitch",
+      "name": "Delete a topstitch item",
+      "name_es": "Eliminar un pespunte de la lista",
+      "ref": "Delete (Topstitch item)",
+      "kind": "action",
+      "summary": "Removes a topstitch style from the list.",
+      "summary_es": "Elimina un estilo de pespunte de la lista.",
+      "where": "Object Browser ▶ Topstitch tab ▶ Delete icon at the right of the item, or right click on the item ▶ Delete",
+      "behaviour": [
+        "Only an item that no topstitch line uses can be deleted.",
+        "Default_Topstitch can never be deleted."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.duplicate",
+      "area": "topstitch",
+      "name": "Duplicate a topstitch item",
+      "name_es": "Duplicar un pespunte de la lista",
+      "ref": "Copy (Topstitch item)",
+      "kind": "action",
+      "summary": "Makes a copy of the selected topstitch style.",
+      "summary_es": "Hace una copia del estilo de pespunte seleccionado.",
+      "where": "Object Browser ▶ Topstitch tab ▶ Copy button",
+      "behaviour": [
+        "The Copy button becomes available once an item is selected.",
+        "The copy is added at the bottom of the list."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.face",
+      "area": "topstitch",
+      "name": "Topstitch fabric side",
+      "name_es": "Cara de la tela del pespunte",
+      "ref": "Face (Topstitch)",
+      "kind": "property",
+      "summary": "Side of the fabric on which the topstitch is drawn.",
+      "summary_es": "Cara del tejido sobre la que se dibuja el pespunte.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Face",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "Front | Back | Both"
+        }
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.multilayer",
+      "area": "topstitch",
+      "name": "Multi-layer topstitch",
+      "name_es": "Pespunte de varias capas",
+      "ref": "Multilayered Topstitch",
+      "kind": "property",
+      "summary": "One topstitch item can hold up to five stitch layers, each with its own settings, to build compound stitches such as a coloured overlock.",
+      "summary_es": "Un elemento de pespunte puede contener hasta cinco capas de puntadas, cada una con sus propios ajustes, para crear puntadas compuestas como un overlock de color.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item: layer tabs 1 and + (older versions); Stitch Count drop-down (4.1.0 and later)",
+      "params": [
+        {
+          "name": "+ tab",
+          "type": "modifier",
+          "note": "Adds a layer next to tab 1 (interface before 4.1.0)."
+        },
+        {
+          "name": "Use This Stitch",
+          "type": "bool",
+          "note": "Enables the options of an added layer."
+        },
+        {
+          "name": "Stitch Count",
+          "type": "int",
+          "range": "1-5",
+          "note": "From 4.1.0: number of topstitch lines in the item, picked from a drop-down."
+        },
+        {
+          "name": "Use Same Specification",
+          "type": "bool",
+          "note": "From 4.1.0: edits the specification fields (shape, length, space and so on) of all lines together."
+        },
+        {
+          "name": "Use Material",
+          "type": "bool",
+          "note": "From 4.1.0: edits the material fields (texture, colour, type and so on) of all lines together."
+        }
+      ],
+      "behaviour": [
+        "A new item has a single layer.",
+        "The maximum is five layers.",
+        "In the older interface a layer is added with the + tab and its fields stay disabled until Use This Stitch is on.",
+        "From 4.1.0 the number of lines is set with Stitch Count, and two switches decide whether specification and material are shared by all lines or set per line."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.name",
+      "area": "topstitch",
+      "name": "Topstitch item name",
+      "name_es": "Nombre del pespunte",
+      "ref": "Name (Topstitch)",
+      "kind": "property",
+      "summary": "Name of the selected topstitch style.",
+      "summary_es": "Nombre del estilo de pespunte seleccionado.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.number-of-lines",
+      "area": "topstitch",
+      "name": "Topstitch number of lines",
+      "name_es": "Número de líneas del pespunte",
+      "ref": "Number of Line",
+      "kind": "property",
+      "summary": "How many parallel rows of stitching the item draws, and the gap between rows.",
+      "summary_es": "Cuántas filas paralelas de puntadas dibuja el elemento y la separación entre filas.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Number of Line",
+      "params": [
+        {
+          "name": "Number of Line",
+          "type": "int"
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Child field shown when there is more than one row; gap between rows. Preset values or a typed one."
+        }
+      ],
+      "behaviour": [
+        "The manual says the Distance field appears when more than two lines are created; it is the spacing between the rows."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.offset",
+      "area": "topstitch",
+      "name": "Topstitch offset from the line",
+      "name_es": "Desplazamiento del pespunte respecto a la línea",
+      "ref": "Offset (Topstitch)",
+      "kind": "property",
+      "summary": "Distance between the topstitch and the line it follows.",
+      "summary_es": "Distancia entre el pespunte y la línea que sigue.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Offset",
+      "params": [
+        {
+          "name": "Offset",
+          "type": "length",
+          "note": "Common values are offered as presets; any value can be typed."
+        }
+      ],
+      "behaviour": [
+        "The value is expressed in the length unit currently in use in the application."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.preset",
+      "area": "topstitch",
+      "name": "Topstitch stitch preset",
+      "name_es": "Preajuste de puntada del pespunte",
+      "ref": "Preset (Topstitch Material)",
+      "kind": "property",
+      "summary": "Stitch shape of the topstitch, picked from a list of ready-made forms.",
+      "summary_es": "Forma de la puntada del pespunte, elegida de una lista de formas prediseñadas.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Material ▶ Preset",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "enum",
+          "range": "Custom | Bartack | Buttonhole | Overlock | Pickstitch | Single | Single_Offset_0 | Zigzag"
+        },
+        {
+          "name": "Stitch Width",
+          "type": "length",
+          "note": "Extra field shown only for the Buttonhole and Overlock presets."
+        }
+      ],
+      "behaviour": [
+        "Choosing Buttonhole or Overlock adds the Stitch Width field.",
+        "Choosing Pickstitch adds a child field under Thread Thickness for the distance between stitches."
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.space",
+      "area": "topstitch",
+      "name": "Topstitch space between stitches",
+      "name_es": "Espacio entre puntadas del pespunte",
+      "ref": "Space (Topstitch)",
+      "kind": "property",
+      "summary": "Distance left between consecutive stitches of the style.",
+      "summary_es": "Distancia que queda entre puntadas consecutivas del estilo.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Space",
+      "params": [
+        {
+          "name": "Space",
+          "type": "length",
+          "note": "May be negative or positive."
+        }
+      ],
+      "behaviour": [
+        "Negative values are accepted as well as positive ones."
+      ],
+      "since": "4.2.0",
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.item.type",
+      "area": "topstitch",
+      "name": "Topstitch type: 3D object or texture",
+      "name_es": "Tipo de pespunte: objeto 3D o textura",
+      "ref": "Type (Topstitch)",
+      "kind": "property",
+      "summary": "Selects how the stitches are drawn: as real 3D thread geometry or as an image laid on the fabric.",
+      "summary_es": "Selecciona cómo se dibujan las puntadas: como geometría 3D real de hilo o como una imagen aplicada sobre el tejido.",
+      "where": "Object Browser ▶ Topstitch tab ▶ properties of the selected item ▶ Type",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "OBJ | Texture"
+        }
+      ],
+      "sources": [
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.order",
+      "area": "topstitch",
+      "name": "Stacking order of overlapping topstitches",
+      "name_es": "Orden de apilado de pespuntes superpuestos",
+      "ref": "Order",
+      "kind": "action",
+      "summary": "Changes which of several overlapping topstitches is drawn on top.",
+      "summary_es": "Cambia cuál de varios pespuntes superpuestos se dibuja encima.",
+      "where": "Edit Topstitch tool > right-click a topstitch",
+      "since": "7.0",
+      "sources": [
+        360001527447
+      ]
+    },
+    {
+      "key": "topstitch.prop.corner",
+      "area": "topstitch",
+      "name": "Topstitch corner treatment",
+      "name_es": "Tratamiento de esquinas del pespunte",
+      "ref": "Corner: Curved / Right Angled / Smooth",
+      "kind": "property",
+      "summary": "Controls how a topstitch that is offset from its line turns at a corner of the pattern.",
+      "summary_es": "Controla cómo gira en una esquina del patrón un pespunte desplazado respecto a su línea.",
+      "where": "Topstitch Property Editor > Curved / Right Angled > On | Off",
+      "params": [
+        {
+          "name": "Curved",
+          "type": "bool",
+          "note": "Rounds the corner so the stitch continues smoothly."
+        },
+        {
+          "name": "Right Angled",
+          "type": "bool",
+          "note": "Makes a square corner following the pattern corner."
+        },
+        {
+          "name": "Smooth",
+          "type": "bool",
+          "note": "Joins the stitch naturally where its edge would otherwise look broken."
+        }
+      ],
+      "behaviour": [
+        "With an Overlock stitch, Curved is the recommended setting."
+      ],
+      "sources": [
+        115000497507,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.prop.extend",
+      "area": "topstitch",
+      "name": "Extend topstitch ends to the outline",
+      "name_es": "Extender extremos del pespunte al contorno",
+      "ref": "Extend Start / Extend End",
+      "kind": "property",
+      "summary": "Stretches or trims the start or the end of a topstitch so that it meets the pattern outline exactly, when it would otherwise stop short of it or overshoot.",
+      "summary_es": "Alarga o recorta el inicio o el final de un pespunte para que coincida exactamente con el contorno del patrón, cuando de otro modo se quedaría corto o se pasaría.",
+      "where": "Topstitch Property Editor > Extend Start / Extend End",
+      "params": [
+        {
+          "name": "Extend Start",
+          "type": "bool"
+        },
+        {
+          "name": "Extend End",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "For a topstitch made with Free Topstitch, the start is the point clicked first."
+      ],
+      "sources": [
+        115000497027,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.prop.flip",
+      "area": "topstitch",
+      "name": "Flip topstitch side",
+      "name_es": "Invertir lado del pespunte",
+      "ref": "Placement > Flip",
+      "kind": "property",
+      "summary": "Moves an offset topstitch to the other side of the internal shape or line it follows (inside versus outside).",
+      "summary_es": "Mueve un pespunte desplazado al otro lado de la forma interna o línea que sigue (interior frente a exterior).",
+      "where": "Property Editor > Placement > Flip",
+      "behaviour": [
+        "Only for topstitches on internal shapes or lines.",
+        "On a pattern's cutting line the topstitch is always placed towards the inside of the pattern and Flip is disabled."
+      ],
+      "sources": [
+        115000497067,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.prop.style",
+      "area": "topstitch",
+      "name": "Style of a placed topstitch",
+      "name_es": "Estilo de un pespunte colocado",
+      "ref": "Topstitch Property (style)",
+      "kind": "property",
+      "summary": "Chooses which topstitch style the selected topstitch uses.",
+      "summary_es": "Elige el estilo de pespunte que utiliza el pespunte seleccionado.",
+      "where": "Property Editor of a topstitch selected with Edit Topstitch in the 2D window",
+      "sources": [
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.prop.z-offset",
+      "area": "topstitch",
+      "name": "Topstitch Z offset",
+      "name_es": "Desplazamiento Z del pespunte",
+      "ref": "Offset (Z Offset)",
+      "kind": "property",
+      "summary": "Raises or lowers one topstitch relative to the fabric surface.",
+      "summary_es": "Sube o baja un pespunte respecto a la superficie del tejido.",
+      "where": "Property Editor of a topstitch selected with Edit Topstitch in the 2D window",
+      "params": [
+        {
+          "name": "Offset",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.remove-linked-editing",
+      "area": "topstitch",
+      "name": "Break symmetric link of a topstitch",
+      "name_es": "Quitar edición vinculada del pespunte",
+      "ref": "Remove Linked Editing",
+      "kind": "action",
+      "summary": "Stops a topstitch and its counterpart on the symmetric pattern from being edited together.",
+      "summary_es": "Impide que un pespunte y su homólogo en el patrón simétrico se editen juntos.",
+      "where": "Edit Topstitch tool > right-click a topstitch",
+      "sources": [
+        360001527447
+      ]
+    },
+    {
+      "key": "topstitch.seamline",
+      "area": "topstitch",
+      "name": "Topstitch along a seam line",
+      "name_es": "Pespunte sobre línea de costura",
+      "ref": "Seamline Topstitch",
+      "kind": "tool",
+      "summary": "Adds stitching that follows an existing sewing line of a pattern, between two clicked points.",
+      "summary_es": "Añade puntadas que siguen una línea de costura existente de un patrón, entre dos puntos marcados con clic.",
+      "where": "Main Menu > Materials > Topstitch > Seamline Topstitch; 2D Toolbar > Seamline Topstitch",
+      "params": [
+        {
+          "name": "Right-click while creating",
+          "type": "modifier",
+          "note": "Lets an exact length be typed (since 4.2.0)."
+        },
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Applies to all segments enclosed."
+        },
+        {
+          "name": "Lasso selection",
+          "type": "modifier",
+          "note": "Picks outlines and internal lines freely."
+        }
+      ],
+      "behaviour": [
+        "Activating the tool displays all sewing lines on the patterns.",
+        "Click the start, move along the seam, click the end.",
+        "Dragging a box in the 2D window puts a topstitch on every segment inside it (since 3.2.0).",
+        "A lasso selection can be used to pick the pattern outlines and internal lines that receive topstitches (since 3.2.0).",
+        "Topstitches of type OBJ are hidden while simulation is running and come back when it stops (since 3.2.0).",
+        "While the tool is active all seamlines are displayed in the 2D window.",
+        "Hovering over a seamline shows a blue guide point, on both sides of the sewing pair.",
+        "Click, move along the seamline, and click again to finish.",
+        "The created seamline topstitch is highlighted in red.",
+        "The stitch is created on both of the paired seamlines.",
+        "Like Free Topstitch, it does not need the whole segment: a seam can be covered in parts, each part with a different topstitch style."
+      ],
+      "since": "3.2.0 (box and lasso selection), 4.2.0 (length input)",
+      "sources": [
+        115002326248,
+        360000661927
+      ]
+    },
+    {
+      "key": "topstitch.segment",
+      "area": "topstitch",
+      "name": "Topstitch a whole segment",
+      "name_es": "Pespunte de segmento",
+      "ref": "Segment Topstitch",
+      "kind": "tool",
+      "summary": "Adds decorative stitching along an entire segment, that is, the stretch of a pattern outline or internal shape between two points, with one click on it.",
+      "summary_es": "Añade puntadas decorativas a lo largo de un segmento entero, es decir, el tramo del contorno de un patrón o de una forma interna entre dos puntos, con un solo clic sobre él.",
+      "where": "Main Menu > Materials > Topstitch > Segment Topstitch; 2D Toolbar > Segment Topstitch",
+      "params": [
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Applies to all segments enclosed."
+        },
+        {
+          "name": "Lasso selection",
+          "type": "modifier",
+          "note": "Picks outlines and internal lines freely."
+        }
+      ],
+      "behaviour": [
+        "The new topstitch is shown highlighted on the clicked segment.",
+        "Dragging a box in the 2D window puts a topstitch on every segment inside it (since 3.2.0).",
+        "A lasso selection can be used to pick the pattern outlines and internal lines that receive topstitches (since 3.2.0).",
+        "Topstitches of type OBJ are hidden while simulation is running and come back when it stops (since 3.2.0).",
+        "When several styles exist, the style highlighted in the Topstitch tab is the one applied to new topstitches.",
+        "Hover over the wanted segment and click it.",
+        "The created topstitch is highlighted in pink on the segment."
+      ],
+      "since": "3.2.0 (box and lasso selection)",
+      "sources": [
+        115002224287,
+        115002224507,
+        360000655908
+      ]
+    },
+    {
+      "key": "topstitch.select-same-property",
+      "area": "topstitch",
+      "name": "Select topstitches with same properties",
+      "name_es": "Seleccionar pespuntes con iguales propiedades",
+      "ref": "Select All with Same Property",
+      "kind": "action",
+      "summary": "Extends the selection to every topstitch whose properties match the one right-clicked.",
+      "summary_es": "Amplía la selección a todos los pespuntes cuyas propiedades coincidan con el seleccionado con el botón derecho.",
+      "where": "Edit Topstitch tool > right-click a topstitch",
+      "sources": [
+        360001527447,
+        360001748347
+      ]
+    },
+    {
+      "key": "topstitch.show-2d",
+      "area": "topstitch",
+      "name": "Show or hide topstitches in 2D",
+      "name_es": "Mostrar u ocultar pespuntes en 2D",
+      "ref": "Show 2D Topstitches",
+      "kind": "mode",
+      "summary": "A display toggle for all topstitches in the 2D window.",
+      "summary_es": "Control de visualización de todos los pespuntes en la ventana 2D.",
+      "where": "Main Menu > Display > Materials > Show 2D Topstitches; 2D Toolbar > Show 2D Topstitches",
+      "sources": [
+        115000564548
+      ]
+    },
+    {
+      "key": "topstitch.style-list",
+      "area": "topstitch",
+      "name": "Topstitch style list",
+      "name_es": "Lista de estilos de pespunte",
+      "ref": "Topstitch Tab (Object Browser)",
+      "kind": "panel",
+      "summary": "The list of topstitch styles of the document. Every topstitch on a pattern points to one style; clicking a style shows its properties in the Property Editor.",
+      "summary_es": "Lista de los estilos de pespunte del documento. Cada pespunte de un patrón hace referencia a un estilo; al hacer clic en un estilo, sus propiedades se muestran en el Property Editor.",
+      "where": "Object Browser > Topstitch Tab",
+      "behaviour": [
+        "A default style (Default Topstitch / Default_Topstitch) is always present and is the template for new styles.",
+        "The style highlighted in the list is the one the creation tools apply.",
+        "Saved .sst files can be dropped onto the list to add them as styles."
+      ],
+      "sources": [
+        115002224287,
+        115002752908,
+        115004681168
+      ]
+    },
+    {
+      "key": "topstitch.style.3d",
+      "area": "topstitch",
+      "name": "Realistic 3D topstitch",
+      "name_es": "Pespunte 3D realista",
+      "ref": "Configuration > 3D",
+      "kind": "property",
+      "summary": "Makes the stitching look more lifelike in the 3D window.",
+      "summary_es": "Hace que las puntadas se vean más realistas en la ventana 3D.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Configuration > 3D",
+      "params": [
+        {
+          "name": "3D",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.add",
+      "area": "topstitch",
+      "name": "Add topstitch style",
+      "name_es": "Añadir estilo de pespunte",
+      "ref": "+Add",
+      "kind": "action",
+      "summary": "Creates a new topstitch style in the list, starting as a copy of the default one.",
+      "summary_es": "Crea un estilo de pespunte nuevo en la lista, que empieza como copia del predeterminado.",
+      "where": "Object Browser > Topstitch Tab > +Add",
+      "behaviour": [
+        "New styles are named Topstitch_1, Topstitch_2, Topstitch_3 and so on.",
+        "The new style has the properties of Default_Topstitch.",
+        "A saved .sst file dragged from Library > Hardware and Trims > Topstitch, or from a file browser, onto the Topstitch tab also becomes a new style.",
+        "The style highlighted in the tab is the one used by the creation tools."
+      ],
+      "sources": [
+        115002224287
+      ]
+    },
+    {
+      "key": "topstitch.style.assign",
+      "area": "topstitch",
+      "name": "Assign style to selected topstitches",
+      "name_es": "Asignar estilo a los pespuntes seleccionados",
+      "ref": "Assign",
+      "kind": "action",
+      "summary": "Applies the style highlighted in the list to the topstitches currently selected.",
+      "summary_es": "Aplica el estilo resaltado en la lista a los pespuntes seleccionados en ese momento.",
+      "where": "Object Browser > Topstitch Tab > Assign",
+      "sources": [
+        115000497967
+      ]
+    },
+    {
+      "key": "topstitch.style.copy",
+      "area": "topstitch",
+      "name": "Duplicate topstitch style",
+      "name_es": "Duplicar estilo de pespunte",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Makes a new style with the same properties as the selected one.",
+      "summary_es": "Crea un estilo nuevo con las mismas propiedades que el seleccionado.",
+      "where": "Object Browser > Topstitch Tab > Copy",
+      "sources": [
+        115002224307
+      ]
+    },
+    {
+      "key": "topstitch.style.delete",
+      "area": "topstitch",
+      "name": "Delete topstitch style",
+      "name_es": "Eliminar estilo de pespunte",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected topstitch style.",
+      "summary_es": "Elimina el estilo de pespunte seleccionado.",
+      "where": "Object Browser > Topstitch Tab > Topstitch Style > Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "A style can be deleted only while no topstitch uses it."
+      ],
+      "sources": [
+        115002326068
+      ]
+    },
+    {
+      "key": "topstitch.style.distance-from-stitch",
+      "area": "topstitch",
+      "name": "Distance between stitches of a style",
+      "name_es": "Distancia entre puntadas de un estilo",
+      "ref": "Distance from Stitch 1, 2...",
+      "kind": "property",
+      "summary": "For a style with more than one stitch, sets how far each additional stitch lies from the previous one.",
+      "summary_es": "Para un estilo con más de una puntada, establece a qué distancia queda cada puntada adicional de la anterior.",
+      "where": "Topstitch > select a style with multiple Stitch Count > Property Editor > Number tab > Distance from Stitch 1,2...",
+      "params": [
+        {
+          "name": "Distance from Stitch N",
+          "type": "length",
+          "note": "Inches by default, with child fields for cm and mm."
+        }
+      ],
+      "behaviour": [
+        "Can be set stitch by stitch or for all stitches at once."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        360000490268
+      ]
+    },
+    {
+      "key": "topstitch.style.face",
+      "area": "topstitch",
+      "name": "Fabric face carrying the topstitch",
+      "name_es": "Cara del tejido con pespunte",
+      "ref": "Configuration > Face",
+      "kind": "property",
+      "summary": "Chooses whether the stitching shows on the front of the fabric, on the back, or on both.",
+      "summary_es": "Elige si la costura se ve por el derecho del tejido, por el revés o por ambos.",
+      "where": "Object Browser > Topstitch > Topstitch Property Editor > Face",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "Front | Back | Both"
+        }
+      ],
+      "behaviour": [
+        "A topstitch placed on the back only is not drawn in the 2D window (since 4.2.0)."
+      ],
+      "sources": [
+        115000524707,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.info",
+      "area": "topstitch",
+      "name": "Topstitch style information",
+      "name_es": "Información del estilo de pespunte",
+      "ref": "Information",
+      "kind": "property",
+      "summary": "Descriptive trim data of a topstitch style, such as its name.",
+      "summary_es": "Datos descriptivos del pespunte, como su nombre.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Information",
+      "sources": [
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.length-spi",
+      "area": "topstitch",
+      "name": "Stitch length in stitches per inch",
+      "name_es": "Longitud de puntada en puntadas por pulgada",
+      "ref": "Length (SPI)",
+      "kind": "property",
+      "summary": "Sets stitch length as the number of stitches that fit in one inch.",
+      "summary_es": "Establece la longitud de la puntada como el número de puntadas que caben en una pulgada.",
+      "where": "Object Browser > Topstitch > Topstitch Property Editor > Length (SPI)",
+      "params": [
+        {
+          "name": "Length (SPI)",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "SPI means stitches per inch: SPI-4 is four stitches in an inch.",
+        "SPI-11 is quoted as a common value for ordinary garments.",
+        "A higher SPI means shorter stitches."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115002752908,
+        115013590827,
+        360001761448
+      ]
+    },
+    {
+      "key": "topstitch.style.line-distance",
+      "area": "topstitch",
+      "name": "Distance between parallel stitch lines",
+      "name_es": "Distancia entre líneas paralelas",
+      "ref": "Number of Lines > Distance",
+      "kind": "property",
+      "summary": "Sets the spacing between the parallel rows of a multi-line topstitch.",
+      "summary_es": "Establece la separación entre las filas paralelas de un pespunte de varias líneas.",
+      "where": "Object Browser > Topstitch > Property Editor > Number of Lines > Distance",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Unit is inch, millimetre or centimetre according to User Settings.",
+        "A value entered in inches is shown converted to the metric unit and the other way round."
+      ],
+      "sources": [
+        115000525247,
+        115000560528,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.material",
+      "area": "topstitch",
+      "name": "Topstitch material",
+      "name_es": "Material del pespunte",
+      "ref": "Material",
+      "kind": "property",
+      "summary": "Appearance of the thread: texture, colour and material type, set for each stitch of the style.",
+      "summary_es": "Aspecto del hilo: textura, color y tipo de material, definidos para cada puntada del estilo.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Material",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Type",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "With several stitches in a style, each has its own material unless Use Same Material is on."
+      ],
+      "sources": [
+        115002752908,
+        360000350228
+      ]
+    },
+    {
+      "key": "topstitch.style.number-of-lines",
+      "area": "topstitch",
+      "name": "Number of parallel stitch lines",
+      "name_es": "Número de líneas paralelas de pespunte",
+      "ref": "Number of Lines",
+      "kind": "property",
+      "summary": "Sets how many parallel rows of stitching one style lays down, as in double-needle topstitching.",
+      "summary_es": "Establece cuántas filas paralelas de costura coloca un estilo, como en el pespunte a doble aguja.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Number of Lines",
+      "params": [
+        {
+          "name": "Number of Lines",
+          "type": "int"
+        }
+      ],
+      "sources": [
+        115000560528,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.offset",
+      "area": "topstitch",
+      "name": "Topstitch offset from its line",
+      "name_es": "Distancia del pespunte a su línea",
+      "ref": "Offset",
+      "kind": "property",
+      "summary": "Sets how far the stitching runs from the outline or internal line it was created on.",
+      "summary_es": "Establece a qué distancia corre la costura respecto al contorno o la línea interna sobre la que se creó.",
+      "where": "Object Browser > Topstitch > Topstitch Property Editor > Offset",
+      "params": [
+        {
+          "name": "Offset",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Shown in inches, with millimetres or centimetres selectable in User Settings.",
+        "A value typed in one unit is converted and shown in the other automatically."
+      ],
+      "sources": [
+        115000524267,
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.open",
+      "area": "topstitch",
+      "name": "Load topstitch style from file",
+      "name_es": "Cargar estilo de pespunte desde archivo",
+      "ref": "Open",
+      "kind": "action",
+      "summary": "Loads a saved topstitch file into the selected style, replacing all its properties with those of the file.",
+      "summary_es": "Carga un archivo de pespunte guardado en el estilo seleccionado y sustituye todas sus propiedades por las del archivo.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Open",
+      "behaviour": [
+        "A file browser asks for the topstitch file.",
+        "Dropping an .sst file on the style list is an alternative way to bring it in."
+      ],
+      "sources": [
+        115004681168,
+        115012914327
+      ]
+    },
+    {
+      "key": "topstitch.style.polygon-optimization",
+      "area": "topstitch",
+      "name": "Polygon reduction for 3D topstitches",
+      "name_es": "Reducción de polígonos del pespunte 3D",
+      "ref": "Polygon Optimization",
+      "kind": "property",
+      "summary": "For styles of type OBJ, reduces the polygon count of the stitch geometry according to the value entered, to keep the scene fast.",
+      "summary_es": "En los estilos de tipo OBJ, reduce el número de polígonos de la geometría de la puntada según el valor introducido, para que la escena siga siendo fluida.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Configuration > Polygon Optimization",
+      "params": [
+        {
+          "name": "Polygon Optimization",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Has an effect only when Type is OBJ."
+      ],
+      "sources": [
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.preset",
+      "area": "topstitch",
+      "name": "Stitch preset",
+      "name_es": "Preajuste de puntada",
+      "ref": "Preset",
+      "kind": "property",
+      "summary": "Picks one of the ready-made stitch looks, or Custom to enter every value by hand.",
+      "summary_es": "Elige uno de los aspectos de puntada ya preparados, o Custom para introducir cada valor a mano.",
+      "where": "Property Editor > Stitch > Preset",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "enum",
+          "range": "Custom | Bartack | Buttonhole | Single | Single_Offset_0 | Overlock | Pickstitch | Zigzag"
+        }
+      ],
+      "behaviour": [
+        "Each preset has an OBJ and a Texture appearance.",
+        "Changing any individual setting after choosing a preset switches the Preset field to Custom.",
+        "Presets fall into two classes: without a Stitch Width property (Default single needle, Default Offset 0, Pick Stitch) and with it (Overlock, Zigzag, Buttonhole, Bar Tack).",
+        "A custom stitch image that needs an adjustable width must be based on a preset from the second class, for example Overlock or Zigzag."
+      ],
+      "sources": [
+        115000530828,
+        115004681168
+      ]
+    },
+    {
+      "key": "topstitch.style.reset",
+      "area": "topstitch",
+      "name": "Reset topstitch style",
+      "name_es": "Restablecer estilo de pespunte",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Returns all properties of a topstitch style to their default values.",
+      "summary_es": "Devuelve todas las propiedades de un estilo de pespunte a sus valores predeterminados.",
+      "where": "Object Browser > Topstitch Tab > right-click a style > Reset",
+      "since": "2.5.0",
+      "sources": [
+        115012816487
+      ]
+    },
+    {
+      "key": "topstitch.style.save",
+      "area": "topstitch",
+      "name": "Save topstitch style to file",
+      "name_es": "Guardar estilo de pespunte en archivo",
+      "ref": "Save",
+      "kind": "action",
+      "summary": "Writes the selected style with all its properties to a file so it can be reused in other garments and projects.",
+      "summary_es": "Guarda el estilo seleccionado con todas sus propiedades en un archivo para poder reutilizarlo en otras prendas y proyectos.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Save",
+      "behaviour": [
+        "The Save button is at the top right of the Property Editor.",
+        "The user chooses name and folder; the result is an .sst file."
+      ],
+      "sources": [
+        115004681168,
+        115012914327
+      ]
+    },
+    {
+      "key": "topstitch.style.shape",
+      "area": "topstitch",
+      "name": "Stitch shape",
+      "name_es": "Forma de la puntada",
+      "ref": "Specification > Shape",
+      "kind": "property",
+      "summary": "Chooses the stitch geometry of the style.",
+      "summary_es": "Elige la geometría de puntada del estilo.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Specification > Shape",
+      "params": [
+        {
+          "name": "Shape",
+          "type": "choice-list"
+        },
+        {
+          "name": "Add OBJ Topstitch",
+          "type": "file",
+          "note": "Button beside Shape that imports a custom 3D model to use as the stitch."
+        }
+      ],
+      "sources": [
+        115002752908
+      ]
+    },
+    {
+      "key": "topstitch.style.space",
+      "area": "topstitch",
+      "name": "Gap between stitches",
+      "name_es": "Separación entre puntadas",
+      "ref": "Space",
+      "kind": "property",
+      "summary": "Sets the gap left between one stitch and the next.",
+      "summary_es": "Establece el hueco que queda entre una puntada y la siguiente.",
+      "where": "Object Browser > Topstitch > Topstitch Property Editor > Space",
+      "params": [
+        {
+          "name": "Space",
+          "type": "length"
+        }
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115002752908,
+        360001761448
+      ]
+    },
+    {
+      "key": "topstitch.style.stitch-count",
+      "area": "topstitch",
+      "name": "Stitch layers in one style",
+      "name_es": "Capas de puntada en un estilo",
+      "ref": "Stitch Count",
+      "kind": "property",
+      "summary": "Lets one style hold up to five different stitches laid together, for effects such as an overlock in several colours.",
+      "summary_es": "Permite que un estilo reúna hasta cinco puntadas diferentes superpuestas, para efectos como un overlock en varios colores.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Stitch Count",
+      "params": [
+        {
+          "name": "Stitch Count",
+          "type": "int",
+          "range": "up to 5",
+          "note": "Chosen from a drop-down."
+        }
+      ],
+      "behaviour": [
+        "Raising the count adds stitches with the same properties as the existing one.",
+        "Each stitch has its own specification and material settings unless the Use Same options are on."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115002752908,
+        360000350228
+      ]
+    },
+    {
+      "key": "topstitch.style.stitch-width",
+      "area": "topstitch",
+      "name": "Stitch width",
+      "name_es": "Ancho de la puntada",
+      "ref": "Stitch Width",
+      "kind": "property",
+      "summary": "Sets the width across the stitch for stitch kinds that have one, such as zigzag or overlock.",
+      "summary_es": "Establece la anchura de la puntada en los tipos de puntada que la tienen, como el zigzag o el overlock.",
+      "where": "Property Editor > Material > Preset > Stitch Width",
+      "params": [
+        {
+          "name": "Stitch Width",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Present only for Overlock, Zigzag, Buttonhole and Bar Tack.",
+        "A freshly loaded custom image appears at its real size of about 2 cm, larger than the presets, and is brought down with this value (the example given is 5 mm)."
+      ],
+      "sources": [
+        115004681168
+      ]
+    },
+    {
+      "key": "topstitch.style.texture",
+      "area": "topstitch",
+      "name": "Topstitch texture image",
+      "name_es": "Imagen de textura del pespunte",
+      "ref": "Texture > Search",
+      "kind": "property",
+      "summary": "Loads an image to be used as the picture of the stitch.",
+      "summary_es": "Carga una imagen para usarla como imagen de la puntada.",
+      "where": "Topstitch Property Editor > Texture > Search",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file",
+          "note": "Chosen through an Open File window, via the image icon or the Search button."
+        }
+      ],
+      "behaviour": [
+        "Only available when the style's Type is Texture.",
+        "Unlike fabrics, a texture cannot be dragged and dropped onto a topstitch.",
+        "For a custom set, the file picked is the one with the bare name (for example zigzag.png); the other four are found automatically."
+      ],
+      "sources": [
+        115000498687,
+        115004681168
+      ]
+    },
+    {
+      "key": "topstitch.style.thread-thickness",
+      "area": "topstitch",
+      "name": "Thread thickness",
+      "name_es": "Grosor del hilo",
+      "ref": "Thread Thickness",
+      "kind": "property",
+      "summary": "Sets the thickness of the sewing thread, as a length or in a thread-count unit of the trade.",
+      "summary_es": "Establece el grosor del hilo de coser, como longitud o en una unidad de numeración de hilo propia del sector.",
+      "where": "Object Browser > Topstitch > Topstitch Property Editor > Thread Thickness",
+      "params": [
+        {
+          "name": "Thread Thickness",
+          "type": "length"
+        },
+        {
+          "name": "Unit",
+          "type": "enum",
+          "range": "inch | mm | cm | Tex | Ticket (Tkt) | Metric (Nm) | Denier (Den)"
+        },
+        {
+          "name": "Stitch distance (Pickstitch only)",
+          "type": "length",
+          "note": "Child field that appears when Preset is Pickstitch; sets the gap between stitches."
+        }
+      ],
+      "behaviour": [
+        "The industry units Tex, Tkt, Nm and Den were added in 4.0.0.",
+        "For texture stitches the value selects which of the five thickness images is displayed.",
+        "A custom texture stitch that lacks any of its five images does not change appearance when the thickness is edited.",
+        "The unit shown by default comes from the preference Default Topstitch Thread Thickness Unit."
+      ],
+      "since": "4.0.0 (industry units)",
+      "sources": [
+        115000560328,
+        115002752908,
+        115004681008,
+        115013590827
+      ]
+    },
+    {
+      "key": "topstitch.style.type",
+      "area": "topstitch",
+      "name": "Topstitch representation type",
+      "name_es": "Tipo de representación del pespunte",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Chooses whether the stitches are drawn as a flat image on the fabric or built from real 3D geometry.",
+      "summary_es": "Elige si las puntadas se dibujan como una imagen plana sobre el tejido o se construyen con geometría 3D real.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor > Type",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Texture | OBJ"
+        }
+      ],
+      "behaviour": [
+        "A texture image can be assigned only when Type is Texture.",
+        "OBJ topstitches are hidden during simulation.",
+        "Each preset exists in both an OBJ and a Texture version."
+      ],
+      "sources": [
+        115000498687,
+        115002752908,
+        115004681168
+      ]
+    },
+    {
+      "key": "topstitch.style.use-same-material",
+      "area": "topstitch",
+      "name": "Share material across stitches",
+      "name_es": "Compartir material entre puntadas",
+      "ref": "Use Same Material",
+      "kind": "property",
+      "summary": "When on, the material settings (Texture, Color, Type and the rest) are edited once for all stitches of a multi-stitch style.",
+      "summary_es": "Cuando está activado, los ajustes de material (Texture, Color, Type y el resto) se editan una sola vez para todas las puntadas de un estilo con varias puntadas.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Use Same Material",
+          "type": "bool"
+        }
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115002752908,
+        360000350228
+      ]
+    },
+    {
+      "key": "topstitch.style.use-same-specification",
+      "area": "topstitch",
+      "name": "Share specification across stitches",
+      "name_es": "Compartir especificación entre puntadas",
+      "ref": "Use Same Specification",
+      "kind": "property",
+      "summary": "When on, the specification settings (Shape, Length, Space and the rest) are edited once for all stitches of a multi-stitch style.",
+      "summary_es": "Cuando está activado, los ajustes de especificación (Shape, Length, Space y el resto) se editan una sola vez para todas las puntadas de un estilo con varias puntadas.",
+      "where": "Object Browser > Topstitch Tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Use Same Specification",
+          "type": "bool"
+        }
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115002752908,
+        360000350228
+      ]
+    }
+  ]
+}

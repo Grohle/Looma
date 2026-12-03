@@ -1,0 +1,551 @@
+{
+  "file": "ai",
+  "entries": [
+    {
+      "key": "ai.activation",
+      "area": "ai",
+      "name": "Enabling AI features for an account",
+      "name_es": "Activación de las funciones de IA en la cuenta",
+      "ref": "AI Studio Plug-in settings (CLO Admin)",
+      "kind": "setting",
+      "summary": "From 2025.1 the AI features stay disabled until they are switched on per account on the vendor's web admin page.",
+      "summary_es": "A partir de 2025.1, las funciones de IA permanecen desactivadas hasta que se activen por cuenta en la página de administración web del proveedor.",
+      "where": "CLO web ▶ account page ▶ AI Studio Plug-in settings; or 'Go to CLO Admin' in the hint shown when hovering a disabled AI feature",
+      "params": [
+        {
+          "name": "Feature switch",
+          "type": "bool",
+          "note": "One On/Off switch per AI feature; saved immediately."
+        }
+      ],
+      "behaviour": [
+        "The first time, the AI Terms of Use must be accepted (tick the box and click Continue); this is asked once.",
+        "The choice takes effect after restarting the application and signing in.",
+        "Features can be switched off again at any time.",
+        "Hovering a disabled AI feature in the application shows a guide window with a link to the admin page."
+      ],
+      "since": "2025.1",
+      "sources": [
+        49988591822873
+      ]
+    },
+    {
+      "key": "ai.graphic-generator",
+      "area": "ai",
+      "name": "AI graphic generator",
+      "name_es": "Generador de gráficos con IA",
+      "ref": "AI Graphic Generator",
+      "kind": "panel",
+      "summary": "Generates artwork for garment graphics from keywords, including embroidery-style images from a prompt or from an uploaded image.",
+      "summary_es": "Genera ilustraciones para los gráficos de la prenda a partir de palabras clave, incluidas imágenes estilo bordado desde un prompt o desde una imagen subida.",
+      "where": "Graphic tab ▶ AI Graphic Generator button (top); Graphic Properties ▶ Materials ▶ right of Basic Parameters",
+      "params": [
+        {
+          "name": "Content Type",
+          "type": "choice-list",
+          "note": "Kind of content; includes embroidery and Pop Art."
+        },
+        {
+          "name": "Transparent Background",
+          "type": "bool",
+          "note": "Not available for the Pop Art type."
+        },
+        {
+          "name": "Text Prompt",
+          "type": "text"
+        },
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "Embroidery can be made from an uploaded image."
+        }
+      ],
+      "behaviour": [
+        "Set the options, type the prompt and click Generate.",
+        "Beta service that may be suspended; can be slow under load.",
+        "The embroidery content type is marked as new, without a version number."
+      ],
+      "sources": [
+        26546607526425,
+        49988591822873
+      ]
+    },
+    {
+      "key": "ai.graphic-generator.apply",
+      "area": "ai",
+      "name": "Apply generated graphic",
+      "name_es": "Aplicar el gráfico generado",
+      "ref": "Apply",
+      "kind": "action",
+      "summary": "Uses the generated image as the image of the graphic, so it can be seen on the 3D garment.",
+      "summary_es": "Usa la imagen generada como imagen del gráfico, para que se vea en la prenda 3D.",
+      "where": "AI Graphic Generator ▶ Apply",
+      "behaviour": [
+        "Available once generation has finished.",
+        "Only visible on the garment if the graphic is placed on it."
+      ],
+      "sources": [
+        26546607526425
+      ]
+    },
+    {
+      "key": "ai.history",
+      "area": "ai",
+      "name": "Session history of generations",
+      "name_es": "Historial de generaciones de la sesión",
+      "ref": "History",
+      "kind": "panel",
+      "summary": "List of the images generated in the session together with their prompts; any of them can be selected again.",
+      "summary_es": "Lista de las imágenes generadas en la sesión junto con sus prompts; se puede volver a seleccionar cualquiera de ellas.",
+      "where": "AI Render, AI Graphic Generator and AI Texture Generator ▶ History",
+      "behaviour": [
+        "Filled automatically after each generation.",
+        "In AI Render an image picked from history can be saved as a file.",
+        "Emptied when the application is closed."
+      ],
+      "sources": [
+        24181031004313,
+        26546607526425,
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.image-generator",
+      "area": "ai",
+      "name": "AI image generator",
+      "name_es": "Generador de imágenes con IA",
+      "ref": "AI Image Generator",
+      "kind": "panel",
+      "summary": "Tool that creates garment-related pictures from text, edits an uploaded picture, and produces virtual try-on and flat-lay images.",
+      "summary_es": "Herramienta que crea imágenes relacionadas con prendas a partir de texto, edita una imagen subida y produce pruebas virtuales e imágenes flat-lay.",
+      "where": "AI Studio ▶ AI Image Generator",
+      "behaviour": [
+        "Hovering a result offers downloading it or reusing it as the input image of a further edit."
+      ],
+      "sources": [
+        49988591822873,
+        51513456442777
+      ]
+    },
+    {
+      "key": "ai.image-generator.flat-lay",
+      "area": "ai",
+      "name": "Flat-lay image from a photo",
+      "name_es": "Imagen de prenda en plano a partir de una foto",
+      "ref": "Flat Lay",
+      "kind": "action",
+      "summary": "Turns a photo of a model wearing a garment into a flat-lay picture of the garment alone.",
+      "summary_es": "Convierte una foto de un modelo llevando una prenda en una imagen flat-lay de la prenda sola.",
+      "where": "AI Studio ▶ AI Image Generator ▶ Flat Lay",
+      "params": [
+        {
+          "name": "Model photo",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        51513456442777
+      ]
+    },
+    {
+      "key": "ai.image-generator.generate",
+      "area": "ai",
+      "name": "Generate or edit an image",
+      "name_es": "Generar o editar una imagen",
+      "ref": "Generate and Edit",
+      "kind": "action",
+      "summary": "Creates an image in the style described by a prompt, or alters an uploaded image according to a prompt.",
+      "summary_es": "Crea una imagen en el estilo descrito por un prompt, o modifica una imagen subida según un prompt.",
+      "where": "AI Studio ▶ AI Image Generator ▶ Generate and Edit",
+      "params": [
+        {
+          "name": "Prompt",
+          "type": "text"
+        },
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "Optional picture to customise."
+        }
+      ],
+      "sources": [
+        51513456442777
+      ]
+    },
+    {
+      "key": "ai.image-generator.try-on",
+      "area": "ai",
+      "name": "Virtual try-on image",
+      "name_es": "Imagen de prueba virtual",
+      "ref": "Try On",
+      "kind": "action",
+      "summary": "Combines a garment picture and a model picture into a realistic image of the model wearing the garment.",
+      "summary_es": "Combina una imagen de prenda y una imagen de modelo en una imagen realista del modelo llevando la prenda.",
+      "where": "AI Studio ▶ AI Image Generator ▶ Try On",
+      "params": [
+        {
+          "name": "Garment image",
+          "type": "file"
+        },
+        {
+          "name": "Model image",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        51513456442777
+      ]
+    },
+    {
+      "key": "ai.maintain-prompt",
+      "area": "ai",
+      "name": "Keep result while editing the prompt",
+      "name_es": "Mantener el resultado al editar el prompt",
+      "ref": "Maintain Prompt",
+      "kind": "mode",
+      "summary": "Pin button that, when on, makes a new generation stay as close as possible to the previous result while the prompt is changed.",
+      "summary_es": "Botón de chincheta que, cuando está activado, hace que una nueva generación se mantenga lo más cerca posible del resultado anterior mientras se cambia el prompt.",
+      "where": "AI Render, AI Graphic Generator and AI Texture Generator ▶ next to the prompt",
+      "behaviour": [
+        "Without it, even an identical prompt yields a new image each time.",
+        "The result can still differ depending on what was added to or changed in the prompt.",
+        "The texture generator article also calls it Maintain Result."
+      ],
+      "sources": [
+        24181031004313,
+        26546607526425,
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.prompt-syntax",
+      "area": "ai",
+      "name": "Prompt writing and word emphasis",
+      "name_es": "Redacción de prompts y énfasis de palabras",
+      "ref": "Text Prompt (Writing Tips)",
+      "kind": "concept",
+      "summary": "Rules shared by the text prompts of the AI tools: comma-style word lists work better than long sentences, and parentheses raise the weight of a word.",
+      "summary_es": "Reglas comunes a los prompts de texto de las herramientas de IA: las listas de palabras separadas por comas funcionan mejor que las frases largas, y los paréntesis aumentan el peso de una palabra.",
+      "where": "",
+      "behaviour": [
+        "(word) weighs 1.1 times; ((word)) weighs 1.21 times.",
+        "The texture generator accepts prompts in English only.",
+        "The same prompt gives a different image on every run unless Maintain Prompt is used."
+      ],
+      "sources": [
+        24181031004313,
+        26546607526425,
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.random-prompt",
+      "area": "ai",
+      "name": "Random sample prompt",
+      "name_es": "Prompt de ejemplo aleatorio",
+      "ref": "Random",
+      "kind": "action",
+      "summary": "Dice button that fills in a sample prompt chosen at random.",
+      "summary_es": "Botón de dado que rellena con un prompt de ejemplo elegido al azar.",
+      "where": "AI Render, AI Graphic Generator and AI Texture Generator ▶ next to the prompt",
+      "sources": [
+        24181031004313,
+        26546607526425,
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render",
+      "area": "ai",
+      "name": "AI render compositing",
+      "name_es": "Composición de render con IA",
+      "ref": "AI Render (AI Avatar Studio)",
+      "kind": "panel",
+      "summary": "Composites a generated or uploaded face, and a generated or uploaded background, onto a rendered image while keeping the garment as rendered.",
+      "summary_es": "Compone una cara generada o subida, y un fondo generado o subido, sobre una imagen renderizada, manteniendo la prenda tal como se ha renderizado.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta); AI Studio ▶ AI Render",
+      "behaviour": [
+        "Has a Face tab and a Background tab.",
+        "Offered as a beta service that may be suspended.",
+        "Results may take a while when many people use the service at once.",
+        "Opening it right after a Final Render in the render window loads that render as the Target Image, which gives a more accurate composite.",
+        "After compositing on one tab, switching to the other tab loads the result as its Target Image, so face and background changes can be chained."
+      ],
+      "sources": [
+        33832336587545,
+        49988591822873
+      ]
+    },
+    {
+      "key": "ai.render.background-image",
+      "area": "ai",
+      "name": "Upload a background image",
+      "name_es": "Subir una imagen de fondo",
+      "ref": "Background ▶ Image ▶ Upload",
+      "kind": "action",
+      "summary": "Uses a picture supplied by the user as the background to composite.",
+      "summary_es": "Usa una imagen facilitada por el usuario como fondo que componer.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Background tab ▶ Image ▶ Upload",
+      "params": [
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "1024 pixels or more."
+        }
+      ],
+      "behaviour": [
+        "It should suit the tone and mood of the picture and not be busy or cluttered."
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render.background-prompt",
+      "area": "ai",
+      "name": "Generate a background from text",
+      "name_es": "Generar un fondo a partir de texto",
+      "ref": "Background ▶ Text Prompt",
+      "kind": "action",
+      "summary": "Creates the background to composite from a text prompt, with keyword suggestions while typing.",
+      "summary_es": "Crea el fondo que componer a partir de un prompt de texto, con sugerencias de palabras clave mientras se escribe.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Background tab",
+      "params": [
+        {
+          "name": "Prompt",
+          "type": "text"
+        },
+        {
+          "name": "Keyword Suggestions",
+          "type": "choice-list",
+          "note": "Suggested keywords appear as the user types."
+        }
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render.face-image",
+      "area": "ai",
+      "name": "Upload a face photo",
+      "name_es": "Subir una foto de rostro",
+      "ref": "Face ▶ Image ▶ Upload",
+      "kind": "action",
+      "summary": "Uses a portrait photo supplied by the user as the face to composite.",
+      "summary_es": "Usa una foto de retrato facilitada por el usuario como cara que componer.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Face tab ▶ Image ▶ Upload",
+      "params": [
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "1080 pixels or more."
+        }
+      ],
+      "behaviour": [
+        "Should be a frontal close-up with nothing hidden by hair or shadow.",
+        "Neutral expression, no accessories over the face, teeth not visible.",
+        "Even lighting, no strong light, no mirrors in the background."
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render.face-prompt",
+      "area": "ai",
+      "name": "Generate a face from text",
+      "name_es": "Generar un rostro a partir de texto",
+      "ref": "Face ▶ Text Prompt",
+      "kind": "action",
+      "summary": "Creates the face to composite from selectors for gender, age and ethnicity plus a free prompt.",
+      "summary_es": "Crea la cara que componer a partir de selectores de género, edad y etnia más un prompt libre.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Face tab",
+      "params": [
+        {
+          "name": "Gender",
+          "type": "choice-list"
+        },
+        {
+          "name": "Age",
+          "type": "choice-list"
+        },
+        {
+          "name": "Ethnicity",
+          "type": "choice-list"
+        },
+        {
+          "name": "Prompt",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Word lists and parenthesis weighting apply."
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render.generate",
+      "area": "ai",
+      "name": "Run the composite",
+      "name_es": "Ejecutar la composición",
+      "ref": "Generate",
+      "kind": "action",
+      "summary": "Composites the chosen face or background into the target image and shows the result.",
+      "summary_es": "Compone la cara o el fondo elegidos en la imagen de destino y muestra el resultado.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Generate",
+      "behaviour": [
+        "On the Face tab the original garments are preserved.",
+        "On the Background tab the background is merged into the target image."
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render.refine",
+      "area": "ai",
+      "name": "Refine hair, hands or garment detail",
+      "name_es": "Refinar pelo, manos o detalle de la prenda",
+      "ref": "Hair / Hands / Garment Details",
+      "kind": "action",
+      "summary": "Three buttons beside the output image that rework the hair, the hands or the garment details to make the composite look more natural.",
+      "summary_es": "Tres botones junto a la imagen de salida que retocan el pelo, las manos o los detalles de la prenda para que el montaje parezca más natural.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Face tab ▶ right side of the Output Image",
+      "params": [
+        {
+          "name": "Target",
+          "type": "enum",
+          "range": "Hair | Hands | Garment Details"
+        }
+      ],
+      "behaviour": [
+        "Refining garment details can slightly distort prints or patterns on the garment."
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.render.target-image",
+      "area": "ai",
+      "name": "Target image to composite onto",
+      "name_es": "Imagen de destino de la composición",
+      "ref": "Target Image",
+      "kind": "property",
+      "summary": "The rendered picture that receives the new face or background.",
+      "summary_es": "La imagen renderizada que recibe la nueva cara o el nuevo fondo.",
+      "where": "Main Menu ▶ Render ▶ AI Studio (Beta) ▶ Face / Background tab ▶ Target Image ▶ Upload",
+      "params": [
+        {
+          "name": "Target Image",
+          "type": "file",
+          "note": "2160 to 4320 pixels recommended."
+        }
+      ],
+      "behaviour": [
+        "Recommended: high resolution, sharp focus, clear contrast between subject and background, even lighting, a suitable size.",
+        "Filled in automatically from the last Final Render or from the result of the other tab."
+      ],
+      "sources": [
+        33832336587545
+      ]
+    },
+    {
+      "key": "ai.studio",
+      "area": "ai",
+      "name": "AI studio hub",
+      "name_es": "Centro de funciones de IA",
+      "ref": "AI Studio",
+      "kind": "panel",
+      "summary": "Single entry point that gathers the generative features: texture generator, graphic generator, AI render and image generator.",
+      "summary_es": "Punto de entrada único que reúne las funciones generativas: generador de texturas, generador de gráficos, AI render y generador de imágenes.",
+      "where": "AI Studio button, top right corner of the application",
+      "params": [
+        {
+          "name": "Feature",
+          "type": "choice-list",
+          "range": "AI Texture Generator | AI Graphic Generator | AI Render | AI Image Generator"
+        }
+      ],
+      "behaviour": [
+        "AI features of version 2025.0 and older were announced as discontinued from early September 2025; continued use needs the latest version.",
+        "Generation can take a while when many people use the service at the same time."
+      ],
+      "since": "2025.1",
+      "sources": [
+        49988591822873
+      ]
+    },
+    {
+      "key": "ai.texture-generator",
+      "area": "ai",
+      "name": "AI texture generator",
+      "name_es": "Generador de texturas con IA",
+      "ref": "AI Texture Generator",
+      "kind": "panel",
+      "summary": "Generates repeating fabric texture images from keywords and a few style selectors.",
+      "summary_es": "Genera imágenes de textura de tejido repetible a partir de palabras clave y unos pocos selectores de estilo.",
+      "where": "Object Browser ▶ Fabric tab ▶ Fabric Property ▶ Materials ▶ AI Texture Generator button, right of Basic Parameters",
+      "params": [
+        {
+          "name": "Fabric Type",
+          "type": "choice-list",
+          "note": "The motif is generated on the surface of the chosen fabric type."
+        },
+        {
+          "name": "Content Type",
+          "type": "choice-list"
+        },
+        {
+          "name": "Style",
+          "type": "choice-list",
+          "note": "Style of the texture image."
+        },
+        {
+          "name": "Pattern",
+          "type": "choice-list",
+          "note": "Type of repeat."
+        },
+        {
+          "name": "Pattern Size",
+          "type": "number",
+          "note": "Scales the motif only; the texture size stays the same."
+        },
+        {
+          "name": "Text Prompt",
+          "type": "text",
+          "note": "English only at present."
+        }
+      ],
+      "behaviour": [
+        "Set the options, type the prompt and click Generate.",
+        "Can be slow when many people use the service."
+      ],
+      "sources": [
+        24181031004313,
+        49988591822873
+      ]
+    },
+    {
+      "key": "ai.texture-generator.apply",
+      "area": "ai",
+      "name": "Apply generated texture",
+      "name_es": "Aplicar la textura generada",
+      "ref": "Apply",
+      "kind": "action",
+      "summary": "Uses the generated image as the texture of the fabric, so it can be seen on the 3D garment.",
+      "summary_es": "Usa la imagen generada como textura del tejido, para que se vea en la prenda 3D.",
+      "where": "AI Texture Generator ▶ Apply",
+      "behaviour": [
+        "Available once generation has finished.",
+        "Only visible on the garment if the fabric is assigned to it."
+      ],
+      "sources": [
+        24181031004313
+      ]
+    }
+  ]
+}

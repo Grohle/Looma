@@ -1,0 +1,295 @@
+/* Nesting: its panel takes the left one's place, and the fabric the fitting room's side of the table. */
+
+.app:not([data-layout='nest']) .panel-nest,
+.app[data-layout='nest'] .panel-left:not(.panel-nest),
+.app[data-layout='nest'] .view-room,
+.app:not([data-layout='nest']) .view-nest {
+  display: none;
+}
+
+.view-nest {
+  order: -1;
+  background: var(--viewport-bg);
+  color: var(--ink-0);
+}
+
+.app[data-layout='nest'] .view-splitter {
+  order: 0;
+}
+
+.app[data-layout='nest'] .view-table {
+  order: 1;
+}
+
+.nest-bar {
+  bottom: var(--s2);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+.nest-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.nest-body > * {
+  flex: none;
+}
+
+.nest-result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s1);
+  padding: var(--s2) var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+.nest-tile {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s1) var(--s2);
+  background: var(--soft);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+}
+
+.nest-tile strong {
+  font-size: 16px;
+  color: var(--ink-0);
+}
+
+.nest-tile span {
+  font-size: var(--fs-aux);
+  color: var(--ink-2);
+}
+
+.nest-result .nest-meter,
+.nest-result .warn {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.nest-meter {
+  height: 4px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.nest-meter span {
+  display: block;
+  height: 100%;
+  background: var(--ink-0);
+  transition: width 0.2s;
+}
+
+.nest-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: 0 var(--pad) var(--s2);
+}
+
+.nest-size {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-label);
+  color: var(--ink-1);
+}
+
+.nest-size .num {
+  width: 64px;
+}
+
+.nest-filter {
+  margin: 0 var(--pad) var(--s2);
+}
+
+.nest-filter button {
+  flex: 1;
+}
+
+.nest-none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  margin: 0;
+  padding: var(--s4) var(--pad);
+  color: var(--ink-2);
+}
+
+.nest-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: auto;
+  padding: var(--s1) var(--s2);
+  cursor: grab;
+}
+
+.nest-row.is-done {
+  cursor: pointer;
+}
+
+.nest-row.is-done .icon-btn {
+  visibility: hidden;
+}
+
+.nest-row.is-done .nest-thumb {
+  opacity: 0.45;
+}
+
+.nest-thumb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: var(--soft);
+  stroke: var(--ink-1);
+  stroke-width: 1px;
+}
+
+.nest-name {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nest-dims .swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+.nest-dims {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--fs-aux);
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nest-count {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: 40px;
+  text-align: right;
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.nest-body .tabs {
+  flex-wrap: nowrap;
+  margin-top: var(--s1);
+}
+
+.nest-body .tab {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nest-body .tabs + .nest-amounts,
+.nest-body .tabs + .nest-filter {
+  margin-top: var(--s2);
+}
+
+.nest-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.nest-card.selected {
+  background: var(--soft);
+}
+
+.nest-card.is-off .nest-thumb,
+.nest-card.is-off .nest-size-pair {
+  opacity: 0.45;
+}
+
+.nest-card .nest-name {
+  gap: var(--s1);
+}
+
+.nest-card input[type='checkbox'] {
+  accent-color: var(--ink-0);
+}
+
+.nest-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.nest-card-head > .row-name,
+.nest-card-head > .text-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nest-size-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s1);
+}
+
+.nest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: 0 var(--pad) var(--s2);
+}
+
+.nest-card + .nest-actions {
+  padding-top: var(--s2);
+}
+
+.nest-heading {
+  margin: 0;
+  padding: var(--s3) var(--pad) var(--s1);
+}
+
+.nest-more {
+  display: grid;
+  gap: var(--s2);
+}
+
+.nest-more[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.nest-more > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  margin-bottom: var(--s2);
+  cursor: pointer;
+}
+
+.seg-pictures button {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Too narrow for the table beside it. */
+@media (max-width: 1099px) {
+  .app[data-layout='nest'] .views {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app[data-layout='nest'] .view-splitter,
+  .app[data-layout='nest'] .view-table {
+    display: none;
+  }
+}

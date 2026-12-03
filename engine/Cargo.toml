@@ -1,0 +1,32 @@
+# Looma engine workspace.
+#
+# Rule: ZERO external dependencies. Only `std` / `core` / `alloc`.
+# `Cargo.lock` must list the workspace crates and nothing else (CI checks it).
+
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "PolyForm-Noncommercial-1.0.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# The solver and the mesher are tested on whole garments: a little optimisation makes
+# `cargo test` many times faster. Debug assertions and overflow checks stay on.
+[profile.test]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1

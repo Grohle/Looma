@@ -1,0 +1,282 @@
+{
+  "file": "fit",
+  "entries": [
+    {
+      "key": "fit.faq-fitting-workflow",
+      "area": "fit",
+      "name": "How garments are fitted",
+      "name_es": "Cómo se prueba el ajuste de las prendas",
+      "ref": "How do you fit 3D Garments in CLO?",
+      "kind": "concept",
+      "summary": "Outline of the fit-checking workflow: build and drape the garment, align it on the avatar, then inspect it with fit display styles and garment measurements.",
+      "summary_es": "Resumen del flujo de trabajo para comprobar el ajuste: crear y drapear la prenda, alinearla sobre el avatar y, después, revisarla con los estilos de visualización de ajuste y las medidas de la prenda.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Patterns are drafted in the application or imported from other 2D CAD software, then sewn and draped on an avatar.",
+        "For accuracy, Attach to Avatar Tape is used to align the garment's shoulder seams with the avatar's shoulder line.",
+        "Texture rendering styles for inspection: Transparent Surface, Fit Map, Stress Map, Strain Map.",
+        "The various Garment Measure types complete the examination."
+      ],
+      "sources": [
+        115013660447
+      ]
+    },
+    {
+      "key": "fit.faq-stress-map-direction",
+      "area": "fit",
+      "name": "What the stress map measures",
+      "name_es": "Qué mide el mapa de tensión",
+      "ref": "Stress Map (effect of Avatar on Pattern)",
+      "kind": "concept",
+      "summary": "The stress map shows the effect the avatar has on the pattern, not the pressure the pattern puts on the avatar.",
+      "summary_es": "El mapa de tensiones muestra el efecto que el avatar ejerce sobre el patrón, no la presión que el patrón ejerce sobre el avatar.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Reason given: avatar technology has limits (muscle and skin deformation are not modelled), so computing the effect of the pattern on the avatar would be difficult and inaccurate."
+      ],
+      "sources": [
+        115014548328
+      ]
+    },
+    {
+      "key": "fit.fit-map",
+      "area": "fit",
+      "name": "Fit map (tightness colours)",
+      "name_es": "Mapa de ajuste (colores de tensión)",
+      "ref": "Fit Map",
+      "kind": "mode",
+      "summary": "Colours the 3D garment by how tight it is on the body, separating areas that are merely tight from areas so tight the garment could not be worn.",
+      "summary_es": "Colorea la prenda 3D según lo ajustada que esté al cuerpo, distinguiendo las zonas que solo están ajustadas de las que están tan ajustadas que la prenda no se podría poner.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover) ▶ Fit Map icon",
+      "behaviour": [
+        "The garment is drawn in three colours: white, yellow and red.",
+        "Red marks Can't Wear areas: places where the garment is too tight to be worn in real life.",
+        "Yellow marks Tight areas.",
+        "White is the third colour; the manual does not define it, which leaves it for areas that are neither Tight nor Can't Wear.",
+        "A legend shows a Can't Wear box and a Tight box; to the right of each one the share of the garment in that state is given as a percentage.",
+        "It sits in the same flyout as the garment rendering styles.",
+        "The manual gives no numeric thresholds for the two categories."
+      ],
+      "sources": [
+        115012380428,
+        115012380508
+      ]
+    },
+    {
+      "key": "fit.fit-maps",
+      "area": "fit",
+      "name": "Garment fit map display",
+      "name_es": "Visualización de mapas de ajuste de la prenda",
+      "ref": "Garment Fit Maps",
+      "kind": "mode",
+      "summary": "Four switchable map overlays on the 3D garment used to judge how it fits.",
+      "summary_es": "Cuatro capas de mapa intercambiables sobre la prenda 3D que sirven para valorar el ajuste.",
+      "where": "3D Window ▶ fourth icon (hover)",
+      "behaviour": [
+        "Hovering over the fourth icon in the 3D window reveals the four fit view icons.",
+        "Clicking a map icon shows that map on the garment; clicking again hides it."
+      ],
+      "sources": [
+        360001060867
+      ]
+    },
+    {
+      "key": "fit.strain-map",
+      "area": "fit",
+      "name": "Strain map",
+      "name_es": "Mapa de deformación",
+      "ref": "[Fit Map] Strain Map",
+      "kind": "mode",
+      "summary": "Colours the simulated garment by how much the cloth is stretched relative to its rest size, as a percentage where 100% means unstretched.",
+      "summary_es": "Colorea la prenda simulada según cuánto se estira el tejido respecto a su tamaño en reposo, en porcentaje, donde 100% significa sin estirar.",
+      "where": "3D window ▶ click and hold the Fit Map icon ▶ Strain Map",
+      "shortcut": "Alt+7",
+      "behaviour": [
+        "One of the fit maps grouped under the Fit Map icon.",
+        "Opens the Strain Map window, where the scale mode (Global or Fabric), the maximum and the colours are set.",
+        "The scale runs from 100% (no strain) up to a maximum and is divided into 8 segments.",
+        "Blue stands for 100%, red for the maximum; values in between are interpolated linearly into a smooth gradient.",
+        "Needs a simulated garment; clicking a point on it reports detailed values for that spot.",
+        "Areas that are not stretched are green; the larger the stretch, the closer to red.",
+        "The stretch shown is the one caused by external pressure on the garment."
+      ],
+      "sources": [
+        115012227287,
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.strain-map.display",
+      "area": "fit",
+      "name": "Strain map display options",
+      "name_es": "Opciones de visualización del mapa de deformación",
+      "ref": "Graph Type / Direction",
+      "kind": "property",
+      "summary": "Display configuration of the strain map: the type of graph and which directions contribute to what is shown.",
+      "summary_es": "Configuración de visualización del mapa de deformación: el tipo de gráfico y qué direcciones contribuyen a lo que se muestra.",
+      "where": "Fit Map icon ▶ Strain Map ▶ Strain Map window",
+      "params": [
+        {
+          "name": "Graph Type",
+          "type": "enum",
+          "note": "The manual does not list the types."
+        },
+        {
+          "name": "Direction",
+          "type": "choice-list",
+          "note": "The effect in each direction can be shown or hidden separately."
+        }
+      ],
+      "sources": [
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.strain-map.fabric",
+      "area": "fit",
+      "name": "Strain map: per-fabric scale",
+      "name_es": "Mapa de deformación: escala por tejido",
+      "ref": "Fabric",
+      "kind": "mode",
+      "summary": "Scales the colours of each pattern to the stretch limit of its own fabric, giving a more realistic picture of fit.",
+      "summary_es": "Ajusta los colores de cada patrón al límite de estiramiento de su propio tejido, lo que da una imagen más realista del ajuste.",
+      "where": "Fit Map icon ▶ Strain Map ▶ Strain Map window",
+      "behaviour": [
+        "The range goes from 100% to the fabric's maximum stretch, in 8 segments.",
+        "The same absolute stretch can therefore show as red on a stiff fabric and as mild on an elastic one."
+      ],
+      "sources": [
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.strain-map.global",
+      "area": "fit",
+      "name": "Strain map: global scale",
+      "name_es": "Mapa de deformación: escala global",
+      "ref": "Global",
+      "kind": "mode",
+      "summary": "Uses one and the same percentage scale for the whole garment, whatever the fabric, to see how far each area has stretched from its original shape.",
+      "summary_es": "Usa una misma escala de porcentaje para toda la prenda, sea cual sea el tejido, para ver cuánto se ha estirado cada zona respecto a su forma original.",
+      "where": "Fit Map icon ▶ Strain Map ▶ Strain Map window",
+      "behaviour": [
+        "The range goes from the 100% baseline to a maximum defined by the user (for example 120%), in 8 segments.",
+        "Comparable across fabrics because the scale ignores fabric type."
+      ],
+      "sources": [
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.strain-map.point-info",
+      "area": "fit",
+      "name": "Strain values at a point",
+      "name_es": "Valores de deformación en un punto",
+      "ref": "Dominant Direction / Actual Stretch / Force",
+      "kind": "action",
+      "summary": "Clicking a point of the simulated garment while the strain map is on reports the stretch there in detail.",
+      "summary_es": "Al hacer clic en un punto de la prenda simulada con el mapa de deformación activado, se muestra en detalle el estiramiento en ese punto.",
+      "where": "Strain Map on ▶ click a point on the 3D garment",
+      "params": [
+        {
+          "name": "Dominant Direction",
+          "type": "enum",
+          "range": "Warp | Weft | Bias",
+          "note": "The direction that is closest to its stretch limit at that point."
+        },
+        {
+          "name": "Actual Stretch",
+          "type": "percent",
+          "note": "Raw physical stretch along the dominant direction."
+        },
+        {
+          "name": "Force",
+          "type": "percent",
+          "note": "How close the fabric is to its maximum stretch capacity; 100% is the defined limit."
+        }
+      ],
+      "behaviour": [
+        "Force above 100% means the fabric is stretched past its defined capacity.",
+        "The manual spells the second value Actual Strectch."
+      ],
+      "sources": [
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.strain-map.range",
+      "area": "fit",
+      "name": "Strain map range and colours",
+      "name_es": "Rango y colores del mapa de deformación",
+      "ref": "Range",
+      "kind": "property",
+      "summary": "The colour scale of the strain map: its upper limit and the colour of each of its 8 steps.",
+      "summary_es": "La escala de color del mapa de deformación: su límite superior y el color de cada uno de sus 8 pasos.",
+      "where": "Fit Map icon ▶ Strain Map ▶ Strain Map window",
+      "params": [
+        {
+          "name": "Maximum",
+          "type": "percent",
+          "note": "Upper end of the scale in Global mode; the manual's example is 120%."
+        },
+        {
+          "name": "Colour chips",
+          "type": "color",
+          "note": "Each step's colour can be changed by clicking its chip, in both modes."
+        }
+      ],
+      "behaviour": [
+        "Lower end is fixed at 100%.",
+        "Default colours run from blue at 100% to red at the maximum."
+      ],
+      "sources": [
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.strain-map.stretch-limit",
+      "area": "fit",
+      "name": "Fabric wearable stretch limit",
+      "name_es": "Límite de estiramiento cómodo del tejido",
+      "ref": "Stretch",
+      "kind": "property",
+      "summary": "Per-fabric maximum used by Fabric mode: the stretch beyond which the garment would be too uncomfortable to wear.",
+      "summary_es": "Máximo por tejido que usa el modo Fabric: el estiramiento a partir del cual la prenda resultaría demasiado incómoda de llevar.",
+      "where": "Fit Map icon ▶ Strain Map ▶ Strain Map window ▶ Fabric",
+      "params": [
+        {
+          "name": "Stretch",
+          "type": "percent",
+          "note": "Computed automatically; can be overridden by hand."
+        }
+      ],
+      "behaviour": [
+        "Calculated automatically from each fabric's physical properties.",
+        "Defined as the point where the fabric no longer stretches comfortably under a standard level of force.",
+        "Stiff fabrics reach it after very little stretch; flexible fabrics stretch much further before reaching it.",
+        "The user may adjust the maximum manually."
+      ],
+      "sources": [
+        56500755006617
+      ]
+    },
+    {
+      "key": "fit.stress-map",
+      "area": "fit",
+      "name": "Stress map",
+      "name_es": "Mapa de tensión",
+      "ref": "Stress Map",
+      "kind": "mode",
+      "summary": "Colours the garment by the force acting along the fabric grain per unit of area, to show where the cloth is under load.",
+      "summary_es": "Colorea la prenda según la fuerza que actúa a lo largo de la dirección del hilo del tejido por unidad de superficie, para mostrar dónde soporta carga la tela.",
+      "where": "3D window ▶ Vertical Toggle Menu ▶ third icon ▶ Stress Map",
+      "behaviour": [
+        "Areas without stress are blue; the more stress, the closer to red.",
+        "Stress is the internal force in the cloth, not the pressure of the garment on the body; contact pressure on the avatar is a different map (Pressure Map)."
+      ],
+      "sources": [
+        115012227307
+      ]
+    }
+  ]
+}

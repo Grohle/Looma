@@ -1,0 +1,1306 @@
+{
+  "file": "zipper",
+  "entries": [
+    {
+      "key": "zipper.chain.extend",
+      "area": "zipper",
+      "name": "Zipper tape extension",
+      "name_es": "Prolongación de la cinta de cremallera",
+      "ref": "Chain > Extend",
+      "kind": "property",
+      "summary": "Extends the zipper chain by a given length in a chosen direction.",
+      "summary_es": "Alarga la cadena de la cremallera una longitud determinada en la dirección elegida.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "Extend length",
+          "type": "length"
+        },
+        {
+          "name": "Direction",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.chain.fold",
+      "area": "zipper",
+      "name": "Fold at the zipper seam",
+      "name_es": "Pliegue en la costura de la cremallera",
+      "ref": "Chain > Fold",
+      "kind": "property",
+      "summary": "Sets the fold strength and fold angle of the seam joining the zipper tape to the pattern.",
+      "summary_es": "Ajusta la intensidad y el ángulo de pliegue de la costura que une la cinta de la cremallera al patrón.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number"
+        },
+        {
+          "name": "Angle",
+          "type": "angle"
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.chain.length",
+      "area": "zipper",
+      "name": "Zipper teeth length",
+      "name_es": "Longitud de los dientes de la cremallera",
+      "ref": "Chain > Length",
+      "kind": "property",
+      "summary": "Sets the length of the run of teeth.",
+      "summary_es": "Ajusta la longitud del tramo de dientes.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.chain.one-sided-collision",
+      "area": "zipper",
+      "name": "One-sided collision of the tape",
+      "name_es": "Colisión por un solo lado de la cinta",
+      "ref": "Chain > One-sided Collision",
+      "kind": "property",
+      "summary": "When on, the zipper tape is kept on a single side of every pattern it touches.",
+      "summary_es": "Cuando está activado, la cinta de la cremallera se mantiene en un solo lado de cada patrón que toca.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "One-sided Collision",
+          "type": "bool"
+        },
+        {
+          "name": "Face",
+          "type": "enum",
+          "note": "The side the tape is placed on when it starts flat against the pattern."
+        }
+      ],
+      "behaviour": [
+        "If the tape lies flat on a pattern when simulation starts, it is put on the side given by Face.",
+        "To change side later, the tape is pinched and dragged across during simulation."
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.chain.particle-distance",
+      "area": "zipper",
+      "name": "Zipper tape particle distance",
+      "name_es": "Distancia de partículas de la cinta",
+      "ref": "Chain > Particle Distance",
+      "kind": "property",
+      "summary": "Sets the mesh resolution of the zipper tape pattern.",
+      "summary_es": "Ajusta la resolución de malla del patrón de la cinta de la cremallera.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Mesh detail along a zipper is capped at 512 divisions, so on a very long zipper the closing edge can advance in small steps."
+      ],
+      "sources": [
+        48635221523353,
+        64036247693593
+      ]
+    },
+    {
+      "key": "zipper.chain.physical-property",
+      "area": "zipper",
+      "name": "Zipper tape physical properties",
+      "name_es": "Propiedades físicas de la cinta",
+      "ref": "Chain > Physical Property",
+      "kind": "property",
+      "summary": "Edits the physical (cloth) properties of the zipper tape pattern.",
+      "summary_es": "Edita las propiedades físicas (de tejido) del patrón de la cinta de la cremallera.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.component-select",
+      "area": "zipper",
+      "name": "Select zipper components",
+      "name_es": "Seleccionar componentes de la cremallera",
+      "ref": "Select All / Select Component / Select Part of a Component",
+      "kind": "action",
+      "summary": "Repeated clicks with Select/Move drill down from all the hardware of a zipper, to one component, to one mesh of that component.",
+      "summary_es": "Varios clics con Select/Move van profundizando desde todos los herrajes de una cremallera, a un componente y a una malla de ese componente.",
+      "where": "3D Toolbar > Select/Move > click the chain, slider, puller or stopper",
+      "behaviour": [
+        "First click on a slider, puller or stopper selects all the related parts together.",
+        "Clicking one again while all are selected narrows the selection to that component.",
+        "If the component is made of several meshes, a further click selects one of those meshes.",
+        "The Property Editor shows the properties of whatever is selected."
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.create",
+      "area": "zipper",
+      "name": "Create zipper",
+      "name_es": "Crear cremallera",
+      "ref": "Zipper",
+      "kind": "tool",
+      "summary": "Builds a zipper between two pattern edges: the first half is drawn along one edge, the second along the facing edge at the same length, and the slider, puller and stoppers are added automatically.",
+      "summary_es": "Crea una cremallera entre dos bordes de patrón: la primera mitad se traza a lo largo de un borde y la segunda a lo largo del borde enfrentado con la misma longitud, y el deslizador, el tirador y los topes se añaden automáticamente.",
+      "where": "3D Toolbar > Zipper",
+      "params": [
+        {
+          "name": "Esc or Ctrl+Z",
+          "type": "modifier",
+          "note": "While creating: cancels everything done so far."
+        },
+        {
+          "name": "Delete or Backspace",
+          "type": "modifier",
+          "note": "While creating: undoes the last step only."
+        },
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Starts a half on an outline or internal line."
+        },
+        {
+          "name": "Double click",
+          "type": "modifier",
+          "note": "Ends the half being drawn."
+        }
+      ],
+      "behaviour": [
+        "Works by clicking on the 3D garment or on the 2D patterns.",
+        "First side: click the start, move the pointer (the stretch that will carry the zipper is highlighted light blue in the direction moved), double-click the end.",
+        "Second side: click the outline of the other pattern and move; a blue point marks the spot that gives the same length as the first side; double-clicking it completes the zipper.",
+        "The two sides therefore always have equal length.",
+        "The zipper tape is also shown in the 2D window as patterns of its own.",
+        "Sewing and internal lines can be created and edited on the zipper tape patterns.",
+        "In the 3D window the tape patterns can be moved with the gizmo or dragged during simulation.",
+        "Starting simulation draws the zipper closed.",
+        "With the tool active, pattern outlines and internal lines of the 3D garment are drawn dashed.",
+        "The first half is started with a click, traced along the line by moving the pointer, and ended with a double click.",
+        "The second half is drawn the same way on the other line; a blue dot marks the length of the first half as a guide.",
+        "When both halves exist, the zipper tape and the slider appear along the two lines.",
+        "The slider is placed at the end where drawing started.",
+        "Running the simulation closes the zipper.",
+        "The two halves must be drawn in the same direction, as with free sewing; otherwise the tape twists."
+      ],
+      "sources": [
+        115004529388,
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.deactivate",
+      "area": "zipper",
+      "name": "Deactivate a zipper",
+      "name_es": "Desactivar una cremallera",
+      "ref": "Deactivate / Reactivate (Zipper)",
+      "kind": "action",
+      "summary": "Takes the selected zipper tape or slider out of the simulation; Reactivate brings it back.",
+      "summary_es": "Saca de la simulación la cinta o el deslizador de la cremallera seleccionada; Reactivate lo devuelve.",
+      "where": "Right click on the zipper seam line or slider ▶ Deactivate; right click again ▶ Reactivate",
+      "behaviour": [
+        "A deactivated zipper is held in place and ignored by the simulation."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.deactivate-freeze",
+      "area": "zipper",
+      "name": "Deactivate or freeze zipper",
+      "name_es": "Desactivar o congelar cremallera",
+      "ref": "Deactivate / Freeze",
+      "kind": "action",
+      "summary": "Deactivates or freezes the selected zipper.",
+      "summary_es": "Desactiva o congela la cremallera seleccionada.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "sources": [
+        115004529388
+      ]
+    },
+    {
+      "key": "zipper.delete",
+      "area": "zipper",
+      "name": "Delete zipper",
+      "name_es": "Eliminar cremallera",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected zipper.",
+      "summary_es": "Elimina la cremallera seleccionada.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Deleting from the tape or from the slider removes both.",
+        "The manual places this menu under the Select/Move tool and mentions the 2D toolbar and 2D window, although the zipper is selected in 3D elsewhere in the same article."
+      ],
+      "sources": [
+        115004529388,
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.duplicate-symmetric",
+      "area": "zipper",
+      "name": "Duplicate zipper to symmetric pattern",
+      "name_es": "Duplicar cremallera en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Copies the selected zipper onto the matching symmetric pattern.",
+      "summary_es": "Copia la cremallera seleccionada en el patrón simétrico correspondiente.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "behaviour": [
+        "Offered only when the zipper sits on a symmetric pattern, or when it does not cross the centre line of a half-symmetric pattern."
+      ],
+      "sources": [
+        115004529388
+      ]
+    },
+    {
+      "key": "zipper.edit",
+      "area": "zipper",
+      "name": "Edit zipper length",
+      "name_es": "Editar longitud de la cremallera",
+      "ref": "Edit Zipper",
+      "kind": "tool",
+      "summary": "Changes the length of an existing zipper by dragging the end point of one side and then the matching end point of the other side.",
+      "summary_es": "Cambia la longitud de una cremallera existente arrastrando el punto final de un lado y después el punto final correspondiente del otro lado.",
+      "where": "3D Toolbar > Edit Zipper",
+      "behaviour": [
+        "After the first side is dragged, a blue dot on the other side marks the position of equal length.",
+        "Dragging the second end point to the blue dot changes both sides together."
+      ],
+      "sources": [
+        115004529388
+      ]
+    },
+    {
+      "key": "zipper.fasten",
+      "area": "zipper",
+      "name": "Fasten zipper",
+      "name_es": "Cerrar la cremallera",
+      "ref": "Fasten Zipper",
+      "kind": "property",
+      "summary": "Switch that closes the whole zipper or opens it completely.",
+      "summary_es": "Interruptor que cierra la cremallera entera o la abre del todo.",
+      "where": "Property Editor, with the zipper tape or the zipper slider selected",
+      "params": [
+        {
+          "name": "Fasten Zipper",
+          "type": "bool",
+          "note": "Off opens the zipper fully."
+        }
+      ],
+      "behaviour": [
+        "Available both in the tape properties and in the slider properties."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.flip-normal",
+      "area": "zipper",
+      "name": "Flip zipper tape face",
+      "name_es": "Invertir cara de la cinta de cremallera",
+      "ref": "Flip Normal",
+      "kind": "action",
+      "summary": "Turns over the surface of the tape on the side of the zipper that was right-clicked.",
+      "summary_es": "Da la vuelta a la superficie de la cinta en el lado de la cremallera en el que se hizo clic con el botón derecho.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "sources": [
+        115004529388
+      ]
+    },
+    {
+      "key": "zipper.format.zps",
+      "area": "zipper",
+      "name": "Zipper style file (.zps)",
+      "name_es": "Archivo de estilo de cremallera (.zps)",
+      "ref": ".ZPS",
+      "kind": "format",
+      "summary": "The file format in which a zipper style is saved and from which it is loaded.",
+      "summary_es": "El formato de archivo en el que se guarda un estilo de cremallera y desde el que se carga.",
+      "where": "Zipper Style > Save/Open",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.freeze",
+      "area": "zipper",
+      "name": "Freeze a zipper",
+      "name_es": "Congelar una cremallera",
+      "ref": "Freeze / Unfreeze (Zipper)",
+      "kind": "action",
+      "summary": "Fixes the selected zipper tape or slider where it is during simulation; Unfreeze releases it.",
+      "summary_es": "Fija en su sitio la cinta o el deslizador de la cremallera seleccionada durante la simulación; Unfreeze lo libera.",
+      "where": "Right click on the zipper seam line or slider ▶ Freeze; right click again ▶ Unfreeze",
+      "behaviour": [
+        "Offered for the tape and for the slider."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.hardware.fasten",
+      "area": "zipper",
+      "name": "Zip direction and open-side of the slider",
+      "name_es": "Sentido de cierre y lado del cursor",
+      "ref": "Slider/Puller/Stopper > Fasten",
+      "kind": "property",
+      "summary": "Chooses the direction in which the zipper closes and on which tape the slider stays when the zipper is open.",
+      "summary_es": "Elige en qué dirección se cierra la cremallera y en qué cinta se queda el deslizador cuando la cremallera está abierta.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "Zip direction",
+          "type": "enum"
+        },
+        {
+          "name": "Slider side when open",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.hardware.material",
+      "area": "zipper",
+      "name": "Material of a zipper component",
+      "name_es": "Material de un componente de cremallera",
+      "ref": "Material Type, Material",
+      "kind": "property",
+      "summary": "Gives the selected component, or one mesh of it, its own material type and material.",
+      "summary_es": "Asigna al componente seleccionado, o a una malla suya, su propio tipo de material y su material.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.hardware.size-weight",
+      "area": "zipper",
+      "name": "Size and weight of zipper hardware",
+      "name_es": "Tamaño y peso de los herrajes",
+      "ref": "Slider/Puller/Stopper > Size/Weight",
+      "kind": "property",
+      "summary": "Sets size and weight for the slider, the puller and the stopper independently.",
+      "summary_es": "Ajusta el tamaño y el peso del deslizador, del tirador y del tope de forma independiente.",
+      "where": "Select/Move > click a chain, slider, puller or stopper > Property Editor",
+      "params": [
+        {
+          "name": "Size",
+          "type": "number"
+        },
+        {
+          "name": "Weight",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.interactive-zip-up",
+      "area": "zipper",
+      "name": "Live zipping during simulation",
+      "name_es": "Cierre interactivo durante la simulación",
+      "ref": "Interactive Zip-Up (Simulation)",
+      "kind": "property",
+      "summary": "When ticked, dragging the slider or the puller while simulation runs opens and closes the zipper immediately, with no remeshing.",
+      "summary_es": "Si se marca, arrastrar el deslizador o el tirador mientras la simulación está en marcha abre y cierra la cremallera al instante, sin regenerar la malla.",
+      "where": "Select the slider with Select/Move > Property Editor > Fasten Zipper > Interactive Zip-Up (Simulation)",
+      "params": [
+        {
+          "name": "Interactive Zip-Up (Simulation)",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Works with one-way, two-way and head-to-head zippers.",
+        "Off: the zipper behaves as in earlier versions (move the slider, then simulate).",
+        "Switching it off does not delete Puller Position keyframes: they are disabled and hidden in the Animation Editor, and come back when the option is turned on again or with Undo.",
+        "Undo also restores the recorded garment cache."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64036247693593
+      ]
+    },
+    {
+      "key": "zipper.puller-position",
+      "area": "zipper",
+      "name": "Puller position",
+      "name_es": "Posición del tirador",
+      "ref": "Puller Position",
+      "kind": "property",
+      "summary": "A number giving where the slider is along the zipper, from 0 at the end of the bottom stopper to 1 at the end of the top stopper.",
+      "summary_es": "Un número que indica dónde está el deslizador a lo largo de la cremallera, de 0 en el extremo del tope inferior a 1 en el extremo del tope superior.",
+      "where": "Select the slider > Property Editor > Fasten Zipper > Puller Position",
+      "params": [
+        {
+          "name": "Puller Position",
+          "type": "number",
+          "range": "0-1",
+          "note": "0 is the bottom stopper end, 1 the top stopper end."
+        },
+        {
+          "name": "Puller Position (Bottom)",
+          "type": "number",
+          "note": "Second slider; shown only when Function of the zipper style is Two Way."
+        }
+      ],
+      "behaviour": [
+        "The value is clamped to what the slider can physically reach: it stops at the stoppers and at the body of the other slider.",
+        "Which stretch counts as closed depends on the zipper type (one-way, two-way, head-to-head).",
+        "The value can be typed or set by dragging the slider."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64036247693593
+      ]
+    },
+    {
+      "key": "zipper.puller-position.keyframe",
+      "area": "zipper",
+      "name": "Keyframe the puller position",
+      "name_es": "Fotograma clave de la posición del tirador",
+      "ref": "Puller Position key button",
+      "kind": "action",
+      "summary": "Records the current puller position as a key on the current frame, so that a recorded simulation zips or unzips over time.",
+      "summary_es": "Graba la posición actual del tirador como clave en el fotograma actual, para que una simulación grabada suba o baje la cremallera a lo largo del tiempo.",
+      "where": "Property Editor > Fasten Zipper > key button beside Puller Position",
+      "behaviour": [
+        "Steps: select the slider, go to the frame, set the value or drag the slider, press the key button; repeat on other frames, then record the simulation.",
+        "The first key creates a Zipper layer in the Animation Editor.",
+        "Between keys the position is interpolated, giving a smooth opening or closing.",
+        "Two-way zipper whose sliders would overlap, only one keyed: the keyed slider holds its place and pushes the other away, as when dragging.",
+        "Two-way zipper, both keyed: the top (main) slider wins.",
+        "An info icon beside the key button explains what happens to bottom-slider keys when Function changes to One Way."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64036247693593
+      ]
+    },
+    {
+      "key": "zipper.register-obj",
+      "area": "zipper",
+      "name": "Register custom zipper hardware",
+      "name_es": "Registrar herrajes de cremallera a medida",
+      "ref": "Register OBJ",
+      "kind": "panel",
+      "summary": "A dialog that turns OBJ models into zipper parts (slider, puller, stopper, teeth, or a whole set) saved as presets selectable in the zipper style.",
+      "summary_es": "Un cuadro de diálogo que convierte modelos OBJ en piezas de cremallera (deslizador, tirador, tope, dientes o un conjunto completo), guardadas como preajustes seleccionables en el estilo de cremallera.",
+      "where": "Main Menu > Materials > Zipper > Register OBJ; Zipper Style Property Editor > Shape > + button beside the part type",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Slider | Puller | Stopper | Slider & Puller | Teeth | Set"
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "File name of the registered part."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "Resizes the model."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "enum",
+          "note": "Remaps each axis of the model."
+        },
+        {
+          "name": "OBJ (Slider / Puller)",
+          "type": "file",
+          "note": "The model to register."
+        },
+        {
+          "name": "OBJ (Slider & Puller)",
+          "type": "file",
+          "note": "One combined file; the slider and puller meshes are assigned in the Select Mesh menu."
+        },
+        {
+          "name": "OBJ (Teeth)",
+          "type": "file",
+          "note": "Model of the teeth; spacing between teeth starts at 0 mm and is tuned against the preview."
+        },
+        {
+          "name": "Teeth spacing",
+          "type": "length",
+          "default": "0 mm"
+        },
+        {
+          "name": "Stopper > Top",
+          "type": "file",
+          "note": "Left and right models."
+        },
+        {
+          "name": "Stopper > Bottom-Open",
+          "type": "file",
+          "note": "Box pin and insert pin models."
+        },
+        {
+          "name": "Stopper > Bottom-Closed",
+          "type": "file",
+          "note": "A single model."
+        },
+        {
+          "name": "Set elements",
+          "type": "choice-list",
+          "note": "Which elements are registered together; the whole zipper style by default."
+        },
+        {
+          "name": "Tape texture",
+          "type": "file",
+          "note": "Set type only, in the Chain tab."
+        },
+        {
+          "name": "Preview",
+          "type": "enum",
+          "range": "Each | All",
+          "default": "Each",
+          "note": "The All/Each choice exists for the Set type."
+        },
+        {
+          "name": "Puller Position X/Y/Z",
+          "type": "number",
+          "note": "For Slider and Slider & Puller: sliders that set where the puller hangs."
+        }
+      ],
+      "behaviour": [
+        "In Set type the tabs at the top are visited in turn to load each component's model.",
+        "Results are saved under Assets > Materials > Hardware_and_Trims > Zipper, in the folder of each kind of part.",
+        "Registered parts become presets automatically and can be picked in the zipper style properties."
+      ],
+      "sources": [
+        900004852686
+      ]
+    },
+    {
+      "key": "zipper.register-obj.modelling-rules",
+      "area": "zipper",
+      "name": "Modelling rules for zipper hardware",
+      "name_es": "Reglas de modelado para herrajes de cremallera",
+      "ref": "Create OBJ (requirements)",
+      "kind": "concept",
+      "summary": "Conventions a model must follow, in the external 3D program, to load in the right place as a zipper part.",
+      "summary_es": "Convenciones que debe seguir un modelo, en el programa 3D externo, para cargarse en el sitio correcto como pieza de cremallera.",
+      "where": "",
+      "behaviour": [
+        "A file holding slider and puller together must name its meshes Slider and Puller.",
+        "If the axes are not placed as required, the model may load at the wrong position.",
+        "Slider: X = 0 at the shoulder where the teeth enter; Y is the travel direction, with Y = 0 at the centre of the slider aligned with the centre of the teeth; Z = 0 at the side face of the teeth.",
+        "Stopper: the two side pieces must share the same scale and axes; X and Z as for the slider.",
+        "Top stopper: Y = 0 where the topmost end of the teeth touches it.",
+        "Bottom stopper: Y = 0 where it touches the underside of the slider when the slider is fully down.",
+        "Puller: the point attached to the slider is at the origin (0,0,0); the hanging position can still be adjusted in the program.",
+        "Slider & Puller in one file: built on the slider's axes.",
+        "Teeth: X across the tape (tooth width), Y along the slider's travel, origin on the tape edge, so the part resting on the tape has x < 0 and the part past the edge has x > 0."
+      ],
+      "sources": [
+        900004852686
+      ]
+    },
+    {
+      "key": "zipper.reset-slider-arrangement",
+      "area": "zipper",
+      "name": "Reset slider position and angle",
+      "name_es": "Restablecer posición y ángulo del cursor",
+      "ref": "Reset Slider Arrangement",
+      "kind": "action",
+      "summary": "Returns the slider to its default position and rotation.",
+      "summary_es": "Devuelve el deslizador a su posición y rotación predeterminadas.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "behaviour": [
+        "Also reachable by right-clicking the slider itself; it undoes changes made with the slider gizmo."
+      ],
+      "sources": [
+        115004529388,
+        360000486627,
+        360001066848
+      ]
+    },
+    {
+      "key": "zipper.reverse",
+      "area": "zipper",
+      "name": "Reverse zipper tape sewing direction",
+      "name_es": "Invertir sentido de costura de la cinta",
+      "ref": "Reverse",
+      "kind": "action",
+      "summary": "Reverses the direction in which the tape is sewn, on the side of the zipper that was right-clicked.",
+      "summary_es": "Invierte la dirección en la que se cose la cinta, en el lado de la cremallera en el que se hizo clic con el botón derecho.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "sources": [
+        115004529388
+      ]
+    },
+    {
+      "key": "zipper.show-hide-hardware",
+      "area": "zipper",
+      "name": "Show or hide zipper hardware",
+      "name_es": "Mostrar u ocultar herrajes de la cremallera",
+      "ref": "Show/Hide",
+      "kind": "action",
+      "summary": "Shows or hides the slider, the puller or the stopper of a zipper.",
+      "summary_es": "Muestra u oculta el deslizador, el tirador o el tope de una cremallera.",
+      "where": "Select/Move > right-click a zipper in the 3D window",
+      "params": [
+        {
+          "name": "Component",
+          "type": "enum",
+          "range": "Slider | Puller | Stopper"
+        }
+      ],
+      "sources": [
+        115004529388
+      ]
+    },
+    {
+      "key": "zipper.slider-gizmo",
+      "area": "zipper",
+      "name": "Slider gizmo",
+      "name_es": "Manipulador del cursor de cremallera",
+      "ref": "Slider Gizmo",
+      "kind": "tool",
+      "summary": "Selecting a slider with Select/Move while simulation is off shows a gizmo for pushing the slider away from or towards the tape and for rotating it; the puller can be rotated on its own.",
+      "summary_es": "Al seleccionar un deslizador con Select/Move con la simulación desactivada, aparece un gizmo para alejar o acercar el deslizador a la cinta y para girarlo; el tirador se puede girar por separado.",
+      "where": "Main Menu > 3D Garment > Select/Move; 3D Toolbar > Select/Move > click a slider",
+      "behaviour": [
+        "Simulation must be off.",
+        "Translation: only the blue handle is available, moving the slider back and forth; it cannot be moved along Y or Z.",
+        "Rotation: blue ring turns about Y, yellow-green ring about X, red ring about Z.",
+        "Clicking the puller while the slider is selected highlights the puller in yellow and switches the gizmo to it, so the puller alone is rotated.",
+        "Reset Slider Arrangement restores the default position and angle.",
+        "The gizmo is available only while the simulation is switched off.",
+        "Clicking the slider with Select/Move shows the gizmo.",
+        "Dragging the blue segment moves the slider backwards and forwards.",
+        "The slider cannot be moved vertically or horizontally.",
+        "Dragging the yellow-green circle rotates about the X axis, the blue circle about the Y axis and the red circle about the Z axis.",
+        "Clicking the puller again while the slider is selected switches to rotating the puller alone: the puller is highlighted in yellow and the gizmo changes.",
+        "The gizmo adjusts the slider's distance from the zipper tape."
+      ],
+      "sources": [
+        360000486627,
+        360001066848
+      ]
+    },
+    {
+      "key": "zipper.slider.material",
+      "area": "zipper",
+      "name": "Zipper slider material",
+      "name_es": "Material del cursor de cremallera",
+      "ref": "Material (Zipper Slider)",
+      "kind": "property",
+      "summary": "Texture, colour and opacity of the slider.",
+      "summary_es": "Textura, color y opacidad del deslizador.",
+      "where": "Property Editor, with the zipper slider selected ▶ Material",
+      "params": [
+        {
+          "name": "Texture / colour options",
+          "type": "choice-list",
+          "note": "The manual only says that the provided options add texture or colour."
+        },
+        {
+          "name": "Opacity",
+          "type": "percent",
+          "note": "From translucent to solid."
+        }
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.slider.move",
+      "area": "zipper",
+      "name": "Open or close a zipper part-way",
+      "name_es": "Abrir o cerrar la cremallera parcialmente",
+      "ref": "Unzip/Zip Zipper",
+      "kind": "action",
+      "summary": "Drags the slider along the tape so that only part of the zipper is closed.",
+      "summary_es": "Arrastra el deslizador a lo largo de la cinta para que solo una parte de la cremallera quede cerrada.",
+      "where": "3D window, simulation off, with the Select/Move tool: drag the zipper slider",
+      "behaviour": [
+        "Done with the simulation switched off.",
+        "Clicking the slider highlights it in yellow.",
+        "While dragging, a grey slider previews the new position; releasing the button fixes it.",
+        "The next simulation closes or opens only the part defined by the slider position."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.slider.move-to-opposite-side",
+      "area": "zipper",
+      "name": "Move slider to the other tape half",
+      "name_es": "Pasar el cursor a la otra mitad de la cinta",
+      "ref": "Move to Opposite Side",
+      "kind": "property",
+      "summary": "Chooses which of the two tape halves keeps the slider when the zipper is open.",
+      "summary_es": "Elige cuál de las dos mitades de la cinta se queda con el deslizador cuando la cremallera está abierta.",
+      "where": "Property Editor, with the zipper slider selected ▶ Fasten Zipper ▶ Move to Opposite Side",
+      "params": [
+        {
+          "name": "Move to Opposite Side",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Matters when the zipper is unzipped, because the slider then hangs from one half only."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.slider.reverse-direction",
+      "area": "zipper",
+      "name": "Reverse zipper direction",
+      "name_es": "Invertir el sentido de la cremallera",
+      "ref": "Reverse Zipper Direction",
+      "kind": "property",
+      "summary": "Puts the slider at the other end of the zipper.",
+      "summary_es": "Coloca el deslizador en el otro extremo de la cremallera.",
+      "where": "Property Editor, with the zipper slider selected ▶ Fasten Zipper ▶ Reverse Zipper Direction",
+      "params": [
+        {
+          "name": "Reverse Zipper Direction",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.slider.shape",
+      "area": "zipper",
+      "name": "Zipper slider shape",
+      "name_es": "Forma del cursor de cremallera",
+      "ref": "Shape (Zipper Slider)",
+      "kind": "property",
+      "summary": "Design of the slider, chosen from the provided models.",
+      "summary_es": "Diseño del deslizador, elegido entre los modelos incluidos.",
+      "where": "Property Editor, with the zipper slider selected ▶ Shape",
+      "params": [
+        {
+          "name": "Shape",
+          "type": "choice-list"
+        }
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.slider.size",
+      "area": "zipper",
+      "name": "Zipper slider size",
+      "name_es": "Tamaño del cursor de cremallera",
+      "ref": "Size (Zipper Slider)",
+      "kind": "property",
+      "summary": "Size of the slider, from a preset list or as a typed percentage.",
+      "summary_es": "Tamaño del deslizador, a partir de una lista de preajustes o como porcentaje escrito a mano.",
+      "where": "Property Editor, with the zipper slider selected ▶ Size",
+      "params": [
+        {
+          "name": "Size",
+          "type": "percent",
+          "note": "Presets are offered; a percentage can also be typed."
+        }
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.style-list",
+      "area": "zipper",
+      "name": "Zipper style list",
+      "name_es": "Lista de estilos de cremallera",
+      "ref": "Zipper tab (Object Browser)",
+      "kind": "panel",
+      "summary": "Zippers are managed by style: the list holds the zipper styles of the document, and a change to a style reaches every 3D zipper that uses it.",
+      "summary_es": "Las cremalleras se gestionan por estilos: la lista contiene los estilos de cremallera del documento, y un cambio en un estilo afecta a todas las cremalleras 3D que lo usan.",
+      "where": "Object Browser > Fastener > Zipper tab",
+      "behaviour": [
+        "A style is shared by reference; editing it updates all zippers assigned to it.",
+        "Creating a zipper directly in the 3D window adds a zipper with the default style."
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.add",
+      "area": "zipper",
+      "name": "Add zipper style",
+      "name_es": "Añadir estilo de cremallera",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Adds a new zipper style with default settings to the list.",
+      "summary_es": "Añade a la lista un nuevo estilo de cremallera con los ajustes predeterminados.",
+      "where": "Object Browser > Fastener > Zipper tab > Add",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.assign-new",
+      "area": "zipper",
+      "name": "Assign a new style to a zipper",
+      "name_es": "Asignar un estilo nuevo a la cremallera",
+      "ref": "Assign to New Zipper",
+      "kind": "action",
+      "summary": "Adds a default zipper style and applies it to the zipper selected with Select/Move, in one step.",
+      "summary_es": "Añade un estilo de cremallera predeterminado y lo aplica a la cremallera seleccionada con Select/Move, en un solo paso.",
+      "where": "Object Browser > Fastener > Zipper tab > Assign to New Zipper",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.assign-selected",
+      "area": "zipper",
+      "name": "Assign style to selected zipper",
+      "name_es": "Asignar estilo a la cremallera seleccionada",
+      "ref": "Assign to Selected Zipper",
+      "kind": "action",
+      "summary": "Applies a style from the list to the selected zipper through the button next to that style.",
+      "summary_es": "Aplica un estilo de la lista a la cremallera seleccionada mediante el botón que hay junto a ese estilo.",
+      "where": "Object Browser > Fastener > Zipper tab > Assign to Selected Zipper (beside a style)",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.copy",
+      "area": "zipper",
+      "name": "Duplicate zipper style",
+      "name_es": "Duplicar estilo de cremallera",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Creates a new style with the same settings as an existing one.",
+      "summary_es": "Crea un nuevo estilo con los mismos ajustes que uno existente.",
+      "where": "Object Browser > Fastener > Zipper tab > Copy",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.delete",
+      "area": "zipper",
+      "name": "Delete zipper style",
+      "name_es": "Eliminar estilo de cremallera",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Deletes the selected zipper style, or all unused styles in one go.",
+      "summary_es": "Elimina el estilo de cremallera seleccionado o todos los estilos sin usar de una vez.",
+      "where": "Object Browser > Fastener > Zipper tab > right-click a style > Delete; or the Delete icon",
+      "params": [
+        {
+          "name": "Scope",
+          "type": "enum",
+          "range": "Selected style | All unused styles"
+        }
+      ],
+      "behaviour": [
+        "Styles that are in use cannot be removed."
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.function",
+      "area": "zipper",
+      "name": "Zipper function: one-way or two-way",
+      "name_es": "Función de la cremallera: una o dos vías",
+      "ref": "Function",
+      "kind": "property",
+      "summary": "Sets whether the zipper has one slider or two, and for two sliders how they face each other.",
+      "summary_es": "Establece si la cremallera lleva un cursor o dos y, si lleva dos, cómo se orientan entre sí.",
+      "where": "Object Browser > Zipper tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Function",
+          "type": "enum",
+          "range": "One Way | Two Way"
+        },
+        {
+          "name": "Locking direction (Two Way)",
+          "type": "enum",
+          "range": "Head-to-Head | Bottom-to-Bottom"
+        }
+      ],
+      "behaviour": [
+        "On a two-way zipper a change of slider material is applied to both sliders alike.",
+        "Two Way exposes a second animatable value, Puller Position (Bottom).",
+        "Going from Two Way back to One Way keeps the keyframes of the bottom slider but disables their layer, without asking for confirmation; an info icon beside the key button explains it."
+      ],
+      "sources": [
+        48635221523353,
+        64036247693593
+      ]
+    },
+    {
+      "key": "zipper.style.info",
+      "area": "zipper",
+      "name": "Zipper style information",
+      "name_es": "Información del estilo de cremallera",
+      "ref": "Information",
+      "kind": "property",
+      "summary": "Identification of a zipper style: name, item number and supplier, plus an individual name for each component.",
+      "summary_es": "Identificación de un estilo de cremallera: nombre, número de artículo y proveedor, además de un nombre individual para cada componente.",
+      "where": "Object Browser > Zipper tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Item No",
+          "type": "text"
+        },
+        {
+          "name": "Supplier",
+          "type": "text"
+        },
+        {
+          "name": "Component names",
+          "type": "text",
+          "note": "Chain, slider, puller and stopper can each be named."
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.rename",
+      "area": "zipper",
+      "name": "Rename zipper style",
+      "name_es": "Renombrar estilo de cremallera",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Renames a zipper style.",
+      "summary_es": "Cambia el nombre de un estilo de cremallera.",
+      "where": "Object Browser > Fastener > Zipper tab > right-click a style > Rename; or double-click its name",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.reset",
+      "area": "zipper",
+      "name": "Reset zipper style",
+      "name_es": "Restablecer estilo de cremallera",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Returns the selected zipper style to the default style.",
+      "summary_es": "Devuelve el estilo de cremallera seleccionado al estilo predeterminado.",
+      "where": "Object Browser > Fastener > Zipper tab > right-click a style > Reset",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.save-open",
+      "area": "zipper",
+      "name": "Save or load a zipper style",
+      "name_es": "Guardar o cargar un estilo de cremallera",
+      "ref": "Save/Open",
+      "kind": "action",
+      "summary": "Writes a zipper style to a file or loads one from a file.",
+      "summary_es": "Guarda un estilo de cremallera en un archivo o lo carga desde un archivo.",
+      "where": "Object Browser > Zipper tab > select a style > Property Editor > Save / Open (also in component properties)",
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.specification",
+      "area": "zipper",
+      "name": "Zipper gauge and component sizes",
+      "name_es": "Calibre y tamaños de la cremallera",
+      "ref": "Specification",
+      "kind": "property",
+      "summary": "Sets the gauge of the zipper; the tape width and the sizes of slider, puller and stopper can each be adjusted separately.",
+      "summary_es": "Define el calibre de la cremallera; la anchura de la cinta y los tamaños del cursor, el tirador y el tope se pueden ajustar por separado.",
+      "where": "Object Browser > Zipper tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Gauge",
+          "type": "choice-list"
+        },
+        {
+          "name": "Zipper width",
+          "type": "length"
+        },
+        {
+          "name": "Slider size",
+          "type": "number"
+        },
+        {
+          "name": "Puller size",
+          "type": "number"
+        },
+        {
+          "name": "Stopper size",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.style.type",
+      "area": "zipper",
+      "name": "Zipper tooth type",
+      "name_es": "Tipo de dientes de la cremallera",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Sets the kind of zipper chain, such as plastic, nylon or metal.",
+      "summary_es": "Define el tipo de cadena de la cremallera, como plástico, nailon o metal.",
+      "where": "Object Browser > Zipper tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Type",
+          "type": "choice-list",
+          "note": "Plastic, Nylon, Metal and others."
+        }
+      ],
+      "sources": [
+        48635221523353
+      ]
+    },
+    {
+      "key": "zipper.tape.flip-normal",
+      "area": "zipper",
+      "name": "Flip the zipper tape face",
+      "name_es": "Voltear la cara de la cinta de cremallera",
+      "ref": "Flip Normal (Zipper Tape)",
+      "kind": "action",
+      "summary": "Turns the tape over so its other fabric side faces out in the 3D window.",
+      "summary_es": "Da la vuelta a la cinta para que su otra cara de tejido quede hacia fuera en la ventana 3D.",
+      "where": "Right click on the zipper sewing line (teeth) ▶ Flip Normal",
+      "behaviour": [
+        "The menu label specifies that it applies to the teeth that were right-clicked."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.tape.fold",
+      "area": "zipper",
+      "name": "Zipper tape fold",
+      "name_es": "Pliegue de la cinta de cremallera",
+      "ref": "Fold (Zipper Tape)",
+      "kind": "property",
+      "summary": "Fold of the seam that joins the zipper tape to the pattern.",
+      "summary_es": "Pliegue de la costura que une la cinta de la cremallera al patrón.",
+      "where": "Property Editor, with the zipper tape selected ▶ Fold",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number",
+          "note": "How strongly the fold is held on the sewing line between pattern and zipper."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Fold angle between the zipper and the pattern."
+        }
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.tape.material",
+      "area": "zipper",
+      "name": "Zipper tape material",
+      "name_es": "Material de la cinta de cremallera",
+      "ref": "Material (Zipper Tape)",
+      "kind": "property",
+      "summary": "Texture and colour settings of the zipper tape.",
+      "summary_es": "Ajustes de textura y color de la cinta de la cremallera.",
+      "where": "Property Editor, with the zipper tape selected ▶ Material",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file",
+          "note": "Image applied to the tape."
+        },
+        {
+          "name": "Normal Map",
+          "type": "file"
+        },
+        {
+          "name": "Desaturation",
+          "type": "bool",
+          "note": "Turns the texture into greyscale."
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Ambient Intensity",
+          "type": "number",
+          "note": "Strength of the ambient light effect."
+        },
+        {
+          "name": "Diffuse Intensity",
+          "type": "number",
+          "note": "Strength of the applied texture image and colour."
+        },
+        {
+          "name": "Specular Color",
+          "type": "color"
+        },
+        {
+          "name": "Shininess",
+          "type": "number",
+          "note": "Sheen of the tape."
+        },
+        {
+          "name": "Specular Map",
+          "type": "file",
+          "note": "Controls where the specular colour is applied."
+        },
+        {
+          "name": "Emission Color",
+          "type": "color",
+          "note": "Colour the tape emits."
+        }
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.tape.particle-distance",
+      "area": "zipper",
+      "name": "Zipper tape particle distance",
+      "name_es": "Distancia de partículas de la cinta de cremallera",
+      "ref": "Particle Distance (mm) (Zipper Tape)",
+      "kind": "property",
+      "summary": "Mesh resolution of the zipper tape.",
+      "summary_es": "Resolución de malla de la cinta de la cremallera.",
+      "where": "Property Editor, with the zipper tape selected ▶ Particle Distance (mm)",
+      "params": [
+        {
+          "name": "Particle Distance (mm)",
+          "type": "length",
+          "note": "Millimetres."
+        }
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.tape.reverse",
+      "area": "zipper",
+      "name": "Reverse a zipper half",
+      "name_es": "Invertir una mitad de la cremallera",
+      "ref": "Reverse (Zipper Tape)",
+      "kind": "action",
+      "summary": "Flips the sewing direction of the right-clicked half of the zipper, to fix a tape that twists.",
+      "summary_es": "Invierte la dirección de costura de la mitad de la cremallera en la que se hace clic con el botón derecho, para corregir una cinta que se retuerce.",
+      "where": "Right click on the zipper tape ▶ Reverse",
+      "behaviour": [
+        "Both halves of a zipper must run in the same direction; a mismatch twists the tape.",
+        "Use it when the zipper deforms during simulation.",
+        "It acts on the half that was right-clicked."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.tape.size",
+      "area": "zipper",
+      "name": "Zipper tape width and thickness",
+      "name_es": "Anchura y grosor de la cinta de cremallera",
+      "ref": "Width (MM) / Thickness (MM)",
+      "kind": "property",
+      "summary": "Width and thickness of the zipper tape.",
+      "summary_es": "Anchura y grosor de la cinta de la cremallera.",
+      "where": "Property Editor, with the zipper tape selected by the Select/Move tool",
+      "params": [
+        {
+          "name": "Width (MM)",
+          "type": "length",
+          "note": "Millimetres."
+        },
+        {
+          "name": "Thickness (MM)",
+          "type": "length",
+          "note": "Millimetres."
+        }
+      ],
+      "behaviour": [
+        "The thickness is only visible when the garment rendering style is Thick Textured Surface."
+      ],
+      "sources": [
+        115012227467
+      ]
+    },
+    {
+      "key": "zipper.zip-unzip",
+      "area": "zipper",
+      "name": "Open or close a zipper by its slider",
+      "name_es": "Abrir o cerrar la cremallera por el cursor",
+      "ref": "Unzip / Zip",
+      "kind": "action",
+      "summary": "With the general Select/Move tool, the slider is dragged along the zipper and released; the next simulation opens or closes the zipper up to that point.",
+      "summary_es": "Con la herramienta general Select/Move, se arrastra el cursor a lo largo de la cremallera y se suelta; la siguiente simulación abre o cierra la cremallera hasta ese punto.",
+      "where": "3D Toolbar > Select/Move > drag the slider",
+      "behaviour": [
+        "The grabbed slider is highlighted in yellow and follows the pointer.",
+        "The garment only reacts once simulation is switched on, unless Interactive Zip-Up is enabled."
+      ],
+      "sources": [
+        115004529388
+      ]
+    }
+  ]
+}

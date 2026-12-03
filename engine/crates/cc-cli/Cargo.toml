@@ -1,0 +1,18 @@
+[package]
+name = "cc-cli"
+description = "looma-cli: every command of the engine from a terminal, and the MCP server."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "looma-cli"
+path = "src/main.rs"
+
+[dependencies]
+cc-core = { path = "../cc-core" }
+cc-engine = { path = "../cc-engine" }
+
+[lints]
+workspace = true

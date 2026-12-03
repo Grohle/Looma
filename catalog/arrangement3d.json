@@ -1,0 +1,918 @@
+{
+  "file": "arrangement3d",
+  "entries": [
+    {
+      "key": "arrangement3d.archive",
+      "area": "arrangement3d",
+      "name": "Archive or unarchive pattern",
+      "name_es": "Archivar o desarchivar patrón",
+      "ref": "Archive/ Unarchive",
+      "kind": "action",
+      "summary": "Puts aside patterns that are not part of the garment: they disappear from the 3D window but stay in the project.",
+      "summary_es": "Aparta los patrones que no forman parte de la prenda: desaparecen de la ventana 3D pero siguen en el proyecto.",
+      "where": "Right-click on 3D/2D Pattern ▶ Archive/ Unarchive",
+      "behaviour": [
+        "An archived pattern is not shown in the 3D window.",
+        "In the 2D window it is drawn as a transparent shape with a dotted outline.",
+        "In Print Layout mode archived patterns are still displayed."
+      ],
+      "since": "6.1",
+      "sources": [
+        900006756526
+      ]
+    },
+    {
+      "key": "arrangement3d.arrange-on-point",
+      "area": "arrangement3d",
+      "name": "Place pattern on an arrangement point",
+      "name_es": "Colocar patrón en un punto de colocación",
+      "ref": "Arrange Pattern with Arrangement Points",
+      "kind": "action",
+      "summary": "With a pattern selected, clicking an arrangement point moves the pattern there, centred on the point and curved around the avatar part it belongs to.",
+      "summary_es": "Con un patrón seleccionado, al hacer clic en un punto de colocación el patrón se mueve allí, centrado en el punto y curvado alrededor de la parte del avatar a la que pertenece.",
+      "where": "Avatar Display ▶ Show Arrangement Points ▶ select a Pattern ▶ click an Arrangement Point",
+      "behaviour": [
+        "Hovering a point with a pattern selected previews where the pattern would go (2.4.0).",
+        "The centre of the pattern is placed at the chosen point.",
+        "If the pattern has a symmetric partner and the point has a symmetric counterpart, both are placed at once (3.0.0).",
+        "After placing, the position can still be refined with the gizmo or with the Arrangement properties.",
+        "A pattern longer than its bounding volume, such as a cuff, ends up wound in a spiral; Flip Wrap Direction changes which way it winds."
+      ],
+      "sources": [
+        115001999287
+      ]
+    },
+    {
+      "key": "arrangement3d.arrow-key-move",
+      "area": "arrangement3d",
+      "name": "Nudge patterns with arrow keys (3D)",
+      "name_es": "Mover patrones con las flechas (3D)",
+      "ref": "Move with Arrow Keys (3D)",
+      "kind": "action",
+      "summary": "Moves the patterns or trims selected in the 3D window by a fixed step along a world axis each time an arrow key is pressed.",
+      "summary_es": "Mueve los patrones o avíos seleccionados en la ventana 3D un paso fijo a lo largo de un eje del mundo cada vez que se pulsa una tecla de flecha.",
+      "where": "Main Menu ▶ 3D Garment ▶ Select/Move; 3D Toolbar ▶ Select/Move, then arrow keys",
+      "params": [
+        {
+          "name": "Up",
+          "type": "modifier",
+          "note": "Toward positive Y: up."
+        },
+        {
+          "name": "Down",
+          "type": "modifier",
+          "note": "Toward negative Y: down."
+        },
+        {
+          "name": "Left",
+          "type": "modifier",
+          "note": "Toward negative X: left."
+        },
+        {
+          "name": "Right",
+          "type": "modifier",
+          "note": "Toward positive X: right."
+        },
+        {
+          "name": "Ctrl + Up",
+          "type": "modifier",
+          "note": "Toward negative Z: away from the viewer."
+        },
+        {
+          "name": "Ctrl + Down",
+          "type": "modifier",
+          "note": "Toward positive Z: toward the viewer."
+        }
+      ],
+      "behaviour": [
+        "Applies to patterns and to trims.",
+        "Selected items are highlighted in yellow.",
+        "The step is the 3D Arrow Key Movement value of the grid properties."
+      ],
+      "sources": [
+        115013405208
+      ]
+    },
+    {
+      "key": "arrangement3d.arrow-key-move.increment",
+      "area": "arrangement3d",
+      "name": "3D arrow-key step",
+      "name_es": "Paso de las flechas en 3D",
+      "ref": "3D Arrow Key Movement",
+      "kind": "setting",
+      "summary": "Distance covered by one arrow-key press when nudging in the 3D window.",
+      "summary_es": "Distancia que se recorre con cada pulsación de tecla de flecha al desplazar en la ventana 3D.",
+      "where": "Main Menu ▶ Preferences ▶ Grid Properties ▶ Property Editor ▶ 3D Grid ▶ 3D Arrow Key Movement; Right-Click Pop-Up Menu (on 3D/2D Window) ▶ Grid Properties ▶ Property Editor ▶ 3D Grid ▶ 3D Arrow Key Movement",
+      "params": [
+        {
+          "name": "3D Arrow Key Movement",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115013405208
+      ]
+    },
+    {
+      "key": "arrangement3d.auto-arrangement",
+      "area": "arrangement3d",
+      "name": "Arrange patterns around the avatar automatically",
+      "name_es": "Colocar los patrones alrededor del avatar automáticamente",
+      "ref": "Auto 3D Arrangement",
+      "kind": "action",
+      "summary": "Guesses from the shape of each pattern where on the body it belongs and places it there, using a model trained on many existing patterns.",
+      "summary_es": "Deduce a partir de la forma de cada patrón a qué parte del cuerpo pertenece y lo coloca allí, usando un modelo entrenado con muchos patrones existentes.",
+      "where": "Main Menu ▶ 3D Garment ▶ Auto 3D Arrangement; 3D Toolbar ▶ Auto 3D Arrangement",
+      "params": [
+        {
+          "name": "Proceed",
+          "type": "choice-list",
+          "note": "Starts the analysis and placement."
+        },
+        {
+          "name": "Back / Next",
+          "type": "choice-list",
+          "note": "Step through the placement stages to inspect each one."
+        },
+        {
+          "name": "OK",
+          "type": "choice-list",
+          "note": "Accepts the result and closes the Auto 3D Arrangement window."
+        }
+      ],
+      "behaviour": [
+        "Opens the Auto 3D Arrangement window; nothing is placed until Proceed is pressed.",
+        "Patterns are placed in stages, the most confidently recognised first; the patterns of each stage are told apart by colour and transparency.",
+        "Symmetry and sewing information is used in addition to shape, so it is advised to set symmetry and seams before running it.",
+        "Very small patterns, and patterns judged to belong at the same location as another, may be placed with low accuracy or not placed at all."
+      ],
+      "since": "7.1",
+      "sources": [
+        13200837772185
+      ]
+    },
+    {
+      "key": "arrangement3d.bounding-volume",
+      "area": "arrangement3d",
+      "name": "Avatar bounding volumes",
+      "name_es": "Volúmenes envolventes del avatar",
+      "ref": "Bounding Volume",
+      "kind": "concept",
+      "summary": "Simple curved shells that wrap each part of the avatar (neck, body, arms, wrists, legs). Arrangement points lie on them, and a pattern placed on a point is bent to the curvature of its shell.",
+      "summary_es": "Sencillas envolventes curvas que rodean cada parte del avatar (cuello, cuerpo, brazos, muñecas, piernas). Sobre ellas están los puntos de colocación, y un patrón colocado en un punto se curva según la curvatura de su envolvente.",
+      "where": "",
+      "behaviour": [
+        "Each arrangement point belongs to one bounding volume.",
+        "A pattern placed on a point takes a position and curvature described relative to that volume: X along it horizontally, Y vertically, an offset away from it, and an orientation.",
+        "A pattern longer than the volume's circumference wraps around it in a spiral.",
+        "Automatic sewing relies on which volume each pattern was placed on."
+      ],
+      "sources": [
+        115001999287,
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.copy",
+      "area": "arrangement3d",
+      "name": "Copy patterns in 3D",
+      "name_es": "Copiar patrones en 3D",
+      "ref": "Copy (3D)",
+      "kind": "action",
+      "summary": "Copies the selected patterns from the 3D window.",
+      "summary_es": "Copia los patrones seleccionados de la ventana 3D.",
+      "where": "Select/Move ▶ Right-Click Pop-Up Menu (on Pattern) ▶ Copy",
+      "shortcut": "Ctrl+C",
+      "behaviour": [
+        "Trims and buttons attached to the patterns are copied with them (5.0.0).",
+        "Copied patterns can be pasted into another running window of the application (3.0.0), on Windows only.",
+        "Buttons and other subsidiary materials on a pattern cannot be pasted into other programs."
+      ],
+      "sources": [
+        115013592007
+      ]
+    },
+    {
+      "key": "arrangement3d.direct-positioning",
+      "area": "arrangement3d",
+      "name": "Place by pointing at a surface",
+      "name_es": "Colocar apuntando a una superficie",
+      "ref": "Direct Positioning",
+      "kind": "tool",
+      "summary": "The selected pattern or imported object follows the pointer over the surface of the garment or avatar and is dropped where clicked.",
+      "summary_es": "El patrón seleccionado o el objeto importado sigue al puntero sobre la superficie de la prenda o del avatar y se suelta donde se hace clic.",
+      "where": "3D Toolbar ▶ Select/Move ▶ click 3D Pattern or OBJ ▶ Direct Positioning",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Keeps the pattern from rotating while it is being placed (4.0.0)."
+        }
+      ],
+      "behaviour": [
+        "Works for patterns and for OBJ objects.",
+        "While hovering a garment or avatar, the item rides on that surface under the pointer.",
+        "A click fixes the placement."
+      ],
+      "sources": [
+        115000513508
+      ]
+    },
+    {
+      "key": "arrangement3d.flip-horizontally",
+      "area": "arrangement3d",
+      "name": "Flip pattern horizontally (3D)",
+      "name_es": "Voltear patrón horizontalmente (3D)",
+      "ref": "Flip Horizontally",
+      "kind": "action",
+      "summary": "Turns the selected pattern over in the 3D window by half a turn.",
+      "summary_es": "Gira el patrón seleccionado media vuelta en la ventana 3D.",
+      "where": "3D Toolbar ▶ Select/Move ▶ Pattern Right-Click Pop-Up Menu ▶ Flip Horizontally",
+      "behaviour": [
+        "The pattern is rotated 180° as a rigid object.",
+        "The manual pairs the axes ambiguously: it says 180° about the Y axis (vertically) or the X axis (horizontally), in that order after naming the commands horizontal first.",
+        "The drape of the pattern is kept during the flip."
+      ],
+      "sources": [
+        115000483207,
+        115012379648
+      ]
+    },
+    {
+      "key": "arrangement3d.flip-normal",
+      "area": "arrangement3d",
+      "name": "Swap fabric face and back",
+      "name_es": "Intercambiar derecho y revés del tejido",
+      "ref": "Flip Normal",
+      "kind": "action",
+      "summary": "Exchanges the right and wrong side of the selected pattern's fabric without moving it; usable before or after draping.",
+      "summary_es": "Intercambia el derecho y el revés del tejido del patrón seleccionado sin moverlo; se puede usar antes o después del drapeado.",
+      "where": "Select/Move ▶ Garment Right-Click Pop-Up Menu ▶ Pattern ▶ Flip Normal",
+      "behaviour": [
+        "Lets the user sew first and fix which side faces out at the end.",
+        "Fold angles on the pattern are flipped together with the normal (2.4.0), so folds keep their physical direction.",
+        "Swaps the front and back of the pattern surface.",
+        "Any fold angles assigned on the flipped pattern are reversed as well."
+      ],
+      "sources": [
+        115000306008,
+        115012225847
+      ]
+    },
+    {
+      "key": "arrangement3d.flip-vertically",
+      "area": "arrangement3d",
+      "name": "Flip pattern vertically (3D)",
+      "name_es": "Voltear patrón verticalmente (3D)",
+      "ref": "Flip Vertically",
+      "kind": "action",
+      "summary": "Turns the selected pattern upside down in the 3D window by half a turn.",
+      "summary_es": "Gira el patrón seleccionado media vuelta en la ventana 3D para ponerlo boca abajo.",
+      "where": "3D Toolbar ▶ Select/Move ▶ Pattern Right-Click Pop-Up Menu ▶ Flip Vertically",
+      "behaviour": [
+        "The pattern is rotated 180° as a rigid object; see the horizontal variant for the axis ambiguity."
+      ],
+      "sources": [
+        115000483207
+      ]
+    },
+    {
+      "key": "arrangement3d.flip-wrap-direction",
+      "area": "arrangement3d",
+      "name": "Flip wrap direction",
+      "name_es": "Invertir sentido de enrollado",
+      "ref": "Flip Wrap Direction",
+      "kind": "action",
+      "summary": "Reverses the direction in which a pattern that is longer than its bounding volume winds around it.",
+      "summary_es": "Invierte el sentido en el que un patrón más largo que su envolvente se enrolla alrededor de ella.",
+      "where": "3D window ▶ right-click on pattern ▶ Flip Wrap Direction",
+      "behaviour": [
+        "Relevant for pieces such as cuffs that overlap themselves when wrapped."
+      ],
+      "sources": [
+        115001999287
+      ]
+    },
+    {
+      "key": "arrangement3d.fold-angle",
+      "area": "arrangement3d",
+      "name": "Fold angle of a line",
+      "name_es": "Ángulo de pliegue de una línea",
+      "ref": "Fold Angle",
+      "kind": "property",
+      "summary": "Angle at which the cloth is folded along an internal line or a sewing line.",
+      "summary_es": "Ángulo con el que se dobla el tejido a lo largo de una línea interna o de una línea de costura.",
+      "where": "Property Editor of the selected Internal Line or Sewing Line ▶ Fold Angle",
+      "params": [
+        {
+          "name": "Fold Angle",
+          "type": "angle",
+          "note": "The manual says to set 0 or 360, whichever is wanted, for a crisp fold."
+        }
+      ],
+      "behaviour": [
+        "Written automatically by the Fold Arrangement tool unless Sync Fold Arrangement Angle is off.",
+        "Flip Normal on a pattern reverses the fold angles assigned to it.",
+        "Sewing lines can be selected by equal Fold Angle from the Edit Sewing right-click menu."
+      ],
+      "sources": [
+        115012225847,
+        115012226507,
+        115012380148
+      ]
+    },
+    {
+      "key": "arrangement3d.fold-arrangement",
+      "area": "arrangement3d",
+      "name": "Pre-fold along internal lines",
+      "name_es": "Plegar previamente por líneas internas",
+      "ref": "Fold Arrangement",
+      "kind": "tool",
+      "summary": "Folds part of a pattern around one of its internal lines by hand before simulating, so seam allowances, collars and cuffs start in a stable folded position.",
+      "summary_es": "Dobla a mano parte de un patrón alrededor de una de sus líneas internas antes de simular, para que los márgenes de costura, los cuellos y los puños empiecen en una posición doblada estable.",
+      "where": "Main Menu ▶ 3D ▶ Fold ▶ Fold Arrangement; 3D Toolbar ▶ Fold Arrangement",
+      "behaviour": [
+        "Selecting the tool shows all internal lines and shapes of the 3D garment.",
+        "Clicking an internal line or shape brings up a folding gizmo.",
+        "Dragging the red or the green axis around the blue circle folds the pattern area on the corresponding side of the line.",
+        "A symmetric pattern is folded symmetrically (6.1).",
+        "Meant to be used after arranging the patterns, but it also works on a garment that is already simulated.",
+        "The pattern needs a reference line to fold on: an internal line or a sewing line.",
+        "Clicking that line shows a gizmo; dragging it folds the pattern to either side.",
+        "Folding updates the Fold Angle of the chosen line automatically, and the new value is shown in the Property Editor.",
+        "The automatic update of Fold Angle can be turned off with the Sync Fold Arrangement Angle user setting."
+      ],
+      "sources": [
+        115000483547,
+        115012226507
+      ]
+    },
+    {
+      "key": "arrangement3d.gizmo",
+      "area": "arrangement3d",
+      "name": "Transform gizmo",
+      "name_es": "Manipulador de transformación",
+      "ref": "Gizmo",
+      "kind": "tool",
+      "summary": "On-screen handle shown on the selected 3D pattern while simulation is off; dragging its parts moves or rotates the selection along one axis or freely.",
+      "summary_es": "Control que aparece en pantalla sobre el patrón 3D seleccionado cuando la simulación está desactivada; al arrastrar sus partes se mueve o gira la selección a lo largo de un eje o libremente.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Garment Pattern (Simulation OFF)",
+      "behaviour": [
+        "Appears when a pattern is selected with Select/Move and simulation is not running.",
+        "Also used for other objects and for avatar joints.",
+        "By default one unified gizmo carries both the move arrows and the rotation rings.",
+        "Colours: red is X (horizontal), green is Y (vertical), blue is Z (depth)."
+      ],
+      "sources": [
+        115000513928
+      ]
+    },
+    {
+      "key": "arrangement3d.gizmo.divided",
+      "area": "arrangement3d",
+      "name": "Divided gizmo preference",
+      "name_es": "Preferencia de manipulador dividido",
+      "ref": "Divided Gizmo",
+      "kind": "setting",
+      "summary": "Replaces the single combined gizmo by three separate states chosen from the keyboard: select only, move, rotate.",
+      "summary_es": "Sustituye el gizmo combinado único por tres estados separados que se eligen con el teclado: solo seleccionar, mover y girar.",
+      "where": "Main Menu ▶ User Setting ▶ 3D ▶ Gizmo ▶ Divided Gizmo",
+      "params": [
+        {
+          "name": "Q",
+          "type": "modifier",
+          "note": "Select state (no handle)."
+        },
+        {
+          "name": "W",
+          "type": "modifier",
+          "note": "Move gizmo."
+        },
+        {
+          "name": "E",
+          "type": "modifier",
+          "note": "Rotate gizmo."
+        }
+      ],
+      "behaviour": [
+        "The unified gizmo is the default; the divided one is an opt-in user setup."
+      ],
+      "sources": [
+        115000513928
+      ]
+    },
+    {
+      "key": "arrangement3d.gizmo.move",
+      "area": "arrangement3d",
+      "name": "Move with the gizmo",
+      "name_es": "Mover con el manipulador",
+      "ref": "Gizmo ▶ Move",
+      "kind": "tool",
+      "summary": "Drags the selection along one axis by its arrow, or freely by the square handle.",
+      "summary_es": "Arrastra la selección a lo largo de un eje con su flecha, o libremente con el tirador cuadrado.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Garment Pattern (Simulation OFF)",
+      "shortcut": "W",
+      "params": [
+        {
+          "name": "Green arrow",
+          "type": "modifier",
+          "note": "Y axis: points up; drag up or down to move vertically."
+        },
+        {
+          "name": "Red arrow",
+          "type": "modifier",
+          "note": "X axis: points right; drag left or right to move horizontally."
+        },
+        {
+          "name": "Blue arrow",
+          "type": "modifier",
+          "note": "Z axis: points forward; drag upward on screen for forward and downward on screen for backward, pushing or pulling the pattern in depth."
+        },
+        {
+          "name": "Yellow square",
+          "type": "modifier",
+          "note": "Free movement in the horizontal and vertical directions."
+        }
+      ],
+      "behaviour": [
+        "The W key selects the move gizmo only when the Divided Gizmo preference is on."
+      ],
+      "sources": [
+        115000513928
+      ]
+    },
+    {
+      "key": "arrangement3d.gizmo.rotate",
+      "area": "arrangement3d",
+      "name": "Rotate with the gizmo",
+      "name_es": "Girar con el manipulador",
+      "ref": "Gizmo ▶ Rotate",
+      "kind": "tool",
+      "summary": "Turns the selection around one axis by dragging the matching ring of the gizmo.",
+      "summary_es": "Gira la selección alrededor de un eje arrastrando el anillo correspondiente del gizmo.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Garment Pattern (Simulation OFF)",
+      "shortcut": "E",
+      "params": [
+        {
+          "name": "Green ring",
+          "type": "modifier",
+          "note": "Y axis: drag left or right to turn around the vertical line."
+        },
+        {
+          "name": "Red ring",
+          "type": "modifier",
+          "note": "X axis: drag up or down to turn around the horizontal line."
+        },
+        {
+          "name": "Blue ring",
+          "type": "modifier",
+          "note": "Z axis: turns around the axis through the centre point, in the plane facing the viewer."
+        }
+      ],
+      "behaviour": [
+        "Hovering a rotation ring changes the pointer to a rotate cursor.",
+        "The E key selects the rotate gizmo only when the Divided Gizmo preference is on."
+      ],
+      "sources": [
+        115000513928
+      ]
+    },
+    {
+      "key": "arrangement3d.mirror-paste",
+      "area": "arrangement3d",
+      "name": "Mirror-paste patterns in 3D",
+      "name_es": "Pegar patrones en espejo en 3D",
+      "ref": "Mirror Paste (3D)",
+      "kind": "action",
+      "summary": "Drops a mirrored copy of the copied patterns at a clicked place in the 3D window.",
+      "summary_es": "Coloca una copia reflejada de los patrones copiados en el lugar donde se hace clic en la ventana 3D.",
+      "where": "3D window, with Select/Move",
+      "shortcut": "Ctrl+R",
+      "behaviour": [
+        "Documented only as a keyboard shortcut used after Ctrl+C."
+      ],
+      "sources": [
+        115013592007
+      ]
+    },
+    {
+      "key": "arrangement3d.paste",
+      "area": "arrangement3d",
+      "name": "Paste patterns in 3D",
+      "name_es": "Pegar patrones en 3D",
+      "ref": "Paste (3D)",
+      "kind": "action",
+      "summary": "Drops a copy of the copied patterns at a clicked place in the 3D window.",
+      "summary_es": "Coloca una copia de los patrones copiados en el lugar donde se hace clic en la ventana 3D.",
+      "where": "Select/Move ▶ Right-Click Pop-Up Menu (on Pattern) ▶ Paste",
+      "shortcut": "Ctrl+V",
+      "behaviour": [
+        "A preview of the copy follows the pointer until the click.",
+        "The new pattern automatically gets a number appended to distinguish it."
+      ],
+      "sources": [
+        115013592007
+      ]
+    },
+    {
+      "key": "arrangement3d.placement.offset",
+      "area": "arrangement3d",
+      "name": "Arrangement offset",
+      "name_es": "Separación de la colocación",
+      "ref": "Offset",
+      "kind": "property",
+      "summary": "Distance kept between the bounding volume and the pattern; changing it also changes how tightly the pattern is curved.",
+      "summary_es": "Distancia que se mantiene entre la envolvente y el patrón; al cambiarla también cambia lo ceñida que queda la curva del patrón.",
+      "where": "3D Toolbar ▶ Select/Move ▶ select 3D Pattern ▶ Property Editor ▶ Arrangement",
+      "params": [
+        {
+          "name": "Offset",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Only shown for patterns that were placed with an arrangement point."
+      ],
+      "sources": [
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.placement.orientation",
+      "area": "arrangement3d",
+      "name": "Arrangement orientation",
+      "name_es": "Orientación de la colocación",
+      "ref": "Orientation",
+      "kind": "property",
+      "summary": "Turns the pattern to another direction relative to its bounding volume.",
+      "summary_es": "Gira el patrón hacia otra dirección respecto a su envolvente.",
+      "where": "3D Toolbar ▶ Select/Move ▶ select 3D Pattern ▶ Property Editor ▶ Arrangement",
+      "params": [
+        {
+          "name": "Orientation",
+          "type": "enum",
+          "note": "The manual does not list the options."
+        }
+      ],
+      "behaviour": [
+        "Only shown for patterns that were placed with an arrangement point."
+      ],
+      "sources": [
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.placement.point-name",
+      "area": "arrangement3d",
+      "name": "Arrangement point name",
+      "name_es": "Nombre del punto de colocación",
+      "ref": "Point Name",
+      "kind": "property",
+      "summary": "Tells which arrangement point the selected pattern is currently placed on.",
+      "summary_es": "Indica en qué punto de colocación está situado actualmente el patrón seleccionado.",
+      "where": "3D Toolbar ▶ Select/Move ▶ select 3D Pattern ▶ Property Editor ▶ Arrangement",
+      "params": [
+        {
+          "name": "Point Name",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Only shown for patterns that were placed with an arrangement point."
+      ],
+      "sources": [
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.placement.position-x",
+      "area": "arrangement3d",
+      "name": "Arrangement position X",
+      "name_es": "Posición X de la colocación",
+      "ref": "Position X",
+      "kind": "property",
+      "summary": "Slides the pattern horizontally around its bounding volume.",
+      "summary_es": "Desliza el patrón horizontalmente alrededor de su envolvente.",
+      "where": "3D Toolbar ▶ Select/Move ▶ select 3D Pattern ▶ Property Editor ▶ Arrangement",
+      "params": [
+        {
+          "name": "Position X",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Only shown for patterns that were placed with an arrangement point.",
+        "The movement follows the surface of the volume, not a straight world axis."
+      ],
+      "sources": [
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.placement.position-y",
+      "area": "arrangement3d",
+      "name": "Arrangement position Y",
+      "name_es": "Posición Y de la colocación",
+      "ref": "Position Y",
+      "kind": "property",
+      "summary": "Slides the pattern vertically along its bounding volume.",
+      "summary_es": "Desliza el patrón verticalmente a lo largo de su envolvente.",
+      "where": "3D Toolbar ▶ Select/Move ▶ select 3D Pattern ▶ Property Editor ▶ Arrangement",
+      "params": [
+        {
+          "name": "Position Y",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Only shown for patterns that were placed with an arrangement point."
+      ],
+      "sources": [
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.placement.shape-style",
+      "area": "arrangement3d",
+      "name": "Arrangement shape style",
+      "name_es": "Estilo de forma de la colocación",
+      "ref": "Shape Style",
+      "kind": "property",
+      "summary": "Switches a pattern placed on an arrangement point between following the curve of the bounding volume and staying flat.",
+      "summary_es": "Alterna un patrón colocado en un punto de colocación entre seguir la curva de la envolvente y mantenerse plano.",
+      "where": "3D Toolbar ▶ Select/Move ▶ select 3D Pattern ▶ Property Editor ▶ Arrangement",
+      "params": [
+        {
+          "name": "Shape Style",
+          "type": "enum",
+          "range": "Flat | Curved"
+        }
+      ],
+      "behaviour": [
+        "Only shown for patterns that were placed with an arrangement point."
+      ],
+      "sources": [
+        115002101968
+      ]
+    },
+    {
+      "key": "arrangement3d.redrape",
+      "area": "arrangement3d",
+      "name": "Re-drape for a resized avatar",
+      "name_es": "Volver a vestir tras cambiar el avatar",
+      "ref": "Re-drape 3D Arrangement",
+      "kind": "action",
+      "summary": "After the avatar's size has been changed, repositions the already draped garment so that it fits around the new body.",
+      "summary_es": "Después de cambiar el tamaño del avatar, vuelve a colocar la prenda ya drapeada para que se ajuste al nuevo cuerpo.",
+      "where": "Main Menu ▶ 3D Garment ▶ Re-drape 3D Arrangement; 3D Toolbar ▶ Re-drape 3D Arrangement",
+      "behaviour": [
+        "Supported only for the product's own avatars and for custom avatars to which a Fitting Suit has been added.",
+        "Flow: drape the garment, change the avatar's measurements, run the command."
+      ],
+      "since": "5.1",
+      "sources": [
+        360034333873
+      ]
+    },
+    {
+      "key": "arrangement3d.reset-2d.all",
+      "area": "arrangement3d",
+      "name": "Lay all patterns flat as in 2D",
+      "name_es": "Extender todos los patrones como en 2D",
+      "ref": "Reset 2D Arrangement (All)",
+      "kind": "action",
+      "summary": "Puts every pattern back in the 3D window flat and laid out as in the 2D window.",
+      "summary_es": "Devuelve todos los patrones a la ventana 3D planos y colocados como en la ventana 2D.",
+      "where": "Main Menu ▶ 3D Garment ▶ Reset 2D Arrangement (All); 3D Toolbar ▶ Reset 2D Arrangement (All)",
+      "sources": [
+        115000512988,
+        115012226947
+      ]
+    },
+    {
+      "key": "arrangement3d.reset-2d.selected",
+      "area": "arrangement3d",
+      "name": "Lay selected patterns flat as in 2D",
+      "name_es": "Extender los patrones seleccionados como en 2D",
+      "ref": "Reset 2D Arrangement (Selected)",
+      "kind": "action",
+      "summary": "Puts the selected patterns back in the 3D window flat and laid out exactly as they are in the 2D window.",
+      "summary_es": "Devuelve los patrones seleccionados a la ventana 3D planos y colocados exactamente como están en la ventana 2D.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Reset 2D Arrangement (Selected)",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Hold while clicking to select several patterns."
+        }
+      ],
+      "sources": [
+        115000512988,
+        115012381148
+      ]
+    },
+    {
+      "key": "arrangement3d.reset-3d.all",
+      "area": "arrangement3d",
+      "name": "Restore pre-simulation placement (all)",
+      "name_es": "Restaurar colocación previa (todos)",
+      "ref": "Reset 3D Arrangement (All)",
+      "kind": "action",
+      "summary": "Returns every pattern to its arranged, undraped state from before simulation.",
+      "summary_es": "Devuelve todos los patrones a su estado colocado y sin drapear de antes de la simulación.",
+      "where": "Main Menu ▶ 3D Garment ▶ Reset 3D Arrangement (All); 3D Toolbar ▶ Reset 3D Arrangement (All)",
+      "behaviour": [
+        "Use it when the garment did not drape well after arranging."
+      ],
+      "sources": [
+        115000513128,
+        115012381188
+      ]
+    },
+    {
+      "key": "arrangement3d.reset-3d.selected",
+      "area": "arrangement3d",
+      "name": "Restore pre-simulation placement (selected)",
+      "name_es": "Restaurar colocación previa (seleccionados)",
+      "ref": "Reset 3D Arrangement (Selected)",
+      "kind": "action",
+      "summary": "Returns the selected patterns to the position and shape they had around the avatar before simulation was run.",
+      "summary_es": "Devuelve los patrones seleccionados a la posición y la forma que tenían alrededor del avatar antes de ejecutar la simulación.",
+      "where": "3D Pattern Right-Click Pop-Up Menu ▶ Reset 3D Arrangement (Selected)",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Hold while clicking to select several patterns."
+        }
+      ],
+      "behaviour": [
+        "Intended for when draping went wrong after arranging around the avatar.",
+        "A pattern placed with arrangement points is curved around the body; the reset returns it to its original flat state.",
+        "Use it when the garment did not drape well after arranging.",
+        "Only the right-clicked or selected patterns are affected."
+      ],
+      "sources": [
+        115000513128,
+        115012381208
+      ]
+    },
+    {
+      "key": "arrangement3d.reverse-arrange.horizontally",
+      "area": "arrangement3d",
+      "name": "Mirror placement horizontally, keep curve",
+      "name_es": "Invertir colocación horizontal con curvatura",
+      "ref": "Reverse-Arrange ▶ Horizontally",
+      "kind": "action",
+      "summary": "Flips a pattern left to right while it stays wrapped with the same curvature around the avatar.",
+      "summary_es": "Voltea un patrón de izquierda a derecha mientras sigue envuelto con la misma curvatura alrededor del avatar.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Reverse-Arrange ▶ Horizontally",
+      "behaviour": [
+        "Keeping the curvature only applies to patterns placed with arrangement points."
+      ],
+      "sources": [
+        115000512708
+      ]
+    },
+    {
+      "key": "arrangement3d.reverse-arrange.vertically",
+      "area": "arrangement3d",
+      "name": "Mirror placement vertically, keep curve",
+      "name_es": "Invertir colocación vertical con curvatura",
+      "ref": "Reverse-Arrange ▶ Vertically",
+      "kind": "action",
+      "summary": "Flips a pattern top to bottom while it stays wrapped with the same curvature around the avatar.",
+      "summary_es": "Voltea un patrón de arriba abajo mientras sigue envuelto con la misma curvatura alrededor del avatar.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Reverse-Arrange ▶ Vertically",
+      "behaviour": [
+        "Keeping the curvature only applies to patterns placed with arrangement points.",
+        "Meant for patterns that were wrapped around the avatar with Arrangement Points.",
+        "The pattern is flipped top to bottom and its wrapped curvature is retained.",
+        "It is one item of a Reverse Arrange submenu; the horizontal counterpart is not described in this article."
+      ],
+      "sources": [
+        115000512708,
+        115012379688
+      ]
+    },
+    {
+      "key": "arrangement3d.show-arrangement-points",
+      "area": "arrangement3d",
+      "name": "Show arrangement points",
+      "name_es": "Mostrar puntos de colocación",
+      "ref": "Show Arrangement Points",
+      "kind": "mode",
+      "summary": "Displays the clickable arrangement points around the avatar so patterns can be placed on them.",
+      "summary_es": "Muestra los puntos de colocación en los que se puede hacer clic alrededor del avatar para poder colocar patrones en ellos.",
+      "where": "Avatar Display ▶ Show Arrangement Points",
+      "behaviour": [
+        "The points are generated from the bounding volumes that surround the avatar."
+      ],
+      "sources": [
+        115001999287
+      ]
+    },
+    {
+      "key": "arrangement3d.smart-arrangement",
+      "area": "arrangement3d",
+      "name": "Place new pattern at its seam",
+      "name_es": "Colocar un patrón nuevo junto a su costura",
+      "ref": "Smart Arrangement",
+      "kind": "action",
+      "summary": "Moves a newly sewn pattern to where its seam is on the already draped garment, leaving the drape of the rest untouched.",
+      "summary_es": "Lleva un patrón recién cosido al lugar donde está su costura en la prenda ya drapeada, sin tocar el drapeado del resto.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Smart Arrangement",
+      "behaviour": [
+        "Prerequisite: the new pattern is sewn to a pattern that is already draped.",
+        "The existing drape is kept; only the selected pattern is repositioned.",
+        "The pattern lands beside its sewn partner.",
+        "The existing drape of the pattern is preserved: it is not flattened or distorted by the move."
+      ],
+      "since": "3.0.0",
+      "sources": [
+        115000525027,
+        115012225927
+      ]
+    },
+    {
+      "key": "arrangement3d.superimpose.over",
+      "area": "arrangement3d",
+      "name": "Superimpose over sewn partner",
+      "name_es": "Superponer encima de la pieza cosida",
+      "ref": "Superimpose (Over)",
+      "kind": "action",
+      "summary": "Places the selected pattern directly on top of the pattern it is sewn to.",
+      "summary_es": "Coloca el patrón seleccionado directamente encima del patrón al que está cosido.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Superimpose (Over)",
+      "behaviour": [
+        "Only works for a pattern that is already sewn to another one.",
+        "Typical for facings, linings, cuffs, collars and other pieces that must lie right on another piece.",
+        "Usual flow: sew the new pattern to the draped one with the 2D sewing tools, then superimpose it.",
+        "Only available for a pattern that is sewn to another one.",
+        "The selected pattern is laid above its sewn partner along the partner's surface."
+      ],
+      "sources": [
+        115000512508,
+        115012379728
+      ]
+    },
+    {
+      "key": "arrangement3d.superimpose.side",
+      "area": "arrangement3d",
+      "name": "Superimpose beside sewn partner",
+      "name_es": "Superponer al lado de la pieza cosida",
+      "ref": "Superimpose (Side)",
+      "kind": "action",
+      "summary": "Places the selected pattern at the side of the pattern it is sewn to.",
+      "summary_es": "Coloca el patrón seleccionado al lado del patrón al que está cosido.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Superimpose (Side)",
+      "behaviour": [
+        "Only works for a pattern that is already sewn to another one.",
+        "The manual names the option without describing the resulting placement in detail.",
+        "Only available for a pattern that is sewn to another one.",
+        "The selected pattern is positioned alongside its sewn partner, at the partner's side."
+      ],
+      "sources": [
+        115000512508,
+        115012379748
+      ]
+    },
+    {
+      "key": "arrangement3d.superimpose.under",
+      "area": "arrangement3d",
+      "name": "Superimpose under sewn partner",
+      "name_es": "Superponer debajo de la pieza cosida",
+      "ref": "Superimpose (Under)",
+      "kind": "action",
+      "summary": "Places the selected pattern directly beneath the pattern it is sewn to.",
+      "summary_es": "Coloca el patrón seleccionado directamente debajo del patrón al que está cosido.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Pattern Right-Click Pop-Up Menu ▶ Superimpose (Under)",
+      "behaviour": [
+        "Only works for a pattern that is already sewn to another one.",
+        "Only available for a pattern that is sewn to another one.",
+        "The selected pattern is laid below its sewn partner along the partner's surface."
+      ],
+      "sources": [
+        115000512508,
+        115012225947
+      ]
+    },
+    {
+      "key": "arrangement3d.zoom-extents-all",
+      "area": "arrangement3d",
+      "name": "Frame everything in the 3D view",
+      "name_es": "Encuadrar todo en la vista 3D",
+      "ref": "Zoom Extents All",
+      "kind": "action",
+      "summary": "Adjusts the 3D view so all patterns are visible, or recentres it on the centre of the 3D grid.",
+      "summary_es": "Ajusta la vista 3D para que se vean todos los patrones o la vuelve a centrar en el centro de la rejilla 3D.",
+      "where": "Right-Click Pop-Up Menu (on 3D Window) ▶ Zoom Extents All",
+      "behaviour": [
+        "The manual does not say when it frames the patterns and when it falls back to the grid centre."
+      ],
+      "sources": [
+        115013408408
+      ]
+    }
+  ]
+}

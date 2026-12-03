@@ -1,0 +1,1556 @@
+{
+  "file": "graphic",
+  "entries": [
+    {
+      "key": "graphic.2d-measurements",
+      "area": "graphic",
+      "name": "Graphic position readout in 2D",
+      "name_es": "Lectura de posición del gráfico en 2D",
+      "ref": "2D Measurements",
+      "kind": "property",
+      "summary": "A set of measurement options that, when clicked, display dimension lines giving the position of the graphic inside its 2D pattern.",
+      "summary_es": "Un conjunto de opciones de medición que, al hacer clic, muestran líneas de cota que indican la posición del gráfico dentro de su patrón 2D.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ 2D Measurements",
+      "behaviour": [
+        "The manual does not list the individual options."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.add-2d",
+      "area": "graphic",
+      "name": "Add a graphic on a 2D pattern",
+      "name_es": "Añadir un gráfico sobre un patrón 2D",
+      "ref": "Graphic (2D Pattern)",
+      "kind": "tool",
+      "summary": "Places an image as a graphic (a placed print) on a pattern by clicking a spot in the 2D window.",
+      "summary_es": "Coloca una imagen como gráfico (un estampado colocado) en un patrón haciendo clic en un punto de la ventana 2D.",
+      "where": "2D toolbar ▶ Graphic (2D Pattern); Main Menu ▶ Materials ▶ Graphic ▶ Graphic (2D Pattern)",
+      "params": [
+        {
+          "name": "Image file",
+          "type": "file",
+          "note": "Chosen in the file browser that opens with the tool."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Field of the Add Graphic window."
+        },
+        {
+          "name": "Height",
+          "type": "length",
+          "note": "Field of the Add Graphic window."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Field of the Add Graphic window, only in the 2D variant."
+        }
+      ],
+      "behaviour": [
+        "Choosing the tool opens the file browser first.",
+        "Once an image is chosen the pointer becomes a graphic icon.",
+        "Over a pattern, guide lines show the distances from the centre of the graphic to the pattern outlines.",
+        "A click sets the position; the Add Graphic window then asks for size and position, and OK creates the graphic."
+      ],
+      "sources": [
+        115012226567
+      ]
+    },
+    {
+      "key": "graphic.add-3d",
+      "area": "graphic",
+      "name": "Add a graphic on the 3D garment",
+      "name_es": "Añadir un gráfico sobre la prenda 3D",
+      "ref": "Graphic (3D Pattern)",
+      "kind": "tool",
+      "summary": "Places an image as a graphic (a placed print) on the garment by clicking a spot in the 3D window.",
+      "summary_es": "Coloca una imagen como gráfico (un estampado colocado) en la prenda haciendo clic en un punto de la ventana 3D.",
+      "where": "3D toolbar ▶ Graphic (3D Pattern); Main Menu ▶ Material ▶ Graphic ▶ Graphic (3D Pattern)",
+      "params": [
+        {
+          "name": "Image file",
+          "type": "file",
+          "note": "Chosen in the file browser that opens with the tool."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Field of the Add Graphic window."
+        },
+        {
+          "name": "Height",
+          "type": "length",
+          "note": "Field of the Add Graphic window."
+        }
+      ],
+      "behaviour": [
+        "Choosing the tool opens the file browser first.",
+        "Once an image is chosen the pointer becomes a graphic icon; a click on the garment sets the position.",
+        "The Add Graphic window then asks for the size; OK creates the graphic."
+      ],
+      "sources": [
+        115012380528
+      ]
+    },
+    {
+      "key": "graphic.add-graphic-window",
+      "area": "graphic",
+      "name": "Add graphic size and position",
+      "name_es": "Tamaño y posición al añadir un gráfico",
+      "ref": "Add Graphic",
+      "kind": "panel",
+      "summary": "Dialog shown when a graphic is added, for setting its size and, in the 2D window, where it lies on the pattern.",
+      "summary_es": "Cuadro de diálogo que aparece al añadir un gráfico, para ajustar su tamaño y, en la ventana 2D, dónde se sitúa sobre el patrón.",
+      "where": "2D/3D Toolbar ▶ Graphic (2D Pattern / 3D Pattern) ▶ choose the file",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Outline",
+          "type": "length",
+          "note": "2D window only: margin between the pattern outline and the outline of the graphic."
+        },
+        {
+          "name": "Center",
+          "type": "length",
+          "note": "2D window only: distance between the pattern outline and the centre of the graphic."
+        }
+      ],
+      "behaviour": [
+        "From the 3D toolbar tool the window offers Width and Height.",
+        "From the 2D toolbar tool it also offers Outline and Center for positioning.",
+        "OK places the graphic."
+      ],
+      "sources": [
+        115015820708
+      ]
+    },
+    {
+      "key": "graphic.ai-artboard-preview",
+      "area": "graphic",
+      "name": "Illustrator artboard picker",
+      "name_es": "Selector de mesas de trabajo de Illustrator",
+      "ref": "Preview and Select AI Artboards",
+      "kind": "panel",
+      "summary": "When an Illustrator file added as a graphic holds several artboards, a preview window lets the wanted one be chosen.",
+      "summary_es": "Cuando un archivo de Illustrator añadido como gráfico contiene varias mesas de trabajo, una ventana de vista previa permite elegir la que se quiera.",
+      "where": "2D/3D Toolbar ▶ Graphic (2D Pattern / 3D Pattern); Main Menu ▶ Materials ▶ Graphics ▶ Graphic (2D/3D)",
+      "behaviour": [
+        "The preview appears only for files with more than one artboard.",
+        "After an artboard is chosen, the Add Graphic window opens."
+      ],
+      "sources": [
+        115015820708
+      ]
+    },
+    {
+      "key": "graphic.blend-with-base-fabric",
+      "area": "graphic",
+      "name": "Blend graphic with base fabric",
+      "name_es": "Fundir el gráfico con el tejido base",
+      "ref": "Blend with Base Fabric / Use the same map as the fabric",
+      "kind": "property",
+      "summary": "Makes a graphic take over the surface maps of the fabric underneath so it looks printed into the cloth rather than laid on top.",
+      "summary_es": "Hace que un gráfico adopte los mapas de superficie del tejido que hay debajo para que parezca impreso en la tela en lugar de superpuesto.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Material",
+      "params": [
+        {
+          "name": "Use the same map as the fabric",
+          "type": "bool",
+          "note": "One check box per map, for picking individual maps when the print type is not Blend with Base Fabric."
+        }
+      ],
+      "behaviour": [
+        "With the Blend with Base Fabric print type, all PBR maps of the pattern's fabric are applied and blended automatically.",
+        "The maps concerned are Normal, Displacement, Opacity, Roughness and Metalness.",
+        "With any other print type the user chooses map by map which ones follow the fabric.",
+        "The maps come from the fabric assigned to the pattern the graphic is placed on."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.classification",
+      "area": "graphic",
+      "name": "Graphic classification",
+      "name_es": "Clasificación del gráfico",
+      "ref": "Classification",
+      "kind": "property",
+      "summary": "Labels a graphic style by production technique.",
+      "summary_es": "Etiqueta un estilo de gráfico según la técnica de producción.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Information ▶ Classification",
+      "params": [
+        {
+          "name": "Classification",
+          "type": "enum",
+          "range": "Embroidery | Logo | Print | Wash (Jeanologia)"
+        }
+      ],
+      "behaviour": [
+        "Reported in the pitch sheet and used to classify the graphic in the tech pack."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.copy-paste",
+      "area": "graphic",
+      "name": "Copy and paste graphic",
+      "name_es": "Copiar y pegar gráfico",
+      "ref": "Copy / Paste",
+      "kind": "action",
+      "summary": "Copies the selected graphic and lets the user drop the copy at another place in the 2D window.",
+      "summary_es": "Copia el gráfico seleccionado y permite al usuario soltar la copia en otro lugar de la ventana 2D.",
+      "where": "Right-click a graphic ▶ Copy, Paste",
+      "shortcut": "Ctrl+C, Ctrl+V",
+      "behaviour": [
+        "The graphic is selected with Transform Graphic or Edit Texture in the 2D window.",
+        "After Paste the copy follows the pointer until the user clicks to place it."
+      ],
+      "sources": [
+        115000513808,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.crop",
+      "area": "graphic",
+      "name": "Crop graphic",
+      "name_es": "Recortar gráfico",
+      "ref": "Crop Graphic",
+      "kind": "tool",
+      "summary": "Cuts the graphic down to a rectangle the user drags, or enlarges its frame beyond the artwork.",
+      "summary_es": "Recorta el gráfico a un rectángulo que el usuario arrastra, o amplía su marco más allá de la ilustración.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Crop Graphic; Property Editor ▶ Graphic Transformation ▶ Crop",
+      "params": [
+        {
+          "name": "Shift while dragging",
+          "type": "modifier",
+          "note": "Keeps the aspect ratio of the crop frame."
+        },
+        {
+          "name": "Right-click while dragging",
+          "type": "modifier",
+          "note": "Opens fields to type an exact size, confirmed with Accept."
+        },
+        {
+          "name": "Crop",
+          "type": "bool",
+          "note": "Check box under Graphic Transformation; switches the crop on and off without losing it."
+        }
+      ],
+      "behaviour": [
+        "The crop is non-destructive: unchecking Crop shows the full original graphic and checking it again restores the last crop.",
+        "The crop frame may be dragged outside the graphic, which adds empty space around it; how that space is filled is a separate setting."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.custom-measurements",
+      "area": "graphic",
+      "name": "Graphic placement measurements",
+      "name_es": "Medidas de colocación del gráfico",
+      "ref": "Custom Measurements",
+      "kind": "tool",
+      "summary": "Creates dimension lines from chosen anchor points on a graphic to the outline or a point of its pattern, so placement can be read and set as exact distances.",
+      "summary_es": "Crea líneas de cota desde puntos de anclaje elegidos en un gráfico hasta el contorno o un punto de su patrón, para poder leer y fijar la colocación como distancias exactas.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Custom Measurements",
+      "behaviour": [
+        "Started with the Transform Graphic tool from the 2D toolbar.",
+        "Two kinds exist: an automatic straight-line measurement and a free X and Y measurement from a picked point.",
+        "Every measurement created is listed in the Property Editor, where it can be renamed or deleted.",
+        "A measurement is live: it also drives the graphic when its values are edited."
+      ],
+      "since": "2026.0",
+      "sources": [
+        360049969394,
+        55409880106521
+      ]
+    },
+    {
+      "key": "graphic.custom-measurements.lock-to",
+      "area": "graphic",
+      "name": "Measurement anchor lock",
+      "name_es": "Anclaje de la medida",
+      "ref": "Lock to",
+      "kind": "property",
+      "summary": "Decides whether a placement measurement stays attached to the graphic's edge or to a fixed spot on the pattern outline.",
+      "summary_es": "Decide si una medición de colocación queda vinculada al borde del gráfico o a un punto fijo del contorno del patrón.",
+      "where": "",
+      "params": [
+        {
+          "name": "Lock to",
+          "type": "enum",
+          "range": "Graphic Outline | Pattern Outline",
+          "default": "Graphic Outline"
+        }
+      ],
+      "behaviour": [
+        "Graphic Outline: the anchor follows the artwork through moves and scaling, so the measurement stays relative to the graphic's edges.",
+        "Pattern Outline: the anchor stays where it was put on the pattern; moving the graphic by hand changes the measured distance."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55409880106521
+      ]
+    },
+    {
+      "key": "graphic.custom-measurements.straight",
+      "area": "graphic",
+      "name": "Straight-line placement measurement",
+      "name_es": "Medida de colocación en línea recta",
+      "ref": "Straight line Custom Measurements",
+      "kind": "tool",
+      "summary": "With Custom Measurements active, a click on the pattern outline inside the horizontal or vertical span of the graphic creates a straight measurement between graphic and outline automatically.",
+      "summary_es": "Con Custom Measurements activado, un clic en el contorno del patrón dentro del intervalo horizontal o vertical del gráfico crea automáticamente una medición recta entre el gráfico y el contorno.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Custom Measurements ▶ click the Pattern Outline",
+      "behaviour": [
+        "The outline has to be clicked at a spot level with the graphic, horizontally or vertically, that is, inside the band the graphic spans.",
+        "The result is a purely horizontal or purely vertical distance.",
+        "Which end the measurement is tied to is governed by the Lock to setting."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55409880106521
+      ]
+    },
+    {
+      "key": "graphic.custom-measurements.xy",
+      "area": "graphic",
+      "name": "X and Y placement measurement",
+      "name_es": "Medida de colocación en X e Y",
+      "ref": "X&Y Measurement Coordinates",
+      "kind": "tool",
+      "summary": "Measures from a start point picked on the graphic to a target outline or point on the pattern, giving separate X and Y distances.",
+      "summary_es": "Mide desde un punto inicial elegido en el gráfico hasta un contorno o punto de destino en el patrón, dando las distancias X e Y por separado.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Custom Measurements ▶ click the graphic, then the Pattern Outline/Point",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Snap Selection: shows candidate start points and snaps to the nearest."
+        }
+      ],
+      "behaviour": [
+        "Free Selection: without a modifier any location inside the graphic area can be the start point.",
+        "Snap Selection offers the corners, centre and edge midpoints of the graphic's bounding box.",
+        "Snap Selection also proposes points derived from the image content itself, generated from the artwork's look and geometry.",
+        "The pointer jumps to the nearest proposed point.",
+        "The second click, on a pattern outline or pattern point, completes the measurement."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55409880106521
+      ]
+    },
+    {
+      "key": "graphic.delete",
+      "area": "graphic",
+      "name": "Delete graphic",
+      "name_es": "Eliminar gráfico",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected graphic placement from its pattern.",
+      "summary_es": "Elimina la colocación de gráfico seleccionada de su patrón.",
+      "where": "Right-click a graphic ▶ Delete",
+      "behaviour": [
+        "The graphic is selected with Transform Graphic or the 2D Edit Texture tool."
+      ],
+      "sources": [
+        115000513828,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.description-fields",
+      "area": "graphic",
+      "name": "Graphic description and custom fields",
+      "name_es": "Descripción y campos personalizados",
+      "ref": "Description / custom fields / additional information",
+      "kind": "property",
+      "summary": "Notes attached to a graphic in its Property Editor: a description, user-defined fields and additional information.",
+      "summary_es": "Notas asociadas a un gráfico en su Property Editor: una descripción, campos definidos por el usuario e información adicional.",
+      "where": "Graphic Property Editor",
+      "behaviour": [
+        "These texts are carried into the Export Pitch Sheet window and into the PDF.",
+        "They are the only pitch-sheet notes stored in the project; notes typed in the export window are not saved."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.duplicate-to-symmetric",
+      "area": "graphic",
+      "name": "Duplicate graphic to symmetric pattern",
+      "name_es": "Duplicar gráfico en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates a copy of the selected graphic on the pattern that is the symmetric partner of the one it sits on.",
+      "summary_es": "Crea una copia del gráfico seleccionado en el patrón que es la pareja simétrica de la que está colocada.",
+      "where": "Right-click a graphic ▶ Duplicate to Symmetric Pattern",
+      "behaviour": [
+        "Only works when the graphic is on a pattern that has a symmetric partner.",
+        "The graphic is selected with Transform Graphic or Edit Texture in the 2D window."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115000513808
+      ]
+    },
+    {
+      "key": "graphic.edge-extend-fill",
+      "area": "graphic",
+      "name": "Fill for the extended crop area",
+      "name_es": "Relleno del área ampliada del recorte",
+      "ref": "Edge Extend Fill",
+      "kind": "property",
+      "summary": "Chooses what fills the space created when the crop frame is larger than the graphic.",
+      "summary_es": "Elige qué rellena el espacio creado cuando el marco de recorte es mayor que el gráfico.",
+      "where": "Object Browser ▶ Graphic tab ▶ select the graphic ▶ Property Editor ▶ Edge Extend Fill (just below the Crop check box)",
+      "params": [
+        {
+          "name": "Edge Extend Fill",
+          "type": "enum",
+          "range": "Transparent | Edge Extend | Tile | Solid Color",
+          "default": "Transparent"
+        },
+        {
+          "name": "Fill Color",
+          "type": "color",
+          "note": "Used when the fill is Solid Color."
+        }
+      ],
+      "behaviour": [
+        "The option is only offered while the crop frame reaches outside the graphic.",
+        "Transparent leaves the added area empty.",
+        "Edge Extend stretches the outermost pixels of the graphic outward.",
+        "Tile repeats the graphic into the added area.",
+        "Solid Color paints the added area with a single colour."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.export-pitch-sheet",
+      "area": "graphic",
+      "name": "Export graphic pitch sheet",
+      "name_es": "Exportar la hoja de especificación del gráfico",
+      "ref": "Export Pitch Sheet",
+      "kind": "action",
+      "summary": "Collects everything a print vendor needs about the placed graphics of a project into one window and writes it to a PDF, one sheet per graphic and colorway.",
+      "summary_es": "Reúne en una sola ventana todo lo que un proveedor de impresión necesita sobre los gráficos colocados de un proyecto y lo escribe en un PDF, con una hoja por gráfico y combinación de colores.",
+      "where": "Object Browser ▶ right-click a graphic ▶ Export Pitch Sheet; File ▶ Export ▶ Graphics",
+      "params": [
+        {
+          "name": "Graphic styles",
+          "type": "choice-list",
+          "note": "Checked items are exported."
+        },
+        {
+          "name": "Instances",
+          "type": "choice-list",
+          "note": "Checked placements are exported."
+        },
+        {
+          "name": "Colorways",
+          "type": "choice-list",
+          "note": "Checked colorways are exported."
+        },
+        {
+          "name": "Sizes",
+          "type": "choice-list",
+          "note": "Checked grading sizes are exported."
+        },
+        {
+          "name": "Eye button per title or field",
+          "type": "bool",
+          "note": "Shows or hides that piece of information in the PDF."
+        },
+        {
+          "name": "Extra description",
+          "type": "text",
+          "note": "Typed in the export window; goes to the PDF only."
+        },
+        {
+          "name": "Custom fields",
+          "type": "text",
+          "note": "Typed in the export window; goes to the PDF only."
+        }
+      ],
+      "behaviour": [
+        "Opened from a graphic's context menu, only that graphic starts checked; the other placed graphics are listed unchecked.",
+        "Opened from the File menu, every graphic used in the project starts checked.",
+        "The window opens already filled in from the project data.",
+        "Sheet content: position of the graphic on each pattern in a 2D view with its width and height.",
+        "Sheet content: distances from a fixed reference point of the pattern, for example the High Point Shoulder.",
+        "Sheet content: the graphic's dimensions for every grading size.",
+        "Sheet content: name, item number, classification, description and print type.",
+        "Sheet content: colour name and colour codes in HEX, RGB, HSV or CMYK.",
+        "Sheet content: a reference image of the graphic on the garment, plus custom fields for production notes.",
+        "The file is produced with the Download as PDF button.",
+        "Description and custom fields added in the window are not stored in the project.",
+        "All other values are read-only here; they are corrected in the project and exported again."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.face",
+      "area": "graphic",
+      "name": "Graphic fabric side",
+      "name_es": "Cara del tejido para el gráfico",
+      "ref": "Face",
+      "kind": "property",
+      "summary": "Places a graphic on the front of the pattern, on its back, or on both sides.",
+      "summary_es": "Coloca un gráfico en la cara frontal del patrón, en su cara posterior o en ambas caras.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Configuration ▶ Face",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "front | back | both"
+        }
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.faq-embroidery",
+      "area": "graphic",
+      "name": "Ways to represent embroidery",
+      "name_es": "Formas de representar bordados",
+      "ref": "How can I express embroidery in CLO?",
+      "kind": "concept",
+      "summary": "Embroidery is represented either as a flat graphic or as a separate stiff pattern piece sewn onto the garment, starting from a scanned or painted embroidery image.",
+      "summary_es": "El bordado se representa como un gráfico plano o como una pieza de patrón rígida y aparte cosida a la prenda, partiendo de una imagen de bordado escaneada o pintada.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Flat embroidery: add the embroidery image to the garment with the Graphic tools.",
+        "Embroidery with thickness, step 1: create a rectangle pattern, give it a new fabric and add the texture.",
+        "Step 2: draw internal lines in the shape of the embroidery on it and cut along them; delete the unneeded part.",
+        "Step 3: duplicate the outline of the embroidery piece as an internal shape on the garment pattern and sew the piece to it.",
+        "Step 4: set the fabric of the embroidery piece to the Fusible Rigid preset and its Particle Distance to 5.",
+        "Without a scan, the embroidery look is painted in an image editor first and then used in either method."
+      ],
+      "sources": [
+        115013821908
+      ]
+    },
+    {
+      "key": "graphic.flip-horizontal",
+      "area": "graphic",
+      "name": "Flip graphic horizontally",
+      "name_es": "Voltear gráfico horizontalmente",
+      "ref": "Flip Horizontally",
+      "kind": "action",
+      "summary": "Mirrors the selected graphic left to right.",
+      "summary_es": "Voltea el gráfico seleccionado de izquierda a derecha.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Flip Horizontally",
+      "behaviour": [
+        "Only available in the 2D window."
+      ],
+      "sources": [
+        115002728168,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.flip-vertical",
+      "area": "graphic",
+      "name": "Flip graphic vertically",
+      "name_es": "Voltear gráfico verticalmente",
+      "ref": "Flip Vertically",
+      "kind": "action",
+      "summary": "Mirrors the selected graphic top to bottom.",
+      "summary_es": "Voltea el gráfico seleccionado de arriba abajo.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Flip Vertically",
+      "behaviour": [
+        "Only available in the 2D window."
+      ],
+      "sources": [
+        115002728168,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.fur-trimmer",
+      "area": "graphic",
+      "name": "Trim fur under graphic",
+      "name_es": "Recortar el pelo bajo el gráfico",
+      "ref": "Fur Trimmer",
+      "kind": "property",
+      "summary": "Suppresses fur inside the area of a graphic so the artwork stays readable on fur materials.",
+      "summary_es": "Suprime el pelo dentro del área de un gráfico para que la ilustración siga siendo legible en materiales de pelo.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Configuration ▶ Fur Trimmer",
+      "params": [
+        {
+          "name": "Fur Trimmer",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Relevant for the Fur (Render) and Fur_Strand material types.",
+        "When on, no fur strands are generated where the graphic lies."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.group",
+      "area": "graphic",
+      "name": "Graphic group",
+      "name_es": "Grupo de gráficos",
+      "ref": "Group Graphics",
+      "kind": "concept",
+      "summary": "A graphic group bundles several graphics into one object that is moved, rotated, scaled, locked and ordered as a unit. Every member stays a graphic in its own right, with its own properties.",
+      "summary_es": "Un grupo de gráficos reúne varios gráficos en un solo objeto que se mueve, gira, escala, bloquea y ordena como una unidad. Cada miembro sigue siendo un gráfico por derecho propio, con sus propias propiedades.",
+      "where": "Object Browser ▶ Graphic tab; 2D/3D Toolbar ▶ Transform Graphic",
+      "behaviour": [
+        "A group is an ordered stack of layers; its members are called sub-layers.",
+        "Each member keeps its own properties, including its own editable cost.",
+        "With Transform Graphic active in the 2D/3D toolbar, a click on a group selects the whole group.",
+        "The selected group or sub-layer is moved, rotated or scaled with the gizmo.",
+        "Right-clicking while dragging opens the numeric dialog for the transform.",
+        "A graphic cannot be transferred from one group to another.",
+        "Groups can be made in three ways: adding graphics to an existing graphic, importing an Illustrator file as a group, or grouping graphics already in the Object Browser."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.add-by-drag",
+      "area": "graphic",
+      "name": "Drop a graphic into a group",
+      "name_es": "Soltar un gráfico dentro de un grupo",
+      "ref": "Drag and drop into a Group",
+      "kind": "action",
+      "summary": "Dragging a stand-alone graphic onto a group adds it to that group as a new sub-layer.",
+      "summary_es": "Al arrastrar un gráfico independiente sobre un grupo, se añade a ese grupo como una nueva subcapa.",
+      "where": "Object Browser ▶ Graphic tab",
+      "behaviour": [
+        "Only individual (ungrouped) graphics can be dropped in; a graphic that already belongs to a group cannot move to another group."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.add-to-graphic",
+      "area": "graphic",
+      "name": "Add graphics to a graphic as a group",
+      "name_es": "Añadir gráficos a un gráfico como grupo",
+      "ref": "+ button (Graphic tab)",
+      "kind": "action",
+      "summary": "Turns an existing graphic into a group by attaching more graphic files to it. The original becomes the first layer and the new files become sub-layers under it.",
+      "summary_es": "Convierte un gráfico existente en un grupo adjuntándole más archivos de gráfico. El original pasa a ser la primera capa y los nuevos archivos se convierten en subcapas por debajo.",
+      "where": "Object Browser ▶ Graphic tab ▶ + button to the right of a graphic",
+      "params": [
+        {
+          "name": "Graphic files",
+          "type": "file",
+          "note": "One or more files chosen in the file dialog, confirmed with Open."
+        }
+      ],
+      "behaviour": [
+        "The graphic that owned the + button becomes layer 1 of the new group.",
+        "The newly chosen graphics are placed below it as sub-layers.",
+        "Several files can be picked in one go."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.colorway-color",
+      "area": "graphic",
+      "name": "Sub-layer colour per colorway",
+      "name_es": "Color de subcapa por variante de color",
+      "ref": "Colorway (Group Graphics)",
+      "kind": "property",
+      "summary": "Each sub-layer of a group can carry a different colour in each colorway.",
+      "summary_es": "Cada subcapa de un grupo puede tener un color distinto en cada combinación de colores.",
+      "where": "",
+      "params": [
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Set separately for every sub-layer and every colorway."
+        }
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.cost",
+      "area": "graphic",
+      "name": "Group cost per unit",
+      "name_es": "Coste por unidad del grupo",
+      "ref": "Cost / Per Unit (group)",
+      "kind": "property",
+      "summary": "Read-only field on a selected group showing the sum of the costs of all graphics it contains.",
+      "summary_es": "Campo de solo lectura en un grupo seleccionado que muestra la suma de los costes de todos los gráficos que contiene.",
+      "where": "Property Editor (group selected) ▶ Cost / Per Unit",
+      "behaviour": [
+        "The group total cannot be typed in; it is derived from the members.",
+        "Every member graphic keeps its own cost field, which stays editable."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.create-from-copies",
+      "area": "graphic",
+      "name": "Group selected graphics",
+      "name_es": "Agrupar gráficos seleccionados",
+      "ref": "Create Group from Copies",
+      "kind": "action",
+      "summary": "Builds a group out of several graphics that are already listed in the Object Browser.",
+      "summary_es": "Crea un grupo a partir de varios gráficos que ya aparecen en el Object Browser.",
+      "where": "Object Browser ▶ Graphic tab ▶ select multiple graphics ▶ right-click ▶ Create Group from Copies",
+      "behaviour": [
+        "Needs more than one graphic selected in the Graphic tab.",
+        "The command is named for building the group from copies; the manual does not say what becomes of the originally selected graphics."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.import-ai",
+      "area": "graphic",
+      "name": "Import Illustrator artboards as a group",
+      "name_es": "Importar mesas de trabajo de Illustrator como grupo",
+      "ref": "Import selected as a group",
+      "kind": "action",
+      "summary": "Adds an Illustrator (.ai) file to the graphic list and turns the artboards you tick into one graphic group.",
+      "summary_es": "Añade un archivo de Illustrator (.ai) a la lista de gráficos y convierte las mesas de trabajo que marques en un grupo de gráficos.",
+      "where": "Object Browser ▶ Graphic tab ▶ Add (or drag and drop the .ai file into the tab)",
+      "params": [
+        {
+          "name": "Artboards",
+          "type": "choice-list",
+          "note": "Tick the artboards to bring in."
+        },
+        {
+          "name": "Import selected as a group",
+          "type": "bool",
+          "note": "When ticked, the chosen artboards arrive as one group."
+        }
+      ],
+      "behaviour": [
+        "The file can be chosen with Add or dropped directly onto the Graphic tab.",
+        "A window listing the artboards opens before anything is imported.",
+        "The group is created when the window is confirmed with OK."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.lock-size",
+      "area": "graphic",
+      "name": "Lock group size and layers",
+      "name_es": "Bloquear tamaño y capas del grupo",
+      "ref": "Lock icon (group)",
+      "kind": "property",
+      "summary": "A lock toggle on the group row that freezes the size of the group and stops its sub-layers from being moved one by one.",
+      "summary_es": "Un interruptor de bloqueo en la fila del grupo que fija el tamaño del grupo e impide mover sus subcapas una a una.",
+      "where": "Object Browser ▶ Graphic tab ▶ lock icon beside the group",
+      "params": [
+        {
+          "name": "Lock",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "It does not pin the group in place; that is what Lock Placement in the Property Editor does."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.reorder",
+      "area": "graphic",
+      "name": "Reorder layers of a group",
+      "name_es": "Reordenar las capas de un grupo",
+      "ref": "Reorder in the Object Browser",
+      "kind": "action",
+      "summary": "Changes the stacking order of the graphics inside a group by dragging their rows.",
+      "summary_es": "Cambia el orden de apilamiento de los gráficos dentro de un grupo arrastrando sus filas.",
+      "where": "Object Browser ▶ Graphic tab ▶ drag and drop within the group",
+      "behaviour": [
+        "The new order is shown at once in both the 2D window and the 3D window.",
+        "Dragging works only within one group; a graphic cannot be moved to a different group."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.sublayer-edit",
+      "area": "graphic",
+      "name": "Sub-layer editing mode",
+      "name_es": "Modo de edición de subcapas",
+      "ref": "Sub-layer editing mode",
+      "kind": "mode",
+      "summary": "Lets a single graphic inside a group be selected and transformed on its own, without leaving the group.",
+      "summary_es": "Permite seleccionar y transformar un solo gráfico dentro de un grupo de forma individual, sin salir del grupo.",
+      "where": "2D Window (double-click a group with Transform Graphic active) or Object Browser ▶ Graphic tab (select the sub-layer)",
+      "behaviour": [
+        "In the 2D window, double-clicking the group enters the mode; a click then selects a sub-layer.",
+        "When several layers overlap under the pointer, a pop-up menu lists them so the intended one can be picked.",
+        "Selecting a sub-layer in the Object Browser has the same effect: it can then be moved and edited individually in the 2D window.",
+        "The selected sub-layer is moved, rotated or scaled with the gizmo; a right-click during the drag opens the numeric dialog.",
+        "A sub-layer whose pin is on cannot be resized or moved inside its group.",
+        "A group whose lock is on does not allow its sub-layers to be moved individually."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.sublayer-pin",
+      "area": "graphic",
+      "name": "Pin a sub-layer in its group",
+      "name_es": "Fijar una subcapa en su grupo",
+      "ref": "Pin icon (sub-layer)",
+      "kind": "property",
+      "summary": "A pin toggle on a sub-layer row that freezes that layer's size and position relative to its group.",
+      "summary_es": "Un interruptor de fijación en la fila de una subcapa que fija el tamaño y la posición de esa capa respecto a su grupo.",
+      "where": "Object Browser ▶ Graphic tab ▶ pin icon next to the sub-layer",
+      "params": [
+        {
+          "name": "Pin",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.group.ungroup",
+      "area": "graphic",
+      "name": "Ungroup graphics",
+      "name_es": "Desagrupar gráficos",
+      "ref": "Ungroup",
+      "kind": "action",
+      "summary": "Dissolves a graphic group.",
+      "summary_es": "Deshace un grupo de gráficos.",
+      "where": "Object Browser ▶ Graphic tab ▶ right-click the group header ▶ Ungroup",
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.image-formats",
+      "area": "graphic",
+      "name": "Graphic image formats",
+      "name_es": "Formatos de imagen para gráficos",
+      "ref": "Graphics: JPEG, PNG, AI, PSD",
+      "kind": "format",
+      "summary": "Image files that can be brought in as graphics: JPEG, PNG, AI and PSD.",
+      "summary_es": "Archivos de imagen que se pueden importar como gráficos: JPEG, PNG, AI y PSD.",
+      "where": "",
+      "behaviour": [
+        "Only PNG and AI keep transparent areas."
+      ],
+      "sources": [
+        115012831608
+      ]
+    },
+    {
+      "key": "graphic.info",
+      "area": "graphic",
+      "name": "Graphic name and item number",
+      "name_es": "Nombre y número de artículo del gráfico",
+      "ref": "Information ▶ Name / Item No.",
+      "kind": "property",
+      "summary": "Free-text identification of a graphic style: its name and an item number.",
+      "summary_es": "Identificación de texto libre de un estilo de gráfico: su nombre y un número de artículo.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Information",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Item No.",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Both appear among the artwork details of the exported pitch sheet."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.link-all-colorways",
+      "area": "graphic",
+      "name": "Link graphic placement across colorways",
+      "name_es": "Vincular la colocación entre variantes de color",
+      "ref": "Link All Colorways ▶ Angle / Position",
+      "kind": "property",
+      "summary": "Controls whether the angle and the position of a graphic are the same in every colorway or may differ per colorway.",
+      "summary_es": "Controla si el ángulo y la posición de un gráfico son los mismos en todas las combinaciones de colores o pueden variar en cada una.",
+      "where": "Transform Graphic ▶ select a graphic ▶ Property Editor ▶ Link All Colorways",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "bool"
+        },
+        {
+          "name": "Position",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Unchecking an option allows the graphic to be rotated or positioned differently in each colorway."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "graphic.lock-placement",
+      "area": "graphic",
+      "name": "Lock graphic placement",
+      "name_es": "Bloquear la colocación del gráfico",
+      "ref": "Lock Placement",
+      "kind": "property",
+      "summary": "Freezes one graphic placement on its pattern so its position, angle, Z-offset and configuration cannot be changed by accident.",
+      "summary_es": "Fija una colocación de gráfico en su patrón para que su posición, ángulo, desplazamiento en Z y configuración no se puedan cambiar por accidente.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Lock Placement; Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Transformation ▶ Lock Placement",
+      "params": [
+        {
+          "name": "Lock Placement",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Applies to the single placement, not to the style.",
+        "What is locked: position, angle, Z-offset and the Graphic Configuration settings.",
+        "Applies to the group as a whole, selected in the 2D or 3D window."
+      ],
+      "since": "2026.1",
+      "sources": [
+        360049969394,
+        64380516274969
+      ]
+    },
+    {
+      "key": "graphic.lock-size",
+      "area": "graphic",
+      "name": "Lock graphic size",
+      "name_es": "Bloquear el tamaño del gráfico",
+      "ref": "Lock Size",
+      "kind": "property",
+      "summary": "Freezes the size of a graphic style together with the scale of its material maps.",
+      "summary_es": "Fija el tamaño de un estilo de gráfico junto con la escala de sus mapas de material.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Graphic Transformation ▶ Lock Size",
+      "params": [
+        {
+          "name": "Lock Size",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Set on the style, so every graphic using that style is locked."
+      ],
+      "since": "2026.1",
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.material",
+      "area": "graphic",
+      "name": "Graphic material",
+      "name_es": "Material del gráfico",
+      "ref": "Material",
+      "kind": "property",
+      "summary": "The surface of a graphic style: its material type, texture image, colour and transparency.",
+      "summary_es": "La superficie de un estilo gráfico: su tipo de material, la imagen de textura, el color y la transparencia.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Material",
+      "params": [
+        {
+          "name": "Material",
+          "type": "choice-list"
+        },
+        {
+          "name": "Texture",
+          "type": "file"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Transparency",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Shared by every placement of the style.",
+        "Colour name and colour codes are reported in the pitch sheet."
+      ],
+      "sources": [
+        115013821868,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.mirror-paste",
+      "area": "graphic",
+      "name": "Mirror paste graphic",
+      "name_es": "Pegar gráfico reflejado",
+      "ref": "Mirror Paste",
+      "kind": "action",
+      "summary": "Pastes a copied graphic as its mirror image.",
+      "summary_es": "Pega una copia reflejada del gráfico.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Copy/Paste",
+      "behaviour": [
+        "Listed in the same menu group as Copy and Paste; the manual gives no further detail."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.move",
+      "area": "graphic",
+      "name": "Move graphic",
+      "name_es": "Mover gráfico",
+      "ref": "Move (Transform Graphic)",
+      "kind": "action",
+      "summary": "Repositions the selected graphics by dragging, by nudging with the arrow keys, or by typing a distance.",
+      "summary_es": "Cambia de sitio los gráficos seleccionados arrastrándolos, moviéndolos con las teclas de flecha o escribiendo una distancia.",
+      "where": "Transform Graphic ▶ drag a graphic",
+      "params": [
+        {
+          "name": "Shift while dragging",
+          "type": "modifier",
+          "note": "Constrains movement to vertical, horizontal or 45° diagonal (since 5.0.0)."
+        },
+        {
+          "name": "Arrow keys",
+          "type": "modifier",
+          "note": "Nudge the selected graphics."
+        },
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Opened with a right click or F1 (Mac: Ctrl) during the move."
+        }
+      ],
+      "behaviour": [
+        "Works on a multiple selection.",
+        "Available from both the 2D and the 3D toolbar tool."
+      ],
+      "sources": [
+        360013309573
+      ]
+    },
+    {
+      "key": "graphic.order",
+      "area": "graphic",
+      "name": "Graphic stacking order",
+      "name_es": "Orden de apilado de gráficos",
+      "ref": "Order (2D)",
+      "kind": "action",
+      "summary": "Changes which graphic lies above or below the others where placements overlap.",
+      "summary_es": "Cambia qué gráfico queda por encima o por debajo de los demás cuando las colocaciones se solapan.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Order (2D)",
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.over-seamline",
+      "area": "graphic",
+      "name": "Graphic across seams",
+      "name_es": "Gráfico a través de las costuras",
+      "ref": "Over Seamline",
+      "kind": "property",
+      "summary": "Lets a graphic continue past the edge of its pattern onto the patterns sewn to it, so the artwork runs across the seam.",
+      "summary_es": "Permite que un gráfico continúe más allá del borde de su patrón sobre los patrones cosidos a él, de modo que el diseño atraviese la costura.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Configuration ▶ Over Seamline",
+      "params": [
+        {
+          "name": "Over Seamline",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The continuation is not drawn when the two sides of the seam differ by more than an allowed amount.",
+        "Across curved seams the artwork may not line up; the advice is to turn the option off and place separate graphics by hand.",
+        "Patterns sewn as two layers, such as pockets, also receive the graphic.",
+        "A graphic with this option keeps it while being moved or resized.",
+        "Cannot be combined with Per-Size Graphic."
+      ],
+      "sources": [
+        360013309573,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.per-size",
+      "area": "graphic",
+      "name": "Different graphic per size",
+      "name_es": "Gráfico distinto por talla",
+      "ref": "Per-Size Graphic",
+      "kind": "property",
+      "summary": "Lets one placement show a different graphic style on each graded size of the pattern.",
+      "summary_es": "Permite que una misma colocación muestre un estilo gráfico distinto en cada talla del escalado del patrón.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Per-Size Graphic",
+      "params": [
+        {
+          "name": "Per-Size Graphic",
+          "type": "bool"
+        },
+        {
+          "name": "Graphic for each size",
+          "type": "choice-list",
+          "note": "One drop-down per size of the pattern's size group, listing graphics already in the Object Browser."
+        }
+      ],
+      "behaviour": [
+        "When checked, every size of the pattern's size group is listed underneath.",
+        "Only graphics that already exist in the Object Browser can be chosen.",
+        "Cannot be combined with Over Seamline."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.placement-input",
+      "area": "graphic",
+      "name": "Exact placement by measurement value",
+      "name_es": "Colocación exacta por valor de medida",
+      "ref": "Placement Input Box (X & Y)",
+      "kind": "property",
+      "summary": "Editing the X or Y value of a placement measurement moves the whole graphic so that the anchor sits at that distance from the pattern outline or point.",
+      "summary_es": "Al editar el valor X o Y de una medida de colocación, se mueve el gráfico entero para que el anclaje quede a esa distancia del contorno o del punto del patrón.",
+      "where": "Property Editor ▶ Placement Input Box",
+      "params": [
+        {
+          "name": "X",
+          "type": "length",
+          "note": "How far the graphic's anchor point is from the pattern outline or point; accepts simple arithmetic."
+        },
+        {
+          "name": "Y",
+          "type": "length",
+          "note": "Same, on the other axis; accepts simple arithmetic."
+        }
+      ],
+      "behaviour": [
+        "Confirming a value moves the graphic immediately, in the 2D and the 3D window at once.",
+        "The fields evaluate basic expressions such as 50 + 15 or 100 / 2 and apply the result.",
+        "Appending an operation to the current value shifts the graphic by an increment without retyping the distance."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55409880106521
+      ]
+    },
+    {
+      "key": "graphic.position-values",
+      "area": "graphic",
+      "name": "Graphic position by values",
+      "name_es": "Posición del gráfico por valores",
+      "ref": "Transform Graphic (Property Editor)",
+      "kind": "property",
+      "summary": "Numeric position fields of a placement, for putting a graphic at an exact location on its pattern.",
+      "summary_es": "Campos numéricos de posición de una colocación, para situar un gráfico en un punto exacto de su patrón.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Transform Graphic",
+      "behaviour": [
+        "Frozen by Lock Placement.",
+        "Shared by all colorways unless Link All Colorways ▶ Position is unchecked."
+      ],
+      "sources": [
+        360049969394,
+        32783140814105
+      ]
+    },
+    {
+      "key": "graphic.print-type",
+      "area": "graphic",
+      "name": "Graphic print type",
+      "name_es": "Tipo de estampación del gráfico",
+      "ref": "Print Type",
+      "kind": "property",
+      "summary": "Selects the printing finish simulated for a graphic style.",
+      "summary_es": "Selecciona el acabado de impresión simulado para un estilo gráfico.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Material ▶ Print Type",
+      "params": [
+        {
+          "name": "Print Type",
+          "type": "enum",
+          "range": "Crack | Vintage Distress | Golden Foil | Blend with Base Fabric"
+        }
+      ],
+      "behaviour": [
+        "The manual names Crack, Vintage Distress and Golden Foil as examples of types and describes Blend with Base Fabric separately; the full list is not given.",
+        "The print type is reported in the pitch sheet."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.resize-gizmo",
+      "area": "graphic",
+      "name": "Resize graphic with the gizmo",
+      "name_es": "Redimensionar gráfico con el gizmo",
+      "ref": "Gizmo sizing (Transform Graphic)",
+      "kind": "action",
+      "summary": "Scales a selected graphic by dragging the handles of its gizmo.",
+      "summary_es": "Escala un gráfico seleccionado arrastrando los tiradores de su gizmo.",
+      "where": "2D window ▶ Transform Graphic ▶ gizmo of the selected graphic",
+      "behaviour": [
+        "Stretching towards one side (up, down, left, right) is only offered in the 2D window."
+      ],
+      "sources": [
+        115013821868,
+        360013309573
+      ]
+    },
+    {
+      "key": "graphic.revert-original-size",
+      "area": "graphic",
+      "name": "Revert graphic to original size",
+      "name_es": "Restaurar el tamaño original del gráfico",
+      "ref": "Revert to Original Size",
+      "kind": "action",
+      "summary": "Undoes any resizing and returns the graphic to the size it had originally.",
+      "summary_es": "Deshace cualquier cambio de tamaño y devuelve el gráfico a su tamaño original.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Revert to Original Size",
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.rotate",
+      "area": "graphic",
+      "name": "Rotate graphic",
+      "name_es": "Girar gráfico",
+      "ref": "Rotate",
+      "kind": "action",
+      "summary": "Sets the rotation angle of the selected graphic from its right-click menu.",
+      "summary_es": "Establece el ángulo de rotación del gráfico seleccionado desde su menú contextual.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Rotate",
+      "behaviour": [
+        "The same angle is exposed as a per-graphic property in the Property Editor."
+      ],
+      "sources": [
+        115013821868,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.rotation-angle",
+      "area": "graphic",
+      "name": "Graphic rotation angle",
+      "name_es": "Ángulo de giro del gráfico",
+      "ref": "Graphic Transformation ▶ rotation angle",
+      "kind": "property",
+      "summary": "The angle of one graphic placement, edited as a number.",
+      "summary_es": "El ángulo de una colocación de gráfico, editado como número.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Transformation",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Frozen by Lock Placement.",
+        "Shared by all colorways unless Link All Colorways ▶ Angle is unchecked."
+      ],
+      "sources": [
+        360049969394,
+        32783140814105
+      ]
+    },
+    {
+      "key": "graphic.size",
+      "area": "graphic",
+      "name": "Graphic width and height",
+      "name_es": "Ancho y alto del gráfico",
+      "ref": "Graphic Transformation ▶ Width / Height",
+      "kind": "property",
+      "summary": "The dimensions of a graphic style, edited as numbers to resize it.",
+      "summary_es": "Las dimensiones de un estilo gráfico, que se editan como números para cambiar su tamaño.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Graphic Transformation",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Changing them resizes every graphic that uses the style.",
+        "Frozen by Lock Size, which also freezes the scale of the material maps."
+      ],
+      "sources": [
+        115013821868,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.style",
+      "area": "graphic",
+      "name": "Graphic style",
+      "name_es": "Estilo de gráfico",
+      "ref": "Graphic Style",
+      "kind": "concept",
+      "summary": "A graphic exists at two levels: the style (the artwork and its material, listed in the Graphic tab of the Object Browser) and each placement of that style on a pattern.",
+      "summary_es": "Un gráfico existe en dos niveles: el estilo (el diseño y su material, que aparecen en la pestaña Graphic del Object Browser) y cada colocación de ese estilo en un patrón.",
+      "where": "Object Browser ▶ Graphic tab",
+      "behaviour": [
+        "Editing a style changes every graphic that uses it.",
+        "Selecting a placement with Transform Graphic edits that placement only, even when others share the style.",
+        "Style-level groups: Information, Material, Graphic Transformation (size).",
+        "Placement-level groups: Graphic Configuration, Graphic Transformation (angle, Z-offset, lock), 2D Measurements, Transform Graphic, Per-Size Graphic.",
+        "With colorways, a graphic item can carry a different material per colorway."
+      ],
+      "sources": [
+        360049969394,
+        32783140814105
+      ]
+    },
+    {
+      "key": "graphic.techpack-include",
+      "area": "graphic",
+      "name": "Include graphic in tech pack",
+      "name_es": "Incluir el gráfico en la ficha técnica",
+      "ref": "Techpack (CLO-SET)",
+      "kind": "property",
+      "summary": "Marks whether a graphic style is listed in the tech pack produced through the vendor's online platform.",
+      "summary_es": "Indica si un estilo gráfico figura en la ficha técnica generada a través de la plataforma en línea del proveedor.",
+      "where": "Object Browser ▶ Graphic tab ▶ click a Graphic Style ▶ Property Editor ▶ Information ▶ Techpack (CLO-SET)",
+      "params": [
+        {
+          "name": "Techpack (CLO-SET)",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The classification assigned to the graphic states its purpose in the tech pack."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.tile",
+      "area": "graphic",
+      "name": "Tile graphic",
+      "name_es": "Repetir gráfico en mosaico",
+      "ref": "Tile",
+      "kind": "property",
+      "summary": "Fills with copies of the graphic, each at its original size: a row along X, a column along Y, or all over the pattern.",
+      "summary_es": "Rellena con copias del gráfico, cada una a su tamaño original: una fila a lo largo de X, una columna a lo largo de Y o todo el patrón.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Tile; Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Configuration ▶ Tile",
+      "params": [
+        {
+          "name": "Tile",
+          "type": "enum",
+          "range": "X-axis | Y-axis | entire pattern"
+        }
+      ],
+      "behaviour": [
+        "It is a per-placement setting: other graphics of the same style are not affected.",
+        "Repetition uses the graphic's original size."
+      ],
+      "sources": [
+        115013821868,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.trace-as-internal-shape",
+      "area": "graphic",
+      "name": "Trace graphic as internal shape",
+      "name_es": "Trazar el gráfico como forma interna",
+      "ref": "Trace as Internal Shape",
+      "kind": "action",
+      "summary": "Detects the outline of the artwork and creates a matching internal shape on the pattern.",
+      "summary_es": "Detecta el contorno del diseño y crea en el patrón una forma interna que se ajusta a él.",
+      "where": "2D Toolbar ▶ Transform Graphic ▶ right-click a graphic ▶ Trace as Internal Shape",
+      "behaviour": [
+        "Recognition improves with the sharpness of the image.",
+        "For complex or multicoloured images only the outermost contour is traced."
+      ],
+      "sources": [
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.transform",
+      "area": "graphic",
+      "name": "Transform graphic tool",
+      "name_es": "Herramienta de transformación de gráficos",
+      "ref": "Transform Graphic",
+      "kind": "tool",
+      "summary": "The pointer mode for working with graphics placed on patterns: it selects them, moves them, resizes them and gives access to their right-click menu and per-graphic properties.",
+      "summary_es": "El modo de puntero para trabajar con gráficos colocados en patrones: los selecciona, los mueve, cambia su tamaño y da acceso a su menú contextual y a las propiedades de cada gráfico.",
+      "where": "Main Menu ▶ Materials ▶ Graphics ▶ Transform Graphic; 2D/3D Toolbar ▶ Transform Graphic",
+      "params": [
+        {
+          "name": "Shift + click",
+          "type": "modifier",
+          "note": "Adds further graphics to the selection."
+        },
+        {
+          "name": "Drag in the 2D window",
+          "type": "modifier",
+          "note": "Marquee: selects every graphic inside the box."
+        }
+      ],
+      "behaviour": [
+        "A click on a graphic selects it.",
+        "Where graphics overlap, a pop-up lists them so the wanted one can be picked (since 5.1.0).",
+        "Marquee selection is described for the 2D window.",
+        "Resizing up, down, left or right with the gizmo works only in the 2D window.",
+        "A graphic set to cross a seamline keeps that setting while it is transformed (since 6.0).",
+        "The Edit Texture tool can also select a graphic in the 2D window for copying or deleting.",
+        "Selecting a graphic with this tool shows the properties of that single placement, not of its style.",
+        "The editing a graphic allows is basic: scale, rotate, recolour and repeat along X, along Y or over the whole pattern."
+      ],
+      "sources": [
+        115000513808,
+        115000513828,
+        115013821868,
+        360013309573,
+        360049969394
+      ]
+    },
+    {
+      "key": "graphic.transform-2d",
+      "area": "graphic",
+      "name": "Transform graphic in 2D",
+      "name_es": "Transformar gráfico en 2D",
+      "ref": "Transform Graphic (2D)",
+      "kind": "tool",
+      "summary": "Moves, scales and rotates a graphic on its pattern in the 2D window, using a gizmo.",
+      "summary_es": "Mueve, escala y rota un gráfico en su patrón en la ventana 2D usando un gizmo.",
+      "where": "2D toolbar ▶ Transform Graphic (2D); Main Menu ▶ Materials ▶ Graphics ▶ Transform Graphic (2D)",
+      "params": [
+        {
+          "name": "Gizmo arrow",
+          "type": "modifier",
+          "note": "Drag to scale the graphic; width and height stay in proportion."
+        },
+        {
+          "name": "Gizmo dotted circle",
+          "type": "modifier",
+          "note": "Drag to rotate the graphic."
+        },
+        {
+          "name": "Drag the graphic",
+          "type": "modifier",
+          "note": "Moves it over the pattern."
+        }
+      ],
+      "behaviour": [
+        "Selecting a graphic shows the graphic gizmo.",
+        "Scaling with the arrow keeps the aspect ratio.",
+        "Exact size is typed in Property Editor ▶ Graphic Transformation ▶ Width or Height."
+      ],
+      "sources": [
+        115012227387
+      ]
+    },
+    {
+      "key": "graphic.transform-3d",
+      "area": "graphic",
+      "name": "Transform graphic in 3D",
+      "name_es": "Transformar gráfico en 3D",
+      "ref": "Transform Graphic (3D)",
+      "kind": "tool",
+      "summary": "Moves, scales and rotates a graphic (a print placed on a pattern) directly on the garment in the 3D window, using a gizmo.",
+      "summary_es": "Mueve, escala y rota un gráfico (una impresión colocada en un patrón) directamente sobre la prenda en la ventana 3D usando un gizmo.",
+      "where": "3D toolbar ▶ Transform Graphic (3D); Main Menu ▶ Material ▶ Graphics ▶ Transform Graphic (3D)",
+      "params": [
+        {
+          "name": "Gizmo arrow",
+          "type": "modifier",
+          "note": "Drag to scale the graphic."
+        },
+        {
+          "name": "Gizmo dotted circle",
+          "type": "modifier",
+          "note": "Drag to rotate the graphic."
+        },
+        {
+          "name": "Drag the graphic",
+          "type": "modifier",
+          "note": "Moves it over the pattern."
+        }
+      ],
+      "behaviour": [
+        "Selecting a graphic shows the graphic gizmo.",
+        "The change is applied when the mouse button is released.",
+        "Exact size is typed in Property Editor ▶ Graphic Transformation ▶ Width or Height."
+      ],
+      "sources": [
+        115012381548
+      ]
+    },
+    {
+      "key": "graphic.z-offset",
+      "area": "graphic",
+      "name": "Graphic Z-offset",
+      "name_es": "Desplazamiento Z del gráfico",
+      "ref": "Graphic Transformation ▶ Z-offset",
+      "kind": "property",
+      "summary": "Offsets one graphic placement along Z, that is, away from the pattern surface; the manual names the value without giving a unit or range.",
+      "summary_es": "Desplaza una colocación de gráfico a lo largo de Z, es decir, alejándola de la superficie del patrón; el manual indica el valor sin especificar unidad ni rango.",
+      "where": "Transform Graphic ▶ click a graphic ▶ Property Editor ▶ Graphic Transformation",
+      "params": [
+        {
+          "name": "Z-offset",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Frozen by Lock Placement."
+      ],
+      "sources": [
+        360049969394
+      ]
+    }
+  ]
+}

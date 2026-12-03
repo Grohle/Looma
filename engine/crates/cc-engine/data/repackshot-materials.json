@@ -1,0 +1,592 @@
+{
+ "fabrics": [
+  {
+   "key": "SILK",
+   "label": {
+    "en": "Silk",
+    "es": "Seda"
+   },
+   "weightGsm": 60,
+   "stretch": 2000,
+   "shear": 20,
+   "bend": 3e-7,
+   "damping": 0.6,
+   "thicknessMm": 1,
+   "friction": 0.3
+  },
+  {
+   "key": "COTTON_FINE",
+   "label": {
+    "en": "Fine cotton",
+    "es": "Algodón fino"
+   },
+   "weightGsm": 120,
+   "stretch": 3000,
+   "shear": 35,
+   "bend": 0.000005,
+   "damping": 0.8,
+   "thicknessMm": 1,
+   "friction": 0.5
+  },
+  {
+   "key": "POPLIN",
+   "label": {
+    "en": "Poplin",
+    "es": "Popelina"
+   },
+   "weightGsm": 150,
+   "stretch": 4000,
+   "shear": 45,
+   "bend": 0.000008,
+   "damping": 0.8,
+   "thicknessMm": 1,
+   "friction": 0.5
+  },
+  {
+   "key": "LINEN",
+   "label": {
+    "en": "Linen",
+    "es": "Lino"
+   },
+   "weightGsm": 200,
+   "stretch": 5000,
+   "shear": 55,
+   "bend": 0.00002,
+   "damping": 1,
+   "thicknessMm": 1,
+   "friction": 0.55
+  },
+  {
+   "key": "WOOL",
+   "label": {
+    "en": "Wool",
+    "es": "Lana"
+   },
+   "weightGsm": 300,
+   "stretch": 2500,
+   "shear": 40,
+   "bend": 0.00003,
+   "damping": 1.2,
+   "thicknessMm": 1.5,
+   "friction": 0.6
+  },
+  {
+   "key": "DENIM",
+   "label": {
+    "en": "Denim",
+    "es": "Vaquero"
+   },
+   "weightGsm": 400,
+   "stretch": 8000,
+   "shear": 100,
+   "bend": 0.00006,
+   "damping": 1.2,
+   "thicknessMm": 1.5,
+   "friction": 0.6
+  },
+  {
+   "key": "CANVAS",
+   "label": {
+    "en": "Canvas",
+    "es": "Lona"
+   },
+   "weightGsm": 600,
+   "stretch": 12000,
+   "shear": 140,
+   "bend": 0.0002,
+   "damping": 1.5,
+   "thicknessMm": 1.5,
+   "friction": 0.6
+  },
+  {
+   "key": "FELT",
+   "label": {
+    "en": "Felt",
+    "es": "Fieltro"
+   },
+   "weightGsm": 800,
+   "stretch": 3000,
+   "shear": 750,
+   "bend": 0.0005,
+   "damping": 2,
+   "thicknessMm": 3,
+   "friction": 0.7
+  },
+  {
+   "key": "LEATHER_THIN",
+   "label": {
+    "en": "Thin leather",
+    "es": "Cuero fino"
+   },
+   "weightGsm": 900,
+   "stretch": 10000,
+   "shear": 1000,
+   "bend": 0.0005,
+   "damping": 1.5,
+   "thicknessMm": 2,
+   "friction": 0.6
+  },
+  {
+   "key": "LEATHER_THICK",
+   "label": {
+    "en": "Thick leather",
+    "es": "Cuero grueso"
+   },
+   "weightGsm": 1200,
+   "stretch": 20000,
+   "shear": 2000,
+   "bend": 0.002,
+   "damping": 2,
+   "thicknessMm": 3,
+   "friction": 0.6
+  },
+  {
+   "key": "NEOPRENE",
+   "label": {
+    "en": "Neoprene",
+    "es": "Neopreno"
+   },
+   "weightGsm": 1500,
+   "stretch": 1500,
+   "shear": 500,
+   "bend": 0.0015,
+   "damping": 2.5,
+   "thicknessMm": 3,
+   "friction": 0.8
+  }
+ ],
+ "materials": [
+  {
+   "key": "SILICONE",
+   "family": "SIMPLE",
+   "category": "PLASTIC",
+   "label": {
+    "es": "Silicona translucida",
+    "en": "Translucent silicone"
+   },
+   "fabric": "NEOPRENE",
+   "weightGsm": 1200,
+   "stiffness": 0.5,
+   "color": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "weftColor": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "weave": "SMOOTH",
+   "threadCount": 1,
+   "weaveDepth": 0,
+   "fuzz": 0,
+   "roughness": 0.45
+  },
+  {
+   "key": "COTTON",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Algodon",
+    "en": "Cotton"
+   },
+   "fabric": "COTTON_FINE",
+   "weightGsm": null,
+   "stiffness": 1,
+   "color": [
+    0.72,
+    0.71,
+    0.68
+   ],
+   "weftColor": [
+    0.62,
+    0.61,
+    0.58
+   ],
+   "weave": "PLAIN",
+   "threadCount": 40,
+   "weaveDepth": 0.35,
+   "fuzz": 0.35,
+   "roughness": 0.75
+  },
+  {
+   "key": "LINEN",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Lino",
+    "en": "Linen"
+   },
+   "fabric": "LINEN",
+   "weightGsm": null,
+   "stiffness": 1,
+   "color": [
+    0.7,
+    0.66,
+    0.55
+   ],
+   "weftColor": [
+    0.58,
+    0.54,
+    0.44
+   ],
+   "weave": "PLAIN",
+   "threadCount": 18,
+   "weaveDepth": 0.55,
+   "fuzz": 0.3,
+   "roughness": 0.8
+  },
+  {
+   "key": "TWILL",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Sarga",
+    "en": "Twill"
+   },
+   "fabric": "POPLIN",
+   "weightGsm": 250,
+   "stiffness": 1,
+   "color": [
+    0.35,
+    0.34,
+    0.32
+   ],
+   "weftColor": [
+    0.26,
+    0.25,
+    0.24
+   ],
+   "weave": "TWILL",
+   "threadCount": 36,
+   "weaveDepth": 0.45,
+   "fuzz": 0.28,
+   "roughness": 0.7
+  },
+  {
+   "key": "DENIM",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Vaquero",
+    "en": "Denim"
+   },
+   "fabric": "DENIM",
+   "weightGsm": null,
+   "stiffness": 1,
+   "color": [
+    0.1,
+    0.16,
+    0.3
+   ],
+   "weftColor": [
+    0.66,
+    0.66,
+    0.64
+   ],
+   "weave": "TWILL31",
+   "threadCount": 24,
+   "weaveDepth": 0.6,
+   "fuzz": 0.4,
+   "roughness": 0.78
+  },
+  {
+   "key": "SATIN",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Raso",
+    "en": "Satin"
+   },
+   "fabric": "SILK",
+   "weightGsm": 100,
+   "stiffness": 1,
+   "color": [
+    0.55,
+    0.1,
+    0.16
+   ],
+   "weftColor": [
+    0.42,
+    0.07,
+    0.12
+   ],
+   "weave": "SATIN",
+   "threadCount": 100,
+   "weaveDepth": 0.07,
+   "fuzz": 0.6,
+   "roughness": 0.28
+  },
+  {
+   "key": "CANVAS",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Lona",
+    "en": "Canvas"
+   },
+   "fabric": "CANVAS",
+   "weightGsm": null,
+   "stiffness": 1,
+   "color": [
+    0.55,
+    0.48,
+    0.34
+   ],
+   "weftColor": [
+    0.44,
+    0.38,
+    0.26
+   ],
+   "weave": "CANVAS",
+   "threadCount": 14,
+   "weaveDepth": 0.7,
+   "fuzz": 0.25,
+   "roughness": 0.82
+  },
+  {
+   "key": "VELVET",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Terciopelo",
+    "en": "Velvet"
+   },
+   "fabric": "WOOL",
+   "weightGsm": 350,
+   "stiffness": 1,
+   "color": [
+    0.1,
+    0.045,
+    0.12
+   ],
+   "weftColor": [
+    0.075,
+    0.03,
+    0.09
+   ],
+   "weave": "KNIT",
+   "threadCount": 30,
+   "weaveDepth": 0.1,
+   "fuzz": 1,
+   "roughness": 0.9
+  },
+  {
+   "key": "FELT",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Fieltro",
+    "en": "Felt"
+   },
+   "fabric": "FELT",
+   "weightGsm": null,
+   "stiffness": 1,
+   "color": [
+    0.3,
+    0.32,
+    0.34
+   ],
+   "weftColor": [
+    0.26,
+    0.28,
+    0.3
+   ],
+   "weave": "FELT",
+   "threadCount": 20,
+   "weaveDepth": 0.25,
+   "fuzz": 0.75,
+   "roughness": 0.92
+  },
+  {
+   "key": "KNIT",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Punto",
+    "en": "Knit"
+   },
+   "fabric": "WOOL",
+   "weightGsm": 250,
+   "stiffness": 0.5,
+   "color": [
+    0.55,
+    0.42,
+    0.3
+   ],
+   "weftColor": [
+    0.44,
+    0.33,
+    0.22
+   ],
+   "weave": "KNIT",
+   "threadCount": 4,
+   "weaveDepth": 0.8,
+   "fuzz": 0.5,
+   "roughness": 0.85
+  },
+  {
+   "key": "MESH",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Malla tecnica",
+    "en": "Technical mesh"
+   },
+   "fabric": "POPLIN",
+   "weightGsm": 90,
+   "stiffness": 1,
+   "color": [
+    0.08,
+    0.08,
+    0.09
+   ],
+   "weftColor": [
+    0.14,
+    0.14,
+    0.15
+   ],
+   "weave": "PLAIN",
+   "threadCount": 8,
+   "weaveDepth": 0.9,
+   "fuzz": 0.15,
+   "roughness": 0.55
+  },
+  {
+   "key": "MICROFIB",
+   "family": "FABRIC",
+   "category": "FABRIC",
+   "label": {
+    "es": "Microfibra",
+    "en": "Microfibre"
+   },
+   "fabric": "COTTON_FINE",
+   "weightGsm": 200,
+   "stiffness": 1,
+   "color": [
+    0.16,
+    0.18,
+    0.2
+   ],
+   "weftColor": [
+    0.13,
+    0.15,
+    0.17
+   ],
+   "weave": "SATIN",
+   "threadCount": 120,
+   "weaveDepth": 0.12,
+   "fuzz": 0.7,
+   "roughness": 0.88
+  },
+  {
+   "key": "RUBBER",
+   "family": "SIMPLE",
+   "category": "OTHER",
+   "label": {
+    "es": "Goma",
+    "en": "Rubber"
+   },
+   "fabric": "NEOPRENE",
+   "weightGsm": 2400,
+   "stiffness": 1,
+   "color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "weftColor": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "weave": "SMOOTH",
+   "threadCount": 1,
+   "weaveDepth": 0,
+   "fuzz": 0,
+   "roughness": 0.88
+  },
+  {
+   "key": "LEATHER",
+   "family": "SIMPLE",
+   "category": "OTHER",
+   "label": {
+    "es": "Cuero",
+    "en": "Leather"
+   },
+   "fabric": "LEATHER_THIN",
+   "weightGsm": null,
+   "stiffness": 1,
+   "color": [
+    0.1,
+    0.055,
+    0.035
+   ],
+   "weftColor": [
+    0.1,
+    0.055,
+    0.035
+   ],
+   "weave": "SMOOTH",
+   "threadCount": 1,
+   "weaveDepth": 0,
+   "fuzz": 0,
+   "roughness": 0.55
+  },
+  {
+   "key": "PAPER",
+   "family": "SIMPLE",
+   "category": "OTHER",
+   "label": {
+    "es": "Papel",
+    "en": "Paper"
+   },
+   "fabric": "CANVAS",
+   "weightGsm": 80,
+   "stiffness": 1,
+   "color": [
+    0.78,
+    0.77,
+    0.74
+   ],
+   "weftColor": [
+    0.78,
+    0.77,
+    0.74
+   ],
+   "weave": "SMOOTH",
+   "threadCount": 1,
+   "weaveDepth": 0,
+   "fuzz": 0,
+   "roughness": 0.78
+  },
+  {
+   "key": "CARDBOARD",
+   "family": "SIMPLE",
+   "category": "OTHER",
+   "label": {
+    "es": "Carton",
+    "en": "Cardboard"
+   },
+   "fabric": "LEATHER_THICK",
+   "weightGsm": 400,
+   "stiffness": 3,
+   "color": [
+    0.42,
+    0.3,
+    0.18
+   ],
+   "weftColor": [
+    0.42,
+    0.3,
+    0.18
+   ],
+   "weave": "SMOOTH",
+   "threadCount": 1,
+   "weaveDepth": 0,
+   "fuzz": 0,
+   "roughness": 0.82
+  }
+ ]
+}

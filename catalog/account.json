@@ -1,0 +1,678 @@
+{
+  "file": "account",
+  "entries": [
+    {
+      "key": "account.billing-details",
+      "area": "account",
+      "name": "Billing details and payment history",
+      "name_es": "Datos de facturación e historial de pagos",
+      "ref": "Billing information / payment method / payment history",
+      "kind": "concept",
+      "summary": "Billing address, payment method and past payments are managed in the Billing section of the account.",
+      "summary_es": "La dirección de facturación, el método de pago y los pagos anteriores se gestionan en la sección Billing de la cuenta.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Changes apply from the next renewal or re-subscription.",
+        "The billing address cannot be edited while a payment is being processed (about 3 hours).",
+        "A payment method can be added or changed without an active subscription; stored payment details are removed automatically once the subscription is cancelled.",
+        "Alipay users cannot switch method in place: they cancel and subscribe again.",
+        "Payment history is listed under Billing."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012767527,
+        115013509248,
+        360038526653
+      ]
+    },
+    {
+      "key": "account.certification",
+      "area": "account",
+      "name": "Skill certification",
+      "name_es": "Certificación de competencias",
+      "ref": "CLO Verified",
+      "kind": "concept",
+      "summary": "A paid assessment, not a course, that certifies a user's skill with a certificate and a badge.",
+      "summary_es": "Una evaluación de pago, no un curso, que certifica la destreza de un usuario con un certificado y una insignia.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Open to holders of an active individual or student licence, not enterprise licences; offered in English only.",
+        "Three parts: make a garment starting from a DXF pattern, repair a garment that was built with faults, then merge the two into one rendered outfit.",
+        "Quality guidelines arrive a week before, materials on the day, and the pass or fail result with feedback 2 to 3 weeks later.",
+        "A free self-graded practice test, slightly shorter, is recommended first; passing it is not certification."
+      ],
+      "platform": "online-only",
+      "sources": [
+        40015910802585,
+        40454245087129
+      ]
+    },
+    {
+      "key": "account.community",
+      "area": "account",
+      "name": "User community",
+      "name_es": "Comunidad de usuarios",
+      "ref": "CONNECT community / Discord",
+      "kind": "concept",
+      "summary": "Users meet on the marketplace's community pages and on a chat server run by the vendor.",
+      "summary_es": "Los usuarios se reúnen en las páginas de comunidad del marketplace y en un servidor de chat gestionado por el proveedor.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Community pages: questions, project sharing, training offers, challenges, user stories, a job board, news.",
+        "Chat server: real-time help, tips, feedback and feature requests; new members read the rules and pick a role to see all channels."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012950648,
+        7814962429977
+      ]
+    },
+    {
+      "key": "account.company-info",
+      "area": "account",
+      "name": "Vendor offices, resellers and notices",
+      "name_es": "Oficinas, distribuidores y avisos del proveedor",
+      "ref": "Offices / reseller / maintenance / security notices",
+      "kind": "concept",
+      "summary": "Company information published in the FAQ: office locations, how to become a reseller, service maintenance and security notices.",
+      "summary_es": "Información de la empresa publicada en las FAQ: ubicaciones de las oficinas, cómo convertirse en distribuidor, mantenimiento del servicio y avisos de seguridad.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Headquarters in Seoul with offices in several other cities and a reseller network; reseller enquiries go through the contact form.",
+        "Scheduled maintenance lasts about an hour on average and can interrupt software access, installer downloads, sign-up verification, password changes, invoices and subscription e-mails; the website banner signals the end.",
+        "The vendor warns of impostors offering jobs from public e-mail domains, which it never uses.",
+        "The vendor states its products do not use the Log4j library and are unaffected by that vulnerability."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012642407,
+        115013068328,
+        4412234204313,
+        5466393092249,
+        13051111595417
+      ]
+    },
+    {
+      "key": "account.deletion",
+      "area": "account",
+      "name": "Account deletion",
+      "name_es": "Eliminación de la cuenta",
+      "ref": "Delete My Account",
+      "kind": "concept",
+      "summary": "An account is deleted from the account page, either once all licences and plans have run out or immediately; deletion is permanent.",
+      "summary_es": "La cuenta se elimina desde la página de la cuenta, ya sea cuando todas las licencias y planes hayan caducado o de inmediato; la eliminación es permanente.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "All desktop licences and paid cloud plans must be unsubscribed and all cloud groups left first; the Continue button activates only after the end date of the cancelled plans.",
+        "Immediate deletion ends active paid plans and deletes their data at once, after e-mail verification and a short survey.",
+        "Accounts with an enterprise licence, or marketplace sellers with an unsettled balance, must go through support.",
+        "A deleted account cannot be recovered or reactivated; subscription and payment history are removed with it.",
+        "Content posted earlier remains and shows 'Deleted Account' where the e-mail was displayed, or keeps the account name where a name was displayed."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012589787,
+        8670318569113
+      ]
+    },
+    {
+      "key": "account.device-limit",
+      "area": "account",
+      "name": "One device at a time",
+      "name_es": "Un dispositivo a la vez",
+      "ref": "Can I use my license on multiple devices?",
+      "kind": "concept",
+      "summary": "A licence can be installed on more than one computer but only one can be signed in at any moment.",
+      "summary_es": "Una licencia se puede instalar en más de un ordenador, pero solo se puede iniciar sesión en uno a la vez.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Moving to another computer requires logging out on the current one first.",
+        "When logging out is impossible (unexpected shutdown), the device is released from the website.",
+        "The software exists for Windows and macOS only, not for phones or tablets."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115013366908
+      ]
+    },
+    {
+      "key": "account.email-change",
+      "area": "account",
+      "name": "Changing the account e-mail",
+      "name_es": "Cambio del correo de la cuenta",
+      "ref": "Change Email from CLO-SET",
+      "kind": "concept",
+      "summary": "The account e-mail is changed on the cloud service's personal page after verifying the new address with a code; connected licence records follow the change.",
+      "summary_es": "El correo electrónico de la cuenta se cambia en la página personal del servicio en la nube tras verificar la nueva dirección con un código; los registros de licencia vinculados se actualizan con el cambio.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Enterprise and academic accounts cannot use the feature.",
+        "The new address must not already belong to another account; attaching an existing licence to a different existing account ('email switch') is not available and goes through support.",
+        "If active licences already exist under the new address, they become attached to the account, and a list of them is shown first.",
+        "Consequences: support-request and community history is detached; the billing e-mail follows only if it matched the old address; plan type and student eligibility are unchanged; an address registered on the vendor's China site cannot be used on the global site.",
+        "Licences and subscription status are not affected by the change."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012749308,
+        31866962710169
+      ]
+    },
+    {
+      "key": "account.feedback",
+      "area": "account",
+      "name": "Bug reports and feature requests",
+      "name_es": "Informes de errores y peticiones de funciones",
+      "ref": "Report a bug / feature request",
+      "kind": "concept",
+      "summary": "Bugs are reported through the technical-support form with a description and a screenshot or video; feature ideas go to a product-feedback forum.",
+      "summary_es": "Los errores se comunican mediante el formulario de soporte técnico con una descripción y una captura de pantalla o un vídeo; las ideas de funciones van a un foro de sugerencias del producto.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "platform": "online-only",
+      "sources": [
+        115012914667,
+        115013068388
+      ]
+    },
+    {
+      "key": "account.free-trial",
+      "area": "account",
+      "name": "Free trial",
+      "name_es": "Prueba gratuita",
+      "ref": "CLO free trial",
+      "kind": "concept",
+      "summary": "A 14-day trial is offered to users eligible for the individual licence; the chosen paid plan starts automatically when it ends unless cancelled first.",
+      "summary_es": "Se ofrece una prueba de 14 días a los usuarios que cumplen los requisitos de la licencia individual; el plan de pago elegido empieza automáticamente al terminar, salvo que se cancele antes.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Starting the trial requires an account, a plan choice (monthly or yearly), a billing address, acceptance of three agreements and a payment method (card or Alipay).",
+        "The best applicable coupon is applied automatically, or a code can be typed.",
+        "Payment details already used with another account make the trial fail; the user then skips the trial.",
+        "Student status must be verified before the trial starts or the discount is lost.",
+        "Companies and academic bodies request a trial from the sales team.",
+        "The installer is offered on the order-completion page and later on the download page."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012788967
+      ]
+    },
+    {
+      "key": "account.license-misuse",
+      "area": "account",
+      "name": "Licence misuse warning and watermark",
+      "name_es": "Aviso de uso indebido y marca de agua",
+      "ref": "Suspension pop-up / misuse notification / non-genuine software pop-up",
+      "kind": "concept",
+      "summary": "The desktop program can show a pop-up, and a watermark in the middle of the screen, when an individual licence appears to be used by a company or when the installation is judged non-genuine.",
+      "summary_es": "El programa de escritorio puede mostrar una ventana emergente y una marca de agua en el centro de la pantalla cuando una licencia individual parece estar usada por una empresa o cuando la instalación se considera no genuina.",
+      "where": "Pop-up and watermark in the desktop application",
+      "behaviour": [
+        "Triggers named by the vendor: belonging to an entity with at least one other full-time employee, paying with a corporate card, registering with a corporate e-mail or domain, or running on a computer owned by a company or school.",
+        "The suspension is lifted by proving one-person status with documents (registration, tax filings and the like).",
+        "The vendor does not approve unlicensed copies and warns that they can carry malware.",
+        "When the non-genuine pop-up appears on an official install: relaunch, or wait 15 minutes and use Remove Device, or reinstall."
+      ],
+      "platform": "desktop-only",
+      "sources": [
+        360050153133,
+        4407180496665,
+        4417209897881
+      ]
+    },
+    {
+      "key": "account.license-types",
+      "area": "account",
+      "name": "Licence types",
+      "name_es": "Tipos de licencia",
+      "ref": "CLO for Individuals / Business (Enterprise) / Academic",
+      "kind": "concept",
+      "summary": "The reference product is licensed in three ways: a subscription for one-person users, a business licence, and a licence for academic institutions.",
+      "summary_es": "El producto de referencia se licencia de tres formas: una suscripción para usuarios individuales, una licencia de empresa y una licencia para instituciones académicas.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "The individual plan is for hobbyists, students, freelancers and one-person businesses, billed monthly or annually; any legal entity with two or more people, the owner included, must use the business licence.",
+        "Business and academic licences are sold through the sales team.",
+        "The academic licence is for institutions, not for individual students, who use the student discount instead.",
+        "A licence cannot be sold or transferred to another person."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012642547,
+        115012951968,
+        115012975668,
+        115013509228
+      ]
+    },
+    {
+      "key": "account.online-requirement",
+      "area": "account",
+      "name": "Internet needed to sign in",
+      "name_es": "Internet necesario para iniciar sesión",
+      "ref": "Can I use my subscription offline?",
+      "kind": "concept",
+      "summary": "The subscription product cannot be used offline: the device must be connected when the user logs in.",
+      "summary_es": "El producto de suscripción no se puede usar sin conexión: el dispositivo debe estar conectado cuando el usuario inicia sesión.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "platform": "online-only",
+      "sources": [
+        115012975788,
+        115013367028
+      ]
+    },
+    {
+      "key": "account.password",
+      "area": "account",
+      "name": "Password and licence ID recovery",
+      "name_es": "Recuperación de contraseña e ID de licencia",
+      "ref": "Change / reset password; forgot license ID",
+      "kind": "concept",
+      "summary": "How passwords are changed or reset, which depends on the software version in use.",
+      "summary_es": "Cómo se cambian o se restablecen las contraseñas, lo que depende de la versión de software que se esté usando.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "2024.0 and newer: the password is changed on the cloud service's personal page, reached from the account page.",
+        "Older than 2024.0: the software licence password is reset from the account page and is not synchronised with the unified account's password.",
+        "A forgotten password is reset through an e-mailed link from the sign-in page.",
+        "An account locks after five wrong passwords and is reopened through the find/reset password options.",
+        "A forgotten licence ID (pre-2024.0) is read on the account page after signing in with the e-mail address."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012592067,
+        29936192175129
+      ]
+    },
+    {
+      "key": "account.payment-failures",
+      "area": "account",
+      "name": "Payment failures and regional restrictions",
+      "name_es": "Fallos de pago y restricciones regionales",
+      "ref": "Payment failure notification",
+      "kind": "concept",
+      "summary": "Why a payment may be refused and what happens to a subscription whose renewal fails.",
+      "summary_es": "Por qué se puede rechazar un pago y qué pasa con una suscripción cuya renovación falla.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Common causes: insufficient funds, wrong or expired card details, a wallet not set up for international or recurring payments, and bank-side blocks.",
+        "A failed renewal is retried automatically up to three times over 7 days, during which plan and discounts are kept; new card details entered meanwhile are used for the next attempt.",
+        "When the paid period ends, software access pauses from 00:00 UTC until a payment succeeds; if every retry fails the subscription is cancelled.",
+        "Cards issued in India have online and international use switched off by default under central-bank rules, and payments are in USD, so cardholders must enable international transactions in their bank's app or web banking; the articles walk through five banks.",
+        "An earlier notice states that cards issued by Indian banks may not work for subscriptions at all under those rules.",
+        "Sanctions may block payments involving Russian and Belarusian financial institutions."
+      ],
+      "platform": "online-only",
+      "sources": [
+        4651014787993,
+        8866873376025,
+        12404983545625,
+        12831441932313,
+        27750325309593
+      ]
+    },
+    {
+      "key": "account.payment-methods",
+      "area": "account",
+      "name": "Accepted payment methods and currency",
+      "name_es": "Métodos de pago y moneda aceptados",
+      "ref": "What payment methods are available?",
+      "kind": "concept",
+      "summary": "Individual subscriptions are paid by card or digital wallet, in US dollars.",
+      "summary_es": "Las suscripciones individuales se pagan con tarjeta o cartera digital, en dólares estadounidenses.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Cards: American Express, China UnionPay, Discover and Diners, JCB, Mastercard, Visa.",
+        "Wallets: Apple Pay, Google Pay, Alipay; a wallet backed by a Maestro card fails because Maestro has no international function.",
+        "All licences and marketplace items are priced in USD; other currencies are converted when charged.",
+        "Enterprise payment is arranged with the vendor."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012591307,
+        115015378347
+      ]
+    },
+    {
+      "key": "account.product-family",
+      "area": "account",
+      "name": "Relation to the sister product",
+      "name_es": "Relación con el producto hermano",
+      "ref": "CLO vs Marvelous Designer",
+      "kind": "concept",
+      "summary": "The vendor sells two programs on the same core technology: one aimed at computer graphics, animation and games, and the reference product aimed at fashion and apparel development.",
+      "summary_es": "El proveedor vende dos programas sobre la misma tecnología base: uno orientado a los gráficos por ordenador, la animación y los videojuegos, y el producto de referencia orientado al desarrollo de moda y prendas de vestir.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "The main functional difference named is import and export of DXF-AAMA and DXF-ASTM pattern files, which lets production-ready patterns go to a manufacturer."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012666547
+      ]
+    },
+    {
+      "key": "account.promotions",
+      "area": "account",
+      "name": "Promotional discounts",
+      "name_es": "Descuentos promocionales",
+      "ref": "Quick Start Challenge / workshop survey discount",
+      "kind": "concept",
+      "summary": "Time-limited promotions that reward newcomers and survey participants with a discount on the next subscription.",
+      "summary_es": "Promociones por tiempo limitado que recompensan a los recién llegados y a los participantes en encuestas con un descuento en la siguiente suscripción.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Beginner challenge: make a first dress during the 14-day trial by following the quick-start video, post the render to the marketplace gallery with a set tag, then claim 50% off (20% for student plans) through support; one discount per person, on the first subscription cycle.",
+        "The quick-start guide covers importing a dress pattern from the marketplace, building the style, adding fabrics, prints and colours, and rendering a final image.",
+        "Workshop survey: participants who completed the official survey claim 20% off through support, giving the survey e-mail, the account e-mail and the preferred plan."
+      ],
+      "platform": "online-only",
+      "sources": [
+        58672844648217,
+        61169724318233
+      ]
+    },
+    {
+      "key": "account.refunds",
+      "area": "account",
+      "name": "Refund policy",
+      "name_es": "Política de reembolsos",
+      "ref": "Does CLO offer refunds? / Self-service refunds",
+      "kind": "concept",
+      "summary": "Refunds are not offered in general; the exception is an automatic self-service refund for individual users within 24 hours of the first charge after a free trial.",
+      "summary_es": "En general no se ofrecen reembolsos; la excepción es un reembolso automático de autoservicio para usuarios individuales dentro de las 24 horas siguientes al primer cargo tras una prueba gratuita.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "The refund is requested with a Request Refund button on the Subscription page or in the billing confirmation e-mail, both valid for 24 hours.",
+        "Using it cancels the subscription and refunds at once.",
+        "A cancellation becomes effective when the running billing period ends, and that period is not refunded.",
+        "A cancellation is confirmed by e-mail; if none arrives within 24 hours the user is expected to contact the vendor for written confirmation.",
+        "An unrequested refund confirmation should be reported."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012642307,
+        46600845755161
+      ]
+    },
+    {
+      "key": "account.related-services",
+      "area": "account",
+      "name": "Companion cloud service and marketplace",
+      "name_es": "Servicio en la nube y mercado asociados",
+      "ref": "CLO-SET / CONNECT",
+      "kind": "concept",
+      "summary": "Two online services accompany the desktop program: a cloud platform for sharing and reviewing 3D garments, and a marketplace and community for digital assets.",
+      "summary_es": "Dos servicios en línea acompañan al programa de escritorio: una plataforma en la nube para compartir y revisar prendas en 3D, y un marketplace y comunidad de recursos digitales.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "People without a desktop licence can view shared garments by signing up to the cloud platform free of charge with only an e-mail address.",
+        "The marketplace offers patterns, avatars with poses and motions, accessories, fabrics and scenes, free or paid, and anyone with an account can buy and sell.",
+        "The desktop program and the cloud platform are separate products bought separately."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012666347,
+        115012950648,
+        115013360027
+      ]
+    },
+    {
+      "key": "account.sign-in",
+      "area": "account",
+      "name": "Unified account and sign-in",
+      "name_es": "Cuenta unificada e inicio de sesión",
+      "ref": "Sign in with CLO-SET (account integration)",
+      "kind": "concept",
+      "summary": "The vendor merged the separate accounts of its desktop products, cloud service and marketplace into one account identified by an e-mail address; from version 2024.0 the desktop program signs in with it.",
+      "summary_es": "El proveedor fusionó las cuentas separadas de sus productos de escritorio, su servicio en la nube y su marketplace en una sola cuenta identificada por una dirección de correo electrónico; a partir de la versión 2024.0, el programa de escritorio inicia sesión con ella.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Versions 7.3 and older keep the previous licence ID and password; 2024.0 and newer use the unified account on both website and software.",
+        "The change covers individual and student accounts; enterprise and academic accounts were not affected at the time of writing.",
+        "One unified account also signs in to the sister product; users who want separate accounts per product keep two e-mail addresses.",
+        "The auto-generated user ID of a unified account cannot be changed; the e-mail address can.",
+        "Login checklist for individuals: use the stand-alone online-auth build, check the user ID on the invoice or account page, unblock port 443, try with antivirus off, use a mainstream browser and clear old cookies.",
+        "Login checklist for business licences: hardware key connected and driver installed (stand-alone); key on a PC in the same network or port forwarding (network); credentials, port 443 and antivirus (online-auth).",
+        "Verification e-mails: check the spam folder, clear cookies and cache if the site keeps asking, and ask a school's IT staff to accept mail from the cloud service's domain when the school blocks external mail."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012749308,
+        115012751568,
+        115013872467,
+        28934650069785
+      ]
+    },
+    {
+      "key": "account.student-discount",
+      "area": "account",
+      "name": "Student and graduate discounts",
+      "name_es": "Descuentos para estudiantes y recién titulados",
+      "ref": "Student discount / Alumni discount / Student account review",
+      "kind": "concept",
+      "summary": "Full-time students get half price on the individual plan, and recent graduates get half price for one year.",
+      "summary_es": "Los estudiantes a tiempo completo pagan la mitad en el plan individual, y los recién titulados pagan la mitad durante un año.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Student price: 25 USD monthly or 225 USD yearly, for students aged at least 13 enrolled full time at an accredited school, college or university.",
+        "It lasts 4 years from the first paid subscription, with a single 2-year extension on proof of enrolment: a cap of six years.",
+        "Verification happens at checkout, by a link sent to a school e-mail address (usable once) or by uploading proof of enrolment (PDF, JPG or PNG up to 5 MB); it cannot be done later.",
+        "A user on a regular plan cancels first; the remaining time carries over to the student licence.",
+        "After four years the account is reviewed: graduates cancel and re-subscribe at the regular price, students still enrolled send documents before a deadline or the plan is cancelled.",
+        "Graduate discount: 50% on monthly or yearly plans for 12 months, for those who graduated within the last six months, requested through support with proof; it cannot be combined with an active student subscription.",
+        "On the monthly plan the graduate discount is lost for good if the subscription is cancelled during the year."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012642547,
+        115013366988,
+        40583136004761,
+        55158640025497
+      ]
+    },
+    {
+      "key": "account.subscription",
+      "area": "account",
+      "name": "Subscription management",
+      "name_es": "Gestión de la suscripción",
+      "ref": "Change plan / cancel / suspend / renewal",
+      "kind": "concept",
+      "summary": "Individual subscriptions renew automatically each month or year and are changed or cancelled on the Subscription page.",
+      "summary_es": "Las suscripciones individuales se renuevan automáticamente cada mes o cada año y se cambian o cancelan en la página Subscription.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Switching between monthly and yearly is possible up to 24 hours before the next bill; the new price is charged from the next payment date, and no further change is possible until that charge has gone through.",
+        "A cancelled subscription cannot change plan type; individual and student plans cannot be converted into each other.",
+        "Cancelling a trial or a paid plan keeps the software usable until the expiry date; a renewal that has already been charged is not refundable.",
+        "Remote deactivation of a device does not cancel the subscription.",
+        "A subscription cannot be paused; the vendor suggests the monthly plan for occasional use.",
+        "A renewal reminder is e-mailed 5 days before automatic renewal.",
+        "Access can lag briefly after renewal while the invoice is processed.",
+        "Subscribers receive three major updates a year with a few bug-fix patches between them; new features are announced on the product's features page."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012592447,
+        115012642347,
+        115012815267,
+        115012815567,
+        115013068368,
+        4413708564889
+      ]
+    },
+    {
+      "key": "account.support",
+      "area": "account",
+      "name": "Support channels",
+      "name_es": "Canales de soporte",
+      "ref": "Help Center / Contact Us / AI chatbot",
+      "kind": "concept",
+      "summary": "Help is offered through a searchable help centre (manual, FAQ, basic fixes), a contact form answered by staff, and an AI chatbot for immediate answers; there is no live chat or phone line.",
+      "summary_es": "La ayuda se ofrece mediante un centro de ayuda con buscador (manual, FAQ, soluciones básicas), un formulario de contacto que responde el personal y un chatbot de IA para respuestas inmediatas; no hay chat en directo ni teléfono.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Contact-form replies take one to five business days; the status of a request is visible under Request History on the account page.",
+        "The chatbot keeps a conversation history in its left panel for subscribers of paid plans; after cancellation the history is hidden, not deleted, and returns on re-subscription.",
+        "The manual is published in English, Korean, Chinese and Japanese.",
+        "Signing in to the help centre in Safari or on iOS fails while 'Prevent cross-site tracking' is on.",
+        "If Gmail files the vendor's mail as spam, mark it as not spam or create a filter that never sends it to spam."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012592447,
+        115012767647,
+        115012787987,
+        6664963472793,
+        9607155864089,
+        16017738240921,
+        49470720823449
+      ]
+    },
+    {
+      "key": "account.tax",
+      "area": "account",
+      "name": "Sales tax and VAT",
+      "name_es": "Impuestos e IVA",
+      "ref": "Why do I have to pay tax?",
+      "kind": "concept",
+      "summary": "VAT is added to purchases with a billing address in Europe at the rate of the buyer's country, unless a valid VAT ID is entered in the billing address.",
+      "summary_es": "El IVA se añade a las compras con dirección de facturación en Europa al tipo del país del comprador, salvo que se introduzca un NIF-IVA válido en la dirección de facturación.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "Rates listed by the vendor range from 17% (Luxembourg) to 27% (Hungary); Spain is 21%.",
+        "A VAT number for exemption applies only to customers resident in EU countries."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115013509248,
+        360038855013
+      ]
+    },
+    {
+      "key": "account.training",
+      "area": "account",
+      "name": "Training resources",
+      "name_es": "Recursos de formación",
+      "ref": "CLO Academy / training",
+      "kind": "concept",
+      "summary": "Learning material offered by the vendor: an online academy free for trial and subscription users, video tutorials, the manual, webinars, workshops and in-person training.",
+      "summary_es": "Material de aprendizaje que ofrece el proveedor: una academia en línea gratuita para usuarios de prueba y de suscripción, tutoriales en vídeo, el manual, webinars, talleres y formación presencial.",
+      "where": "Vendor website (not a function of the desktop application)",
+      "behaviour": [
+        "The academy is reached from the Learn menu of the website; the catalogue is browsable at any time and unlocks when a licence is active.",
+        "Progress is saved to the account, survives device changes, and is kept while access is paused after a subscription ends.",
+        "Newcomers are advised to take the introductory series in order before specialised courses.",
+        "No 3D-modelling experience is required, though it speeds up learning; no fixed learning time is given.",
+        "Enterprise customers get customised training through their representative; the vendor also partners with universities."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115012666287,
+        115012767727,
+        115012787607,
+        115013367048,
+        115013367088,
+        40454245087129
+      ]
+    },
+    {
+      "key": "account.userpool.add-member",
+      "area": "account",
+      "name": "Add licence member",
+      "name_es": "Añadir miembro a la licencia",
+      "ref": "Userpool Settings ▶ Add",
+      "kind": "action",
+      "summary": "Adds a person to the licence's member list by e-mail address.",
+      "summary_es": "Añade una persona a la lista de miembros de la licencia mediante su dirección de correo electrónico.",
+      "where": "clo3d.com ▶ Account ▶ License Account Admin ▶ Userpool Setting ▶ Add",
+      "params": [
+        {
+          "name": "Email",
+          "type": "text",
+          "note": "E-mail of the member's account."
+        },
+        {
+          "name": "Member name",
+          "type": "text",
+          "note": "Optional label to make the list easier to manage."
+        }
+      ],
+      "behaviour": [
+        "The member receives an invitation e-mail that includes the software installer."
+      ],
+      "since": "2024.2",
+      "sources": [
+        39085325361049
+      ]
+    },
+    {
+      "key": "account.userpool.auto-add",
+      "area": "account",
+      "name": "Auto-add members on sign-in",
+      "name_es": "Añadir miembros automáticamente al iniciar sesión",
+      "ref": "Auto Add",
+      "kind": "setting",
+      "summary": "When on, an account that signs in from the software is added to the member list automatically.",
+      "summary_es": "Cuando está activado, una cuenta que inicia sesión desde el software se añade automáticamente a la lista de miembros.",
+      "where": "clo3d.com ▶ Account ▶ License Account Admin ▶ Userpool Setting",
+      "params": [
+        {
+          "name": "Auto Add",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The owner gets a notification e-mail each time a member is auto-added.",
+        "The owner can turn the option off to keep the list strictly manual."
+      ],
+      "since": "2024.2",
+      "sources": [
+        39085325361049
+      ]
+    },
+    {
+      "key": "account.userpool.concept",
+      "area": "account",
+      "name": "Licence member list",
+      "name_es": "Lista de miembros de la licencia",
+      "ref": "Userpool",
+      "kind": "concept",
+      "summary": "A list of people allowed to use a licence owner's licence by signing in with their own accounts, so the owner never shares the licence id and password.",
+      "summary_es": "Una lista de personas autorizadas a usar la licencia de su titular iniciando sesión con sus propias cuentas, de modo que el titular nunca comparte el identificador ni la contraseña de la licencia.",
+      "where": "clo3d.com ▶ Account ▶ License Account Admin ▶ Userpool Setting",
+      "behaviour": [
+        "The owner adds or deletes members by the e-mail of their CLO-SET account.",
+        "A member signs in to the software with that personal account and works on the owner's licence.",
+        "Available to users whose licence signs in through CLO Network OnlineAuth, version 2024.2 or later.",
+        "Managed on the vendor's website (License Account Admin), not inside the application.",
+        "A licence owner can at the same time be a member of somebody else's Userpool, if the same account is invited there.",
+        "Any e-mail can be invited, but the member must have signed up for a CLO-SET account before being able to sign in.",
+        "Independent of CLO-SET group roles (admin, collaborator, editor, viewer)."
+      ],
+      "since": "2024.2",
+      "platform": "online-auth licences only",
+      "sources": [
+        39085325361049
+      ]
+    },
+    {
+      "key": "account.userpool.delete-member",
+      "area": "account",
+      "name": "Delete licence member",
+      "name_es": "Eliminar miembro de la licencia",
+      "ref": "Userpool Settings ▶ Delete",
+      "kind": "action",
+      "summary": "Removes the ticked members from the licence's member list.",
+      "summary_es": "Quita de la lista de miembros de la licencia los miembros marcados.",
+      "where": "clo3d.com ▶ Account ▶ License Account Admin ▶ Userpool Setting ▶ mark members in the list ▶ Delete",
+      "behaviour": [
+        "A deleted member can no longer sign in to use the owner's licence.",
+        "Deleted members can be added again at any time."
+      ],
+      "since": "2024.2",
+      "sources": [
+        39085325361049
+      ]
+    }
+  ]
+}

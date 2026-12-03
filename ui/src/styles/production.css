@@ -1,0 +1,321 @@
+/* The production panel, under the views, which give it its room. */
+
+.app {
+  --bench-h: clamp(220px, 44vh, 460px);
+}
+
+.bench {
+  grid-area: views;
+  align-self: end;
+  z-index: 4;
+  container: bench / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: var(--bench-h);
+  min-width: 0;
+  background: var(--bg-1);
+  border-top: 1px solid var(--line);
+}
+
+.bench[hidden] {
+  display: none;
+}
+
+.app[data-bench] .views {
+  align-self: start;
+  height: calc(100% - var(--bench-h));
+}
+
+.bench-head {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.bench-head .tabs {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+}
+
+.bench-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+}
+
+.bench-body > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bench-main,
+.bench-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3);
+  overflow: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+
+.bench-main > p,
+.bench-side p {
+  margin: 0;
+}
+
+.bench-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 0;
+}
+
+.bench-split-left {
+  grid-template-columns: 400px minmax(0, 1fr);
+}
+
+.bench-side {
+  border-left: 1px solid var(--line);
+}
+
+.bench-split-left .bench-side {
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+
+.bench-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.bench-row > .select,
+.bench-row > .text-input {
+  width: auto;
+  flex: 0 1 auto;
+}
+
+.bench .btn[aria-pressed='true'] {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+}
+
+.bench-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.bench-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+}
+
+.bench-table {
+  border-collapse: collapse;
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-table th {
+  padding: var(--s1) var(--s2);
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.bench-table td {
+  padding: var(--s1) var(--s2);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.bench-table tr.selected td {
+  background: var(--soft);
+}
+
+.bench-folder td {
+  font-weight: 600;
+}
+
+.bench-table .text-input {
+  min-width: 72px;
+}
+
+.bench-table .cell {
+  width: 76px;
+}
+
+.bench-table .cell-on {
+  border-color: var(--line-strong);
+  background: var(--soft);
+}
+
+.bench-table .num-wrap {
+  min-width: 84px;
+}
+
+.piece-thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.ways-one {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.way {
+  flex: none;
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.way.selected {
+  border-color: var(--line-strong);
+}
+
+.way-wear {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.way-picture {
+  display: block;
+  background: var(--viewport-bg);
+}
+
+.way-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: 150px;
+}
+
+.way-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: var(--control);
+  padding: 0 var(--s1);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.way-item:hover {
+  background: var(--hover);
+}
+
+.way-item[aria-pressed='true'] {
+  border-color: var(--line-strong);
+}
+
+.list-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.list > .list-ways {
+  padding: var(--s2);
+}
+
+.way-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.way-chip[aria-pressed='true'] {
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+
+.marker-room {
+  flex: 1 1 0;
+  min-height: 120px;
+  background: var(--viewport-bg);
+}
+
+.marker-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--ink-0);
+  touch-action: none;
+  outline: none;
+}
+
+.bench-says {
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Too narrow for two columns: one above the other, and the whole scrolls. */
+@container bench (max-width: 760px) {
+  .bench-split,
+  .bench-split-left {
+    display: block;
+    overflow: auto;
+  }
+  .bench-side,
+  .bench-split-left .bench-side {
+    border: 0;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+  }
+  .bench-split > .bench-main {
+    overflow: visible;
+  }
+  .marker-room {
+    height: 240px;
+    flex: none;
+  }
+}
+
+.bench .color {
+  width: 56px;
+}
+
+.bench .sizes {
+  flex-wrap: wrap;
+}
+
+/* Ticks and dots take the ink of the theme, not the browser's blue. */
+.bench input {
+  accent-color: var(--ink-0);
+}
+
+.bench-table .select {
+  min-width: 104px;
+}
+
+@container bottom (max-width: 620px) {
+  .bottom-left > .icon-btn {
+    display: none;
+  }
+}

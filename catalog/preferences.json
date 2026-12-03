@@ -1,0 +1,2431 @@
+{
+  "file": "preferences",
+  "entries": [
+    {
+      "key": "preferences.3d.arrangement-point-size",
+      "area": "preferences",
+      "name": "Default arrangement point size",
+      "name_es": "Tamaño predeterminado del punto de colocación",
+      "ref": "Default Arrangement Point Size",
+      "kind": "setting",
+      "summary": "The radius at which arrangement points are drawn.",
+      "summary_es": "El radio con el que se dibujan los puntos de disposición.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ 3D ▶ Arrangement",
+      "params": [
+        {
+          "name": "Default Arrangement Point Size",
+          "type": "length",
+          "note": "A radius."
+        }
+      ],
+      "behaviour": [
+        "On small avatars the default size gets in the way of placing patterns, so the value is meant to be reduced there."
+      ],
+      "sources": [
+        360001547168
+      ]
+    },
+    {
+      "key": "preferences.3d.arrangement-shape",
+      "area": "preferences",
+      "name": "Default arrangement shape",
+      "name_es": "Forma de colocación predeterminada",
+      "ref": "Default Arrangement Shape Type",
+      "kind": "setting",
+      "summary": "Whether a pattern placed on an arrangement point wraps around the avatar's bounding volume as a curve or stays flat.",
+      "summary_es": "Indica si un patrón colocado en un punto de disposición se curva alrededor del volumen envolvente del avatar o permanece plano.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ 3D ▶ Arrangement",
+      "params": [
+        {
+          "name": "Default Arrangement Shape Type",
+          "type": "enum",
+          "range": "curved | flat",
+          "note": "The manual describes the two choices without printing their labels."
+        }
+      ],
+      "sources": [
+        360001547168
+      ]
+    },
+    {
+      "key": "preferences.3d.gizmo-mode",
+      "area": "preferences",
+      "name": "Gizmo mode",
+      "name_es": "Modo de gizmo",
+      "ref": "Gizmo (Unified / Divided)",
+      "kind": "setting",
+      "summary": "Chooses between one combined manipulator for selecting, moving and rotating, and three separate manipulators switched by keys.",
+      "summary_es": "Permite elegir entre un manipulador combinado para seleccionar, mover y rotar, y tres manipuladores separados que se cambian con teclas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ 3D ▶ Gizmo",
+      "params": [
+        {
+          "name": "Gizmo",
+          "type": "enum",
+          "range": "Unified Gizmo | Divided Gizmo"
+        }
+      ],
+      "behaviour": [
+        "Choosing the divided gizmo moves the Pin shortcut from W to P automatically, because W becomes Move (since 2.5.0).",
+        "If P is already used by another function, Pin is left without a shortcut."
+      ],
+      "sources": [
+        115002802728,
+        115002802808,
+        360001547168
+      ]
+    },
+    {
+      "key": "preferences.3d.mesh-type",
+      "area": "preferences",
+      "name": "Default mesh type",
+      "name_es": "Tipo de malla predeterminado",
+      "ref": "Mesh",
+      "kind": "setting",
+      "summary": "Whether new patterns are meshed with triangles or quads by default.",
+      "summary_es": "Indica si, por defecto, los patrones nuevos se mallan con triángulos o con cuadriláteros.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ 3D",
+      "params": [
+        {
+          "name": "Mesh",
+          "type": "enum",
+          "range": "Triangle | Quad"
+        }
+      ],
+      "sources": [
+        360001547168
+      ]
+    },
+    {
+      "key": "preferences.3d.sync-fold-angle",
+      "area": "preferences",
+      "name": "Sync fold arrangement angle",
+      "name_es": "Sincronizar ángulo de plegado",
+      "ref": "Sync Fold Arrangement Angle",
+      "kind": "setting",
+      "summary": "When a fold is made with the Fold Arrangement tool, the Fold Angle property of the chosen internal line or pattern outline is updated to match.",
+      "summary_es": "Cuando se hace un pliegue con la herramienta Fold Arrangement, la propiedad Fold Angle de la línea interna elegida o del contorno del patrón se actualiza para que coincida.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ 3D ▶ Arrangement",
+      "params": [
+        {
+          "name": "Sync Fold Arrangement Angle",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "When off, folding with the Fold Arrangement tool leaves the Fold Angle unchanged.",
+        "When on, the Fold Angle follows the fold made with the tool."
+      ],
+      "since": "4.2.0",
+      "sources": [
+        115012226507,
+        360001547168
+      ]
+    },
+    {
+      "key": "preferences.arrow-key-move",
+      "area": "preferences",
+      "name": "Move selection with arrow keys",
+      "name_es": "Mover la selección con las flechas",
+      "ref": "Move with Arrow Keys",
+      "kind": "action",
+      "summary": "Nudges selected patterns, internal shapes, points or lines by the configured step using the arrow keys.",
+      "summary_es": "Desplaza los patrones, formas internas, puntos o líneas seleccionados una distancia igual al paso configurado mediante las teclas de flecha.",
+      "where": "2D Toolbar ▶ Edit Pattern or Transform Pattern (Main Menu ▶ 2D Pattern ▶ Edit), then the arrow keys",
+      "params": [
+        {
+          "name": "Arrow keys",
+          "type": "modifier",
+          "note": "One step per press in the key's direction."
+        }
+      ],
+      "sources": [
+        115000376767
+      ]
+    },
+    {
+      "key": "preferences.background-3d",
+      "area": "preferences",
+      "name": "3D background dialog",
+      "name_es": "Cuadro de fondo 3D",
+      "ref": "Format 3D Background (3D Background Setting)",
+      "kind": "panel",
+      "summary": "A dialog that sets the image or colour drawn behind the scene in the 3D view.",
+      "summary_es": "Un cuadro de diálogo que configura la imagen o el color que se dibuja detrás de la escena en la vista 3D.",
+      "where": "Main Menu ▶ Display ▶ Format 3D Background; right-click pop-up menu on the 3D window ▶ Format 3D Background",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file",
+          "note": "Background image."
+        },
+        {
+          "name": "Aspect Ratio",
+          "type": "bool",
+          "note": "Keeps the proportions of the original image (since 7.0)."
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Reset",
+          "type": "modifier",
+          "note": "Button that returns to the default background."
+        }
+      ],
+      "behaviour": [
+        "From 2026.2 the same choices are also part of Render Properties (3D Window)."
+      ],
+      "sources": [
+        115000446207
+      ]
+    },
+    {
+      "key": "preferences.colorway-assign-default",
+      "area": "preferences",
+      "name": "Default colorway assignment",
+      "name_es": "Asignación predeterminada a variantes",
+      "ref": "User Settings ▶ Other ▶ Colorway",
+      "kind": "setting",
+      "summary": "The stored answer to the Assign to Colorway dialog, used for later drag-and-drop assignments.",
+      "summary_es": "La respuesta guardada del cuadro de diálogo Assign to Colorway, que se usa para las asignaciones posteriores mediante arrastrar y soltar.",
+      "where": "User Settings ▶ Other ▶ Colorway",
+      "behaviour": [
+        "Set the first time the dialog is answered and changeable here afterwards.",
+        "Holding Ctrl during a drop overrides it for that one assignment."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "preferences.default-files.autosave-interval",
+      "area": "preferences",
+      "name": "Auto-save interval",
+      "name_es": "Intervalo de autoguardado",
+      "ref": "Auto Save ▶ Time Interval (min)",
+      "kind": "setting",
+      "summary": "The minimum number of minutes between automatic saves.",
+      "summary_es": "El número mínimo de minutos entre guardados automáticos.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files ▶ Auto Save",
+      "params": [
+        {
+          "name": "Time Interval (min)",
+          "type": "int",
+          "default": "10",
+          "note": "Default since 6.1, per the performance article."
+        }
+      ],
+      "behaviour": [
+        "Once the interval has passed, the save happens at the next pause in the user's activity.",
+        "A pause is about 30 seconds with no mouse or keyboard input; for large files a longer pause is awaited.",
+        "If the user never pauses, the save is forced right after an edit once twice the interval has elapsed.",
+        "Very short intervals such as 1 or 2 minutes cause frequent disk writes and slow the application down."
+      ],
+      "sources": [
+        115002563607,
+        23390057463577
+      ]
+    },
+    {
+      "key": "preferences.default-files.autosave-max-count",
+      "area": "preferences",
+      "name": "Auto-save file limit",
+      "name_es": "Límite de archivos de autoguardado",
+      "ref": "Auto Save ▶ Max File Count",
+      "kind": "setting",
+      "summary": "The largest number of auto-saved files that are kept.",
+      "summary_es": "El número máximo de archivos guardados automáticamente que se conservan.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files ▶ Auto Save",
+      "params": [
+        {
+          "name": "Max File Count",
+          "type": "int"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.autosave-retention",
+      "area": "preferences",
+      "name": "Auto-save retention period",
+      "name_es": "Periodo de conservación del autoguardado",
+      "ref": "Auto Save ▶ Retention Period(days)",
+      "kind": "setting",
+      "summary": "After how many days auto-save folders are deleted automatically.",
+      "summary_es": "Después de cuántos días se eliminan automáticamente las carpetas de guardado automático.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files ▶ Auto Save",
+      "params": [
+        {
+          "name": "Retention Period(days)",
+          "type": "int"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.autosave-type-path",
+      "area": "preferences",
+      "name": "Auto-save file type and folder",
+      "name_es": "Tipo y carpeta de autoguardado",
+      "ref": "Auto Save ▶ File Type/Path",
+      "kind": "setting",
+      "summary": "The file type written by auto-save and the folder it is written to.",
+      "summary_es": "El tipo de archivo que genera el guardado automático y la carpeta en la que se guarda.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files ▶ Auto Save",
+      "params": [
+        {
+          "name": "File Type",
+          "type": "enum"
+        },
+        {
+          "name": "Path",
+          "type": "file",
+          "note": "A folder path."
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.avatar-permission",
+      "area": "preferences",
+      "name": "Avatar permission file",
+      "name_es": "Archivo de permiso de avatar",
+      "ref": "Avatar ▶ Permission File",
+      "kind": "setting",
+      "summary": "The path of the permission file that unlocks licensed avatars.",
+      "summary_es": "La ruta del archivo de permisos que desbloquea los avatares con licencia.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Permission File",
+          "type": "file",
+          "note": "Avatar Permission (AVTP) or Alvanon Permission (APF)."
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.color-palette",
+      "area": "preferences",
+      "name": "Default colour palette file",
+      "name_es": "Archivo de paleta de colores predeterminado",
+      "ref": "Custom Color Palette",
+      "kind": "setting",
+      "summary": "The colour swatch file loaded as the custom palette by default.",
+      "summary_es": "El archivo de muestras de color que se carga por defecto como paleta personalizada.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Custom Color Palette",
+          "type": "file",
+          "note": "ACO"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.fabric",
+      "area": "preferences",
+      "name": "Default fabric physics file",
+      "name_es": "Archivo de física de tejido predeterminado",
+      "ref": "Material ▶ Fabric",
+      "kind": "setting",
+      "summary": "The fabric physical-properties preset used by default.",
+      "summary_es": "El preajuste de propiedades físicas del tejido que se usa por defecto.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Fabric",
+          "type": "file",
+          "note": "PSP"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.garment-information",
+      "area": "preferences",
+      "name": "Default garment information file",
+      "name_es": "Archivo de información de prenda predeterminado",
+      "ref": "Garment Information",
+      "kind": "setting",
+      "summary": "The file that pre-fills garment information by default.",
+      "summary_es": "El archivo que rellena por defecto la información de la prenda.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Garment Information",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.project",
+      "area": "preferences",
+      "name": "Start-up project file",
+      "name_es": "Archivo de proyecto inicial",
+      "ref": "Project",
+      "kind": "setting",
+      "summary": "The project file that is loaded every time the program starts.",
+      "summary_es": "El archivo de proyecto que se carga cada vez que se inicia el programa.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Project",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.simulation-property",
+      "area": "preferences",
+      "name": "Default simulation property file",
+      "name_es": "Archivo de propiedades de simulación predeterminado",
+      "ref": "Simulation Property",
+      "kind": "setting",
+      "summary": "The simulation-properties preset loaded by default.",
+      "summary_es": "El preajuste de propiedades de simulación que se carga por defecto.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Simulation Property",
+          "type": "file",
+          "note": "MSTP"
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.texture-open-from",
+      "area": "preferences",
+      "name": "Default texture folder",
+      "name_es": "Carpeta de texturas predeterminada",
+      "ref": "Texture Images ▶ Open from",
+      "kind": "setting",
+      "summary": "The folder the file dialog starts in when texture images are loaded.",
+      "summary_es": "La carpeta en la que se abre el cuadro de diálogo de archivos al cargar imágenes de textura.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Open from",
+          "type": "file",
+          "note": "A folder path."
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.texture-refresh-path",
+      "area": "preferences",
+      "name": "Texture refresh folder",
+      "name_es": "Carpeta de actualización de texturas",
+      "ref": "Refresh from Custom Folder Path",
+      "kind": "setting",
+      "summary": "The folder that is searched when textures are refreshed.",
+      "summary_es": "La carpeta en la que se busca al actualizar las texturas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Refresh from Custom Folder Path",
+          "type": "file",
+          "note": "A folder path."
+        }
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.default-files.thumbnail",
+      "area": "preferences",
+      "name": "Save a separate thumbnail image",
+      "name_es": "Guardar una miniatura aparte",
+      "ref": "Save with Thumbnail (PNG)",
+      "kind": "setting",
+      "summary": "Optionally writes a PNG preview next to a saved project or garment file, from one of three viewpoint choices.",
+      "summary_es": "De forma opcional, escribe una vista previa PNG junto al archivo de proyecto o de prenda guardado, desde uno de los tres puntos de vista disponibles.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Default Files",
+      "params": [
+        {
+          "name": "Save with Thumbnail (PNG)",
+          "type": "enum",
+          "range": "Current Viewpoint | 4 Viewpoints | Custom Viewpoints"
+        }
+      ],
+      "behaviour": [
+        "By default no separate PNG is written: the project (ZPRJ) or garment (ZPAC) file itself is previewed as the file thumbnail by the file browser.",
+        "Current Viewpoint captures the 3D view as it is.",
+        "4 Viewpoints saves a multi-view set (front, right, back, left) with the camera fitted to the garment rather than to all objects.",
+        "Custom Viewpoints opens a multi-view snapshot file (MVS) and saves according to the options in it."
+      ],
+      "sources": [
+        115002563607
+      ]
+    },
+    {
+      "key": "preferences.gizmo.divided",
+      "area": "preferences",
+      "name": "Divided gizmo",
+      "name_es": "Gizmo dividido",
+      "ref": "Divided Gizmo",
+      "kind": "tool",
+      "summary": "Separate select, move and rotate manipulators for a selected pattern or avatar, switched with single keys.",
+      "summary_es": "Manipuladores separados para seleccionar, mover y rotar un patrón o avatar seleccionado, que se cambian con teclas individuales.",
+      "where": "3D Toolbar ▶ Select/Move ▶ click a pattern or avatar, then Q / W / E",
+      "params": [
+        {
+          "name": "Q",
+          "type": "modifier",
+          "note": "Select."
+        },
+        {
+          "name": "W",
+          "type": "modifier",
+          "note": "Move."
+        },
+        {
+          "name": "E",
+          "type": "modifier",
+          "note": "Rotate."
+        }
+      ],
+      "behaviour": [
+        "The article's own settings line prints Move as (M) once; every other mention, including the preference page, says W."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115002802808
+      ]
+    },
+    {
+      "key": "preferences.gizmo.local",
+      "area": "preferences",
+      "name": "Local gizmo axes",
+      "name_es": "Ejes de gizmo locales",
+      "ref": "Local Coordinate Gizmo",
+      "kind": "mode",
+      "summary": "Aligns the manipulator axes with the object's own orientation.",
+      "summary_es": "Alinea los ejes del manipulador con la orientación propia del objeto.",
+      "where": "Main Menu ▶ Preferences ▶ Gizmo; right-click on the 3D window ▶ Gizmo",
+      "behaviour": [
+        "The usual choice when posing an avatar through its X-ray joints.",
+        "The chosen axis type is used by the gizmo that appears when an object is selected with Select/Move; dragging an axis moves the object along it."
+      ],
+      "sources": [
+        115000415867
+      ]
+    },
+    {
+      "key": "preferences.gizmo.screen",
+      "area": "preferences",
+      "name": "Screen-space gizmo axes",
+      "name_es": "Ejes de gizmo en espacio de pantalla",
+      "ref": "Screen Coordinate Gizmo",
+      "kind": "mode",
+      "summary": "Aligns the manipulator axes with the camera, so the object moves along the screen's directions.",
+      "summary_es": "Alinea los ejes del manipulador con la cámara, de modo que el objeto se mueve en las direcciones de la pantalla.",
+      "where": "Main Menu ▶ Preferences ▶ Gizmo; right-click on the 3D window ▶ Gizmo",
+      "behaviour": [
+        "Changing the camera view changes the axes.",
+        "The chosen axis type is used by the gizmo that appears when an object is selected with Select/Move; dragging an axis moves the object along it."
+      ],
+      "sources": [
+        115000415867
+      ]
+    },
+    {
+      "key": "preferences.gizmo.unified",
+      "area": "preferences",
+      "name": "Unified gizmo",
+      "name_es": "Gizmo unificado",
+      "ref": "Unified Gizmo",
+      "kind": "tool",
+      "summary": "One manipulator that appears on a selected pattern and both moves and rotates it.",
+      "summary_es": "Un único manipulador que aparece en el patrón seleccionado y permite tanto moverlo como rotarlo.",
+      "where": "3D Toolbar ▶ Select/Move ▶ click a pattern",
+      "behaviour": [
+        "Appears as soon as a pattern is clicked with Select/Move.",
+        "For avatars it appears when the X-ray joints are shown (Shift+X) or when the avatar is an OBJ file."
+      ],
+      "sources": [
+        115002802728
+      ]
+    },
+    {
+      "key": "preferences.gizmo.world",
+      "area": "preferences",
+      "name": "World gizmo axes",
+      "name_es": "Ejes de gizmo globales",
+      "ref": "World Coordinate Gizmo",
+      "kind": "mode",
+      "summary": "Aligns the manipulator axes with the fixed axes of 3D space, whatever the camera or the object orientation.",
+      "summary_es": "Alinea los ejes del manipulador con los ejes fijos del espacio 3D, independientemente de la cámara o de la orientación del objeto.",
+      "where": "Main Menu ▶ Preferences ▶ Gizmo; right-click on the 3D window ▶ Gizmo",
+      "behaviour": [
+        "The chosen axis type is used by the gizmo that appears when an object is selected with Select/Move; dragging an axis moves the object along it."
+      ],
+      "sources": [
+        115000415867
+      ]
+    },
+    {
+      "key": "preferences.graphic.antialiasing",
+      "area": "preferences",
+      "name": "Antialiasing level",
+      "name_es": "Nivel de suavizado de bordes",
+      "ref": "Antialiasing",
+      "kind": "setting",
+      "summary": "How strongly object edges are smoothed in the viewports; higher levels look smoother and render more slowly.",
+      "summary_es": "Determina la intensidad con la que se suavizan los bordes de los objetos en las vistas; los niveles más altos se ven más suaves, pero se renderizan más lentamente.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Graphic Options",
+      "params": [
+        {
+          "name": "Antialiasing",
+          "type": "enum",
+          "note": "Multiplier levels; the manual does not list them. x8 or lower is advised for machines with only integrated Intel graphics and for Macs with 8 GB or less of unified memory."
+        }
+      ],
+      "behaviour": [
+        "Higher levels need more video memory and graphics processing."
+      ],
+      "sources": [
+        115002673528,
+        23390057463577
+      ]
+    },
+    {
+      "key": "preferences.graphic.compress-textures",
+      "area": "preferences",
+      "name": "GPU texture compression",
+      "name_es": "Compresión de texturas en GPU",
+      "ref": "Compress Textures",
+      "kind": "setting",
+      "summary": "Compresses textures as they are uploaded to the graphics card so they take a fraction of the video memory.",
+      "summary_es": "Comprime las texturas a medida que se suben a la tarjeta gráfica para que ocupen una fracción de la memoria de vídeo.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Graphic Options ▶ Texture Optimization",
+      "params": [
+        {
+          "name": "Compress Textures",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Saves roughly 4 to 8 times the graphics memory with almost no visible difference.",
+        "Recommended on, particularly for big projects with many or high-resolution textures.",
+        "It changes the real-time 3D view only, never the output of the offline renderer."
+      ],
+      "sources": [
+        115002673528
+      ]
+    },
+    {
+      "key": "preferences.graphic.max-texture-resolution",
+      "area": "preferences",
+      "name": "Maximum texture resolution",
+      "name_es": "Resolución máxima de textura",
+      "ref": "Maximum Texture Resolution",
+      "kind": "setting",
+      "summary": "Caps the resolution at which textures are drawn in the viewport.",
+      "summary_es": "Limita la resolución a la que se dibujan las texturas en la vista.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Graphic Options ▶ Texture Optimization",
+      "params": [
+        {
+          "name": "Maximum Texture Resolution",
+          "type": "enum"
+        }
+      ],
+      "behaviour": [
+        "Larger textures are scaled down only for drawing; the source images are not altered.",
+        "A higher cap needs more memory for rendering and processing."
+      ],
+      "sources": [
+        115002673528
+      ]
+    },
+    {
+      "key": "preferences.graphic.normal-blending",
+      "area": "preferences",
+      "name": "Normal map blending method",
+      "name_es": "Método de mezcla de mapas de normales",
+      "ref": "Normal Blending",
+      "kind": "setting",
+      "summary": "Selects the formula used to combine a detail normal map with a base normal map; the result is visible in the 3D view and in the UV editor.",
+      "summary_es": "Selecciona la fórmula que se usa para combinar un mapa de normales de detalle con un mapa de normales base; el resultado se ve en la vista 3D y en el UV editor.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Graphic Options",
+      "params": [
+        {
+          "name": "Normal Blending",
+          "type": "enum",
+          "range": "Alpha Blending | Partial Derivative | Whiteout | UDN | Reoriented | Unity"
+        }
+      ],
+      "behaviour": [
+        "Alpha Blending imitates normal blending by using the alpha value.",
+        "Partial Derivative blends the height information through the partial derivatives of the normal maps.",
+        "Whiteout is a cheap method that keeps detail while following a fairly flat base normal.",
+        "UDN loses a little more detail than Whiteout and Reoriented but is the lightest to compute, suited to weak hardware.",
+        "Reoriented rotates the detail normal onto the base normal; it preserves the strength of every blended map, is the most accurate and the slowest.",
+        "Unity is Reoriented with the special case of two perpendicular normals left unhandled in exchange for speed.",
+        "The vendor recommends leaving it at the default unless there is a specific need."
+      ],
+      "sources": [
+        115002673528,
+        23390057463577
+      ]
+    },
+    {
+      "key": "preferences.graphic.transparency-quality",
+      "area": "preferences",
+      "name": "Transparent rendering quality",
+      "name_es": "Calidad del render de transparencias",
+      "ref": "Transparent Object Rendering ▶ Quality",
+      "kind": "setting",
+      "summary": "Sets how many overlapping transparent layers the 3D view keeps in the correct order when accurate transparency is on.",
+      "summary_es": "Establece cuántas capas transparentes superpuestas mantiene la vista 3D en el orden correcto cuando la transparencia precisa está activada.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Graphic Options ▶ Transparent Object Rendering ▶ Quality",
+      "params": [
+        {
+          "name": "Quality",
+          "type": "enum"
+        }
+      ],
+      "behaviour": [
+        "Higher quality sorts more layers correctly and uses more GPU memory."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "preferences.graphic.use-vbos",
+      "area": "preferences",
+      "name": "Vertex buffer objects",
+      "name_es": "Objetos de búfer de vértices",
+      "ref": "Use VBOs",
+      "kind": "setting",
+      "summary": "Stores vertex data in GPU memory to speed up drawing.",
+      "summary_es": "Guarda los datos de vértices en la memoria de la GPU para acelerar el dibujo.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Graphic Options",
+      "params": [
+        {
+          "name": "Use VBOs",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "From 2024.2 the option no longer exists in the dialog: the behaviour is always on."
+      ],
+      "sources": [
+        115002673528,
+        23390057463577
+      ]
+    },
+    {
+      "key": "preferences.grid-properties",
+      "area": "preferences",
+      "name": "Grid properties page",
+      "name_es": "Página de propiedades de cuadrícula",
+      "ref": "Grid Properties",
+      "kind": "panel",
+      "summary": "Opens the grid and 2D-window properties in the Property Editor.",
+      "summary_es": "Abre las propiedades de la cuadrícula y de la ventana 2D en el Property Editor.",
+      "where": "Main Menu ▶ Preferences ▶ Grid Properties; right-click pop-up menu on the 3D/2D window ▶ Grid Properties",
+      "shortcut": "F12",
+      "behaviour": [
+        "Up to 3.2 the page was called 2D Pattern Window Properties / Grid Properties and was reached from the 2D window only; from 4.0 it is Grid Properties (F12) and is reachable from both windows."
+      ],
+      "sources": [
+        115000305508,
+        115000376767,
+        115009055948
+      ]
+    },
+    {
+      "key": "preferences.grid.arrow-key-step-2d",
+      "area": "preferences",
+      "name": "2D arrow-key step",
+      "name_es": "Paso de las flechas en 2D",
+      "ref": "2D Arrow Key Movement",
+      "kind": "property",
+      "summary": "The distance a selection moves in the 2D window for each press of an arrow key.",
+      "summary_es": "La distancia que recorre una selección en la ventana 2D cada vez que se pulsa una tecla de flecha.",
+      "where": "Property Editor ▶ Grid Properties ▶ 2D Grid ▶ 2D Arrow Key Movement",
+      "params": [
+        {
+          "name": "2D Arrow Key Movement",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Labelled Arrow Key Movement under 2D Pattern Window Properties in older versions."
+      ],
+      "sources": [
+        115000376767
+      ]
+    },
+    {
+      "key": "preferences.grid.auto-adjust-with-zoom",
+      "area": "preferences",
+      "name": "Adaptive grid spacing",
+      "name_es": "Separación de cuadrícula adaptativa",
+      "ref": "Auto Adjust Distance with Zoom",
+      "kind": "property",
+      "summary": "When on, the grid density changes with the zoom level; when off, the grid keeps its assigned spacing so the zoom level can be judged from it.",
+      "summary_es": "Cuando está activado, la densidad de la cuadrícula cambia con el nivel de zoom; cuando está desactivado, la cuadrícula mantiene el espaciado asignado, de modo que el nivel de zoom se puede deducir a partir de ella.",
+      "where": "Property Editor ▶ Grid Properties ▶ 2D Grid ▶ Auto Adjust Distance with Zoom",
+      "params": [
+        {
+          "name": "Auto Adjust Distance with Zoom",
+          "type": "bool",
+          "default": "On"
+        }
+      ],
+      "behaviour": [
+        "Only shown while Show 2D Grid is on."
+      ],
+      "sources": [
+        115009055948
+      ]
+    },
+    {
+      "key": "preferences.grid.distance",
+      "area": "preferences",
+      "name": "Grid spacing",
+      "name_es": "Separación de la cuadrícula",
+      "ref": "Distance",
+      "kind": "property",
+      "summary": "The spacing between grid lines of the 2D grid.",
+      "summary_es": "La separación entre las líneas de la cuadrícula 2D.",
+      "where": "Property Editor ▶ Grid Properties ▶ 2D Grid ▶ Distance",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "The grid redraws as soon as the value changes."
+      ],
+      "sources": [
+        115000305508
+      ]
+    },
+    {
+      "key": "preferences.grid.show-2d-grid",
+      "area": "preferences",
+      "name": "Show 2D grid",
+      "name_es": "Mostrar cuadrícula 2D",
+      "ref": "Show 2D Grid",
+      "kind": "property",
+      "summary": "Draws a grid in the 2D window.",
+      "summary_es": "Dibuja una cuadrícula en la ventana 2D.",
+      "where": "Property Editor ▶ Grid Properties ▶ 2D Grid ▶ Show 2D Grid",
+      "params": [
+        {
+          "name": "Show 2D Grid",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Turning it on reveals the Auto Adjust Distance with Zoom option."
+      ],
+      "sources": [
+        115009055948
+      ]
+    },
+    {
+      "key": "preferences.grid.snap-to-grid",
+      "area": "preferences",
+      "name": "Snap to grid",
+      "name_es": "Ajustar a la cuadrícula",
+      "ref": "Snap to Grid",
+      "kind": "property",
+      "summary": "Makes patterns and internal shapes jump to grid positions when they are drafted or moved.",
+      "summary_es": "Hace que los patrones y las formas internas salten a las posiciones de la cuadrícula cuando se trazan o se mueven.",
+      "where": "Property Editor ▶ Grid Properties ▶ 2D Grid ▶ Snap to Grid (4.0 or later); earlier: Main Menu ▶ Preferences ▶ Snap to Grid, or right-click pop-up menu on the 2D window ▶ Snap to Grid",
+      "params": [
+        {
+          "name": "Snap to Grid",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115000305508
+      ]
+    },
+    {
+      "key": "preferences.ground.collision",
+      "area": "preferences",
+      "name": "Ground collision",
+      "name_es": "Colisión con el suelo",
+      "ref": "Ground ▶ Collision",
+      "kind": "property",
+      "summary": "Whether the floor of the 3D scene stops cloth during simulation.",
+      "summary_es": "Indica si el suelo de la escena 3D detiene el tejido durante la simulación.",
+      "where": "Main Menu ▶ Preferences ▶ Simulation Properties ▶ Ground; right-click pop-up menu on the 3D window ▶ Simulation Properties ▶ Ground ▶ Collision",
+      "params": [
+        {
+          "name": "Collision",
+          "type": "bool",
+          "range": "On | Off"
+        }
+      ],
+      "behaviour": [
+        "With collision off the ground disappears and unsupported patterns keep falling for as long as the simulation runs."
+      ],
+      "sources": [
+        115000468808
+      ]
+    },
+    {
+      "key": "preferences.ground.height",
+      "area": "preferences",
+      "name": "Ground height",
+      "name_es": "Altura del suelo",
+      "ref": "Ground ▶ Height",
+      "kind": "property",
+      "summary": "The vertical position of the floor in the 3D scene.",
+      "summary_es": "La posición vertical del suelo en la escena 3D.",
+      "where": "Main Menu ▶ Preferences ▶ Simulation Properties ▶ Ground; right-click pop-up menu on the 3D window ▶ Simulation Properties ▶ Ground ▶ Height",
+      "params": [
+        {
+          "name": "Height",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000468808
+      ]
+    },
+    {
+      "key": "preferences.guideline.create",
+      "area": "preferences",
+      "name": "Create a guideline from a ruler",
+      "name_es": "Crear una línea guía desde una regla",
+      "ref": "Create Guideline",
+      "kind": "action",
+      "summary": "Dragging out of the horizontal or the vertical ruler creates a guideline in the 2D window.",
+      "summary_es": "Arrastrar desde la regla horizontal o la vertical crea una guía en la ventana 2D.",
+      "where": "2D Toolbar ▶ Transform Pattern (A) or Edit Pattern (Z), then click a ruler and drag",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Pressed while dragging the guideline, or Ctrl+click on an existing one, switches its direction between horizontal and vertical."
+        }
+      ],
+      "behaviour": [
+        "Rulers must be visible.",
+        "While being created or moved a guideline snaps to the segment points of patterns (since 6.1).",
+        "Guidelines can be traced into internal shapes or patterns with the Trace tool (since 6.1)."
+      ],
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.create-along-points",
+      "area": "preferences",
+      "name": "Create a guideline along points",
+      "name_es": "Crear una línea guía a lo largo de puntos",
+      "ref": "Create a Guideline Along Points",
+      "kind": "action",
+      "summary": "Makes a guideline that runs through a selected segment or through two selected points, so it can have any angle.",
+      "summary_es": "Crea una guía que pasa por un segmento seleccionado o por dos puntos seleccionados, de modo que puede tener cualquier ángulo.",
+      "where": "2D Toolbar ▶ Transform Pattern (A) or Edit Pattern (Z), then right-click a segment or two points ▶ Create a Guideline Along Points",
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.delete",
+      "area": "preferences",
+      "name": "Delete a guideline",
+      "name_es": "Eliminar una línea guía",
+      "ref": "Delete Guideline",
+      "kind": "action",
+      "summary": "Removes the selected guideline.",
+      "summary_es": "Elimina la guía seleccionada.",
+      "where": "Right-click a guideline ▶ Delete Guideline",
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.delete-all",
+      "area": "preferences",
+      "name": "Delete all guidelines",
+      "name_es": "Eliminar todas las líneas guía",
+      "ref": "Delete All Guidelines",
+      "kind": "action",
+      "summary": "Removes every guideline from the 2D window.",
+      "summary_es": "Elimina todas las guías de la ventana 2D.",
+      "where": "Right-click a guideline ▶ Delete All Guidelines",
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.lock",
+      "area": "preferences",
+      "name": "Lock a guideline",
+      "name_es": "Bloquear una línea guía",
+      "ref": "Lock Guideline",
+      "kind": "action",
+      "summary": "Locks the selected guideline so it cannot be picked or moved.",
+      "summary_es": "Bloquea la guía seleccionada para que no se pueda seleccionar ni mover.",
+      "where": "Right-click a guideline ▶ Lock Guideline",
+      "behaviour": [
+        "All guidelines can be locked at once with the Lock Guideline icon of the 2D Pattern Lock group."
+      ],
+      "since": "7.3",
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.move",
+      "area": "preferences",
+      "name": "Move a guideline",
+      "name_es": "Mover una línea guía",
+      "ref": "Move Guideline",
+      "kind": "action",
+      "summary": "Drags an existing guideline to a new position, optionally by an exact distance.",
+      "summary_es": "Arrastra una guía existente a una nueva posición, opcionalmente una distancia exacta.",
+      "where": "2D Toolbar ▶ Transform Pattern (A) or Edit Pattern (Z), then drag the guideline",
+      "params": [
+        {
+          "name": "Right-click while dragging",
+          "type": "modifier",
+          "note": "Opens a field to type the moving distance."
+        }
+      ],
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.offset",
+      "area": "preferences",
+      "name": "Offset guidelines",
+      "name_es": "Líneas guía equidistantes",
+      "ref": "Offset Guideline",
+      "kind": "action",
+      "summary": "Creates new guidelines at a regular interval from the selected one.",
+      "summary_es": "Crea nuevas guías a intervalos regulares a partir de la seleccionada.",
+      "where": "Right-click a guideline ▶ Offset Guideline",
+      "since": "7.3",
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.guideline.unlock-all",
+      "area": "preferences",
+      "name": "Unlock all guidelines",
+      "name_es": "Desbloquear todas las líneas guía",
+      "ref": "Unlock All Guidelines",
+      "kind": "action",
+      "summary": "Releases every locked guideline.",
+      "summary_es": "Libera todas las guías bloqueadas.",
+      "where": "Right-click on empty space in the 2D window ▶ Unlock All Guidelines",
+      "sources": [
+        360010960074
+      ]
+    },
+    {
+      "key": "preferences.language",
+      "area": "preferences",
+      "name": "Interface language",
+      "name_es": "Idioma de la interfaz",
+      "ref": "Language",
+      "kind": "setting",
+      "summary": "Selects the language of the user interface.",
+      "summary_es": "Selecciona el idioma de la interfaz de usuario.",
+      "where": "Main Menu ▶ Settings ▶ Language",
+      "params": [
+        {
+          "name": "Language",
+          "type": "enum",
+          "range": "Chinese | English | French | Italian | Japanese | Korean | Portuguese | Spanish | Taiwanese | Vietnamese"
+        }
+      ],
+      "behaviour": [
+        "A restart is needed before the new language shows.",
+        "Manual and video links inside the program may not exist in the chosen language; the vendor points to auto-translated video subtitles and to regional video channels (Portuguese, Spanish, Japanese)."
+      ],
+      "sources": [
+        115000293547,
+        115013360047
+      ]
+    },
+    {
+      "key": "preferences.notch-display-type",
+      "area": "preferences",
+      "name": "Notch display size preference",
+      "name_es": "Preferencia de tamaño de los piquetes",
+      "ref": "Notch Display Type",
+      "kind": "setting",
+      "summary": "Chooses whether notches are drawn with a constant size on screen or with their real length, which grows and shrinks with the zoom.",
+      "summary_es": "Elige si las muescas se dibujan con un tamaño constante en pantalla o con su longitud real, que aumenta y disminuye con el zoom.",
+      "where": "Main Menu ▶ Setting ▶ User Setting ▶ 2D ▶ Notch",
+      "params": [
+        {
+          "name": "Notch",
+          "type": "enum",
+          "range": "Length Fixed to Screen | Actual Length",
+          "note": "Fixed: same size on screen at any zoom. Actual: real length, scaled with the view."
+        }
+      ],
+      "behaviour": [
+        "Length Fixed to Screen hides the Notch Length field of the Property Editor.",
+        "Actual Length makes the Notch Length field available."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115015735467
+      ]
+    },
+    {
+      "key": "preferences.other.file-dialog-type",
+      "area": "preferences",
+      "name": "File dialog type",
+      "name_es": "Tipo de cuadro de diálogo de archivos",
+      "ref": "File Open/Save Dialog Type",
+      "kind": "setting",
+      "summary": "Chooses between the operating system's file dialog (Finder on macOS) and the application's own dialog for opening and saving.",
+      "summary_es": "Elige entre el diálogo de archivos del sistema operativo (Finder en macOS) y el diálogo propio de la aplicación para abrir y guardar.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others",
+      "params": [
+        {
+          "name": "File Open/Save Dialog Type",
+          "type": "enum"
+        }
+      ],
+      "behaviour": [
+        "The application's own dialog is the suggested fallback when the macOS dialog causes frequent crashes."
+      ],
+      "platform": "macOS",
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.other.modular-library-folder",
+      "area": "preferences",
+      "name": "Modular library folder",
+      "name_es": "Carpeta de la biblioteca modular",
+      "ref": "Modular Library",
+      "kind": "setting",
+      "summary": "The default folder of the Modular Library.",
+      "summary_es": "La carpeta predeterminada de la Modular Library.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others",
+      "params": [
+        {
+          "name": "Modular Library",
+          "type": "file",
+          "note": "A folder path."
+        }
+      ],
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.other.network-plotter",
+      "area": "preferences",
+      "name": "Network plotter settings",
+      "name_es": "Ajustes de plóter en red",
+      "ref": "Network Plotter Settings",
+      "kind": "setting",
+      "summary": "Configures a plotter reached over the network so patterns can be plotted on it.",
+      "summary_es": "Configura un plóter al que se accede por la red para poder trazar patrones en él.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others ▶ Plotter",
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.other.plotter-serial-port",
+      "area": "preferences",
+      "name": "Plotter serial port",
+      "name_es": "Puerto serie del plóter",
+      "ref": "Plotter ▶ Serial Port",
+      "kind": "setting",
+      "summary": "The serial port through which patterns are sent to a plotter.",
+      "summary_es": "El puerto serie por el que se envían los patrones a un plóter.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others ▶ Plotter",
+      "params": [
+        {
+          "name": "Serial Port",
+          "type": "enum"
+        }
+      ],
+      "behaviour": [
+        "The right port is given in the plotter manufacturer's manual."
+      ],
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.other.reset-hidden-dialogs",
+      "area": "preferences",
+      "name": "Restore hidden dialogs",
+      "name_es": "Restaurar diálogos ocultos",
+      "ref": "Reset Dialog with \"Don't Show Again\"",
+      "kind": "action",
+      "summary": "Makes every dialog that the user had dismissed with 'Don't show again' appear again.",
+      "summary_es": "Hace que vuelvan a aparecer todos los diálogos que el usuario había descartado con 'Don't show again'.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others ▶ Dialog",
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.other.reset-window-layout",
+      "area": "preferences",
+      "name": "Reset window layout and dialog positions",
+      "name_es": "Restablecer ventanas y posiciones de diálogos",
+      "ref": "Reset Window Layout and Dialog Positions",
+      "kind": "action",
+      "summary": "Returns the window layout, the toolbars and the remembered dialog positions to their defaults, to recover windows that overlap, went missing or sit off-screen.",
+      "summary_es": "Devuelve a sus valores predeterminados la disposición de las ventanas, las barras de herramientas y las posiciones recordadas de los diálogos, para recuperar ventanas que se superponen, han desaparecido o quedan fuera de la pantalla.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others ▶ Recovery",
+      "behaviour": [
+        "Login information, language, shortcuts, work folders and the other user settings are kept.",
+        "The reset takes effect with a restart; afterwards Undo brings the previous layout back."
+      ],
+      "since": "2026.2",
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.other.texture-application",
+      "area": "preferences",
+      "name": "External texture editor",
+      "name_es": "Editor de texturas externo",
+      "ref": "Register Application to Open Texture",
+      "kind": "setting",
+      "summary": "Registers the executable of the image program in which textures are opened for editing.",
+      "summary_es": "Registra el ejecutable del programa de imagen con el que se abren las texturas para editarlas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Others ▶ Application",
+      "params": [
+        {
+          "name": "Application",
+          "type": "file",
+          "note": "An executable."
+        }
+      ],
+      "sources": [
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.ruler.origin",
+      "area": "preferences",
+      "name": "Ruler origin",
+      "name_es": "Origen de las reglas",
+      "ref": "Edit Starting Point",
+      "kind": "action",
+      "summary": "Moves the zero point of both rulers by dragging from the corner where they meet.",
+      "summary_es": "Mueve el punto cero de ambas reglas arrastrando desde la esquina donde se unen.",
+      "where": "2D window ▶ top-left corner of the rulers ▶ drag",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Snaps the new origin to the ruler graduations."
+        }
+      ],
+      "behaviour": [
+        "A cross marking the X and Y axes follows the pointer while dragging; the rulers restart where the button is released.",
+        "Double-clicking the corner restores the default origin."
+      ],
+      "sources": [
+        360010960074,
+        360011059573
+      ]
+    },
+    {
+      "key": "preferences.ruler.unit",
+      "area": "preferences",
+      "name": "Ruler unit",
+      "name_es": "Unidad de las reglas",
+      "ref": "Ruler unit",
+      "kind": "setting",
+      "summary": "Changes the unit shown on the 2D rulers independently of other displays.",
+      "summary_es": "Cambia la unidad que se muestra en las reglas 2D independientemente de otras visualizaciones.",
+      "where": "Right-click on a ruler in the 2D window ▶ unit",
+      "params": [
+        {
+          "name": "Unit",
+          "type": "enum",
+          "range": "Inch | Centimeter | Millimeter",
+          "note": "Defaults to the program's unit."
+        }
+      ],
+      "sources": [
+        360010960074,
+        360011059573
+      ]
+    },
+    {
+      "key": "preferences.shortcuts",
+      "area": "preferences",
+      "name": "Shortcut editor",
+      "name_es": "Editor de atajos de teclado",
+      "ref": "Shortcuts",
+      "kind": "panel",
+      "summary": "Assigns keyboard shortcuts to functions: select a function in the list and press the key combination.",
+      "summary_es": "Asigna atajos de teclado a las funciones: selecciona una función en la lista y pulsa la combinación de teclas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Shortcuts; from 2026.2 also Main Menu ▶ Settings ▶ Shortcuts",
+      "params": [
+        {
+          "name": "Search Bar",
+          "type": "text",
+          "note": "Finds a function by its name or by its shortcut key."
+        }
+      ],
+      "behaviour": [
+        "Pressing the combination while a function is selected assigns it.",
+        "Each item has a Reset that restores its default key (documented for Repeat Last Action).",
+        "The list is also reachable by typing 'Shortcuts' in the menu-bar search."
+      ],
+      "sources": [
+        115002563107,
+        63999079868313
+      ]
+    },
+    {
+      "key": "preferences.shortcuts.view-all",
+      "area": "preferences",
+      "name": "Shortcut overview",
+      "name_es": "Resumen de atajos",
+      "ref": "View All Shortcuts",
+      "kind": "panel",
+      "summary": "A direct menu entry that opens the shortcut list to review every assignment at a glance.",
+      "summary_es": "Una entrada de menú directa que abre la lista de atajos para revisar todas las asignaciones de un vistazo.",
+      "where": "Main Menu ▶ Settings ▶ Shortcuts",
+      "params": [
+        {
+          "name": "Assigned | All",
+          "type": "enum",
+          "range": "Assigned | All",
+          "note": "Switch on the Function list header."
+        }
+      ],
+      "behaviour": [
+        "Assigned lists only functions that have a key and expands the list automatically.",
+        "All lists every function, with or without a key.",
+        "Right-clicking a group offers Expand All and Collapse All for every group at once."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115002563107
+      ]
+    },
+    {
+      "key": "preferences.smart-guide",
+      "area": "preferences",
+      "name": "Smart guide",
+      "name_es": "Guía inteligente",
+      "ref": "Smart Guide",
+      "kind": "setting",
+      "summary": "While patterns and internal shapes are created or moved, temporary guide lines appear from nearby points and the item snaps to them.",
+      "summary_es": "Mientras se crean o mueven patrones y formas internas, aparecen líneas guía temporales desde los puntos cercanos y el elemento se ajusta a ellas.",
+      "where": "Main Menu ▶ Preferences ▶ Smart Guide; right-click pop-up menu on the 2D window ▶ Smart Guide",
+      "params": [
+        {
+          "name": "Smart Guide",
+          "type": "bool"
+        }
+      ],
+      "since": "3.0.0",
+      "sources": [
+        115000560028
+      ]
+    },
+    {
+      "key": "preferences.snap-to-pattern",
+      "area": "preferences",
+      "name": "Snap to pattern",
+      "name_es": "Ajustar al patrón",
+      "ref": "Snap to Pattern",
+      "kind": "setting",
+      "summary": "While internal shapes and sewing lines are created or edited, the pointer snaps to the nearest pattern point or line.",
+      "summary_es": "Mientras se crean o editan formas internas y líneas de costura, el puntero se ajusta al punto o a la línea del patrón más cercanos.",
+      "where": "Main Menu ▶ Preferences ▶ Snap to Pattern; right-click pop-up menu on the 2D window ▶ Snap to Pattern",
+      "params": [
+        {
+          "name": "Snap to Pattern",
+          "type": "bool",
+          "default": "On"
+        }
+      ],
+      "sources": [
+        115000393188
+      ]
+    },
+    {
+      "key": "preferences.ui.button-width-ligne",
+      "area": "preferences",
+      "name": "Button width in ligne",
+      "name_es": "Ancho de botón en líneas (ligne)",
+      "ref": "Use Ligne (L) for Button Width",
+      "kind": "setting",
+      "summary": "Expresses button sizes in ligne (L) instead of the length unit.",
+      "summary_es": "Expresa el tamaño de los botones en línea (L) en lugar de en la unidad de longitud.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Unit",
+      "params": [
+        {
+          "name": "Use Ligne (L) for Button Width",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115015832688,
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.color-theme",
+      "area": "preferences",
+      "name": "Colour theme",
+      "name_es": "Tema de color",
+      "ref": "Theme (Dark / Light)",
+      "kind": "setting",
+      "summary": "Switches the interface between a dark and a light colour scheme.",
+      "summary_es": "Cambia la interfaz entre un esquema de colores oscuro y uno claro.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Appearance",
+      "params": [
+        {
+          "name": "Theme",
+          "type": "enum",
+          "range": "Dark | Light"
+        }
+      ],
+      "behaviour": [
+        "Takes effect after the application is restarted.",
+        "Dark suits low light and long sessions; light suits bright rooms."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37019578058009
+      ]
+    },
+    {
+      "key": "preferences.ui.currency-unit",
+      "area": "preferences",
+      "name": "Currency unit",
+      "name_es": "Unidad monetaria",
+      "ref": "Currency Unit",
+      "kind": "setting",
+      "summary": "The currency used in the bill of materials.",
+      "summary_es": "La moneda utilizada en la lista de materiales.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Unit",
+      "params": [
+        {
+          "name": "Currency Unit",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.decimal-places",
+      "area": "preferences",
+      "name": "Decimal places per unit",
+      "name_es": "Decimales por unidad",
+      "ref": "Decimal Places",
+      "kind": "setting",
+      "summary": "How many decimals are shown and accepted for each unit, for finer pattern editing.",
+      "summary_es": "Cuántos decimales se muestran y se aceptan para cada unidad, para editar patrones con más precisión.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Unit",
+      "params": [
+        {
+          "name": "Decimal Places",
+          "type": "int",
+          "range": "1-5",
+          "note": "Set per unit."
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.default-mode",
+      "area": "preferences",
+      "name": "Start-up workspace",
+      "name_es": "Espacio de trabajo inicial",
+      "ref": "Default Mode",
+      "kind": "setting",
+      "summary": "The workspace mode the application opens in.",
+      "summary_es": "El modo de espacio de trabajo con el que se abre la aplicación.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Mode & Toolbar",
+      "params": [
+        {
+          "name": "Default Mode",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.font-size",
+      "area": "preferences",
+      "name": "2D label font size",
+      "name_es": "Tamaño de fuente de etiquetas 2D",
+      "ref": "Appearance ▶ Font size",
+      "kind": "setting",
+      "summary": "The font size of the line-length and angle labels in the 2D window.",
+      "summary_es": "El tamaño de fuente de las etiquetas de longitud de línea y de ángulo en la ventana 2D.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Appearance",
+      "params": [
+        {
+          "name": "Font size",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.group-tools",
+      "area": "preferences",
+      "name": "Tool grouping preference",
+      "name_es": "Preferencia de agrupación de herramientas",
+      "ref": "Group Tools",
+      "kind": "setting",
+      "summary": "Collapses related tools into shared toolbar buttons so that fewer tools fall off the end of the toolbar in the default layout.",
+      "summary_es": "Agrupa herramientas relacionadas en botones compartidos de la barra de herramientas para que en la disposición predeterminada queden menos herramientas fuera del final de la barra.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Mode & Toolbar",
+      "params": [
+        {
+          "name": "Group Tools",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The reference manual is written with grouping switched off."
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.high-resolution",
+      "area": "preferences",
+      "name": "High-resolution interface scaling",
+      "name_es": "Escalado de interfaz en alta resolución",
+      "ref": "Optimize for High Resolution",
+      "kind": "setting",
+      "summary": "By default the interface is magnified to suit the display resolution; switching the option off lets the user pick a fixed target instead.",
+      "summary_es": "De forma predeterminada, la interfaz se amplía según la resolución de la pantalla; al desactivar la opción, el usuario puede elegir un destino fijo.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Display (High-Resolution DPI Only)",
+      "params": [
+        {
+          "name": "Optimize for High Resolution",
+          "type": "bool"
+        },
+        {
+          "name": "Resolution",
+          "type": "enum",
+          "range": "QHD | FHD | 4K",
+          "note": "Available when the option is off."
+        }
+      ],
+      "behaviour": [
+        "With several monitors, the high-resolution one must be the main display in the operating system's settings."
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.highlight-colors",
+      "area": "preferences",
+      "name": "3D highlight colours",
+      "name_es": "Colores de resaltado 3D",
+      "ref": "Appearance ▶ Highlight",
+      "kind": "setting",
+      "summary": "Sets the colours that mark selected 3D patterns and patterns in the freeze, solidify, layer and bonding states.",
+      "summary_es": "Define los colores que marcan los patrones 3D seleccionados y los patrones en los estados de congelación, solidificación, capa y unión.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Appearance",
+      "params": [
+        {
+          "name": "3D Pattern Selection",
+          "type": "color"
+        },
+        {
+          "name": "Freeze",
+          "type": "color"
+        },
+        {
+          "name": "Solidify",
+          "type": "color"
+        },
+        {
+          "name": "Layer",
+          "type": "color"
+        },
+        {
+          "name": "Bonding",
+          "type": "color"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.line-appearance",
+      "area": "preferences",
+      "name": "Line colours and thickness",
+      "name_es": "Colores y grosor de línea",
+      "ref": "Appearance ▶ Line",
+      "kind": "setting",
+      "summary": "Sets the colour and thickness used for pattern outlines, internal lines, baselines, selected items and hovered items, and the size of the line-length labels.",
+      "summary_es": "Define el color y el grosor de los contornos de patrón, las líneas internas, las líneas base, los elementos seleccionados y los elementos bajo el cursor, así como el tamaño de las etiquetas de longitud de línea.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Appearance",
+      "params": [
+        {
+          "name": "Pattern Outline",
+          "type": "color"
+        },
+        {
+          "name": "Internal line",
+          "type": "color"
+        },
+        {
+          "name": "Baseline",
+          "type": "color"
+        },
+        {
+          "name": "Selection",
+          "type": "color"
+        },
+        {
+          "name": "Hover",
+          "type": "color"
+        },
+        {
+          "name": "Thickness",
+          "type": "number"
+        },
+        {
+          "name": "Line Length Size",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.toolbar-position",
+      "area": "preferences",
+      "name": "Toolbar position",
+      "name_es": "Posición de la barra de herramientas",
+      "ref": "3D/2D/Render Toolbar",
+      "kind": "setting",
+      "summary": "Places the 3D, 2D and Render toolbars on a chosen edge of their window.",
+      "summary_es": "Coloca las barras de herramientas 3D, 2D y Render en el borde que se elija de su ventana.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Mode & Toolbar",
+      "params": [
+        {
+          "name": "3D/2D/Render Toolbar",
+          "type": "enum",
+          "range": "Top | Left | Right | Bottom"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.tooltip-links",
+      "area": "preferences",
+      "name": "Manual and video links in tooltips",
+      "name_es": "Enlaces a manual y vídeo en las ayudas",
+      "ref": "Show Manual and Video Links from Tooltips",
+      "kind": "setting",
+      "summary": "Shows or hides the links to the manual page and the tutorial video inside tool tooltips.",
+      "summary_es": "Muestra u oculta los enlaces a la página del manual y al vídeo tutorial dentro de las descripciones emergentes de las herramientas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Mode & Toolbar",
+      "params": [
+        {
+          "name": "Show Manual and Video Links from Tooltips",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The older appendix article places this switch under the Others page."
+      ],
+      "sources": [
+        360000435028,
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.topstitch-thickness-unit",
+      "area": "preferences",
+      "name": "Topstitch thread thickness unit",
+      "name_es": "Unidad de grosor del hilo de pespunte",
+      "ref": "Default Topstitch Thread Thickness Unit",
+      "kind": "setting",
+      "summary": "The unit in which topstitch thread thickness is entered by default.",
+      "summary_es": "La unidad en la que se introduce por defecto el grosor del hilo de pespunte.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Unit",
+      "params": [
+        {
+          "name": "Default Topstitch Thread Thickness Unit",
+          "type": "enum"
+        },
+        {
+          "name": "Unit",
+          "type": "enum",
+          "range": "Tex | Ticket (Tkt) | Metric (Nm) | Denier (Den) | Millimeter",
+          "note": "The preference offers five units."
+        }
+      ],
+      "since": "4.2.0",
+      "sources": [
+        115013590827,
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.ui.unit-system",
+      "area": "preferences",
+      "name": "Unit system",
+      "name_es": "Sistema de unidades",
+      "ref": "Unit System",
+      "kind": "setting",
+      "summary": "The default length unit used throughout the program.",
+      "summary_es": "La unidad de longitud predeterminada que se usa en todo el programa.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Unit",
+      "params": [
+        {
+          "name": "Unit System",
+          "type": "enum",
+          "range": "Millimeter | Centimeter | Inch"
+        }
+      ],
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "preferences.update.apply",
+      "area": "preferences",
+      "name": "Apply a downloaded update",
+      "name_es": "Aplicar una actualización descargada",
+      "ref": "Restart Now / On exit",
+      "kind": "action",
+      "summary": "Installs the update that was downloaded in the background, either at once or when the application is next closed.",
+      "summary_es": "Instala la actualización descargada en segundo plano, ya sea de inmediato o al cerrar la aplicación la próxima vez.",
+      "where": "Notification icon ▶ Restart Now; or simply quit the application",
+      "params": [
+        {
+          "name": "When",
+          "type": "enum",
+          "range": "Restart Now | On exit"
+        }
+      ],
+      "behaviour": [
+        "Restart Now closes the application, installs the update and starts it again.",
+        "On a normal exit the message 'Applying update and shutting down...' is shown while the update installs."
+      ],
+      "sources": [
+        63782043774745
+      ]
+    },
+    {
+      "key": "preferences.update.background-download",
+      "area": "preferences",
+      "name": "Background update download",
+      "name_es": "Descarga de actualizaciones en segundo plano",
+      "ref": "Update CLO in the Background",
+      "kind": "concept",
+      "summary": "When a newer version exists, the application downloads it by itself shortly after start-up while the user keeps working.",
+      "summary_es": "Cuando existe una versión más reciente, la aplicación la descarga sola poco después del inicio mientras el usuario sigue trabajando.",
+      "where": "Automatic at start-up; notification icon in the system tray (Windows) or menu bar (macOS)",
+      "behaviour": [
+        "Completion is signalled by an icon in the system tray (Windows) or the menu bar (macOS).",
+        "If the application is closed before the download ends, it resumes from where it stopped at the next start.",
+        "After several failed downloads, the Live Update window opens at the next start with a link to the full installer.",
+        "If an even newer version is published before the downloaded one is applied, the pending download is thrown away and the update window is shown for the newer release."
+      ],
+      "sources": [
+        63782043774745
+      ]
+    },
+    {
+      "key": "preferences.update.live-update-window",
+      "area": "preferences",
+      "name": "Update notes window",
+      "name_es": "Ventana de notas de actualización",
+      "ref": "Live Update",
+      "kind": "panel",
+      "summary": "A window listing the new features and the bug fixes of the newest release, with a fallback link to the full installer.",
+      "summary_es": "Una ventana que enumera las novedades y las correcciones de errores de la versión más reciente, con un enlace alternativo al instalador completo.",
+      "where": "Live Update window",
+      "params": [
+        {
+          "name": "Tab",
+          "type": "enum",
+          "range": "New | Fixed"
+        }
+      ],
+      "behaviour": [
+        "The notes are fetched from the web; without a connection the area stays blank but updating still works.",
+        "Installer Download, next to the 'Having trouble updating?' text at the bottom, closes the application and opens the download page in the browser, where the user signs in with the product account."
+      ],
+      "since": "2026.1.294",
+      "sources": [
+        63782043774745
+      ]
+    },
+    {
+      "key": "preferences.user-settings",
+      "area": "preferences",
+      "name": "User settings dialog",
+      "name_es": "Cuadro de ajustes de usuario",
+      "ref": "User Settings",
+      "kind": "panel",
+      "summary": "The preferences dialog. Its pages cover shortcuts, graphic options, view control, user interface, 3D, default files and other items; what is set here becomes the default of the application.",
+      "summary_es": "El cuadro de diálogo de preferencias. Sus páginas cubren atajos, opciones gráficas, control de vista, interfaz de usuario, 3D, archivos predeterminados y otros elementos; lo que se ajusta aquí pasa a ser el valor predeterminado de la aplicación.",
+      "where": "Main Menu ▶ Settings ▶ User Settings",
+      "behaviour": [
+        "Several articles state that the chosen values become the defaults after the program is restarted."
+      ],
+      "sources": [
+        115002563607,
+        115002673588,
+        360001547168,
+        360001547188
+      ]
+    },
+    {
+      "key": "preferences.view-control.auto-focus",
+      "area": "preferences",
+      "name": "Auto focus on click",
+      "name_es": "Enfoque automático al hacer clic",
+      "ref": "Auto Focus",
+      "kind": "setting",
+      "summary": "Makes the 3D view take the clicked object as its focus point for orbiting and zooming.",
+      "summary_es": "Hace que la vista 3D tome el objeto pulsado como punto de enfoque para orbitar y hacer zoom.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ Others",
+      "params": [
+        {
+          "name": "Auto Focus",
+          "type": "bool"
+        },
+        {
+          "name": "Switch back focus to the default when unselected",
+          "type": "bool",
+          "note": "Visible only while Auto Focus is on; returns the focus point to all objects when nothing is selected."
+        }
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.axis-constraint-key",
+      "area": "preferences",
+      "name": "Axis constraint key",
+      "name_es": "Tecla de restricción de eje",
+      "ref": "Axis Constraint Key",
+      "kind": "setting",
+      "summary": "The key that, while held, restricts a move to the horizontal axis, the vertical axis or a 45-degree diagonal.",
+      "summary_es": "La tecla que, mientras se mantiene pulsada, restringe un movimiento al eje horizontal, al eje vertical o a una diagonal de 45 grados.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ Others",
+      "params": [
+        {
+          "name": "Axis Constraint Key",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.default-x-axis",
+      "area": "preferences",
+      "name": "Default X-axis position",
+      "name_es": "Posición predeterminada del eje X",
+      "ref": "Default X-Axis Position",
+      "kind": "setting",
+      "summary": "The default position of the view's X axis.",
+      "summary_es": "La posición predeterminada del eje X de la vista.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ View Point",
+      "params": [
+        {
+          "name": "Default X-Axis Position",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.default-y-axis",
+      "area": "preferences",
+      "name": "Default Y-axis position",
+      "name_es": "Posición predeterminada del eje Y",
+      "ref": "Default Y-Axis Position",
+      "kind": "setting",
+      "summary": "The default position of the view's Y axis.",
+      "summary_es": "La posición predeterminada del eje Y de la vista.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ View Point",
+      "params": [
+        {
+          "name": "Default Y-Axis Position",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.mac-right-click",
+      "area": "preferences",
+      "name": "Enabling right-click on a Mac mouse",
+      "name_es": "Activar el clic derecho en un ratón de Mac",
+      "ref": "Right-Clicks on a MAC",
+      "kind": "concept",
+      "summary": "Pop-up menus depend on the secondary click, which Mac mice have switched off by default; it is enabled in the operating system's mouse settings.",
+      "summary_es": "Los menús emergentes dependen del clic secundario, que los ratones de Mac tienen desactivado de forma predeterminada; se activa en los ajustes del ratón del sistema operativo.",
+      "where": "macOS System Preferences ▶ Mouse ▶ Secondary Click",
+      "platform": "macOS",
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.multi-touch",
+      "area": "preferences",
+      "name": "Multi-touch gestures",
+      "name_es": "Gestos multitáctiles",
+      "ref": "Multi-Touch Gestures",
+      "kind": "concept",
+      "summary": "On touch-capable Wacom devices fingers navigate the view and can grab the garment during simulation.",
+      "summary_es": "En los dispositivos Wacom con función táctil, los dedos navegan por la vista y pueden agarrar la prenda durante la simulación.",
+      "where": "Touch surface of a multi-touch Wacom device",
+      "params": [
+        {
+          "name": "One-finger drag",
+          "type": "modifier",
+          "note": "Rotate."
+        },
+        {
+          "name": "Two-finger drag",
+          "type": "modifier",
+          "note": "Move (pan)."
+        },
+        {
+          "name": "Pinch / spread",
+          "type": "modifier",
+          "note": "Zoom out / zoom in."
+        },
+        {
+          "name": "Multi-finger touch and drag while simulating",
+          "type": "modifier",
+          "note": "Picks up the garment at several points at once."
+        }
+      ],
+      "sources": [
+        360058273094
+      ]
+    },
+    {
+      "key": "preferences.view-control.pan",
+      "area": "preferences",
+      "name": "Pan binding",
+      "name_es": "Combinación para desplazar",
+      "ref": "Pan",
+      "kind": "setting",
+      "summary": "The key and mouse combination that moves the view sideways.",
+      "summary_es": "La combinación de tecla y ratón que desplaza la vista lateralmente.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control",
+      "params": [
+        {
+          "name": "Pan",
+          "type": "enum",
+          "note": "A key plus mouse-button combination."
+        }
+      ],
+      "behaviour": [
+        "Each combination should be assigned to one function only; a duplicated combination can make the interface misbehave."
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.pen-pressure-brush",
+      "area": "preferences",
+      "name": "Pen pressure sizes the mesh brush",
+      "name_es": "La presión del lápiz ajusta el pincel de malla",
+      "ref": "Select Mesh (Brush) with pen pressure",
+      "kind": "concept",
+      "summary": "With the brush variant of mesh selection, the size of the selecting area follows how hard the pen presses on the tablet.",
+      "summary_es": "Con la variante de pincel de la selección de malla, el tamaño del área de selección sigue la presión que se ejerce con el lápiz sobre la tableta.",
+      "where": "Select Mesh (Brush) tool with a pressure-sensitive pen",
+      "since": "6.1",
+      "sources": [
+        360058273094
+      ]
+    },
+    {
+      "key": "preferences.view-control.pen-tablet",
+      "area": "preferences",
+      "name": "Pen tablet view control",
+      "name_es": "Control de vista con tableta gráfica",
+      "ref": "Wacom Pen",
+      "kind": "setting",
+      "summary": "Lets a Wacom pen (2D Pro Pen or 3D Pro Pen) navigate the views with its own buttons, without holding a keyboard key.",
+      "summary_es": "Permite que un lápiz Wacom (2D Pro Pen o 3D Pro Pen) navegue por las vistas con sus propios botones, sin mantener pulsada ninguna tecla del teclado.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ Wacom Pen",
+      "params": [
+        {
+          "name": "Move",
+          "type": "modifier",
+          "note": "Hold the middle pen button while hovering and move the pen."
+        },
+        {
+          "name": "Zoom",
+          "type": "modifier",
+          "note": "Hold the middle button with the tip touching the tablet and move vertically."
+        },
+        {
+          "name": "Rotate",
+          "type": "modifier",
+          "note": "Hold the bottom button with the tip touching or near the tablet and move."
+        },
+        {
+          "name": "Simulate",
+          "type": "modifier",
+          "note": "Pro Pen 3D only: the top button toggles simulation on and off."
+        }
+      ],
+      "behaviour": [
+        "The tablet driver needs an application profile for the product's executable with the recommended button assignments; one button is mapped to the Space Bar as a keyboard modifier.",
+        "In 5.2 and older a keyboard key such as Alt had to be combined with the pen.",
+        "Recommended Windows Pen and Touch settings: double-tap as double-click, press-and-hold for right-click disabled, pen button as right-click and pen top as eraser enabled.",
+        "Wacom tablets are the tested and supported devices; other brands are not guaranteed."
+      ],
+      "since": "6.0",
+      "sources": [
+        360058273094
+      ]
+    },
+    {
+      "key": "preferences.view-control.popup-menu",
+      "area": "preferences",
+      "name": "Pop-up menu binding (3D)",
+      "name_es": "Combinación del menú emergente (3D)",
+      "ref": "Popup Menu",
+      "kind": "setting",
+      "summary": "The key and mouse combination that opens the pop-up menu of the 3D window.",
+      "summary_es": "La combinación de tecla y ratón que abre el menú emergente de la ventana 3D.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control",
+      "params": [
+        {
+          "name": "Popup Menu",
+          "type": "enum",
+          "note": "A key plus mouse-button combination."
+        }
+      ],
+      "behaviour": [
+        "Each combination should be assigned to one function only; a duplicated combination can make the interface misbehave."
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.preset",
+      "area": "preferences",
+      "name": "View control preset",
+      "name_es": "Preajuste de control de vista",
+      "ref": "Preset",
+      "kind": "setting",
+      "summary": "Picks one of the built-in mappings of keys and mouse buttons for navigating the views.",
+      "summary_es": "Elige una de las asignaciones integradas de teclas y botones del ratón para navegar por las vistas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "enum"
+        }
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.rotate",
+      "area": "preferences",
+      "name": "Rotate binding (3D)",
+      "name_es": "Combinación para rotar (3D)",
+      "ref": "Rotate (3D Window)",
+      "kind": "setting",
+      "summary": "The key and mouse combination that orbits the 3D view.",
+      "summary_es": "La combinación de tecla y ratón que orbita la vista 3D.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control",
+      "params": [
+        {
+          "name": "Rotate (3D Window)",
+          "type": "enum",
+          "note": "A key plus mouse-button combination."
+        }
+      ],
+      "behaviour": [
+        "Each combination should be assigned to one function only; a duplicated combination can make the interface misbehave."
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.smart-panning",
+      "area": "preferences",
+      "name": "Smart panning preference",
+      "name_es": "Preferencia de desplazamiento automático",
+      "ref": "Smart Panning",
+      "kind": "setting",
+      "summary": "Turns on or off the automatic scrolling of the view that follows the pointer while certain tools are in use.",
+      "summary_es": "Activa o desactiva el desplazamiento automático de la vista que sigue al puntero mientras se usan ciertas herramientas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ Others",
+      "params": [
+        {
+          "name": "Smart Panning",
+          "type": "bool"
+        }
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.viewpoint-distance",
+      "area": "preferences",
+      "name": "Camera distance for view shortcuts",
+      "name_es": "Distancia de cámara para atajos de vista",
+      "ref": "Default Camera Distance for Viewpoint Shortcuts",
+      "kind": "setting",
+      "summary": "How far the camera sits from the object when a viewpoint shortcut is used.",
+      "summary_es": "La distancia a la que se sitúa la cámara respecto al objeto cuando se usa un atajo de punto de vista.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control ▶ View Point",
+      "params": [
+        {
+          "name": "Default Camera Distance for Viewpoint Shortcuts",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Meant to be reduced when the default distance leaves a small object too far away."
+      ],
+      "since": "4.2.0",
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.view-control.zoom",
+      "area": "preferences",
+      "name": "Zoom binding",
+      "name_es": "Combinación para zoom",
+      "ref": "Zoom",
+      "kind": "setting",
+      "summary": "The key and mouse combination that zooms the view in and out.",
+      "summary_es": "La combinación de tecla y ratón que acerca y aleja la vista.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ View Control",
+      "params": [
+        {
+          "name": "Zoom",
+          "type": "enum",
+          "note": "A key plus mouse-button combination."
+        }
+      ],
+      "behaviour": [
+        "Each combination should be assigned to one function only; a duplicated combination can make the interface misbehave."
+      ],
+      "sources": [
+        115002673588
+      ]
+    },
+    {
+      "key": "preferences.wind.activate",
+      "area": "preferences",
+      "name": "Wind on/off",
+      "name_es": "Viento activado o desactivado",
+      "ref": "Activate",
+      "kind": "property",
+      "summary": "Enables or disables the wind of one controller.",
+      "summary_es": "Activa o desactiva el viento de un controlador.",
+      "where": "Property Editor (Wind Controller selected) ▶ Activate",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.controller",
+      "area": "preferences",
+      "name": "Wind controller",
+      "name_es": "Controlador de viento",
+      "ref": "Wind Controller",
+      "kind": "tool",
+      "summary": "A scene object that blows wind on the garment during simulation; clicking it shows a gizmo for placing it and its properties in the inspector.",
+      "summary_es": "Un objeto de la escena que sopla viento sobre la prenda durante la simulación; al pulsarlo se muestra un gizmo para colocarlo y sus propiedades en el inspector.",
+      "where": "Main Menu ▶ Display ▶ Environment ▶ Show Wind Controller; 3D window ▶ Environment display icon ▶ Show Wind Controller; then click the controller",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Translate",
+          "type": "length",
+          "note": "X, Y and Z position of the controller."
+        }
+      ],
+      "behaviour": [
+        "Clicking the controller activates its gizmo and lists its properties.",
+        "Wind acts only while simulation is running.",
+        "A scene can hold several wind controllers."
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.create",
+      "area": "preferences",
+      "name": "Create a wind controller",
+      "name_es": "Crear un controlador de viento",
+      "ref": "Create Wind Controller",
+      "kind": "action",
+      "summary": "Adds another wind controller to the scene.",
+      "summary_es": "Añade otro controlador de viento a la escena.",
+      "where": "Object Browser ▶ Scene tab ▶ Environment ▶ Wind ▶ right-click the top-level item ▶ Create Wind Controller",
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.decay",
+      "area": "preferences",
+      "name": "Wind decay",
+      "name_es": "Atenuación del viento",
+      "ref": "Decay",
+      "kind": "property",
+      "summary": "How quickly the wind weakens along its path.",
+      "summary_es": "La rapidez con la que el viento pierde fuerza a lo largo de su recorrido.",
+      "where": "Property Editor (Wind Controller selected) ▶ Decay",
+      "params": [
+        {
+          "name": "Decay",
+          "type": "number",
+          "range": "0-100"
+        }
+      ],
+      "behaviour": [
+        "At 0 the wind travels in a straight line without ever weakening; with higher values it follows an arc and fades."
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.duplicate",
+      "area": "preferences",
+      "name": "Duplicate a wind controller",
+      "name_es": "Duplicar un controlador de viento",
+      "ref": "Duplicate",
+      "kind": "action",
+      "summary": "Copies a wind controller together with all its property values.",
+      "summary_es": "Copia un controlador de viento junto con todos sus valores de propiedades.",
+      "where": "Object Browser ▶ Scene tab ▶ Environment ▶ Wind ▶ right-click a wind item ▶ Duplicate; or right-click the controller in the 3D window",
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.frequency",
+      "area": "preferences",
+      "name": "Wind gust period",
+      "name_es": "Periodo de las rachas de viento",
+      "ref": "Frequency (sec)",
+      "kind": "property",
+      "summary": "The length in seconds of the cycle over which the wind swells and drops.",
+      "summary_es": "La duración en segundos del ciclo durante el cual el viento arrecia y amaina.",
+      "where": "Property Editor (Wind Controller selected) ▶ Frequency (sec)",
+      "params": [
+        {
+          "name": "Frequency (sec)",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "At 0 the wind is steady."
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.range-gizmo",
+      "area": "preferences",
+      "name": "Wind region gizmo",
+      "name_es": "Gizmo de zona de viento",
+      "ref": "Scale gizmo (wind area)",
+      "kind": "tool",
+      "summary": "Switches the controller's gizmo to a scale gizmo that sizes the region the wind reaches.",
+      "summary_es": "Cambia el gizmo del controlador por un gizmo de escala que ajusta el tamaño de la región a la que llega el viento.",
+      "where": "Click the Wind Controller ▶ scale icon at the top right of the gizmo",
+      "behaviour": [
+        "Requires Unlimited Bound to be off.",
+        "The adjusted region is drawn immediately."
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.strength",
+      "area": "preferences",
+      "name": "Wind strength",
+      "name_es": "Fuerza del viento",
+      "ref": "Strength",
+      "kind": "property",
+      "summary": "The intensity of the wind; larger values blow harder.",
+      "summary_es": "La intensidad del viento; los valores más altos soplan con más fuerza.",
+      "where": "Property Editor (Wind Controller selected) ▶ Strength",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.turbulence",
+      "area": "preferences",
+      "name": "Wind turbulence",
+      "name_es": "Turbulencia del viento",
+      "ref": "Turbulence",
+      "kind": "property",
+      "summary": "How irregular the wind strength is; larger values give a more erratic wind.",
+      "summary_es": "Lo irregular que es la fuerza del viento; los valores más altos dan un viento más errático.",
+      "where": "Property Editor (Wind Controller selected) ▶ Turbulence",
+      "params": [
+        {
+          "name": "Turbulence",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.type",
+      "area": "preferences",
+      "name": "Wind type",
+      "name_es": "Tipo de viento",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Whether the wind radiates from the controller or blows in one direction.",
+      "summary_es": "Si el viento irradia desde el controlador o sopla en una sola dirección.",
+      "where": "Property Editor (Wind Controller selected) ▶ Type",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Spherical | Planar"
+        }
+      ],
+      "behaviour": [
+        "Spherical: blows outwards in every direction from the controller's position.",
+        "Planar: blows from the set direction only, wherever the controller is placed."
+      ],
+      "sources": [
+        115004873268
+      ]
+    },
+    {
+      "key": "preferences.wind.unlimited-bound",
+      "area": "preferences",
+      "name": "Unlimited wind range",
+      "name_es": "Alcance ilimitado del viento",
+      "ref": "Unlimited Bound",
+      "kind": "property",
+      "summary": "When on, the wind affects the whole 3D scene; when off, it affects only a region the user sizes with the gizmo.",
+      "summary_es": "Cuando está activado, el viento afecta a toda la escena 3D; cuando está desactivado, solo afecta a una región cuyo tamaño ajusta el usuario con el gizmo.",
+      "where": "Property Editor (Wind Controller selected) ▶ Unlimited Bound",
+      "params": [
+        {
+          "name": "Unlimited Bound",
+          "type": "bool",
+          "default": "On"
+        }
+      ],
+      "behaviour": [
+        "The region gizmo is usable only while this option is off."
+      ],
+      "since": "2024.0",
+      "sources": [
+        115004873268
+      ]
+    }
+  ]
+}

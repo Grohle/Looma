@@ -1,0 +1,22 @@
+Package: looma
+Version: @VERSION@
+Architecture: amd64
+Maintainer: Grohle <https://github.com/Grohle/Looma>
+Section: graphics
+Priority: optional
+Installed-Size: @INSTALLED_SIZE@
+Depends: @DEPENDS@
+Recommends: chromium | chromium-browser | google-chrome-stable | microsoft-edge-stable | brave-browser, zenity | kdialog, curl
+Homepage: https://github.com/Grohle/Looma
+Description: Garment design: patterns, sewing and draping on a mannequin
+ Looma drafts flat patterns, sews them and drapes the garment on a
+ mannequin with its own simulation engine.
+ .
+ The package installs the application (looma) and its command line
+ (looma-cli) in /opt/looma, with the menu entry and the
+ .looma file type. The application shows its window with a Chromium-family
+ browser when one is installed, else with the default browser, and asks for
+ files with zenity or kdialog. It looks for new versions with curl, and leaves
+ installing them to the package manager.
+ .
+ Free for noncommercial use (PolyForm Noncommercial 1.0.0).

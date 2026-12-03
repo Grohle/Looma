@@ -1,0 +1,4 @@
+plugins {
+    // A build tool only: nothing of it is packed into the APK.
+    id 'com.android.application' version '8.9.1' apply false
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Looma project file (.looma): JSON text. Installed as
+     share/mime/packages/looma.xml, so file managers open it with Looma. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-looma">
+    <comment>Looma project</comment>
+    <comment xml:lang="es">Proyecto de Looma</comment>
+    <sub-class-of type="application/json"/>
+    <icon name="looma"/>
+    <glob pattern="*.looma"/>
+  </mime-type>
+</mime-info>

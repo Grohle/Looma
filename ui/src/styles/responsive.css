@@ -1,0 +1,138 @@
+/* What gives way as room runs out. Each part measures itself, not the window: a panel can be wide
+   in a small window and narrow in a large one. Labels go first and their icons stay; nothing is
+   ever cut in half or laid over something else. */
+@container header (max-width: 1000px) {
+  .search {
+    width: auto;
+  }
+  .search span,
+  .search kbd {
+    display: none;
+  }
+}
+
+@container header (max-width: 760px) {
+  .layout-switch .seg button span {
+    display: none;
+  }
+}
+
+@container view (max-width: 480px) {
+  .view-title {
+    display: none;
+  }
+}
+
+@container view (max-width: 300px) {
+  .help-card,
+  .hint {
+    display: none;
+  }
+}
+
+/* A lower view: the tools take a second column, and the card moves over to leave it room. */
+@container view (max-height: 640px) {
+  .help-card {
+    left: calc(2 * var(--control-lg) + var(--s5) + var(--s4));
+    max-width: min(360px, calc(100% - 2 * var(--control-lg) - var(--s5) - var(--s5)));
+  }
+}
+
+/* Lower still, the card would cover the drawing. */
+@container view (max-height: 420px) {
+  .help-card,
+  .hint {
+    display: none;
+  }
+}
+
+@container panel (max-width: 339px) {
+  .tabs {
+    flex-wrap: wrap;
+  }
+  .tab {
+    flex: 1 1 40%;
+  }
+}
+
+@container panel (max-width: 270px) {
+  .field,
+  .field-wide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s1);
+  }
+  .field-hint {
+    grid-column: 1;
+  }
+}
+
+@container bottom (max-width: 860px) {
+  .status-line {
+    white-space: normal;
+    text-align: right;
+    font-size: var(--fs-aux);
+  }
+  .doctor-chip span:not(.dot) {
+    display: none;
+  }
+}
+
+@container bottom (max-width: 620px) {
+  .status-line,
+  .bottom kbd {
+    display: none;
+  }
+  .drape {
+    min-width: 0;
+  }
+}
+
+/* No room for panels beside the views: rails stay, and a panel opens over the views. */
+@media (max-width: 1099px) {
+  .app,
+  .app[data-left-hidden],
+  .app[data-right-hidden] {
+    --left-w: var(--rail) !important;
+    --right-w: var(--rail) !important;
+  }
+  .panel .rail {
+    display: flex;
+  }
+  .panel .resizer {
+    display: none;
+  }
+  .panel .panel-main {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: min(320px, calc(100vw - 2 * var(--rail)));
+    z-index: 20;
+    background: var(--bg-1);
+    box-shadow: var(--shadow);
+  }
+  .panel-left .panel-main {
+    left: 100%;
+  }
+  .panel-right .panel-main {
+    right: 100%;
+  }
+  .app[data-drawer='left'] .panel-left .panel-main,
+  .app[data-drawer='right'] .panel-right .panel-main {
+    display: flex;
+  }
+}
+
+/* A tall, narrow window: the two views one above the other. */
+@media (max-width: 700px) {
+  .app[data-layout='both'] .views {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .view-splitter {
+    display: none;
+  }
+  .view + .view-splitter + .view {
+    border-top: 1px solid var(--line);
+  }
+}

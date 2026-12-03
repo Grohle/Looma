@@ -1,0 +1,374 @@
+/* The window: a header, three columns, and the bar with the one button at the bottom. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--ink-1);
+  font: var(--fs-body) / 1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  height: 100%;
+}
+
+.boot {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: var(--s5);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.boot-failed {
+  color: var(--ink-0);
+  font-weight: 600;
+}
+
+.app {
+  height: 100%;
+  display: grid;
+  --left-w: 280px;
+  --right-w: 320px;
+  --table-share: 1fr;
+  --room-share: 1fr;
+  grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+  grid-template-rows: var(--header-h) minmax(0, 1fr) var(--bottom-h);
+  grid-template-areas:
+    'hdr hdr hdr'
+    'left views right'
+    'bottom bottom bottom';
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Three parts: the sides share what the middle leaves, so nothing in one can run into another. */
+.header {
+  grid-area: hdr;
+  container: header / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s2);
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.header-side {
+  min-width: 0;
+}
+
+.header-end {
+  justify-content: flex-end;
+}
+
+/* The application's menu, behind its mark. */
+.brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: var(--control-lg);
+  padding: 0 var(--s1);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-0);
+}
+
+.brand:hover,
+.brand:focus-visible {
+  background: var(--soft);
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-1);
+}
+
+.panel-main {
+  container: panel / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.rail {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap);
+  padding: var(--s2) 0;
+}
+
+/* Folded away: a strip stays, with the way back. */
+.app[data-left-hidden] {
+  --left-w: var(--rail) !important;
+}
+
+.app[data-right-hidden] {
+  --right-w: var(--rail) !important;
+}
+
+.app[data-left-hidden] .panel-left .panel-main,
+.app[data-right-hidden] .panel-right .panel-main,
+.app[data-left-hidden] .panel-left .resizer,
+.app[data-right-hidden] .panel-right .resizer {
+  display: none;
+}
+
+.app[data-left-hidden] .panel-left .rail,
+.app[data-right-hidden] .panel-right .rail {
+  display: flex;
+}
+
+.resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 5;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.panel-left .resizer {
+  right: -4px;
+}
+
+.panel-right .resizer {
+  left: -4px;
+}
+
+.resizer:hover,
+.resizer:focus-visible,
+.resizer.is-dragging,
+.view-splitter:hover,
+.view-splitter:focus-visible,
+.view-splitter.is-dragging {
+  background: var(--line-strong);
+  opacity: 0.35;
+}
+
+.panel-left {
+  grid-area: left;
+  border-right: 1px solid var(--line);
+}
+
+.panel-right {
+  grid-area: right;
+  border-left: 1px solid var(--line);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0 var(--s2) 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink-0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.views {
+  grid-area: views;
+  display: grid;
+  grid-template-columns: minmax(0, var(--table-share)) 8px minmax(0, var(--room-share));
+  min-width: 0;
+  min-height: 0;
+  background: var(--viewport-bg);
+}
+
+.app[data-layout='table'] .views,
+.app[data-layout='room'] .views {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.view-splitter {
+  cursor: col-resize;
+  background: var(--bg-1);
+  touch-action: none;
+  outline: none;
+}
+
+.app[data-layout='table'] .view-splitter,
+.app[data-layout='room'] .view-splitter,
+.app[data-layout='table'] .view-room,
+.app[data-layout='room'] .view-table {
+  display: none;
+}
+
+.view {
+  container: view / size;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.view-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+.view-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--s5);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+/* Things that float over a view. */
+.ov {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: calc(100% - 2 * var(--s2));
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1);
+  background: var(--overlay);
+  border: 1px solid var(--overlay-line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+}
+
+.ov-tl {
+  top: var(--s2);
+  left: var(--s2);
+}
+
+.ov-tr {
+  top: var(--s2);
+  right: var(--s2);
+}
+
+.ov-bl {
+  bottom: var(--s2);
+  left: var(--s2);
+  right: var(--s2);
+  width: fit-content;
+  max-width: calc(100% - 20px);
+}
+
+/* The table's tools, down its left side; a second column when the view is low. */
+.tool-bar {
+  top: var(--s2);
+  left: var(--s2);
+  flex-flow: column wrap;
+  max-height: calc(100% - 2 * var(--s2));
+}
+
+.tool-bar .ov-gap {
+  width: 18px;
+  height: 1px;
+  margin: 0;
+}
+
+.help-card {
+  left: calc(var(--control-lg) + var(--s5) + var(--s2));
+  bottom: var(--s2);
+  width: max-content;
+  max-width: min(360px, calc(100% - var(--control-lg) - var(--s5) - var(--s4)));
+  max-height: calc(100% - 2 * var(--s2));
+  overflow-y: auto;
+}
+
+.ov-gap {
+  width: 1px;
+  height: 18px;
+  margin: 0 var(--s1);
+  background: var(--overlay-line);
+}
+
+.view-title {
+  padding: var(--s1) var(--s2);
+  font-size: var(--fs-aux);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.hint {
+  padding: var(--s1) var(--s2);
+  font-size: var(--fs-label);
+  color: var(--ink-1);
+  pointer-events: none;
+}
+
+.bottom {
+  grid-area: bottom;
+  container: bottom / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  padding: 0 var(--s3);
+  background: var(--bg-1);
+  border-top: 1px solid var(--line);
+}
+
+.bottom-centre {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.status-line {
+  justify-self: end;
+  font-size: var(--fs-label);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+

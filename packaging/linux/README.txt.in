@@ -1,0 +1,26 @@
+Looma @VERSION@ (Linux x86_64)
+https://github.com/Grohle/Looma
+
+Run ./looma to open the application. It shows its window with Chromium,
+Google Chrome, Microsoft Edge or Brave when one of them is installed, and with
+the default browser otherwise. File dialogs need zenity or kdialog; without
+them the application uses the browser's own file picker. Close the window to
+quit.
+
+  ./looma shirt.looma      open a project
+  ./looma-cli --help        the same engine from a terminal
+
+To add Looma to the applications menu and open .looma files with a
+double click, for your user only:
+
+  ./install-desktop-entry.sh
+  ./install-desktop-entry.sh --uninstall
+
+Nothing else is installed. The programs are static and run on any x86-64 Linux.
+
+Once a day at most, when it starts, Looma asks GitHub whether there is a new
+version (with curl; the menu has the switch to turn it off, under "Check for
+updates"). It downloads and installs one only when you press Install, and it
+replaces its own files in this folder: keep the folder somewhere you can write.
+
+Licence: PolyForm Noncommercial 1.0.0, free for noncommercial use (see LICENSE).

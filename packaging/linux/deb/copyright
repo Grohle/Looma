@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Looma
+Source: https://github.com/Grohle/Looma
+
+Files: *
+Copyright: 2026 Grohle
+License: PolyForm-Noncommercial-1.0.0
+ The full text is in /opt/looma/LICENSE.

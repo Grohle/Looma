@@ -1,0 +1,17 @@
+[package]
+name = "cc-engine"
+description = "Looma engine: the session, every command, garment blocks, exports and the snapshot renderer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cc-core = { path = "../cc-core" }
+cc-sim = { path = "../cc-sim" }
+
+[build-dependencies]
+cc-core = { path = "../cc-core" }
+
+[lints]
+workspace = true

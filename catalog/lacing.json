@@ -1,0 +1,118 @@
+{
+  "file": "lacing",
+  "entries": [
+    {
+      "key": "lacing.curvature",
+      "area": "lacing",
+      "name": "Lacing curvature",
+      "name_es": "Curvatura del cordón",
+      "ref": "Curvature",
+      "kind": "property",
+      "summary": "Slider that sets how much the cord arcs between holes.",
+      "summary_es": "Control deslizante que ajusta cuánto se arquea el cordón entre los ojales.",
+      "where": "Edit Lacing ▶ dialog ▶ Curvature",
+      "params": [
+        {
+          "name": "Curvature",
+          "type": "number",
+          "note": "Slider; no range is given."
+        }
+      ],
+      "behaviour": [
+        "More curvature helps keep simulation stable, because the cord is less likely to collide with or cut into nearby patterns."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55445403329305
+      ]
+    },
+    {
+      "key": "lacing.edit-lacing",
+      "area": "lacing",
+      "name": "Edit lacing",
+      "name_es": "Editar cordón",
+      "ref": "Edit Lacing",
+      "kind": "tool",
+      "summary": "Selects an existing lacing to change its direction at individual holes or its curvature, without deleting and recreating it.",
+      "summary_es": "Selecciona un cordón existente para cambiar su dirección en ojales concretos o su curvatura, sin borrarlo y volverlo a crear.",
+      "where": "2D Toolbar ▶ Edit Lacing",
+      "behaviour": [
+        "Click a lacing in the 2D or the 3D window to select it.",
+        "A dialog offers the Reverse and Curvature options."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55445403329305
+      ]
+    },
+    {
+      "key": "lacing.faq-knots-ribbons-lace-ups",
+      "area": "lacing",
+      "name": "Knots, ribbons and lace-ups",
+      "name_es": "Nudos, lazos y cordones",
+      "ref": "How can I express knots, ribbons, and lace-ups in CLO?",
+      "kind": "concept",
+      "summary": "An FAQ page that only points to three tutorials, one each for a knot, a ribbon and a lace-up; it states no technique or option itself.",
+      "summary_es": "Una página de preguntas frecuentes que solo remite a tres tutoriales, uno para un nudo, otro para una cinta y otro para un cordón; no explica por sí misma ninguna técnica ni opción.",
+      "where": "",
+      "behaviour": [
+        "The tutorials it links to are not part of the text available for this catalogue file."
+      ],
+      "sources": [
+        115013661487
+      ]
+    },
+    {
+      "key": "lacing.lacing-tool",
+      "area": "lacing",
+      "name": "Lace through holes",
+      "name_es": "Pasar un cordón por los ojales",
+      "ref": "Lacing",
+      "kind": "tool",
+      "summary": "Defines the route of a cord by clicking holes in order; the cord is then routed automatically and an editable lace pattern is generated.",
+      "summary_es": "Define el recorrido de un cordón haciendo clic en los ojales en orden; después el cordón se traza automáticamente y se genera un patrón de cordón editable.",
+      "where": "2D Toolbar ▶ Lacing",
+      "params": [
+        {
+          "name": "Double click",
+          "type": "modifier",
+          "note": "On the last hole, finishes the sequence."
+        },
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Also finishes the sequence."
+        }
+      ],
+      "behaviour": [
+        "Click the hole where the cord starts or is first inserted, then each next hole in the wanted order, up to the last or exit hole.",
+        "On completion an editable lace pattern appears in the 2D window.",
+        "The generated lace is an ordinary pattern piece: its thickness, material and physical properties are edited in the Property Editor like any other part.",
+        "Needs holes on the patterns to click; what counts as a hole is not defined in this article."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55445403329305
+      ]
+    },
+    {
+      "key": "lacing.reverse",
+      "area": "lacing",
+      "name": "Reverse lacing direction at a hole",
+      "name_es": "Invertir el sentido del cordón en un ojal",
+      "ref": "Reverse",
+      "kind": "action",
+      "summary": "Flips the side from which the cord goes through one specific hole.",
+      "summary_es": "Invierte el lado por el que el cordón pasa por un ojal concreto.",
+      "where": "Edit Lacing ▶ dialog ▶ Reverse",
+      "behaviour": [
+        "A reverse icon is attached to the pointer; clicking a hole flips the lacing direction at that point.",
+        "Use it when the cord enters an eyelet from the wrong side in 3D, instead of redrawing the whole path."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55445403329305
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3120 @@
+{
+  "file": "details3d",
+  "entries": [
+    {
+      "key": "details3d.bond",
+      "area": "details3d",
+      "name": "Bond",
+      "name_es": "Termofijado",
+      "ref": "Bond/Skive ▶ Bond",
+      "kind": "property",
+      "summary": "Stiffens a pattern or an internal shape as if interlining, fusible or reinforcement had been fused onto it.",
+      "summary_es": "Rigidiza un patrón o una forma interna como si se le hubiera fusionado entretela, termofusible o refuerzo.",
+      "where": "Property Editor ▶ Bond/Skive ▶ Bond",
+      "params": [
+        {
+          "name": "Bond",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The pattern or internal shape is selected with the Transform Pattern tool.",
+        "A bonded component is drawn in a semi-transparent orange-brown.",
+        "The stiffer behaviour shows after simulating."
+      ],
+      "sources": [
+        115000574207
+      ]
+    },
+    {
+      "key": "details3d.bond-detail",
+      "area": "details3d",
+      "name": "Bond physical detail",
+      "name_es": "Detalle físico del termofijado",
+      "ref": "Bond ▶ Physical Property ▶ Detail",
+      "kind": "property",
+      "summary": "The physical values of the bonded layer, editable apart from the fabric's.",
+      "summary_es": "Los valores físicos de la capa fusionada, editables aparte de los del tejido.",
+      "where": "Property Editor ▶ Bond/Skive ▶ Physical Property ▶ Detail",
+      "params": [
+        {
+          "name": "Stretch",
+          "type": "number"
+        },
+        {
+          "name": "Stretch Growth Rate",
+          "type": "number"
+        },
+        {
+          "name": "Bending",
+          "type": "number"
+        },
+        {
+          "name": "Buckling Ratio",
+          "type": "number"
+        },
+        {
+          "name": "Buckling Stiffness",
+          "type": "number"
+        },
+        {
+          "name": "Link",
+          "type": "bool",
+          "default": "on",
+          "note": "On: one slider drives every value of its group. Off: each value is edited on its own."
+        }
+      ],
+      "behaviour": [
+        "By default the values equal those of the fabric."
+      ],
+      "sources": [
+        115000574207
+      ]
+    },
+    {
+      "key": "details3d.bond-preset",
+      "area": "details3d",
+      "name": "Bond material preset",
+      "name_es": "Preajuste de material de termofijado",
+      "ref": "Bond ▶ Physical Property ▶ Preset",
+      "kind": "property",
+      "summary": "Picks the kind of interlining or reinforcement being fused on.",
+      "summary_es": "Elige el tipo de entretela o refuerzo que se fusiona.",
+      "where": "Property Editor ▶ Bond/Skive ▶ Physical Property ▶ Preset",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "enum",
+          "range": "Fusible (Common) | Fusible (Lapel) | Fusible (Nonwoven) | Fusible (Nonwoven_Small Parts) | Reinforcement (Pocket Bone) | Reinforcement (Undercollar)"
+        }
+      ],
+      "behaviour": [
+        "Fusible (Common): tricot interfacing, 47 gsm.",
+        "Fusible (Lapel): wefted interfacing, 30 gsm.",
+        "Fusible (Nonwoven): fibre web, 40 gsm.",
+        "Fusible (Nonwoven_Small Parts): stronger fibre web, 32 gsm.",
+        "Reinforcement (Pocket Bone): fibre web without fuse, 38-42 gsm.",
+        "Reinforcement (Undercollar): hair cloth (edited), 180 gsm."
+      ],
+      "sources": [
+        115000574207
+      ]
+    },
+    {
+      "key": "details3d.custom-resolution",
+      "area": "details3d",
+      "name": "Custom resolution presets",
+      "name_es": "Preajustes de resolución personalizados",
+      "ref": "Custom Resolution",
+      "kind": "tool",
+      "summary": "Keeps named snapshots of the garment's mesh and simulation quality settings so the user can return to any of them while working on the garment.",
+      "summary_es": "Guarda instantáneas con nombre de la malla de la prenda y de los ajustes de calidad de simulación, para poder volver a cualquiera de ellas mientras se trabaja en la prenda.",
+      "where": "3D toolbar ▶ Custom Resolution",
+      "behaviour": [
+        "Selecting the tool shows the Custom Resolution widget in the top right corner of the 3D window.",
+        "A stored resolution records: Particle Distance, Add'l Thickness - Collision, Add'l Thickness - Rendering, Avatar Skin Offset and the Simulation Preset.",
+        "The widget lists the saved resolutions."
+      ],
+      "sources": [
+        115012379928
+      ]
+    },
+    {
+      "key": "details3d.custom-resolution-open",
+      "area": "details3d",
+      "name": "Apply saved resolution",
+      "name_es": "Aplicar resolución guardada",
+      "ref": "Custom Resolution ▶ open",
+      "kind": "action",
+      "summary": "Restores a saved resolution on the 3D garment.",
+      "summary_es": "Restaura una resolución guardada en la prenda 3D.",
+      "where": "3D window ▶ Custom Resolution widget ▶ double-click a saved resolution",
+      "behaviour": [
+        "Can be done at any time while working on the garment.",
+        "The stored values are applied to the 3D garment immediately."
+      ],
+      "sources": [
+        115012379928
+      ]
+    },
+    {
+      "key": "details3d.custom-resolution-save",
+      "area": "details3d",
+      "name": "Save current resolution",
+      "name_es": "Guardar resolución actual",
+      "ref": "Custom Resolution ▶ Add",
+      "kind": "action",
+      "summary": "Stores the current resolution settings of the garment as a new entry of the Custom Resolution list.",
+      "summary_es": "Guarda los ajustes de resolución actuales de la prenda como una nueva entrada de la lista Custom Resolution.",
+      "where": "3D window ▶ Custom Resolution widget ▶ Add icon (top right of the widget)",
+      "behaviour": [
+        "Captures the values in use at that moment: particle distance, additional thickness for collision and rendering, avatar skin offset and simulation preset."
+      ],
+      "sources": [
+        115012379928
+      ]
+    },
+    {
+      "key": "details3d.double-sided",
+      "area": "details3d",
+      "name": "Double-sided edge",
+      "name_es": "Canto de doble cara",
+      "ref": "Double Sided",
+      "kind": "property",
+      "summary": "Applies the same edge curve to both faces, which gives the look of two layers joined without actually layering two patterns.",
+      "summary_es": "Aplica la misma curva de borde a las dos caras, lo que da el aspecto de dos capas unidas sin llegar a superponer dos patrones.",
+      "where": "Property Editor ▶ Selected Line ▶ Curved Side Geometry ▶ Double Sided",
+      "params": [
+        {
+          "name": "Double Sided",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Set on a pattern or on a pattern line selected with Edit Pattern or Transform Pattern.",
+        "The rendering thickness article spells the option 'Doubled Sided'."
+      ],
+      "sources": [
+        115000415487,
+        44177925839897
+      ]
+    },
+    {
+      "key": "details3d.edge-paint",
+      "area": "details3d",
+      "name": "Edge paint tool",
+      "name_es": "Herramienta de pintura de cantos",
+      "ref": "Edge Paint",
+      "kind": "tool",
+      "summary": "Applies a painted finish, as used on leather goods, along a pattern outline by tracing it in the 2D or the 3D window.",
+      "summary_es": "Aplica un acabado pintado, como el de los artículos de piel, a lo largo del contorno de un patrón trazándolo en la ventana 2D o en la 3D.",
+      "where": "3D Toolbar ▶ Edge Paint",
+      "params": [
+        {
+          "name": "Single click",
+          "type": "modifier",
+          "note": "Anchors the path at that spot so the paint does not flip to the shorter way round."
+        },
+        {
+          "name": "Double-click",
+          "type": "modifier",
+          "note": "Ends the stroke and applies the paint."
+        }
+      ],
+      "behaviour": [
+        "The first click on a pattern outline starts the stroke; the paint then follows the cursor along the outline.",
+        "The paint is created with the style that is active in the Object Browser.",
+        "The 2D and 3D windows stay in sync.",
+        "Paint can sit on pattern outlines only.",
+        "The manual says several edge paints may share one pattern segment for different finishes, and also that edge paints cannot overlap each other.",
+        "Edge paint is a visual finish in 3D only."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-delete",
+      "area": "details3d",
+      "name": "Delete edge paint",
+      "name_es": "Eliminar pintura de cantos",
+      "ref": "Delete (edge paint)",
+      "kind": "action",
+      "summary": "Removes the selected edge paint.",
+      "summary_es": "Elimina la pintura de borde seleccionada.",
+      "where": "Edit Edge Paint tool ▶ right-click ▶ Delete",
+      "shortcut": "Delete",
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-edit",
+      "area": "details3d",
+      "name": "Edit edge paint tool",
+      "name_es": "Herramienta de edición de pintura de cantos",
+      "ref": "Edit Edge Paint",
+      "kind": "tool",
+      "summary": "Selects existing edge paint to change its properties, its length, or to delete, merge or unmerge it.",
+      "summary_es": "Selecciona pintura de borde existente para cambiar sus propiedades, su longitud, o para eliminarla, fusionarla o separarla.",
+      "where": "3D Toolbar ▶ Edit Edge Paint",
+      "params": [
+        {
+          "name": "Ctrl + drag",
+          "type": "modifier",
+          "note": "In the 2D window, a drag with Ctrl selects only merged paint; a plain drag selects all."
+        }
+      ],
+      "behaviour": [
+        "A click in the 2D or the 3D window selects a paint and shows its properties in the Property Editor.",
+        "Dragging an end of the selected paint along the outline lengthens or shortens it."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-merge",
+      "area": "details3d",
+      "name": "Merge edge paint of sewn layers",
+      "name_es": "Fusionar la pintura de capas cosidas",
+      "ref": "Merge",
+      "kind": "action",
+      "summary": "Joins the paint of several layers that are sewn together so the stack reads as one painted edge.",
+      "summary_es": "Une la pintura de varias capas cosidas entre sí para que el conjunto se vea como un solo borde pintado.",
+      "where": "Edit Edge Paint tool ▶ select the paints ▶ right-click the one to keep ▶ Merge",
+      "behaviour": [
+        "The layers must be sewn to each other with the sewing type set to Turned.",
+        "Only the sewn stretch becomes one merged paint; stretches that are not sewn stay separate.",
+        "When the styles differ, the properties of the paint that was right-clicked overwrite the others."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-properties",
+      "area": "details3d",
+      "name": "Edge paint properties",
+      "name_es": "Propiedades de la pintura de cantos",
+      "ref": "Edge Paint Customization",
+      "kind": "panel",
+      "summary": "The inspector of a selected edge paint.",
+      "summary_es": "El inspector de una pintura de borde seleccionada.",
+      "where": "Property Editor (edge paint selected)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Paint Thickness (mm)",
+          "type": "length",
+          "note": "How far the paint stands out from the edge."
+        },
+        {
+          "name": "Roundness",
+          "type": "number",
+          "note": "How rounded the painted edge looks."
+        },
+        {
+          "name": "Edge Paint Style",
+          "type": "choice-list",
+          "note": "The style the paint uses."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-roundness",
+      "area": "details3d",
+      "name": "Edge paint roundness",
+      "name_es": "Redondez de la pintura de cantos",
+      "ref": "Roundness",
+      "kind": "property",
+      "summary": "How rounded the profile of the painted edge is.",
+      "summary_es": "Cuánto se redondea el perfil del borde pintado.",
+      "where": "Property Editor (edge paint selected)",
+      "params": [
+        {
+          "name": "Roundness",
+          "type": "number"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-style-save",
+      "area": "details3d",
+      "name": "Save edge paint style",
+      "name_es": "Guardar estilo de pintura de cantos",
+      "ref": "Save a Style",
+      "kind": "action",
+      "summary": "Stores an edge paint style so the same finish can be reused on other edges or in other patterns.",
+      "summary_es": "Guarda un estilo de pintura de borde para poder reutilizar el mismo acabado en otros bordes o en otros patrones.",
+      "where": "Object Browser ▶ Edge Paint tab",
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-style-select",
+      "area": "details3d",
+      "name": "Choose the active edge paint style",
+      "name_es": "Elegir el estilo activo de pintura de cantos",
+      "ref": "Edge Paint tab ▶ click a style",
+      "kind": "action",
+      "summary": "Makes the clicked style the one that new edge paint is created with.",
+      "summary_es": "Hace que el estilo pulsado sea el que se use al crear nueva pintura de borde.",
+      "where": "Object Browser ▶ Edge Paint tab",
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-styles",
+      "area": "details3d",
+      "name": "Edge paint style list",
+      "name_es": "Lista de estilos de pintura de cantos",
+      "ref": "Edge Paint tab",
+      "kind": "panel",
+      "summary": "The list of edge paint styles; the one clicked becomes the style used for new paint.",
+      "summary_es": "La lista de estilos de pintura de borde; el que se pulsa pasa a ser el estilo usado para la pintura nueva.",
+      "where": "Object Browser ▶ Edge Paint tab",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Name of the style."
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Typed as a hex value or picked from the swatch."
+        },
+        {
+          "name": "Material Type",
+          "type": "enum",
+          "note": "Material of the paint."
+        }
+      ],
+      "behaviour": [
+        "A style can be saved from this tab to reuse the same finish on other edges or in other patterns."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-thickness",
+      "area": "details3d",
+      "name": "Edge paint thickness",
+      "name_es": "Grosor de la pintura de cantos",
+      "ref": "Paint Thickness (mm)",
+      "kind": "property",
+      "summary": "Distance by which the paint extends beyond the fabric edge.",
+      "summary_es": "Distancia que la pintura sobresale del borde del tejido.",
+      "where": "Property Editor (edge paint selected)",
+      "params": [
+        {
+          "name": "Paint Thickness (mm)",
+          "type": "length"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.edge-paint-unmerge",
+      "area": "details3d",
+      "name": "Unmerge edge paint",
+      "name_es": "Separar pintura de cantos fusionada",
+      "ref": "Unmerge",
+      "kind": "action",
+      "summary": "Splits a merged edge paint back into one paint per layer.",
+      "summary_es": "Separa una pintura de borde fusionada en una pintura por capa.",
+      "where": "Edit Edge Paint tool ▶ right-click a merged paint ▶ Unmerge",
+      "behaviour": [
+        "The sewing is not touched.",
+        "Each layer keeps the edge paint style and properties it has at that moment."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "details3d.elastic",
+      "area": "details3d",
+      "name": "Elastic",
+      "name_es": "Elástico",
+      "ref": "Elastic",
+      "kind": "property",
+      "summary": "Makes a pattern outline or an internal line behave like sewn-in elastic: in simulation the line shrinks or stretches to a set proportion of its drawn length, and the 3D pattern with it.",
+      "summary_es": "Hace que el contorno de un patrón o una línea interna se comporte como un elástico cosido: en la simulación la línea se encoge o se estira hasta una proporción fijada de su longitud dibujada, y el patrón 3D con ella.",
+      "where": "2D window ▶ Edit Pattern tool ▶ select a line ▶ Property Editor ▶ Elastic",
+      "params": [
+        {
+          "name": "Elastic",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Can be applied to any pattern outline segment and to any internal line.",
+        "Selecting a whole pattern with the Transform Pattern tool and switching Elastic on applies it to the entire pattern.",
+        "The effect appears on the 3D garment once simulation is switched on.",
+        "Switching it on exposes Elastic Strength, Elastic Ratio, Segment Length and Total Length."
+      ],
+      "sources": [
+        115012380228
+      ]
+    },
+    {
+      "key": "details3d.elastic-band",
+      "area": "details3d",
+      "name": "Elastic band tool",
+      "name_es": "Herramienta de banda elástica",
+      "ref": "Elastic Band",
+      "kind": "tool",
+      "summary": "Creates a rectangular pattern that behaves as an elastic band, a soft trim with its own stretch properties, or turns an existing pattern into one by clicking it.",
+      "summary_es": "Crea un patrón rectangular que se comporta como una cinta elástica, un ribete suave con sus propias propiedades de elasticidad, o convierte un patrón existente en uno haciendo clic en él.",
+      "where": "2D Toolbar ▶ Elastic Band",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Asked in the Create Elastic Band pop-up."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Asked in the Create Elastic Band pop-up."
+        }
+      ],
+      "behaviour": [
+        "Choosing the tool switches the Object Browser to Soft Trim ▶ Elastic.",
+        "Clicking an empty spot of the 2D window opens the Create Elastic Band pop-up; OK creates the band in the 2D and 3D windows.",
+        "Creating a band also adds a new elastic style to the Object Browser and shows the Elastic Band Pattern properties.",
+        "Clicking an existing pattern applies the active style to it at once.",
+        "Dragging the left or right edge of a selected band changes its length.",
+        "The band is then sewn, arranged and simulated like any other pattern.",
+        "While the tool is active, band patterns are light green in the 2D window and a cross guide on each shows its stretch direction; the 3D window shows the material colour of the style."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-converter",
+      "area": "details3d",
+      "name": "Elastic band converter",
+      "name_es": "Conversor de banda elástica",
+      "ref": "Elastic Band Converter",
+      "kind": "panel",
+      "summary": "Builds an elastic style from tensile-test measurements so the simulated band stretches like the real sample.",
+      "summary_es": "Genera un estilo elástico a partir de mediciones de ensayo de tracción para que la cinta simulada se estire como la muestra real.",
+      "where": "Main Menu ▶ Fabric ▶ Elastic Band Converter",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Name of the style to create."
+        },
+        {
+          "name": "Rubber",
+          "type": "bool",
+          "note": "Tick when the sample is a rubber band."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Total width of the band."
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "note": "Optional, with a selectable unit; applied to the style and to the 3D simulation."
+        },
+        {
+          "name": "Thickness",
+          "type": "length"
+        },
+        {
+          "name": "X Axis",
+          "type": "enum",
+          "range": "Displacement (mm) | Strain (%)",
+          "note": "How elongation is expressed; decides the meaning of the first column of the Raw Data table."
+        },
+        {
+          "name": "Force Unit",
+          "type": "enum",
+          "note": "Unit of the measured force; the Force column follows it."
+        },
+        {
+          "name": "Gauge",
+          "type": "length",
+          "note": "Gauge length: the specimen length between the clamps."
+        },
+        {
+          "name": "Raw Data",
+          "type": "text",
+          "note": "Table of elongation and force per measured point; at least 5 points."
+        }
+      ],
+      "behaviour": [
+        "Table buttons: Add Row, Remove Row (removes the selected row), Load CSV, Clear All.",
+        "Convert adds the style under Soft Trim ▶ Elastic with Tension and Tension Sustain derived from the data.",
+        "The style's Type then reports that it came from measured data.",
+        "The manual links a digitizing guide in English and Korean."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-converter-csv",
+      "area": "details3d",
+      "name": "Tensile data CSV",
+      "name_es": "CSV de datos de tracción",
+      "ref": "Load CSV (Elastic Band Converter)",
+      "kind": "format",
+      "summary": "A CSV file of measured points that fills the Raw Data table of the converter.",
+      "summary_es": "Un archivo CSV de puntos medidos que rellena la tabla Raw Data del conversor.",
+      "where": "Elastic Band Converter ▶ Load CSV",
+      "behaviour": [
+        "Two layouts are provided as samples: Method A with strain in percent and Method B with displacement in millimetres.",
+        "Each method has two sample files, one with weight in grams (weight_g.csv) and one in grams per square metre (weight_gsm.csv)."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-file",
+      "area": "details3d",
+      "name": "Elastic band style file",
+      "name_es": "Archivo de estilo de banda elástica",
+      "ref": "*.zfab (elastic)",
+      "kind": "format",
+      "summary": "Elastic styles are saved to and opened from fabric-type files.",
+      "summary_es": "Los estilos elásticos se guardan y se abren en archivos de tipo de tejido.",
+      "where": "Property Editor (elastic style) ▶ Open / Save icons",
+      "behaviour": [
+        "Open accepts a saved *.zfab elastic file or a material from the Library.",
+        "A third icon uploads the style to CLO-SET."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-length",
+      "area": "details3d",
+      "name": "Elastic band length",
+      "name_es": "Longitud de la banda elástica",
+      "ref": "Elastic Band Pattern ▶ Length (mm)",
+      "kind": "property",
+      "summary": "Resizes a band pattern by typing its length.",
+      "summary_es": "Cambia el tamaño de un patrón de cinta escribiendo su longitud.",
+      "where": "Property Editor (elastic band pattern selected)",
+      "params": [
+        {
+          "name": "Length (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Equivalent to dragging the left or right edge of the pattern with the Elastic Band tool."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-pattern-style",
+      "area": "details3d",
+      "name": "Elastic style of a pattern",
+      "name_es": "Estilo elástico de un patrón",
+      "ref": "Elastic Band Pattern ▶ Elastic Style",
+      "kind": "property",
+      "summary": "Chooses which elastic style the selected band patterns use.",
+      "summary_es": "Elige qué estilo elástico usan los patrones de cinta seleccionados.",
+      "where": "Property Editor (elastic band pattern selected)",
+      "params": [
+        {
+          "name": "Elastic Style",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "The pattern is selected with the Elastic Band, Transform Pattern or Edit Pattern tool."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-stretch-direction",
+      "area": "details3d",
+      "name": "Elastic stretch direction",
+      "name_es": "Dirección de estiramiento del elástico",
+      "ref": "Elastic Band Pattern ▶ Stretch Direction",
+      "kind": "property",
+      "summary": "Sets whether the band stretches along its length or across it.",
+      "summary_es": "Define si la cinta se estira a lo largo o a lo ancho.",
+      "where": "Property Editor (elastic band pattern selected)",
+      "params": [
+        {
+          "name": "Stretch Direction",
+          "type": "enum",
+          "range": "↔ along the length | ↕ across the length"
+        }
+      ],
+      "behaviour": [
+        "A cross guide drawn on the pattern shows the direction while the Elastic Band tool is active."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-style-add",
+      "area": "details3d",
+      "name": "Add elastic band style",
+      "name_es": "Añadir estilo de banda elástica",
+      "ref": "+ Add",
+      "kind": "action",
+      "summary": "Creates an elastic style with default properties.",
+      "summary_es": "Crea un estilo elástico con las propiedades predeterminadas.",
+      "where": "Object Browser ▶ Soft Trim ▶ Elastic ▶ + Add",
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-style-assign",
+      "area": "details3d",
+      "name": "Apply elastic band style to a pattern",
+      "name_es": "Aplicar estilo de banda elástica a un patrón",
+      "ref": "Assign (Elastic Band style)",
+      "kind": "action",
+      "summary": "Converts an existing pattern into an elastic band by giving it an elastic band style; its size and shape are kept.",
+      "summary_es": "Convierte un patrón existente en una cinta elástica asignándole un estilo de cinta elástica; se mantienen su tamaño y su forma.",
+      "where": "Object Browser ▶ Soft Trim ▶ Elastic",
+      "params": [
+        {
+          "name": "Method",
+          "type": "enum",
+          "range": "Assign | Drag and drop | Elastic Band tool",
+          "note": "Assign: select the pattern with Transform Pattern, select the style, click Assign. Drag and drop: drag the style onto the pattern in the 2D window. Tool: click the pattern, the active style is applied."
+        }
+      ],
+      "behaviour": [
+        "The style highlighted in the Object Browser is the active one used by the Elastic Band tool.",
+        "After assignment the Property Editor shows the Elastic Band Pattern properties.",
+        "If the style width differs from the pattern width the style is applied anyway and the pattern outline turns red as a hint."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-style-copy",
+      "area": "details3d",
+      "name": "Duplicate elastic band style",
+      "name_es": "Duplicar estilo de banda elástica",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Duplicates the selected elastic style.",
+      "summary_es": "Duplica el estilo elástico seleccionado.",
+      "where": "Object Browser ▶ Soft Trim ▶ Elastic ▶ Copy",
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-style-library",
+      "area": "details3d",
+      "name": "Import elastic style from the library",
+      "name_es": "Importar estilo elástico de la biblioteca",
+      "ref": "Library icon (Elastic Band Library)",
+      "kind": "action",
+      "summary": "Brings a ready-made elastic style in from the Elastic Band Library.",
+      "summary_es": "Trae un estilo elástico ya hecho desde la Elastic Band Library.",
+      "where": "Object Browser ▶ Soft Trim ▶ Elastic ▶ Library icon",
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-style-properties",
+      "area": "details3d",
+      "name": "Elastic band style properties",
+      "name_es": "Propiedades del estilo de banda elástica",
+      "ref": "Elastic Band style (Property Editor)",
+      "kind": "panel",
+      "summary": "The inspector of an elastic style: descriptive data, appearance and physical behaviour.",
+      "summary_es": "El inspector de un estilo elástico: datos descriptivos, aspecto y comportamiento físico.",
+      "where": "Property Editor (elastic style selected)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Item No.",
+          "type": "text"
+        },
+        {
+          "name": "Type",
+          "type": "enum",
+          "note": "Read only. Tells whether the style was made new, from measured data, or is an old fabric-based elastic."
+        },
+        {
+          "name": "Cost",
+          "type": "number",
+          "note": "Price with its Unit and Per Quantity."
+        },
+        {
+          "name": "Supplier",
+          "type": "text"
+        },
+        {
+          "name": "Owner",
+          "type": "text"
+        },
+        {
+          "name": "Tech Pack (CLO-SET)",
+          "type": "bool",
+          "note": "Includes the band in the online tech pack."
+        },
+        {
+          "name": "Material Type",
+          "type": "enum",
+          "note": "Appearance is set the same way as for a fabric material."
+        },
+        {
+          "name": "Base Color",
+          "type": "color"
+        },
+        {
+          "name": "Normal Map",
+          "type": "file",
+          "note": "Together with the other PBR maps."
+        }
+      ],
+      "behaviour": [
+        "Icons at the top open a saved elastic file or a library material, save the style to a file, or upload it to the online service.",
+        "Width and Thickness belong to the style, not to the pattern that uses it."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-styles",
+      "area": "details3d",
+      "name": "Elastic band style list",
+      "name_es": "Lista de estilos de banda elástica",
+      "ref": "Soft Trim ▶ Elastic tab",
+      "kind": "panel",
+      "summary": "The list of elastic styles of the scene, where styles are created, duplicated, imported and selected for editing.",
+      "summary_es": "La lista de estilos elásticos de la escena, donde se crean, duplican, importan y seleccionan estilos para editarlos.",
+      "where": "Object Browser ▶ Soft Trim ▶ Elastic",
+      "behaviour": [
+        "New-type elastic bands and legacy fabric-based elastics are listed together.",
+        "A legacy elastic carries an 'L' mark in its row.",
+        "Selecting a style opens its properties in the Property Editor."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-sync-width",
+      "area": "details3d",
+      "name": "Match style width to the pattern",
+      "name_es": "Igualar el ancho del estilo al patrón",
+      "ref": "Sync & Add New Style",
+      "kind": "action",
+      "summary": "Resolves a width mismatch by creating a new elastic style with the pattern's own width and assigning it.",
+      "summary_es": "Resuelve una discrepancia de anchura creando un nuevo estilo elástico con la anchura del propio patrón y asignándolo.",
+      "where": "Elastic Band tool ▶ click a pattern with a red outline ▶ floating menu at the top right of the 2D window ▶ Sync & Add New Style",
+      "behaviour": [
+        "The size and shape of the pattern are preserved.",
+        "Does not apply to legacy elastics, which have no width."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-tension",
+      "area": "details3d",
+      "name": "Elastic tension",
+      "name_es": "Tensión del elástico",
+      "ref": "Physical Property ▶ Detail ▶ Tension",
+      "kind": "property",
+      "summary": "How far the band stretches under a given force.",
+      "summary_es": "Cuánto se estira la cinta bajo una fuerza determinada.",
+      "where": "Property Editor (elastic style) ▶ Physical Property ▶ Detail",
+      "params": [
+        {
+          "name": "Tension",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Set automatically when the style is produced by the Elastic Band Converter."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-tension-sustain",
+      "area": "details3d",
+      "name": "Elastic tension sustain",
+      "name_es": "Sostenimiento de la tensión del elástico",
+      "ref": "Physical Property ▶ Detail ▶ Tension Sustain",
+      "kind": "property",
+      "summary": "How quickly the band gets harder to stretch as it elongates.",
+      "summary_es": "Con qué rapidez la cinta se vuelve más difícil de estirar a medida que se alarga.",
+      "where": "Property Editor (elastic style) ▶ Physical Property ▶ Detail",
+      "params": [
+        {
+          "name": "Tension Sustain",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Set automatically when the style is produced by the Elastic Band Converter."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-thickness",
+      "area": "details3d",
+      "name": "Elastic band thickness",
+      "name_es": "Grosor de la banda elástica",
+      "ref": "Physical Property ▶ Thickness",
+      "kind": "property",
+      "summary": "Thickness of the band, stored in the style.",
+      "summary_es": "Grosor de la cinta, guardado en el estilo.",
+      "where": "Property Editor (elastic style) ▶ Physical Property",
+      "params": [
+        {
+          "name": "Thickness",
+          "type": "length"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-weight",
+      "area": "details3d",
+      "name": "Elastic band weight",
+      "name_es": "Peso de la banda elástica",
+      "ref": "Physical Property ▶ Weight",
+      "kind": "property",
+      "summary": "Optional weight of the band, entered in the converter and used by the simulation.",
+      "summary_es": "Peso opcional de la cinta, introducido en el conversor y usado por la simulación.",
+      "where": "Property Editor (elastic style) ▶ Physical Property",
+      "params": [
+        {
+          "name": "Weight",
+          "type": "number",
+          "default": "0.00",
+          "note": "0.00 when no weight was provided."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-band-width",
+      "area": "details3d",
+      "name": "Elastic band width",
+      "name_es": "Ancho de la banda elástica",
+      "ref": "Physical Property ▶ Width",
+      "kind": "property",
+      "summary": "Width of the band, stored in the style.",
+      "summary_es": "Anchura de la cinta, guardada en el estilo.",
+      "where": "Property Editor (elastic style) ▶ Physical Property",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "A style created from a wider pattern may exceed 100 mm; the value is then shown in red.",
+        "A pattern whose width differs from its style's width gets a red outline."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-legacy",
+      "area": "details3d",
+      "name": "Legacy fabric-based elastic",
+      "name_es": "Elástico heredado basado en tejido",
+      "ref": "Elastic (Legacy) / Fabric ▶ Physical Property ▶ Elastic",
+      "kind": "property",
+      "summary": "The older way of making an elastic: a fabric whose physical property is switched to Elastic, with a preset, strength, stiffness and thickness.",
+      "summary_es": "La forma antigua de hacer un elástico: un tejido cuya propiedad física se cambia a Elastic, con un preajuste, resistencia, rigidez y grosor.",
+      "where": "Object Browser ▶ Fabric ▶ select the fabric ▶ Property Editor ▶ Physical Property ▶ Elastic",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "A built-in elastic preset or Custom; icons beside the list load and save a preset."
+        },
+        {
+          "name": "Strength",
+          "type": "number",
+          "note": "Stretch strength, set with a slider."
+        },
+        {
+          "name": "Stiffness",
+          "type": "number",
+          "note": "Set with a slider."
+        },
+        {
+          "name": "Thickness (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Ready-made elastic fabrics are found in the Library window under Fabric » Elastic.",
+        "From 2026.2 these are called Elastic (Legacy) and are listed under Soft Trim ▶ Elastic next to the new bands, marked with an 'L'.",
+        "Files saved before 2026.2 open unchanged: the patterns using such a fabric simulate as before.",
+        "A new legacy elastic is still made with Object Browser ▶ Fabric ▶ + Add and Physical Property set to Elastic; the style then moves to Soft Trim ▶ Elastic.",
+        "Selecting a legacy style opens the earlier fabric inspector rather than the elastic band one.",
+        "Neither type can be converted into the other, because their data differ.",
+        "A legacy elastic has no Width, so the width mismatch check and Sync do not apply."
+      ],
+      "since": "7.2",
+      "sources": [
+        115000414707,
+        63925331465753
+      ]
+    },
+    {
+      "key": "details3d.elastic-line",
+      "area": "details3d",
+      "name": "Elastic on a pattern line",
+      "name_es": "Elástico en una línea del patrón",
+      "ref": "Elastic (Selected Line)",
+      "kind": "property",
+      "summary": "Gathers a pattern outline or internal line as if elastic were sewn along it, for elastic bands and shirring effects.",
+      "summary_es": "Frunce el contorno de un patrón o una línea interna como si se cosiera elástico a lo largo de ella, para cintas elásticas y efectos de fruncido.",
+      "where": "Edit Pattern tool ▶ select an outline or internal line ▶ Property Editor ▶ Elastic",
+      "params": [
+        {
+          "name": "Elastic",
+          "type": "bool",
+          "note": "On to apply."
+        },
+        {
+          "name": "Strength",
+          "type": "number",
+          "note": "Strength of the elastic."
+        },
+        {
+          "name": "Ratio",
+          "type": "number",
+          "note": "Ratio of the elastic."
+        },
+        {
+          "name": "Segment Length",
+          "type": "length",
+          "note": "Typing a length changes the ratio accordingly."
+        },
+        {
+          "name": "Total Length",
+          "type": "length",
+          "note": "With several segments selected, the value is the total length of them combined."
+        }
+      ],
+      "sources": [
+        115000414707
+      ]
+    },
+    {
+      "key": "details3d.elastic-ratio",
+      "area": "details3d",
+      "name": "Elastic ratio",
+      "name_es": "Proporción del elástico",
+      "ref": "Elastic Ratio",
+      "kind": "property",
+      "summary": "Target length of the elastic line as a percentage of its drawn length.",
+      "summary_es": "Longitud objetivo de la línea elástica como porcentaje de su longitud dibujada.",
+      "where": "Property Editor ▶ Elastic ▶ Elastic Ratio",
+      "params": [
+        {
+          "name": "Elastic Ratio",
+          "type": "percent",
+          "range": "0-200",
+          "note": "100 is the original length; below 100 shortens the line, above 100 lengthens it."
+        }
+      ],
+      "behaviour": [
+        "The smaller the percentage, the shorter the line becomes in simulation.",
+        "Recomputed automatically when a Segment Length is typed."
+      ],
+      "sources": [
+        115012380228
+      ]
+    },
+    {
+      "key": "details3d.elastic-segment-length",
+      "area": "details3d",
+      "name": "Elastic segment length",
+      "name_es": "Longitud del segmento elástico",
+      "ref": "Segment Length",
+      "kind": "property",
+      "summary": "Target length of the selected elastic line given as an absolute length instead of a percentage.",
+      "summary_es": "Longitud objetivo de la línea elástica seleccionada, expresada como longitud absoluta en lugar de porcentaje.",
+      "where": "Property Editor ▶ Elastic ▶ Segment Length",
+      "params": [
+        {
+          "name": "Segment Length",
+          "type": "length",
+          "note": "Length the line should have once the elastic is applied."
+        }
+      ],
+      "behaviour": [
+        "Typing a length makes the program compute the matching Elastic Ratio."
+      ],
+      "sources": [
+        115012380228
+      ]
+    },
+    {
+      "key": "details3d.elastic-strength",
+      "area": "details3d",
+      "name": "Elastic strength",
+      "name_es": "Fuerza del elástico",
+      "ref": "Elastic Strength",
+      "kind": "property",
+      "summary": "How strongly the elastic resists being pulled away from its target length.",
+      "summary_es": "Con qué fuerza el elástico se resiste a separarse de su longitud objetivo.",
+      "where": "Property Editor ▶ Elastic ▶ Elastic Strength",
+      "params": [
+        {
+          "name": "Elastic Strength",
+          "type": "number",
+          "default": "10",
+          "note": "10 is also the value the manual recommends."
+        }
+      ],
+      "behaviour": [
+        "Higher values make the line less sensitive to outside forces, so it holds its Elastic Ratio better."
+      ],
+      "sources": [
+        115012380228
+      ]
+    },
+    {
+      "key": "details3d.elastic-total-length",
+      "area": "details3d",
+      "name": "Elastic total length",
+      "name_es": "Longitud total del elástico",
+      "ref": "Total Length",
+      "kind": "property",
+      "summary": "Target for the combined length of several selected elastic segments.",
+      "summary_es": "Objetivo para la longitud conjunta de varios segmentos elásticos seleccionados.",
+      "where": "Property Editor ▶ Elastic ▶ Total Length (several segments selected)",
+      "params": [
+        {
+          "name": "Total Length",
+          "type": "length",
+          "note": "Wanted sum of the lengths of all selected segments."
+        }
+      ],
+      "behaviour": [
+        "Used with a multiple selection of segments; the value is their combined length."
+      ],
+      "sources": [
+        115012380228
+      ]
+    },
+    {
+      "key": "details3d.embossing",
+      "area": "details3d",
+      "name": "Embossing tool",
+      "name_es": "Herramienta de gofrado",
+      "ref": "Embossing",
+      "kind": "tool",
+      "summary": "Raises or sinks the mesh inside a closed internal shape to make embossed or debossed details such as logos, visible live in the 3D window without a displacement map or a render.",
+      "summary_es": "Eleva o hunde la malla dentro de una forma interna cerrada para crear detalles en relieve o en hueco, como logotipos, visibles en directo en la ventana 3D sin mapa de desplazamiento ni render.",
+      "where": "2D Toolbar ▶ Embossing; Main Menu ▶ 2D ▶ Embossing",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Creates the embossing on the selected shapes."
+        },
+        {
+          "name": "Backspace / Delete",
+          "type": "modifier",
+          "note": "During creation, undoes the last shape picked."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "During creation, clears all picked shapes."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "When editing, adds embossed regions to the selection."
+        },
+        {
+          "name": "Ctrl+A",
+          "type": "modifier",
+          "note": "When editing, selects all embossed regions."
+        }
+      ],
+      "behaviour": [
+        "Hovering a closed internal shape highlights it in blue; a click selects it and turns it yellow; further clicks add more shapes.",
+        "Only closed internal shapes can be picked, and a shape that already carries embossing cannot be picked again for creation.",
+        "A new embossing protrudes outward with the default settings.",
+        "To edit, click an embossed region with the same tool; only embossed regions can join that selection.",
+        "Property changes apply to every selected region.",
+        "A graphic such as a logo can be prepared for embossing with Trace as Internal Shape."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-curvature",
+      "area": "details3d",
+      "name": "Embossing slope curvature",
+      "name_es": "Curvatura de la pendiente del gofrado",
+      "ref": "Embossing ▶ Curvature (%)",
+      "kind": "property",
+      "summary": "How rounded the slope is.",
+      "summary_es": "Cómo de redondeada es la pendiente.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Curvature (%)",
+          "type": "percent",
+          "range": "0-100"
+        }
+      ],
+      "behaviour": [
+        "0 gives a straight, linear slope; higher values give a rounder transition."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-delete",
+      "area": "details3d",
+      "name": "Delete embossing",
+      "name_es": "Eliminar gofrado",
+      "ref": "Delete Embossing",
+      "kind": "action",
+      "summary": "Removes the effect from the selected regions and returns the mesh to its original state.",
+      "summary_es": "Elimina el efecto de las regiones seleccionadas y devuelve la malla a su estado original.",
+      "where": "Embossing tool ▶ select embossed regions",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Backspace works too.",
+        "Deleting the embossed internal shape itself with Transform Pattern or Edit Pattern first warns that the shape carries embossing and that the whole effect will go with it."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-depth",
+      "area": "details3d",
+      "name": "Embossing depth",
+      "name_es": "Profundidad del gofrado",
+      "ref": "Embossing ▶ Depth (mm)",
+      "kind": "property",
+      "summary": "Height of the relief, or depth of the recess.",
+      "summary_es": "Altura del relieve o profundidad del hueco.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Depth (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Always expressed in millimetres, whatever the unit system of the application."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-direction",
+      "area": "details3d",
+      "name": "Embossing direction",
+      "name_es": "Dirección del gofrado",
+      "ref": "Embossing ▶ Direction",
+      "kind": "property",
+      "summary": "Whether the region is pushed out or pressed in.",
+      "summary_es": "Indica si la región se empuja hacia fuera o se presiona hacia dentro.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Outward | Inward"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-face",
+      "area": "details3d",
+      "name": "Embossed face",
+      "name_es": "Cara gofrada",
+      "ref": "Embossing ▶ Face",
+      "kind": "property",
+      "summary": "Which side of the pattern shows the effect.",
+      "summary_es": "Lado del patrón en el que se muestra el efecto.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "Front | Back | Both"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-offset",
+      "area": "details3d",
+      "name": "Embossing slope width",
+      "name_es": "Ancho de la pendiente del gofrado",
+      "ref": "Embossing ▶ Offset (mm)",
+      "kind": "property",
+      "summary": "Horizontal run of the slope between the shape boundary and full depth.",
+      "summary_es": "Recorrido horizontal de la pendiente entre el borde de la forma y la profundidad total.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Offset (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Always expressed in millimetres, whatever the unit system of the application.",
+        "A large offset relative to the depth gives a gentle slope; a small offset with zero curvature gives a sharp stamped look."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-resolution",
+      "area": "details3d",
+      "name": "Embossing slope resolution",
+      "name_es": "Resolución de la pendiente del gofrado",
+      "ref": "Embossing ▶ Resolution",
+      "kind": "property",
+      "summary": "Number of mesh rings laid along the slope.",
+      "summary_es": "Número de anillos de malla dispuestos a lo largo de la pendiente.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Resolution",
+          "type": "int",
+          "range": "1-15"
+        }
+      ],
+      "behaviour": [
+        "More rings give a smoother slope."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.embossing-side-geometry",
+      "area": "details3d",
+      "name": "Embossing slope profile",
+      "name_es": "Perfil de la pendiente del gofrado",
+      "ref": "Embossing ▶ Side Geometry",
+      "kind": "property",
+      "summary": "Cross-section of the slope.",
+      "summary_es": "Sección transversal de la pendiente.",
+      "where": "Property Editor (embossed regions selected)",
+      "params": [
+        {
+          "name": "Side Geometry",
+          "type": "enum",
+          "range": "C-Shape | S-Shape",
+          "note": "C-Shape curves at the top shoulder only; S-Shape curves at both the bottom and the top shoulder."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63544520683673
+      ]
+    },
+    {
+      "key": "details3d.extrusion-direction",
+      "area": "details3d",
+      "name": "Thickness extrusion direction",
+      "name_es": "Dirección de extrusión del grosor",
+      "ref": "Extrusion Direction",
+      "kind": "property",
+      "summary": "Side of the pattern plane toward which the rendering thickness is built.",
+      "summary_es": "Lado del plano del patrón hacia el que se genera el grosor del renderizado.",
+      "where": "Property Editor (pattern selected)",
+      "params": [
+        {
+          "name": "Extrusion Direction",
+          "type": "enum",
+          "range": "Both | Forward | Backward",
+          "note": "Both splits the thickness evenly between front and back."
+        }
+      ],
+      "sources": [
+        44177925839897
+      ]
+    },
+    {
+      "key": "details3d.fill",
+      "area": "details3d",
+      "name": "Fill tool",
+      "name_es": "Herramienta de relleno",
+      "ref": "Fill",
+      "kind": "tool",
+      "summary": "Makes a padded piece: duplicates the chosen patterns as a second layer, sews the two outlines together and treats the internal lines crossing them as quilting lines.",
+      "summary_es": "Crea una pieza acolchada: duplica los patrones elegidos como segunda capa, cose los dos contornos entre sí y trata las líneas internas que los cruzan como líneas de acolchado.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Fill; 2D Toolbar ▶ Fill",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Selects several patterns."
+        },
+        {
+          "name": "Box or lasso",
+          "type": "modifier",
+          "note": "Dragging in the 2D window selects the pieces inside the marquee."
+        }
+      ],
+      "behaviour": [
+        "Choosing the tool switches the Object Browser to the Filler tab.",
+        "After the patterns are picked, the duplicate follows the pointer; a click places it.",
+        "On placement the outlines of both layers are sewn and internal lines that cross them become quilting lines.",
+        "The regions between quilting lines become quilting areas, also called fill panels.",
+        "A default Filler style is created and assigned and the new quilting areas are left selected.",
+        "While the tool is active, fill patterns are drawn with a purple line and each quilting area is tinted with the Display Color of its style.",
+        "Styles can also be prepared first and then assigned to quilting areas or to the pattern.",
+        "From 2026.2 the earlier Realistic Quilting Line and Quilting Distance options no longer exist; older files open with their fill patterns converted to quilting areas at default settings.",
+        "After simulation the padded silhouette follows the thickness of the filler."
+      ],
+      "sources": [
+        4409103548953,
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.fill-legacy",
+      "area": "details3d",
+      "name": "Legacy fill properties",
+      "name_es": "Propiedades de relleno heredadas",
+      "ref": "Filler Property (ver 6.2)",
+      "kind": "property",
+      "summary": "The pre-2026.2 inspector of a padded piece: filler type, weight and quilting distance set on the pattern itself.",
+      "summary_es": "El inspector anterior a 2026.2 de una pieza acolchada: tipo de relleno, peso y distancia de acolchado definidos en el propio patrón.",
+      "where": "Property Editor (puffy pattern piece selected)",
+      "params": [
+        {
+          "name": "Type",
+          "type": "choice-list",
+          "note": "Kind of filler."
+        },
+        {
+          "name": "Weight",
+          "type": "number",
+          "note": "With several pieces selected the value is a total, shared out in proportion."
+        },
+        {
+          "name": "Quilting Distance",
+          "type": "length",
+          "note": "Distance between the internal lines used as quilting lines; when they are not parallel or evenly spaced, the widest distance is entered."
+        }
+      ],
+      "behaviour": [
+        "Fill volume was computed from the quilting distance and the weight, and the puffiness came from the resulting pressure.",
+        "Quilting Distance was removed in 2026.2 in favour of per-area filler settings."
+      ],
+      "since": "6.2",
+      "sources": [
+        4409103548953
+      ]
+    },
+    {
+      "key": "details3d.fill-quilting-presets",
+      "area": "details3d",
+      "name": "Automatic quilting stitch and pucker",
+      "name_es": "Pespunte y fruncido de acolchado automáticos",
+      "ref": "Quilting Topstitch / Quilting Puckering presets",
+      "kind": "concept",
+      "summary": "Quilting lines of a fill pattern receive a topstitch and a puckering preset automatically.",
+      "summary_es": "Las líneas de acolchado de un patrón de relleno reciben automáticamente un pespunte y un preajuste de fruncido.",
+      "where": "Object Browser ▶ Topstitch tab / Puckering tab",
+      "behaviour": [
+        "The presets are applied to the quilting lines of the outer fill pattern.",
+        "They are edited like any other topstitch or puckering in their Object Browser tabs."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.fill-sewing-lines",
+      "area": "details3d",
+      "name": "Sewing lines of a fill pattern",
+      "name_es": "Líneas de costura de un patrón de relleno",
+      "ref": "Edit Sewing (fill pattern outline)",
+      "kind": "concept",
+      "summary": "The outline of a fill pattern is sewn to its twin with ordinary, editable sewing lines.",
+      "summary_es": "El contorno de un patrón de relleno se cose a su gemelo con líneas de costura normales y editables.",
+      "where": "2D Toolbar ▶ Edit Sewing",
+      "behaviour": [
+        "The sewing is split by zone, such as neckline, shoulder, armhole, side seam and hem, following the segment points of the original pattern.",
+        "A line is selected with Edit Sewing and edited in the Property Editor and the 2D window.",
+        "Only the outline shows sewing lines; the internal quilting lines show none.",
+        "Sewing lines of a fill pattern are purple to tell them from the others."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-batting-thickness",
+      "area": "details3d",
+      "name": "Batting thickness",
+      "name_es": "Grosor de la guata",
+      "ref": "Thickness (mm)",
+      "kind": "property",
+      "summary": "Thickness of a batting filler.",
+      "summary_es": "Grosor de un relleno de guata.",
+      "where": "Property Editor (Filler style) ▶ Property",
+      "params": [
+        {
+          "name": "Thickness (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Batting type only.",
+        "Starts at the preset's value; editing it switches Preset to Custom."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-batting-weight",
+      "area": "details3d",
+      "name": "Batting weight",
+      "name_es": "Gramaje de la guata",
+      "ref": "Weight (g/m²)",
+      "kind": "property",
+      "summary": "Areal weight of a batting filler.",
+      "summary_es": "Gramaje de un relleno de guata.",
+      "where": "Property Editor (Filler style) ▶ Property",
+      "params": [
+        {
+          "name": "Weight (g/m²)",
+          "type": "number",
+          "note": "Pick from the preset list or type any value."
+        }
+      ],
+      "behaviour": [
+        "Batting type only.",
+        "A value that is not in the list switches Preset to Custom."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-display-color",
+      "area": "details3d",
+      "name": "Filler display colour",
+      "name_es": "Color de visualización del relleno",
+      "ref": "Display Color",
+      "kind": "property",
+      "summary": "The tint that marks which quilting areas use this style.",
+      "summary_es": "El tinte que marca qué zonas de acolchado usan este estilo.",
+      "where": "Property Editor (Filler style) ▶ Property",
+      "params": [
+        {
+          "name": "Display Color",
+          "type": "color"
+        }
+      ],
+      "behaviour": [
+        "Shown in the 2D window and in the Object Browser, only while the Fill tool is active or the Filler tab is open."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-file",
+      "area": "details3d",
+      "name": "Filler style file",
+      "name_es": "Archivo de estilo de relleno",
+      "ref": "*.fill, *.csv",
+      "kind": "format",
+      "summary": "Files from which a Filler style is opened and to which it is saved.",
+      "summary_es": "Archivos desde los que se abre un estilo Filler y en los que se guarda.",
+      "where": "Property Editor (Filler style) ▶ Open / Save icons",
+      "behaviour": [
+        "Open accepts *.fill and *.csv."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-fill-power",
+      "area": "details3d",
+      "name": "Down fill power",
+      "name_es": "Poder de relleno del plumón",
+      "ref": "Fill Power",
+      "kind": "property",
+      "summary": "The loft of a down filler, taken from the preset or calculated from measurements.",
+      "summary_es": "El poder de relleno de un plumón, tomado del preajuste o calculado a partir de las medidas.",
+      "where": "Property Editor (Filler style) ▶ Property",
+      "params": [
+        {
+          "name": "Fill Power",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Down type only.",
+        "The calculator icon next to Preset opens Custom Filler Property, which computes fill power from measured values.",
+        "A calculated value replaces the preset's and switches Preset to Custom.",
+        "The manual links a fill calculator guide and a DXF of a 500 × 500 mm fill pouch pattern for the measurement."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-style-add",
+      "area": "details3d",
+      "name": "Add filler style",
+      "name_es": "Añadir estilo de relleno",
+      "ref": "+ Add (Down / Batting)",
+      "kind": "action",
+      "summary": "Creates a Filler style of the chosen type.",
+      "summary_es": "Crea un estilo Filler del tipo elegido.",
+      "where": "Object Browser ▶ Filler tab ▶ + Add",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Down | Batting"
+        }
+      ],
+      "behaviour": [
+        "When exactly one type chip is selected, the style is created with that type without asking."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-style-assign",
+      "area": "details3d",
+      "name": "Assign filler style",
+      "name_es": "Asignar estilo de relleno",
+      "ref": "Assign",
+      "kind": "action",
+      "summary": "Applies a Filler style to the quilting areas selected in the 2D window.",
+      "summary_es": "Aplica un estilo Filler a las zonas de acolchado seleccionadas en la ventana 2D.",
+      "where": "Object Browser ▶ Filler tab ▶ Assign",
+      "behaviour": [
+        "Alternatives: drag the style onto a quilting area, or pick it in Filler Style of the Property Editor.",
+        "With the Fill tool, a whole pattern can be the target as well."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-style-copy",
+      "area": "details3d",
+      "name": "Duplicate filler style",
+      "name_es": "Duplicar estilo de relleno",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Duplicates the selected Filler style.",
+      "summary_es": "Duplica el estilo Filler seleccionado.",
+      "where": "Object Browser ▶ Filler tab ▶ Copy",
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-style-properties",
+      "area": "details3d",
+      "name": "Filler style properties",
+      "name_es": "Propiedades del estilo de relleno",
+      "ref": "Filler style (Property Editor)",
+      "kind": "panel",
+      "summary": "The inspector of a Filler style: descriptive data plus the filler definition.",
+      "summary_es": "El inspector de un estilo Filler: datos descriptivos más la definición del relleno.",
+      "where": "Property Editor (Filler style selected)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Item No.",
+          "type": "text"
+        },
+        {
+          "name": "Cost",
+          "type": "number",
+          "note": "Price with its Unit and Per Quantity."
+        },
+        {
+          "name": "Supplier",
+          "type": "text"
+        },
+        {
+          "name": "Owner",
+          "type": "text"
+        },
+        {
+          "name": "Tech Pack (CLO-SET)",
+          "type": "bool",
+          "note": "Includes the filler in the online tech pack."
+        },
+        {
+          "name": "Filler Type",
+          "type": "enum",
+          "range": "Down | Batting"
+        },
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Filler presets for Down or for Batting."
+        }
+      ],
+      "behaviour": [
+        "Icons at the top open a filler file, save the style to a file, or upload it to the online service."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.filler-styles",
+      "area": "details3d",
+      "name": "Filler style list",
+      "name_es": "Lista de estilos de relleno",
+      "ref": "Filler tab",
+      "kind": "panel",
+      "summary": "The list of Filler styles, each holding the filler type, preset, cost and descriptive data.",
+      "summary_es": "La lista de estilos Filler; cada uno contiene el tipo de relleno, el preajuste, el coste y los datos descriptivos.",
+      "where": "Object Browser ▶ Filler tab",
+      "params": [
+        {
+          "name": "Filter chips",
+          "type": "enum",
+          "range": "All | Down | Batting",
+          "note": "One or both type chips, or All."
+        }
+      ],
+      "behaviour": [
+        "The list is grouped into Down and Batting.",
+        "While this tab is open, quilting areas are tinted with the Display Color of their style."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.fold-angle",
+      "area": "details3d",
+      "name": "Fold angle of an internal line",
+      "name_es": "Ángulo de pliegue de una línea interna",
+      "ref": "Fold ▶ Fold Angle",
+      "kind": "property",
+      "summary": "Makes the cloth crease along an internal line toward a target angle, for pressed trouser creases or the direction of pleats.",
+      "summary_es": "Hace que el tejido se pliegue a lo largo de una línea interna hasta un ángulo objetivo, para las rayas planchadas del pantalón o la dirección de los pliegues.",
+      "where": "Pattern Property Editor ▶ Fold ▶ Fold Angle",
+      "params": [
+        {
+          "name": "Fold Angle",
+          "type": "angle",
+          "range": "0-360°",
+          "note": "180° is flat."
+        }
+      ],
+      "behaviour": [
+        "The internal line is selected with Transform Pattern or Edit Pattern.",
+        "Toward 0° the line folds to the front of the pattern; toward 360° it folds to the back."
+      ],
+      "sources": [
+        115000414507
+      ]
+    },
+    {
+      "key": "details3d.fold-garment",
+      "area": "details3d",
+      "name": "Fold 3D garment",
+      "name_es": "Plegar la prenda 3D",
+      "ref": "Fold 3D Garment",
+      "kind": "panel",
+      "summary": "A window that folds a 3D garment, either automatically from a garment type or by hand with fold lines.",
+      "summary_es": "Una ventana que dobla una prenda 3D, ya sea automáticamente a partir de un tipo de prenda o a mano con líneas de doblez.",
+      "where": "3D Toolbar ▶ Fold 3D Garment",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Auto | Manual"
+        }
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-auto-fold",
+      "area": "details3d",
+      "name": "Fold garment automatically",
+      "name_es": "Plegar la prenda automáticamente",
+      "ref": "Fold Garment",
+      "kind": "action",
+      "summary": "Folds the flat garment along the fold lines, using the dimensions typed for them.",
+      "summary_es": "Dobla la prenda plana a lo largo de las líneas de doblez, usando las dimensiones introducidas para ellas.",
+      "where": "Fold 3D Garment window ▶ Auto ▶ Fold Garment",
+      "params": [
+        {
+          "name": "Fold line dimensions",
+          "type": "length",
+          "note": "Entered per fold line before folding."
+        }
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-flip",
+      "area": "details3d",
+      "name": "Flip garment horizontally",
+      "name_es": "Voltear la prenda horizontalmente",
+      "ref": "Flip Horizontally",
+      "kind": "action",
+      "summary": "Turns the garment over so a part can be folded over or under the guideline.",
+      "summary_es": "Da la vuelta a la prenda para poder doblar una parte por encima o por debajo de la línea guía.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Flip Horizontally",
+      "behaviour": [
+        "Folding upward can be unstable because of collision with the ground; the advice is to fold downward and turn the garment over afterwards."
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-folding-physics",
+      "area": "details3d",
+      "name": "Physical property for folding",
+      "name_es": "Propiedad física para plegar",
+      "ref": "Set Physical Property for Folding",
+      "kind": "action",
+      "summary": "Gives the garment physical properties that make it fold easily.",
+      "summary_es": "Asigna a la prenda propiedades físicas que hacen que se doble con facilidad.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Set Physical Property for Folding",
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-lay-flat",
+      "area": "details3d",
+      "name": "Lay garment flat",
+      "name_es": "Extender la prenda en plano",
+      "ref": "Lay Flat",
+      "kind": "action",
+      "summary": "Takes a garment that is simulated on an avatar and spreads it flat, ready for folding.",
+      "summary_es": "Toma una prenda simulada sobre un avatar y la extiende plana, lista para doblarla.",
+      "where": "Fold 3D Garment window ▶ Auto ▶ Lay Flat",
+      "behaviour": [
+        "Best results come from a garment draped on a T-pose avatar with the arms extended."
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-optimize",
+      "area": "details3d",
+      "name": "Optimise resolution for folding",
+      "name_es": "Optimizar la resolución para plegar",
+      "ref": "Optimize-Res Garment",
+      "kind": "action",
+      "summary": "Applies, to all patterns at once, particle distance and collision thickness values suited to folding.",
+      "summary_es": "Aplica a todos los patrones a la vez valores de distancia entre partículas y grosor de colisión adecuados para doblar.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Optimize-Res Garment",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length",
+          "note": "Pre-filled with an optimised value; editable."
+        },
+        {
+          "name": "Add'l Thickness - Collision",
+          "type": "length",
+          "note": "Pre-filled with an optimised value; editable."
+        }
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-rotate-x",
+      "area": "details3d",
+      "name": "Rotate garment about X",
+      "name_es": "Girar la prenda sobre el eje X",
+      "ref": "Rotate X-Axis",
+      "kind": "action",
+      "summary": "Turns the garment 90 degrees about the X axis.",
+      "summary_es": "Gira la prenda 90 grados alrededor del eje X.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Rotate X-Axis",
+      "behaviour": [
+        "A garment floating in the air is also moved to the centre of the ground."
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-skip",
+      "area": "details3d",
+      "name": "Skip to fold",
+      "name_es": "Pasar directamente al plegado",
+      "ref": "Skip to Fold",
+      "kind": "action",
+      "summary": "Skips the lay-flat step when the garment already lies flat.",
+      "summary_es": "Omite el paso de extender en plano cuando la prenda ya está plana.",
+      "where": "Fold 3D Garment window ▶ Auto ▶ Skip to Fold",
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-spreading-physics",
+      "area": "details3d",
+      "name": "Physical property for spreading",
+      "name_es": "Propiedad física para extender",
+      "ref": "Set Physical Property for Spreading",
+      "kind": "action",
+      "summary": "Gives the garment physical properties suited to spreading it flat on the ground.",
+      "summary_es": "Asigna a la prenda propiedades físicas adecuadas para extenderla plana sobre el suelo.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Set Physical Property for Spreading",
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-type",
+      "area": "details3d",
+      "name": "Garment type for auto fold",
+      "name_es": "Tipo de prenda para el plegado automático",
+      "ref": "Fold 3D Garment ▶ garment type",
+      "kind": "property",
+      "summary": "Tells the automatic fold which default fold lines to propose.",
+      "summary_es": "Indica al doblez automático qué líneas de doblez predeterminadas proponer.",
+      "where": "Fold 3D Garment window ▶ Auto",
+      "params": [
+        {
+          "name": "Garment type",
+          "type": "enum",
+          "range": "Tops | Bottoms",
+          "note": "Tops: shirts, T-shirts, tank tops, button-up shirts, hoodies. Bottoms: pants and shorts."
+        }
+      ],
+      "behaviour": [
+        "Choosing a type displays its default fold lines.",
+        "The type must be chosen before Lay Flat is clicked."
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-garment-unfold",
+      "area": "details3d",
+      "name": "Unfold garment",
+      "name_es": "Desplegar la prenda",
+      "ref": "Unfold Garment",
+      "kind": "action",
+      "summary": "Returns the garment to its unfolded state so the fold line dimensions can be changed and applied again.",
+      "summary_es": "Devuelve la prenda a su estado desdoblado para poder cambiar las dimensiones de las líneas de doblez y volver a aplicarlas.",
+      "where": "Fold 3D Garment window ▶ Auto ▶ Unfold Garment",
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-line",
+      "area": "details3d",
+      "name": "Manual fold line",
+      "name_es": "Línea de pliegue manual",
+      "ref": "Fold",
+      "kind": "tool",
+      "summary": "Draws a fold line on the ground or on the garment and rotates the part beyond it with a gizmo; simulation then settles the fold.",
+      "summary_es": "Dibuja una línea de pliegue en el suelo o en la prenda y gira la parte que queda al otro lado con un gizmo; después, la simulación asienta el pliegue.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Fold",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains the line to horizontal, vertical or 45 degrees."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Discards the line while it is being drawn."
+        }
+      ],
+      "behaviour": [
+        "In manual mode an avatar wearing the garment is first selected with Select/Move and deleted.",
+        "Click sets the start of the line and a double-click ends it; a rotation gizmo then appears.",
+        "Clicking the red or the yellow-green gizmo axis on the side to fold rotates that side around the blue circle.",
+        "Running the simulation afterwards simulates the garment in its rotated state."
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-line-selected",
+      "area": "details3d",
+      "name": "Fold selected pattern only",
+      "name_es": "Plegar solo el patrón seleccionado",
+      "ref": "Fold (Selected)",
+      "kind": "tool",
+      "summary": "Like the fold line tool, but folds only one chosen pattern piece.",
+      "summary_es": "Igual que la herramienta de línea de pliegue, pero solo pliega una pieza del patrón seleccionada.",
+      "where": "Fold 3D Garment window ▶ Manual ▶ Fold (Selected)",
+      "behaviour": [
+        "Useful for folding a long sleeve a second time."
+      ],
+      "sources": [
+        4409936466585
+      ]
+    },
+    {
+      "key": "details3d.fold-rendering",
+      "area": "details3d",
+      "name": "Fold rendering",
+      "name_es": "Renderizado del pliegue",
+      "ref": "Fold ▶ Fold Rendering",
+      "kind": "property",
+      "summary": "Chooses whether pleat edges are drawn soft or sharp.",
+      "summary_es": "Elige si los bordes de los pliegues se dibujan suaves o marcados.",
+      "where": "Pattern Property Editor ▶ Fold ▶ Fold Rendering",
+      "params": [
+        {
+          "name": "Fold Rendering",
+          "type": "enum",
+          "note": "Soft or sharp pleat edges; the manual does not give the option labels."
+        }
+      ],
+      "behaviour": [
+        "Takes effect only when Fold Arrangement has been used on the internal line."
+      ],
+      "sources": [
+        115000414507
+      ]
+    },
+    {
+      "key": "details3d.fold-strength",
+      "area": "details3d",
+      "name": "Fold strength of an internal line",
+      "name_es": "Fuerza de pliegue de una línea interna",
+      "ref": "Fold ▶ Fold Strength",
+      "kind": "property",
+      "summary": "How firmly the crease is driven to its fold angle.",
+      "summary_es": "Con qué firmeza se lleva el pliegue hasta su ángulo de plegado.",
+      "where": "Pattern Property Editor ▶ Fold ▶ Fold Strength",
+      "params": [
+        {
+          "name": "Fold Strength",
+          "type": "number",
+          "range": "0-20"
+        }
+      ],
+      "behaviour": [
+        "Higher values bring the fold closer to the set angle."
+      ],
+      "sources": [
+        115000414507
+      ]
+    },
+    {
+      "key": "details3d.hi-res-garment",
+      "area": "details3d",
+      "name": "High-resolution garment",
+      "name_es": "Prenda en alta resolución",
+      "ref": "Hi-Res Garment",
+      "kind": "action",
+      "summary": "Sets, in one step, the garment-wide values for a finished, detailed result: fine mesh, thin collision thickness, zero skin offset and the most accurate simulation preset.",
+      "summary_es": "Ajusta de una vez los valores de toda la prenda para un resultado acabado y detallado: malla fina, grosor de colisión reducido, desplazamiento de piel nulo y el ajuste predefinido de simulación más preciso.",
+      "where": "3D toolbar ▶ Hi-Res Garment; Main Menu ▶ 3D Garment ▶ Hi-Res Garment",
+      "params": [
+        {
+          "name": "Garment: Particle Distance",
+          "type": "bool",
+          "note": "Sets the particle distance of all patterns to 5 mm."
+        },
+        {
+          "name": "Particle Distance Tolerance",
+          "type": "length",
+          "note": "Only patterns whose current value is inside this range are changed."
+        },
+        {
+          "name": "Garment: Add'l Thickness - Collision",
+          "type": "bool",
+          "note": "Sets it to 1 mm on all patterns."
+        },
+        {
+          "name": "Add'l Thickness - Collision Tolerance",
+          "type": "length",
+          "note": "Only patterns whose current value is inside this range are changed."
+        },
+        {
+          "name": "Avatar: Skin Offset",
+          "type": "bool",
+          "note": "Sets the skin offset of all avatars to 0 mm."
+        },
+        {
+          "name": "Skin Offset Tolerance",
+          "type": "length",
+          "note": "Only items whose current value is inside this range are changed."
+        },
+        {
+          "name": "Simulation: Simulation Quality",
+          "type": "bool",
+          "note": "Sets the simulation preset to Complete (Nonlinear)."
+        }
+      ],
+      "behaviour": [
+        "Opens the Hi-Res Properties window, grouped into Garment, Avatar and Simulation.",
+        "Meant to be used once the garment is finished, to raise its overall quality.",
+        "High-resolution targets: particle distance 5 mm, additional collision thickness 1 mm, skin offset 0 mm, simulation quality Complete (Nonlinear).",
+        "Complete (Nonlinear) reproduces length and wrinkles more faithfully when the patterns use a fabric other than the default one.",
+        "That preset is slower, so it is advised only for the final quality pass."
+      ],
+      "sources": [
+        115012380608
+      ]
+    },
+    {
+      "key": "details3d.low-res-garment",
+      "area": "details3d",
+      "name": "Low-resolution garment",
+      "name_es": "Prenda en baja resolución",
+      "ref": "Low-Res Garment",
+      "kind": "action",
+      "summary": "Sets, in one step, the garment-wide values that make simulation fast and coarse: mesh size, collision thickness, avatar skin offset and simulation quality.",
+      "summary_es": "Ajusta de una vez los valores de toda la prenda que hacen que la simulación sea rápida y poco detallada: tamaño de malla, grosor de colisión, desplazamiento de piel del avatar y calidad de la simulación.",
+      "where": "3D toolbar ▶ Low-Res Garment; Main Menu ▶ 3D Garment ▶ Low-Res Garment",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "bool",
+          "note": "Sets the particle distance of all patterns to 20 mm."
+        },
+        {
+          "name": "Particle Distance Tolerance",
+          "type": "length",
+          "default": "5-20 mm",
+          "note": "Only patterns whose current value is inside this range are changed."
+        },
+        {
+          "name": "Add'l Thickness - Collision",
+          "type": "bool",
+          "note": "Sets it to 2.5 mm on all patterns."
+        },
+        {
+          "name": "Add'l Thickness - Collision Tolerance",
+          "type": "length",
+          "note": "Only patterns whose current value is inside this range are changed."
+        },
+        {
+          "name": "Skin Offset",
+          "type": "bool",
+          "note": "Sets the skin offset of all avatars to 3 mm."
+        },
+        {
+          "name": "Skin Offset Tolerance",
+          "type": "length",
+          "note": "Only items whose current value is inside this range are changed."
+        },
+        {
+          "name": "Simulation Quality",
+          "type": "bool",
+          "note": "Sets the simulation preset to Normal."
+        }
+      ],
+      "behaviour": [
+        "Opens the Low-Res Properties window.",
+        "Each of the four changes can be switched off so only the wanted ones are applied.",
+        "After OK the Simulation icon changes; the new values take effect when the simulation is run.",
+        "Low-resolution targets: particle distance 20 mm, additional collision thickness 2.5 mm, skin offset 3 mm, simulation quality Normal.",
+        "Anything whose current value lies outside the tolerance range of a setting is left untouched by that setting."
+      ],
+      "sources": [
+        115012380828
+      ]
+    },
+    {
+      "key": "details3d.press",
+      "area": "details3d",
+      "name": "Press two sewn layers",
+      "name_es": "Planchar dos capas cosidas",
+      "ref": "Press",
+      "kind": "tool",
+      "summary": "Flattens the bulging edge of two layers that are sewn together, by clicking one layer and then the other.",
+      "summary_es": "Aplana el borde abultado de dos capas cosidas entre sí haciendo clic en una capa y luego en la otra.",
+      "where": "Main Menu ▶ 3D Garment ▶ Press; 3D Toolbar ▶ Press",
+      "params": [
+        {
+          "name": "First click",
+          "type": "modifier",
+          "note": "On the pattern to flatten; it is hidden temporarily."
+        },
+        {
+          "name": "Second click",
+          "type": "modifier",
+          "note": "On the pattern sewn to the first; the first one is shown again."
+        }
+      ],
+      "behaviour": [
+        "The first pattern clicked turns transparent so the second layer can be reached.",
+        "Clicking the second layer switches every sewing line on that pattern to the Turned sewing type (from version 4.1.0) and shows the first pattern again.",
+        "The edges flatten once the simulation is run.",
+        "Meant for seams where more than two layers meet.",
+        "After the first click the clicked pattern disappears so the one beneath can be clicked.",
+        "The flattening happens when the simulation is run.",
+        "From 4.1.0, pressing a pattern sets the Sewing Line Type of all its sewing lines to Turned."
+      ],
+      "sources": [
+        115000435948,
+        115012380988
+      ]
+    },
+    {
+      "key": "details3d.quilting-area-density",
+      "area": "details3d",
+      "name": "Filler density of a quilting area",
+      "name_es": "Densidad de relleno de una zona de acolchado",
+      "ref": "Quilting Area Property ▶ Density",
+      "kind": "property",
+      "summary": "Density of the filler in the selected quilting areas.",
+      "summary_es": "Densidad del relleno en las zonas acolchadas seleccionadas.",
+      "where": "Property Editor (quilting areas selected) ▶ Quilting Area Property",
+      "params": [
+        {
+          "name": "Density",
+          "type": "number",
+          "note": "Expand the row to change the unit."
+        }
+      ],
+      "behaviour": [
+        "Meant for the Down filler type only.",
+        "With several areas selected the field shows the sum; typing a value spreads it evenly over the selected areas."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.quilting-area-filler-style",
+      "area": "details3d",
+      "name": "Filler style of a quilting area",
+      "name_es": "Estilo de relleno de una zona de acolchado",
+      "ref": "Filler Style",
+      "kind": "property",
+      "summary": "Chooses the Filler style used by the selected quilting areas.",
+      "summary_es": "Elige el estilo de Filler que usan las zonas acolchadas seleccionadas.",
+      "where": "Property Editor (quilting areas selected)",
+      "params": [
+        {
+          "name": "Filler Style",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "Same effect as Assign or as dragging a style onto an area."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.quilting-area-select",
+      "area": "details3d",
+      "name": "Select quilting areas",
+      "name_es": "Seleccionar zonas de acolchado",
+      "ref": "Fill tool ▶ quilting area selection",
+      "kind": "tool",
+      "summary": "With the Fill tool, picks one or more quilting areas so each can carry its own filler.",
+      "summary_es": "Con la herramienta Fill, selecciona una o varias zonas acolchadas para que cada una pueda tener su propio relleno.",
+      "where": "Fill tool ▶ 2D Window",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds to the selection."
+        },
+        {
+          "name": "Double-click",
+          "type": "modifier",
+          "note": "Selects the whole fill pattern."
+        },
+        {
+          "name": "Box or lasso",
+          "type": "modifier",
+          "note": "Selects several areas."
+        }
+      ],
+      "behaviour": [
+        "One fill pattern can hold several quilting areas with different settings."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.quilting-area-total-area",
+      "area": "details3d",
+      "name": "Total area of quilting areas",
+      "name_es": "Superficie total de las zonas de acolchado",
+      "ref": "Quilting Area Property ▶ Total Area",
+      "kind": "property",
+      "summary": "Read-out of the combined surface of the selected quilting areas.",
+      "summary_es": "Muestra la superficie conjunta de las zonas acolchadas seleccionadas.",
+      "where": "Property Editor (quilting areas selected) ▶ Quilting Area Property",
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.quilting-area-weight",
+      "area": "details3d",
+      "name": "Filler weight of a quilting area",
+      "name_es": "Peso de relleno de una zona de acolchado",
+      "ref": "Quilting Area Property ▶ Weight",
+      "kind": "property",
+      "summary": "Amount of filler, by weight, in the selected quilting areas.",
+      "summary_es": "Peso del relleno en las zonas acolchadas seleccionadas.",
+      "where": "Property Editor (quilting areas selected) ▶ Quilting Area Property",
+      "params": [
+        {
+          "name": "Weight",
+          "type": "number",
+          "note": "Expand the row to change the unit."
+        }
+      ],
+      "behaviour": [
+        "Meant for the Down filler type only.",
+        "With several areas selected the field shows the sum; typing a value spreads it evenly over the selected areas."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.quilting-line-add",
+      "area": "details3d",
+      "name": "Add quilting to a line",
+      "name_es": "Añadir acolchado a una línea",
+      "ref": "Add Quilting",
+      "kind": "action",
+      "summary": "Gives the quilting effect to the selected internal lines of a fill pattern.",
+      "summary_es": "Aplica el efecto de acolchado a las líneas internas seleccionadas de un patrón de relleno.",
+      "where": "Fill tool ▶ Ctrl + click an internal line ▶ right-click ▶ Add Quilting",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Selects one internal line of the fill pattern."
+        },
+        {
+          "name": "Ctrl+Shift",
+          "type": "modifier",
+          "note": "Adds more lines."
+        },
+        {
+          "name": "Ctrl + double-click",
+          "type": "modifier",
+          "note": "Selects all quilting lines of that fill pattern."
+        }
+      ],
+      "behaviour": [
+        "Lines with the effect are purple; lines without it are grey.",
+        "From 2026.2 every internal line crossing a new fill pattern starts with the effect.",
+        "In the 6.2 workflow, grey quilt lines were selected to switch the effect on.",
+        "Quilting lines carry no sewing lines."
+      ],
+      "sources": [
+        4409103548953,
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.quilting-line-delete",
+      "area": "details3d",
+      "name": "Remove quilting from a line",
+      "name_es": "Quitar el acolchado de una línea",
+      "ref": "Delete (Quilting Line)",
+      "kind": "action",
+      "summary": "Removes the quilting effect from the selected internal lines of a fill pattern.",
+      "summary_es": "Quita el efecto de acolchado de las líneas internas seleccionadas de un patrón de relleno.",
+      "where": "Fill tool ▶ Ctrl + click an internal line ▶ right-click ▶ Delete (Quilting Line)",
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "details3d.rendering-thickness",
+      "area": "details3d",
+      "name": "Rendering thickness",
+      "name_es": "Grosor de renderizado",
+      "ref": "Add'l Thickness - Rendering",
+      "kind": "property",
+      "summary": "Visual thickness given to a pattern. It is seen but not simulated: it neither spaces fabrics apart nor takes part in collisions.",
+      "summary_es": "Grosor visual que se asigna a un patrón. Es visible, pero no se simula: no separa los tejidos ni participa en las colisiones.",
+      "where": "Property Editor (pattern selected)",
+      "params": [
+        {
+          "name": "Add'l Thickness - Rendering",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Visible only when the 3D garment rendering style is one of the thick-surface styles.",
+        "On export, the Thick option writes the side and back meshes and their UVs as well.",
+        "Collision thickness is a separate value: Simulation Properties ▶ Add'l Thickness - Collision."
+      ],
+      "sources": [
+        44177925839897
+      ]
+    },
+    {
+      "key": "details3d.roll-up",
+      "area": "details3d",
+      "name": "Roll up",
+      "name_es": "Remangar",
+      "ref": "Roll Up",
+      "kind": "action",
+      "summary": "Rolls the garment up on itself a given number of times by a given distance.",
+      "summary_es": "Enrolla la prenda sobre sí misma el número de veces y la distancia que se indiquen.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Transform Point/Segment ▶ Roll Up; 2D Toolbar ▶ Transform Point/Segment ▶ Roll Up",
+      "params": [
+        {
+          "name": "Number",
+          "type": "int",
+          "range": "up to 3",
+          "note": "How many times to roll."
+        },
+        {
+          "name": "Distance",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Clicking Roll Up opens the Roll Up window; OK applies the values.",
+        "A distance larger than the pattern allows may make the roll fail.",
+        "The manual files the command under the Transform Point/Segment tool without saying where the Roll Up control sits."
+      ],
+      "since": "7.1",
+      "sources": [
+        13214195085849
+      ]
+    },
+    {
+      "key": "details3d.seam-taping",
+      "area": "details3d",
+      "name": "Seam taping tool",
+      "name_es": "Herramienta de cinta de refuerzo",
+      "ref": "Seam Taping",
+      "kind": "tool",
+      "summary": "Reinforces pattern edges so they do not droop under gravity during simulation.",
+      "summary_es": "Refuerza los bordes del patrón para que no se desplomen bajo la gravedad durante la simulación.",
+      "where": "2D Toolbar ▶ Seam Taping",
+      "params": [
+        {
+          "name": "Click on an outline segment",
+          "type": "modifier",
+          "note": "Applies the tape to it."
+        }
+      ],
+      "behaviour": [
+        "A segment is taped by clicking it; click-and-drag also applies tape.",
+        "The reinforcement takes effect when the simulation is run.",
+        "Clicking a taped segment with the same tool shows its Extend options in the Property Editor.",
+        "A taped segment is drawn in orange.",
+        "The effect on the drape is seen after running the simulation.",
+        "A tape can be selected afterwards with this tool or with the Edit Pattern tool."
+      ],
+      "sources": [
+        115000574107,
+        115012381228
+      ]
+    },
+    {
+      "key": "details3d.seam-taping-extend",
+      "area": "details3d",
+      "name": "Seam tape extension",
+      "name_es": "Extensión de la cinta de refuerzo",
+      "ref": "Seam Taping ▶ Extend",
+      "kind": "property",
+      "summary": "Decides how far a tape continues past the ends of its segment.",
+      "summary_es": "Determina cuánto continúa una cinta más allá de los extremos de su segmento.",
+      "where": "Property Editor (taped segment selected with Seam Taping tool) ▶ Extend",
+      "params": [
+        {
+          "name": "Extend (Start)",
+          "type": "enum",
+          "range": "None | To Outline | To Seam Taping"
+        },
+        {
+          "name": "Extend (End)",
+          "type": "enum",
+          "range": "None | To Outline | To Seam Taping"
+        }
+      ],
+      "behaviour": [
+        "None: no extension. To Outline: runs on to the pattern outline. To Seam Taping: runs on to the tape of an intersecting line.",
+        "An arrow drawn on the segment shows which end is the start and which the end.",
+        "To Seam Taping needs an intersecting tape to refer to.",
+        "A file whose extension was set in a version before 2024.2 opens with both Start and End set to To Outline."
+      ],
+      "sources": [
+        115000574107
+      ]
+    },
+    {
+      "key": "details3d.seam-taping.properties",
+      "area": "details3d",
+      "name": "Seam tape properties",
+      "name_es": "Propiedades de la cinta de costura",
+      "ref": "Seam Taping Properties",
+      "kind": "property",
+      "summary": "Width and preset of a seam tape.",
+      "summary_es": "Ancho y ajuste predefinido de una cinta de costura.",
+      "where": "Property Editor, with a seam tape selected by the Edit Pattern or Seam Taping tool",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Width of the tape."
+        },
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Tape preset chosen from the provided list."
+        }
+      ],
+      "sources": [
+        115012381228
+      ]
+    },
+    {
+      "key": "details3d.shirring",
+      "area": "details3d",
+      "name": "Shirring on a line",
+      "name_es": "Fruncido en una línea",
+      "ref": "Shirring",
+      "kind": "property",
+      "summary": "Gathers the fabric along a pattern outline by making the mesh finer in that zone, for a realistic shirred look.",
+      "summary_es": "Frunce el tejido a lo largo del contorno de un patrón haciendo la malla más fina en esa zona, para conseguir un aspecto fruncido realista.",
+      "where": "2D Toolbar ▶ Edit Pattern ▶ select a line ▶ Property Editor ▶ Selected Line ▶ Shirring",
+      "params": [
+        {
+          "name": "Shirring",
+          "type": "bool"
+        },
+        {
+          "name": "Interval",
+          "type": "number",
+          "note": "Distance between the mesh rows."
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "note": "Height of the shirring."
+        }
+      ],
+      "behaviour": [
+        "The outline is picked with Transform Pattern or Edit Pattern.",
+        "A shirring symbol appears on the 2D pattern.",
+        "The result is checked on the 3D garment, or in 2D after switching the 2D pattern rendering style to Mesh.",
+        "On symmetric patterns it is applied symmetrically."
+      ],
+      "since": "5.1.0",
+      "sources": [
+        360025440553
+      ]
+    },
+    {
+      "key": "details3d.side-curvature",
+      "area": "details3d",
+      "name": "Curved side geometry",
+      "name_es": "Geometría de canto curvado",
+      "ref": "Side Geometry ▶ Curvature (%)",
+      "kind": "property",
+      "summary": "Rounds the cut edge of a thick pattern, or of one of its lines, for a more natural look.",
+      "summary_es": "Redondea el borde de corte de un patrón grueso, o de una de sus líneas, para un aspecto más natural.",
+      "where": "Property Editor ▶ Selected Line ▶ Curved Side Geometry ▶ Curvature (%)",
+      "params": [
+        {
+          "name": "Curvature (%)",
+          "type": "percent"
+        }
+      ],
+      "behaviour": [
+        "The pattern or pattern line is selected with Transform Pattern or Edit Pattern.",
+        "Needs the Thick Textured Surface rendering style of the 3D garment to be seen.",
+        "The curvature is capped at 50% of the fabric thickness: with 1 mm fabric the most it can reach is 0.5 mm."
+      ],
+      "since": "2.2.0",
+      "sources": [
+        115000435128,
+        44177925839897
+      ]
+    },
+    {
+      "key": "details3d.side-resolution",
+      "area": "details3d",
+      "name": "Side geometry resolution",
+      "name_es": "Resolución de la geometría de canto",
+      "ref": "Side Geometry ▶ Resolution",
+      "kind": "property",
+      "summary": "Number of subdivisions used for the rounded edge.",
+      "summary_es": "Número de subdivisiones que se usan para el borde redondeado.",
+      "where": "Property Editor (pattern selected) ▶ Side Geometry",
+      "params": [
+        {
+          "name": "Resolution",
+          "type": "int"
+        }
+      ],
+      "sources": [
+        44177925839897
+      ]
+    },
+    {
+      "key": "details3d.skiving",
+      "area": "details3d",
+      "name": "Skiving",
+      "name_es": "Rebajado",
+      "ref": "Skiving",
+      "kind": "property",
+      "summary": "Thins a pattern locally along chosen edges, lines or shapes so that layers fold, overlap or enter a seam without bulk. Only thickness in 3D changes; the 2D shape is untouched.",
+      "summary_es": "Adelgaza un patrón localmente a lo largo de los bordes, líneas o formas elegidos para que las capas se doblen, se superpongan o entren en una costura sin abultar. Solo cambia el grosor en 3D; la forma 2D no se modifica.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Skiving",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The target is selected in the 2D window with Transform Pattern or Edit Pattern: a whole pattern, an outline segment, an internal shape or an internal line.",
+        "Turning it on reveals the skiving properties; the steps are repeated for every segment, shape or line to be thinned.",
+        "On a pattern outline it applies to one segment or to the whole shape, typically where layers overlap such as seam allowances.",
+        "On a closed internal shape, selecting any one of its lines sets the parameters of the whole shape.",
+        "On an internal line it makes grooves, folds and creases.",
+        "Skiving is a property, not an Object Browser style.",
+        "The skived zone both looks thinner and drapes as thinner material."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-angle",
+      "area": "details3d",
+      "name": "Skiving wall angle",
+      "name_es": "Ángulo de la pared del rebajado",
+      "ref": "Skiving ▶ Angle (°)",
+      "kind": "property",
+      "summary": "Angle of the wall of the cut.",
+      "summary_es": "Ángulo de la pared del corte.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Angle (°)",
+          "type": "angle",
+          "range": "up to 90°"
+        }
+      ],
+      "behaviour": [
+        "Fixed at 90° in Step; editable in Progressive, Furrow and Custom.",
+        "The slider stops where the resulting Depth would exceed what the pattern can lose."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-curvature",
+      "area": "details3d",
+      "name": "Skiving curvature",
+      "name_es": "Curvatura del rebajado",
+      "ref": "Skiving ▶ Curvature",
+      "kind": "property",
+      "summary": "Rounds the profile of the cut.",
+      "summary_es": "Redondea el perfil del corte.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Curvature",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Available in Custom only."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-depth",
+      "area": "details3d",
+      "name": "Skiving depth",
+      "name_es": "Profundidad del rebajado",
+      "ref": "Skiving ▶ Depth (mm)",
+      "kind": "property",
+      "summary": "How much thickness is taken off.",
+      "summary_es": "Cuánto grosor se quita.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Depth (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Editable in Step and Custom.",
+        "In Progressive and Furrow it is not set directly: it is derived from Width and Angle.",
+        "It is reduced automatically so the Minimum Thickness margin is never cut into."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-face",
+      "area": "details3d",
+      "name": "Skived face",
+      "name_es": "Cara rebajada",
+      "ref": "Skiving ▶ Face",
+      "kind": "property",
+      "summary": "Chooses the side of the material from which thickness is removed.",
+      "summary_es": "Elige de qué lado del material se quita grosor.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "Grain | Flesh | Both"
+        }
+      ],
+      "behaviour": [
+        "With Both, the removed thickness is split between the two faces.",
+        "Available in every style."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-min-thickness",
+      "area": "details3d",
+      "name": "Minimum remaining thickness",
+      "name_es": "Grosor mínimo restante",
+      "ref": "Skiving ▶ Minimum Thickness (%)",
+      "kind": "property",
+      "summary": "Share of the material thickness that must always be left; depths adapt so they never go below it.",
+      "summary_es": "Proporción del grosor del material que siempre debe quedar; las profundidades se adaptan para no quedar nunca por debajo de ella.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Minimum Thickness (%)",
+          "type": "percent"
+        }
+      ],
+      "behaviour": [
+        "Available in every style.",
+        "One value per pattern: it governs every skive on that pattern at once, not just the current selection.",
+        "Two patterns with the same fabric can hold different values."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-offset",
+      "area": "details3d",
+      "name": "Skiving offset",
+      "name_es": "Desplazamiento del rebajado",
+      "ref": "Skiving ▶ Offset (mm)",
+      "kind": "property",
+      "summary": "Shifts the cut sideways from the line it follows.",
+      "summary_es": "Desplaza el corte lateralmente respecto a la línea que sigue.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Offset (mm)",
+          "type": "length",
+          "note": "Positive or negative."
+        }
+      ],
+      "behaviour": [
+        "Available in Furrow and Custom only.",
+        "On a closed shape it moves the cut to the inside or the outside of the shape, the sign giving the direction."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-style",
+      "area": "details3d",
+      "name": "Skiving style",
+      "name_es": "Estilo de rebajado",
+      "ref": "Skiving Style",
+      "kind": "property",
+      "summary": "Picks the cross-section of the cut, which also decides which other skiving properties are editable.",
+      "summary_es": "Elige la sección transversal del corte, que también determina qué otras propiedades de rebajado se pueden editar.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Skiving Style",
+          "type": "enum",
+          "range": "Step | Progressive | Furrow | Custom"
+        }
+      ],
+      "behaviour": [
+        "Step: a flat-bottomed recess of uniform depth with a vertical 90° wall.",
+        "Progressive: a one-sided taper thinning gradually toward an edge, for example a smooth run into a seam.",
+        "Furrow: a V- or U-shaped channel following a line or outline, for example a fold line or a decorative groove.",
+        "Custom: every parameter is unlocked.",
+        "A closed internal shape is skived over its whole area with Step, Progressive or Custom, and only along its outline with Furrow.",
+        "On an internal line the skive follows the line."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.skiving-width",
+      "area": "details3d",
+      "name": "Skiving width",
+      "name_es": "Ancho del rebajado",
+      "ref": "Skiving ▶ Width (mm)",
+      "kind": "property",
+      "summary": "Width of the thinned band.",
+      "summary_es": "Ancho de la banda adelgazada.",
+      "where": "Property Editor ▶ Selected Line ▶ Skiving",
+      "params": [
+        {
+          "name": "Width (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Available in every style.",
+        "In Progressive and Furrow, Width together with Angle determines Depth.",
+        "The slider stops where Depth would exceed the most thickness the pattern can lose; slider ranges are recomputed as values change."
+      ],
+      "sources": [
+        63550854034457
+      ]
+    },
+    {
+      "key": "details3d.solidify",
+      "area": "details3d",
+      "name": "Solidify a pattern",
+      "name_es": "Solidificar un patrón",
+      "ref": "Solidify",
+      "kind": "action",
+      "summary": "Makes a pattern hold the draped shape it currently has, for example the creases behind the knee of jeans, while the simulation continues.",
+      "summary_es": "Hace que un patrón conserve la forma drapeada que tiene en ese momento, por ejemplo las arrugas detrás de la rodilla de unos vaqueros, mientras la simulación continúa.",
+      "where": "3D Garment right-click pop-up menu ▶ Solidify",
+      "params": [
+        {
+          "name": "Solidify",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The pattern is selected in 3D with the Select/Move tool first.",
+        "The shape that is kept is the drape the pattern has when the option is turned on.",
+        "How firmly it is kept is set by the Strengthen value below the toggle.",
+        "The effect is seen when the simulation is running."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306568,
+        115012381408
+      ]
+    },
+    {
+      "key": "details3d.solidify-strength",
+      "area": "details3d",
+      "name": "Solidify strength",
+      "name_es": "Fuerza de solidificación",
+      "ref": "Bond/Skive ▶ Solidify ▶ Strength",
+      "kind": "property",
+      "summary": "How strongly a solidified pattern keeps its 3D shape.",
+      "summary_es": "Firmeza con la que un patrón solidificado conserva su forma 3D.",
+      "where": "Property Editor ▶ Bond/Skive ▶ Solidify ▶ Strength",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The higher the value, the better the shape is held."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306568
+      ]
+    },
+    {
+      "key": "details3d.solidify.strength",
+      "area": "details3d",
+      "name": "Solidify strength",
+      "name_es": "Fuerza de la solidificación",
+      "ref": "Strengthen (Solidify option)",
+      "kind": "property",
+      "summary": "Controls how strongly a solidified pattern resists losing its shape.",
+      "summary_es": "Controla con qué firmeza un patrón solidificado se resiste a perder su forma.",
+      "where": "Property Editor ▶ Solidify ▶ Strengthen",
+      "params": [
+        {
+          "name": "Strengthen",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Only has an effect on patterns with Solidify turned on."
+      ],
+      "sources": [
+        115012381408
+      ]
+    },
+    {
+      "key": "details3d.steam",
+      "area": "details3d",
+      "name": "Steam brush",
+      "name_es": "Pincel de vapor",
+      "ref": "Steam",
+      "kind": "tool",
+      "summary": "Shrinks or stretches fabric locally, like working with a steam iron, by painting on the pattern mesh.",
+      "summary_es": "Encoge o estira el tejido localmente, como al trabajar con una plancha de vapor, pintando sobre la malla del patrón.",
+      "where": "2D Toolbar ▶ Steam",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Add | Remove"
+        },
+        {
+          "name": "Shrinkage",
+          "type": "number",
+          "note": "Shrinkage level."
+        },
+        {
+          "name": "Size",
+          "type": "number",
+          "note": "Brush size."
+        },
+        {
+          "name": "Hardness",
+          "type": "number",
+          "note": "Hardness of the steam."
+        }
+      ],
+      "behaviour": [
+        "Choosing the tool displays all patterns as mesh and shows the Steam Brush panel in the top-left corner of the 2D window.",
+        "Painting is done by click and drag.",
+        "Painted areas are shown in light blue or orange according to the shrinkage.",
+        "The effect appears in the garment when the simulation is run."
+      ],
+      "sources": [
+        115000575507
+      ]
+    },
+    {
+      "key": "details3d.steam-remove-all",
+      "area": "details3d",
+      "name": "Remove all steam",
+      "name_es": "Quitar todo el vapor",
+      "ref": "Remove All Steam",
+      "kind": "action",
+      "summary": "Clears the steam from every pattern.",
+      "summary_es": "Elimina el vapor de todos los patrones.",
+      "where": "Steam tool ▶ right-click a pattern ▶ Remove All Steam",
+      "behaviour": [
+        "The same item is in the right-click menu of the Edit Pattern and Transform Pattern tools."
+      ],
+      "sources": [
+        115000575507
+      ]
+    },
+    {
+      "key": "details3d.steam-remove-selected",
+      "area": "details3d",
+      "name": "Remove steam from selected pattern",
+      "name_es": "Quitar el vapor del patrón seleccionado",
+      "ref": "Remove Steam on Selected Pattern",
+      "kind": "action",
+      "summary": "Clears the steam painted on the pattern that was right-clicked.",
+      "summary_es": "Elimina el vapor pintado en el patrón en el que se hizo clic con el botón derecho.",
+      "where": "Steam tool ▶ right-click a pattern ▶ Remove Steam on Selected Pattern",
+      "behaviour": [
+        "The same item is in the right-click menu of the Edit Pattern and Transform Pattern tools."
+      ],
+      "sources": [
+        115000575507
+      ]
+    },
+    {
+      "key": "details3d.thickness-faces",
+      "area": "details3d",
+      "name": "Generated thickness faces",
+      "name_es": "Caras de grosor generadas",
+      "ref": "Front Face / Back Face / Seam Face",
+      "kind": "property",
+      "summary": "Switches that decide which faces of the thick mesh are generated.",
+      "summary_es": "Interruptores que deciden qué caras de la malla gruesa se generan.",
+      "where": "Property Editor (pattern selected) ▶ Extrusion Direction",
+      "params": [
+        {
+          "name": "Front Face",
+          "type": "bool"
+        },
+        {
+          "name": "Back Face",
+          "type": "bool"
+        },
+        {
+          "name": "Seam Face",
+          "type": "bool",
+          "note": "The surface where stitched or bonded parts meet."
+        }
+      ],
+      "sources": [
+        44177925839897
+      ]
+    },
+    {
+      "key": "details3d.thickness-uv-expansion",
+      "area": "details3d",
+      "name": "UVs of side and back faces",
+      "name_es": "UV de las caras lateral y trasera",
+      "ref": "UV Expansion",
+      "kind": "property",
+      "summary": "Controls how the extra faces of a thick pattern are mapped, so they can be edited in the UV Editor.",
+      "summary_es": "Controla cómo se mapean las caras adicionales de un patrón grueso, para poder editarlas en el UV Editor.",
+      "where": "Property Editor (pattern selected) ▶ UV Expansion",
+      "params": [
+        {
+          "name": "Back Face",
+          "type": "bool",
+          "note": "Switches the UV from the front to the back."
+        },
+        {
+          "name": "Side Face",
+          "type": "bool",
+          "note": "Extends the UVs to include the side."
+        }
+      ],
+      "sources": [
+        44177925839897
+      ]
+    }
+  ]
+}

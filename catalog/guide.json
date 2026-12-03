@@ -1,0 +1,171 @@
+{
+  "file": "guide",
+  "entries": [
+    {
+      "key": "guide.avatar-editor",
+      "area": "guide",
+      "name": "Avatar editor guide",
+      "name_es": "Guía del editor de avatares",
+      "ref": "CLO Avatar Editor Guide",
+      "kind": "concept",
+      "summary": "Downloadable PDF guide on the Avatar Editor: sizing, saving formats, arrangement points, bounding volumes, measuring and conversion to avatar.",
+      "summary_es": "Guía en PDF descargable sobre el Avatar Editor: tallaje, formatos de guardado, puntos de disposición, volúmenes delimitadores, medición y conversión a avatar.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "Introduction: CLO Avatars, ASTM Sizing, .AVT versus .AVS format, Avatar Editor.",
+        "Avatar Size: Movable Measurement, Avatar Size, Avatar Size - Shape.",
+        "Saving Avatar: saving in .AVS format and in .AVT format.",
+        "Arrangement Points: Arrangement Points versus Bounding Volumes, how to use them, the editor's Arrangement Points page, automated creation of arrangement points.",
+        "Bounding Volumes: concept and the editor's Bounding Volume page.",
+        "Measure: basic versus surface circumference, basic versus surface tape, linear measurement, height measurement, attaching measures to the avatar.",
+        "Auto Convert to Avatar: Convert to Avatar, Converted Type.",
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360052611653
+      ]
+    },
+    {
+      "key": "guide.creators-field-guide",
+      "area": "guide",
+      "name": "Creator's field guide",
+      "name_es": "Guía de campo del creador",
+      "ref": "Creator's Field Guide",
+      "kind": "concept",
+      "summary": "Downloadable overview that highlights the main features and functions of the program.",
+      "summary_es": "Resumen descargable que destaca las principales características y funciones del programa.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360001242947
+      ]
+    },
+    {
+      "key": "guide.daz3d-avatar",
+      "area": "guide",
+      "name": "DAZ3D avatar development guide",
+      "name_es": "Guía de desarrollo de avatares DAZ3D",
+      "ref": "CLO x DAZ3D Avatar Development Guide",
+      "kind": "concept",
+      "summary": "Downloadable guide on bringing DAZ3D avatars into the application and styling them.",
+      "summary_es": "Guía descargable sobre cómo traer avatares de DAZ3D a la aplicación y darles estilo.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "Chapters: Export Settings from Daz3D, Editing Textures in Photoshop, Applying Textures, Overlay Colors, Opacity and Reflection, Posing, Studio Lighting, Render Settings, Saving.",
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360052614013
+      ]
+    },
+    {
+      "key": "guide.fabric",
+      "area": "guide",
+      "name": "Fabric guide",
+      "name_es": "Guía de tejidos",
+      "ref": "CLO Fabric Guide",
+      "kind": "concept",
+      "summary": "Downloadable guide explaining fabric physical properties and textures in detail.",
+      "summary_es": "Guía descargable que explica en detalle las propiedades físicas y las texturas del tejido.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360001436227
+      ]
+    },
+    {
+      "key": "guide.fit-maps",
+      "area": "guide",
+      "name": "Garment fit maps guide",
+      "name_es": "Guía de mapas de ajuste de la prenda",
+      "ref": "CLO Garment Fit Maps Guide",
+      "kind": "concept",
+      "summary": "Downloadable guide on reading and using the garment fit maps.",
+      "summary_es": "Guía descargable sobre cómo leer y usar los mapas de ajuste de la prenda.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "Part one, Garment Fit Maps: Overview, Stress Map, Fit Map, Garment Fit Properties.",
+        "Part two, Workflow: Checklist, Example Workflow, How to Export Garment Fit Maps.",
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360052622933
+      ]
+    },
+    {
+      "key": "guide.material-type",
+      "area": "guide",
+      "name": "Material type guide",
+      "name_es": "Guía de tipos de material",
+      "ref": "CLO Material Type Guide",
+      "kind": "concept",
+      "summary": "Downloadable guide to the render material types.",
+      "summary_es": "Guía descargable sobre los tipos de material de render.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "Material types covered: Fur, Glass, Leather, Metal, Plastic, Fabric_Matte, Fabric Shiny, Fabric_Silk/Satin, Fabric_Velvet.",
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360010657193
+      ]
+    },
+    {
+      "key": "guide.quality-standard",
+      "area": "guide",
+      "name": "3D quality standard",
+      "name_es": "Estándar de calidad 3D",
+      "ref": "3D Quality Standard (ver4.0.0)",
+      "kind": "concept",
+      "summary": "Downloadable standard describing what a high-quality 3D garment should meet.",
+      "summary_es": "Estándar descargable que describe qué debe cumplir una prenda 3D de alta calidad.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "Labelled for version 4.0.0.",
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360001430908
+      ]
+    },
+    {
+      "key": "guide.sample-comparison",
+      "area": "guide",
+      "name": "3D versus real sample comparison guide",
+      "name_es": "Guía de comparación entre muestra 3D y real",
+      "ref": "3D vs Real-life Sample Comparison Guide",
+      "kind": "concept",
+      "summary": "Downloadable guide with the checklist to go through when comparing a 3D garment with its physical sample.",
+      "summary_es": "Guía descargable con la lista de comprobación que hay que repasar al comparar una prenda 3D con su muestra física.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360008168914
+      ]
+    },
+    {
+      "key": "guide.trim",
+      "area": "guide",
+      "name": "Trim guide",
+      "name_es": "Guía de adornos y fornituras",
+      "ref": "CLO Trim Guide",
+      "kind": "concept",
+      "summary": "Downloadable guide on building trims and special details.",
+      "summary_es": "Guía descargable sobre cómo crear ribetes y detalles especiales.",
+      "where": "Help Center ▶ Guides (download)",
+      "behaviour": [
+        "Topics: Neck Tape, Reflective Tapes, Thermal Tapes, Lace, Glitter Fabric Tape, Embroidered Patches, Sequins as Topstitching, Sequins as Buttons, Beads, Rivets, Buttons, Rhinestones, Eyelets.",
+        "The article only links to the document; its content is not in the manual text."
+      ],
+      "sources": [
+        360051846314
+      ]
+    }
+  ]
+}

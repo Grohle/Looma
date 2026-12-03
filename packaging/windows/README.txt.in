@@ -1,0 +1,21 @@
+Looma @VERSION@ (Windows x64)
+https://github.com/Grohle/Looma
+
+Run looma.exe to open the application. It shows its window with
+Microsoft Edge or Google Chrome when one of them is installed, and with the
+default browser otherwise. Close the window to quit.
+
+  looma.exe shirt.looma      open a project
+  looma-cli.exe --help        the same engine from a terminal
+
+The programs are not signed: the first time, Windows SmartScreen may warn
+("More info", then "Run anyway"). Nothing is installed: to remove Looma,
+delete this folder.
+
+Once a day at most, when it starts, Looma asks GitHub whether there is a new
+version (the menu has the switch to turn it off, under "Check for updates").
+It downloads and installs one only when you press Install, and it replaces its
+own files in this folder: keep the folder somewhere you can write.
+
+Licence: PolyForm Noncommercial 1.0.0, free for noncommercial use (see
+LICENSE.txt).

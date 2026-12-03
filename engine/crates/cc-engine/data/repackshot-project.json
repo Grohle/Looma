@@ -1,0 +1,497 @@
+{
+ "state": {
+  "meta": {
+   "name": "",
+   "version": "0.1.33",
+   "dirty": false,
+   "lang": "en",
+   "theme": "system"
+  },
+  "scene": {
+   "nodes": {},
+   "roots": [],
+   "partSizeMm": 1700,
+   "type": "PRODUCT"
+  },
+  "selection": {
+   "level": "PART",
+   "ids": []
+  },
+  "materials": {},
+  "studio": {
+   "preset": "GENERIC",
+   "lightSetup": "PRESET",
+   "built": true,
+   "floor": true,
+   "shadow": true,
+   "lights": [
+    {
+     "id": "l1",
+     "role": "KEY",
+     "type": "AREA",
+     "shape": "RECTANGLE",
+     "size": 3,
+     "sizeY": 2.5,
+     "az": -40,
+     "el": 40,
+     "dist": 2.2,
+     "spread": 180,
+     "angle": 0.545,
+     "kelvin": 5600,
+     "color": [
+      1,
+      0.9383740988338822,
+      0.8834899105012184
+     ],
+     "power": 74.19995737689,
+     "glossy": true,
+     "camera": false,
+     "brightField": false,
+     "recipeGlossy": true,
+     "enabled": true
+    },
+    {
+     "id": "l2",
+     "role": "FILL",
+     "type": "AREA",
+     "shape": "RECTANGLE",
+     "size": 3,
+     "sizeY": 3,
+     "az": 60,
+     "el": 20,
+     "dist": 3.5,
+     "spread": 180,
+     "angle": 0.545,
+     "kelvin": 5600,
+     "color": [
+      1,
+      0.9383740988338822,
+      0.8834899105012184
+     ],
+     "power": 29.67998295076,
+     "glossy": false,
+     "camera": false,
+     "brightField": false,
+     "recipeGlossy": false,
+     "enabled": true
+    },
+    {
+     "id": "l3",
+     "role": "RIM",
+     "type": "AREA",
+     "shape": "RECTANGLE",
+     "size": 0.3,
+     "sizeY": 3,
+     "az": 165,
+     "el": 70,
+     "dist": 3,
+     "spread": 180,
+     "angle": 0.545,
+     "kelvin": 5600,
+     "color": [
+      1,
+      0.9383740988338822,
+      0.8834899105012184
+     ],
+     "power": 22.25998721307,
+     "glossy": true,
+     "camera": false,
+     "brightField": false,
+     "recipeGlossy": true,
+     "enabled": true
+    }
+   ],
+   "modified": false,
+   "saved": []
+  },
+  "environment": {
+   "kind": "STUDIO",
+   "strength": 0.6,
+   "rotationDeg": 0,
+   "background": "COLOR",
+   "color": [
+    0.05,
+    0.05,
+    0.05,
+    1
+   ],
+   "gradient": {
+    "top": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "bottom": [
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   "groundShadow": 0.6,
+   "groundReflection": 0,
+   "hdri": null,
+   "backplate": null,
+   "backplateFit": "FILL",
+   "skyTurbidity": 3,
+   "skyModel": "PHYSICAL",
+   "skySun": {
+    "az": -55,
+    "el": 55
+   }
+  },
+  "effects": [],
+  "section": null,
+  "camera": {
+   "active": "cam1",
+   "cameras": {
+    "cam1": {
+     "id": "cam1",
+     "name": "",
+     "azimuth": -35,
+     "elevation": 22,
+     "distance": 8810.250129372902,
+     "target": [
+      0,
+      0,
+      850
+     ],
+     "focalMm": 85,
+     "fstop": 5.6,
+     "focusDistance": 8810.250129372902,
+     "projection": "PERSPECTIVE",
+     "orthoWidth": 3700.567041366202,
+     "clipStart": 8.810250129372902,
+     "clipEnd": 9823441.352194251,
+     "locked": false,
+     "lens": null,
+     "aspect": {
+      "preset": "16:9",
+      "w": 16,
+      "h": 9
+     }
+    }
+   }
+  },
+  "image": {
+   "exposureEv": 0,
+   "viewTransform": "FILMIC",
+   "bloom": 0,
+   "sharpen": 0,
+   "saturation": 0,
+   "contrast": 0,
+   "vignette": 0
+  },
+  "animation": {
+   "shots": [],
+   "clips": [],
+   "fps": 24,
+   "playhead": 0,
+   "playing": false
+  },
+  "video": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "background": "BLACK",
+   "clips": [],
+   "titles": [],
+   "ending": {
+    "kind": "CUT",
+    "duration": 0.5
+   }
+  },
+  "simulation": {
+   "seconds": 30
+  },
+  "render": {
+   "mode": "IMAGE",
+   "name": "{project}_{camera}_{n}",
+   "destination": {
+    "kind": "DOWNLOADS"
+   },
+   "showWhenDone": true,
+   "format": "PNG",
+   "bitDepth": 8,
+   "jpegQuality": 92,
+   "transparent": false,
+   "camera": {
+    "kind": "ACTIVE"
+   },
+   "studio": {
+    "kind": "CURRENT"
+   },
+   "passes": {
+    "keys": [],
+    "format": "EXR"
+   },
+   "zip": false,
+   "width": 1920,
+   "height": 1080,
+   "aspectLock": true,
+   "aspect": 1.7777777777777777,
+   "dpi": 300,
+   "printUnit": "MM",
+   "finishBy": "SAMPLES",
+   "quality": "PREVIEW",
+   "maxSamples": 256,
+   "maxSeconds": 120,
+   "noiseThreshold": 1,
+   "advanced": {
+    "maxBounces": null,
+    "clampIndirect": 0,
+    "seed": 0,
+    "denoise": "BOTH",
+    "denoiseStrength": 100,
+    "saveNoisy": false,
+    "caustics": "AUTO",
+    "causticsQuality": "MEDIUM"
+   },
+   "animation": {
+    "range": "ALL",
+    "rangeUnit": "FRAMES",
+    "from": 1,
+    "to": 1,
+    "fps": 24,
+    "output": "FRAMES",
+    "video": "MP4"
+   },
+   "ai": {
+    "enabled": false,
+    "previewFullEngine": false,
+    "intervention": 50,
+    "light": 50,
+    "bounce": 40,
+    "wear": 20,
+    "style": "NATURAL",
+    "styleStrength": 30,
+    "seed": 0,
+    "userPrompt": "",
+    "variants": 1
+   },
+   "plugins": {},
+   "queue": [],
+   "running": null,
+   "seq": 0,
+   "studios": []
+  },
+  "doctor": {
+   "results": [],
+   "stamp": 0
+  }
+ },
+ "fabric": {
+  "id": "m",
+  "name": "x",
+  "preset": null,
+  "origin": null,
+  "edited": false,
+  "family": "FABRIC",
+  "category": "FABRIC",
+  "params": {
+   "threadColor1": [
+    0.72,
+    0.71,
+    0.68,
+    1
+   ],
+   "threadColor2": [
+    0.62,
+    0.61,
+    0.58,
+    1
+   ],
+   "weave": "PLAIN",
+   "threadCount": 40,
+   "weaveDepth": 0.35,
+   "fuzz": 0.35,
+   "fuzzRoughness": 0.35,
+   "roughness": 0.75
+  },
+  "wear": {
+   "amount": 0,
+   "scale": 1,
+   "seed": 0,
+   "perObject": true,
+   "refSize": 1.7,
+   "edges": 0,
+   "edgeWidth": 0.008,
+   "edgeColor": [
+    0.818,
+    0.8115,
+    0.792,
+    1
+   ],
+   "edgeRough": 0.5,
+   "edgeMetal": 0,
+   "scratches": 0,
+   "scratchScale": 1,
+   "scratchDepth": 0.5,
+   "smudges": 0,
+   "smudgeScale": 1,
+   "dust": 0.05,
+   "dustColor": [
+    0.55,
+    0.52,
+    0.48,
+    1
+   ],
+   "dirt": 0.2,
+   "dirtColor": [
+    0.28,
+    0.23,
+    0.18,
+    1
+   ],
+   "dirtDistance": 0.06,
+   "patina": 0.08,
+   "patinaColor": [
+    0.36,
+    0.29,
+    0.21,
+    1
+   ],
+   "patinaScale": 1,
+   "roughVar": 0.25,
+   "roughScale": 1,
+   "dents": 0,
+   "dentScale": 1,
+   "preset": "",
+   "accumInside": 0.5,
+   "accumOutside": 0.5,
+   "relief": 1,
+   "scratchColor": [
+    0.396,
+    0.3905,
+    0.37400000000000005,
+    1
+   ],
+   "colorVar": 0.15,
+   "colorScale": 1,
+   "drawn": true
+  },
+  "textures": {
+   "color": null,
+   "roughness": null,
+   "metal": null,
+   "normal": null,
+   "alpha": null,
+   "emission": null,
+   "mapping": {
+    "projection": "UV",
+    "axis": "Z",
+    "uvSet": 0,
+    "sizeMm": 100,
+    "rotationDeg": 0,
+    "offset": [
+     0,
+     0
+    ],
+    "repeat": [
+     1,
+     1
+    ],
+    "wrap": "REPEAT"
+   },
+   "labels": []
+  },
+  "bevelRadiusMm": 0
+ },
+ "plain": {
+  "id": "m",
+  "name": "x",
+  "preset": null,
+  "origin": null,
+  "edited": false,
+  "family": "SIMPLE",
+  "category": "OTHER",
+  "params": {},
+  "wear": {
+   "amount": 0,
+   "scale": 1,
+   "seed": 0,
+   "perObject": true,
+   "refSize": 0.2,
+   "edges": 0,
+   "edgeWidth": 0.008,
+   "edgeColor": [
+    0.75,
+    0.75,
+    0.75,
+    1
+   ],
+   "edgeRough": 0.3,
+   "edgeMetal": 0,
+   "scratches": 0,
+   "scratchScale": 1,
+   "scratchDepth": 0.5,
+   "smudges": 0,
+   "smudgeScale": 1,
+   "dust": 0,
+   "dustColor": [
+    0.55,
+    0.52,
+    0.48,
+    1
+   ],
+   "dirt": 0,
+   "dirtColor": [
+    0.28,
+    0.23,
+    0.18,
+    1
+   ],
+   "dirtDistance": 0.06,
+   "patina": 0,
+   "patinaColor": [
+    0.3,
+    0.14,
+    0.07,
+    1
+   ],
+   "patinaScale": 1,
+   "roughVar": 0,
+   "roughScale": 1,
+   "dents": 0,
+   "dentScale": 1,
+   "preset": "",
+   "accumInside": 0.5,
+   "accumOutside": 0.5,
+   "relief": 1,
+   "scratchColor": [
+    0.8,
+    0.8,
+    0.8,
+    1
+   ],
+   "colorVar": 0.15,
+   "colorScale": 1,
+   "drawn": true
+  },
+  "textures": {
+   "color": null,
+   "roughness": null,
+   "metal": null,
+   "normal": null,
+   "alpha": null,
+   "emission": null,
+   "mapping": {
+    "projection": "UV",
+    "axis": "Z",
+    "uvSet": 0,
+    "sizeMm": 100,
+    "rotationDeg": 0,
+    "offset": [
+     0,
+     0
+    ],
+    "repeat": [
+     1,
+     1
+    ],
+    "wrap": "REPEAT"
+   },
+   "labels": []
+  },
+  "bevelRadiusMm": 0
+ }
+}

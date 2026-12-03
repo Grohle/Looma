@@ -1,0 +1,390 @@
+{
+  "file": "emulator",
+  "entries": [
+    {
+      "key": "emulator.accuracy",
+      "area": "emulator",
+      "name": "Accuracy of emulated fabrics",
+      "name_es": "Precisión de los tejidos emulados",
+      "ref": "How accurate are virtual fabrics?",
+      "kind": "concept",
+      "summary": "Fabrics from the bundled library and fabrics measured with the kit are stated to reproduce real behaviour with about 90% accuracy.",
+      "summary_es": "Los tejidos de la biblioteca incluida y los tejidos medidos con el kit reproducen el comportamiento real con una precisión de aproximadamente el 90 %.",
+      "where": "",
+      "behaviour": [
+        "The figure applies to both sources of fabric: the library and kit-measured fabrics.",
+        "Library fabrics were themselves digitised with the kit (stretch, bending and the remaining properties).",
+        "Editing the physical properties by hand afterwards can change the accuracy."
+      ],
+      "sources": [
+        115013660747
+      ]
+    },
+    {
+      "key": "emulator.bending-test",
+      "area": "emulator",
+      "name": "Bending test values",
+      "name_es": "Valores del ensayo de flexión",
+      "ref": "Bending Test",
+      "kind": "property",
+      "summary": "Two lengths measured on the bending device for each grain direction, describing how far the strip overhangs before it droops to the base.",
+      "summary_es": "Dos longitudes medidas en el dispositivo de flexión para cada dirección del hilo, que describen cuánto sobresale la tira antes de caer hasta la base.",
+      "where": "Emulator window ▶ bending step",
+      "params": [
+        {
+          "name": "Contact Distance (A)",
+          "type": "length",
+          "note": "Position at which the fabric touches the ground while the lever is wound."
+        },
+        {
+          "name": "Length (B)",
+          "type": "length",
+          "note": "Length read with the ruler placed under the swatch."
+        }
+      ],
+      "behaviour": [
+        "Performed three times in a fixed order: weft swatch, then warp, then bias.",
+        "The device ruler is slid open, the clamp turned back, the end of the swatch aligned with the dotted line and the clamp pulled down to hold it.",
+        "The control lever is wound clockwise and stopped at the moment the fabric touches the ground.",
+        "Both values are entered per swatch, giving six bending values in total."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.compute",
+      "area": "emulator",
+      "name": "Compute fabric properties",
+      "name_es": "Calcular las propiedades del tejido",
+      "ref": "Compute",
+      "kind": "action",
+      "summary": "Runs the automatic calculation that derives the fabric's physical properties from the values entered in the emulator.",
+      "summary_es": "Ejecuta el cálculo automático que obtiene las propiedades físicas del tejido a partir de los valores introducidos en el emulador.",
+      "where": "Emulator window ▶ Compute",
+      "behaviour": [
+        "Pressed after all values are in; the user waits until the calculation finishes.",
+        "Its output is the fabric that is then saved to a file."
+      ],
+      "sources": [
+        115000565548,
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.enter-all-values",
+      "area": "emulator",
+      "name": "Enter all values at once",
+      "name_es": "Introducir todos los valores a la vez",
+      "ref": "Enter All Values",
+      "kind": "action",
+      "summary": "Jumps straight to the last page of the emulator, where every measured value can be typed by hand without walking through the earlier steps.",
+      "summary_es": "Salta directamente a la última página del emulador, donde se puede escribir a mano cada valor medido sin recorrer los pasos anteriores.",
+      "where": "Emulator window ▶ Enter All Values",
+      "behaviour": [
+        "It only skips the guided pages; the same values are still required before computing."
+      ],
+      "sources": [
+        115000565548
+      ]
+    },
+    {
+      "key": "emulator.fabric-kit",
+      "area": "emulator",
+      "name": "Fabric measuring kit",
+      "name_es": "Kit de medición de tejidos",
+      "ref": "CLO Fabric Kit",
+      "kind": "concept",
+      "summary": "The hardware set that supplies the emulator's input: a scale, a thickness gauge, a bending test device, a stretch test device with a digital force gauge, and a cutting stencil.",
+      "summary_es": "El conjunto de hardware que proporciona la entrada al emulador: una balanza, un medidor de espesor, un dispositivo de ensayo de flexión, un dispositivo de ensayo de estiramiento con un dinamómetro digital y una plantilla de corte.",
+      "where": "",
+      "behaviour": [
+        "Box contents listed by the manual: scale, utility knife, screwdriver, charging adapter and user manual, plus the bending and stretch test devices.",
+        "The warranty text additionally names a thickness gauge and a stencil as kit components.",
+        "It is sold only to companies holding a business licence; one-person companies are not eligible, and the licence must be bought first.",
+        "The price is not published; buyers are asked to contact the vendor.",
+        "A paid Material Digitization Service (MDS) is offered as the alternative to measuring in-house, under the same eligibility rule.",
+        "Our product must accept the same kind of measurements without depending on this particular hardware."
+      ],
+      "sources": [
+        115012929548,
+        115013660747,
+        115013821388,
+        115013821488,
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.fabric-kit-guide",
+      "area": "emulator",
+      "name": "Fabric kit usage guide",
+      "name_es": "Guía de uso del kit de tejidos",
+      "ref": "Emulator: How to use CLO Fabric Kit 2.0",
+      "kind": "concept",
+      "summary": "The index page for the Emulator consists only of a pointer to the guide on using the fabric testing kit (CLO Fabric Kit 2.0); it documents no control by itself.",
+      "summary_es": "La página de índice del Emulator consiste únicamente en una referencia a la guía de uso del kit de pruebas de tejidos (CLO Fabric Kit 2.0); no documenta ningún control por sí misma.",
+      "where": "",
+      "behaviour": [
+        "The page carries no further text."
+      ],
+      "sources": [
+        115015983027
+      ]
+    },
+    {
+      "key": "emulator.fabric-kit-warranty",
+      "area": "emulator",
+      "name": "Fabric kit warranty and returns",
+      "name_es": "Garantía y devoluciones del kit de tejidos",
+      "ref": "Fabric Kit Warranty",
+      "kind": "concept",
+      "summary": "Commercial terms for the measuring hardware: a one-year limited warranty, the return procedure and the notice about customs charges. No software function.",
+      "summary_es": "Condiciones comerciales del hardware de medición: garantía limitada de un año, procedimiento de devolución y aviso sobre los gastos de aduana. No es una función del software.",
+      "where": "",
+      "behaviour": [
+        "Covered parts: stretch test device, bending test device, thickness gauge, stencil, scale and charging adapter.",
+        "Coverage is against manufacturing defects under normal use for one year from the original purchase date.",
+        "The vendor chooses between repairing or replacing the part and taking the kit back for a full refund; a repair does not extend the warranty period.",
+        "Not covered: misuse, accidents, poor calibration, normal wear, unauthorised repairs or modifications, use outside the documented purpose (wet conditions are named), defects the vendor cannot reproduce, and batteries.",
+        "Opening the casing of a covered part voids the warranty.",
+        "A return needs a return authorisation number requested by e-mail with contact details and the reason; the vendor answers within 48 hours and the goods must arrive within 21 days of the authorisation.",
+        "Returns are accepted only for kits bought directly from the vendor, delivered within the previous 12 months, with the order confirmation, original packaging and accessories, and in the condition supplied.",
+        "Incomplete or damaged deliveries must be reported within 3 days of receipt.",
+        "The sender pays and bears the risk of the return shipment; the vendor pays for sending back the repaired or replacement item, normally the next business day.",
+        "Shipping and handling charges are not refunded; refunds are made in the original currency and payment method within up to 30 days.",
+        "Buyers outside the United States or South Korea are the importer of record and pay any import taxes, duties and fees.",
+        "Consumers in the EU/EEA may instead be covered by their national consumer law."
+      ],
+      "sources": [
+        360039082713
+      ]
+    },
+    {
+      "key": "emulator.fabric-thickness",
+      "area": "emulator",
+      "name": "Measured fabric thickness",
+      "name_es": "Grosor medido del tejido",
+      "ref": "Fabric Thickness",
+      "kind": "property",
+      "summary": "The thickness read from the thickness gauge with a swatch clamped in it, typed into the emulator.",
+      "summary_es": "El espesor leído en el medidor de espesor con una muestra sujeta en él, introducido en el emulador.",
+      "where": "Emulator window ▶ thickness step",
+      "behaviour": [
+        "The gauge lever is pressed to open a gap, a 220 mm x 30 mm swatch is placed in it and the lever released before reading.",
+        "After weight and thickness are entered, Next moves on to the bending test."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.fabric-weight",
+      "area": "emulator",
+      "name": "Measured fabric weight",
+      "name_es": "Peso medido del tejido",
+      "ref": "Fabric Weight",
+      "kind": "property",
+      "summary": "The weight shown by the scale with all three swatches on it, typed into the emulator.",
+      "summary_es": "El peso que muestra la balanza con las tres muestras encima, introducido en el emulador.",
+      "where": "Emulator window ▶ weight step",
+      "behaviour": [
+        "The three swatches are weighed together, not one by one.",
+        "The emulator knows the swatch dimensions, so the entered figure is the combined weight of three 220 mm x 30 mm strips."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.force-gauge-mount",
+      "area": "emulator",
+      "name": "Force gauge assembly",
+      "name_es": "Montaje del dinamómetro digital",
+      "ref": "How to attach the Digital Force Gauge to the Fabric Kit",
+      "kind": "concept",
+      "summary": "How the digital force gauge is mounted on the stretch device before the first stretch test.",
+      "summary_es": "Cómo se monta el dinamómetro digital en el dispositivo de estiramiento antes del primer ensayo de estiramiento.",
+      "where": "",
+      "behaviour": [
+        "Eight screws are used for assembly; two more are supplied as spares.",
+        "The jig is screwed into the gauge about 3 to 4 turns, not fully tight, until the control lever points up in line with the gauge.",
+        "A holder goes under the gauge and is fixed to it with four screws.",
+        "Four screws then fix the gauge to the kit loosely, so it can still be slid until the jig is vertically aligned.",
+        "A final screw (Screw B) locks the gauge holder to the kit.",
+        "A gauge that is not firmly fixed gives unreliable force readings."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.force-gauge-use",
+      "area": "emulator",
+      "name": "Force gauge operation",
+      "name_es": "Uso del dinamómetro digital",
+      "ref": "How to use the Digital Force Gauge",
+      "kind": "concept",
+      "summary": "Which buttons of the digital force gauge matter for the stretch test and how to recover from a wrong key press.",
+      "summary_es": "Qué botones del dinamómetro digital importan para el ensayo de estiramiento y cómo recuperarse de una pulsación equivocada.",
+      "where": "",
+      "params": [
+        {
+          "name": "Unit",
+          "type": "enum",
+          "range": "Kgf",
+          "note": "Stretch force is always read in kgf."
+        }
+      ],
+      "behaviour": [
+        "Buttons used: A Power (on/off), C LED (display light on/off), D Unit (changes the unit of measurement).",
+        "Buttons not used in the stretch test: B Reset, E Mode, F Review, G Settings, I Save.",
+        "Pressing an unused button by mistake is undone by switching the gauge off and on, which restores the default settings.",
+        "If the unit was changed, the manual says to press button B to get back to Kgf.",
+        "The gauge is charged with the adapter supplied in the kit."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.mode",
+      "area": "emulator",
+      "name": "Fabric emulator",
+      "name_es": "Emulador de tejidos",
+      "ref": "Emulator / Emulator Mode",
+      "kind": "mode",
+      "summary": "A guided workspace that turns physical measurements of a real fabric (weight, thickness, bending, stretch) into a digital fabric with computed physical properties, saved as a fabric file.",
+      "summary_es": "Un espacio de trabajo guiado que convierte las mediciones físicas de un tejido real (peso, espesor, flexión, estiramiento) en un tejido digital con propiedades físicas calculadas, guardado como archivo de tejido.",
+      "where": "Main Menu ▶ Fabric ▶ EMULATOR (before 2026.2: mode drop-down at the top-right corner ▶ EMULATOR)",
+      "behaviour": [
+        "Opening it shows the Emulator window; the left side of the window explains what to measure at each step.",
+        "The steps follow the measuring order of the hardware kit: weight and thickness, then bending, then stretch, then computation.",
+        "Each step is confirmed with Next.",
+        "Until version 2026.2 it was entered from the mode drop-down at the top right of the main window; from 2026.2 it is opened from the Fabric menu.",
+        "The FAQ still lists Emulator Mode as one of the three modes left in the top-right mode drop-down, next to Simulation and Print Layout.",
+        "The kit manual tells the user to launch the Enterprise edition before switching to the emulator.",
+        "The result is meant to be finished by applying a texture to the computed fabric."
+      ],
+      "sources": [
+        115000565548,
+        115012666427,
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.save-zfab",
+      "area": "emulator",
+      "name": "Save emulated fabric (.zfab)",
+      "name_es": "Guardar el tejido emulado (.zfab)",
+      "ref": "Save as .zfab",
+      "kind": "format",
+      "summary": "Stores the fabric computed by the emulator as a fabric file with the .zfab extension so it can be reused in garments.",
+      "summary_es": "Guarda el tejido calculado por el emulador como un archivo de tejido con la extensión .zfab para poder reutilizarlo en prendas.",
+      "where": "Emulator window (after Compute)",
+      "behaviour": [
+        "Saving is the last step of the emulator workflow and is only meaningful after the computation has completed."
+      ],
+      "sources": [
+        115000565548
+      ]
+    },
+    {
+      "key": "emulator.stretch-test",
+      "area": "emulator",
+      "name": "Stretch test values",
+      "name_es": "Valores del ensayo de elasticidad",
+      "ref": "Stretch Test",
+      "kind": "property",
+      "summary": "Pairs of elongation and force read from the stretch device for each grain direction, used to capture how stretchy the fabric is and where it stops stretching.",
+      "summary_es": "Pares de alargamiento y fuerza leídos en el dispositivo de estiramiento para cada dirección del hilo, que sirven para captar cuánto se estira el tejido y dónde deja de estirarse.",
+      "where": "Emulator window ▶ stretch step",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Elongation read on the length ruler."
+        },
+        {
+          "name": "Force",
+          "type": "number",
+          "note": "Read on the digital force gauge in kgf."
+        },
+        {
+          "name": "Measurement sets per swatch",
+          "type": "int",
+          "range": "3-5",
+          "note": "Filling all five is recommended; more sets give more accurate data."
+        }
+      ],
+      "behaviour": [
+        "One set is a length reading together with the force reading taken at that length.",
+        "Each of the three swatches needs at least 3 and at most 5 sets.",
+        "Before clamping, the lever is wound until the needle is at 0 on the length ruler; the swatch ends go into the jig openings aligned with the 10 mm marks and both clamps are tightened.",
+        "The user first decides the length step that stays constant between sets.",
+        "Soft fabrics (pulling 1 mm gives less than 0.01 kgf): pull until the gauge shows 0.01 kgf, then read length and force every 10 mm from that point.",
+        "For soft fabrics up to 10 sections are recorded (or as many as can be measured), and a section is only usable when its force differs from the neighbouring one by at least 0.02 kgf.",
+        "From the usable sections, between 3 and 5 are chosen and entered.",
+        "Stiff fabrics (pulling 1 mm already gives more than 0.01 kgf): note the force at 1 mm, then read length and force at every further 1 mm, for 3 to 5 sections.",
+        "After each swatch the lever is returned to 0, the clamps released, and the force gauge switched off and on again once the needle is back at 0.",
+        "Next continues once the stretch values of the swatch are entered."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.swatch-preparation",
+      "area": "emulator",
+      "name": "Swatch preparation",
+      "name_es": "Preparación de las muestras",
+      "ref": "Swatch Preparation",
+      "kind": "concept",
+      "summary": "Three strips of the fabric are cut with the supplied stencil, one along each grain direction, and used for every later measurement.",
+      "summary_es": "Se cortan tres tiras del tejido con la plantilla suministrada, una por cada dirección del hilo, y se usan en todas las mediciones posteriores.",
+      "where": "",
+      "params": [
+        {
+          "name": "Swatch size",
+          "type": "length",
+          "range": "220 mm x 30 mm"
+        },
+        {
+          "name": "Grain direction",
+          "type": "enum",
+          "range": "weft | warp | bias",
+          "note": "One swatch per direction, three in total."
+        }
+      ],
+      "behaviour": [
+        "The fabric is ironed lightly first, taking care not to shrink it.",
+        "The grainline of the fabric must be identified before marking the strips.",
+        "Strips are cut along the guidelines drawn with the stencil; cutting precision directly affects measurement accuracy.",
+        "The same three strips serve the weight, bending and stretch measurements."
+      ],
+      "sources": [
+        360041074334
+      ]
+    },
+    {
+      "key": "emulator.workflow",
+      "area": "emulator",
+      "name": "Fabric digitising workflow",
+      "name_es": "Flujo de digitalización de un tejido",
+      "ref": "Overview (Fabric Kit)",
+      "kind": "concept",
+      "summary": "The fixed sequence for digitising a fabric: prepare swatches, measure weight and thickness, measure bending, measure stretch, compute from the entered values, then apply a texture.",
+      "summary_es": "La secuencia fija para digitalizar un tejido: preparar las muestras, medir el peso y el espesor, medir la flexión, medir el estiramiento, calcular a partir de los valores introducidos y, por último, aplicar una textura.",
+      "where": "",
+      "behaviour": [
+        "The whole process takes roughly 15 to 20 minutes per fabric: cutting samples, testing them, and computing from the test results.",
+        "Bending and stretch are each measured three times, once per grain direction (weft, warp, bias).",
+        "Simulating a specific swatch accurately needs either the measuring kit or the vendor's paid digitisation service (MDS)."
+      ],
+      "sources": [
+        115012929548,
+        115013661327,
+        360041074334
+      ]
+    }
+  ]
+}

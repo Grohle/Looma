@@ -1,0 +1,86 @@
+/* Tokens. The chrome is achromatic in both themes: white, black and greys only. The only colour
+   on screen belongs to the garment (its fabrics), so the eye judges it without interference.
+   A test reads these files and fails on any colour with a hue. */
+
+:root {
+  --bg-0: #ffffff;
+  --bg-1: #f4f4f4;
+  --bg-2: #e9e9e9;
+  --bg-3: #d9d9d9;
+  --ink-0: #000000;
+  --ink-1: #333333;
+  --ink-2: #5f5f5f;
+  --ink-3: #9a9a9a;
+  --line: #d0d0d0;
+  --line-strong: #000000;
+  --viewport-bg: #dcdcdc;
+  --overlay: rgba(255, 255, 255, 0.82);
+  --overlay-line: rgba(0, 0, 0, 0.12);
+  --soft: rgba(0, 0, 0, 0.06);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+  --inv-bg: #000000;
+  --inv-ink: #ffffff;
+  --hover: #ececec;
+  --backdrop: rgba(0, 0, 0, 0.4);
+
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-body: 13px;
+  --fs-label: 12px;
+  --fs-aux: 11px;
+  --fs-title: 15px;
+  --radius: 4px;
+  /* Spacing: a 4 px grid, and these are the only steps of it. Every gap, padding and margin in the
+     stylesheets is one of them (a test checks). Controls are always --gap apart. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --gap: var(--s2);
+  --pad: var(--s3);
+  /* Every button, field and tab is this tall; the tools over the views are a step larger. */
+  --control: 28px;
+  --control-lg: 32px;
+  --rail: 44px;
+  --header-h: 44px;
+  --bottom-h: 56px;
+  --ease: 120ms ease;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg-0: #0e0e0e;
+  --bg-1: #161616;
+  --bg-2: #1f1f1f;
+  --bg-3: #2a2a2a;
+  --ink-0: #ffffff;
+  --ink-1: #d6d6d6;
+  --ink-2: #9a9a9a;
+  --ink-3: #6b6b6b;
+  --line: #2e2e2e;
+  --line-strong: #ffffff;
+  --viewport-bg: #262626;
+  --overlay: rgba(14, 14, 14, 0.78);
+  --overlay-line: rgba(255, 255, 255, 0.1);
+  --soft: rgba(255, 255, 255, 0.07);
+  --shadow: 0 10px 32px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --inv-bg: #ffffff;
+  --inv-ink: #000000;
+  --hover: #242424;
+  --backdrop: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

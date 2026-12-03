@@ -1,0 +1,4080 @@
+{
+  "file": "file",
+  "entries": [
+    {
+      "key": "file.3d-state.add",
+      "area": "file",
+      "name": "Record 3D state",
+      "name_es": "Registrar estado 3D",
+      "ref": "Add 3D State",
+      "kind": "action",
+      "summary": "Stores the current 3D situation as a snapshot of the project in the History window, so design stages can be compared or revisited.",
+      "summary_es": "Guarda la situación 3D actual como una instantánea del proyecto en la ventana History, para poder comparar las etapas de diseño o volver a ellas.",
+      "where": "History window ▶ Add 3D State",
+      "behaviour": [
+        "The History window is on the left side of the application.",
+        "Each state is recorded as a project file.",
+        "States are saved inside the project file (.zprj); more states mean a larger file and slower opening and saving.",
+        "Add is also offered in the right-click menu of an existing state."
+      ],
+      "sources": [
+        900006333803
+      ]
+    },
+    {
+      "key": "file.3d-state.delete",
+      "area": "file",
+      "name": "Delete 3D state",
+      "name_es": "Eliminar estado 3D",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a recorded 3D state.",
+      "summary_es": "Elimina un estado 3D registrado.",
+      "where": "History window ▶ right-click a 3D state",
+      "sources": [
+        900006333803
+      ]
+    },
+    {
+      "key": "file.3d-state.open",
+      "area": "file",
+      "name": "Open 3D state",
+      "name_es": "Abrir estado 3D",
+      "ref": "3D State (double click)",
+      "kind": "action",
+      "summary": "Restores a recorded 3D state.",
+      "summary_es": "Restaura un estado 3D registrado.",
+      "where": "History window",
+      "behaviour": [
+        "Double-clicking a state opens it.",
+        "Hovering over a state shows a preview before it is opened."
+      ],
+      "sources": [
+        900006333803
+      ]
+    },
+    {
+      "key": "file.3d-state.rename",
+      "area": "file",
+      "name": "Rename 3D state",
+      "name_es": "Renombrar estado 3D",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Changes the name of a recorded 3D state.",
+      "summary_es": "Cambia el nombre de un estado 3D registrado.",
+      "where": "History window ▶ right-click a 3D state",
+      "sources": [
+        900006333803
+      ]
+    },
+    {
+      "key": "file.auto-save.recover",
+      "area": "file",
+      "name": "Recover auto-saved file",
+      "name_es": "Recuperar archivo de autoguardado",
+      "ref": "Open Auto Save File",
+      "kind": "action",
+      "summary": "After an abnormal exit, offers to load the automatically saved project the next time the program starts.",
+      "summary_es": "Tras un cierre anormal, ofrece cargar el proyecto guardado automáticamente la próxima vez que se inicie el programa.",
+      "where": "Auto Save File Open window (shown at start-up)",
+      "behaviour": [
+        "Confirming with OK opens the auto-saved garment.",
+        "The auto-saved files can also be opened by hand from Documents ▶ CLO ▶ Assets_ver_x.x.x ▶ Autosave in the user's folder.",
+        "The article title names both garment and project files as auto-save types."
+      ],
+      "sources": [
+        115002576567
+      ]
+    },
+    {
+      "key": "file.auto-save.settings",
+      "area": "file",
+      "name": "Auto-save settings",
+      "name_es": "Ajustes de autoguardado",
+      "ref": "Auto Save (User Settings)",
+      "kind": "setting",
+      "summary": "Controls how often the work is saved automatically, in which file type and to which folder.",
+      "summary_es": "Controla con qué frecuencia se guarda automáticamente el trabajo, en qué tipo de archivo y en qué carpeta.",
+      "where": "User Settings",
+      "params": [
+        {
+          "name": "Interval",
+          "type": "int",
+          "range": "minimum 5 min",
+          "default": "10 min"
+        },
+        {
+          "name": "File type",
+          "type": "choice-list"
+        },
+        {
+          "name": "Save path",
+          "type": "file"
+        }
+      ],
+      "behaviour": [
+        "From version 6.0 the default interval went from 3 to 10 minutes and the minimum from 3 to 5 minutes, to keep the program responsive."
+      ],
+      "sources": [
+        115002576567
+      ]
+    },
+    {
+      "key": "file.avatar.open",
+      "area": "file",
+      "name": "Open or add avatar",
+      "name_es": "Abrir o añadir avatar",
+      "ref": "Open/Add ▶ Avatar",
+      "kind": "action",
+      "summary": "Loads an avatar file as the avatar, as an extra avatar, or as a morph target of the current one.",
+      "summary_es": "Carga un archivo de avatar como avatar, como avatar adicional o como objetivo de morph del actual.",
+      "where": "Main Menu ▶ File ▶ Open/Add ▶ Avatar",
+      "shortcut": "Ctrl+Shift+A",
+      "params": [
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "range": "Open | Add | Load as Morph Target"
+        },
+        {
+          "name": "Translation X",
+          "type": "length",
+          "note": "Horizontal offset from the centre of the 3D window."
+        },
+        {
+          "name": "Translation Y",
+          "type": "length",
+          "note": "Vertical offset from the centre of the 3D window."
+        },
+        {
+          "name": "Translation Z",
+          "type": "length",
+          "note": "Front-to-back offset from the centre of the 3D window."
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list",
+          "note": "Unit of the translation distances."
+        }
+      ],
+      "behaviour": [
+        "When avatars are added, each one keeps its own arrangement points."
+      ],
+      "sources": [
+        115002687268,
+        360001557607
+      ]
+    },
+    {
+      "key": "file.avatar.open-alvanon",
+      "area": "file",
+      "name": "Open Alvanon avatar",
+      "name_es": "Abrir avatar Alvanon",
+      "ref": "Alvanon Avatar (AVAC) Open",
+      "kind": "action",
+      "summary": "Loads a purchased, certified Alvanon avatar after the user authenticates against the Alvanon body platform.",
+      "summary_es": "Carga un avatar Alvanon comprado y certificado tras autenticarse el usuario en la plataforma de cuerpos Alvanon.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Avatar",
+      "shortcut": "Ctrl+Shift+A",
+      "params": [
+        {
+          "name": "Alvanon Body platform ID",
+          "type": "text"
+        },
+        {
+          "name": "Alvanon Body platform password",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Choosing an Alvanon avatar file in the open dialog brings up the Alvanon authentication window.",
+        "The avatar loads only when the certification succeeds.",
+        "An avatar loaded without certification cannot be fully simulated and limits file saving."
+      ],
+      "sources": [
+        360001557607
+      ]
+    },
+    {
+      "key": "file.avatar.save",
+      "area": "file",
+      "name": "Save avatar",
+      "name_es": "Guardar avatar",
+      "ref": "Save As ▶ Avatar",
+      "kind": "action",
+      "summary": "Writes an avatar, with all its related data, into one avatar file.",
+      "summary_es": "Guarda un avatar, con todos sus datos asociados, en un único archivo de avatar.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Avatar",
+      "params": [
+        {
+          "name": "File type",
+          "type": "enum",
+          "range": "Avatar File (*.avt) | Encrypted Avatar File (*.avte)"
+        }
+      ],
+      "behaviour": [
+        "With several avatars loaded, one avatar is selected and saved.",
+        "The encrypted type produces a file that cannot be converted back into other 3D files or plain avatar files."
+      ],
+      "sources": [
+        115002687268
+      ]
+    },
+    {
+      "key": "file.compatible-formats",
+      "area": "file",
+      "name": "Exchange formats overview",
+      "name_es": "Resumen de formatos de intercambio",
+      "ref": "Compatible File Format",
+      "kind": "concept",
+      "summary": "The table of third-party formats the reference product reads and writes, split into 3D, 2D, texture, snapshot and video.",
+      "summary_es": "La tabla de formatos de terceros que el producto de referencia lee y escribe, dividida en 3D, 2D, textura, instantánea y vídeo.",
+      "where": "",
+      "behaviour": [
+        "3D, both ways: FBX, OBJ, animation caches (.mc, .pc2, .mdd) and Alembic.",
+        "3D, import only: COLLADA (.dae). 3D, export only: LXO (.lxo) for Modo.",
+        "2D, both ways: DXF-AAMA (.dxf, .aam) and DXF-ASTM (.dxf).",
+        "Texture images: both ways.",
+        "Export only: 2D snapshot (.png, 1:1 scale), 3D snapshot and multi-view (.png), and video (.avi).",
+        "Newer formats such as USD, glTF, VRM and MetaHuman DNA are documented in their own articles and are missing from this table.",
+        "The support FAQ answers format questions by pointing to this table."
+      ],
+      "sources": [
+        115002000227,
+        115012536047,
+        115012726588
+      ]
+    },
+    {
+      "key": "file.faq-zprj-2gb-limit",
+      "area": "file",
+      "name": "Project file 2 GB size limit",
+      "name_es": "Límite de 2 GB del archivo de proyecto",
+      "ref": "Files exceeding 2GB cannot be saved as a single ZPRJ file",
+      "kind": "concept",
+      "summary": "A single .zprj project file cannot be larger than 2 GB; saving a bigger project is refused with a warning, and the project has to be slimmed or split.",
+      "summary_es": "Un único archivo de proyecto .zprj no puede superar los 2 GB; el guardado de un proyecto mayor se rechaza con un aviso y hay que aligerar o dividir el proyecto.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Saving shows a warning that files over 2 GB cannot be saved as one ZPRJ file, and the save does not happen.",
+        "Usual causes: long recorded animation data cached in the track, or many high-resolution textures.",
+        "Animation remedy: in the Animation Editor timeline, right-click the frame where the sequence should be split and choose Cut Layer; then save the resulting sequences in separate project files so each stays under the limit.",
+        "Texture remedy: reduce the resolution or compress the image files (graphics, normal maps, background textures) in an image editor and apply them again."
+      ],
+      "sources": [
+        58301423945753
+      ]
+    },
+    {
+      "key": "file.format.aam",
+      "area": "file",
+      "name": "AAMA pattern file (.aam)",
+      "name_es": "Archivo de patrones AAMA (.aam)",
+      "ref": "DXF-AAMA (*.aam)",
+      "kind": "format",
+      "summary": "Alternative extension listed for pattern files in the AAMA dialect of DXF.",
+      "summary_es": "Extensión alternativa indicada para los archivos de patrón en el dialecto AAMA de DXF.",
+      "where": "",
+      "behaviour": [
+        "Listed as import and export together with DXF-AAMA."
+      ],
+      "sources": [
+        115002000227
+      ]
+    },
+    {
+      "key": "file.format.abc",
+      "area": "file",
+      "name": "Alembic file (.abc)",
+      "name_es": "Archivo Alembic (.abc)",
+      "ref": "Alembic (*.abc)",
+      "kind": "format",
+      "summary": "Computer-graphics interchange format that stores vertex and animation data: objects, caches, normals and animation.",
+      "summary_es": "Formato de intercambio de gráficos por ordenador que almacena datos de vértices y animación: objetos, cachés, normales y animación.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ Alembic",
+      "behaviour": [
+        "Import and export.",
+        "The exporter writes either the OGAWA or the HDF5 container."
+      ],
+      "sources": [
+        115000499067,
+        115002000227,
+        115012726588
+      ]
+    },
+    {
+      "key": "file.format.acc",
+      "area": "file",
+      "name": "Avatar accessory file (.acc)",
+      "name_es": "Archivo de accesorio de avatar (.acc)",
+      "ref": "Accessory (*.acc)",
+      "kind": "format",
+      "summary": "Accessory data of an avatar, listed among the parts that an avatar file gathers.",
+      "summary_es": "Datos de accesorios de un avatar, incluidos entre las partes que reúne un archivo de avatar.",
+      "where": "",
+      "behaviour": [
+        "Only mentioned as a component of the avatar file (.avt); no menu of its own is described."
+      ],
+      "sources": [
+        115002687268
+      ]
+    },
+    {
+      "key": "file.format.ai",
+      "area": "file",
+      "name": "Adobe Illustrator file (.ai)",
+      "name_es": "Archivo de Adobe Illustrator (.ai)",
+      "ref": "Adobe (AI)",
+      "kind": "format",
+      "summary": "Vector artwork file read as 2D patterns, with inner shapes turned into baselines, internal shapes or graphics.",
+      "summary_es": "Archivo de ilustración vectorial que se lee como patrones 2D, con las formas interiores convertidas en líneas base, formas internas o gráficos.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ Adobe (AI/PDF)",
+      "behaviour": [
+        "Import only."
+      ],
+      "sources": [
+        115004273427
+      ]
+    },
+    {
+      "key": "file.format.arr",
+      "area": "file",
+      "name": "Arrangement points file (.arr)",
+      "name_es": "Archivo de puntos de colocación (.arr)",
+      "ref": "Arrangement Points (*.arr)",
+      "kind": "format",
+      "summary": "Stores the arrangement points of an avatar: the blue points spread around the body that are used to place patterns around it quickly.",
+      "summary_es": "Almacena los puntos de colocación de un avatar: los puntos azules repartidos por el cuerpo que se usan para colocar patrones a su alrededor con rapidez.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own.",
+        "Arrangement points are built on top of the bounding volumes (.pan) that wrap the avatar.",
+        "The same data can travel inside an avatar file (.avt)."
+      ],
+      "sources": [
+        115000470688,
+        115002687268
+      ]
+    },
+    {
+      "key": "file.format.avac",
+      "area": "file",
+      "name": "Alvanon avatar file (.avac)",
+      "name_es": "Archivo de avatar Alvanon (.avac)",
+      "ref": "Alvanon Avatar (*.avac)",
+      "kind": "format",
+      "summary": "Avatar file sold through the Alvanon body platform.",
+      "summary_es": "Archivo de avatar que se vende a través de la plataforma de cuerpos Alvanon.",
+      "where": "",
+      "behaviour": [
+        "Open only, through the avatar open command followed by an Alvanon sign-in.",
+        "An avatar loaded without passing the certification step has simulation and file saving restricted."
+      ],
+      "sources": [
+        115000470688,
+        360001557607
+      ]
+    },
+    {
+      "key": "file.format.avacp",
+      "area": "file",
+      "name": "Alvanon avatar pose file (.avacp)",
+      "name_es": "Archivo de pose de avatar Alvanon (.avacp)",
+      "ref": "Alvanon Avatar Pose (*.avacp)",
+      "kind": "format",
+      "summary": "Pose file that belongs to Alvanon avatars.",
+      "summary_es": "Archivo de pose que pertenece a los avatares Alvanon.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.avi",
+      "area": "file",
+      "name": "AVI video (.avi)",
+      "name_es": "Vídeo AVI (.avi)",
+      "ref": "Video (*.avi)",
+      "kind": "format",
+      "summary": "Video container written by the 3D window video capture.",
+      "summary_es": "Contenedor de vídeo generado por la captura de vídeo de la ventana 3D.",
+      "where": "",
+      "behaviour": [
+        "Export only.",
+        "On Windows the capture can be saved as MP4 or AVI without installing an extra codec."
+      ],
+      "sources": [
+        115000522307,
+        115002000227,
+        115002692447
+      ]
+    },
+    {
+      "key": "file.format.avs",
+      "area": "file",
+      "name": "Avatar size file (.avs)",
+      "name_es": "Archivo de tallas de avatar (.avs)",
+      "ref": "Avatar Size (*.avs)",
+      "kind": "format",
+      "summary": "Holds the size (body dimension) data of an avatar, separate from its mesh.",
+      "summary_es": "Contiene los datos de talla (dimensiones corporales) de un avatar, separados de su malla.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own.",
+        "A compatible avatar file (.avt) has to be loaded before an avatar size file can be opened.",
+        "The same data can travel inside an avatar file (.avt)."
+      ],
+      "sources": [
+        115000470688,
+        115002687268
+      ]
+    },
+    {
+      "key": "file.format.avt",
+      "area": "file",
+      "name": "Avatar file (.avt)",
+      "name_es": "Archivo de avatar (.avt)",
+      "ref": "Avatar (*.avt)",
+      "kind": "format",
+      "summary": "Single container for everything about an avatar: mesh, sizing data, pose, motion, shoes, hair, glasses, bounding volumes and arrangement points.",
+      "summary_es": "Contenedor único para todo lo relacionado con un avatar: malla, datos de tallaje, pose, movimiento, zapatos, pelo, gafas, volúmenes delimitadores y puntos de colocación.",
+      "where": "Main Menu ▶ File ▶ Open/Add ▶ Avatar; File ▶ Save As ▶ Avatar",
+      "behaviour": [
+        "Open, add and save.",
+        "Bundles a model (.dae or .obj), size (.avs), pose (.pos), motion (.mtn), accessory (.acc), bounding volume (.pan) and arrangement point (.arr) data.",
+        "A project file (.zprj) embeds an avatar file."
+      ],
+      "sources": [
+        115000470688,
+        115002687268
+      ]
+    },
+    {
+      "key": "file.format.avte",
+      "area": "file",
+      "name": "Encrypted avatar file (.avte)",
+      "name_es": "Archivo de avatar cifrado (.avte)",
+      "ref": "Avatar (encrypted) (*.avte)",
+      "kind": "format",
+      "summary": "Encrypted variant of the avatar file.",
+      "summary_es": "Variante cifrada del archivo de avatar.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Avatar",
+      "behaviour": [
+        "Save, by switching the file type to Encrypted Avatar File in the Avatar Save window.",
+        "An encrypted avatar cannot be turned back into a plain avatar file (.avt) or into another 3D file.",
+        "Unlocking needs a permission key file (.avtp)."
+      ],
+      "sources": [
+        115000470688,
+        115002687268
+      ]
+    },
+    {
+      "key": "file.format.avtp",
+      "area": "file",
+      "name": "Avatar permission key file (.avtp)",
+      "name_es": "Archivo de clave de permiso de avatar (.avtp)",
+      "ref": "Avatar (encryption permission) (*.avtp)",
+      "kind": "format",
+      "summary": "Key file that grants permission to unlock encrypted avatars (.avte).",
+      "summary_es": "Archivo de clave que concede permiso para desbloquear avatares cifrados (.avte).",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.bom-xml",
+      "area": "file",
+      "name": "Bill of materials export (.xml)",
+      "name_es": "Exportación de lista de materiales (.xml)",
+      "ref": "BOM (XML)",
+      "kind": "format",
+      "summary": "Text description of everything attached to the 3D garment, written together with a project file and a set of PNG images.",
+      "summary_es": "Descripción en texto de todo lo asociado a la prenda 3D, que se escribe junto con un archivo de proyecto y un conjunto de imágenes PNG.",
+      "where": "Main Menu ▶ File ▶ Export ▶ BOM (XML)",
+      "behaviour": [
+        "Export only."
+      ],
+      "sources": [
+        115000525207
+      ]
+    },
+    {
+      "key": "file.format.bth",
+      "area": "file",
+      "name": "Buttonhole file (.bth)",
+      "name_es": "Archivo de ojal (.bth)",
+      "ref": "Buttonhole (*.bth)",
+      "kind": "format",
+      "summary": "Stores a buttonhole definition: its type, size, colour and related values.",
+      "summary_es": "Almacena la definición de un ojal: su tipo, tamaño, color y valores relacionados.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.btn",
+      "area": "file",
+      "name": "Button file (.btn)",
+      "name_es": "Archivo de botón (.btn)",
+      "ref": "Button (*.btn)",
+      "kind": "format",
+      "summary": "Stores a button definition: its type, size, colour and related values.",
+      "summary_es": "Almacena la definición de un botón: su tipo, tamaño, color y valores relacionados.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.cak",
+      "area": "file",
+      "name": "Camera motion file (.cak)",
+      "name_es": "Archivo de movimiento de cámara (.cak)",
+      "ref": "Camera Motion (*.cak)",
+      "kind": "format",
+      "summary": "Stores animation data for the camera.",
+      "summary_es": "Almacena datos de animación de la cámara.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.cfg",
+      "area": "file",
+      "name": "User settings file (.cfg)",
+      "name_es": "Archivo de ajustes de usuario (.cfg)",
+      "ref": "User Settings Configuration (*.cfg)",
+      "kind": "format",
+      "summary": "Stores the user's configuration, such as language, measurement units and shortcuts, so it can be carried over to another installation or version.",
+      "summary_es": "Almacena la configuración del usuario, como el idioma, las unidades de medida y los atajos, para poder trasladarla a otra instalación o versión.",
+      "where": "Main Menu ▶ File ▶ Open / Save As ▶ User Setting",
+      "behaviour": [
+        "Open and save.",
+        "Loading one takes effect only after the program is restarted."
+      ],
+      "sources": [
+        115000470688,
+        115008746967
+      ]
+    },
+    {
+      "key": "file.format.cmp",
+      "area": "file",
+      "name": "Camera projection file (.cmp)",
+      "name_es": "Archivo de proyección de cámara (.cmp)",
+      "ref": "Camera Projection (*.cmp)",
+      "kind": "format",
+      "summary": "Stores the field-of-view data of the camera, such as distance.",
+      "summary_es": "Almacena los datos de campo de visión de la cámara, como la distancia.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.cmt",
+      "area": "file",
+      "name": "Camera transformation file (.cmt)",
+      "name_es": "Archivo de transformación de cámara (.cmt)",
+      "ref": "Camera Transformation (*.cmt)",
+      "kind": "format",
+      "summary": "Stores the camera view of the 3D garment window.",
+      "summary_es": "Almacena la vista de cámara de la ventana de la prenda 3D.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.cpt",
+      "area": "file",
+      "name": "Camera properties file (.cpt)",
+      "name_es": "Archivo de propiedades de cámara (.cpt)",
+      "ref": "Camera Properties (*.cpt)",
+      "kind": "format",
+      "summary": "Stores camera properties.",
+      "summary_es": "Almacena las propiedades de la cámara.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.dae",
+      "area": "file",
+      "name": "COLLADA file (.dae)",
+      "name_es": "Archivo COLLADA (.dae)",
+      "ref": "COLLADA (*.dae)",
+      "kind": "format",
+      "summary": "3D interchange format with geometry and material plus rigging, skinning and animation data, used to bring in avatars or scene objects from other 3D tools.",
+      "summary_es": "Formato de intercambio 3D con geometría y material, además de datos de rigging, skinning y animación, que se usa para incorporar avatares u objetos de escena desde otras herramientas 3D.",
+      "where": "Main Menu ▶ File ▶ Import ▶ OpenCOLLADA",
+      "behaviour": [
+        "Import only.",
+        "Files from 3ds Max or Maya should be written with the OpenCOLLADA plug-in instead of the stock COLLADA exporter.",
+        "Typical sources are 3ds Max, Maya, Poser and DAZ Studio.",
+        "Avatar motion brought in this way can then be saved as a native motion file (.mtn)."
+      ],
+      "sources": [
+        115000531948,
+        115002000227
+      ]
+    },
+    {
+      "key": "file.format.dna",
+      "area": "file",
+      "name": "MetaHuman DNA file (.dna)",
+      "name_es": "Archivo DNA de MetaHuman (.dna)",
+      "ref": "DNA (*.dna)",
+      "kind": "format",
+      "summary": "File format of MetaHuman character data; a character is described by a Body file and a Head file.",
+      "summary_es": "Formato de archivo de datos de personajes MetaHuman; un personaje se describe mediante un archivo Body y un archivo Head.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ DNA",
+      "behaviour": [
+        "Import only.",
+        "Both files come from the MetaHuman editor of Unreal Engine."
+      ],
+      "since": "2025.2",
+      "sources": [
+        51821648831257,
+        53322960594969
+      ]
+    },
+    {
+      "key": "file.format.dxf",
+      "area": "file",
+      "name": "DXF pattern file (.dxf)",
+      "name_es": "Archivo de patrones DXF (.dxf)",
+      "ref": "DXF (*.dxf)",
+      "kind": "format",
+      "summary": "Standard exchange format of industrial pattern CAD, holding 2D pattern data; read and written in the AAMA, ASTM and Standard (AutoCAD) dialects.",
+      "summary_es": "Formato estándar de intercambio del CAD de patronaje industrial, que contiene datos de patrones 2D; se lee y escribe en los dialectos AAMA, ASTM y Standard (AutoCAD).",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) / Export ▶ DXF",
+      "behaviour": [
+        "Import and export; also a target of the 1:1 2D snapshot and a side file of a project save.",
+        "Pattern CAD systems named as compatible: Yuka, Gerber, Lectra, StyleCAD, Optitex and PAD System.",
+        "The dialect is no longer detected automatically on import; the user picks it."
+      ],
+      "sources": [
+        115000493067,
+        115002000227,
+        115013821828
+      ]
+    },
+    {
+      "key": "file.format.fbx",
+      "area": "file",
+      "name": "FBX file (.fbx)",
+      "name_es": "Archivo FBX (.fbx)",
+      "ref": "FBX (*.fbx)",
+      "kind": "format",
+      "summary": "3D interchange format that carries mesh, material, joint, animation and camera data.",
+      "summary_es": "Formato de intercambio 3D que transporta datos de malla, material, articulaciones, animación y cámara.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) / Export ▶ FBX",
+      "behaviour": [
+        "Import and export.",
+        "Importing brings in geometry, material, joints, camera and camera animation.",
+        "The exporter can write the file as binary or as readable ASCII text."
+      ],
+      "sources": [
+        115000526908,
+        115002000227,
+        115012726588,
+        115013509128
+      ]
+    },
+    {
+      "key": "file.format.glb",
+      "area": "file",
+      "name": "Binary glTF 2.0 file (.glb)",
+      "name_es": "Archivo glTF 2.0 binario (.glb)",
+      "ref": "glTF 2.0 (GLB)",
+      "kind": "format",
+      "summary": "Binary single-file form of the glTF 2.0 scene format.",
+      "summary_es": "Forma binaria de archivo único del formato de escena glTF 2.0.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ glTF 2.0 (GLTF/GLB)",
+      "behaviour": [
+        "Import and export.",
+        "The usual default unit of glTF files is the metre."
+      ],
+      "sources": [
+        360051525034
+      ]
+    },
+    {
+      "key": "file.format.gltf",
+      "area": "file",
+      "name": "glTF 2.0 file (.gltf)",
+      "name_es": "Archivo glTF 2.0 (.gltf)",
+      "ref": "glTF 2.0 (GLTF)",
+      "kind": "format",
+      "summary": "Text form of the glTF 2.0 scene format for meshes, PBR materials and animation.",
+      "summary_es": "Forma de texto del formato de escena glTF 2.0 para mallas, materiales PBR y animación.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ glTF 2.0 (GLTF/GLB)",
+      "behaviour": [
+        "Import and export.",
+        "The usual default unit of glTF files is the metre.",
+        "Only this text form can embed its textures with the glTF-Embedded option."
+      ],
+      "sources": [
+        360051525034
+      ]
+    },
+    {
+      "key": "file.format.grp",
+      "area": "file",
+      "name": "Graphic properties file (.grp)",
+      "name_es": "Archivo de propiedades de gráfico (.grp)",
+      "ref": "Graphic Properties (*.grp)",
+      "kind": "format",
+      "summary": "Stores the properties of a graphic placed on a garment.",
+      "summary_es": "Almacena las propiedades de un gráfico colocado en una prenda.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.hpos",
+      "area": "file",
+      "name": "Hand pose file (.hpos)",
+      "name_es": "Archivo de pose de mano (.hpos)",
+      "ref": "Hand Pose (*.hpos)",
+      "kind": "format",
+      "summary": "Stores only the pose of the hands, so it can be saved or applied without touching the rest of the avatar's pose.",
+      "summary_es": "Almacena solo la pose de las manos, para poder guardarla o aplicarla sin tocar el resto de la pose del avatar.",
+      "where": "Main Menu ▶ File ▶ Open / Save As ▶ Hand Pose",
+      "behaviour": [
+        "Open and save."
+      ],
+      "since": "7.1",
+      "sources": [
+        115000470688,
+        115002687328
+      ]
+    },
+    {
+      "key": "file.format.html",
+      "area": "file",
+      "name": "HTML viewer page (.html)",
+      "name_es": "Página de visor HTML (.html)",
+      "ref": "Save HTML File",
+      "kind": "format",
+      "summary": "Web page written next to a snapshot or a turntable capture so the result can be looked at in a browser.",
+      "summary_es": "Página web que se escribe junto con una instantánea o una captura de giro completo para poder ver el resultado en un navegador.",
+      "where": "",
+      "behaviour": [
+        "Export only, as an option of the 3D snapshot and turntable dialogs."
+      ],
+      "sources": [
+        115000521447,
+        115002692447
+      ]
+    },
+    {
+      "key": "file.format.jean",
+      "area": "file",
+      "name": "Jeanologia washing file (.jean)",
+      "name_es": "Archivo de lavado Jeanologia (.jean)",
+      "ref": "Jean (JEAN)",
+      "kind": "format",
+      "summary": "Laser-washing design from Jeanologia's eDesigner application, applied to a garment as a graphic.",
+      "summary_es": "Diseño de lavado láser de la aplicación eDesigner de Jeanologia, aplicado a una prenda como gráfico.",
+      "where": "3D/2D Toolbar ▶ Graphic tool; File ▶ Export ▶ Jean (JEAN)",
+      "behaviour": [
+        "Import and export.",
+        "Reading or writing it needs the eDesigner plug-in installed on the computer and an eDesigner login."
+      ],
+      "sources": [
+        360056634294
+      ]
+    },
+    {
+      "key": "file.format.jpeg",
+      "area": "file",
+      "name": "JPEG image (.jpg)",
+      "name_es": "Imagen JPEG (.jpg)",
+      "ref": "JPEG",
+      "kind": "format",
+      "summary": "Lossy bitmap format, offered as a target of the 1:1 2D snapshot and accepted as a texture.",
+      "summary_es": "Formato de mapa de bits con pérdida, ofrecido como destino de la captura 2D 1:1 y aceptado como textura.",
+      "where": "",
+      "behaviour": [
+        "Export (2D snapshot); also accepted as a texture."
+      ],
+      "sources": [
+        115000556948,
+        115002000227
+      ]
+    },
+    {
+      "key": "file.format.json-preset",
+      "area": "file",
+      "name": "Import/export option preset (.json)",
+      "name_es": "Preajuste de opciones de importación/exportación (.json)",
+      "ref": "Import/Export Option Preset (*.json)",
+      "kind": "format",
+      "summary": "Stores the options chosen in one 3D import or export dialog so they can be applied again or handed to other users.",
+      "summary_es": "Guarda las opciones elegidas en un diálogo de importación o exportación 3D para poder aplicarlas de nuevo o pasarlas a otros usuarios.",
+      "where": "",
+      "behaviour": [
+        "Save from the Preset section of a 3D import or export dialog; open there to apply.",
+        "Each 3D file type needs its own preset file; a preset cannot be shared between file types."
+      ],
+      "since": "2025.1",
+      "sources": [
+        48665693640985
+      ]
+    },
+    {
+      "key": "file.format.lxo",
+      "area": "file",
+      "name": "LXO file (.lxo)",
+      "name_es": "Archivo LXO (.lxo)",
+      "ref": "LXO (*.lxo)",
+      "kind": "format",
+      "summary": "Modo scene format with geometry and material data, used to send garments and avatars to Modo.",
+      "summary_es": "Formato de escena de Modo con datos de geometría y materiales, usado para enviar prendas y avatares a Modo.",
+      "where": "Main Menu ▶ File ▶ Export ▶ LXO",
+      "behaviour": [
+        "Export only."
+      ],
+      "sources": [
+        115000555868,
+        115002000227
+      ]
+    },
+    {
+      "key": "file.format.mc",
+      "area": "file",
+      "name": "Maya cache file (.mc)",
+      "name_es": "Archivo de caché de Maya (.mc)",
+      "ref": "Maya Cache (.mc)",
+      "kind": "format",
+      "summary": "Vertex animation cache in Maya's format, used to move recorded animations to and from Maya or 3ds Max.",
+      "summary_es": "Caché de animación de vértices en el formato de Maya, usado para llevar animaciones grabadas desde y hacia Maya o 3ds Max.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ Animation ▶ Maya Cache(.mc)",
+      "behaviour": [
+        "Import and export.",
+        "FBX import and export can also carry cache animation in this format."
+      ],
+      "sources": [
+        115000526908,
+        115000556028,
+        115002000227,
+        115002727388
+      ]
+    },
+    {
+      "key": "file.format.mcx",
+      "area": "file",
+      "name": "Maya cache file (.mcx)",
+      "name_es": "Archivo de caché de Maya (.mcx)",
+      "ref": "Maya Cache (.mcx)",
+      "kind": "format",
+      "summary": "Second variant of Maya's vertex animation cache.",
+      "summary_es": "Segunda variante de la caché de animación de vértices de Maya.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ Animation ▶ Maya Cache(.mcx)",
+      "behaviour": [
+        "Import and export."
+      ],
+      "sources": [
+        115000556028,
+        115002727388
+      ]
+    },
+    {
+      "key": "file.format.mdd",
+      "area": "file",
+      "name": "MDD cache file (.mdd)",
+      "name_es": "Archivo de caché MDD (.mdd)",
+      "ref": "MDD Cache (*.mdd)",
+      "kind": "format",
+      "summary": "Vertex animation cache in the MDD format, offered in a Standard flavour and a Maya/3ds Max flavour.",
+      "summary_es": "Caché de animación de vértices en formato MDD, ofrecida en una variante Standard y una variante Maya/3ds Max.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ Animation ▶ MDD Cache(Standard) / MDD Cache(Maya/3ds Max)",
+      "behaviour": [
+        "Import and export."
+      ],
+      "sources": [
+        115000556028,
+        115002000227,
+        115002727388
+      ]
+    },
+    {
+      "key": "file.format.mea",
+      "area": "file",
+      "name": "Body measurement file (.mea)",
+      "name_es": "Archivo de medidas corporales (.mea)",
+      "ref": "Body Measurement (*.mea)",
+      "kind": "format",
+      "summary": "Stores body measurements of an avatar.",
+      "summary_es": "Guarda las medidas corporales de un avatar.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.mov",
+      "area": "file",
+      "name": "MOV video (.mov)",
+      "name_es": "Vídeo MOV (.mov)",
+      "ref": "MOV",
+      "kind": "format",
+      "summary": "Video container offered for the turntable capture on macOS.",
+      "summary_es": "Contenedor de vídeo ofrecido para la captura de giro en macOS.",
+      "where": "",
+      "behaviour": [
+        "Export only.",
+        "Stated for macOS; no separate codec has to be installed."
+      ],
+      "sources": [
+        115002692447
+      ]
+    },
+    {
+      "key": "file.format.mp4",
+      "area": "file",
+      "name": "MP4 video (.mp4)",
+      "name_es": "Vídeo MP4 (.mp4)",
+      "ref": "MP4",
+      "kind": "format",
+      "summary": "Video container offered for the turntable capture on Windows.",
+      "summary_es": "Contenedor de vídeo ofrecido para la captura de giro en Windows.",
+      "where": "",
+      "behaviour": [
+        "Export only.",
+        "Stated for Windows; no separate codec has to be installed."
+      ],
+      "sources": [
+        115002692447
+      ]
+    },
+    {
+      "key": "file.format.mtl",
+      "area": "file",
+      "name": "OBJ material file (.mtl)",
+      "name_es": "Archivo de materiales de OBJ (.mtl)",
+      "ref": "MTL (*.mtl)",
+      "kind": "format",
+      "summary": "Companion file of an OBJ describing the materials of the garment that was exported.",
+      "summary_es": "Archivo complementario de un OBJ que describe los materiales de la prenda exportada.",
+      "where": "",
+      "behaviour": [
+        "Export only: written automatically alongside every OBJ export.",
+        "When colorways are exported with shared texture coordinates, one OBJ is written with as many material files as there are colorways."
+      ],
+      "sources": [
+        115000494107
+      ]
+    },
+    {
+      "key": "file.format.mtn",
+      "area": "file",
+      "name": "Joint motion file (.mtn)",
+      "name_es": "Archivo de movimiento de articulaciones (.mtn)",
+      "ref": "Joint Motion (*.mtn)",
+      "kind": "format",
+      "summary": "Native format for avatar movement, used when recording animations of garments and avatars.",
+      "summary_es": "Formato nativo para el movimiento de avatares, usado al grabar animaciones de prendas y avatares.",
+      "where": "Main Menu ▶ File ▶ Open / Save As ▶ Joint Motion",
+      "behaviour": [
+        "Open and save.",
+        "It can be saved only from an avatar imported as COLLADA that carries joint and animation data, and the COLLADA file has to be in OpenCOLLADA form.",
+        "Motion files are supplied for the default male and female avatars.",
+        "Animation or motion-capture data from other 3D packages reaches this format by importing it as COLLADA and saving it as motion.",
+        "Motion files cannot be applied to an avatar imported from MetaHuman DNA."
+      ],
+      "sources": [
+        115000470688,
+        115000531948,
+        115002577467
+      ]
+    },
+    {
+      "key": "file.format.mvs",
+      "area": "file",
+      "name": "Multi-view snapshot settings file (.mvs)",
+      "name_es": "Archivo de ajustes de captura multivista (.mvs)",
+      "ref": "*.mvs",
+      "kind": "format",
+      "summary": "Stores every option of the multi-view 3D snapshot dialog so that the same set of views can be reused.",
+      "summary_es": "Guarda todas las opciones del diálogo de captura 3D multivista para poder reutilizar el mismo conjunto de vistas.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window ▶ Multi View",
+      "behaviour": [
+        "Open and save, with the Open and Save buttons of the multi-view snapshot dialog."
+      ],
+      "sources": [
+        115000521447
+      ]
+    },
+    {
+      "key": "file.format.myu",
+      "area": "file",
+      "name": "Alpha Myu pattern file (.myu)",
+      "name_es": "Archivo de patrones Alpha Myu (.myu)",
+      "ref": "MYU",
+      "kind": "format",
+      "summary": "Pattern file of Alpha Myu, a Japanese pattern CAD made by Yuka Alpha.",
+      "summary_es": "Archivo de patrones de Alpha Myu, un CAD de patronaje japonés creado por Yuka Alpha.",
+      "where": "Main Menu ▶ File ▶ Import ▶ MYU",
+      "behaviour": [
+        "Import only.",
+        "The file is read through the same option window as DXF; the unit of this CAD is the millimetre."
+      ],
+      "sources": [
+        115000493107
+      ]
+    },
+    {
+      "key": "file.format.obj",
+      "area": "file",
+      "name": "OBJ file (.obj)",
+      "name_es": "Archivo OBJ (.obj)",
+      "ref": "OBJ (*.obj)",
+      "kind": "format",
+      "summary": "3D interchange format with geometry and material data; the main route for bringing avatars and related objects in, and for sending garments to other 3D software.",
+      "summary_es": "Formato de intercambio 3D con datos de geometría y materiales; la vía principal para importar avatares y objetos relacionados, y para enviar prendas a otros programas 3D.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) / Export ▶ OBJ",
+      "behaviour": [
+        "Import and export.",
+        "It can be imported as an avatar, a trim, a garment or a morph target.",
+        "An OBJ can also be imported as scene and props and then saved as a scene and props file (.zse)."
+      ],
+      "sources": [
+        115000494107,
+        115002000227,
+        115012726588,
+        115013509128
+      ]
+    },
+    {
+      "key": "file.format.pacx",
+      "area": "file",
+      "name": "Pattern file (.pacx)",
+      "name_es": "Archivo de patrones (.pacx)",
+      "ref": "Pattern (*.pacx)",
+      "kind": "format",
+      "summary": "Stores 2D pattern pieces only, with no simulation data.",
+      "summary_es": "Guarda solo las piezas de patrón 2D, sin datos de simulación.",
+      "where": "Main Menu ▶ File ▶ Open / Add / Save As ▶ Pattern",
+      "behaviour": [
+        "Open, add and save.",
+        "It is a native format: it can only be saved, reopened and edited inside the reference product."
+      ],
+      "sources": [
+        115000470688,
+        115002683928
+      ]
+    },
+    {
+      "key": "file.format.pan",
+      "area": "file",
+      "name": "Bounding volumes file (.pan)",
+      "name_es": "Archivo de volúmenes envolventes (.pan)",
+      "ref": "Bounding Volumes (*.pan)",
+      "kind": "format",
+      "summary": "Stores the bounding volumes of an avatar: the green cylinders or boxes that wrap each body part.",
+      "summary_es": "Guarda los volúmenes delimitadores de un avatar: los cilindros o cajas verdes que envuelven cada parte del cuerpo.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own.",
+        "Each end of a volume is attached to an avatar joint, so the volumes follow the avatar when its pose changes.",
+        "Arrangement points (.arr) are created on top of these volumes.",
+        "The same data can travel inside an avatar file (.avt)."
+      ],
+      "sources": [
+        115000470688,
+        115002687268
+      ]
+    },
+    {
+      "key": "file.format.pc2",
+      "area": "file",
+      "name": "Point cache file (.pc2)",
+      "name_es": "Archivo de caché de puntos (.pc2)",
+      "ref": "Point Cache 2 (*.pc2)",
+      "kind": "format",
+      "summary": "Vertex animation cache in the Point Cache 2 format.",
+      "summary_es": "Caché de animación de vértices en formato Point Cache 2.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ Animation ▶ Point Cache 2",
+      "behaviour": [
+        "Import and export.",
+        "It is the only cache type whose import dialog shows a frame-rate field."
+      ],
+      "sources": [
+        115000556028,
+        115002000227,
+        115002727388
+      ]
+    },
+    {
+      "key": "file.format.pdf",
+      "area": "file",
+      "name": "PDF file (.pdf)",
+      "name_es": "Archivo PDF (.pdf)",
+      "ref": "Adobe (PDF)",
+      "kind": "format",
+      "summary": "Page-description file used both to read patterns drawn elsewhere and to write the patterns of the current garment.",
+      "summary_es": "Archivo de descripción de páginas usado tanto para leer patrones dibujados en otro sitio como para escribir los patrones de la prenda actual.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ Adobe (AI/PDF); File ▶ Export ▶ Adobe (PDF)",
+      "behaviour": [
+        "Import and export; also a target of the 1:1 2D snapshot and a side file of a project save."
+      ],
+      "sources": [
+        115000556948,
+        115002686988,
+        115004273427
+      ]
+    },
+    {
+      "key": "file.format.plt",
+      "area": "file",
+      "name": "Plotter file (.plt)",
+      "name_es": "Archivo de plóter (.plt)",
+      "ref": "Plotter (PLT)",
+      "kind": "format",
+      "summary": "Plotter command file with 2D pattern outlines, used to cut or draw patterns for real production.",
+      "summary_es": "Archivo de comandos de plóter con las siluetas de patrón 2D, usado para cortar o dibujar patrones para producción real.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ Plotter(PLT); File ▶ Export ▶ Plotter (PLT)",
+      "behaviour": [
+        "Import and export.",
+        "A PLT file can also be loaded by dragging it into the application.",
+        "The recommended plotter speaks HP-GL."
+      ],
+      "sources": [
+        360001557927
+      ]
+    },
+    {
+      "key": "file.format.plugin-library",
+      "area": "file",
+      "name": "Plug-in library (.dll / .dylib)",
+      "name_es": "Biblioteca de plug-in (.dll / .dylib)",
+      "ref": "*.dll / *.dylib",
+      "kind": "format",
+      "summary": "Compiled plug-in built against the API/SDK package; a .dll on Windows and a .dylib on macOS.",
+      "summary_es": "Complemento compilado creado con el paquete API/SDK; un .dll en Windows y un .dylib en macOS.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ CLO API",
+      "behaviour": [
+        "Registered, not opened: it is added in the CLO API page of the user settings.",
+        "A plug-in has to be rebuilt against the SDK version that matches the application version."
+      ],
+      "sources": [
+        360013316493,
+        360017616633
+      ]
+    },
+    {
+      "key": "file.format.png",
+      "area": "file",
+      "name": "PNG image (.png)",
+      "name_es": "Imagen PNG (.png)",
+      "ref": "PNG (*.png)",
+      "kind": "format",
+      "summary": "Bitmap format used for snapshots of the 2D and 3D windows, for baked textures and for the images of a bill of materials export.",
+      "summary_es": "Formato de mapa de bits usado para capturas de las ventanas 2D y 3D, para texturas horneadas y para las imágenes de una exportación de lista de materiales.",
+      "where": "",
+      "behaviour": [
+        "Export (2D snapshot at 1:1, single and multi-view 3D snapshot); also accepted as a texture.",
+        "A graphic sent to eDesigner as a washing has to be a PNG.",
+        "Unified UV textures of an FBX export are written as PNG."
+      ],
+      "sources": [
+        115000521447,
+        115000525207,
+        115000526908,
+        115000556948,
+        115002000227,
+        360056634294
+      ]
+    },
+    {
+      "key": "file.format.pos",
+      "area": "file",
+      "name": "Pose file (.pos)",
+      "name_es": "Archivo de pose (.pos)",
+      "ref": "Pose (*.pos)",
+      "kind": "format",
+      "summary": "Stores an avatar pose so that it can be applied to an avatar in one step.",
+      "summary_es": "Guarda una pose de avatar para poder aplicarla a un avatar en un solo paso.",
+      "where": "Main Menu ▶ File ▶ Open / Save As ▶ Pose",
+      "behaviour": [
+        "Open and save.",
+        "For avatars made in other software, saving a pose works only if the avatar is a jointed one that came from a COLLADA file.",
+        "A set of ready-made poses is supplied in the Library window."
+      ],
+      "sources": [
+        115000470688,
+        115002687328
+      ]
+    },
+    {
+      "key": "file.format.prt",
+      "area": "file",
+      "name": "Print file (.prt)",
+      "name_es": "Archivo de estampado (.prt)",
+      "ref": "Print (*.prt)",
+      "kind": "format",
+      "summary": "Stores the property values (configuration, colour, maps) of a print that was added to a fabric with the print feature of the Object Browser.",
+      "summary_es": "Guarda los valores de propiedad (configuración, color, mapas) de un estampado añadido a un tejido con la función de estampado del Object Browser.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.psp",
+      "area": "file",
+      "name": "Physical property file (.psp)",
+      "name_es": "Archivo de propiedades físicas (.psp)",
+      "ref": "Physical Property (*.psp)",
+      "kind": "format",
+      "summary": "Stores the detailed physical property values of a fabric.",
+      "summary_es": "Guarda los valores detallados de las propiedades físicas de un tejido.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.ptp",
+      "area": "file",
+      "name": "Puckering style preset file (.ptp)",
+      "name_es": "Archivo de preajuste de fruncido (.ptp)",
+      "ref": "Puckering Style Preset (*.ptp)",
+      "kind": "format",
+      "summary": "Stores puckering style presets used to visualise topstitching or seams.",
+      "summary_es": "Guarda preajustes de estilo de fruncido usados para visualizar pespuntes o costuras.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.py",
+      "area": "file",
+      "name": "Python script file (.py)",
+      "name_es": "Archivo de script de Python (.py)",
+      "ref": "Python Script (*.py)",
+      "kind": "format",
+      "summary": "Text file with Python code that drives the application through its scripting API.",
+      "summary_es": "Archivo de texto con código Python que controla la aplicación a través de su API de scripting.",
+      "where": "Main Menu ▶ Edit ▶ Python Script",
+      "behaviour": [
+        "Open, save and run in the Python Editor.",
+        "The editor skips, without a message, any file that is not a .py file or is larger than 2 MB."
+      ],
+      "sources": [
+        115014409267,
+        63991705184153
+      ]
+    },
+    {
+      "key": "file.format.rcp",
+      "area": "file",
+      "name": "Render camera properties file (.rcp)",
+      "name_es": "Archivo de propiedades de cámara de render (.rcp)",
+      "ref": "Render Camera Properties (*.rcp)",
+      "kind": "format",
+      "summary": "Stores the camera properties used when rendering a scene.",
+      "summary_es": "Guarda las propiedades de cámara usadas al renderizar una escena.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.smp",
+      "area": "file",
+      "name": "Simulation property file (.smp)",
+      "name_es": "Archivo de propiedades de simulación (.smp)",
+      "ref": "Simulation Property (*.smp)",
+      "kind": "format",
+      "summary": "Stores simulation settings.",
+      "summary_es": "Guarda los ajustes de simulación.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.sst",
+      "area": "file",
+      "name": "Topstitch file (.sst)",
+      "name_es": "Archivo de pespunte (.sst)",
+      "ref": "Topstitch (*.sst)",
+      "kind": "format",
+      "summary": "Stores a topstitch definition: type, number of lines, thread thickness, stitches per inch, length and related values.",
+      "summary_es": "Guarda la definición de un pespunte: tipo, número de líneas, grosor del hilo, puntadas por pulgada, longitud y valores relacionados.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.texture-image",
+      "area": "file",
+      "name": "Texture image files",
+      "name_es": "Archivos de imagen de textura",
+      "ref": "Texture (*.jpg, *.png, etc.)",
+      "kind": "format",
+      "summary": "Bitmap images placed on garments as textures; a long list of image types is accepted.",
+      "summary_es": "Imágenes de mapa de bits colocadas en las prendas como texturas; se acepta una larga lista de tipos de imagen.",
+      "where": "",
+      "behaviour": [
+        "Import (as textures) and export (saved back out with the surface textures command).",
+        "Accepted types: jpg, jpeg, png, bmp, wbmp, psd, ico, tga, tif, tiff, gif, mng, jng, dds, hdr, koa, lbm, iff, pbm, pcd, pcx, pgm, ppm, ras, cut, xmb, xpm, sgi, g3, exr, j2k, jp2, pfm, pict and pct.",
+        "Typical choices are JPG, PNG, TIF and PSD.",
+        "The V-Ray renderer accepts a shorter list: hdr, exr, png, bmp, tga, sgi, jpg, pic and psd, and it does not accept 32-bit JPEG."
+      ],
+      "sources": [
+        115002000227,
+        115002686508
+      ]
+    },
+    {
+      "key": "file.format.trm",
+      "area": "file",
+      "name": "Trim file (.trm)",
+      "name_es": "Archivo de fornitura (.trm)",
+      "ref": "Trim (*.trm)",
+      "kind": "format",
+      "summary": "Stores all the data of a trim object.",
+      "summary_es": "Guarda todos los datos de un objeto de adorno.",
+      "where": "Main Menu ▶ File ▶ Open / Save As ▶ Trim",
+      "behaviour": [
+        "Open and save.",
+        "A trim file is produced from an OBJ that was loaded as a trim.",
+        "Trim files show a preview in the Library and can be glued to a garment."
+      ],
+      "sources": [
+        115000470688,
+        360000435568
+      ]
+    },
+    {
+      "key": "file.format.u3m",
+      "area": "file",
+      "name": "U3M material data (.u3m)",
+      "name_es": "Datos de material U3M (.u3m)",
+      "ref": "U3M",
+      "kind": "format",
+      "summary": "Material description that APEXFiz writes, with PBR texture maps, into one sub-folder per garment part.",
+      "summary_es": "Descripción de material que APEXFiz escribe, con mapas de textura PBR, en una subcarpeta por cada parte de la prenda.",
+      "where": "",
+      "behaviour": [
+        "Read by the APEXFiz import plug-in; no direct menu is described in these articles."
+      ],
+      "since": "2026.0",
+      "sources": [
+        56360391343257
+      ]
+    },
+    {
+      "key": "file.format.usd",
+      "area": "file",
+      "name": "USD file (.usd)",
+      "name_es": "Archivo USD (.usd)",
+      "ref": "USD",
+      "kind": "format",
+      "summary": "Universal Scene Description file: a graphics standard for exchanging meshes and materials of garments, avatars and accessories with other 3D software.",
+      "summary_es": "Archivo Universal Scene Description: un estándar gráfico para intercambiar mallas y materiales de prendas, avatares y accesorios con otros programas 3D.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) / Export ▶ USD",
+      "behaviour": [
+        "Import and export; also created, opened and updated as layers in the USD Layer window.",
+        "Exported materials are written to a texture folder next to the USD file.",
+        "USD is the data exchanged in an Omniverse live session."
+      ],
+      "since": "2024.0",
+      "sources": [
+        29738864727449,
+        44159164107673,
+        45594187423769
+      ]
+    },
+    {
+      "key": "file.format.usdz",
+      "area": "file",
+      "name": "USDZ package (.usdz)",
+      "name_es": "Paquete USDZ (.usdz)",
+      "ref": "USDZ",
+      "kind": "format",
+      "summary": "Read-only packaged form of a USD layer.",
+      "summary_es": "Forma empaquetada de solo lectura de una capa USD.",
+      "where": "",
+      "behaviour": [
+        "Export from a layer of the USD Layer window; an imported USDZ shows as a read-only layer.",
+        "A USDZ layer cannot become the authoring layer.",
+        "Once a USDZ has been imported it cannot be exported again."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.format.vlp",
+      "area": "file",
+      "name": "Light properties file (.vlp)",
+      "name_es": "Archivo de propiedades de luz (.vlp)",
+      "ref": "Light Properties (*.vlp)",
+      "kind": "format",
+      "summary": "Stores the light set-up used when rendering a scene.",
+      "summary_es": "Guarda la configuración de luces usada al renderizar una escena.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.vmp",
+      "area": "file",
+      "name": "Image/video properties file (.vmp)",
+      "name_es": "Archivo de propiedades de imagen/vídeo (.vmp)",
+      "ref": "Image/Video Properties (*.vmp)",
+      "kind": "format",
+      "summary": "Stores the settings for rendering an image or a video.",
+      "summary_es": "Guarda los ajustes para renderizar una imagen o un vídeo.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.vrm",
+      "area": "file",
+      "name": "VRM avatar file (.vrm)",
+      "name_es": "Archivo de avatar VRM (.vrm)",
+      "ref": "VRM",
+      "kind": "format",
+      "summary": "Widely used character format for virtual worlds, built on glTF 2.0; it brings stylised characters in as avatars without conversion steps.",
+      "summary_es": "Formato de personaje muy usado en mundos virtuales, basado en glTF 2.0; permite importar personajes estilizados como avatares sin pasos de conversión.",
+      "where": "Main Menu ▶ File ▶ Import / Export ▶ VRM",
+      "behaviour": [
+        "Import and export.",
+        "The properties offered by its import and export dialogs are the same as those of glTF 2.0.",
+        "Export is possible only for a humanoid skeleton whose joint root has a single top-level parent."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55474493240217
+      ]
+    },
+    {
+      "key": "file.format.vrp",
+      "area": "file",
+      "name": "Render properties file (.vrp)",
+      "name_es": "Archivo de propiedades de render (.vrp)",
+      "ref": "Render Properties (*.vrp)",
+      "kind": "format",
+      "summary": "Stores the overall render set-up: resolution, quality, environment and similar.",
+      "summary_es": "Guarda la configuración general de render: resolución, calidad, entorno y similares.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.xtex",
+      "area": "file",
+      "name": "Xtex material file (.xtex)",
+      "name_es": "Archivo de material Xtex (.xtex)",
+      "ref": "Xtex (*.xtex)",
+      "kind": "format",
+      "summary": "Material file that comes with separate texture images; the article does not describe its contents further.",
+      "summary_es": "Archivo de material que viene con imágenes de textura aparte; el artículo no describe más su contenido.",
+      "where": "",
+      "behaviour": [
+        "Import; the steps are in a document attached to the article, not in its text.",
+        "The file has to sit in the same folder as its textures, otherwise the import can fail."
+      ],
+      "sources": [
+        360001155128
+      ]
+    },
+    {
+      "key": "file.format.zacs",
+      "area": "file",
+      "name": "Avatar accessories file (.zacs)",
+      "name_es": "Archivo de accesorios de avatar (.zacs)",
+      "ref": "Avatar Accessories (*.zacs)",
+      "kind": "format",
+      "summary": "Stores accessories that fit an avatar, such as hair, shoes, glasses and jewellery.",
+      "summary_es": "Almacena accesorios que encajan en un avatar, como pelo, zapatos, gafas y joyas.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zblc",
+      "area": "file",
+      "name": "Legacy modular block file (.zblc)",
+      "name_es": "Archivo de bloque modular antiguo (.zblc)",
+      "ref": "Modular Block (OLD) (*.zblc)",
+      "kind": "format",
+      "summary": "Block component file of the earlier modular system.",
+      "summary_es": "Archivo de componente de bloque del sistema modular anterior.",
+      "where": "",
+      "behaviour": [
+        "Open and save from the Block Editor of the earlier Modular Mode.",
+        "The format list marks it as deprecated in favour of the current modular block file (.zmod).",
+        "The older Modular Mode articles still describe opening and saving block components in this format."
+      ],
+      "sources": [
+        115000470688,
+        115000525908,
+        115015915048
+      ]
+    },
+    {
+      "key": "file.format.zcmr",
+      "area": "file",
+      "name": "Custom view file (.zcmr)",
+      "name_es": "Archivo de vista personalizada (.zcmr)",
+      "ref": "Custom View (*.zcmr)",
+      "kind": "format",
+      "summary": "Stores camera views saved by the user so that shots can be framed the same way again.",
+      "summary_es": "Almacena las vistas de cámara guardadas por el usuario para poder encuadrar los planos de la misma forma otra vez.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zfab",
+      "area": "file",
+      "name": "Fabric file (.zfab)",
+      "name_es": "Archivo de tejido (.zfab)",
+      "ref": "Fabric (*.zfab)",
+      "kind": "format",
+      "summary": "Stores every property value of a fabric: maps, colour and physical properties.",
+      "summary_es": "Almacena todos los valores de propiedad de un tejido: mapas, color y propiedades físicas.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zip",
+      "area": "file",
+      "name": "ZIP bundle (.zip)",
+      "name_es": "Paquete ZIP (.zip)",
+      "ref": "Save with Texture Files (ZIP) / Embed Media (.zip)",
+      "kind": "format",
+      "summary": "Compressed archive that packs an exported 3D file with the texture images it uses.",
+      "summary_es": "Archivo comprimido que empaqueta un archivo 3D exportado con las imágenes de textura que utiliza.",
+      "where": "",
+      "behaviour": [
+        "Export only, as an option of the OBJ, FBX, glTF and animation export dialogs."
+      ],
+      "sources": [
+        115000494107,
+        115000526908,
+        115002727388,
+        360051525034
+      ]
+    },
+    {
+      "key": "file.format.zmdr",
+      "area": "file",
+      "name": "Legacy modular template file (.zmdr)",
+      "name_es": "Archivo de plantilla modular antigua (.zmdr)",
+      "ref": "Modular Template (OLD) (*.zmdr)",
+      "kind": "format",
+      "summary": "Template (module structure) file of the earlier modular system.",
+      "summary_es": "Archivo de plantilla (estructura de módulos) del sistema modular anterior.",
+      "where": "",
+      "behaviour": [
+        "Used by the earlier Modular Configurator, which shows or hides these files per group.",
+        "The format list marks it as deprecated.",
+        "In the earlier workflow, a modular file is saved next to the block files when the folder does not have one yet."
+      ],
+      "sources": [
+        115000470688,
+        115015715348,
+        115015915048
+      ]
+    },
+    {
+      "key": "file.format.zmod",
+      "area": "file",
+      "name": "Modular block file (.zmod)",
+      "name_es": "Archivo de bloque modular (.zmod)",
+      "ref": "Modular Block (*.zmod)",
+      "kind": "format",
+      "summary": "Current modular block design file, used to build reusable garment modules.",
+      "summary_es": "Archivo actual de diseño de bloques modulares, que se usa para crear módulos de prenda reutilizables.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zpac",
+      "area": "file",
+      "name": "Garment file (.zpac)",
+      "name_es": "Archivo de prenda (.zpac)",
+      "ref": "Garment (*.zpac)",
+      "kind": "format",
+      "summary": "Stores a garment: the 3D garment in its simulated state, the 2D patterns, seam lines, fabrics and other materials.",
+      "summary_es": "Almacena una prenda: la prenda 3D en su estado simulado, los patrones 2D, las líneas de costura, los tejidos y otros materiales.",
+      "where": "Main Menu ▶ File ▶ Open/Add ▶ Garment; File ▶ Save/Save As ▶ Garment",
+      "behaviour": [
+        "Open, add and save, including a save of the selected patterns and trims only.",
+        "A project file (.zprj) embeds a garment file."
+      ],
+      "sources": [
+        115000470688,
+        115002573887
+      ]
+    },
+    {
+      "key": "file.format.zpl",
+      "area": "file",
+      "name": "Legacy zipper puller file (.zpl)",
+      "name_es": "Archivo de tirador de cremallera antiguo (.zpl)",
+      "ref": "Zipper Puller (OLD) (*.zpl)",
+      "kind": "format",
+      "summary": "Model data of a zipper puller in the earlier format.",
+      "summary_es": "Datos del modelo de un tirador de cremallera en el formato anterior.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own.",
+        "The format list marks it as deprecated."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zprj",
+      "area": "file",
+      "name": "Project file (.zprj)",
+      "name_es": "Archivo de proyecto (.zprj)",
+      "ref": "Project (*.zprj)",
+      "kind": "format",
+      "summary": "Compressed container for a whole working session: the avatar file, the garment file and, when present, animation data, together with the 3D environment (background, lighting, wind, camera, simulation).",
+      "summary_es": "Contenedor comprimido de toda una sesión de trabajo: el archivo del avatar, el archivo de la prenda y, cuando los hay, los datos de animación, junto con el entorno 3D (fondo, iluminación, viento, cámara, simulación).",
+      "where": "Main Menu ▶ File ▶ Open/Add ▶ Project; File ▶ Save/Save As ▶ Project",
+      "behaviour": [
+        "Open, add and save, optionally together with texture, DXF and PDF side files.",
+        "Recorded 3D states are stored inside the project, so every extra state makes the file larger and slower to open and save.",
+        "Projects above 2 GB are written with a newer compression method; the same method can be forced for smaller projects with the Compressed setting.",
+        "Auto-saved recovery files use this format."
+      ],
+      "sources": [
+        115000470688,
+        115002576567,
+        115002686988,
+        900006333803
+      ]
+    },
+    {
+      "key": "file.format.zpu",
+      "area": "file",
+      "name": "Zipper puller mapping file (.zpu)",
+      "name_es": "Archivo de mapeado de tirador de cremallera (.zpu)",
+      "ref": "Zipper Puller (*.zpu)",
+      "kind": "format",
+      "summary": "Texture mapping file of a zipper puller.",
+      "summary_es": "Archivo de mapeado de textura de un tirador de cremallera.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zsd",
+      "area": "file",
+      "name": "Zipper slider model file (.zsd)",
+      "name_es": "Archivo de modelo de cursor de cremallera (.zsd)",
+      "ref": "Zipper Slider (*.zsd)",
+      "kind": "format",
+      "summary": "Model data of a zipper slider.",
+      "summary_es": "Datos del modelo de un cursor de cremallera.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zse",
+      "area": "file",
+      "name": "Scene and props file (.zse)",
+      "name_es": "Archivo de escena y atrezo (.zse)",
+      "ref": "Scene & Props (*.zse)",
+      "kind": "format",
+      "summary": "Stores stages and props for the 3D scene together with their render properties, so the same set can be reused with different garments.",
+      "summary_es": "Almacena escenarios y elementos de atrezo para la escena 3D junto con sus propiedades de renderizado, para poder reutilizar el mismo conjunto con prendas diferentes.",
+      "where": "Main Menu ▶ File ▶ Scene and Props; Main Menu ▶ Save as ▶ Scene and Props",
+      "behaviour": [
+        "Open, add and save.",
+        "It is produced from 3D files (OBJ) that were imported as scene and props."
+      ],
+      "sources": [
+        115000470688,
+        18815004542873
+      ]
+    },
+    {
+      "key": "file.format.zsl",
+      "area": "file",
+      "name": "Zipper slider mapping file (.zsl)",
+      "name_es": "Archivo de mapeado de cursor de cremallera (.zsl)",
+      "ref": "Zipper Slider (*.zsl)",
+      "kind": "format",
+      "summary": "Texture mapping file of a zipper slider.",
+      "summary_es": "Archivo de mapeado de textura de un cursor de cremallera.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zsp",
+      "area": "file",
+      "name": "Zipper stopper file (.zsp)",
+      "name_es": "Archivo de tope de cremallera (.zsp)",
+      "ref": "Zipper Stopper (*.zsp)",
+      "kind": "format",
+      "summary": "Geometry of a zipper stopper.",
+      "summary_es": "Geometría de un tope de cremallera.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zss",
+      "area": "file",
+      "name": "Zipper slider and puller file (.zss)",
+      "name_es": "Archivo de cursor y tirador de cremallera (.zss)",
+      "ref": "Zipper Slider & Puller (*.zss)",
+      "kind": "format",
+      "summary": "Combined mapping file for a zipper slider and its puller.",
+      "summary_es": "Archivo de mapeado combinado de un cursor de cremallera y su tirador.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.format.zvrp",
+      "area": "file",
+      "name": "Combined render properties file (.zvrp)",
+      "name_es": "Archivo combinado de propiedades de render (.zvrp)",
+      "ref": "Render Properties (all combined) (*.zvrp)",
+      "kind": "format",
+      "summary": "All-in-one render properties file that joins light, camera, image/video and view settings.",
+      "summary_es": "Archivo de propiedades de renderizado todo en uno que reúne los ajustes de luz, cámara, imagen/vídeo y vista.",
+      "where": "",
+      "behaviour": [
+        "The format list only describes the contents; it names no menu for reading or writing this file on its own."
+      ],
+      "sources": [
+        115000470688
+      ]
+    },
+    {
+      "key": "file.garment-file",
+      "area": "file",
+      "name": "Garment file (.zpac)",
+      "name_es": "Archivo de prenda (.zpac)",
+      "ref": "Garment File",
+      "kind": "format",
+      "summary": "File that stores one garment so it can be reopened and edited later: its 3D shape, its 2D patterns and the design data attached to them.",
+      "summary_es": "Archivo que almacena una prenda para poder volver a abrirla y editarla más adelante: su forma 3D, sus patrones 2D y los datos de diseño asociados a ellos.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Garment; File ▶ Save As ▶ Garment",
+      "behaviour": [
+        "Extension: .zpac.",
+        "Contains the 3D garment, the 2D patterns, the colorways, the print layout and comments.",
+        "The article lists no environment or animation data among its contents; those are described for the project file."
+      ],
+      "sources": [
+        115012226367
+      ]
+    },
+    {
+      "key": "file.garment-info.add-category",
+      "area": "file",
+      "name": "Add information category",
+      "name_es": "Añadir categoría de información",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Adds a row to the garment information and lets the user pick its category.",
+      "summary_es": "Añade una fila a la información de la prenda y permite al usuario elegir su categoría.",
+      "where": "Garment Information window (edit mode) ▶ Add icon",
+      "params": [
+        {
+          "name": "Category",
+          "type": "enum",
+          "range": "StyleNumber | Name | Description | Fabric | Colorway | Size | Category | Memo | SizeMemo | Price | SizeChart"
+        }
+      ],
+      "behaviour": [
+        "Eleven categories are available.",
+        "OK stores the new row and its text."
+      ],
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-info.delete-category",
+      "area": "file",
+      "name": "Delete information category",
+      "name_es": "Eliminar categoría de información",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a category from the garment information.",
+      "summary_es": "Elimina una categoría de la información de la prenda.",
+      "where": "Garment Information window (edit mode) ▶ Delete icon next to the category",
+      "behaviour": [
+        "OK confirms; the category no longer shows in the window."
+      ],
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-info.display-on-load",
+      "area": "file",
+      "name": "Show garment information on load",
+      "name_es": "Mostrar información al cargar la prenda",
+      "ref": "Display When Garment File Loads",
+      "kind": "setting",
+      "summary": "Makes the Garment Information window open each time the file is opened.",
+      "summary_es": "Hace que la ventana Garment Information se abra cada vez que se abre el archivo.",
+      "where": "Garment Information window",
+      "params": [
+        {
+          "name": "Display When Garment File Loads",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-info.edit",
+      "area": "file",
+      "name": "Edit garment information",
+      "name_es": "Editar información de la prenda",
+      "ref": "Edit",
+      "kind": "action",
+      "summary": "Switches the Garment Information window to edit mode, where a value can be typed next to each category.",
+      "summary_es": "Cambia la ventana Garment Information al modo de edición, en el que se puede escribir un valor junto a cada categoría.",
+      "where": "Garment Information window ▶ Edit icon (top-right)",
+      "behaviour": [
+        "OK stores what was typed."
+      ],
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-info.open",
+      "area": "file",
+      "name": "Open garment information file",
+      "name_es": "Abrir archivo de información de prenda",
+      "ref": "Open",
+      "kind": "action",
+      "summary": "Loads garment information (categories, their order and their contents) from a file.",
+      "summary_es": "Carga la información de la prenda (categorías, su orden y su contenido) desde un archivo.",
+      "where": "Garment Information window (edit mode) ▶ Open button (top-right)",
+      "behaviour": [
+        "A default garment information file can be designated in the Default File setting."
+      ],
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-info.reorder-category",
+      "area": "file",
+      "name": "Reorder information categories",
+      "name_es": "Reordenar categorías de información",
+      "ref": "Reorder Category",
+      "kind": "action",
+      "summary": "Moves a category to another position by dragging it.",
+      "summary_es": "Mueve una categoría a otra posición arrastrándola.",
+      "where": "Garment Information window (edit mode)",
+      "behaviour": [
+        "The category lands where the mouse button is released; OK stores the new order.",
+        "Available in edit mode.",
+        "The category lands where the mouse button is released."
+      ],
+      "sources": [
+        360000435228,
+        360001065788
+      ]
+    },
+    {
+      "key": "file.garment-info.save",
+      "area": "file",
+      "name": "Save garment information file",
+      "name_es": "Guardar archivo de información de prenda",
+      "ref": "Save",
+      "kind": "action",
+      "summary": "Stores the garment information (categories, their order and their contents) in a file for reuse.",
+      "summary_es": "Guarda la información de la prenda (categorías, su orden y su contenido) en un archivo para reutilizarla.",
+      "where": "Garment Information window (edit mode) ▶ Save button (top-right)",
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-info.window",
+      "area": "file",
+      "name": "Garment information window",
+      "name_es": "Ventana de información de la prenda",
+      "ref": "Information ▶ Garment",
+      "kind": "panel",
+      "summary": "Window for writing down and reviewing key facts about the garment, organised as a list of categories.",
+      "summary_es": "Ventana para anotar y consultar datos clave de la prenda, organizados como una lista de categorías.",
+      "where": "Main Menu ▶ File ▶ Information ▶ Garment",
+      "behaviour": [
+        "Default categories listed by the manual: StyleNumber, Name, Description, Fabric, Colorway and Size (its text says four categories but names these six).",
+        "The window is read-only until edit mode is switched on."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        360000435228
+      ]
+    },
+    {
+      "key": "file.garment-information",
+      "area": "file",
+      "name": "Garment information sheet",
+      "name_es": "Ficha de información de la prenda",
+      "ref": "Garment Information",
+      "kind": "panel",
+      "summary": "A window for recording and consulting descriptive data about the garment, organised as a list of categories.",
+      "summary_es": "Ventana para registrar y consultar datos descriptivos de la prenda, organizados como una lista de categorías.",
+      "where": "Main Menu ▶ File ▶ Information ▶ Garment",
+      "params": [
+        {
+          "name": "Style No",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Description",
+          "type": "text"
+        },
+        {
+          "name": "Fabric",
+          "type": "text"
+        },
+        {
+          "name": "Colorway",
+          "type": "text"
+        },
+        {
+          "name": "Size",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Style No, Name, Description, Fabric, Colorway and Size are present by default.",
+        "OK stores what was typed.",
+        "An Edit button at the top right switches to an edit mode for adding, reordering and deleting categories; Exit leaves that mode."
+      ],
+      "sources": [
+        360001065788
+      ]
+    },
+    {
+      "key": "file.garment-information.add-category",
+      "area": "file",
+      "name": "Add garment information category",
+      "name_es": "Añadir categoría de información de la prenda",
+      "ref": "Add (category)",
+      "kind": "action",
+      "summary": "Adds a category row to the garment information and lets its type be chosen.",
+      "summary_es": "Añade una fila de categoría a la información de la prenda y permite elegir su tipo.",
+      "where": "Main Menu ▶ File ▶ Information ▶ Garment ▶ Edit ▶ Add",
+      "behaviour": [
+        "Available in edit mode, entered with the Edit button at the top right.",
+        "The type of the new category is picked from a drop-down list.",
+        "Exit ends editing."
+      ],
+      "sources": [
+        360001065788
+      ]
+    },
+    {
+      "key": "file.garment-information.delete-category",
+      "area": "file",
+      "name": "Delete garment information category",
+      "name_es": "Eliminar categoría de información de la prenda",
+      "ref": "Delete (category)",
+      "kind": "action",
+      "summary": "Removes a category from the garment information.",
+      "summary_es": "Elimina una categoría de la información de la prenda.",
+      "where": "Main Menu ▶ File ▶ Information ▶ Garment ▶ Edit ▶ Delete button next to the category",
+      "behaviour": [
+        "Available in edit mode."
+      ],
+      "sources": [
+        360001065788
+      ]
+    },
+    {
+      "key": "file.garment-information.display-on-load",
+      "area": "file",
+      "name": "Show garment information on open",
+      "name_es": "Mostrar información de la prenda al abrir",
+      "ref": "Display When Garment File Loads",
+      "kind": "property",
+      "summary": "When on, the garment information window appears each time the garment file is opened.",
+      "summary_es": "Cuando está activado, la ventana de información de la prenda aparece cada vez que se abre el archivo de la prenda.",
+      "where": "Main Menu ▶ File ▶ Information ▶ Garment ▶ Display When Garment File Loads",
+      "params": [
+        {
+          "name": "Display When Garment File Loads",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        360001065788
+      ]
+    },
+    {
+      "key": "file.garment-information.save-template",
+      "area": "file",
+      "name": "Save or load garment information",
+      "name_es": "Guardar o cargar información de la prenda",
+      "ref": "Save / Open (Garment Information)",
+      "kind": "action",
+      "summary": "Stores the category list, its order and its contents, and loads stored information back.",
+      "summary_es": "Guarda la lista de categorías, su orden y su contenido, y vuelve a cargar la información guardada.",
+      "where": "Main Menu ▶ File ▶ Information ▶ Garment ▶ Save / Open buttons at the top right",
+      "behaviour": [
+        "Save keeps three things: which categories exist, their order and what they contain.",
+        "Open loads information saved earlier.",
+        "The manual's steps start by pressing the Edit button."
+      ],
+      "sources": [
+        360001065788
+      ]
+    },
+    {
+      "key": "file.garment.open",
+      "area": "file",
+      "name": "Open or add garment",
+      "name_es": "Abrir o añadir prenda",
+      "ref": "Open/Add ▶ Garment",
+      "kind": "action",
+      "summary": "Loads a garment file (.zpac), replacing the current garment or adding to it, with a choice of which items come in.",
+      "summary_es": "Carga un archivo de prenda (.zpac), sustituyendo la prenda actual o añadiéndose a ella, con la opción de elegir qué elementos se cargan.",
+      "where": "Main Menu ▶ File ▶ Open/Add ▶ Garment",
+      "params": [
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "range": "Open | Add"
+        },
+        {
+          "name": "Position X / Y / Z",
+          "type": "length",
+          "note": "Offered when adding: where the added objects are placed on each axis."
+        },
+        {
+          "name": "Object",
+          "type": "choice-list",
+          "note": "Which items of the file to load; items the file does not hold are greyed out."
+        },
+        {
+          "name": "Display Settings",
+          "type": "bool",
+          "note": "Loads the 3D and 2D display settings stored in the file."
+        }
+      ],
+      "behaviour": [
+        "A garment can also be opened by dragging the file from the OS file manager onto the 3D window, or with Add to Workspace in the right-click menu of the file in the Library.",
+        "With Display Settings off, the display settings go back to their defaults.",
+        "For files written in 2025.0 or earlier, Display Settings is disabled until the file is saved again in a newer version."
+      ],
+      "sources": [
+        115002573887
+      ]
+    },
+    {
+      "key": "file.garment.save",
+      "area": "file",
+      "name": "Save garment",
+      "name_es": "Guardar prenda",
+      "ref": "Save/Save As ▶ Garment",
+      "kind": "action",
+      "summary": "Writes everything that belongs to the garment into a garment file (.zpac).",
+      "summary_es": "Guarda todo lo que pertenece a la prenda en un archivo de prenda (.zpac).",
+      "where": "Main Menu ▶ Save/Save As ▶ Garment",
+      "sources": [
+        115002573887
+      ]
+    },
+    {
+      "key": "file.garment.save-selected",
+      "area": "file",
+      "name": "Save selected garment parts",
+      "name_es": "Guardar partes seleccionadas de la prenda",
+      "ref": "Save/Save As ▶ Garment (Selected)",
+      "kind": "action",
+      "summary": "Writes only the selected patterns, or the selected patterns and trims, into a garment file.",
+      "summary_es": "Guarda solo los patrones seleccionados, o los patrones y avíos seleccionados, en un archivo de prenda.",
+      "where": "Main Menu ▶ Save/Save As ▶ Garment (Selected)",
+      "behaviour": [
+        "The selection is made beforehand in the 3D or the 2D window."
+      ],
+      "sources": [
+        115002573887
+      ]
+    },
+    {
+      "key": "file.hand-pose.open",
+      "area": "file",
+      "name": "Open hand pose",
+      "name_es": "Abrir pose de mano",
+      "ref": "Open ▶ Hand Pose",
+      "kind": "action",
+      "summary": "Applies a hand pose file (.hpos), changing only the hands of the avatar.",
+      "summary_es": "Aplica un archivo de pose de manos (.hpos), cambiando solo las manos del avatar.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Hand Pose",
+      "behaviour": [
+        "Uses the same Open Pose window and options as a full pose."
+      ],
+      "since": "7.1",
+      "sources": [
+        115002687328
+      ]
+    },
+    {
+      "key": "file.hand-pose.save",
+      "area": "file",
+      "name": "Save hand pose",
+      "name_es": "Guardar pose de mano",
+      "ref": "Save As ▶ Hand Pose",
+      "kind": "action",
+      "summary": "Writes only the pose of the hands into a hand pose file (.hpos).",
+      "summary_es": "Guarda solo la pose de las manos en un archivo de pose de manos (.hpos).",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Hand Pose",
+      "since": "7.1",
+      "sources": [
+        115002687328
+      ]
+    },
+    {
+      "key": "file.io-preset.add",
+      "area": "file",
+      "name": "Save import/export options as preset",
+      "name_es": "Guardar opciones de importación/exportación como preajuste",
+      "ref": "Preset ▶ Add",
+      "kind": "action",
+      "summary": "Stores the options currently set in a 3D import or export dialog as a reusable preset file.",
+      "summary_es": "Guarda las opciones configuradas actualmente en un diálogo de importación o exportación 3D como un archivo de preajuste reutilizable.",
+      "where": "3D import or export dialog ▶ Preset ▶ Add",
+      "params": [
+        {
+          "name": "Preset File Path",
+          "type": "file"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "A Create Configuration window asks for the path and name; Save adds the preset.",
+        "Only 3D formats take presets: OBJ, FBX, glTF 2.0 (GLTF, GLB), Alembic, USD, Maya Cache (MC, MCX), Point Cache 2, MDD Cache (Standard, Maya/3ds Max) and OBJ Sequence.",
+        "Every 3D file type needs its own JSON file; one preset cannot serve two file types.",
+        "Preset files can be distributed to enforce shared standards inside an organisation."
+      ],
+      "since": "2025.1",
+      "sources": [
+        48665693640985
+      ]
+    },
+    {
+      "key": "file.io-preset.apply",
+      "area": "file",
+      "name": "Apply import/export preset",
+      "name_es": "Aplicar preajuste de importación/exportación",
+      "ref": "Preset (open *.json)",
+      "kind": "action",
+      "summary": "Opens a saved preset file so that its options are filled into the import or export dialog at once.",
+      "summary_es": "Abre un archivo de preajuste guardado para que sus opciones se rellenen de una vez en el diálogo de importación o exportación.",
+      "where": "3D import or export dialog ▶ Preset",
+      "since": "2025.1",
+      "sources": [
+        48665693640985,
+        51957633470233
+      ]
+    },
+    {
+      "key": "file.io-preset.delete",
+      "area": "file",
+      "name": "Delete import/export preset",
+      "name_es": "Eliminar preajuste de importación/exportación",
+      "ref": "Preset ▶ Delete",
+      "kind": "action",
+      "summary": "Removes the selected preset from the import or export dialog.",
+      "summary_es": "Elimina el preajuste seleccionado del diálogo de importación o exportación.",
+      "where": "3D import or export dialog ▶ Preset ▶ Delete",
+      "since": "2025.1",
+      "sources": [
+        48665693640985
+      ]
+    },
+    {
+      "key": "file.metahuman-body-types",
+      "area": "file",
+      "name": "MetaHuman body presets",
+      "name_es": "Cuerpos MetaHuman predefinidos",
+      "ref": "Open MetaHuman Body Types",
+      "kind": "asset",
+      "summary": "Library avatars that reproduce the MetaHuman body types, so an outfit can be built on the chosen body and then taken to Unreal Engine as USD.",
+      "summary_es": "Avatares de la biblioteca que reproducen los tipos de cuerpo de MetaHuman, para poder crear un conjunto sobre el cuerpo elegido y llevarlo después a Unreal Engine como USD.",
+      "where": "Library ▶ Avatar folder ▶ MetaHuman",
+      "behaviour": [
+        "Double-clicking a body type downloads it.",
+        "A pose called 'Default_Pose' in the Pose folder has to be applied before exporting, because Unreal Engine's USD import pipeline needs the arms bent.",
+        "A pose called 'Apose' is supplied to make dressing the body easier, mainly around the arms.",
+        "In versions below 2024.0.173 neither pose can be applied to a MetaHuman body; the message 'No matching avatar' appears instead."
+      ],
+      "sources": [
+        32152615561369
+      ]
+    },
+    {
+      "key": "file.motion.open",
+      "area": "file",
+      "name": "Open joint motion",
+      "name_es": "Abrir movimiento de articulaciones",
+      "ref": "Open ▶ Joint Motion",
+      "kind": "action",
+      "summary": "Loads a motion file (.mtn) onto the avatar.",
+      "summary_es": "Carga un archivo de movimiento (.mtn) en el avatar.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Joint Motion",
+      "params": [
+        {
+          "name": "Move Avatar & Garment to Start Position",
+          "type": "bool",
+          "note": "Moves avatar and garment to where the first frame places them. Added in version 2.5.0."
+        },
+        {
+          "name": "Transition Animation",
+          "type": "bool",
+          "note": "Builds a staged animation from a T-pose to the first pose of the motion."
+        }
+      ],
+      "behaviour": [
+        "The options appear in a Load Motion Type window after the file is chosen.",
+        "A transition animation is generated when the avatar's current pose differs from the pose of the motion's first frame."
+      ],
+      "sources": [
+        115002577467
+      ]
+    },
+    {
+      "key": "file.motion.save",
+      "area": "file",
+      "name": "Save joint motion",
+      "name_es": "Guardar movimiento de articulaciones",
+      "ref": "Save As ▶ Joint Motion",
+      "kind": "action",
+      "summary": "Extracts the avatar's movement into a native motion file (.mtn).",
+      "summary_es": "Extrae el movimiento del avatar en un archivo de movimiento nativo (.mtn).",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Joint Motion",
+      "behaviour": [
+        "Possible only for an avatar imported as COLLADA with motion data, and the COLLADA file must be in OpenCOLLADA form."
+      ],
+      "sources": [
+        115002577467
+      ]
+    },
+    {
+      "key": "file.new",
+      "area": "file",
+      "name": "New file",
+      "name_es": "Nuevo archivo",
+      "ref": "New",
+      "kind": "action",
+      "summary": "Clears the garment from the workspace and starts a new, empty one.",
+      "summary_es": "Elimina la prenda del espacio de trabajo y empieza una nueva, vacía.",
+      "where": "Main Menu ▶ File ▶ New",
+      "behaviour": [
+        "The command is enabled only while a file is open.",
+        "Before clearing, a dialog asks whether to save the current file.",
+        "Depending on the answer the current work is saved or discarded, and then the new file opens."
+      ],
+      "sources": [
+        115012380368
+      ]
+    },
+    {
+      "key": "file.open-garment",
+      "area": "file",
+      "name": "Open garment",
+      "name_es": "Abrir prenda",
+      "ref": "Open ▶ Garment",
+      "kind": "action",
+      "summary": "Loads a garment file chosen in a file dialog.",
+      "summary_es": "Carga un archivo de prenda elegido en un cuadro de diálogo.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Garment",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "A .zpac garment file."
+        }
+      ],
+      "sources": [
+        115012226367
+      ]
+    },
+    {
+      "key": "file.open-project",
+      "area": "file",
+      "name": "Open project",
+      "name_es": "Abrir proyecto",
+      "ref": "Open ▶ Project",
+      "kind": "action",
+      "summary": "Loads a project file chosen in a file dialog.",
+      "summary_es": "Carga un archivo de proyecto elegido en un cuadro de diálogo.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Project",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Project file picked in the Open File window."
+        }
+      ],
+      "sources": [
+        115012380388
+      ]
+    },
+    {
+      "key": "file.pattern.add",
+      "area": "file",
+      "name": "Add pattern file",
+      "name_es": "Añadir archivo de patrones",
+      "ref": "Add ▶ Pattern",
+      "kind": "action",
+      "summary": "Adds the patterns of a native pattern file (.pacx) to the ones already open.",
+      "summary_es": "Añade los patrones de un archivo de patrones nativo (.pacx) a los que ya están abiertos.",
+      "where": "Main Menu ▶ File ▶ Add ▶ Pattern",
+      "sources": [
+        115002683928
+      ]
+    },
+    {
+      "key": "file.pattern.open",
+      "area": "file",
+      "name": "Open pattern file",
+      "name_es": "Abrir archivo de patrones",
+      "ref": "Open ▶ Pattern",
+      "kind": "action",
+      "summary": "Opens a native pattern file (.pacx) through a file dialog.",
+      "summary_es": "Abre un archivo de patrones nativo (.pacx) mediante un cuadro de diálogo.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Pattern",
+      "sources": [
+        115002683928
+      ]
+    },
+    {
+      "key": "file.pattern.save",
+      "area": "file",
+      "name": "Save pattern file",
+      "name_es": "Guardar archivo de patrones",
+      "ref": "Save As ▶ Pattern",
+      "kind": "action",
+      "summary": "Saves the 2D patterns as a native pattern file (.pacx).",
+      "summary_es": "Guarda los patrones 2D como un archivo de patrones nativo (.pacx).",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Pattern",
+      "behaviour": [
+        "The result can only be reopened and edited in the same application."
+      ],
+      "sources": [
+        115002683928
+      ]
+    },
+    {
+      "key": "file.plotter.add-network",
+      "area": "file",
+      "name": "Add a network plotter",
+      "name_es": "Añadir un plóter de red",
+      "ref": "Add Plotter Network",
+      "kind": "concept",
+      "summary": "Operating-system steps for using a plotter that another computer on the same network shares.",
+      "summary_es": "Pasos en el sistema operativo para usar un plotter que comparte otro ordenador de la misma red.",
+      "where": "Windows: File Explorer ▶ Network ▶ (computer with the plotter) ▶ (plotter) ▶ install the driver",
+      "behaviour": [
+        "Opening the shared plotter starts the driver installation; afterwards it appears in the list of printers and scanners.",
+        "Patterns can then be printed to it like on a local plotter."
+      ],
+      "since": "6.0",
+      "sources": [
+        1500000876042
+      ]
+    },
+    {
+      "key": "file.plotter.plot",
+      "area": "file",
+      "name": "Plot patterns",
+      "name_es": "Trazar patrones en plóter",
+      "ref": "File ▶ Plotter",
+      "kind": "action",
+      "summary": "Lays the 2D patterns out on the plotter paper and sends them to a plotter, or keeps the layout as a plotter file.",
+      "summary_es": "Coloca los patrones 2D sobre el papel del plotter y los envía a un plotter, o guarda la disposición como archivo de plotter.",
+      "where": "Main Menu ▶ File ▶ Plotter",
+      "params": [
+        {
+          "name": "Cut on Outline",
+          "type": "choice-list",
+          "note": "Cut along the pattern outlines or along the seam allowances; notches on the patterns are cut too."
+        },
+        {
+          "name": "Line Options",
+          "type": "choice-list",
+          "note": "Lines and line styles plotted with the patterns."
+        },
+        {
+          "name": "Add'l Information",
+          "type": "choice-list",
+          "note": "Information plotted with the patterns."
+        },
+        {
+          "name": "Auto-Arrange Label",
+          "type": "bool",
+          "note": "Keeps annotations and pattern information labels fully inside each pattern."
+        },
+        {
+          "name": "Plotter (Other settings)",
+          "type": "choice-list",
+          "note": "The local or network plotter that receives the job."
+        }
+      ],
+      "behaviour": [
+        "The Plot button sends the patterns to the plotter; the Save button writes them as a .plt file instead.",
+        "Starting the command switches to Print Layout Mode so the patterns are arranged to the paper size.",
+        "A preview shows the final plot.",
+        "Since version 2026.1, Add'l Information no longer offers Shrink to Fit or Actual Size.",
+        "Text and formatting of labels are adjusted with the Edit Annotation tool."
+      ],
+      "sources": [
+        360001557927
+      ]
+    },
+    {
+      "key": "file.plotter.recommended-spec",
+      "area": "file",
+      "name": "Recommended plotter",
+      "name_es": "Plóter recomendado",
+      "ref": "Recommended Plotter Specifications",
+      "kind": "concept",
+      "summary": "The hardware the reference product recommends for plotting patterns.",
+      "summary_es": "El hardware que el producto de referencia recomienda para trazar patrones.",
+      "where": "",
+      "behaviour": [
+        "Model: Graphtec CE-6000AP.",
+        "Operating system: Windows only.",
+        "Port: RS-232C.",
+        "Command language: HP-GL.",
+        "Users without a plotter are pointed to a video tutorial about printing on a standard-size printer."
+      ],
+      "platform": "windows-only",
+      "sources": [
+        360001557927
+      ]
+    },
+    {
+      "key": "file.plotter.share-usb",
+      "area": "file",
+      "name": "Share a USB plotter",
+      "name_es": "Compartir un plóter USB",
+      "ref": "Plotter Share Settings",
+      "kind": "concept",
+      "summary": "Operating-system preparation for printing patterns on a USB plotter: install the maker's driver and share the device.",
+      "summary_es": "Preparación del sistema operativo para imprimir patrones en un plotter USB: instalar el controlador del fabricante y compartir el dispositivo.",
+      "where": "Windows: Start ▶ Settings ▶ Devices ▶ Printers & Scanners ▶ (plotter) ▶ Manage ▶ Printer Properties ▶ Sharing ▶ Share this printer",
+      "behaviour": [
+        "The driver has to be the one for the exact plotter model, taken from the manufacturer's site.",
+        "Once shared, patterns can be sent to the plotter from the application.",
+        "Everything here happens in the operating system, not in the application."
+      ],
+      "since": "6.0",
+      "sources": [
+        1500000876042
+      ]
+    },
+    {
+      "key": "file.pose.add-animation-keyframe",
+      "area": "file",
+      "name": "Keep loaded pose as animation key",
+      "name_es": "Conservar la pose cargada como fotograma clave",
+      "ref": "Add Animation Keyframe",
+      "kind": "property",
+      "summary": "Option of the Open Pose window that stores the loaded pose as a key of the avatar motion at the current frame.",
+      "summary_es": "Opción de la ventana Open Pose que guarda la pose cargada como clave del movimiento del avatar en el fotograma actual.",
+      "where": "Open Pose window ▶ Option",
+      "params": [
+        {
+          "name": "Add Animation Keyframe",
+          "type": "bool",
+          "default": "Off"
+        }
+      ],
+      "behaviour": [
+        "An existing key on the current frame is the only thing overwritten.",
+        "If the avatar has no motion yet, a new motion is created.",
+        "Loading a partial pose (a hand pose, for instance) creates keys just for the joints that pose covers.",
+        "With a garment on, the key holds the pose as aligned to the ground after the transition.",
+        "A single Undo reverts the whole operation."
+      ],
+      "sources": [
+        115002687328
+      ]
+    },
+    {
+      "key": "file.pose.loading-interpolation",
+      "area": "file",
+      "name": "Pose loading interpolation",
+      "name_es": "Interpolación al cargar una pose",
+      "ref": "Pose Loading Interpolation",
+      "kind": "concept",
+      "summary": "When a pose is loaded on a dressed avatar, the avatar travels gradually from the old pose to the new one while the garment is simulated.",
+      "summary_es": "Cuando se carga una pose en un avatar vestido, el avatar pasa gradualmente de la pose antigua a la nueva mientras se simula la prenda.",
+      "where": "",
+      "behaviour": [
+        "The transition uses the 30 frames that precede the current frame.",
+        "Once the transition is over, both the current frame and the playback range are restored to their previous values.",
+        "Earlier versions always played frames 0 to 45, regardless of the current frame.",
+        "Flip Pose, and loading a pose with no garment, behave as they did before.",
+        "If Align Bottom to Ground is enabled, the transition targets the grounded pose from its very first frame; this avoids a jump of the avatar when the transition ends and leaves the other frames of a garment recorded earlier untouched."
+      ],
+      "sources": [
+        115002687328
+      ]
+    },
+    {
+      "key": "file.pose.open",
+      "area": "file",
+      "name": "Open pose",
+      "name_es": "Abrir pose",
+      "ref": "Open ▶ Pose",
+      "kind": "action",
+      "summary": "Applies a saved pose, or pose and position data, to the avatar.",
+      "summary_es": "Aplica al avatar una pose guardada, o una pose junto con los datos de posición.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Pose",
+      "params": [
+        {
+          "name": "Apply",
+          "type": "enum",
+          "range": "Pose Only | Pose & Joint Translation",
+          "note": "Pose Only applies joint rotations and keeps the avatar's size; Pose & Joint Translation also applies the avatar's size and joint positions."
+        },
+        {
+          "name": "Partial Pose",
+          "type": "choice-list",
+          "note": "Apply the whole pose file, or the hand pose only. Introduced in version 7.1."
+        },
+        {
+          "name": "Add Animation Keyframe",
+          "type": "bool",
+          "default": "Off"
+        },
+        {
+          "name": "Maintain Current Shoe Pose",
+          "type": "bool",
+          "default": "On",
+          "note": "Keeps the shoe pose the avatar already has."
+        },
+        {
+          "name": "Align Bottom to Ground",
+          "type": "bool",
+          "default": "On",
+          "note": "Puts the lowest point of the avatar on the ground after loading."
+        }
+      ],
+      "behaviour": [
+        "When the avatar is wearing a garment, the garment is simulated automatically as the pose changes.",
+        "The check states of the options last only for the running session and return to their defaults after a restart.",
+        "Ready-made poses are available in the Library window."
+      ],
+      "sources": [
+        115002687328
+      ]
+    },
+    {
+      "key": "file.pose.save",
+      "area": "file",
+      "name": "Save pose",
+      "name_es": "Guardar pose",
+      "ref": "Save As ▶ Pose",
+      "kind": "action",
+      "summary": "Writes the avatar's pose into a pose file (.pos).",
+      "summary_es": "Guarda la pose del avatar en un archivo de pose (.pos).",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Pose",
+      "behaviour": [
+        "When the scene holds more than one avatar (the manual says more than two), a Save Pose window asks which one to use."
+      ],
+      "sources": [
+        115002687328
+      ]
+    },
+    {
+      "key": "file.project-file",
+      "area": "file",
+      "name": "Project file",
+      "name_es": "Archivo de proyecto",
+      "ref": "Project File",
+      "kind": "format",
+      "summary": "File that stores a whole working scene: the 3D garment plus the 3D environment and animation data, so the session can be reopened as it was.",
+      "summary_es": "Archivo que guarda toda una escena de trabajo: la prenda 3D, el entorno 3D y los datos de animación, para poder reabrir la sesión tal como estaba.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Project; File ▶ Save Project; File ▶ Save As ▶ Project",
+      "behaviour": [
+        "Holds the 3D garment.",
+        "Holds the 3D environment settings: background, lighting, wind, camera and simulation.",
+        "Holds animation information, and according to the manual further data it does not enumerate.",
+        "The environment and animation data are what set it apart from the garment file, whose article lists garment data only.",
+        "This article does not name the file extension."
+      ],
+      "sources": [
+        115012380388
+      ]
+    },
+    {
+      "key": "file.project.compressed",
+      "area": "file",
+      "name": "Compressed project saving",
+      "name_es": "Guardado comprimido de proyectos",
+      "ref": "Compressed",
+      "kind": "setting",
+      "summary": "Chooses whether projects of any size are written with the newer compression method.",
+      "summary_es": "Elige si los proyectos de cualquier tamaño se guardan con el método de compresión más reciente.",
+      "where": "User Settings ▶ Default Files ▶ Project ▶ Compressed",
+      "params": [
+        {
+          "name": "Compressed",
+          "type": "bool",
+          "default": "Off"
+        }
+      ],
+      "behaviour": [
+        "Off and project of 2 GB or less: saved with the earlier method.",
+        "On and project of 2 GB or less: saved compressed.",
+        "Project above 2 GB: always saved with the newer compression, whatever the setting.",
+        "Saving projects above 2 GB needs version 2026.2 or later.",
+        "A compressed project can still be read by version 2026.1; anything older cannot open it."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115002686988
+      ]
+    },
+    {
+      "key": "file.project.open",
+      "area": "file",
+      "name": "Open or add project",
+      "name_es": "Abrir o añadir proyecto",
+      "ref": "Open/Add ▶ Project",
+      "kind": "action",
+      "summary": "Loads a project file (.zprj), either as a new session or on top of what is already open, and lets the user pick which parts of it come in.",
+      "summary_es": "Carga un archivo de proyecto (.zprj), ya sea como sesión nueva o sobre lo que ya está abierto, y permite elegir qué partes se cargan.",
+      "where": "Main Menu ▶ File ▶ Open/Add ▶ Project",
+      "params": [
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "range": "Open | Add",
+          "note": "Open starts from the file; Add merges it into the current session."
+        },
+        {
+          "name": "Position X / Y / Z",
+          "type": "length",
+          "note": "Offered when adding: where the added objects are placed on each axis."
+        },
+        {
+          "name": "Object",
+          "type": "choice-list",
+          "note": "Which contents of the project to load; items the file does not hold are greyed out."
+        },
+        {
+          "name": "Colorway",
+          "type": "choice-list",
+          "note": "Select Colorway opens a picker to open or add only some colorways."
+        },
+        {
+          "name": "Display Settings",
+          "type": "bool",
+          "note": "Loads the 3D and 2D display settings stored in the file."
+        }
+      ],
+      "behaviour": [
+        "A project can also be opened by dragging the file from the OS file manager onto the 3D window, or with Add to Workspace in the right-click menu of the file in the Library.",
+        "Each colorway in the picker shows a thumbnail of the fabric used most in that garment; files written in 2025.1 or earlier show colorway names only.",
+        "When more colorways are added than the session has, the current colorway is duplicated to fill the difference.",
+        "Items created by that duplication (fabrics, graphics, trims and so on) stay linked; the user may unlink the materials only or all properties.",
+        "With Display Settings off, the display settings go back to their defaults.",
+        "For files written in 2024.2 or earlier, Display Settings is disabled until the file is saved again in a newer version."
+      ],
+      "sources": [
+        115002686988
+      ]
+    },
+    {
+      "key": "file.project.save",
+      "area": "file",
+      "name": "Save project",
+      "name_es": "Guardar proyecto",
+      "ref": "Save/Save As ▶ Project",
+      "kind": "action",
+      "summary": "Writes garments, avatars, the 3D environment (background, lighting, wind, camera, simulation) and animations into one project file (.zprj).",
+      "summary_es": "Guarda las prendas, los avatares, el entorno 3D (fondo, iluminación, viento, cámara, simulación) y las animaciones en un único archivo de proyecto (.zprj).",
+      "where": "Main Menu ▶ Save/Save As ▶ Project",
+      "behaviour": [
+        "The user chooses the location and the file name.",
+        "Projects larger than 2 GB can be saved from version 2026.2 on."
+      ],
+      "sources": [
+        115002686988
+      ]
+    },
+    {
+      "key": "file.project.save-with-other-files",
+      "area": "file",
+      "name": "Save project with side files",
+      "name_es": "Guardar proyecto con archivos adjuntos",
+      "ref": "Save/Save As ▶ Project (with Other Files)",
+      "kind": "action",
+      "summary": "Saves the project and, in the same step, writes the chosen companion files next to it.",
+      "summary_es": "Guarda el proyecto y, en el mismo paso, escribe junto a él los archivos complementarios elegidos.",
+      "where": "Main Menu ▶ Save/Save As ▶ Project (with Other Files)",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "bool"
+        },
+        {
+          "name": "DXF",
+          "type": "bool"
+        },
+        {
+          "name": "PDF",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The companion files are picked after the location and name are set, then confirmed with OK."
+      ],
+      "sources": [
+        115002686988
+      ]
+    },
+    {
+      "key": "file.save-garment-as",
+      "area": "file",
+      "name": "Save garment as",
+      "name_es": "Guardar prenda como",
+      "ref": "Save As ▶ Garment",
+      "kind": "action",
+      "summary": "Saves the current garment as a garment file under a path and name chosen by the user.",
+      "summary_es": "Guarda la prenda actual como archivo de prenda con la ruta y el nombre que elija el usuario.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Garment",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Destination chosen in a save dialog; written as .zpac."
+        }
+      ],
+      "sources": [
+        115012226367
+      ]
+    },
+    {
+      "key": "file.save-project",
+      "area": "file",
+      "name": "Save project (overwrite)",
+      "name_es": "Guardar proyecto (sobrescribir)",
+      "ref": "Save Project",
+      "kind": "action",
+      "summary": "Writes the current state over the project file that is already open, without asking for a name.",
+      "summary_es": "Guarda el estado actual sobre el archivo de proyecto que ya está abierto, sin pedir un nombre.",
+      "where": "Main Menu ▶ File ▶ Save Project",
+      "behaviour": [
+        "Requires an open project file: that file is the one overwritten.",
+        "No file dialog is shown."
+      ],
+      "sources": [
+        115012380388
+      ]
+    },
+    {
+      "key": "file.save-project-as",
+      "area": "file",
+      "name": "Save project as",
+      "name_es": "Guardar proyecto como",
+      "ref": "Save As ▶ Project",
+      "kind": "action",
+      "summary": "Saves the current scene as a project file under a path and name chosen by the user.",
+      "summary_es": "Guarda la escena actual como archivo de proyecto con la ruta y el nombre que elija el usuario.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Project",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Destination chosen in a save dialog."
+        }
+      ],
+      "sources": [
+        115012380388
+      ]
+    },
+    {
+      "key": "file.scene-props.collision",
+      "area": "file",
+      "name": "Scene object collision",
+      "name_es": "Colisión del objeto de escena",
+      "ref": "Collision",
+      "kind": "property",
+      "summary": "Makes a scene object take part in the simulation so the garment collides with it.",
+      "summary_es": "Hace que un objeto de la escena participe en la simulación para que la prenda colisione con él.",
+      "where": "Property Editor ▶ Specification (scene object selected)",
+      "params": [
+        {
+          "name": "Collision",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        18815004542873
+      ]
+    },
+    {
+      "key": "file.scene-props.material",
+      "area": "file",
+      "name": "Scene object material",
+      "name_es": "Material del objeto de escena",
+      "ref": "Material Type, Material",
+      "kind": "property",
+      "summary": "Changes the material of each selected component of a scene object to vary its look.",
+      "summary_es": "Cambia el material de cada componente seleccionado de un objeto de la escena para variar su aspecto.",
+      "where": "Property Editor (scene object selected)",
+      "params": [
+        {
+          "name": "Material Type",
+          "type": "choice-list"
+        },
+        {
+          "name": "Material",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "Materials are assigned per selected component of the object."
+      ],
+      "sources": [
+        18815004542873
+      ]
+    },
+    {
+      "key": "file.scene-props.open",
+      "area": "file",
+      "name": "Open scene and props",
+      "name_es": "Abrir escena y atrezo",
+      "ref": "File ▶ Scene and Props",
+      "kind": "action",
+      "summary": "Loads a scene and props file (.zse), either replacing the current scene or adding to it.",
+      "summary_es": "Carga un archivo de escena y objetos (.zse), ya sea sustituyendo la escena actual o añadiéndolo a ella.",
+      "where": "Main Menu ▶ File ▶ Scene and Props",
+      "params": [
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "range": "Open | Add"
+        },
+        {
+          "name": "Object",
+          "type": "choice-list",
+          "note": "Pick which parts stored in the file are loaded: the scene and props, the render properties, or both."
+        }
+      ],
+      "sources": [
+        18815004542873
+      ]
+    },
+    {
+      "key": "file.scene-props.save",
+      "area": "file",
+      "name": "Save scene and props",
+      "name_es": "Guardar escena y atrezo",
+      "ref": "Save as ▶ Scene and Props",
+      "kind": "action",
+      "summary": "Writes the 3D objects imported as scene and props, together with the current render properties, into one scene and props file (.zse).",
+      "summary_es": "Guarda los objetos 3D importados como escena y objetos, junto con las propiedades de render actuales, en un único archivo de escena y objetos (.zse).",
+      "where": "Main Menu ▶ Save as ▶ Scene and Props",
+      "params": [
+        {
+          "name": "Thumbnail",
+          "type": "enum",
+          "range": "Auto | Custom",
+          "note": "Auto uses the front view as thumbnail and preview image; Custom lets the user supply both images."
+        }
+      ],
+      "behaviour": [
+        "Needs at least one OBJ imported as scene and props; the render properties are set before saving.",
+        "The thumbnail choice is confirmed first, then the file name and path are asked."
+      ],
+      "sources": [
+        18815004542873
+      ]
+    },
+    {
+      "key": "file.scene-props.show",
+      "area": "file",
+      "name": "Show or hide scene and props",
+      "name_es": "Mostrar u ocultar escena y atrezo",
+      "ref": "Show Scene and Props",
+      "kind": "action",
+      "summary": "Toggles the visibility of the scene objects in the 3D window.",
+      "summary_es": "Muestra u oculta los objetos de la escena en la ventana 3D.",
+      "where": "3D window ▶ Avatar Display ▶ Show Scene and Props",
+      "behaviour": [
+        "The toggle sits in the fly-out that appears when the pointer hovers over Avatar Display."
+      ],
+      "sources": [
+        18815004542873
+      ]
+    },
+    {
+      "key": "file.snapshot-2d",
+      "area": "file",
+      "name": "2D pattern snapshot at true scale",
+      "name_es": "Captura 2D de patrones a escala real",
+      "ref": "2D Snapshot / 2D Patterns(1:1)",
+      "kind": "panel",
+      "summary": "Saves the pattern layout as an image or PDF at 1:1 scale, with control over page size, resolution and which lines, images and labels are included.",
+      "summary_es": "Guarda la disposición de los patrones como imagen o PDF a escala 1:1, con control sobre el tamaño de página, la resolución y las líneas, imágenes y etiquetas que se incluyen.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 2D Patterns(1:1)",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Size group: one of the supplied page presets."
+        },
+        {
+          "name": "Orientation",
+          "type": "choice-list",
+          "note": "Size group: orientation of the image."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Size group."
+        },
+        {
+          "name": "Height",
+          "type": "length",
+          "note": "Size group."
+        },
+        {
+          "name": "Resolution",
+          "type": "number",
+          "note": "Size group: resolution of the image."
+        },
+        {
+          "name": "Lines to include",
+          "type": "choice-list",
+          "note": "Option group: which kinds of line appear in the output."
+        },
+        {
+          "name": "Images to include",
+          "type": "choice-list",
+          "note": "Option group: which images appear in the output."
+        },
+        {
+          "name": "Additional information",
+          "type": "choice-list",
+          "note": "Option group: extra information written into the output."
+        },
+        {
+          "name": "Transparent background",
+          "type": "bool",
+          "note": "Saves the image without a background."
+        }
+      ],
+      "behaviour": [
+        "Starting the command enlarges the 2D window and opens the 2D Snapshot window.",
+        "Patterns are saved at a 1:1 ratio.",
+        "Save writes the file; the type is chosen in the save dialog as .png or .pdf.",
+        "The window reopens with the settings last saved (from version 2026.2).",
+        "Settings are remembered separately for the 2D window and for Print Layout."
+      ],
+      "sources": [
+        360001061347
+      ]
+    },
+    {
+      "key": "file.snapshot-2d.pdf",
+      "area": "file",
+      "name": "2D snapshot as PDF",
+      "name_es": "Captura 2D en PDF",
+      "ref": "Save as .Pdf",
+      "kind": "format",
+      "summary": "Writes the 2D snapshot as a PDF document.",
+      "summary_es": "Escribe la instantánea 2D como documento PDF.",
+      "where": "2D Snapshot window ▶ Save ▶ Save as Type: .pdf",
+      "behaviour": [
+        "All options are set first; the format is picked in the save dialog."
+      ],
+      "sources": [
+        360001061347
+      ]
+    },
+    {
+      "key": "file.snapshot-2d.png",
+      "area": "file",
+      "name": "2D snapshot as PNG",
+      "name_es": "Captura 2D en PNG",
+      "ref": "Save as .Png",
+      "kind": "format",
+      "summary": "Writes the 2D snapshot as a PNG image.",
+      "summary_es": "Escribe la instantánea 2D como imagen PNG.",
+      "where": "2D Snapshot window ▶ Save ▶ Save as Type: .png",
+      "behaviour": [
+        "All options are set first; the format is picked in the save dialog."
+      ],
+      "sources": [
+        360001061347
+      ]
+    },
+    {
+      "key": "file.snapshot-2d.settings-pss",
+      "area": "file",
+      "name": "2D snapshot settings file",
+      "name_es": "Archivo de ajustes de captura 2D",
+      "ref": ".pss (2D Snapshot settings)",
+      "kind": "format",
+      "summary": "Stores the current 2D snapshot settings in a .pss file and loads them back.",
+      "summary_es": "Guarda la configuración actual de la instantánea 2D en un archivo .pss y la vuelve a cargar.",
+      "where": "2D Snapshot window ▶ Save / Open icons at the top right",
+      "behaviour": [
+        "The Save icon writes the current settings; the Open icon loads a .pss file.",
+        "A .pss file can be opened from the 2D window snapshot and from the Print Layout snapshot alike."
+      ],
+      "since": "2026.2",
+      "sources": [
+        360001061347
+      ]
+    },
+    {
+      "key": "file.snapshot-3d",
+      "area": "file",
+      "name": "3D window snapshot",
+      "name_es": "Instantánea de la ventana 3D",
+      "ref": "Snapshot ▶ 3D Window",
+      "kind": "action",
+      "summary": "Saves an image of the 3D viewport, either as one view or as a sheet of several views of the garment.",
+      "summary_es": "Guarda una imagen de la vista 3D, ya sea como una sola vista o como una hoja con varias vistas de la prenda.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Path and file name are asked first, before the Snapshot window appears."
+        }
+      ],
+      "behaviour": [
+        "Order of steps: choose the destination and file name and press Save; the Snapshot window then opens for the image settings; its own Save button writes the image.",
+        "The Snapshot window has two tabs: Single and Multiview.",
+        "Reset returns every setting of the window to its default.",
+        "If the Show Garment Measurement display is on when the snapshot is taken, the garment measurements are included in the image (since 4.1.0)."
+      ],
+      "sources": [
+        115012380408
+      ]
+    },
+    {
+      "key": "file.snapshot-3d.multiview",
+      "area": "file",
+      "name": "3D snapshot: multiview",
+      "name_es": "Instantánea 3D: multivista",
+      "ref": "Snapshot window ▶ Multiview",
+      "kind": "mode",
+      "summary": "Tab of the Snapshot window that saves several views of the garment, laid out on one image or written as separate images.",
+      "summary_es": "Pestaña de la ventana Snapshot que guarda varias vistas de la prenda, colocadas en una sola imagen o escritas como imágenes separadas.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window ▶ Snapshot window ▶ Multiview tab",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Image Size section."
+        },
+        {
+          "name": "Orientation",
+          "type": "choice-list",
+          "note": "Image Size section."
+        },
+        {
+          "name": "Width",
+          "type": "number",
+          "note": "Image Size section; expressed in the chosen Unit."
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "note": "Image Size section; expressed in the chosen Unit."
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list",
+          "note": "Image Size section."
+        },
+        {
+          "name": "View Count",
+          "type": "int",
+          "note": "Layout section: how many views are captured."
+        },
+        {
+          "name": "Layout",
+          "type": "choice-list",
+          "note": "Layout section: how the views are arranged."
+        },
+        {
+          "name": "Transparent Background",
+          "type": "bool",
+          "note": "Options section."
+        },
+        {
+          "name": "Save Separate Images",
+          "type": "bool",
+          "note": "Options section."
+        },
+        {
+          "name": "Save All Colorways",
+          "type": "bool",
+          "note": "Options section."
+        }
+      ],
+      "behaviour": [
+        "Settings are grouped in Image Size, Layout and Options sections.",
+        "The preview of the multi-view sheet takes over the zoom level currently set in the 3D viewport (since 4.1.0).",
+        "Reset restores the defaults of all settings.",
+        "Garment measurements are drawn in the image when their display is active (since 4.1.0)."
+      ],
+      "sources": [
+        115012380408
+      ]
+    },
+    {
+      "key": "file.snapshot-3d.reset",
+      "area": "file",
+      "name": "Reset snapshot settings",
+      "name_es": "Restablecer ajustes de instantánea",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Returns all settings of the Snapshot window to their default values.",
+      "summary_es": "Devuelve todos los ajustes de la ventana Snapshot a sus valores predeterminados.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window ▶ Snapshot window ▶ Reset",
+      "behaviour": [
+        "Available on both the Single and the Multiview tab."
+      ],
+      "sources": [
+        115012380408
+      ]
+    },
+    {
+      "key": "file.snapshot-3d.single",
+      "area": "file",
+      "name": "3D snapshot: single view",
+      "name_es": "Instantánea 3D: vista única",
+      "ref": "Snapshot window ▶ Single",
+      "kind": "mode",
+      "summary": "Tab of the Snapshot window that saves one image of the current 3D view.",
+      "summary_es": "Pestaña de la ventana Snapshot que guarda una imagen de la vista 3D actual.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window ▶ Snapshot window ▶ Single tab",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Image Size section."
+        },
+        {
+          "name": "Orientation",
+          "type": "choice-list",
+          "note": "Image Size section."
+        },
+        {
+          "name": "Width",
+          "type": "number",
+          "note": "Image Size section; expressed in the chosen Unit."
+        },
+        {
+          "name": "Height",
+          "type": "number",
+          "note": "Image Size section; expressed in the chosen Unit."
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list",
+          "note": "Image Size section."
+        },
+        {
+          "name": "Transparent Background",
+          "type": "bool",
+          "note": "Options section."
+        },
+        {
+          "name": "Save All Colors",
+          "type": "bool",
+          "note": "Options section, as labelled on this tab; the Multiview tab calls it Save All Colorways."
+        }
+      ],
+      "behaviour": [
+        "Settings are grouped in an Image Size section and an Options section.",
+        "Reset restores the defaults of all settings.",
+        "Garment measurements are drawn in the image when their display is active (since 4.1.0).",
+        "The manual does not list the available presets, units or default sizes."
+      ],
+      "sources": [
+        115012380408
+      ]
+    },
+    {
+      "key": "file.snapshot.2d-patterns",
+      "area": "file",
+      "name": "2D pattern snapshot at real size",
+      "name_es": "Captura de patrones 2D a tamaño real",
+      "ref": "Snapshot ▶ 2D Patterns (1:1)",
+      "kind": "action",
+      "summary": "Saves the 2D patterns at 1:1 scale as an image, a PDF or a DXF.",
+      "summary_es": "Guarda los patrones 2D a escala 1:1 como imagen, PDF o DXF.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 2D Patterns (1:1)",
+      "params": [
+        {
+          "name": "File Format",
+          "type": "enum",
+          "range": "PDF | PNG | JPEG | DXF - Standard | DXF - AAMA | DXF - ASTM"
+        },
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Snapshot image size."
+        },
+        {
+          "name": "Orientation",
+          "type": "choice-list",
+          "note": "Paper orientation."
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list",
+          "note": "Unit of the paper size."
+        },
+        {
+          "name": "Resolution",
+          "type": "number"
+        },
+        {
+          "name": "Scale",
+          "type": "number"
+        },
+        {
+          "name": "Rotation",
+          "type": "choice-list",
+          "note": "Whether the output is rotated, and in which direction."
+        },
+        {
+          "name": "Line Options",
+          "type": "choice-list",
+          "note": "Which lines and line styles of the 2D window are included."
+        },
+        {
+          "name": "Add'l Information",
+          "type": "choice-list",
+          "note": "Which information shown in the 2D window is included."
+        },
+        {
+          "name": "Show Images: Pattern Texture",
+          "type": "bool"
+        },
+        {
+          "name": "Show Images: Graphic",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Starting the command enlarges the 2D window and opens the 2D Snapshot window.",
+        "The set of options changes with the chosen file format.",
+        "Save asks for the file name and path last.",
+        "In 2026.0 and older, Scale and Rotation were asked in a second step after the save path."
+      ],
+      "sources": [
+        115000556948,
+        115002000227
+      ]
+    },
+    {
+      "key": "file.snapshot.3d-multiview",
+      "area": "file",
+      "name": "Multi-view 3D snapshot",
+      "name_es": "Captura 3D multivista",
+      "ref": "Snapshot ▶ 3D Window (Multi View)",
+      "kind": "action",
+      "summary": "Captures the garment from several angles and lays the views out in one image, or saves them one by one.",
+      "summary_es": "Captura la prenda desde varios ángulos y coloca las vistas en una sola imagen, o las guarda una a una.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window ▶ Multi View",
+      "params": [
+        {
+          "name": "Preview: Preset",
+          "type": "choice-list",
+          "note": "Per view: hover the preview and pick a view from the drop-down."
+        },
+        {
+          "name": "Preview: Custom",
+          "type": "choice-list",
+          "note": "Per view: set the angle in the 3D window, hover the preview and click the camera icon."
+        },
+        {
+          "name": "View Count",
+          "type": "int",
+          "range": "up to 10",
+          "note": "The limit of 10 dates from version 5.2."
+        },
+        {
+          "name": "Layout",
+          "type": "enum",
+          "range": "Horizontal | Vertical | Box"
+        },
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "A custom size or one of the supplied sizes."
+        },
+        {
+          "name": "Orientation",
+          "type": "enum",
+          "range": "Portrait | Landscape"
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list"
+        },
+        {
+          "name": "Resolution",
+          "type": "number",
+          "note": "Pixels per inch; from version 3.2.0 it adjusts itself to the chosen paper size."
+        },
+        {
+          "name": "Colorway",
+          "type": "choice-list",
+          "note": "Only the current colorway, all colorways, or specific ones picked with the Select Colorways button."
+        },
+        {
+          "name": "Transparent Background",
+          "type": "bool"
+        },
+        {
+          "name": "Save Separate Images",
+          "type": "bool",
+          "note": "Writes each view as its own image."
+        },
+        {
+          "name": "Save HTML File",
+          "type": "bool"
+        },
+        {
+          "name": "Open",
+          "type": "file",
+          "note": "Loads all options from a .mvs file."
+        },
+        {
+          "name": "Save",
+          "type": "file",
+          "note": "Stores all options in a .mvs file."
+        }
+      ],
+      "behaviour": [
+        "The size fields describe one view (Single Image Size), not the assembled sheet.",
+        "It is the Multi View side of the same snapshot command that F10 opens.",
+        "A Reset button returns every option to the program defaults.",
+        "The documented export type is PNG."
+      ],
+      "sources": [
+        115000521447,
+        115002000227
+      ]
+    },
+    {
+      "key": "file.snapshot.3d-window",
+      "area": "file",
+      "name": "3D window snapshot",
+      "name_es": "Captura de la ventana 3D",
+      "ref": "Snapshot ▶ 3D Window (Single View)",
+      "kind": "action",
+      "summary": "Saves the current view of the 3D window as an image.",
+      "summary_es": "Guarda la vista actual de la ventana 3D como imagen.",
+      "where": "Main Menu ▶ File ▶ Snapshot ▶ 3D Window",
+      "shortcut": "F10",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "A custom size or one of the supplied sizes."
+        },
+        {
+          "name": "Orientation",
+          "type": "enum",
+          "range": "Portrait | Landscape"
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list"
+        },
+        {
+          "name": "Resolution",
+          "type": "number",
+          "note": "Pixels per inch; from version 3.2.0 it adjusts itself to the chosen paper size."
+        },
+        {
+          "name": "Colorway",
+          "type": "choice-list",
+          "note": "Only the current colorway, all colorways, or specific ones picked with the Select Colorways button."
+        },
+        {
+          "name": "Transparent Background",
+          "type": "bool"
+        },
+        {
+          "name": "Save HTML File",
+          "type": "bool",
+          "note": "Also writes an HTML page of the snapshot."
+        }
+      ],
+      "behaviour": [
+        "The file name and location are asked before the option window.",
+        "A Reset button returns every option to the program defaults.",
+        "The documented export type is PNG."
+      ],
+      "sources": [
+        115000521447,
+        115002000227
+      ]
+    },
+    {
+      "key": "file.surface-textures.save",
+      "area": "file",
+      "name": "Save surface textures",
+      "name_es": "Guardar texturas de superficie",
+      "ref": "Save As ▶ Surface Textures",
+      "kind": "action",
+      "summary": "Copies every texture image used on the garment and its secondary materials into a folder of the user's choice.",
+      "summary_es": "Copia en una carpeta que elige el usuario todas las imágenes de textura que se usan en la prenda y en sus materiales secundarios.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Surface Textures",
+      "params": [
+        {
+          "name": "Size",
+          "type": "enum",
+          "range": "Original Size | Crop Fabric Textures"
+        },
+        {
+          "name": "Crop value",
+          "type": "number",
+          "note": "Used with Crop Fabric Textures: the images are cropped according to the value entered."
+        },
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Destination folder chosen in a save dialog."
+        }
+      ],
+      "behaviour": [
+        "The folder is chosen first; the Save Surface Textures window with the size options follows.",
+        "Cropping before saving was added in version 2.5.0.",
+        "Surface texture here means the surface texture of a garment.",
+        "This is the way to keep an auto-generated normal map as an image file.",
+        "The normal map is also written out when the garment is exported as OBJ, FBX or LXO."
+      ],
+      "sources": [
+        115002686508,
+        115012380288
+      ]
+    },
+    {
+      "key": "file.trim.open",
+      "area": "file",
+      "name": "Open trim",
+      "name_es": "Abrir fornitura",
+      "ref": "Open ▶ Trim",
+      "kind": "action",
+      "summary": "Loads a trim file and places it in the 3D window.",
+      "summary_es": "Carga un archivo de ribete y lo coloca en la ventana 3D.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Trim",
+      "params": [
+        {
+          "name": "Position",
+          "type": "enum",
+          "range": "Original | Reset",
+          "note": "Original puts the trim where it was when saved; Reset puts it at the centre of the 3D window."
+        }
+      ],
+      "behaviour": [
+        "Hovering over a trim file in the Library previews the trim.",
+        "A trim can also be opened from the Library by dragging it or double-clicking it.",
+        "Loaded trims can be glued to the garment.",
+        "Either route opens the Open Trim window, where Position decides the placement.",
+        "From the library, a double-click or a drag into the 3D window opens the file.",
+        "Hovering over a trim file in the library shows its preview."
+      ],
+      "sources": [
+        360000435568,
+        360001060807
+      ]
+    },
+    {
+      "key": "file.trim.save",
+      "area": "file",
+      "name": "Save trim",
+      "name_es": "Guardar fornitura",
+      "ref": "Save As ▶ Trim",
+      "kind": "action",
+      "summary": "Saves an OBJ that was loaded as a trim into a trim file (.trm).",
+      "summary_es": "Guarda un OBJ que se cargó como ribete en un archivo de ribete (.trm).",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Trim",
+      "behaviour": [
+        "When the 3D window holds several OBJs, a Save Trim window asks which one to save before the file dialog.",
+        "If several OBJ trims are loaded in the working file, the one to save is chosen at save time.",
+        "Trim files show a preview in the library.",
+        "After being brought into the 3D window, a trim can be glued to the 3D garment."
+      ],
+      "sources": [
+        360000435568,
+        360001060807
+      ]
+    },
+    {
+      "key": "file.usd-layer.authoring-layer",
+      "area": "file",
+      "name": "Authoring layer",
+      "name_es": "Capa de autoría",
+      "ref": "Authoring Layer",
+      "kind": "concept",
+      "summary": "The one USD layer that is active: everything sent with Export to USD Layer is written into it.",
+      "summary_es": "La única capa USD que está activa: todo lo que se envía con Export to USD Layer se escribe en ella.",
+      "where": "USD Layer window",
+      "behaviour": [
+        "Garments, trims, scenes and props exported to a USD layer all go to the authoring layer, and its USD file is updated.",
+        "A layer joined from an Omniverse session is set as authoring layer automatically.",
+        "Whether a connected Omniverse application updates at once depends on the authoring layer being a live session layer or an ordinary USD layer."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673,
+        45594187423769
+      ]
+    },
+    {
+      "key": "file.usd-layer.clear",
+      "area": "file",
+      "name": "Clear USD layers",
+      "name_es": "Vaciar capas USD",
+      "ref": "USD Layer ▶ Clear",
+      "kind": "action",
+      "summary": "Removes every layer listed in the USD Layer window.",
+      "summary_es": "Quita todas las capas que aparecen en la ventana USD Layer.",
+      "where": "USD Layer window ▶ Clear",
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.usd-layer.create",
+      "area": "file",
+      "name": "Create USD layer file",
+      "name_es": "Crear archivo de capa USD",
+      "ref": "USD Layer ▶ Create",
+      "kind": "action",
+      "summary": "Creates a new USD file at a chosen path and name and lists it in the USD Layer window.",
+      "summary_es": "Crea un archivo USD nuevo con la ruta y el nombre elegidos y lo añade a la lista de la ventana USD Layer.",
+      "where": "USD Layer window ▶ Create",
+      "behaviour": [
+        "The new file becomes the authoring layer.",
+        "When materials are exported, a Texture folder is created in the directory of the USD file."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.usd-layer.delete",
+      "area": "file",
+      "name": "Delete USD layer",
+      "name_es": "Eliminar capa USD",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected layer from the list.",
+      "summary_es": "Quita de la lista la capa seleccionada.",
+      "where": "USD Layer window ▶ right-click a layer ▶ Delete",
+      "behaviour": [
+        "The menu item is absent for the authoring layer."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.usd-layer.export-usdz",
+      "area": "file",
+      "name": "Export layer as USDZ",
+      "name_es": "Exportar capa como USDZ",
+      "ref": "Export USDZ from Layer",
+      "kind": "action",
+      "summary": "Writes the selected layer as a read-only USDZ package.",
+      "summary_es": "Escribe la capa seleccionada como un paquete USDZ de solo lectura.",
+      "where": "USD Layer window ▶ right-click a layer ▶ Export USDZ from Layer",
+      "behaviour": [
+        "A USDZ that was imported cannot be exported again."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.usd-layer.open",
+      "area": "file",
+      "name": "Open USD file as layer",
+      "name_es": "Abrir archivo USD como capa",
+      "ref": "USD Layer ▶ Open",
+      "kind": "action",
+      "summary": "Imports a USD file and lists its layers in the USD Layer window.",
+      "summary_es": "Importa un archivo USD y muestra sus capas en la ventana USD Layer.",
+      "where": "USD Layer window ▶ Open",
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.usd-layer.set-authoring-layer",
+      "area": "file",
+      "name": "Set authoring layer",
+      "name_es": "Definir capa de autoría",
+      "ref": "Set Authoring Layer",
+      "kind": "action",
+      "summary": "Makes the selected layer the active one that receives exports.",
+      "summary_es": "Hace que la capa seleccionada sea la capa activa que recibe las exportaciones.",
+      "where": "USD Layer window ▶ right-click a layer ▶ Set Authoring Layer",
+      "behaviour": [
+        "Double-clicking a layer with the left button does the same.",
+        "The menu item is absent when the layer already is the authoring layer.",
+        "The menu item is absent for a USDZ layer, which is read-only.",
+        "The menu item is absent when the layer's file is missing."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.usd-layer.window",
+      "area": "file",
+      "name": "USD Layer window",
+      "name_es": "Ventana de capas USD",
+      "ref": "USD Layer",
+      "kind": "panel",
+      "summary": "Side window that lists the layers of the USD files created or opened in the session and marks the one being written to.",
+      "summary_es": "Ventana lateral que muestra las capas de los archivos USD creados o abiertos en la sesión e indica en cuál se está escribiendo.",
+      "where": "Main Menu ▶ Settings ▶ Display ▶ Windows ▶ USD Layer; or right-click the top of a side window such as Object Browser or Property Editor",
+      "behaviour": [
+        "The layer list shows the authoring layer and the default paths under which materials and meshes appear.",
+        "Layers that joined through an Omniverse session are shown with the Live type."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673
+      ]
+    },
+    {
+      "key": "file.user-setting.open",
+      "area": "file",
+      "name": "Open user settings",
+      "name_es": "Abrir ajustes de usuario",
+      "ref": "Open ▶ User Setting",
+      "kind": "action",
+      "summary": "Loads a configuration file with user settings.",
+      "summary_es": "Carga un archivo de configuración con los ajustes del usuario.",
+      "where": "Main Menu ▶ File ▶ Open ▶ User Setting",
+      "behaviour": [
+        "After the file is chosen, a message asks for a restart; the settings apply only after the program is restarted."
+      ],
+      "sources": [
+        115008746967
+      ]
+    },
+    {
+      "key": "file.user-setting.save",
+      "area": "file",
+      "name": "Save user settings",
+      "name_es": "Guardar ajustes de usuario",
+      "ref": "Save As ▶ User Setting",
+      "kind": "action",
+      "summary": "Exports the user's settings (language, measurement units, shortcuts and the like) to a configuration file.",
+      "summary_es": "Exporta los ajustes del usuario (idioma, unidades de medida, atajos y similares) a un archivo de configuración.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ User Setting",
+      "behaviour": [
+        "The file is meant to carry the settings across program updates."
+      ],
+      "sources": [
+        115008746967
+      ]
+    },
+    {
+      "key": "file.video-capture-turntable",
+      "area": "file",
+      "name": "Turntable video capture",
+      "name_es": "Captura de vídeo en plataforma giratoria",
+      "ref": "Video Capture ▶ Turn Table",
+      "kind": "panel",
+      "summary": "Records a video of the 3D garment turning on a turntable, for sharing a design with other people. Opens a capture panel with size, option and codec settings and a Record button.",
+      "summary_es": "Graba un vídeo de la prenda 3D girando sobre un plato giratorio para compartir un diseño con otras personas. Abre un panel de captura con ajustes de tamaño, opciones y códec, y un botón Record.",
+      "where": "Main Menu ▶ File ▶ Video Capture ▶ Turn Table",
+      "behaviour": [
+        "The Turn Table Video Capture window opens docked at the bottom of the application window.",
+        "Its settings are grouped in three sections: Video Size, Options and Video Codec. This article does not list the individual fields.",
+        "Workflow: adjust the settings, press Record, review and trim the result in the preview window, then Save."
+      ],
+      "sources": [
+        115012226487
+      ]
+    },
+    {
+      "key": "file.video-capture.delete-section",
+      "area": "file",
+      "name": "Delete video section",
+      "name_es": "Eliminar sección de vídeo",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes an unwanted section of the recorded clip.",
+      "summary_es": "Quita una sección no deseada del clip grabado.",
+      "where": "Turntable Video Capture Preview ▶ timeline ▶ right-click ▶ Delete",
+      "behaviour": [
+        "Used on a section produced by Split.",
+        "The section to remove must be selected on the timeline first."
+      ],
+      "sources": [
+        115000522187,
+        115012226487
+      ]
+    },
+    {
+      "key": "file.video-capture.playback",
+      "area": "file",
+      "name": "Play back captured video",
+      "name_es": "Reproducir el vídeo capturado",
+      "ref": "Start / Play / Pause / End / Repeat",
+      "kind": "action",
+      "summary": "Transport buttons of the capture preview for reviewing the recording before it is saved.",
+      "summary_es": "Botones de reproducción de la vista previa de captura para revisar la grabación antes de guardarla.",
+      "where": "Turntable Video Capture Preview",
+      "params": [
+        {
+          "name": "Control",
+          "type": "enum",
+          "range": "Start | Play | Pause | End | Repeat"
+        }
+      ],
+      "behaviour": [
+        "Start jumps to the beginning of the play area and End to its end.",
+        "Play runs the play area and Pause halts it temporarily.",
+        "Repeat loops the play area."
+      ],
+      "sources": [
+        115000522187
+      ]
+    },
+    {
+      "key": "file.video-capture.preview",
+      "area": "file",
+      "name": "Video capture preview",
+      "name_es": "Vista previa de la captura de vídeo",
+      "ref": "Turntable Video Capture Preview",
+      "kind": "panel",
+      "summary": "Window shown after a recording, where the captured clip is played back, trimmed and saved.",
+      "summary_es": "Ventana que aparece después de una grabación, donde se reproduce, se recorta y se guarda el clip capturado.",
+      "where": "Turntable Video Capture Preview (appears after recording)",
+      "behaviour": [
+        "It holds the playback buttons, a timeline for editing and the Save button.",
+        "Editing is done on the timeline bar through its right-click menu.",
+        "Split cuts the clip at the chosen place; a resulting section can then be selected and removed with Delete.",
+        "The Save button writes the edited clip."
+      ],
+      "sources": [
+        115000522187,
+        115000522307,
+        115012226487
+      ]
+    },
+    {
+      "key": "file.video-capture.quit",
+      "area": "file",
+      "name": "Quit turntable capture",
+      "name_es": "Salir de la captura giratoria",
+      "ref": "Turntable ▶ X",
+      "kind": "action",
+      "summary": "Stops recording and closes the Turntable dialog.",
+      "summary_es": "Detiene la grabación y cierra el cuadro de diálogo Turntable.",
+      "where": "Turntable dialog ▶ X button (top-right corner)",
+      "sources": [
+        115002692447
+      ]
+    },
+    {
+      "key": "file.video-capture.record",
+      "area": "file",
+      "name": "Record turntable video",
+      "name_es": "Grabar vídeo giratorio",
+      "ref": "Record",
+      "kind": "action",
+      "summary": "Starts recording the turntable video with the settings currently chosen in the capture panel.",
+      "summary_es": "Empieza a grabar el vídeo del plato giratorio con los ajustes elegidos en ese momento en el panel de captura.",
+      "where": "Main Menu ▶ File ▶ Video Capture ▶ Turn Table ▶ Turn Table Video Capture window ▶ Record",
+      "behaviour": [
+        "Recording uses the Video Size, Options and Video Codec settings as they stand when the button is pressed.",
+        "When recording finishes, the preview window opens automatically with the captured clip."
+      ],
+      "sources": [
+        115012226487
+      ]
+    },
+    {
+      "key": "file.video-capture.save",
+      "area": "file",
+      "name": "Save captured video",
+      "name_es": "Guardar el vídeo capturado",
+      "ref": "Video Capture ▶ Save",
+      "kind": "action",
+      "summary": "Writes the recorded clip to a video file.",
+      "summary_es": "Guarda el clip grabado en un archivo de vídeo.",
+      "where": "Turntable Video Capture Preview ▶ Save",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Destination folder and file name chosen in a save dialog."
+        }
+      ],
+      "behaviour": [
+        "The article names AVI as the saved format; the name and location are asked in a file dialog.",
+        "The file that is saved reflects the splits and deletions made in the preview."
+      ],
+      "sources": [
+        115000522307,
+        115002000227,
+        115012226487
+      ]
+    },
+    {
+      "key": "file.video-capture.split",
+      "area": "file",
+      "name": "Split captured video",
+      "name_es": "Dividir el vídeo capturado",
+      "ref": "Split",
+      "kind": "action",
+      "summary": "Cuts the recorded clip at the chosen frame so that a section can be separated from the timeline.",
+      "summary_es": "Corta el clip grabado en el fotograma elegido para poder separar una sección de la línea de tiempo.",
+      "where": "Turntable Video Capture Preview ▶ timeline ▶ right-click the frame bar ▶ Split",
+      "behaviour": [
+        "Clicking the timeline places the frame bar at the position to edit.",
+        "Splitting is the first step of trimming: sections created by it can be deleted individually.",
+        "The manual does not say how the cut position is chosen; the command is on the right-click menu of the timeline bar."
+      ],
+      "sources": [
+        115000522187,
+        115012226487
+      ]
+    },
+    {
+      "key": "file.video-capture.turntable",
+      "area": "file",
+      "name": "Turntable video capture",
+      "name_es": "Captura de vídeo giratoria",
+      "ref": "Video Capture ▶ Turntable",
+      "kind": "action",
+      "summary": "Records the 3D garment while it turns around a vertical axis, for use in communication.",
+      "summary_es": "Graba la prenda 3D mientras gira alrededor de un eje vertical, para usarla en la comunicación.",
+      "where": "Main Menu ▶ File ▶ Video Capture ▶ Turntable",
+      "params": [
+        {
+          "name": "Video Size",
+          "type": "choice-list",
+          "note": "Orientation, width and height of the capture window."
+        },
+        {
+          "name": "Rotation Axis",
+          "type": "enum",
+          "range": "Auto | Center (0.0) | Custom",
+          "note": "Auto uses the centre of garment and avatar; Center uses the origin of the 3D window; Custom takes X and Z values. Added in version 6.1."
+        },
+        {
+          "name": "Custom axis X / Z",
+          "type": "number"
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Clockwise | Counter-clockwise"
+        },
+        {
+          "name": "Duration",
+          "type": "int",
+          "range": "1-60 s"
+        },
+        {
+          "name": "Save HTML File",
+          "type": "bool",
+          "note": "Saves the turntable as HTML."
+        },
+        {
+          "name": "Video Codec",
+          "type": "choice-list",
+          "note": "Codec used for the recording."
+        }
+      ],
+      "behaviour": [
+        "The Record control starts the recording; its counterpart discards the recording and returns to the initial state.",
+        "The Turntable dialog appears at the bottom-right corner.",
+        "MP4 and AVI on Windows and MOV on macOS need no separately installed codec.",
+        "A preview window with playback and editing controls follows the recording."
+      ],
+      "sources": [
+        115002692447
+      ]
+    }
+  ]
+}

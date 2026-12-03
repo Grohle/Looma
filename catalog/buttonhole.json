@@ -1,0 +1,1010 @@
+{
+  "file": "buttonhole",
+  "entries": [
+    {
+      "key": "buttonhole.align",
+      "area": "buttonhole",
+      "name": "Align buttonholes",
+      "name_es": "Alinear ojales",
+      "ref": "Align",
+      "kind": "action",
+      "summary": "Lines up the selected buttonholes according to the option chosen in the submenu.",
+      "summary_es": "Alinea los ojales seleccionados según la opción elegida en el submenú.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "behaviour": [
+        "The manual does not list the alignment options."
+      ],
+      "sources": [
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.angle",
+      "area": "buttonhole",
+      "name": "Buttonhole angle",
+      "name_es": "Ángulo del ojal",
+      "ref": "Angle (buttonhole)",
+      "kind": "property",
+      "summary": "Rotation of a placed buttonhole.",
+      "summary_es": "Rotación de un ojal colocado.",
+      "where": "Property Editor (buttonhole selected with Select/Move Button) ▶ Angle",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "angle"
+        }
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "buttonhole.convert-to-button",
+      "area": "buttonhole",
+      "name": "Convert buttonhole to button",
+      "name_es": "Convertir ojal en botón",
+      "ref": "Convert to Button",
+      "kind": "action",
+      "summary": "Replaces the selected buttonhole with a button at the same place.",
+      "summary_es": "Sustituye el ojal seleccionado por un botón en el mismo sitio.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "behaviour": [
+        "Available in the 2D and the 3D window."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115012338448,
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.copy",
+      "area": "buttonhole",
+      "name": "Copy buttonhole",
+      "name_es": "Copiar ojal",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Copies the selected buttonhole for pasting.",
+      "summary_es": "Copia el ojal seleccionado para pegarlo.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "shortcut": "Ctrl+C",
+      "behaviour": [
+        "Followed by Paste or Mirror Paste (Position Only) from the same menu."
+      ],
+      "sources": [
+        115000969648,
+        115012338448,
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.create",
+      "area": "buttonhole",
+      "name": "Place buttonhole",
+      "name_es": "Colocar ojal",
+      "ref": "Buttonhole",
+      "kind": "tool",
+      "summary": "Places a buttonhole at the clicked point of a pattern, on the garment or on the flat pattern, after asking how many garment layers it goes through.",
+      "summary_es": "Coloca un ojal en el punto del patrón donde se hace clic, sobre la prenda o sobre el patrón plano, después de preguntar por cuántas capas de la prenda atraviesa.",
+      "where": "Main Menu > Materials > Button > Buttonhole; 3D Toolbar > Buttonhole",
+      "params": [
+        {
+          "name": "Number of garment layers",
+          "type": "int",
+          "note": "Asked in a dialog after the click; OK creates the buttonhole."
+        },
+        {
+          "name": "Right-click on a 2D pattern",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window for placement by measurement."
+        },
+        {
+          "name": "Right-click on a pattern outline",
+          "type": "modifier",
+          "note": "Opens the window that creates a row of buttonholes along that line."
+        },
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Moving Distance window: shifts the buttonhole to the right by this amount."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Moving Distance window: places the buttonhole at an exact location."
+        }
+      ],
+      "behaviour": [
+        "Works in both the 2D and the 3D window.",
+        "A new buttonhole takes the Default Buttonhole style unless another is chosen.",
+        "A red dot under the pointer marks where the buttonhole will go; a click creates it there.",
+        "In the 2D window smart guidelines appear while hovering.",
+        "Right-clicking the wanted spot in the 2D window opens the Moving Distance window; OK creates the buttonhole with the typed values."
+      ],
+      "sources": [
+        115000837467,
+        115002278467,
+        360000648107
+      ]
+    },
+    {
+      "key": "buttonhole.create-along-outline",
+      "area": "buttonhole",
+      "name": "Create buttonholes along a line",
+      "name_es": "Crear ojales a lo largo de una línea",
+      "ref": "Create Buttons/Buttonholes along Pattern Outline",
+      "kind": "action",
+      "summary": "Creates a row of evenly spaced buttonholes following a pattern outline at a set offset. The row is a linked group.",
+      "summary_es": "Crea una fila de ojales equidistantes siguiendo el contorno de un patrón con un desplazamiento fijo. La fila es un grupo vinculado.",
+      "where": "Buttonhole tool > right-click a pattern outline",
+      "params": [
+        {
+          "name": "Shift + click on lines",
+          "type": "modifier",
+          "note": "Selects several lines before opening the window."
+        },
+        {
+          "name": "Start Position > Distance",
+          "type": "length",
+          "note": "Distance between the buttonholes and the selected line."
+        },
+        {
+          "name": "Start Position > Interval",
+          "type": "length",
+          "note": "Distance between the buttonholes and the pattern outline."
+        },
+        {
+          "name": "Reverse",
+          "type": "bool",
+          "note": "Builds the row in the opposite direction relative to the start point."
+        },
+        {
+          "name": "Replicate > Interval",
+          "type": "length",
+          "note": "Distance from one buttonhole to the next."
+        },
+        {
+          "name": "Replicate > Number of Button/Buttonholes",
+          "type": "int",
+          "note": "How many are created."
+        }
+      ],
+      "behaviour": [
+        "The window is the same one used for buttons.",
+        "The buttonhole article lists only the start-position layout; the button article adds a Type choice (Start Position or Distribute) for the same window.",
+        "The result is a group (see grouped buttonholes)."
+      ],
+      "since": "5.1.0",
+      "sources": [
+        360025920454
+      ]
+    },
+    {
+      "key": "buttonhole.create.by-measurement",
+      "area": "buttonhole",
+      "name": "Place buttonhole by measurement",
+      "name_es": "Colocar ojal por medidas",
+      "ref": "Moving Distance (Input Measurement for Buttonhole Position)",
+      "kind": "action",
+      "summary": "With the Buttonhole tool active, a right click on a 2D pattern opens a window to type the position in, giving an exact placement.",
+      "summary_es": "Con la herramienta Buttonhole activa, un clic con el botón derecho sobre un patrón 2D abre una ventana para escribir la posición y colocarlo con exactitud.",
+      "where": "Buttonhole tool > right-click on a 2D pattern > Moving Distance window",
+      "behaviour": [
+        "A preview of the placement follows the pointer in the 2D window while values are entered.",
+        "OK creates the buttonhole.",
+        "Available on the 2D pattern only."
+      ],
+      "sources": [
+        115000837467
+      ]
+    },
+    {
+      "key": "buttonhole.delete",
+      "area": "buttonhole",
+      "name": "Delete buttonhole",
+      "name_es": "Eliminar ojal",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected buttonhole.",
+      "summary_es": "Elimina el ojal seleccionado.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "shortcut": "Delete",
+      "sources": [
+        115012338448,
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.distribute",
+      "area": "buttonhole",
+      "name": "Distribute buttonholes evenly",
+      "name_es": "Distribuir ojales uniformemente",
+      "ref": "Distribute",
+      "kind": "action",
+      "summary": "Spaces the selected buttonholes at equal intervals, horizontally or vertically.",
+      "summary_es": "Distribuye los ojales seleccionados a intervalos iguales, en horizontal o en vertical.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "params": [
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Horizontal | Vertical"
+        }
+      ],
+      "sources": [
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.duplicate-as-button-symmetric",
+      "area": "buttonhole",
+      "name": "Duplicate buttonhole as button, mirrored",
+      "name_es": "Duplicar ojal como botón en el simétrico",
+      "ref": "Duplicate as Button to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates a button on the symmetric pattern at the mirrored position of the selected buttonhole.",
+      "summary_es": "Crea un botón en el patrón simétrico en la posición reflejada del ojal seleccionado.",
+      "where": "Main Menu > Materials > Button > Select/Move Button; 3D Toolbar > Select/Move Button > right-click a selected buttonhole",
+      "behaviour": [
+        "The menu item depends on the selection: on a button it reads Duplicate as Buttonhole to Symmetric Pattern.",
+        "The selected item is highlighted in yellow.",
+        "Run from the right-click menu of the buttonhole to duplicate, with the Select/Move Button tool active."
+      ],
+      "sources": [
+        115009043008,
+        115012338448
+      ]
+    },
+    {
+      "key": "buttonhole.duplicate-symmetric",
+      "area": "buttonhole",
+      "name": "Duplicate buttonhole to symmetric pattern",
+      "name_es": "Duplicar ojal en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates the same buttonhole at the mirrored spot of the symmetric pattern.",
+      "summary_es": "Crea el mismo ojal en el punto reflejado del patrón simétrico.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "sources": [
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.duplicate-to-symmetric-pattern",
+      "area": "buttonhole",
+      "name": "Duplicate buttonhole to symmetric pattern",
+      "name_es": "Duplicar ojal en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern (Buttonhole)",
+      "kind": "action",
+      "summary": "Copies the buttonhole onto the pattern that is the symmetric linked-editing partner of the pattern it sits on.",
+      "summary_es": "Copia el ojal en el patrón vinculado simétrico del patrón en el que se encuentra.",
+      "where": "2D or 3D window ▶ Select/Move Button tool ▶ right-click on a Buttonhole ▶ Duplicate to Symmetric Pattern",
+      "behaviour": [
+        "Needs a pattern with symmetric linked editing.",
+        "The manual refers to a separate index page, Duplicate to Symmetric Pattern, for the detailed steps."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "buttonhole.flip",
+      "area": "buttonhole",
+      "name": "Flip buttonhole to the other face",
+      "name_es": "Pasar ojal a la otra cara",
+      "ref": "Flip",
+      "kind": "action",
+      "summary": "Moves the selected buttonhole to the opposite side of the fabric.",
+      "summary_es": "Lleva el ojal seleccionado al lado opuesto del tejido.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "sources": [
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.group.select",
+      "area": "buttonhole",
+      "name": "Select a linked buttonhole group",
+      "name_es": "Seleccionar un grupo de ojales enlazados",
+      "ref": "Select (grouped buttonholes)",
+      "kind": "action",
+      "summary": "Clicking a buttonhole of a row made along an outline, or that outline, selects the whole group so edits reach all members.",
+      "summary_es": "Al hacer clic en un ojal de una fila creada a lo largo de un contorno, o en ese contorno, se selecciona todo el grupo para que los cambios lleguen a todos sus miembros.",
+      "where": "Buttonhole tool > click a grouped buttonhole or its pattern outline",
+      "behaviour": [
+        "Clicking again while the group is selected picks the single buttonhole.",
+        "Property, style and right-click changes apply to every buttonhole of the group.",
+        "Grouped buttonholes cannot be moved.",
+        "The group link is not preserved by copy or duplicate."
+      ],
+      "since": "5.1.0",
+      "sources": [
+        360025920454
+      ]
+    },
+    {
+      "key": "buttonhole.group.unlink",
+      "area": "buttonhole",
+      "name": "Unlink a buttonhole group",
+      "name_es": "Desenlazar un grupo de ojales",
+      "ref": "Unlink Buttons/Buttonholes",
+      "kind": "action",
+      "summary": "Removes the link between the buttonholes of a row, turning them into independent ones.",
+      "summary_es": "Quita el vínculo entre los ojales de una fila y los convierte en ojales independientes.",
+      "where": "Select/Move Button > right-click the buttonholes or their pattern outline > Unlink Buttons/Buttonholes",
+      "since": "5.1.0",
+      "sources": [
+        360025920454
+      ]
+    },
+    {
+      "key": "buttonhole.item-style",
+      "area": "buttonhole",
+      "name": "Buttonhole style of a placed buttonhole",
+      "name_es": "Estilo de un ojal colocado",
+      "ref": "Style (buttonhole)",
+      "kind": "property",
+      "summary": "Swaps the buttonhole style used by a placed buttonhole.",
+      "summary_es": "Cambia el estilo de ojal que usa un ojal colocado.",
+      "where": "Property Editor (buttonhole selected with Select/Move Button) ▶ Style",
+      "params": [
+        {
+          "name": "Style",
+          "type": "choice-list",
+          "note": "Drop-down of the available buttonhole styles."
+        }
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "buttonhole.mirror-paste",
+      "area": "buttonhole",
+      "name": "Mirror-paste buttonhole position",
+      "name_es": "Pegar ojal en espejo (solo posición)",
+      "ref": "Mirror Paste (Position Only)",
+      "kind": "action",
+      "summary": "Pastes copied buttonholes at mirrored positions; a preview follows the pointer in the 2D window until a click confirms.",
+      "summary_es": "Pega los ojales copiados en posiciones reflejadas; una vista previa sigue al puntero en la ventana 2D hasta que se confirma con un clic.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move > Mirror Paste",
+      "shortcut": "Ctrl+R",
+      "params": [
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Spacing between the pasted items when several are created."
+        },
+        {
+          "name": "Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many are created in one paste."
+        },
+        {
+          "name": "Position",
+          "type": "number",
+          "note": "2D window only: exact place of the pasted item. The manual does not describe the form of the value."
+        }
+      ],
+      "behaviour": [
+        "Requires a Copy first.",
+        "Only positions are mirrored; other properties such as Angle are not.",
+        "A right click before placing opens the Paste window for interval and count.",
+        "Several buttonholes can be selected, copied and mirror pasted together.",
+        "After choosing the command, click the pattern that should receive the mirrored buttonholes.",
+        "Right-clicking the pattern instead opens the Paste window to create more at an Interval; in the 2D window it also has Position."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000969768,
+        115012338448,
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.move",
+      "area": "buttonhole",
+      "name": "Move buttonhole",
+      "name_es": "Mover ojal",
+      "ref": "Select/Move Button (Move Buttonhole)",
+      "kind": "action",
+      "summary": "Buttonholes are dragged to a new position with the same Select/Move Button tool used for buttons.",
+      "summary_es": "Los ojales se arrastran a otra posición con la misma herramienta Select/Move Button que se usa para los botones.",
+      "where": "Main Menu > Materials > Button > Select/Move Button; 3D Toolbar > Select/Move Button",
+      "params": [
+        {
+          "name": "Right-click while dragging",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window."
+        }
+      ],
+      "behaviour": [
+        "Dragging works on the 2D pattern and on the 3D garment.",
+        "Several buttonholes selected in the 2D window move together (since 2.4.0).",
+        "A buttonhole can only be moved inside the boundary of its pattern."
+      ],
+      "sources": [
+        115000887488
+      ]
+    },
+    {
+      "key": "buttonhole.move.by-distance",
+      "area": "buttonhole",
+      "name": "Move buttonhole by distance",
+      "name_es": "Mover ojal por distancia",
+      "ref": "Moving Distance (Move Buttonholes with Distance Input)",
+      "kind": "action",
+      "summary": "During a drag, a right click opens a window in which the move is entered numerically.",
+      "summary_es": "Durante un arrastre, un clic con el botón derecho abre una ventana en la que el desplazamiento se introduce numéricamente.",
+      "where": "Select/Move Button > drag with left button, then right-click in the 2D or 3D window",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "How far the buttonhole travels from its original place."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Distance of the buttonhole centre from the left, right, top or bottom of the pattern outline."
+        }
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000887488
+      ]
+    },
+    {
+      "key": "buttonhole.paste",
+      "area": "buttonhole",
+      "name": "Paste buttonhole",
+      "name_es": "Pegar ojal",
+      "ref": "Paste",
+      "kind": "action",
+      "summary": "After a copy, a left click drops a duplicate buttonhole at the clicked point.",
+      "summary_es": "Después de copiar, un clic con el botón izquierdo coloca un ojal duplicado en el punto donde se hace clic.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "shortcut": "Ctrl+V",
+      "params": [
+        {
+          "name": "Right-click instead of left-click",
+          "type": "modifier",
+          "note": "Opens the Paste window for repeated, measured pasting."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Spacing between the pasted items when several are created."
+        },
+        {
+          "name": "Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many are created in one paste."
+        },
+        {
+          "name": "Position",
+          "type": "number",
+          "note": "2D window only: exact place of the pasted item. The manual does not describe the form of the value."
+        }
+      ],
+      "behaviour": [
+        "Single copy: after Paste, click the pattern that should receive the buttonhole.",
+        "Several copies: after Paste, right-click the pattern to open the Paste window, enter Interval and Number of Buttons/Buttonholes, and confirm.",
+        "In the 2D window the Paste window additionally has Position fields to set the exact location.",
+        "In the 3D window the Paste window offers only Interval and Number of Buttons/Buttonholes."
+      ],
+      "sources": [
+        115000969648,
+        115012338448,
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.paste.window",
+      "area": "buttonhole",
+      "name": "Paste several buttonholes at intervals",
+      "name_es": "Pegar varios ojales a intervalos",
+      "ref": "Paste (Input Interval/Number/Position)",
+      "kind": "panel",
+      "summary": "A window, opened by right-clicking the target spot after Paste, that pastes a series of buttonholes with a fixed spacing and an exact position.",
+      "summary_es": "Una ventana que se abre al hacer clic con el botón derecho en el punto de destino después de Paste y que pega una serie de ojales con un espaciado fijo y una posición exacta.",
+      "where": "Select/Move Button > Copy > Paste > right-click the target location",
+      "params": [
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Distance between consecutive copies."
+        },
+        {
+          "name": "Number of Buttons/Buttonholes",
+          "type": "int",
+          "note": "How many copies to create."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Distance of the copy centre from the left, right, top or bottom of the pattern outline (since 2.5.0)."
+        }
+      ],
+      "behaviour": [
+        "Also reachable during a mirror paste, by right-clicking before placing."
+      ],
+      "sources": [
+        115000969648,
+        115000969768
+      ]
+    },
+    {
+      "key": "buttonhole.prop.angle",
+      "area": "buttonhole",
+      "name": "Buttonhole rotation angle",
+      "name_es": "Ángulo de giro del ojal",
+      "ref": "Buttonhole Transformation > Angle",
+      "kind": "property",
+      "summary": "Rotates one placed buttonhole by the angle entered.",
+      "summary_es": "Gira un ojal colocado según el ángulo introducido.",
+      "where": "Property Editor of a buttonhole selected with Select/Move Button",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "angle"
+        }
+      ],
+      "sources": [
+        115002382548
+      ]
+    },
+    {
+      "key": "buttonhole.prop.bind-position",
+      "area": "buttonhole",
+      "name": "Buttonhole bind position",
+      "name_es": "Posición de enlace del ojal",
+      "ref": "Bind Position",
+      "kind": "property",
+      "summary": "Sets the bind position of the buttonhole as a percentage.",
+      "summary_es": "Establece la posición de enlace del ojal como porcentaje.",
+      "where": "Property Editor of a buttonhole selected with Select/Move Button",
+      "params": [
+        {
+          "name": "Bind Position",
+          "type": "percent",
+          "note": "Can also be typed as a length in the program's current unit."
+        }
+      ],
+      "behaviour": [
+        "The manual does not define the term; it is presumably the point along the hole at which a fastened button is held."
+      ],
+      "sources": [
+        115002382548,
+        360000512488
+      ]
+    },
+    {
+      "key": "buttonhole.prop.measurements-2d",
+      "area": "buttonhole",
+      "name": "Buttonhole position measurements in 2D",
+      "name_es": "Medidas de posición del ojal en 2D",
+      "ref": "2D Measurements > To Center",
+      "kind": "property",
+      "summary": "Shows, on the flat pattern, the distance from the centre of a buttonhole to the pattern edges, one switch per direction.",
+      "summary_es": "Muestra, en el patrón plano, la distancia desde el centro de un ojal hasta los bordes del patrón, con un interruptor por dirección.",
+      "where": "Object Browser > Buttonhole Property Editor > 2D Measurements > To Center",
+      "params": [
+        {
+          "name": "Left",
+          "type": "bool"
+        },
+        {
+          "name": "Right",
+          "type": "bool"
+        },
+        {
+          "name": "Up",
+          "type": "bool"
+        },
+        {
+          "name": "Down",
+          "type": "bool"
+        }
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000970908,
+        115002382548
+      ]
+    },
+    {
+      "key": "buttonhole.prop.style",
+      "area": "buttonhole",
+      "name": "Style of a placed buttonhole",
+      "name_es": "Estilo de un ojal colocado",
+      "ref": "Style",
+      "kind": "property",
+      "summary": "Chooses which buttonhole style a placed buttonhole uses.",
+      "summary_es": "Elige qué estilo de ojal usa un ojal colocado.",
+      "where": "Property Editor of a buttonhole selected with Select/Move Button",
+      "sources": [
+        115002382348,
+        115002382548
+      ]
+    },
+    {
+      "key": "buttonhole.prop.z-offset",
+      "area": "buttonhole",
+      "name": "Buttonhole Z offset",
+      "name_es": "Desplazamiento Z del ojal",
+      "ref": "Buttonhole Transformation > Z-Offset",
+      "kind": "property",
+      "summary": "Lifts the buttonhole off the fabric surface so that it stays visible.",
+      "summary_es": "Separa el ojal de la superficie del tejido para que siga visible.",
+      "where": "Property Editor of a buttonhole selected with Select/Move Button",
+      "params": [
+        {
+          "name": "Z-Offset",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Needed when additional thickness or a displacement map on the fabric would otherwise bury the buttonhole."
+      ],
+      "sources": [
+        115002382548
+      ]
+    },
+    {
+      "key": "buttonhole.register",
+      "area": "buttonhole",
+      "name": "Register a custom buttonhole",
+      "name_es": "Registrar un ojal personalizado",
+      "ref": "Register Buttonhole",
+      "kind": "action",
+      "summary": "Turns a custom image into a buttonhole shape that buttonhole styles can use.",
+      "summary_es": "Convierte una imagen personalizada en una forma de ojal que pueden usar los estilos de ojal.",
+      "where": "Main Menu ▶ Materials ▶ Button ▶ Register Buttonhole; Object Browser ▶ Buttonhole tab ▶ select a style ▶ Property Editor ▶ Register Buttonhole (next to Shape)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "Uploaded with the + button."
+        }
+      ],
+      "behaviour": [
+        "The Register Buttonhole window is confirmed with OK.",
+        "The registered buttonhole then appears in the Shape list of buttonhole styles.",
+        "It is saved automatically under CLO-ENTERPRISE ▶ Assets_ver. x.x.xx ▶ Preferences ▶ Button_Preset."
+      ],
+      "sources": [
+        115015739667
+      ]
+    },
+    {
+      "key": "buttonhole.register-image",
+      "area": "buttonhole",
+      "name": "Register an image as a buttonhole shape",
+      "name_es": "Registrar una imagen como forma de ojal",
+      "ref": "Register Buttonhole / Create Buttonhole",
+      "kind": "panel",
+      "summary": "A window that adds a custom picture to the list of buttonhole shapes.",
+      "summary_es": "Una ventana que añade una imagen personalizada a la lista de formas de ojal.",
+      "where": "Main Menu > Materials > Button > Register Buttonhole; Object Browser > Buttonhole Tab > select a style > Property Editor > Shape > + button",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Image (+ button)",
+          "type": "file",
+          "note": "Opens a file browser to pick the picture."
+        }
+      ],
+      "behaviour": [
+        "Other required fields exist in the window but are not named in the manual.",
+        "After OK the new shape appears in the Shape list of the Property Editor.",
+        "The registered shape is stored in the program's assets folder, under Preferences > Buttons_Preset."
+      ],
+      "sources": [
+        115013216127
+      ]
+    },
+    {
+      "key": "buttonhole.select-move",
+      "area": "buttonhole",
+      "name": "Select and move buttonholes",
+      "name_es": "Seleccionar y mover ojales",
+      "ref": "Select/Move Button (buttonhole)",
+      "kind": "tool",
+      "summary": "Buttonholes are selected and dragged with the same tool as buttons, in the 2D or the 3D window.",
+      "summary_es": "Los ojales se seleccionan y se arrastran con la misma herramienta que los botones, en la ventana 2D o en la 3D.",
+      "where": "3D Toolbar ▶ Select/Move Button",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Moving Distance window."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Moving Distance window."
+        }
+      ],
+      "behaviour": [
+        "Clicking and dragging moves the buttonhole freely.",
+        "In the 2D window, right-clicking while moving opens the Moving Distance window."
+      ],
+      "sources": [
+        360000512488
+      ]
+    },
+    {
+      "key": "buttonhole.set-number-of-sewing-layers",
+      "area": "buttonhole",
+      "name": "Set number of sewing layers (buttonhole)",
+      "name_es": "Definir número de capas cosidas (ojal)",
+      "ref": "Set Number of Sewing Layers (Buttonhole)",
+      "kind": "action",
+      "summary": "Sets through how many layers of cloth the buttonhole goes.",
+      "summary_es": "Establece por cuántas capas de tejido pasa el ojal.",
+      "where": "2D or 3D window ▶ Select/Move Button tool ▶ right-click on a Buttonhole ▶ Set Number of Sewing Layers",
+      "params": [
+        {
+          "name": "Number of layers",
+          "type": "int",
+          "note": "The manual's example: a button placket that is folded, or made of two pattern pieces, counts as 2."
+        }
+      ],
+      "behaviour": [
+        "A pop-up asks for the number of layers.",
+        "The connections between the layers are worked out automatically from the drape in the 3D window.",
+        "Those connections can afterwards be set again or repositioned by dragging with the Select/Move Button tool.",
+        "The command can be run on either the buttonhole or the button of the pair that should come together."
+      ],
+      "sources": [
+        115012338448
+      ]
+    },
+    {
+      "key": "buttonhole.sewing-layers",
+      "area": "buttonhole",
+      "name": "Set sewing layers of a buttonhole",
+      "name_es": "Fijar capas de costura del ojal",
+      "ref": "Set Number of Sewing Layers",
+      "kind": "action",
+      "summary": "Tells a buttonhole how many layers of pattern it passes through.",
+      "summary_es": "Indica a un ojal por cuántas capas de patrón pasa.",
+      "where": "Right-click a buttonhole in the 2D or 3D window with Select/Move Button or Select/Move",
+      "params": [
+        {
+          "name": "Number of Sewing Layers",
+          "type": "int"
+        }
+      ],
+      "behaviour": [
+        "After setting the count, the Select/Move Button tool is used to adjust the buttonhole's place on each pattern."
+      ],
+      "sources": [
+        360001042867
+      ]
+    },
+    {
+      "key": "buttonhole.style-list",
+      "area": "buttonhole",
+      "name": "Buttonhole style list",
+      "name_es": "Lista de estilos de ojal",
+      "ref": "Buttonhole List Window (Object Browser > Buttonhole Tab)",
+      "kind": "panel",
+      "summary": "The list of buttonhole styles of the document, where styles are created, duplicated, applied and edited.",
+      "summary_es": "La lista de estilos de ojal del documento, donde los estilos se crean, se duplican, se aplican y se editan.",
+      "where": "Object Browser > Buttonhole Tab",
+      "behaviour": [
+        "A Default Buttonhole style is used when nothing else is set.",
+        "The Default Buttonhole cannot be deleted.",
+        "Edits to the Default Buttonhole last only until the program is restarted.",
+        "The apply article's objective also mentions putting a fabric material (.zfab) on buttonholes, without giving steps."
+      ],
+      "sources": [
+        115002278467,
+        115002382348
+      ]
+    },
+    {
+      "key": "buttonhole.style.add",
+      "area": "buttonhole",
+      "name": "Add buttonhole style",
+      "name_es": "Añadir estilo de ojal",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Creates a new buttonhole style in the list.",
+      "summary_es": "Crea un nuevo estilo de ojal en la lista.",
+      "where": "Object Browser > Buttonhole Tab > Add",
+      "behaviour": [
+        "New styles are named Buttonhole 1, Buttonhole 2 and so on."
+      ],
+      "sources": [
+        115000970328
+      ]
+    },
+    {
+      "key": "buttonhole.style.assign-new",
+      "area": "buttonhole",
+      "name": "Assign a new buttonhole style to selection",
+      "name_es": "Asignar un estilo de ojal nuevo",
+      "ref": "Assigned to New Fabric",
+      "kind": "action",
+      "summary": "Creates a fresh buttonhole style, adds it to the list and applies it to the selected buttonholes in one step.",
+      "summary_es": "Crea un estilo de ojal nuevo, lo añade a la lista y lo aplica a los ojales seleccionados en un solo paso.",
+      "where": "Object Browser > Buttonhole Tab > Assigned to New Fabric",
+      "sources": [
+        115002382348
+      ]
+    },
+    {
+      "key": "buttonhole.style.assign-selected",
+      "area": "buttonhole",
+      "name": "Assign style to selected buttonholes",
+      "name_es": "Asignar estilo a los ojales seleccionados",
+      "ref": "Assigned to Selected Patterns",
+      "kind": "action",
+      "summary": "Applies the style highlighted in the list to the buttonholes currently selected.",
+      "summary_es": "Aplica el estilo resaltado en la lista a los ojales seleccionados en ese momento.",
+      "where": "Object Browser > Buttonhole Tab > Assigned to Selected Patterns",
+      "sources": [
+        115002382348
+      ]
+    },
+    {
+      "key": "buttonhole.style.copy",
+      "area": "buttonhole",
+      "name": "Duplicate buttonhole style",
+      "name_es": "Duplicar estilo de ojal",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Makes a new style with the same properties as the selected one.",
+      "summary_es": "Crea un estilo nuevo con las mismas propiedades que el seleccionado.",
+      "where": "Object Browser > Buttonhole Tab > Copy",
+      "sources": [
+        115000931607
+      ]
+    },
+    {
+      "key": "buttonhole.style.delete",
+      "area": "buttonhole",
+      "name": "Delete buttonhole style",
+      "name_es": "Eliminar estilo de ojal",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected buttonhole style.",
+      "summary_es": "Elimina el estilo de ojal seleccionado.",
+      "where": "Object Browser > Buttonhole Tab > select a style > Delete key, or right-click > Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "The Default Buttonhole cannot be deleted."
+      ],
+      "sources": [
+        115000931067
+      ]
+    },
+    {
+      "key": "buttonhole.style.material",
+      "area": "buttonhole",
+      "name": "Buttonhole material",
+      "name_es": "Material del ojal",
+      "ref": "Material",
+      "kind": "property",
+      "summary": "Sets how the buttonhole stitching looks.",
+      "summary_es": "Establece el aspecto de la costura del ojal.",
+      "where": "Object Browser > Buttonhole Tab > Property Editor > Material",
+      "params": [
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Material type",
+          "type": "choice-list"
+        },
+        {
+          "name": "Opacity",
+          "type": "percent"
+        }
+      ],
+      "sources": [
+        115007969827
+      ]
+    },
+    {
+      "key": "buttonhole.style.name",
+      "area": "buttonhole",
+      "name": "Buttonhole style name",
+      "name_es": "Nombre del estilo de ojal",
+      "ref": "Change Name",
+      "kind": "property",
+      "summary": "Renames a buttonhole style.",
+      "summary_es": "Cambia el nombre de un estilo de ojal.",
+      "where": "Object Browser > Buttonhole Tab > Property Editor > Change Name",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115000931907
+      ]
+    },
+    {
+      "key": "buttonhole.style.reset",
+      "area": "buttonhole",
+      "name": "Reset buttonhole style",
+      "name_es": "Restablecer estilo de ojal",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Returns all properties of a buttonhole style to their default values.",
+      "summary_es": "Devuelve todas las propiedades de un estilo de ojal a sus valores por defecto.",
+      "where": "Object Browser > Buttonhole Tab > right-click a style > Reset",
+      "since": "2.5.0",
+      "sources": [
+        115000931867
+      ]
+    },
+    {
+      "key": "buttonhole.style.shape",
+      "area": "buttonhole",
+      "name": "Buttonhole shape",
+      "name_es": "Forma del ojal",
+      "ref": "Shape",
+      "kind": "property",
+      "summary": "Picks the drawn shape of the buttonhole from a drop-down of presets and registered images.",
+      "summary_es": "Elige la forma dibujada del ojal desde un desplegable de preajustes e imágenes registradas.",
+      "where": "Object Browser > Buttonhole Tab > Property Editor > Shape",
+      "params": [
+        {
+          "name": "Shape",
+          "type": "choice-list",
+          "note": "Preset shapes plus any registered custom images."
+        },
+        {
+          "name": "+ button",
+          "type": "modifier",
+          "note": "Opens the Create Buttonhole window to register an image."
+        }
+      ],
+      "behaviour": [
+        "Changing the shape updates every buttonhole that uses the style."
+      ],
+      "sources": [
+        115000932147,
+        115013216127
+      ]
+    },
+    {
+      "key": "buttonhole.style.size",
+      "area": "buttonhole",
+      "name": "Buttonhole size",
+      "name_es": "Tamaño del ojal",
+      "ref": "Size",
+      "kind": "property",
+      "summary": "Sets the size of the buttonholes of the style by typing a value.",
+      "summary_es": "Establece el tamaño de los ojales del estilo escribiendo un valor.",
+      "where": "Object Browser > Buttonhole Tab > Property Editor > Size",
+      "params": [
+        {
+          "name": "Size",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "When a fastened button has Link to Fastened Buttonhole on, a change of the button width is carried over to this buttonhole."
+      ],
+      "sources": [
+        115000573587,
+        115002279827
+      ]
+    }
+  ]
+}

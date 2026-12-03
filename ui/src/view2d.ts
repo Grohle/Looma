@@ -1,0 +1,1343 @@
+// The pattern table: the flat pieces, drawn on a 2D canvas, and the tools that work on them.
+//
+// Shapes come from the engine as polylines; this file draws them, finds what is under the
+// pointer, and turns gestures into commands. It never computes a curve or changes a pattern
+// itself.
+
+import type { App, Stretch, Tool } from './app';
+import type { EdgeRef, InnerData, PatternData, SeamData } from './engine';
+import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, dragHandle, type Drawn, edgesOf, type EdgeNodes, insertInner, locate, moveInner, type P, pathArgs, removeInner, setHandles, type Side } from './nodes';
+import { t } from './strings';
+import { TrimTable } from './trims2d';
+import { TableTools } from './table-tools';
+
+/** Where the pointer is over, on the table. */
+export type Hit =
+  | { kind: 'point'; pattern: number; point: number }
+  | { kind: 'edge'; pattern: number; point: number; at: number; where: P }
+  | { kind: 'inner'; pattern: number; point: number; k: number }
+  | { kind: 'handle'; pattern: number; point: number; k: number; side: Side }
+  | { kind: 'line'; pattern: number; id: number }
+  | { kind: 'pattern'; id: number }
+  | null;
+
+/** A path of a piece: its outline, or a line inside it. */
+interface Path {
+  inner: InnerData | null;
+  nodes: EdgeNodes[];
+  /** Each edge on the table. */
+  lines: P[][];
+}
+
+// ---- geometry: plain helpers, no garment knowledge ------------------------------------------
+
+export function toTable(p: PatternData, q: P): P {
+  const a = (p.rotation * Math.PI) / 180;
+  const [c, s] = [Math.cos(a), Math.sin(a)];
+  return [q[0] * c - q[1] * s + p.position[0], q[0] * s + q[1] * c + p.position[1]];
+}
+
+export function fromTable(p: PatternData, q: P): P {
+  const a = (-p.rotation * Math.PI) / 180;
+  const [c, s] = [Math.cos(a), Math.sin(a)];
+  const [x, y] = [q[0] - p.position[0], q[1] - p.position[1]];
+  return [x * c - y * s, x * s + y * c];
+}
+
+export function insidePolygon(q: P, poly: P[]): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [a, b] = [poly[i]!, poly[j]!];
+    if (a[1] > q[1] !== b[1] > q[1] && q[0] < a[0] + ((q[1] - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) inside = !inside;
+  }
+  return inside;
+}
+
+/** Distance from `q` to a polyline, the closest point, and how far along it that is (0 to 1). */
+export function nearestOnPolyline(q: P, line: P[]): { distance: number; at: number; where: P } {
+  let total = 0;
+  for (let i = 1; i < line.length; i++) total += Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]);
+  let best = { distance: Infinity, at: 0, where: line[0] ?? ([0, 0] as P) };
+  let walked = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1]!, line[i]!];
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const len2 = dx * dx + dy * dy;
+    const u = len2 > 0 ? Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / len2)) : 0;
+    const where: P = [a[0] + dx * u, a[1] + dy * u];
+    const distance = Math.hypot(q[0] - where[0], q[1] - where[1]);
+    const len = Math.sqrt(len2);
+    if (distance < best.distance) best = { distance, at: total > 0 ? (walked + len * u) / total : 0, where };
+    walked += len;
+  }
+  return best;
+}
+
+function pairs(flat: number[]): P[] {
+  const out: P[] = [];
+  for (let i = 0; i + 1 < flat.length; i += 2) out.push([flat[i]!, flat[i + 1]!]);
+  return out;
+}
+
+/** The part of a polyline between two shares of its length. */
+export function partOf(line: P[], [from, to]: [number, number]): P[] {
+  let total = 0;
+  for (let i = 1; i < line.length; i++) total += dist(line[i - 1]!, line[i]!);
+  const out: P[] = [];
+  let walked = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1]!, line[i]!];
+    const length = dist(a, b);
+    const at = (share: number): P => {
+      const u = length > 0 ? Math.max(0, Math.min(1, (share * total - walked) / length)) : 0;
+      return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+    };
+    if (walked + length >= from * total - 1e-6 && walked <= to * total + 1e-6) {
+      if (out.length === 0) out.push(at(from));
+      out.push(walked + length <= to * total ? b : at(to));
+    }
+    walked += length;
+  }
+  return out.length > 1 ? out : line;
+}
+
+function midpoint(line: P[]): P {
+  return nearestOnPolyline(line[Math.floor(line.length / 2)] ?? [0, 0], line).where;
+}
+
+export class View2d {
+  /** The tools and the drawing of production. */
+  readonly more: TableTools;
+  /** Pixels per millimetre, and the table point at the canvas centre. */
+  scale = 0.5;
+  centre: P = [0, 0];
+  private ctx: CanvasRenderingContext2D;
+  private hover: Hit = null;
+  private pointerTable: P = [0, 0];
+  private drag:
+    | { kind: 'pan'; x: number; y: number }
+    | { kind: 'nodes'; last: P; from: P; gesture: string; moved: boolean }
+    | { kind: 'handle'; pattern: number; point: number; k: number; side: Side; gesture: string; alone: boolean }
+    | { kind: 'pull'; pattern: number; point: number; k: number; gesture: string; moved: boolean; from: P }
+    | { kind: 'bend'; pattern: number; point: number; last: P; place: { span: number; t: number }; gesture: string; moved: boolean; from: P }
+    | { kind: 'stretch'; pattern: number; point: number; from: number; to: number }
+    | { kind: 'marquee'; from: P; to: P; more: boolean }
+    | { kind: 'pen'; index: number }
+    | { kind: 'scale'; id: number; grip: P; last: P; gesture: string }
+    | { kind: 'turn'; id: number; start: number; angle: number; gesture: string }
+    | { kind: 'pattern'; id: number; last: P; gesture: string; moved: boolean }
+    | { kind: 'line'; pattern: number; id: number; last: P; gesture: string; moved: boolean }
+    | { kind: 'box'; from: P; to: P }
+    | null = null;
+  /** The piece being drawn with the pen, in table coordinates; on which piece, when it is a line inside one. */
+  private path: Drawn[] = [];
+  private pathOn: number | null = null;
+  /** Anchors chosen with the direct selection tool, as `pattern:point:k`. */
+  private chosen = new Set<string>();
+  /** Shift and Alt as the last pointer event had them. */
+  private shift = false;
+  private alt = false;
+  private pointers = new Map<number, P>();
+  private pinch = 0;
+  private fitted = false;
+  ink = '#ffffff';
+  paper = '#161616';
+  readonly trims: TrimTable;
+  // What the trims are drawn and picked with.
+  readonly toTable = toTable;
+  readonly fromTable = fromTable;
+  readonly part = partOf;
+  readonly nearest = nearestOnPolyline;
+
+  constructor(
+    public canvas: HTMLCanvasElement,
+    private app: App,
+  ) {
+    this.trims = new TrimTable(app, this);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('the 2D canvas is not available');
+    this.ctx = ctx;
+    this.more = new TableTools(app, this);
+    this.listen();
+    new ResizeObserver(() => {
+      if (!this.fitted) this.fit();
+      this.draw();
+    }).observe(canvas);
+  }
+
+  // ---- coordinates --------------------------------------------------------------------------
+
+  toScreen(q: P): P {
+    return [this.canvas.clientWidth / 2 + (q[0] - this.centre[0]) * this.scale, this.canvas.clientHeight / 2 - (q[1] - this.centre[1]) * this.scale];
+  }
+
+  toWorld(x: number, y: number): P {
+    return [this.centre[0] + (x - this.canvas.clientWidth / 2) / this.scale, this.centre[1] - (y - this.canvas.clientHeight / 2) / this.scale];
+  }
+
+  private pattern(id: number): PatternData | undefined {
+    return this.app.state.garment.patterns.find((p) => p.id === id);
+  }
+
+  /** Every edge of a pattern as a polyline on the table. */
+  private edges(p: PatternData): P[][] {
+    const shape = this.app.state.shapes.find((s) => s.pattern === p.id);
+    return (shape?.edges ?? []).map((flat) => pairs(flat).map((q) => toTable(p, q)));
+  }
+
+  private outline(p: PatternData): P[] {
+    return this.edges(p).flatMap((e) => e.slice(0, -1));
+  }
+
+  /** The edge within reach of a place, and where on it; corners do not get in its way. */
+  edgeUnder(q: P): { pattern: number; point: number; at: number; where: P } | null {
+    let best: { pattern: number; point: number; at: number; where: P } | null = null;
+    let reach = 10 / this.scale;
+    for (const p of this.app.state.garment.patterns) {
+      if (p.cutting?.locked) continue;
+      for (const x of this.paths(p)) {
+        x.lines.forEach((line, i) => {
+          const n = nearestOnPolyline(q, line);
+          if (n.distance >= reach) return;
+          reach = n.distance;
+          best = { pattern: p.id, point: x.nodes[i]!.point, at: n.at, where: n.where };
+        });
+      }
+    }
+    return best;
+  }
+
+  pieceUnder(q: P): PatternData | null {
+    return [...this.app.state.garment.patterns].reverse().find((p) => !p.cutting?.locked && insidePolygon(q, this.outline(p))) ?? null;
+  }
+
+  edgeLine(ref: EdgeRef): P[] | null {
+    const p = this.pattern(ref.pattern);
+    if (!p) return null;
+    const path = this.pathOf(p, ref.point);
+    return path?.lines[path.nodes.findIndex((e) => e.point === ref.point)] ?? null;
+  }
+
+  /** The outline of a piece and the lines inside it that can be worked on. */
+  private paths(p: PatternData): Path[] {
+    const shape = this.app.state.shapes.find((s) => s.pattern === p.id);
+    const inner = (p.inner ?? []).map((l) => {
+      const own = shape?.inner.find((x) => x.line === l.id);
+      return { inner: l, nodes: edgesOf(l.points, own?.controls ?? [], l.closed), lines: (own?.edges ?? []).map((flat) => pairs(flat).map((q) => toTable(p, q))) };
+    });
+    return [{ inner: null, nodes: edgesOf(p.points, shape?.controls ?? []), lines: this.edges(p) }, ...inner];
+  }
+
+  private pathOf(p: PatternData, point: number): Path | undefined {
+    return this.paths(p).find((x) => x.nodes.some((e) => e.point === point));
+  }
+
+  /** The path's edges, if its points may be moved. */
+  private free(p: PatternData): Path[] {
+    return this.paths(p).filter((x) => !x.inner?.locked);
+  }
+
+  /** The line of a piece, if any, that is under the pointer. */
+  private lineAt(q: P): { pattern: number; id: number } | null {
+    for (const p of [...this.app.state.garment.patterns].reverse()) {
+      for (const x of this.free(p)) if (x.inner && x.lines.some((line) => nearestOnPolyline(q, line).distance * this.scale <= 8)) return { pattern: p.id, id: x.inner.id };
+    }
+    return null;
+  }
+
+  private anchor(pattern: number, point: number, k: number): { p: PatternData; edges: EdgeNodes[]; anchor: Anchor } | null {
+    const p = this.pattern(pattern);
+    if (!p) return null;
+    const edges = this.pathOf(p, point)?.nodes ?? [];
+    const anchor = anchorsOf(edges).find((a) => a.point === point && a.k === k);
+    return anchor ? { p, edges, anchor } : null;
+  }
+
+  private apply(pattern: number, change: Change, gesture?: string): void {
+    for (const c of change) this.app.run('edge.set-handles', { pattern, point: c.point, handles: c.controls, ...(gesture ? { gesture } : {}) }, gesture !== undefined);
+  }
+
+  /** The pattern whose anchors are being worked on. */
+  private active(): number | null {
+    const s = this.app.ui.selection;
+    return s?.kind === 'pattern' ? s.id : s && 'pattern' in s ? s.pattern : null;
+  }
+
+  /** The anchors whose handles are shown: the chosen ones and, with one chosen, its neighbours. */
+  private withHandles(): { p: PatternData; edges: EdgeNodes[]; anchor: Anchor }[] {
+    const tool = this.app.ui.tool;
+    if (tool !== 'direct' && tool !== 'convert' && tool !== 'bend' && tool !== 'pen') return [];
+    const out: { p: PatternData; edges: EdgeNodes[]; anchor: Anchor }[] = [];
+    for (const { p, nodes: edges } of this.app.state.garment.patterns.flatMap((p) => this.free(p).map((x) => ({ p, nodes: x.nodes })))) {
+      const all = anchorsOf(edges);
+      all.forEach((anchor, i) => {
+        const key = (a: Anchor) => this.chosen.has(`${p.id}:${a.point}:${a.k}`);
+        const near = key(anchor) || key(all[(i + 1) % all.length]!) || key(all[(i + all.length - 1) % all.length]!);
+        const edge = this.app.ui.selection;
+        const ofEdge = edge?.kind === 'edge' && edge.pattern === p.id && (anchor.point === edge.point || all.find((a, j) => a.k === 0 && j > all.findIndex((b) => b.point === edge.point && b.k === 0)) === anchor || (anchor === all[0] && edges.at(-1)?.point === edge.point));
+        if (near || ofEdge) out.push({ p, edges, anchor });
+      });
+    }
+    return out;
+  }
+
+  /** The grips round the selected piece: where each is (table), and which side of the piece it holds. */
+  private grips(): { p: PatternData; box: P[]; turn: P; list: { at: P; grip: P }[] } | null {
+    const s = this.app.ui.selection;
+    if (this.app.ui.tool !== 'select' || s?.kind !== 'pattern') return null;
+    const p = this.pattern(s.id);
+    const flat = this.app.state.shapes.find((x) => x.pattern === s.id)?.edges.flatMap(pairs) ?? [];
+    if (!p || flat.length === 0) return null;
+    const xs = flat.map((q) => q[0]);
+    const ys = flat.map((q) => q[1]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const list = ([-1, 0, 1] as const).flatMap((gx) =>
+      ([-1, 0, 1] as const).flatMap((gy) => (gx === 0 && gy === 0 ? [] : [{ grip: [gx, gy] as P, at: toTable(p, [(x0 + x1) / 2 + (gx * (x1 - x0)) / 2, (y0 + y1) / 2 + (gy * (y1 - y0)) / 2]) }])),
+    );
+    const box = ([[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as P[]).map((q) => toTable(p, q));
+    return { p, box, list, turn: toTable(p, [(x0 + x1) / 2, y1 + 26 / this.scale]) };
+  }
+
+  /** Shows every pattern, with a margin. */
+  fit(): void {
+    const all = this.app.state.garment.patterns.flatMap((p) => this.outline(p));
+    const [w, h] = [this.canvas.clientWidth, this.canvas.clientHeight];
+    if (w < 10 || h < 10) return;
+    this.fitted = true;
+    // The tools lie over the left of the table: the pieces are shown in what they leave.
+    const bar = this.canvas.parentElement?.querySelector('.tool-bar');
+    const covered = bar ? bar.getBoundingClientRect().right - this.canvas.getBoundingClientRect().left : 0;
+    const free = Math.max(w - covered, w / 3);
+    if (all.length === 0) {
+      this.scale = Math.min(w, h) / 1600;
+      this.centre = [0, 0];
+    } else {
+      const xs = all.map((q) => q[0]);
+      const ys = all.map((q) => q[1]);
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      this.scale = Math.max(0.02, Math.min(4, Math.min((free - 48) / (x1 - x0), (h - 96) / (y1 - y0))));
+      this.centre = [(x0 + x1) / 2 - (w - free) / 2 / this.scale, (y0 + y1) / 2];
+    }
+    this.draw();
+  }
+
+  // ---- hit testing --------------------------------------------------------------------------
+
+  private hit(q: P, wantParts: boolean): Hit {
+    const reach = 9 / this.scale;
+    const patterns = this.app.state.garment.patterns.filter((p) => !p.cutting?.locked).reverse();
+    if (wantParts) {
+      for (const { p, anchor } of this.withHandles()) {
+        for (const side of ['in', 'out'] as const) {
+          const handle = anchor[side];
+          if (!handle || dist(handle, anchor.p) * this.scale < 4) continue;
+          if (dist(toTable(p, handle), q) <= reach) return { kind: 'handle', pattern: p.id, point: anchor.point, k: anchor.k, side };
+        }
+      }
+      for (const p of patterns) {
+        for (const a of this.free(p).flatMap((x) => anchorsOf(x.nodes))) if (a.k > 0 && dist(toTable(p, a.p), q) <= reach) return { kind: 'inner', pattern: p.id, point: a.point, k: a.k };
+      }
+      for (const p of patterns) {
+        for (const edge of this.free(p).flatMap((x) => x.nodes)) {
+          if (dist(toTable(p, edge.start), q) <= reach) return { kind: 'point', pattern: p.id, point: edge.point };
+        }
+      }
+      let best: Hit = null;
+      let bestDistance = reach;
+      for (const p of patterns) {
+        for (const x of this.free(p)) {
+          x.lines.forEach((line, i) => {
+            const n = nearestOnPolyline(q, line);
+            if (n.distance < bestDistance) {
+              bestDistance = n.distance;
+              best = { kind: 'edge', pattern: p.id, point: x.nodes[i]!.point, at: n.at, where: n.where };
+            }
+          });
+        }
+      }
+      if (best) return best;
+    }
+    const line = wantParts ? null : this.lineAt(q);
+    if (line) return { kind: 'line', ...line };
+    for (const p of patterns) if (insidePolygon(q, this.outline(p))) return { kind: 'pattern', id: p.id };
+    return null;
+  }
+
+  // ---- drawing ------------------------------------------------------------------------------
+
+  draw(): void {
+    const { ctx, canvas } = this;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const [w, h] = [canvas.clientWidth, canvas.clientHeight];
+    if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = this.paper;
+    ctx.fillRect(0, 0, w, h);
+    this.drawGrid(w, h);
+
+    const { garment } = this.app.state;
+    const ui = this.app.ui;
+    const sel = ui.selection;
+    const path = (line: P[], close = false) => {
+      ctx.beginPath();
+      line.forEach((q, i) => {
+        const [x, y] = this.toScreen(q);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      if (close) ctx.closePath();
+    };
+
+    for (const p of garment.patterns) {
+      const selected = ui.also.includes(p.id) || (sel?.kind === 'pattern' && sel.id === p.id) || (sel !== null && 'pattern' in sel && sel.pattern === p.id);
+      const fabric = garment.fabrics.find((f) => f.id === p.fabric);
+      path(this.outline(p), true);
+      ctx.globalAlpha = p.cutting?.locked ? 0.2 : 0.5;
+      ctx.fillStyle = fabric?.color ?? '#cccccc';
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = this.ink;
+      ctx.lineWidth = selected ? 2 : 1;
+      // The twin of the selected piece, which follows it, is outlined too.
+      if (!selected && garment.twins.some((x) => [x.a, x.b].includes(p.id) && [x.a, x.b].includes(this.active() ?? -1))) {
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 3]);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      this.drawInner(p, path);
+      this.drawMarks(p, path);
+      ctx.fillStyle = this.ink;
+      ctx.font = `${selected ? 600 : 400} 12px Inter, system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      // Shortened to what fits in the piece, and left out when that is nothing to read.
+      const shape = this.outline(p).map((q) => this.toScreen(q));
+      const span = (i: 0 | 1) => [Math.min(...shape.map((q) => q[i])), Math.max(...shape.map((q) => q[i]))] as const;
+      const [[x0, x1], [y0, y1]] = [span(0), span(1)];
+      const [cx, cy, room] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0 - 16];
+      let name = p.name;
+      while (name.length > 3 && ctx.measureText(name).width > room) name = `${name.replace(/…$/, '').slice(0, -1).trimEnd()}…`;
+      if (ctx.measureText(name).width <= room) ctx.fillText(name, cx, cy);
+    }
+
+    // Seams: both edges drawn heavier, each carrying the seam's number, so a pair is found by eye.
+    // Their numbers would crowd a small piece, so they show only while seams are what is being
+    // looked at: the sewing tool in hand, the seams list open, or a seam selected.
+    const numbered = ui.tool === 'sew' || ui.tab === 'seams' || sel?.kind === 'seam';
+    garment.seams.forEach((seam, index) => this.drawSeam(seam, index + 1, sel?.kind === 'seam' && sel.id === seam.id, numbered, path));
+
+    this.trims.draw(ctx, path);
+    const drawing = ui.tool === 'direct' || ui.tool === 'pen' || ui.tool === 'add' || ui.tool === 'remove' || ui.tool === 'convert' || ui.tool === 'bend';
+    const line = (from: P, to: P) => {
+      path([from, to]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    };
+    ctx.strokeStyle = this.ink;
+    for (const { p, anchor } of this.withHandles()) {
+      const centre = toTable(p, anchor.p);
+      for (const handle of [anchor.in, anchor.out]) {
+        if (!handle || dist(handle, anchor.p) * this.scale < 4) continue;
+        const end = toTable(p, handle);
+        line(centre, end);
+        const [x, y] = this.toScreen(end);
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = this.ink;
+        ctx.fill();
+      }
+    }
+    for (const p of garment.patterns) {
+      if (!drawing) continue;
+      for (const a of this.free(p).flatMap((x) => anchorsOf(x.nodes))) {
+        const [x, y] = this.toScreen(toTable(p, a.p));
+        // Corners, which end the edges seams join, are squares; curve points inside an edge are round.
+        ctx.beginPath();
+        if (a.k === 0) ctx.rect(x - 3.5, y - 3.5, 7, 7);
+        else ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = this.chosen.has(`${p.id}:${a.point}:${a.k}`) ? this.ink : this.paper;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+    const grips = this.grips();
+    if (grips) {
+      path(grips.box, true);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const g of grips.list) {
+        const [x, y] = this.toScreen(g.at);
+        ctx.fillStyle = this.paper;
+        ctx.fillRect(x - 3.5, y - 3.5, 7, 7);
+        ctx.strokeRect(x - 3.5, y - 3.5, 7, 7);
+      }
+      const [tx, ty] = this.toScreen(grips.turn);
+      ctx.beginPath();
+      ctx.arc(tx, ty, 5, 0, Math.PI * 2);
+      ctx.fillStyle = this.paper;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    const emphasise = (ref: EdgeRef | null, width: number, dash: number[] = []) => {
+      const line = ref && this.edgeLine(ref);
+      if (!line) return;
+      path(line);
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.strokeStyle = this.ink;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    };
+    if (sel?.kind === 'edge') emphasise({ pattern: sel.pattern, point: sel.point }, 3.5);
+    const stretches: Stretch[] = [...(ui.sewFrom ? [ui.sewFrom] : []), ...ui.sewRow, ...(ui.sewFirst ?? [])];
+    if (this.drag?.kind === 'stretch') stretches.push({ pattern: this.drag.pattern, point: this.drag.point, span: [Math.min(this.drag.from, this.drag.to), Math.max(this.drag.from, this.drag.to)] });
+    for (const x of stretches) {
+      const whole = this.edgeLine(x);
+      if (!whole) continue;
+      path(partOf(whole, x.span));
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = this.ink;
+      ctx.stroke();
+    }
+    if (this.hover?.kind === 'edge' && (ui.tool === 'sew' || drawing)) emphasise({ pattern: this.hover.pattern, point: this.hover.point }, 3, [5, 4]);
+    if (ui.tool === 'sew' && ui.sewFrom && this.hover?.kind === 'edge') {
+      // A thread from the edge already picked to the one under the pointer.
+      const from = this.edgeLine(ui.sewFrom);
+      if (from) {
+        path([midpoint(from), this.hover.where]);
+        ctx.setLineDash([2, 4]);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    if (this.drag?.kind === 'box') {
+      const [a, b] = [this.drag.from, this.drag.to];
+      const box: P[] = [a, [b[0], a[1]], b, [a[0], b[1]]];
+      if (ui.tool === 'ellipse') {
+        const [sx, sy] = this.toScreen([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, (Math.abs(b[0] - a[0]) / 2) * this.scale, (Math.abs(b[1] - a[1]) / 2) * this.scale, 0, 0, Math.PI * 2);
+      } else {
+        path(box, true);
+      }
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = this.ink;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const [tx, ty] = this.toScreen([Math.max(a[0], b[0]), Math.min(a[1], b[1])]);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = this.ink;
+      ctx.fillText(`${this.length(Math.abs(b[0] - a[0]))} × ${this.length(Math.abs(b[1] - a[1]))}`, tx, ty + 14);
+    }
+    if (this.drag?.kind === 'marquee') {
+      const [a, b] = [this.drag.from, this.drag.to];
+      path([a, [b[0], a[1]], b, [a[0], b[1]]], true);
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = this.ink;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    this.more.draw(ctx, path);
+    if (this.path.length > 0) this.drawPath(path);
+  }
+
+  /** The piece being drawn: what is there, and the next stretch following the pointer. */
+  private drawPath(path: (line: P[], close?: boolean) => void): void {
+    const { ctx } = this;
+    ctx.strokeStyle = this.ink;
+    ctx.lineWidth = 2;
+    for (let i = 1; i < this.path.length; i++) {
+      const [a, b] = [this.path[i - 1]!, this.path[i]!];
+      path(cubicLine(a.p, a.out, b.in, b.p));
+      ctx.stroke();
+    }
+    const last = this.path.at(-1)!;
+    const first = this.path[0]!;
+    if (this.drag?.kind !== 'pen') {
+      const closing = this.closes(this.pointerTable);
+      const to = closing ? first.p : this.shift ? constrain(last.p, this.pointerTable) : this.pointerTable;
+      path(cubicLine(last.p, last.out, closing ? first.in : to, to));
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    for (const a of this.path) {
+      for (const handle of [a.in, a.out]) {
+        if (dist(handle, a.p) * this.scale < 2) continue;
+        path([a.p, handle]);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        const [x, y] = this.toScreen(handle);
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = this.ink;
+        ctx.fill();
+      }
+      const [x, y] = this.toScreen(a.p);
+      const big = a === first && this.path.length >= 3 && this.closes(this.pointerTable) ? 6 : 3.5;
+      ctx.fillStyle = a === last ? this.ink : this.paper;
+      ctx.fillRect(x - big, y - big, 2 * big, 2 * big);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x - big, y - big, 2 * big, 2 * big);
+    }
+  }
+
+  private closes(q: P): boolean {
+    return this.path.length >= 3 && dist(this.path[0]!.p, q) < 10 / this.scale;
+  }
+
+  /** The lines inside a piece: a hole is empty, a guide is dotted, a fold says which way. */
+  private drawInner(p: PatternData, path: (line: P[], close?: boolean) => void): void {
+    const { ctx } = this;
+    const sel = this.app.ui.selection;
+    for (const { inner: l, lines } of this.paths(p)) {
+      if (!l || lines.length === 0) continue;
+      const line = [...lines.flatMap((e) => e.slice(0, -1)), lines.at(-1)!.at(-1)!];
+      path(line, l.closed);
+      if (l.hole) {
+        ctx.fillStyle = this.paper;
+        ctx.fill();
+      }
+      ctx.globalAlpha = l.locked ? 0.4 : 1;
+      ctx.strokeStyle = this.ink;
+      ctx.lineWidth = sel?.kind === 'line' && sel.id === l.id ? 3 : 1;
+      // Folded under, long dashes; folded over, dash and dot, as on paper patterns.
+      ctx.setLineDash(l.guide ? [1, 4] : l.fold < 180 ? [10, 4] : l.fold > 180 ? [10, 3, 2, 3] : []);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /** What is marked on a piece for cutting: its allowance, grain, notches and notes. */
+  private drawMarks(p: PatternData, path: (line: P[], close?: boolean) => void): void {
+    const { ctx } = this;
+    const cutting = p.cutting;
+    if (!cutting) return;
+    ctx.strokeStyle = this.ink;
+    ctx.fillStyle = this.ink;
+    ctx.lineWidth = 1;
+    const cut = pairs(this.app.state.shapes.find((x) => x.pattern === p.id)?.cut ?? []);
+    if (cut.length > 0) {
+      path(cut.map((q) => toTable(p, q)), true);
+      ctx.globalAlpha = 0.5;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    if (cutting.grain !== 0) {
+      const a = (cutting.grain * Math.PI) / 180;
+      const d: P = [-Math.sin(a) * 50, Math.cos(a) * 50];
+      path([toTable(p, [-d[0], -d[1]]), toTable(p, d)]);
+      ctx.stroke();
+      const [x, y] = this.toScreen(toTable(p, d));
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (const n of cutting.notches) {
+      const line = this.edgeLine({ pattern: p.id, point: n.point });
+      if (!line) continue;
+      const here = partOf(line, [0, Math.max(n.at, 0.001)]).at(-1)!;
+      const near = partOf(line, [Math.max(0, Math.min(n.at, 0.99)), 1]);
+      const along = Math.atan2(near[1]![1] - near[0]![1], near[1]![0] - near[0]![0]) - Math.PI / 2 + (n.angle * Math.PI) / 180;
+      const at = (out: number, side: number): P => [here[0] + Math.cos(along) * out - Math.sin(along) * side, here[1] + Math.sin(along) * out + Math.cos(along) * side];
+      const half = n.length / 2;
+      const marks: Record<typeof n.shape, P[][]> = {
+        slit: [[at(0, 0), at(-n.length, 0)]],
+        wedge: [[at(0, -half), at(-n.length, 0), at(0, half)]],
+        tee: [[at(0, 0), at(-n.length, 0)], [at(-n.length, -half), at(-n.length, half)]],
+        box: [[at(0, -half), at(-n.length, -half), at(-n.length, half), at(0, half)]],
+      };
+      ctx.lineWidth = 1.5;
+      for (const mark of marks[n.shape]) {
+        path(mark);
+        ctx.stroke();
+      }
+    }
+    for (const n of cutting.notes) {
+      const [x, y] = this.toScreen(toTable(p, n.at));
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((-(n.angle + p.rotation) * Math.PI) / 180);
+      ctx.font = '400 11px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      n.text.split('\n').forEach((text, i) => ctx.fillText(text, 0, 16 + i * 14));
+      ctx.restore();
+    }
+  }
+
+  private drawSeam(seam: SeamData, number: number, selected: boolean, numbered: boolean, path: (line: P[]) => void): void {
+    const { ctx } = this;
+    const sides: [EdgeRef, [number, number]][] = [
+      [seam.a, seam.spanA],
+      [seam.b, seam.spanB],
+    ];
+    const lines = sides.map(([edge, span]) => {
+      const whole = this.edgeLine(edge);
+      return whole && partOf(whole, span);
+    });
+    for (const line of lines) {
+      if (!line) continue;
+      path(line);
+      ctx.strokeStyle = this.ink;
+      ctx.lineWidth = selected ? 4 : 2.5;
+      // A seam that is switched off is there, but only just.
+      if (!seam.active) ctx.setLineDash([4, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const [x, y] = this.toScreen(midpoint(line));
+      if (numbered && this.scale > 0.1) {
+        ctx.beginPath();
+        ctx.arc(x, y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = selected ? this.ink : this.paper;
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = selected ? this.paper : this.ink;
+        ctx.font = '600 10px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(number), x, y + 0.5);
+      }
+    }
+    if (selected && lines[0] && lines[1]) {
+      path([midpoint(lines[0]), midpoint(lines[1])]);
+      ctx.setLineDash([2, 4]);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  private drawGrid(w: number, h: number): void {
+    const { ctx } = this;
+    // A line every 10 cm, and every centimetre once they are far enough apart to read.
+    for (const [step, alpha] of [
+      [10, this.scale > 0.9 ? 0.07 : 0],
+      [100, 0.13],
+    ] as const) {
+      if (alpha === 0 || step * this.scale < 6) continue;
+      const [x0, y1] = this.toWorld(0, 0);
+      const [x1, y0] = this.toWorld(w, h);
+      ctx.beginPath();
+      for (let x = Math.ceil(x0 / step) * step; x <= x1; x += step) {
+        const sx = Math.round(this.toScreen([x, 0])[0]) + 0.5;
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, h);
+      }
+      for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) {
+        const sy = Math.round(this.toScreen([0, y])[1]) + 0.5;
+        ctx.moveTo(0, sy);
+        ctx.lineTo(w, sy);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = this.ink;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /** A length in the garment's unit, for labels on the table. */
+  length(mm: number): string {
+    const unit = this.app.state.garment.unit;
+    const value = unit === 'mm' ? mm : unit === 'cm' ? mm / 10 : mm / 25.4;
+    return `${value.toFixed(unit === 'mm' ? 0 : 1)} ${unit}`;
+  }
+
+  // ---- gestures -----------------------------------------------------------------------------
+
+  /** Abandons whatever is half done: a piece being drawn, an edge waiting for its partner. */
+  cancel(): boolean {
+    if (this.more.cancel()) return true;
+    const busy = this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst !== null || this.path.length > 0 || this.app.ui.sewFrom !== null || this.drag !== null || this.chosen.size > 0;
+    const trims = this.trims.cancel();
+    this.path = [];
+    this.drag = null;
+    this.chosen.clear();
+    if (this.app.ui.sewFrom || this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst) this.app.setUi({ sewFrom: null, sewRow: [], sewFirst: null });
+    this.draw();
+    return busy || trims;
+  }
+
+  /** Closes the piece being drawn with the pen. */
+  finishPath(closed = false): void {
+    const on = this.pathOn === null ? undefined : this.pattern(this.pathOn);
+    if (on && this.path.length >= 2) {
+      const flat = this.path.map((a) => ({ p: fromTable(on, a.p), in: fromTable(on, a.in), out: fromTable(on, a.out) }));
+      const made = this.app.run<{ line: number }>('line.add', { pattern: on.id, closed, ...pathArgs(flat, closed) });
+      if (made) this.app.setUi({ selection: { kind: 'line', pattern: on.id, id: made.line }, tool: 'direct' });
+    } else if (this.path.length >= 3) {
+      const made = this.app.run<{ pattern: number }>('pattern.add-path', pathArgs(this.path));
+      if (made) this.app.setUi({ selection: { kind: 'pattern', id: made.pattern }, tool: 'direct' });
+    } else if (this.path.length > 0) {
+      this.app.say(t('table.morePoints'));
+      return;
+    }
+    this.path = [];
+    this.draw();
+  }
+
+  /** Delete, on the table: takes back the pen's last point, or removes the chosen ones. Returns whether it did anything. */
+  removeChosen(): boolean {
+    if (this.more.cancel(true)) return true;
+    if (this.path.length > 0) {
+      this.path.pop();
+      this.draw();
+      return true;
+    }
+    if (this.chosen.size === 0) return false;
+    const gesture = this.app.gesture();
+    // Curve points from the last to the first, so that the numbers of the others stay true.
+    const all = [...this.chosen].map((key) => key.split(':').map(Number) as [number, number, number]).sort((a, b) => b[2] - a[2]);
+    this.chosen.clear();
+    for (const [pattern, point, k] of all) this.removeAnchor(pattern, point, k, gesture);
+    return true;
+  }
+
+  /** Where a tool that draws starts: the piece it is to draw inside, or null for a new one. */
+  private drawOn(q: P): number | null | undefined {
+    if (!this.app.ui.inside) return null;
+    const under = [...this.app.state.garment.patterns].reverse().find((p) => insidePolygon(q, this.outline(p)));
+    if (!under) this.app.say(t('table.startInside'));
+    return under?.id;
+  }
+
+  private removeAnchor(pattern: number, point: number, k: number, gesture?: string): void {
+    const found = this.anchor(pattern, point, k);
+    if (!found) return;
+    const edge = found.edges.find((e) => e.point === point)!;
+    if (k > 0) this.apply(pattern, [{ point, controls: removeInner(edge, k) }], gesture);
+    else this.app.run('point.delete', { pattern, point, ...(gesture ? { gesture } : {}) });
+  }
+
+  private listen(): void {
+    const canvas = this.canvas;
+    const at = (e: PointerEvent | WheelEvent | MouseEvent): P => {
+      const r = canvas.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    canvas.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const [x, y] = at(e);
+        const before = this.toWorld(x, y);
+        this.scale = Math.max(0.02, Math.min(8, this.scale * Math.exp(-e.deltaY * 0.0015)));
+        const after = this.toWorld(x, y);
+        this.centre = [this.centre[0] + before[0] - after[0], this.centre[1] + before[1] - after[1]];
+        this.draw();
+      },
+      { passive: false },
+    );
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      const [x, y] = at(e);
+      this.pointers.set(e.pointerId, [x, y]);
+      this.pinch = 0;
+      if (this.pointers.size >= 2) {
+        // A second finger turns whatever the first began into moving the table.
+        this.drag = { kind: 'pan', x, y };
+        return;
+      }
+      if (e.button === 1 || e.button === 2) {
+        this.drag = { kind: 'pan', x, y };
+        return;
+      }
+      this.down(this.toWorld(x, y), e);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const [x, y] = at(e);
+      const previous = this.pointers.get(e.pointerId);
+      if (previous) this.pointers.set(e.pointerId, [x, y]);
+      this.pointerTable = this.toWorld(x, y);
+      this.shift = e.shiftKey;
+      this.alt = e.altKey;
+      if (this.pointers.size >= 2 && previous) {
+        const [a, b] = [...this.pointers.values()];
+        if (a && b) {
+          const spread = Math.hypot(a[0] - b[0], a[1] - b[1]);
+          if (this.pinch > 0 && spread > 0) this.scale = Math.max(0.02, Math.min(8, (this.scale * spread) / this.pinch));
+          this.pinch = spread;
+        }
+        this.centre = [this.centre[0] - (x - previous[0]) / 2 / this.scale, this.centre[1] + (y - previous[1]) / 2 / this.scale];
+        this.draw();
+        return;
+      }
+      this.move(this.pointerTable, x, y);
+    });
+    const up = (e: PointerEvent) => {
+      this.pointers.delete(e.pointerId);
+      this.pinch = 0;
+      if (this.pointers.size === 0) this.up();
+    };
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('dblclick', (e) => {
+      // With the selection tool, a double click goes into the piece, as in any drawing program.
+      const [x, y] = at(e);
+      const hit = this.hit(this.toWorld(x, y), false);
+      if (this.app.ui.tool === 'select' && hit?.kind === 'pattern') this.app.setUi({ tool: 'direct', selection: { kind: 'pattern', id: hit.id } });
+    });
+    canvas.addEventListener('pointerleave', () => {
+      if (this.hover) {
+        this.hover = null;
+        this.draw();
+      }
+    });
+  }
+
+  private down(q: P, e: PointerEvent): void {
+    if (this.more.down(q, e)) return;
+    const app = this.app;
+    const tool: Tool = app.ui.tool;
+    this.shift = e.shiftKey;
+    this.alt = e.altKey;
+    const pan = () => {
+      this.drag = { kind: 'pan', x: this.toScreen(q)[0], y: this.toScreen(q)[1] };
+    };
+    if (tool === 'hand') return pan();
+    if (tool === 'trim') {
+      if (!this.trims.down(q, e)) pan();
+      return;
+    }
+    if (tool === 'rectangle' || tool === 'ellipse') {
+      const on = this.drawOn(q);
+      if (on === undefined) return;
+      this.pathOn = on;
+      this.drag = { kind: 'box', from: q, to: q };
+      return;
+    }
+    if (tool === 'select') {
+      const grips = this.grips();
+      const reach = 9 / this.scale;
+      if (grips && dist(grips.turn, q) <= reach) {
+        const { position, rotation } = grips.p;
+        this.drag = { kind: 'turn', id: grips.p.id, start: Math.atan2(q[1] - position[1], q[0] - position[0]), angle: rotation, gesture: app.gesture() };
+        return;
+      }
+      const grip = grips?.list.find((g) => dist(g.at, q) <= reach);
+      if (grips && grip) {
+        this.drag = { kind: 'scale', id: grips.p.id, grip: grip.grip, last: q, gesture: app.gesture() };
+        return;
+      }
+      const hit = this.hit(q, false);
+      const chosen = app.ui.selection;
+      if (hit?.kind === 'pattern' && e.shiftKey && chosen?.kind === 'pattern' && chosen.id !== hit.id) {
+        const also = app.ui.also;
+        app.setUi({ also: also.includes(hit.id) ? also.filter((id) => id !== hit.id) : [...also, hit.id] });
+        return;
+      }
+      if (hit?.kind === 'line') {
+        app.select({ kind: 'line', pattern: hit.pattern, id: hit.id });
+        this.drag = { kind: 'line', pattern: hit.pattern, id: hit.id, last: q, gesture: app.gesture(), moved: false };
+      } else if (hit?.kind === 'pattern') {
+        if (chosen?.kind !== 'pattern' || (chosen.id !== hit.id && !app.ui.also.includes(hit.id))) app.select({ kind: 'pattern', id: hit.id });
+        this.drag = { kind: 'pattern', id: hit.id, last: q, gesture: app.gesture(), moved: false };
+      } else {
+        app.select(null);
+        pan();
+      }
+      return;
+    }
+    if (tool === 'pen' && this.path.length > 0) {
+      if (this.closes(q)) {
+        this.finishPath(true);
+        return;
+      }
+      const p = this.shift ? constrain(this.path.at(-1)!.p, q) : q;
+      this.path.push({ p, in: p, out: p });
+      this.drag = { kind: 'pen', index: this.path.length - 1 };
+      this.draw();
+      return;
+    }
+    const hit = this.hit(q, true);
+    if (tool === 'sew') {
+      if (hit?.kind !== 'edge') {
+        if (!e.shiftKey) app.setUi({ sewFrom: null, sewRow: [], sewFirst: null });
+        return;
+      }
+      this.drag = { kind: 'stretch', pattern: hit.pattern, point: hit.point, from: hit.at, to: hit.at };
+      return;
+    }
+    if (tool === 'pen') {
+      // Over the outline of the selected piece the pen adds and removes anchors; elsewhere it draws.
+      const own = !app.ui.inside && hit && 'pattern' in hit && hit.pattern === this.active();
+      if (own && hit.kind === 'edge') return this.addAnchor(hit);
+      if (own && hit.kind === 'inner') return this.removeAnchor(hit.pattern, hit.point, hit.k);
+      if (own && hit.kind === 'point') return this.removeAnchor(hit.pattern, hit.point, 0);
+      const on = this.drawOn(q);
+      if (on === undefined) return;
+      this.pathOn = on;
+      this.chosen.clear();
+      app.select(null);
+      this.path = [{ p: q, in: q, out: q }];
+      this.drag = { kind: 'pen', index: 0 };
+      this.draw();
+      return;
+    }
+    if (tool === 'add') {
+      if (hit?.kind === 'edge') this.addAnchor(hit);
+      return;
+    }
+    if (tool === 'remove') {
+      if (hit?.kind === 'point') this.removeAnchor(hit.pattern, hit.point, 0);
+      else if (hit?.kind === 'inner') this.removeAnchor(hit.pattern, hit.point, hit.k);
+      return;
+    }
+    if (hit?.kind === 'handle') {
+      this.drag = { kind: 'handle', pattern: hit.pattern, point: hit.point, k: hit.k, side: hit.side, gesture: app.gesture(), alone: tool === 'convert' };
+      return;
+    }
+    if (hit?.kind === 'point' || hit?.kind === 'inner') {
+      const k = hit.kind === 'inner' ? hit.k : 0;
+      const key = `${hit.pattern}:${hit.point}:${k}`;
+      if (tool === 'convert') {
+        this.chosen = new Set([key]);
+        this.drag = { kind: 'pull', pattern: hit.pattern, point: hit.point, k, gesture: app.gesture(), moved: false, from: q };
+        this.draw();
+        return;
+      }
+      if (e.shiftKey) {
+        if (this.chosen.has(key)) this.chosen.delete(key);
+        else this.chosen.add(key);
+      } else if (!this.chosen.has(key)) this.chosen = new Set([key]);
+      app.select(k === 0 ? { kind: 'point', pattern: hit.pattern, point: hit.point } : { kind: 'edge', pattern: hit.pattern, point: hit.point });
+      this.drag = { kind: 'nodes', last: q, from: q, gesture: app.gesture(), moved: false };
+      return;
+    }
+    if (hit?.kind === 'edge') {
+      app.select({ kind: 'edge', pattern: hit.pattern, point: hit.point });
+      const p = this.pattern(hit.pattern)!;
+      const nodes = this.pathOf(p, hit.point)!.nodes;
+      const i = nodes.findIndex((x) => x.point === hit.point);
+      const edge = nodes[i]!;
+      if (tool === 'direct' && edge.controls.length === 0) {
+        // A straight stretch moves whole, between its two ends; a curve is reshaped.
+        this.chosen = new Set([`${p.id}:${hit.point}:0`, `${p.id}:${nodes[(i + 1) % nodes.length]!.point}:0`]);
+        this.drag = { kind: 'nodes', last: q, from: q, gesture: app.gesture(), moved: false };
+      } else {
+        this.chosen.clear();
+        this.drag = { kind: 'bend', pattern: p.id, point: hit.point, last: q, from: q, place: locate(edge, fromTable(p, q)), gesture: app.gesture(), moved: false };
+      }
+      this.draw();
+      return;
+    }
+    if (tool === 'direct') {
+      if (!e.shiftKey) this.chosen.clear();
+      if (hit?.kind === 'pattern') app.select({ kind: 'pattern', id: hit.id });
+      else if (!e.shiftKey) app.select(null);
+      this.drag = { kind: 'marquee', from: q, to: q, more: e.shiftKey };
+      return;
+    }
+    if (hit?.kind === 'pattern') app.select({ kind: 'pattern', id: hit.id });
+    else pan();
+  }
+
+  /** An anchor on an edge: a corner, or a curve point when the edge is sewn (or with Alt), so the seam stays whole. */
+  private addAnchor(hit: { pattern: number; point: number; at: number; where: P }): void {
+    const p = this.pattern(hit.pattern);
+    const edge = p && this.pathOf(p, hit.point)?.nodes.find((x) => x.point === hit.point);
+    if (!p || !edge) return;
+    const joins = (r: EdgeRef) => r.pattern === hit.pattern && r.point === hit.point;
+    const sewn = this.app.state.garment.seams.some((s) => joins(s.a) || joins(s.b));
+    if (sewn || this.alt) {
+      const place = locate(edge, fromTable(p, hit.where));
+      this.apply(p.id, [{ point: hit.point, controls: insertInner(edge, place) }]);
+      this.chosen = new Set([`${p.id}:${hit.point}:${place.span + 1}`]);
+      this.draw();
+      return;
+    }
+    const made = this.app.run<{ point: number }>('point.add', { pattern: hit.pattern, point: hit.point, at: Math.max(0.02, Math.min(0.98, hit.at)) });
+    if (!made) return;
+    this.chosen = new Set([`${hit.pattern}:${made.point}:0`]);
+    this.app.select({ kind: 'point', pattern: hit.pattern, point: made.point });
+  }
+
+  /** A stretch of edge was clicked (the whole edge) or dragged along (that part of it). */
+  private sewAt(x: Stretch): void {
+    const app = this.app;
+    const uses = (e: EdgeRef, span: [number, number]) => e.pattern === x.pattern && e.point === x.point && span[0] < x.span[1] && x.span[0] < span[1];
+    const sewn = app.state.garment.seams.find((s) => uses(s.a, s.spanA) || uses(s.b, s.spanB));
+    if (sewn) {
+      app.setUi({ selection: { kind: 'seam', id: sewn.id }, sewFrom: null });
+    } else if (this.shift || app.ui.sewFirst) {
+      const { sewFrom, sewRow, sewFirst } = app.ui;
+      // One edge, then Shift: the edge already picked is a whole side by itself.
+      if (sewFrom && !sewFirst) app.setUi({ sewFirst: [sewFrom], sewFrom: null, sewRow: [x] });
+      else app.setUi({ sewRow: [...sewRow, x] });
+    } else if (!app.ui.sewFrom) {
+      app.setUi({ sewFrom: x });
+    } else if (app.ui.sewFrom.pattern === x.pattern && app.ui.sewFrom.point === x.point && app.ui.sewFrom.span[0] < x.span[1] && x.span[0] < app.ui.sewFrom.span[1]) {
+      app.setUi({ sewFrom: null });
+    } else {
+      const from = app.ui.sewFrom;
+      const made = app.run<{ seam: number }>('seam.add', { pattern_a: from.pattern, point_a: from.point, from_a: from.span[0], to_a: from.span[1], pattern_b: x.pattern, point_b: x.point, from_b: x.span[0], to_b: x.span[1] });
+      app.setUi({ sewFrom: null, selection: made ? { kind: 'seam', id: made.seam } : app.ui.selection });
+    }
+  }
+
+  /** Enter with the sewing tool: the side being picked is complete. Returns whether there was one. */
+  finishRow(): boolean {
+    const { sewRow, sewFirst } = this.app.ui;
+    if (sewRow.length === 0) return false;
+    if (!sewFirst) {
+      this.app.setUi({ sewFirst: sewRow, sewRow: [] });
+      return true;
+    }
+    const side = (row: Stretch[], name: 'a' | 'b') => ({ [`patterns_${name}`]: row.map((x) => x.pattern), [`points_${name}`]: row.map((x) => x.point), [`spans_${name}`]: row.map((x) => x.span) });
+    const made = this.app.run<{ seam: number }>('seam.add-row', { ...side(sewFirst, 'a'), ...side(sewRow, 'b') });
+    this.app.setUi({ sewRow: [], sewFirst: null, selection: made ? { kind: 'seam', id: made.seam } : this.app.ui.selection });
+    return true;
+  }
+
+  private cursor(hover: Hit): string {
+    const tool = this.app.ui.tool;
+    if (tool === 'hand') return 'grab';
+    if (tool === 'select') {
+      const grips = this.grips();
+      const reach = 9 / this.scale;
+      if (grips && dist(grips.turn, this.pointerTable) <= reach) return 'grab';
+      if (grips?.list.some((g) => dist(g.at, this.pointerTable) <= reach)) return 'nwse-resize';
+      return hover ? 'move' : '';
+    }
+    if (tool === 'pen') {
+      const own = !this.app.ui.inside && hover && 'pattern' in hover && hover.pattern === this.active();
+      if (this.path.length === 0 && own && hover.kind === 'edge') return 'copy';
+      if (this.path.length === 0 && own && (hover.kind === 'point' || hover.kind === 'inner')) return 'not-allowed';
+      return 'crosshair';
+    }
+    if (tool === 'add') return hover?.kind === 'edge' ? 'copy' : 'default';
+    if (hover?.kind === 'point' || hover?.kind === 'inner' || hover?.kind === 'handle' || hover?.kind === 'edge') return 'pointer';
+    return tool === 'direct' || tool === 'remove' || tool === 'convert' || tool === 'bend' ? 'default' : 'crosshair';
+  }
+
+  private move(q: P, x: number, y: number): void {
+    if (!this.drag && this.more.move(q)) return;
+    const app = this.app;
+    const drag = this.drag;
+    if (!drag && app.ui.tool === 'trim') {
+      this.trims.move(q);
+      this.canvas.style.cursor = this.trims.cursor();
+      return;
+    }
+    if (!drag) {
+      const tool = app.ui.tool;
+      const hover = tool === 'rectangle' || tool === 'ellipse' || tool === 'hand' ? null : this.hit(q, tool !== 'select');
+      const changed = JSON.stringify(hover) !== JSON.stringify(this.hover);
+      this.hover = hover;
+      this.canvas.style.cursor = this.cursor(hover);
+      if (changed || this.path.length > 0 || app.ui.sewFrom) this.draw();
+      return;
+    }
+    const far = (from: P) => dist(from, q) * this.scale;
+    switch (drag.kind) {
+      case 'pan':
+        this.centre = [this.centre[0] - (x - drag.x) / this.scale, this.centre[1] + (y - drag.y) / this.scale];
+        drag.x = x;
+        drag.y = y;
+        this.draw();
+        return;
+      case 'box':
+        drag.to = this.shift ? [drag.from[0] + Math.sign(q[0] - drag.from[0] || 1) * Math.max(Math.abs(q[0] - drag.from[0]), Math.abs(q[1] - drag.from[1])), drag.from[1] + Math.sign(q[1] - drag.from[1] || 1) * Math.max(Math.abs(q[0] - drag.from[0]), Math.abs(q[1] - drag.from[1]))] : q;
+        this.draw();
+        return;
+      case 'stretch': {
+        const line = this.edgeLine(drag);
+        if (line) drag.to = nearestOnPolyline(q, line).at;
+        this.draw();
+        return;
+      }
+      case 'marquee':
+        drag.to = q;
+        this.draw();
+        return;
+      case 'pen': {
+        // Dragging from a new anchor pulls its two handles, equal and opposite.
+        const a = this.path[drag.index]!;
+        const to = this.shift ? constrain(a.p, q) : q;
+        if (far(a.p) < 3) return;
+        a.out = to;
+        if (!this.alt) a.in = [2 * a.p[0] - to[0], 2 * a.p[1] - to[1]];
+        this.draw();
+        return;
+      }
+      case 'pattern': {
+        const [dx, dy] = [q[0] - drag.last[0], q[1] - drag.last[1]];
+        if (!drag.moved && Math.hypot(dx, dy) * this.scale < 3) return;
+        drag.moved = true;
+        drag.last = q;
+        {
+          const chosen = app.ui.selection;
+          const all = chosen?.kind === 'pattern' && (chosen.id === drag.id || app.ui.also.includes(drag.id)) ? [chosen.id, ...app.ui.also] : [drag.id];
+          for (const pattern of all) app.run('pattern.move', { pattern, dx, dy, gesture: drag.gesture }, true);
+        }
+        return;
+      }
+      case 'line': {
+        const p = this.pattern(drag.pattern);
+        if (!p || (!drag.moved && far(drag.last) < 3)) return;
+        drag.moved = true;
+        const [a, b] = [fromTable(p, drag.last), fromTable(p, q)];
+        app.run('line.move', { line: drag.id, dx: b[0] - a[0], dy: b[1] - a[1], gesture: drag.gesture }, true);
+        drag.last = q;
+        return;
+      }
+      case 'turn': {
+        const p = this.pattern(drag.id);
+        if (!p) return;
+        const now = Math.atan2(q[1] - p.position[1], q[0] - p.position[0]);
+        const angle = drag.angle + ((now - drag.start) * 180) / Math.PI;
+        app.run('pattern.rotate', { pattern: drag.id, angle: this.shift ? Math.round(angle / 15) * 15 : angle, gesture: drag.gesture }, true);
+        return;
+      }
+      case 'scale':
+        this.scaleTo(drag, q);
+        return;
+      case 'nodes':
+        if (!drag.moved && far(drag.from) < 3) return;
+        this.moveChosen(drag, this.shift ? constrain(drag.from, q) : q);
+        return;
+      case 'handle': {
+        const found = this.anchor(drag.pattern, drag.point, drag.k);
+        if (!found) return;
+        const local = fromTable(found.p, q);
+        this.apply(drag.pattern, dragHandle(found.edges, found.anchor, drag.side, this.shift ? constrain(found.anchor.p, local) : local, drag.alone || this.alt), drag.gesture);
+        return;
+      }
+      case 'pull': {
+        if (!drag.moved && far(drag.from) < 3) return;
+        drag.moved = true;
+        const found = this.anchor(drag.pattern, drag.point, drag.k);
+        if (!found) return;
+        const { p } = found.anchor;
+        const local = fromTable(found.p, q);
+        const out = this.shift ? constrain(p, local) : local;
+        this.apply(drag.pattern, setHandles(found.edges, found.anchor, { out, in: [2 * p[0] - out[0], 2 * p[1] - out[1]] }), drag.gesture);
+        return;
+      }
+      case 'bend': {
+        if (!drag.moved && far(drag.from) < 3) return;
+        drag.moved = true;
+        const p = this.pattern(drag.pattern);
+        const edge = p && this.pathOf(p, drag.point)?.nodes.find((e) => e.point === drag.point);
+        if (!p || !edge) return;
+        const [a, b] = [fromTable(p, drag.last), fromTable(p, q)];
+        drag.last = q;
+        this.apply(drag.pattern, [{ point: drag.point, controls: bend(edge, drag.place, [b[0] - a[0], b[1] - a[1]]) }], drag.gesture);
+      }
+    }
+  }
+
+  private moveChosen(drag: { last: P; gesture: string; moved: boolean }, q: P): void {
+    drag.moved = true;
+    const byPattern = new Map<number, { points: number[]; inner: [number, number][] }>();
+    for (const key of this.chosen) {
+      const [pattern, point, k] = key.split(':').map(Number) as [number, number, number];
+      const entry = byPattern.get(pattern) ?? { points: [], inner: [] };
+      if (k === 0) entry.points.push(point);
+      else entry.inner.push([point, k]);
+      byPattern.set(pattern, entry);
+    }
+    for (const [id, { points, inner }] of byPattern) {
+      const p = this.pattern(id);
+      if (!p) continue;
+      const [a, b] = [fromTable(p, drag.last), fromTable(p, q)];
+      const d: P = [b[0] - a[0], b[1] - a[1]];
+      if (points.length > 0) this.app.run('points.move', { pattern: id, points, dx: d[0], dy: d[1], gesture: drag.gesture }, true);
+      for (const [point, k] of inner) {
+        // An edge whose two ends are moving has already taken its curve points along.
+        const nodes = this.pathOf(p, point)?.nodes ?? [];
+        const i = nodes.findIndex((x) => x.point === point);
+        if (points.includes(point) && points.includes(nodes[(i + 1) % nodes.length]?.point ?? -1)) continue;
+        const found = this.anchor(id, point, k);
+        if (found) this.apply(id, moveInner(found.edges, found.anchor, d), drag.gesture);
+      }
+    }
+    drag.last = q;
+  }
+
+  /** Scales the piece so that the grip follows the pointer and the opposite side stays. */
+  private scaleTo(drag: { id: number; grip: P; last: P; gesture: string }, q: P): void {
+    const p = this.pattern(drag.id);
+    const flat = this.app.state.shapes.find((x) => x.pattern === drag.id)?.edges.flatMap(pairs) ?? [];
+    if (!p || flat.length === 0) return;
+    const range = (i: 0 | 1) => [Math.min(...flat.map((v) => v[i])), Math.max(...flat.map((v) => v[i]))] as const;
+    const [[x0, x1], [y0, y1]] = [range(0), range(1)];
+    const fixed: P = [drag.grip[0] > 0 ? x0 : x1, drag.grip[1] > 0 ? y0 : y1];
+    const [from, to] = [fromTable(p, drag.last), fromTable(p, q)];
+    const factor = (i: 0 | 1, size: number) => (drag.grip[i] === 0 ? 1 : Math.max(0.2, Math.min(5, (size + (to[i] - from[i]) * drag.grip[i]) / size)));
+    let [fx, fy] = [factor(0, x1 - x0), factor(1, y1 - y0)];
+    if (this.shift && drag.grip[0] !== 0 && drag.grip[1] !== 0) fx = fy = Math.abs(fx - 1) > Math.abs(fy - 1) ? fx : fy;
+    if ((x1 - x0) * fx < 10 || (y1 - y0) * fy < 10) return;
+    const before = toTable(p, fixed);
+    const after = toTable(p, [fixed[0] * fx, fixed[1] * fy]);
+    this.app.run('pattern.scale', { pattern: drag.id, fx, fy, gesture: drag.gesture }, true);
+    this.app.run('pattern.move', { pattern: drag.id, dx: before[0] - after[0], dy: before[1] - after[1], gesture: drag.gesture }, true);
+    drag.last = q;
+  }
+
+  private up(): void {
+    this.more.up();
+    const drag = this.drag;
+    this.drag = null;
+    if (!drag && this.app.ui.tool === 'trim') return this.trims.up();
+    if (drag?.kind === 'box') {
+      const [w, h] = [Math.abs(drag.to[0] - drag.from[0]), Math.abs(drag.to[1] - drag.from[1])];
+      const on = this.pathOn === null ? undefined : this.pattern(this.pathOn);
+      if (on && w >= 2 && h >= 2) {
+        const [x, y] = fromTable(on, [(drag.from[0] + drag.to[0]) / 2, (drag.from[1] + drag.to[1]) / 2]);
+        const made = this.app.run<{ line: number }>(this.app.ui.tool === 'ellipse' ? 'line.add-ellipse' : 'line.add-rectangle', { pattern: on.id, width: w, height: h, x, y, angle: -(((on.rotation + 180) % 360) - 180) });
+        if (made) this.app.setUi({ selection: { kind: 'line', pattern: on.id, id: made.line }, tool: 'select' });
+      } else if (w >= 10 && h >= 10) {
+        const command = this.app.ui.tool === 'ellipse' ? 'pattern.add-ellipse' : 'pattern.add-rectangle';
+        const made = this.app.run<{ pattern: number }>(command, { width: w, height: h, x: (drag.from[0] + drag.to[0]) / 2, y: (drag.from[1] + drag.to[1]) / 2 });
+        if (made) this.app.setUi({ selection: { kind: 'pattern', id: made.pattern }, tool: 'select' });
+      } else if (w + h > 0) {
+        this.app.say(t('table.tooSmall'));
+      }
+    } else if (drag?.kind === 'stretch') {
+      const line = this.edgeLine(drag);
+      let length = 0;
+      for (let i = 1; i < (line?.length ?? 0); i++) length += dist(line![i - 1]!, line![i]!);
+      // Dragged less than a few pixels it was a click: the whole edge. Ends near a corner go to it.
+      const snap = (v: number) => (v * length * this.scale < 8 ? 0 : (1 - v) * length * this.scale < 8 ? 1 : v);
+      const span: [number, number] = [snap(Math.min(drag.from, drag.to)), snap(Math.max(drag.from, drag.to))];
+      const whole = (Math.abs(drag.to - drag.from) * length * this.scale < 6);
+      this.sewAt({ pattern: drag.pattern, point: drag.point, span: whole ? [0, 1] : span });
+    } else if (drag?.kind === 'marquee') {
+      const [x0, x1] = [Math.min(drag.from[0], drag.to[0]), Math.max(drag.from[0], drag.to[0])];
+      const [y0, y1] = [Math.min(drag.from[1], drag.to[1]), Math.max(drag.from[1], drag.to[1])];
+      for (const p of this.app.state.garment.patterns) {
+        for (const a of this.free(p).flatMap((x) => anchorsOf(x.nodes))) {
+          const at = toTable(p, a.p);
+          if (at[0] >= x0 && at[0] <= x1 && at[1] >= y0 && at[1] <= y1) this.chosen.add(`${p.id}:${a.point}:${a.k}`);
+        }
+      }
+    } else if (drag?.kind === 'pull' && !drag.moved) {
+      // A click on a smooth anchor takes its handles away and leaves a corner.
+      const found = this.anchor(drag.pattern, drag.point, drag.k);
+      if (found) {
+        const { p, in: into, out } = found.anchor;
+        this.apply(drag.pattern, setHandles(found.edges, found.anchor, { ...(into ? { in: p } : {}), ...(out ? { out: p } : {}) }));
+      }
+    }
+    this.draw();
+  }
+}

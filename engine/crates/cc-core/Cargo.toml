@@ -1,0 +1,10 @@
+[package]
+name = "cc-core"
+description = "Looma foundation: maths, JSON, 2D geometry, the garment document and its file format."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

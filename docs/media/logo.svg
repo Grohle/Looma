@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Looma">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="51.2" fill="url(#tile)"/>
+  <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- the dress form on its stand, on the studio floor -->
+    <path d="M108 40H148C148 58 184 54 184 82C184 106 159 112 159 132C159 149 179 154 181 174H75C77 154 97 149 97 132C97 112 72 106 72 82C72 54 108 58 108 40Z"/>
+    <path d="M128 174v34"/>
+    <path d="M44 208h168"/>
+    <!-- two stitches down the centre front -->
+    <path d="M128 80v10M128 118v10"/>
+  </g>
+  <!-- contact shadow -->
+  <ellipse cx="128" cy="208" rx="52" ry="7" fill="#fff" opacity="0.35"/>
+</svg>

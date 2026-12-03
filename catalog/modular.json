@@ -1,0 +1,1077 @@
+{
+  "file": "modular",
+  "entries": [
+    {
+      "key": "modular.block",
+      "area": "modular",
+      "name": "Block",
+      "name_es": "Bloque",
+      "ref": "Block",
+      "kind": "concept",
+      "summary": "Patterns sewn to their block boxes: one exchangeable part of a garment.",
+      "summary_es": "Patrones cosidos a sus marcos de bloque: una parte intercambiable de una prenda.",
+      "where": "",
+      "behaviour": [
+        "Blocks that sit on the same block boxes can replace one another."
+      ],
+      "sources": [
+        115015753228
+      ]
+    },
+    {
+      "key": "modular.block-box",
+      "area": "modular",
+      "name": "Block box",
+      "name_es": "Caja de bloque",
+      "ref": "Block Box",
+      "kind": "concept",
+      "summary": "A frame of the module structure: a placeholder outline that stands for one part of the garment and receives that part's patterns.",
+      "summary_es": "Un marco de la estructura del módulo: un contorno provisional que representa una parte de la prenda y recibe los patrones de esa parte.",
+      "where": "2D window (Modular Mode)",
+      "behaviour": [
+        "A block box with no pattern in it stays light grey.",
+        "A difference in length between the real pattern edge and the block box edge has no effect on simulation."
+      ],
+      "sources": [
+        115015753228,
+        115015824287,
+        115015824487
+      ]
+    },
+    {
+      "key": "modular.block-editor",
+      "area": "modular",
+      "name": "Block editor",
+      "name_es": "Editor de bloques",
+      "ref": "Block Editor",
+      "kind": "panel",
+      "summary": "List of the blocks of the loaded garment, used to pick one block for editing and to open or save block files.",
+      "summary_es": "Lista de los bloques de la prenda cargada, que sirve para elegir un bloque para editarlo y para abrir o guardar archivos de bloque.",
+      "where": "Modular Mode ▶ Block Editor",
+      "behaviour": [
+        "Selecting a block in the list also selects it in the 2D window.",
+        "Selecting a block freezes all the others; selecting it again reactivates them."
+      ],
+      "sources": [
+        115000525908,
+        115015824487
+      ]
+    },
+    {
+      "key": "modular.block-pattern",
+      "area": "modular",
+      "name": "Pattern inside a block",
+      "name_es": "Patrón dentro de un bloque",
+      "ref": "Pattern (Modular)",
+      "kind": "concept",
+      "summary": "An ordinary pattern piece that belongs to a block and is therefore swapped together with it.",
+      "summary_es": "Una pieza de patrón normal que pertenece a un bloque y, por tanto, se intercambia junto con él.",
+      "where": "",
+      "behaviour": [
+        "It can be modified and sewn as in Simulation Mode.",
+        "Deleting a segment or a point of the pattern also deletes the sewing lines between the pattern and its block box."
+      ],
+      "sources": [
+        115015753228,
+        115015824487
+      ]
+    },
+    {
+      "key": "modular.block.edit-patterns",
+      "area": "modular",
+      "name": "Edit patterns of a block",
+      "name_es": "Editar los patrones de un bloque",
+      "ref": "Edit Patterns",
+      "kind": "action",
+      "summary": "Changes the pattern pieces of one block while the rest of the garment is frozen.",
+      "summary_es": "Cambia las piezas de patrón de un bloque mientras el resto de la prenda permanece congelado.",
+      "where": "Modular Mode ▶ Block Editor",
+      "behaviour": [
+        "The blocks are loaded from the Modular Configurator first.",
+        "The block to change is selected in the Block Editor, which freezes the remaining blocks.",
+        "The patterns are changed with the Edit Pattern tool and the block is simulated while the others stay frozen.",
+        "Selecting the block again ends the edit and reactivates every block."
+      ],
+      "sources": [
+        115015824487
+      ]
+    },
+    {
+      "key": "modular.block.open",
+      "area": "modular",
+      "name": "Open block file",
+      "name_es": "Abrir archivo de bloque",
+      "ref": "Open (Block)",
+      "kind": "action",
+      "summary": "Loads block component files for a modular template.",
+      "summary_es": "Carga archivos de componente de bloque para una plantilla modular.",
+      "where": "Modular Mode ▶ Block Editor ▶ hover a modular template ▶ Open",
+      "behaviour": [
+        "The Open button appears when the pointer is over the template.",
+        "The file type named is the block component file (.zblc)."
+      ],
+      "sources": [
+        115000525908
+      ]
+    },
+    {
+      "key": "modular.block.place-patterns",
+      "area": "modular",
+      "name": "Place patterns in block boxes",
+      "name_es": "Colocar patrones en cajas de bloque",
+      "ref": "Load and Place Patterns",
+      "kind": "action",
+      "summary": "Links patterns to block boxes by dragging each pattern of an added garment onto the matching box.",
+      "summary_es": "Vincula los patrones a los marcos de bloque arrastrando cada patrón de una prenda añadida al marco correspondiente.",
+      "where": "2D window (Modular Mode)",
+      "behaviour": [
+        "The garment files with the wanted patterns are added first.",
+        "Dropping a pattern on a block box links the two.",
+        "From version 7.0 the linked patterns are arranged around the avatar in the 3D window automatically.",
+        "After placing, the patterns are sewn to the block boxes and the garment is simulated."
+      ],
+      "sources": [
+        115015715348,
+        115015824287,
+        115015824487
+      ]
+    },
+    {
+      "key": "modular.block.replace-patterns",
+      "area": "modular",
+      "name": "Replace patterns of a block",
+      "name_es": "Sustituir los patrones de un bloque",
+      "ref": "Replace Patterns",
+      "kind": "action",
+      "summary": "Swaps the patterns of a supplied block for the user's own patterns.",
+      "summary_es": "Sustituye los patrones de un bloque proporcionado por los patrones del propio usuario.",
+      "where": "Modular Mode ▶ Block Editor",
+      "behaviour": [
+        "The old patterns are moved out of their block boxes or deleted; the empty boxes stay light grey.",
+        "Garment files with the substitute patterns are added and their patterns dragged onto the matching block boxes, which links them.",
+        "The new patterns are sewn to the block boxes.",
+        "Finally the block is selected in the Block Editor so the others freeze, and it is simulated."
+      ],
+      "sources": [
+        115015824487
+      ]
+    },
+    {
+      "key": "modular.block.save",
+      "area": "modular",
+      "name": "Save block file",
+      "name_es": "Guardar archivo de bloque",
+      "ref": "Save (Block)",
+      "kind": "action",
+      "summary": "Saves the block as a block component file so that it shows up in the Modular Configurator.",
+      "summary_es": "Guarda el bloque como archivo de componente de bloque para que aparezca en el Modular Configurator.",
+      "where": "Modular Mode ▶ Block Editor ▶ hover a modular template ▶ Save",
+      "params": [
+        {
+          "name": "Thumbnail",
+          "type": "enum",
+          "range": "Use Block Component Thumbnail | Create New Thumbnail",
+          "note": "The first keeps the default thumbnail; the second lets the user choose an image."
+        }
+      ],
+      "behaviour": [
+        "The Save button appears when the pointer is over the template.",
+        "Location and file name are asked first, then the Save Block Component window with the thumbnail choice.",
+        "The file type named is the block component file (.zblc)."
+      ],
+      "sources": [
+        115000525908,
+        115015715348
+      ]
+    },
+    {
+      "key": "modular.block.sew",
+      "area": "modular",
+      "name": "Sew patterns to block boxes",
+      "name_es": "Coser patrones a cajas de bloque",
+      "ref": "Sew Patterns and Block Boxes",
+      "kind": "action",
+      "summary": "Sets seam lines between each pattern edge and the corresponding block box edge with the ordinary sewing tools.",
+      "summary_es": "Establece las líneas de costura entre cada borde del patrón y el borde correspondiente del marco de bloque con las herramientas de costura habituales.",
+      "where": "2D toolbar ▶ Segment Sewing / Free Sewing (Modular Mode)",
+      "behaviour": [
+        "Both sewing between pattern and block box and ordinary sewing between patterns (shoulder seams, armholes, side seams) are needed; their order does not matter.",
+        "Block box segments are sewn one at a time: M:N free sewing over several block box segments is not allowed, only 1:N with the block box side counting as 1.",
+        "When a block box has more segments than the pattern edge, points are added on the pattern to equalise the count and the segments are sewn 1:1.",
+        "Example given: the basic T-shirt block has an extra point on the neck segment, so a point is added on the pattern's neck.",
+        "Edges that are not joined to another part (hems, sleeve ends, armholes of a sleeveless style) need no sewing to a block box.",
+        "A length difference between pattern and block box does not affect simulation.",
+        "Everything else follows the rules of Simulation Mode."
+      ],
+      "sources": [
+        115015824287,
+        360001216867
+      ]
+    },
+    {
+      "key": "modular.configurator",
+      "area": "modular",
+      "name": "Modular configurator",
+      "name_es": "Configurador modular",
+      "ref": "Modular Configurator",
+      "kind": "panel",
+      "summary": "Window that shows the block folders as category tabs and lets the user assemble a garment by picking a module structure and then one block per part.",
+      "summary_es": "Ventana que muestra las carpetas de bloques como pestañas de categoría y permite al usuario componer una prenda eligiendo una estructura de módulo y después un bloque por parte.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator",
+      "behaviour": [
+        "Categories are tabs across the top; folders, module structure files and blocks are shown below.",
+        "A configuration file stored next to the blocks records which modular files and blocks each group shows or hides."
+      ],
+      "sources": [
+        115000470708,
+        115000492667,
+        115015824847,
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.configurator.add-folder",
+      "area": "modular",
+      "name": "Add block folder",
+      "name_es": "Añadir carpeta de bloques",
+      "ref": "(+) Open Category",
+      "kind": "action",
+      "summary": "Adds a folder of blocks to the configurator as a new category.",
+      "summary_es": "Añade una carpeta de bloques al configurador como una nueva categoría.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator ▶ (+) icon (top-right)",
+      "params": [
+        {
+          "name": "Folder",
+          "type": "file",
+          "note": "Chosen in the Open Category window."
+        }
+      ],
+      "behaviour": [
+        "Once picked, the folder shows up as a category."
+      ],
+      "sources": [
+        115000492667,
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.configurator.add-group",
+      "area": "modular",
+      "name": "Add configurator group",
+      "name_es": "Añadir grupo al configurador",
+      "ref": "Add Group",
+      "kind": "action",
+      "summary": "Creates a group, a level above the modular configuration files, to bundle several of them under one heading.",
+      "summary_es": "Crea un grupo, un nivel por encima de los archivos de configuración modular, para agrupar varios de ellos bajo un mismo encabezado.",
+      "where": "Modular Configurator (editor mode) ▶ Add Group icon",
+      "behaviour": [
+        "A modular configuration file can belong to only one group, unlike blocks, which may appear in several."
+      ],
+      "sources": [
+        115015824847,
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.configurator.delete-folder",
+      "area": "modular",
+      "name": "Delete block folder",
+      "name_es": "Eliminar carpeta de bloques",
+      "ref": "Delete (category tab)",
+      "kind": "action",
+      "summary": "Removes a category from the configurator.",
+      "summary_es": "Elimina una categoría del configurador.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator ▶ right-click the name of the category tab",
+      "behaviour": [
+        "The block files that belong to the category are deleted with it."
+      ],
+      "sources": [
+        115000492667
+      ]
+    },
+    {
+      "key": "modular.configurator.display",
+      "area": "modular",
+      "name": "Configurator file display",
+      "name_es": "Visualización de archivos del configurador",
+      "ref": "Display",
+      "kind": "action",
+      "summary": "Changes how the files of a folder are displayed in the configurator.",
+      "summary_es": "Cambia cómo se muestran los archivos de una carpeta en el configurador.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator",
+      "sources": [
+        115000492667
+      ]
+    },
+    {
+      "key": "modular.configurator.edit-mode",
+      "area": "modular",
+      "name": "Configurator editor mode",
+      "name_es": "Modo de edición del configurador",
+      "ref": "Edit (Modular Configurator)",
+      "kind": "mode",
+      "summary": "Mode of the configurator in which the user decides which garments and blocks of a folder are offered and which are hidden.",
+      "summary_es": "Modo del configurador en el que el usuario decide qué prendas y bloques de una carpeta se ofrecen y cuáles se ocultan.",
+      "where": "Vertical Menu Tab on the Left ▶ Modular Configurator ▶ (select) Block Folder ▶ Edit button",
+      "behaviour": [
+        "Selecting a block folder lists all its blocks; pressing Edit puts a show icon on every garment thumbnail.",
+        "A module structure file is selected first, which lists every block compatible with it.",
+        "The Exit button leaves the mode and the configurator then shows the blocks as arranged."
+      ],
+      "sources": [
+        115015824847,
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.configurator.rename-folder",
+      "area": "modular",
+      "name": "Rename block folder",
+      "name_es": "Renombrar carpeta de bloques",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Changes the name of a category tab of the configurator.",
+      "summary_es": "Cambia el nombre de una pestaña de categoría del configurador.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator ▶ right-click the tab ▶ Rename",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115000492667
+      ]
+    },
+    {
+      "key": "modular.configurator.save-structure",
+      "area": "modular",
+      "name": "Save configurator structure",
+      "name_es": "Guardar estructura del configurador",
+      "ref": "Save (Modular Configurator)",
+      "kind": "action",
+      "summary": "Writes the show/hide arrangement into the configuration file kept in the same folder as the blocks.",
+      "summary_es": "Escribe la disposición de mostrar/ocultar en el archivo de configuración que está en la misma carpeta que los bloques.",
+      "where": "Modular Configurator (editor mode) ▶ Save",
+      "sources": [
+        115015824847,
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.configurator.select-block",
+      "area": "modular",
+      "name": "Select block in configurator",
+      "name_es": "Seleccionar bloque en el configurador",
+      "ref": "Select a Block",
+      "kind": "action",
+      "summary": "Swaps a part of the garment for the block clicked in the configurator.",
+      "summary_es": "Sustituye una parte de la prenda por el bloque sobre el que se hace clic en el configurador.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator",
+      "behaviour": [
+        "Order of choices: a category tab, a garment category folder, a module structure file, then a block.",
+        "Choosing a module structure file lists all blocks compatible with it.",
+        "Clicking a block replaces the corresponding block of the garment.",
+        "Afterwards the design is adjusted freely and the 3D garment completed."
+      ],
+      "sources": [
+        115000470708
+      ]
+    },
+    {
+      "key": "modular.configurator.toggle-display",
+      "area": "modular",
+      "name": "Show or hide block in configurator",
+      "name_es": "Mostrar u ocultar bloque en el configurador",
+      "ref": "Display icon",
+      "kind": "action",
+      "summary": "Marks a garment or a block as shown or hidden in the configurator.",
+      "summary_es": "Marca una prenda o un bloque como visible u oculto en el configurador.",
+      "where": "Modular Configurator (editor mode) ▶ Display icon on a thumbnail",
+      "behaviour": [
+        "Hidden items are drawn in a lighter shade and shown items in a brighter one."
+      ],
+      "sources": [
+        115015824847,
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.configurator.update",
+      "area": "modular",
+      "name": "Refresh configurator folders",
+      "name_es": "Actualizar carpetas del configurador",
+      "ref": "Update",
+      "kind": "action",
+      "summary": "Rereads the folders so that changes made to them show in the configurator.",
+      "summary_es": "Vuelve a leer las carpetas para que los cambios realizados en ellas se muestren en el configurador.",
+      "where": "Modular Mode ▶ Vertical Menu Tab on the Left ▶ Modular Configurator",
+      "sources": [
+        115000492667
+      ]
+    },
+    {
+      "key": "modular.configurator.workflow",
+      "area": "modular",
+      "name": "Setting up the configurator",
+      "name_es": "Preparación del configurador",
+      "ref": "Order of Use of the Modular Configurator Window",
+      "kind": "concept",
+      "summary": "The order of steps for publishing one's own blocks in the Modular Configurator.",
+      "summary_es": "El orden de los pasos para publicar los bloques propios en el Modular Configurator.",
+      "where": "",
+      "behaviour": [
+        "1. Open the Modular Configurator window.",
+        "2. Add a user folder with the (+) icon.",
+        "3. Press the Edit icon to enter editor mode.",
+        "4. Add groups with the Add Group icon when needed.",
+        "5. For each group, mark every modular file (.zmdr) as shown or hidden.",
+        "6. For each group, mark every block file (.zblc) as shown or hidden.",
+        "7. Save, which writes the structure file into the same folder as the blocks.",
+        "8. Leave editor mode with Exit."
+      ],
+      "sources": [
+        115015915048
+      ]
+    },
+    {
+      "key": "modular.creator",
+      "area": "modular",
+      "name": "Modular creator",
+      "name_es": "Creador modular",
+      "ref": "Modular Creator",
+      "kind": "panel",
+      "summary": "Panel that lists the block types of the style with the patterns assigned to each, where assignments are checked, corrected and saved as blocks.",
+      "summary_es": "Panel que enumera los tipos de bloque del estilo con los patrones asignados a cada uno, donde las asignaciones se comprueban, se corrigen y se guardan como bloques.",
+      "where": "Modular Library ▶ Style stage (after Auto Modular Labeling)",
+      "behaviour": [
+        "A check mark on a block type means its block has been saved and is ready.",
+        "It can be skipped when a new block is added from an existing block file."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.creator.add",
+      "area": "modular",
+      "name": "Add blocks to style",
+      "name_es": "Añadir bloques al estilo",
+      "ref": "Add (Modular Creator)",
+      "kind": "action",
+      "summary": "Registers the prepared blocks in the style after a check of their sewing.",
+      "summary_es": "Registra los bloques preparados en el estilo tras comprobar su costura.",
+      "where": "Modular Creator ▶ Add button",
+      "behaviour": [
+        "Before confirming, the user verifies that the patterns of the block are sewn correctly to the patterns of the other blocks.",
+        "OK accepts; Cancel goes back so the sewing lines can be corrected and the step repeated."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.creator.edit-block",
+      "area": "modular",
+      "name": "Relabel block patterns",
+      "name_es": "Reetiquetar los patrones de un bloque",
+      "ref": "Edit Block",
+      "kind": "action",
+      "summary": "Corrects the assignment by hand: the user picks a block type and then the patterns that belong to it.",
+      "summary_es": "Corrige la asignación a mano: el usuario elige un tipo de bloque y después los patrones que le pertenecen.",
+      "where": "Modular Creator ▶ Edit Block button",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Hold to select several patterns."
+        },
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Confirms the selected patterns for the chosen block type."
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "In the Add Block File window."
+        },
+        {
+          "name": "Thumbnail",
+          "type": "file",
+          "note": "In the Add Block File window; taken from the 3D window automatically."
+        }
+      ],
+      "behaviour": [
+        "The patterns are selected in the 2D window."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.creator.save-block",
+      "area": "modular",
+      "name": "Save block",
+      "name_es": "Guardar bloque",
+      "ref": "Save Block",
+      "kind": "action",
+      "summary": "Stores the patterns assigned to a block type as a block file.",
+      "summary_es": "Guarda los patrones asignados a un tipo de bloque como un archivo de bloque.",
+      "where": "Modular Creator ▶ Save Block button",
+      "params": [
+        {
+          "name": "Thumbnail",
+          "type": "file"
+        },
+        {
+          "name": "File name",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "After OK the check mark of that block lights up to show it is ready."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library",
+      "area": "modular",
+      "name": "Modular library",
+      "name_es": "Biblioteca modular",
+      "ref": "Modular Library",
+      "kind": "panel",
+      "summary": "Library of saved garment blocks, browsed level by level as Group, Category, optional Line, Style and Block, from which variations of a garment are mixed and matched.",
+      "summary_es": "Biblioteca de bloques de prenda guardados, que se navega nivel a nivel como Group, Category, Line opcional, Style y Block, y desde la que se combinan variaciones de una prenda.",
+      "where": "Library Menu ▶ MODULAR LIBRARY",
+      "behaviour": [
+        "Group and Category are plain folders: folders can be linked from, or created in, any place the user can reach.",
+        "Double-clicking an item of one level opens the next level.",
+        "A Style is what blocks are linked to; it is best treated as a type of fit, so the blocks of one style go together.",
+        "A Block is the set of pattern pieces for one part of a style; several pattern sets can be stored per block type and exchanged."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-block-from-file",
+      "area": "modular",
+      "name": "Add block from existing file",
+      "name_es": "Añadir bloque desde un archivo existente",
+      "ref": "Add (Block section)",
+      "kind": "action",
+      "summary": "Adds a block to one section (Front Body, Sleeves and so on) directly from a block file that already exists.",
+      "summary_es": "Añade un bloque a una sección (Front Body, Sleeves, etc.) directamente desde un archivo de bloque que ya existe.",
+      "where": "Modular Library ▶ Block stage ▶ Add button inside a block section",
+      "behaviour": [
+        "This path does not go through the Modular Creator."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-block-type",
+      "area": "modular",
+      "name": "Add block type",
+      "name_es": "Añadir tipo de bloque",
+      "ref": "Add Block Type",
+      "kind": "action",
+      "summary": "Adds a slot for one kind of garment part to the opened style.",
+      "summary_es": "Añade un espacio para un tipo de parte de la prenda al estilo abierto.",
+      "where": "Modular Library ▶ Block stage ▶ Add button ▶ Add Block Type",
+      "params": [
+        {
+          "name": "Type",
+          "type": "choice-list",
+          "note": "The kind of part, such as front body or sleeves."
+        },
+        {
+          "name": "Tag",
+          "type": "text",
+          "note": "Distinguishes two or more slots of the same type."
+        }
+      ],
+      "behaviour": [
+        "Adding a type and tag combination that already exists overwrites the existing block type."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-category",
+      "area": "modular",
+      "name": "Add library category",
+      "name_es": "Añadir categoría a la biblioteca",
+      "ref": "Add (Category)",
+      "kind": "action",
+      "summary": "Creates a category inside the opened group.",
+      "summary_es": "Crea una categoría dentro del grupo abierto.",
+      "where": "Modular Library ▶ Category stage ▶ Add button",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-group",
+      "area": "modular",
+      "name": "Add library group",
+      "name_es": "Añadir grupo a la biblioteca",
+      "ref": "Add (Group)",
+      "kind": "action",
+      "summary": "Links a folder to the modular library as a group.",
+      "summary_es": "Vincula una carpeta a la biblioteca modular como un grupo.",
+      "where": "Modular Library ▶ Group stage ▶ Add button",
+      "params": [
+        {
+          "name": "Folder",
+          "type": "file"
+        }
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-line",
+      "area": "modular",
+      "name": "Add line",
+      "name_es": "Añadir línea",
+      "ref": "Add (Line)",
+      "kind": "action",
+      "summary": "Adds another line next to the existing ones.",
+      "summary_es": "Añade otra línea junto a las existentes.",
+      "where": "Modular Library ▶ Add button to the right of the Line",
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-line-same-style",
+      "area": "modular",
+      "name": "Add line with same styles",
+      "name_es": "Añadir línea con los mismos estilos",
+      "ref": "Add Line with Same Style",
+      "kind": "action",
+      "summary": "Creates a new line as a copy of the selected one, duplicating all its styles and blocks.",
+      "summary_es": "Crea una nueva línea como copia de la seleccionada, duplicando todos sus estilos y bloques.",
+      "where": "Modular Library ▶ Add button to the right of the Line ▶ Add Line with Same Style",
+      "behaviour": [
+        "Meant for reusing a structure while changing only some styles or blocks."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.add-style",
+      "area": "modular",
+      "name": "Add style",
+      "name_es": "Añadir estilo",
+      "ref": "Add (Style)",
+      "kind": "action",
+      "summary": "Creates a style inside the opened category.",
+      "summary_es": "Crea un estilo dentro de la categoría abierta.",
+      "where": "Modular Library ▶ Style stage ▶ Add button",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Thumbnail",
+          "type": "file"
+        }
+      ],
+      "behaviour": [
+        "When a garment is in the 3D window, its thumbnail is registered automatically."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.auto-labeling",
+      "area": "modular",
+      "name": "Automatic block labelling",
+      "name_es": "Etiquetado automático de bloques",
+      "ref": "Auto Modular Labeling",
+      "kind": "action",
+      "summary": "Recognises, from pattern shape alone, which garment part each pattern is and assigns it to a block type.",
+      "summary_es": "Reconoce, solo por la forma del patrón, qué parte de la prenda es cada patrón y lo asigna a un tipo de bloque.",
+      "where": "Modular Library ▶ Style stage ▶ Auto Modular Labeling button (top-right)",
+      "behaviour": [
+        "The recognition comes from a model trained on a large amount of pattern data.",
+        "Recognised blocks are highlighted in the colour of their block type.",
+        "The assignment of every pattern in the 2D window should be checked in the Modular Creator afterwards."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.change-thumbnail",
+      "area": "modular",
+      "name": "Change block thumbnail",
+      "name_es": "Cambiar miniatura del bloque",
+      "ref": "Change Thumbnail",
+      "kind": "action",
+      "summary": "Replaces the thumbnail image of a block.",
+      "summary_es": "Sustituye la imagen en miniatura de un bloque.",
+      "where": "Modular Library ▶ right-click a block thumbnail ▶ Change Thumbnail",
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.copy-path",
+      "area": "modular",
+      "name": "Copy library folder path",
+      "name_es": "Copiar ruta de carpeta de la biblioteca",
+      "ref": "Copy path",
+      "kind": "action",
+      "summary": "Copies the file-system path of a group or category folder.",
+      "summary_es": "Copia la ruta del sistema de archivos de una carpeta de grupo o de categoría.",
+      "where": "Modular Library ▶ right-click a Group or Category folder",
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.delete-block",
+      "area": "modular",
+      "name": "Delete selected block",
+      "name_es": "Eliminar el bloque seleccionado",
+      "ref": "Delete Selected Block",
+      "kind": "action",
+      "summary": "Deletes the block whose thumbnail was right-clicked.",
+      "summary_es": "Elimina el bloque en cuya miniatura se hizo clic con el botón derecho.",
+      "where": "Modular Library ▶ right-click a block thumbnail ▶ Delete Selected Block",
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.delete-folder",
+      "area": "modular",
+      "name": "Delete library folder",
+      "name_es": "Eliminar carpeta de la biblioteca",
+      "ref": "Delete (Group / Category)",
+      "kind": "action",
+      "summary": "Deletes a group or category folder of the modular library.",
+      "summary_es": "Elimina una carpeta de grupo o de categoría de la biblioteca modular.",
+      "where": "Modular Library ▶ right-click a Group or Category folder",
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.disk-access",
+      "area": "modular",
+      "name": "Empty modular library and disk access",
+      "name_es": "Biblioteca modular vacía y acceso al disco",
+      "ref": "Disk access rights required when CLO is running",
+      "kind": "concept",
+      "summary": "An empty modular library with no default assets means the operating system has not granted the application full disk access.",
+      "summary_es": "Una biblioteca modular vacía y sin recursos predeterminados significa que el sistema operativo no ha concedido a la aplicación acceso completo al disco.",
+      "where": "",
+      "behaviour": [
+        "Granting full disk access to the application restores the default assets; the steps are in a separate article that these bundles do not contain."
+      ],
+      "sources": [
+        115000470708,
+        115000492667,
+        115000525908,
+        115015824287,
+        115015824487,
+        115015824847,
+        360001216867
+      ]
+    },
+    {
+      "key": "modular.library.edit-line",
+      "area": "modular",
+      "name": "Edit or delete line",
+      "name_es": "Editar o eliminar línea",
+      "ref": "Line right-click menu",
+      "kind": "action",
+      "summary": "Deletes the selected line, or changes its thumbnail and name.",
+      "summary_es": "Elimina la línea seleccionada o cambia su miniatura y su nombre.",
+      "where": "Modular Library ▶ right-click a Line thumbnail",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Thumbnail",
+          "type": "file"
+        }
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.edit-style",
+      "area": "modular",
+      "name": "Edit or delete style",
+      "name_es": "Editar o eliminar estilo",
+      "ref": "Style right-click menu",
+      "kind": "action",
+      "summary": "Changes the name or thumbnail of a style, or deletes the style.",
+      "summary_es": "Cambia el nombre o la miniatura de un estilo, o elimina el estilo.",
+      "where": "Modular Library ▶ right-click a Style",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Thumbnail",
+          "type": "file"
+        }
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.group-style-by-line",
+      "area": "modular",
+      "name": "Group styles by line",
+      "name_es": "Agrupar estilos por línea",
+      "ref": "Group Style by Line",
+      "kind": "action",
+      "summary": "Inserts an optional Line level between Category and Style for a finer structure.",
+      "summary_es": "Inserta un nivel Line opcional entre Category y Style para una estructura más fina.",
+      "where": "Modular Library ▶ Style stage ▶ Add button ▶ Group Style by Line",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Thumbnail",
+          "type": "file"
+        }
+      ],
+      "behaviour": [
+        "The line becomes the level above Style, so several styles can be gathered under one line.",
+        "The name and thumbnail are set in the Add Line window."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.replace-block",
+      "area": "modular",
+      "name": "Replace with new block",
+      "name_es": "Sustituir por un bloque nuevo",
+      "ref": "Replace with New Block",
+      "kind": "action",
+      "summary": "Replaces an existing block with a new one.",
+      "summary_es": "Sustituye un bloque existente por uno nuevo.",
+      "where": "Modular Library ▶ right-click a block thumbnail ▶ Replace with New Block",
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.library.share-block",
+      "area": "modular",
+      "name": "Share block with other styles",
+      "name_es": "Compartir bloque con otros estilos",
+      "ref": "Share Selected Block",
+      "kind": "action",
+      "summary": "Makes one block available in other styles as a shared instance.",
+      "summary_es": "Hace que un bloque esté disponible en otros estilos como instancia compartida.",
+      "where": "Modular Library ▶ right-click a block thumbnail ▶ Share Selected Block",
+      "behaviour": [
+        "Any change to the block applies to every style that shares it."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.mode",
+      "area": "modular",
+      "name": "Modular mode",
+      "name_es": "Modo modular",
+      "ref": "Modular Mode",
+      "kind": "mode",
+      "summary": "Workspace for building garments out of interchangeable parts, so a design can be changed part by part and combined from a personal pattern database.",
+      "summary_es": "Espacio de trabajo para crear prendas a partir de piezas intercambiables, de modo que un diseño se pueda cambiar pieza a pieza y combinar desde una base de datos personal de patrones.",
+      "where": "Modular Mode",
+      "behaviour": [
+        "Usual order for building the database: start from a modular template, bring in patterns or whole garments, drop the patterns onto block boxes, sew them to the boxes, then save the result as a block file.",
+        "If the folder where blocks are saved has no modular file yet, a modular file is saved there as well.",
+        "Patterns are edited and sewn here exactly as in Simulation Mode.",
+        "The Show Modular Sewing toggle is on by default in this mode."
+      ],
+      "sources": [
+        115015715348,
+        115015753228,
+        115015824287
+      ]
+    },
+    {
+      "key": "modular.module-structure",
+      "area": "modular",
+      "name": "Module structure",
+      "name_es": "Estructura de módulos",
+      "ref": "Module Structure",
+      "kind": "concept",
+      "summary": "The arrangement of block boxes that make up a garment and are sewn to one another; it fixes how the parts of a garment connect.",
+      "summary_es": "La disposición de las cajas de bloque que componen una prenda y se cosen entre sí; fija cómo se conectan las piezas de una prenda.",
+      "where": "",
+      "behaviour": [
+        "Because the block boxes are already joined, sewing a pattern to a block box of the structure creates the sewing lines between the patterns automatically.",
+        "All blocks compatible with a module structure can be offered together for selection."
+      ],
+      "sources": [
+        115015753228
+      ]
+    },
+    {
+      "key": "modular.setting.notch-sewing",
+      "area": "modular",
+      "name": "Notch-based modular sewing",
+      "name_es": "Costura modular basada en piquetes",
+      "ref": "Notch Sewing",
+      "kind": "setting",
+      "summary": "Stores a specific sewing relationship with the block by making the modular sewing tags follow the notch positions.",
+      "summary_es": "Guarda una relación de costura concreta con el bloque haciendo que las etiquetas de costura modular sigan las posiciones de las muescas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Other ▶ Modular",
+      "params": [
+        {
+          "name": "Notch Sewing",
+          "type": "bool"
+        }
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.setting.prevent-mix-match",
+      "area": "modular",
+      "name": "Prevent mixing blocks across styles",
+      "name_es": "Impedir mezclar bloques entre estilos",
+      "ref": "Prevent Blocks Mix and Match across Different Styles",
+      "kind": "setting",
+      "summary": "Guards against combining blocks of different fits: applying a block of one style to another style raises a warning.",
+      "summary_es": "Evita combinar bloques de distinto ajuste: al aplicar un bloque de un estilo a otro estilo se muestra un aviso.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Other ▶ Modular ▶ Modular Access",
+      "params": [
+        {
+          "name": "Prevent Blocks Mix and Match across Different Styles",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "While active, a warning pop-up appears whenever a block from one style is applied to a different style."
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.setting.protect-library",
+      "area": "modular",
+      "name": "Protect modular library",
+      "name_es": "Proteger la biblioteca modular",
+      "ref": "Protect Modular Library to Restrict Editing",
+      "kind": "setting",
+      "summary": "Blocks every edit in the modular library so its original configuration cannot be altered.",
+      "summary_es": "Bloquea cualquier edición en la biblioteca modular para que no se pueda alterar su configuración original.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ Other ▶ Modular ▶ Modular Access",
+      "params": [
+        {
+          "name": "Protect Modular Library to Restrict Editing",
+          "type": "bool"
+        }
+      ],
+      "since": "7.2",
+      "sources": [
+        18768189867545
+      ]
+    },
+    {
+      "key": "modular.show-modular-sewing",
+      "area": "modular",
+      "name": "Show modular or pattern sewing",
+      "name_es": "Mostrar costura modular o de patrones",
+      "ref": "Show Modular Sewing / Show Pattern Sewing",
+      "kind": "action",
+      "summary": "Toggle that switches the 2D view between the seam lines joining patterns to block boxes and the seam lines joining patterns to patterns.",
+      "summary_es": "Interruptor que alterna la vista 2D entre las líneas de costura que unen los patrones con las cajas de bloque y las líneas de costura que unen los patrones entre sí.",
+      "where": "2D toolbar (Modular Mode ▶ Block Editor)",
+      "behaviour": [
+        "On: the seam lines between patterns and block boxes are visible.",
+        "Off: those lines disappear and the pattern-to-pattern seam lines are shown.",
+        "It is on by default in Modular Mode.",
+        "If seam lines seem to be missing after sewing, the state of this toggle is the first thing to check."
+      ],
+      "sources": [
+        115015824287,
+        360001216867
+      ]
+    },
+    {
+      "key": "modular.template.open",
+      "area": "modular",
+      "name": "Open modular template",
+      "name_es": "Abrir plantilla modular",
+      "ref": "MODULAR LIBRARY (double-click a template)",
+      "kind": "action",
+      "summary": "Adds a modular template, the set of block boxes for a garment type, to the 2D window.",
+      "summary_es": "Añade una plantilla modular, el conjunto de cajas de bloque de un tipo de prenda, a la ventana 2D.",
+      "where": "Library Menu ▶ MODULAR LIBRARY",
+      "behaviour": [
+        "The library offers the folders Kids, Men and Women.",
+        "Inside, a garment category and a template type are chosen; a double-click adds the template."
+      ],
+      "sources": [
+        115015715348,
+        115015824287
+      ]
+    }
+  ]
+}

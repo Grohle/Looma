@@ -1,0 +1,30 @@
+{
+  "name": "looma-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Looma interface: framework-free TypeScript over the engine compiled to WebAssembly.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "engine": "node tools/engine.mjs",
+    "predev": "npm run engine",
+    "dev": "vite",
+    "prebuild": "npm run engine",
+    "build": "vite build",
+    "preview": "vite preview --port 4174 --strictPort",
+    "check": "tsc --noEmit",
+    "pretest": "npm run engine",
+    "test": "vitest run",
+    "screenshot": "node tools/screenshot.mjs",
+    "qa": "npm run check && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.4"
+  }
+}

@@ -1,0 +1,101 @@
+/* The dialog about updates (panels/updates.ts). */
+
+.update-window {
+  width: min(520px, 100%);
+  outline: none;
+}
+
+.update-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-height: 72px;
+  padding: var(--s1) var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+.update-line,
+.update-fault {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.update-fault {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+}
+
+.update-fault .icon {
+  position: relative;
+  top: 2px;
+}
+
+.update-heading {
+  margin: var(--s2) 0 0;
+  font-size: var(--fs-aux);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.update-notes {
+  max-height: 34vh;
+  padding: var(--s2) var(--s3);
+  overflow-y: auto;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.update-progress {
+  height: 6px;
+  background: var(--bg-3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.update-bar {
+  height: 100%;
+  background: var(--ink-0);
+  transition: width var(--ease);
+}
+
+.update-bar.waiting {
+  opacity: 0.35;
+}
+
+.update-auto {
+  padding: var(--s1) var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.update-auto-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.update-auto-row .field-label {
+  white-space: normal;
+}
+
+.update-actions {
+  justify-content: flex-end;
+  padding: var(--s3) var(--s4) var(--s4);
+}
+
+a.btn {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.btn:focus-visible,
+.update-notes:focus-visible {
+  outline: 1.5px solid var(--line-strong);
+  outline-offset: 1px;
+}

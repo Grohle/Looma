@@ -1,0 +1,1393 @@
+{
+  "file": "export",
+  "entries": [
+    {
+      "key": "export.adobe-pdf",
+      "area": "export",
+      "name": "Export patterns as PDF",
+      "name_es": "Exportar patrones como PDF",
+      "ref": "Export ▶ Adobe (PDF)",
+      "kind": "action",
+      "summary": "Writes the patterns of the garment into a PDF file.",
+      "summary_es": "Escribe los patrones de la prenda en un archivo PDF.",
+      "where": "Main Menu ▶ File ▶ Export ▶ Adobe (PDF)",
+      "params": [
+        {
+          "name": "Scale",
+          "type": "number"
+        },
+        {
+          "name": "Rotation",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "The name and path are chosen first; the Export PDF window with Scale and Rotation follows.",
+        "A file dialog asks for the destination first; the Export PDF window with the related options follows.",
+        "The menu entry and the options window are labelled PDF, while the manual describes the result as a file in AI format."
+      ],
+      "sources": [
+        115004273427,
+        360000662007
+      ]
+    },
+    {
+      "key": "export.alembic",
+      "area": "export",
+      "name": "Export Alembic",
+      "name_es": "Exportar Alembic",
+      "ref": "Export ▶ Alembic",
+      "kind": "action",
+      "summary": "Writes garment geometry and recorded animation, optionally with the avatar, as an Alembic file.",
+      "summary_es": "Escribe la geometría de la prenda y la animación grabada, opcionalmente con el avatar, como archivo Alembic.",
+      "where": "Main Menu ▶ File ▶ Export ▶ Alembic",
+      "params": [
+        {
+          "name": "File",
+          "type": "enum",
+          "range": "OGAWA | HDF5",
+          "note": "Container type of the file."
+        },
+        {
+          "name": "Unweld / Weld",
+          "type": "enum",
+          "range": "Unweld | Weld",
+          "note": "Unweld keeps the mesh points of sewn edges as separate objects; Weld merges the points along a seam into one."
+        },
+        {
+          "name": "Weld Selected Pattern",
+          "type": "bool",
+          "note": "Welds along the sewing lines that join the selected patterns."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Thin leaves the rendering thickness out even when it has been raised; Thick writes it as geometry."
+        },
+        {
+          "name": "Combined UV Coordinates",
+          "type": "bool",
+          "note": "Fits the texture data of all patterns into the 0-1 UV range."
+        },
+        {
+          "name": "Include Avatar Shape",
+          "type": "bool",
+          "note": "Stores the avatar in the file too."
+        },
+        {
+          "name": "FPS",
+          "type": "number",
+          "note": "Frame rate of the cache data."
+        },
+        {
+          "name": "Step",
+          "type": "number",
+          "note": "Adds or drops frames of the recorded animation according to the value."
+        },
+        {
+          "name": "Frame Relative Sample",
+          "type": "number",
+          "note": "A low and a high value for frame-relative sampling."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list of units of the target file."
+        }
+      ],
+      "sources": [
+        115000499067,
+        115002000227,
+        115012726588
+      ]
+    },
+    {
+      "key": "export.animation-cache",
+      "area": "export",
+      "name": "Export animation cache",
+      "name_es": "Exportar caché de animación",
+      "ref": "Export ▶ Animation",
+      "kind": "action",
+      "summary": "Writes the recorded garment animation as vertex cache data for another 3D package.",
+      "summary_es": "Escribe la animación grabada de la prenda como datos de caché de vértices para otro programa 3D.",
+      "where": "Main Menu ▶ File ▶ Export ▶ Animation ▶ Maya Cache (.mc) / Maya Cache (.mcx) / Point Cache 2 / MDD Cache (Standard) / MDD Cache (Maya/3ds Max)",
+      "params": [
+        {
+          "name": "Cache type",
+          "type": "enum",
+          "range": "Maya Cache (.mc) | Maya Cache (.mcx) | Point Cache 2 | MDD Cache (Standard) | MDD Cache (Maya/3ds Max)",
+          "note": "Chosen through the sub-menu."
+        },
+        {
+          "name": "Unweld / Weld",
+          "type": "enum",
+          "range": "Unweld | Weld",
+          "note": "Unweld keeps the mesh points of sewn edges as separate objects; Weld merges the points along a seam into one."
+        },
+        {
+          "name": "Selected Pattern",
+          "type": "bool",
+          "note": "Welds along the sewing lines that join the selected patterns."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Thin leaves the rendering thickness out even when it has been raised; Thick writes it as geometry."
+        },
+        {
+          "name": "Combined UV Coordinates",
+          "type": "bool",
+          "note": "Fits the texture data of all patterns into the 0-1 UV range, merging several texture layers into one UV texture."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list of units of the target file."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Reorients the object's axes one by one."
+        },
+        {
+          "name": "Animation",
+          "type": "enum",
+          "range": "Entire Area | Play Area Only",
+          "note": "All of the recorded garment animation, or only the play area."
+        },
+        {
+          "name": "Save With Texture Files (.zip)",
+          "type": "bool",
+          "note": "Packs the .obj, the .mtl and the garment's texture images into one archive."
+        },
+        {
+          "name": "Save with Meta Data (.xml)",
+          "type": "bool",
+          "note": "Adds pattern mesh, physical property and sewing data as metadata. Added in version 2.3.0."
+        },
+        {
+          "name": "Diffuse Color Combined on Texture",
+          "type": "bool",
+          "note": "Merges texture image and colour into one image. Added in version 2.2.0."
+        },
+        {
+          "name": "Exclude Ambient Color (for Modo)",
+          "type": "bool",
+          "note": "Leaves the ambient colour value out of the materials. Added in version 2.2.0."
+        }
+      ],
+      "behaviour": [
+        "Only cache data of garments can be exported.",
+        "The Unweld/Weld Object choice was removed in version 6.2 and later.",
+        "Thickness export for quad meshes was added in a later version."
+      ],
+      "sources": [
+        115002000227,
+        115002727388
+      ]
+    },
+    {
+      "key": "export.bom-xml",
+      "area": "export",
+      "name": "Export bill of materials",
+      "name_es": "Exportar lista de materiales",
+      "ref": "Export ▶ BOM (XML)",
+      "kind": "action",
+      "summary": "Writes everything known about the 3D garment as an XML text file, together with a project file and a set of PNG images.",
+      "summary_es": "Escribe todo lo que se sabe de la prenda 3D en un archivo de texto XML, junto con un archivo de proyecto y un conjunto de imágenes PNG.",
+      "where": "Main Menu ▶ File ▶ Export ▶ BOM (XML)",
+      "behaviour": [
+        "Images are produced for: colorway, 2D pattern, 3D garment, avatar, button, fabric, print layout, puckering and topstitch.",
+        "Only a file name and a folder are asked; no option window is documented."
+      ],
+      "sources": [
+        115000525207
+      ]
+    },
+    {
+      "key": "export.dxf",
+      "area": "export",
+      "name": "Export DXF patterns",
+      "name_es": "Exportar patrones DXF",
+      "ref": "Export ▶ DXF",
+      "kind": "action",
+      "summary": "Writes the 2D patterns, with or without grading, as an industrial pattern CAD exchange file.",
+      "summary_es": "Escribe los patrones 2D, con o sin escalado, como archivo de intercambio CAD de patronaje industrial.",
+      "where": "Main Menu ▶ File ▶ Export ▶ DXF",
+      "params": [
+        {
+          "name": "Select Pattern",
+          "type": "choice-list",
+          "note": "The grading size group to export; only one size group per file."
+        },
+        {
+          "name": "DXF Format",
+          "type": "enum",
+          "range": "DXF-AAMA | DXF-ASTM | Standard DXF",
+          "note": "DXF-AAMA gives the same result as the former 'Gerber (DXF-AAMA)' choice."
+        },
+        {
+          "name": "Size format",
+          "type": "choice-list",
+          "note": "Grading data either inside the DXF or separately as a Rule File; Rule File is the former 'Rule File (Lectra)' choice."
+        },
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "Unit of the pattern."
+        },
+        {
+          "name": "Rotation",
+          "type": "enum",
+          "range": "Clockwise | Counterclockwise",
+          "note": "Rotates all patterns together."
+        },
+        {
+          "name": "Export without Grading",
+          "type": "bool",
+          "note": "Writes the current size only."
+        },
+        {
+          "name": "Export without Baselines",
+          "type": "bool"
+        },
+        {
+          "name": "Duplicate Notch on Seam Allowance",
+          "type": "bool",
+          "note": "Copies notches from the pattern outline onto the seam allowance."
+        },
+        {
+          "name": "Swap Cutting Line and Sewing Line",
+          "type": "bool",
+          "note": "For target CADs that define the two line types the other way round."
+        },
+        {
+          "name": "Convert Curve Point to Straight Point (AI Only)",
+          "type": "bool",
+          "note": "Avoids distorted curves when the DXF is opened in Adobe Illustrator."
+        },
+        {
+          "name": "Optimize All Curve Points",
+          "type": "bool",
+          "note": "Reduces curve points on each segment so curves are easier to edit."
+        },
+        {
+          "name": "Export Pattern Bounding Box",
+          "type": "enum",
+          "range": "Single Bounding Box | Separate Pattern Bounding Box",
+          "note": "Adds bounding boxes that help when editing the result in Photoshop or Illustrator."
+        },
+        {
+          "name": "Export Selected Patterns",
+          "type": "bool",
+          "note": "Writes the selected patterns instead of all."
+        }
+      ],
+      "behaviour": [
+        "The file name and path are set before the option window."
+      ],
+      "sources": [
+        115000493067,
+        115002000227,
+        115013821828
+      ]
+    },
+    {
+      "key": "export.fbx",
+      "area": "export",
+      "name": "Export FBX",
+      "name_es": "Exportar FBX",
+      "ref": "Export ▶ FBX",
+      "kind": "action",
+      "summary": "Writes garment and avatar, with rig, animation and textures, as an FBX file.",
+      "summary_es": "Escribe la prenda y el avatar, con rig, animación y texturas, como archivo FBX.",
+      "where": "Main Menu ▶ File ▶ Export ▶ FBX",
+      "params": [
+        {
+          "name": "Select an Avatar",
+          "type": "choice-list",
+          "note": "The avatar to export; it is written with its rigging data and can be left out."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Unweld / Weld",
+          "type": "enum",
+          "range": "Unweld | Weld",
+          "note": "Unweld keeps the mesh points of sewn edges as separate objects; Weld merges the points along a seam into one."
+        },
+        {
+          "name": "Weld selected Patterns in Workspace",
+          "type": "bool",
+          "note": "Welds only the selected patterns that are joined by sewing lines."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Thin leaves the rendering thickness out even when it has been raised; Thick writes it as geometry."
+        },
+        {
+          "name": "Unified UV Coordinates (PNG)",
+          "type": "bool",
+          "note": "Fits the texture data of all patterns into the 0-1 UV range."
+        },
+        {
+          "name": "Image Scale",
+          "type": "number"
+        },
+        {
+          "name": "Fill Texture Seams",
+          "type": "bool",
+          "note": "Extends each texture outwards from its border."
+        },
+        {
+          "name": "Include Internal Shapes",
+          "type": "bool",
+          "note": "Adds the internal lines of the garment."
+        },
+        {
+          "name": "Animation",
+          "type": "bool",
+          "note": "Keeps the animation data that came with a loaded FBX."
+        },
+        {
+          "name": "Cache Animation (MC)",
+          "type": "bool",
+          "note": "Stores the garment animation that was recorded, in cache form."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list of units of the target file."
+        },
+        {
+          "name": "Animation range",
+          "type": "enum",
+          "range": "Entire Region | Play Region Only",
+          "note": "Entire Region covers the whole recorded or keyed range; Play Region Only covers the playback range."
+        },
+        {
+          "name": "File Type",
+          "type": "enum",
+          "range": "Binary | Ascii",
+          "note": "Binary is not human-readable; Ascii is plain text."
+        },
+        {
+          "name": "Texture",
+          "type": "enum",
+          "range": "Relative Texture Image File Path | Absolute Texture Image File Path | Embed Media (.zip)",
+          "note": "Relative stores only image names, so images next to the FBX load by themselves; Absolute stores the folder path, which breaks if images move; Embed Media zips the textures with the file."
+        },
+        {
+          "name": "Diffuse Color Combined on Texture",
+          "type": "bool",
+          "note": "Saves colour and texture merged, since FBX cannot keep texture image and colour value side by side."
+        },
+        {
+          "name": "Save Colorways",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The path and name are chosen before the option window.",
+        "The manual lists the animation range twice, once as Entire Region / Play Region for the recorded garment animation and once, marked new, for the range where animation keys exist."
+      ],
+      "sources": [
+        115000526908,
+        115002000227,
+        115012726588
+      ]
+    },
+    {
+      "key": "export.fbx.for-apexfiz",
+      "area": "export",
+      "name": "FBX settings for APEXFiz pattern extraction",
+      "name_es": "Ajustes FBX para extraer patrones en APEXFiz",
+      "ref": "How can I export FBX from CLO to APEXFiz?",
+      "kind": "concept",
+      "summary": "Recommended FBX export choices when the file will feed the Extract Patterns function of APEXFiz.",
+      "summary_es": "Opciones de exportación FBX recomendadas cuando el archivo se vaya a usar con la función Extract Patterns de APEXFiz.",
+      "where": "Main Menu ▶ File ▶ Export ▶ FBX",
+      "params": [
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects",
+          "note": "Workflow setting: Multiple Objects."
+        },
+        {
+          "name": "Unweld / Weld",
+          "type": "enum",
+          "range": "Unweld | Weld",
+          "note": "Workflow setting: Unweld."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Workflow setting: Thin."
+        },
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "Workflow setting: mm."
+        },
+        {
+          "name": "Embed Media",
+          "type": "bool",
+          "note": "Only when textures are needed."
+        },
+        {
+          "name": "Unified UV Coordinates",
+          "type": "bool",
+          "note": "Workflow setting: On."
+        }
+      ],
+      "behaviour": [
+        "Extract Patterns exists only in the 3D OPTION of APEXFiz.",
+        "Only the needed avatar and patterns are selected.",
+        "With textures, the file and folder names must use half-width characters.",
+        "All pattern UVs must lie inside the 0-1 space of the UV editor without overlapping.",
+        "Pattern UVs are oriented to the knitting direction beforehand, because the direction cannot be changed in the extraction menu.",
+        "Textures with alpha (hair, eyelashes) may not come through correctly.",
+        "Internal lines are not transferred and stitch data cannot be read by APEXFiz."
+      ],
+      "sources": [
+        40661182971673
+      ]
+    },
+    {
+      "key": "export.gltf",
+      "area": "export",
+      "name": "Export glTF 2.0",
+      "name_es": "Exportar glTF 2.0",
+      "ref": "Export ▶ glTF 2.0 (GLTF/GLB)",
+      "kind": "action",
+      "summary": "Writes avatars, patterns, graphics and trims, with optional lights and animation, as glTF 2.0.",
+      "summary_es": "Escribe avatares, patrones, gráficos y avíos, con luces y animación opcionales, como glTF 2.0.",
+      "where": "Main Menu ▶ File ▶ Export ▶ glTF 2.0 (GLTF/GLB)",
+      "params": [
+        {
+          "name": "Select All Avatars/ Patterns/ Graphics/ Trims",
+          "type": "choice-list",
+          "note": "Which objects are exported."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Thick / Thin",
+          "type": "enum",
+          "range": "Thick | Thin"
+        },
+        {
+          "name": "Combined UV Coordinates",
+          "type": "bool"
+        },
+        {
+          "name": "Light (Except for Render Lights)",
+          "type": "bool",
+          "note": "Exports lights too."
+        },
+        {
+          "name": "Garment Animation",
+          "type": "bool"
+        },
+        {
+          "name": "Avatar Animation",
+          "type": "enum",
+          "range": "Joint | Cached"
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A unit or a size; the unit commonly used by glTF files is the metre."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Inverts individual axes."
+        },
+        {
+          "name": "Animation range",
+          "type": "enum",
+          "range": "Entire Region | Play Region Only",
+          "note": "Entire Region covers the whole recorded or keyed range; Play Region Only covers the playback range."
+        },
+        {
+          "name": "Save Colorway",
+          "type": "bool"
+        },
+        {
+          "name": "Colorway files",
+          "type": "enum",
+          "range": "Combine to One File | Multiple Files",
+          "note": "All colorways in one file, or one file per colorway."
+        },
+        {
+          "name": "Save with glTF-Embedded (GLTF Only)",
+          "type": "bool",
+          "note": "Writes textures inside the file in the embedded form."
+        },
+        {
+          "name": "Save with Zip Files (ZIP)",
+          "type": "bool"
+        },
+        {
+          "name": "Diffuse Color Combined on Texture",
+          "type": "bool",
+          "note": "Hidden when Combined UV Coordinates is on, because colour is then baked into the UV map anyway."
+        },
+        {
+          "name": "Exclude Ambient Map & Color (Modo)",
+          "type": "bool",
+          "note": "Hidden, because ambient map and colour are always left out."
+        },
+        {
+          "name": "Save with MetaData (XML)",
+          "type": "bool",
+          "note": "Adds pattern mesh, physical property and sewing data as metadata."
+        }
+      ],
+      "behaviour": [
+        "The save path is chosen before the option window."
+      ],
+      "sources": [
+        360051525034
+      ]
+    },
+    {
+      "key": "export.gltf.reflection-factor",
+      "area": "export",
+      "name": "glTF reflection factor extension",
+      "name_es": "Extensión de factor de reflexión en glTF",
+      "ref": "Extensions ▶ Reflection Factor",
+      "kind": "property",
+      "summary": "Extension property written into glTF files that carries the reflection intensity of a PBR material.",
+      "summary_es": "Propiedad de extensión que se escribe en los archivos glTF y que contiene la intensidad de reflexión de un material PBR.",
+      "where": "",
+      "params": [
+        {
+          "name": "Reflection Factor",
+          "type": "number",
+          "default": "1.0",
+          "note": "Optional in the file."
+        }
+      ],
+      "behaviour": [
+        "Inside the reference product the reflection intensity defaults to 15 (0.15).",
+        "Other engines and software use 100 (1.0), matching the real world, hence the extension's default of 1.0."
+      ],
+      "sources": [
+        360051525034
+      ]
+    },
+    {
+      "key": "export.jean",
+      "area": "export",
+      "name": "Export Jeanologia washing",
+      "name_es": "Exportar lavado de Jeanologia",
+      "ref": "Export ▶ Jean (JEAN)",
+      "kind": "action",
+      "summary": "Writes the washing graphics applied to the garment back into a JEAN file for eDesigner.",
+      "summary_es": "Escribe los gráficos de lavado aplicados a la prenda de nuevo en un archivo JEAN para eDesigner.",
+      "where": "Main Menu ▶ File ▶ Export ▶ Jean (JEAN)",
+      "params": [
+        {
+          "name": "Washing type",
+          "type": "enum",
+          "range": "Wash | Breakage",
+          "note": "Type of the washing file; available from version 6.1."
+        }
+      ],
+      "behaviour": [
+        "The eDesigner plug-in must be installed on the computer.",
+        "Only graphics classified as Wash (Jeanologia) in Graphic Properties ▶ Classification are exported.",
+        "The graphic must be a PNG, the only image type eDesigner accepts.",
+        "On double layers, the duplicate graphic (for example the pocket sewn on the back piece) should not be classified as Wash (Jeanologia), or the washing is exported twice.",
+        "The washing can also leave as a JEAN file when a tech pack (JSON) is exported."
+      ],
+      "sources": [
+        360056634294
+      ]
+    },
+    {
+      "key": "export.lxo",
+      "area": "export",
+      "name": "Export LXO for Modo",
+      "name_es": "Exportar LXO para Modo",
+      "ref": "Export ▶ LXO",
+      "kind": "action",
+      "summary": "Writes garments and avatars, geometry and materials, in Modo's scene format.",
+      "summary_es": "Escribe prendas y avatares, geometría y materiales, en el formato de escena de Modo.",
+      "where": "Main Menu ▶ File ▶ Export ▶ LXO",
+      "behaviour": [
+        "Only a save dialog is shown; no option window is documented."
+      ],
+      "sources": [
+        115000555868,
+        115002000227
+      ]
+    },
+    {
+      "key": "export.metahuman-workflow",
+      "area": "export",
+      "name": "Garment to MetaHuman through USD",
+      "name_es": "Prenda a MetaHuman mediante USD",
+      "ref": "CLO to MetaHuman: USD Garment Integration Workflow",
+      "kind": "concept",
+      "summary": "End-to-end recipe, on the application's side, for dressing a MetaHuman: import its DNA, simulate the garment, pack the UVs and export USD with fixed settings.",
+      "summary_es": "Receta completa, del lado de la aplicación, para vestir un MetaHuman: importar su DNA, simular la prenda, empaquetar las UV y exportar USD con ajustes fijos.",
+      "where": "Main Menu ▶ File ▶ Import ▶ DNA; UV Editor; Main Menu ▶ File ▶ Export ▶ USD",
+      "params": [
+        {
+          "name": "Object",
+          "type": "choice-list",
+          "note": "Workflow setting: Include Garment."
+        },
+        {
+          "name": "Patterns",
+          "type": "choice-list",
+          "note": "Workflow setting: Select All Patterns."
+        },
+        {
+          "name": "Geometry",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects",
+          "note": "Workflow setting: Single Object."
+        },
+        {
+          "name": "Thickness",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Workflow setting: Thick."
+        },
+        {
+          "name": "Textures",
+          "type": "choice-list",
+          "note": "Workflow setting: Unified UV Coordinates checked, All Maps selected."
+        },
+        {
+          "name": "Simulation",
+          "type": "bool",
+          "note": "Workflow setting: Include Garment Simulation Data checked."
+        }
+      ],
+      "behaviour": [
+        "Needs Unreal Engine 5.6 or later and, for the DNA import, version 2025.2 or later of the reference product.",
+        "The DNA Body and Head files come from the MetaHuman assembly step with Create Full Rig on and the assembly target switched to DCC Export.",
+        "The garment is created or loaded and simulated on the imported body.",
+        "Before export, all patterns are selected in the UV Editor and UV Packing is run so the UV islands are laid out without texture problems."
+      ],
+      "sources": [
+        53322960594969
+      ]
+    },
+    {
+      "key": "export.metahuman-workflow.unreal-side",
+      "area": "export",
+      "name": "MetaHuman outfit set-up in Unreal Engine",
+      "name_es": "Preparación del conjunto MetaHuman en Unreal Engine",
+      "ref": "Convert Style into a Resizable MetaHuman Wardrobe Asset",
+      "kind": "concept",
+      "summary": "What happens to the exported USD outside the application: it is turned into a resizable MetaHuman outfit asset inside Unreal Engine.",
+      "summary_es": "Lo que ocurre con el USD exportado fuera de la aplicación: se convierte en un recurso de atuendo MetaHuman redimensionable dentro de Unreal Engine.",
+      "where": "",
+      "behaviour": [
+        "Engine preparation: MetaHuman Creator Core Data installed, the Chaos Cloth and MetaHuman Creator plug-ins enabled, and the MetaHuman packaging path left at its default name.",
+        "Outfits live under /Game/Outfits; an asset folder contains a working sub-folder of the same name, and a sibling Meshes folder stores the MetaHuman body skeletal mesh used as reference.",
+        "For packaging to FAB, the outfit asset and all its dependencies must sit in one sub-folder of the Outfits directory.",
+        "The USD is imported into the working folder with default import options; textures, materials and static meshes are generated.",
+        "A garment that looks transparent is fixed by changing the parent material's blend mode from Translucent to Opaque.",
+        "A Cloth Asset is created and its dataflow reduced to a static mesh import (without simulation mesh) feeding skin-weight transfer, remesh and the cloth terminal.",
+        "Skin weights are transferred to the render mesh from the body skeletal mesh by closest point on surface.",
+        "An Outfit Asset of the Resizable Outfit template, named like its folder, takes the cloth asset and the body mesh as a sized outfit source.",
+        "Resizing interpolation points: default 1500, recommended 1000 to 2500; more is more accurate but slower.",
+        "The result is tested in MetaHuman Creator at the extremes of body size, per body region, and for clipping, distortion, seam splitting and neckline problems; a wardrobe item asset appears after applying the outfit."
+      ],
+      "sources": [
+        53322960594969
+      ]
+    },
+    {
+      "key": "export.obj",
+      "area": "export",
+      "name": "Export OBJ",
+      "name_es": "Exportar OBJ",
+      "ref": "Export ▶ OBJ",
+      "kind": "action",
+      "summary": "Writes garments, avatars, graphics and topstitches as an OBJ mesh with its material file.",
+      "summary_es": "Escribe prendas, avatares, gráficos y pespuntes como malla OBJ con su archivo de materiales.",
+      "where": "Main Menu ▶ File ▶ Export ▶ OBJ",
+      "params": [
+        {
+          "name": "Select All Patterns",
+          "type": "choice-list",
+          "note": "All patterns, or individual ones from the drop-down."
+        },
+        {
+          "name": "Select All Avatars",
+          "type": "choice-list",
+          "note": "All avatars and objects, or individual ones from the drop-down."
+        },
+        {
+          "name": "Select All Graphics/ Top-stitches",
+          "type": "choice-list",
+          "note": "All graphics and topstitches, or individual ones from the drop-down."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Unweld / Weld",
+          "type": "enum",
+          "range": "Unweld | Weld",
+          "note": "Unweld keeps the mesh points of sewn edges as separate objects; Weld merges the points along a seam into one."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Thin leaves the rendering thickness out even when it has been raised; Thick writes it as geometry."
+        },
+        {
+          "name": "Combined UV Coordinates",
+          "type": "bool",
+          "note": "Adds one combined UV layout."
+        },
+        {
+          "name": "Include Internal Shape",
+          "type": "bool",
+          "note": "Includes internal lines and shapes."
+        },
+        {
+          "name": "Scale",
+          "type": "number"
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Reorients the object's axes one by one."
+        },
+        {
+          "name": "Save Colorway",
+          "type": "bool",
+          "note": "Exports the colorways with the OBJ."
+        },
+        {
+          "name": "Colorway texture coordinates",
+          "type": "enum",
+          "range": "Maintain Individual Texture Image Coordinates | Share Texture Image Coordinates",
+          "note": "Individual writes one .obj and .mtl per colorway; Share writes one .obj and one .mtl per colorway."
+        },
+        {
+          "name": "Save with Absolute Texture Image File Path",
+          "type": "bool",
+          "note": "Stores only the original paths of the images; a missing image at that path is lost."
+        },
+        {
+          "name": "Save with Texture Files (ZIP)",
+          "type": "bool",
+          "note": "Packs the textures with the OBJ."
+        },
+        {
+          "name": "Diffuse Color Combined on Texture",
+          "type": "bool",
+          "note": "Bakes a colour applied over a texture into the texture."
+        },
+        {
+          "name": "Exclude Ambient Map & Color (Modo)",
+          "type": "bool"
+        },
+        {
+          "name": "Save with Transparency Map Extracted from Diffuse Map",
+          "type": "bool",
+          "note": "Includes an alpha map."
+        },
+        {
+          "name": "Save with Meta Data(XML)",
+          "type": "bool",
+          "note": "Adds pattern mesh, physical property and sewing data as metadata, and merges texture image and colour into one image."
+        }
+      ],
+      "behaviour": [
+        "A material file (.mtl) with the garment's material properties is always written next to the OBJ.",
+        "The save path is chosen before the option window.",
+        "The export comes with an MTL file that carries the texture (material) information."
+      ],
+      "sources": [
+        115000494107,
+        115002000227,
+        115012226667,
+        115012726588
+      ]
+    },
+    {
+      "key": "export.obj-selected",
+      "area": "export",
+      "name": "Export selected as OBJ",
+      "name_es": "Exportar selección como OBJ",
+      "ref": "Export ▶ OBJ(Selected)",
+      "kind": "action",
+      "summary": "Same exporter as OBJ, started with the current selection already ticked.",
+      "summary_es": "El mismo exportador que OBJ, iniciado con la selección actual ya marcada.",
+      "where": "Main Menu ▶ File ▶ Export ▶ OBJ(Selected)",
+      "behaviour": [
+        "Whatever patterns are selected in the 2D or 3D window start out ticked in the object list."
+      ],
+      "sources": [
+        115000494107,
+        115002727188
+      ]
+    },
+    {
+      "key": "export.obj-sequence",
+      "area": "export",
+      "name": "Export OBJ sequence",
+      "name_es": "Exportar secuencia de OBJ",
+      "ref": "Export ▶ Animation ▶ OBJ Sequence",
+      "kind": "action",
+      "summary": "Writes one OBJ file per frame of the recorded animation.",
+      "summary_es": "Escribe un archivo OBJ por cada fotograma de la animación grabada.",
+      "where": "Main Menu ▶ File ▶ Export ▶ Animation ▶ OBJ Sequence",
+      "params": [
+        {
+          "name": "Select All Patterns",
+          "type": "choice-list",
+          "note": "All patterns, or individual ones from the drop-down."
+        },
+        {
+          "name": "Select All Avatars",
+          "type": "choice-list",
+          "note": "All avatars and objects, or individual ones from the drop-down."
+        },
+        {
+          "name": "Select All Graphics and Trims",
+          "type": "choice-list",
+          "note": "All graphics and trims, or individual ones from the drop-down."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Unweld / Weld",
+          "type": "enum",
+          "range": "Unweld | Weld",
+          "note": "Unweld keeps the mesh points of sewn edges as separate objects; Weld merges the points along a seam into one."
+        },
+        {
+          "name": "Weld Selected Pattern",
+          "type": "bool",
+          "note": "Welds along the sewing lines that join the selected patterns. Added in version 2.3.0."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Thin leaves the rendering thickness out even when it has been raised; Thick writes it as geometry."
+        },
+        {
+          "name": "Combined UV Coordinates",
+          "type": "bool"
+        },
+        {
+          "name": "Include Internal Shape",
+          "type": "bool",
+          "note": "Includes internal lines and shapes. Added in version 2.3.0."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list of units of the target file."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Reorients the object's axes one by one."
+        },
+        {
+          "name": "Animation",
+          "type": "enum",
+          "range": "Entire Area | Play Area Only",
+          "note": "All of the recorded garment animation, or only the play area."
+        }
+      ],
+      "behaviour": [
+        "One second of animation at 30 frames per second produces 30 OBJ files.",
+        "Per-object selection through the drop-downs dates from version 2.2.0.",
+        "Thickness export for quad meshes is available from version 2.3.0."
+      ],
+      "sources": [
+        115002727188
+      ]
+    },
+    {
+      "key": "export.plt",
+      "area": "export",
+      "name": "Export plotter file",
+      "name_es": "Exportar archivo de plóter",
+      "ref": "Export ▶ Plotter (PLT)",
+      "kind": "action",
+      "summary": "Writes the patterns as a plotter file (.plt).",
+      "summary_es": "Escribe los patrones como archivo de plotter (.plt).",
+      "where": "Main Menu ▶ File ▶ Export ▶ Plotter (PLT)",
+      "behaviour": [
+        "Equivalent to the Save button of the Plotter window."
+      ],
+      "sources": [
+        360001557927
+      ]
+    },
+    {
+      "key": "export.twinmotion.keep-materials",
+      "area": "export",
+      "name": "FBX to Twinmotion keeping fabrics",
+      "name_es": "FBX a Twinmotion conservando tejidos",
+      "ref": "CLO to Twinmotion: Preserving CLO Fabric Materials",
+      "kind": "concept",
+      "summary": "Recipe for taking avatar and garment to Twinmotion so that the fabrics made here keep their textures and detail.",
+      "summary_es": "Receta para llevar el avatar y la prenda a Twinmotion de forma que los tejidos creados aquí conserven sus texturas y su detalle.",
+      "where": "Main Menu ▶ File ▶ Export ▶ FBX",
+      "params": [
+        {
+          "name": "Unified UV Coordinates",
+          "type": "bool",
+          "note": "Workflow setting: On."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects",
+          "note": "Workflow setting: Single Object."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Workflow setting: Thick."
+        },
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "Workflow setting: cm."
+        },
+        {
+          "name": "Embed Media",
+          "type": "bool",
+          "note": "Workflow setting: On."
+        }
+      ],
+      "behaviour": [
+        "First the needed texture maps (diffuse, normal, roughness and so on) are baked and exported from the UV Editor.",
+        "After import every fabric is a separate Twinmotion material whose maps have to be relinked by hand.",
+        "One corrected material can then be copied to all surfaces of the same fabric with Twinmotion's material picker.",
+        "Baking seam lines and puckering into the normal map keeps the render closer to the original design.",
+        "The export settings can be stored as an import/export option preset."
+      ],
+      "sources": [
+        51957633470233
+      ]
+    },
+    {
+      "key": "export.twinmotion.new-materials",
+      "area": "export",
+      "name": "FBX to Twinmotion for new materials",
+      "name_es": "FBX a Twinmotion para materiales nuevos",
+      "ref": "CLO to Twinmotion: Applying New Materials",
+      "kind": "concept",
+      "summary": "Recipe for taking avatar and garment to Twinmotion when the fabrics will be replaced by materials of its library.",
+      "summary_es": "Receta para llevar el avatar y la prenda a Twinmotion cuando los tejidos se vayan a sustituir por materiales de su biblioteca.",
+      "where": "Main Menu ▶ File ▶ Export ▶ FBX",
+      "params": [
+        {
+          "name": "Unified UV Coordinates",
+          "type": "bool",
+          "note": "Workflow setting: Off."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects",
+          "note": "Workflow setting: Single Object."
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Workflow setting: Thick."
+        },
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "Workflow setting: cm."
+        },
+        {
+          "name": "Embed Media",
+          "type": "bool",
+          "note": "Workflow setting: On."
+        },
+        {
+          "name": "Diffuse Color Combined on Texture",
+          "type": "bool",
+          "note": "Workflow setting: On."
+        }
+      ],
+      "behaviour": [
+        "Without unified UVs each pattern piece keeps its own mapping, which suits tiling materials.",
+        "Twinmotion groups the geometry by the material assigned here: all pieces that shared a fabric become one material surface.",
+        "Dropping a new material on that surface updates all its pieces at once.",
+        "Normal-map detail such as seam lines and puckering is not preserved; in exchange textures map cleanly at seams and piece edges."
+      ],
+      "sources": [
+        51957633470233
+      ]
+    },
+    {
+      "key": "export.usd",
+      "area": "export",
+      "name": "Export USD",
+      "name_es": "Exportar USD",
+      "ref": "Export ▶ USD",
+      "kind": "action",
+      "summary": "Writes patterns, avatars, graphics and trims, as meshes and materials, into a USD file.",
+      "summary_es": "Escribe patrones, avatares, gráficos y avíos, como mallas y materiales, en un archivo USD.",
+      "where": "Main Menu ▶ File ▶ Export ▶ USD",
+      "params": [
+        {
+          "name": "Prim Path: Mesh",
+          "type": "text",
+          "note": "Whether meshes are exported and under which prim path."
+        },
+        {
+          "name": "Prim Path: Material",
+          "type": "text",
+          "note": "Whether materials are exported and under which prim path."
+        },
+        {
+          "name": "Object",
+          "type": "choice-list",
+          "note": "Which objects to export: patterns, avatars, graphics and trims."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Thickness",
+          "type": "enum",
+          "range": "Thin | Thick"
+        },
+        {
+          "name": "Unified UV Coordinates",
+          "type": "bool",
+          "note": "Writes the texture data of the whole garment inside the 0-1 UV range."
+        },
+        {
+          "name": "All Maps",
+          "type": "bool",
+          "note": "Texture option named by the MetaHuman workflow together with Unified UV Coordinates."
+        },
+        {
+          "name": "Include Garment Simulation Data",
+          "type": "bool",
+          "note": "Adds the data another engine needs to set up cloth simulation, next to geometry and materials."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value or a unit."
+        }
+      ],
+      "behaviour": [
+        "Materials are stored in a textures folder inside the folder of the saved USD file.",
+        "The simulation data option targets Unreal Engine 5.4 scenes.",
+        "The save location is chosen before the option window."
+      ],
+      "since": "2024.0",
+      "sources": [
+        29738864727449,
+        53322960594969
+      ]
+    },
+    {
+      "key": "export.usd-include-fray",
+      "area": "export",
+      "name": "Include fray in USD export",
+      "name_es": "Incluir deshilachado al exportar USD",
+      "ref": "Include Fray",
+      "kind": "property",
+      "summary": "Export option that writes Fray strands into the USD file as curves.",
+      "summary_es": "Opción de exportación que escribe las hebras de Fray en el archivo USD como curvas.",
+      "where": "USD export window ▶ Include Fray",
+      "params": [
+        {
+          "name": "Include Fray",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Strands go into a Fray scope of the file: one curve object, with its own material, per strand family.",
+        "Works with or without a recorded garment animation; with one, strands that appear and disappear per frame are stored.",
+        "The option is remembered by the export presets.",
+        "The manual warns that the option may change or be removed in a later version."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "export.usd-layer",
+      "area": "export",
+      "name": "Export selection to USD layer",
+      "name_es": "Exportar selección a capa USD",
+      "ref": "Export to USD Layer",
+      "kind": "action",
+      "summary": "Sends the selected garment pieces, trims or scene objects to the authoring layer, updating its USD file.",
+      "summary_es": "Envía las piezas de prenda, los avíos o los objetos de escena seleccionados a la capa de autoría, actualizando su archivo USD.",
+      "where": "3D or 2D window ▶ right-click the selection ▶ Export to USD Layer",
+      "params": [
+        {
+          "name": "Prim: Mesh",
+          "type": "bool",
+          "note": "Include meshes."
+        },
+        {
+          "name": "Mesh Prim Path",
+          "type": "text",
+          "note": "Name of the prim path for meshes."
+        },
+        {
+          "name": "Prim: Material",
+          "type": "bool",
+          "note": "Include materials."
+        },
+        {
+          "name": "Material Prim Path",
+          "type": "text",
+          "note": "Name of the prim path for materials."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Thin / Thick",
+          "type": "enum",
+          "range": "Thin | Thick",
+          "note": "Thin leaves the rendering thickness out; Thick writes it as geometry."
+        },
+        {
+          "name": "Unified UV Coordinates",
+          "type": "bool",
+          "note": "Fits the texture data of all patterns into the UV space."
+        },
+        {
+          "name": "Image Size",
+          "type": "int",
+          "note": "Size of the texture image in pixels."
+        },
+        {
+          "name": "Fill Texture Seams",
+          "type": "bool",
+          "note": "Extends each texture outwards from its border."
+        },
+        {
+          "name": "Include Garment Simulation Data",
+          "type": "bool",
+          "note": "Adds the data needed to set up simulation of the garment."
+        },
+        {
+          "name": "Include Fur Strand Data",
+          "type": "bool"
+        },
+        {
+          "name": "Cache Animation",
+          "type": "bool",
+          "note": "Saves the pattern cache animation."
+        },
+        {
+          "name": "Avatar Animation",
+          "type": "enum",
+          "range": "Joint | Cache",
+          "note": "Joint writes skeletal animation; Cache writes the avatar's cache animation."
+        },
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "Unit of the scale."
+        },
+        {
+          "name": "%",
+          "type": "percent",
+          "note": "Scale as a percentage."
+        },
+        {
+          "name": "Up Axis",
+          "type": "choice-list",
+          "note": "Up axis of the other application; a conversion is applied when it differs."
+        }
+      ],
+      "behaviour": [
+        "When materials are exported, all related textures are saved in a Texture folder next to the USD file.",
+        "Pattern cache animation is exported as the mesh itself, so no separate animation prim is created.",
+        "Joint avatar animation appears as a SkelAnimation prim below the SkelRoot.",
+        "The application's own up axis is Y.",
+        "The result follows the 3D garment rendering style: a garment shown as Thick Textured Surface is exported with thickness.",
+        "With a live session layer as authoring layer, the change shows in Omniverse USD Composer directly.",
+        "With an ordinary USD layer as authoring layer, the file is updated but the other application shows the change only after its FETCH button is pressed in the notice that the base files changed.",
+        "If the target prim path has no prim of that name, a new prim is appended; if one exists, it is overwritten."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44159164107673,
+        45594187423769
+      ]
+    },
+    {
+      "key": "export.usd.include-hook-loop",
+      "area": "export",
+      "name": "Include hook and loop in USD export",
+      "name_es": "Incluir gancho y bucle al exportar USD",
+      "ref": "Include Hook & Loop",
+      "kind": "property",
+      "summary": "Option of the USD export that decides whether the strands of hook and loop pieces are written along with the pieces themselves.",
+      "summary_es": "Opción de la exportación USD que decide si las hebras de las piezas de velcro se escriben junto con las piezas en sí.",
+      "where": "Export USD dialog ▶ Object section ▶ Include Hook & Loop",
+      "params": [
+        {
+          "name": "Include Hook & Loop",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "On: the hook and loop pieces and their strands are exported.",
+        "Off: only the hook and loop pieces are exported.",
+        "Strands are exported to USD only; an OBJ export writes the pieces without strands."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "export.vrm",
+      "area": "export",
+      "name": "Export VRM avatar",
+      "name_es": "Exportar avatar VRM",
+      "ref": "Export ▶ VRM",
+      "kind": "action",
+      "summary": "Writes the avatar and its outfit as a VRM character file.",
+      "summary_es": "Escribe el avatar y su atuendo como archivo de personaje VRM.",
+      "where": "Main Menu ▶ File ▶ Export ▶ VRM",
+      "params": [
+        {
+          "name": "Select All Avatars/ Patterns/ Graphics/ Trims",
+          "type": "choice-list",
+          "note": "Which objects are exported."
+        },
+        {
+          "name": "Single Object / Multiple Objects",
+          "type": "enum",
+          "range": "Single Object | Multiple Objects"
+        },
+        {
+          "name": "Thick / Thin",
+          "type": "enum",
+          "range": "Thick | Thin"
+        },
+        {
+          "name": "Combined UV Coordinates",
+          "type": "bool"
+        },
+        {
+          "name": "Light (Except for Render Lights)",
+          "type": "bool",
+          "note": "Exports lights too."
+        },
+        {
+          "name": "Garment Animation",
+          "type": "bool"
+        },
+        {
+          "name": "Avatar Animation",
+          "type": "enum",
+          "range": "Joint | Cached"
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A unit or a size; the unit commonly used by glTF files is the metre."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Inverts individual axes."
+        },
+        {
+          "name": "Animation range",
+          "type": "enum",
+          "range": "Entire Region | Play Region Only",
+          "note": "Entire Region covers the whole recorded or keyed range; Play Region Only covers the playback range."
+        },
+        {
+          "name": "Save Colorway",
+          "type": "bool"
+        },
+        {
+          "name": "Colorway files",
+          "type": "enum",
+          "range": "Combine to One File | Multiple Files",
+          "note": "All colorways in one file, or one file per colorway."
+        },
+        {
+          "name": "Save with glTF-Embedded (GLTF Only)",
+          "type": "bool",
+          "note": "Writes textures inside the file in the embedded form."
+        },
+        {
+          "name": "Save with Zip Files (ZIP)",
+          "type": "bool"
+        },
+        {
+          "name": "Diffuse Color Combined on Texture",
+          "type": "bool",
+          "note": "Hidden when Combined UV Coordinates is on, because colour is then baked into the UV map anyway."
+        },
+        {
+          "name": "Exclude Ambient Map & Color (Modo)",
+          "type": "bool",
+          "note": "Hidden, because ambient map and colour are always left out."
+        },
+        {
+          "name": "Save with MetaData (XML)",
+          "type": "bool",
+          "note": "Adds pattern mesh, physical property and sewing data as metadata."
+        }
+      ],
+      "behaviour": [
+        "Export works only when the top-level parent of the joint root of the exported object forms a single hierarchy.",
+        "Export works only for a humanoid skeleton structure.",
+        "The manual states that the dialog offers the same properties as the glTF 2.0 exporter; the parameter list is taken from there."
+      ],
+      "since": "2026.0",
+      "sources": [
+        360051525034,
+        55474493240217
+      ]
+    }
+  ]
+}

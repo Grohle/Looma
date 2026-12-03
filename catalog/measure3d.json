@@ -1,0 +1,298 @@
+{
+  "file": "measure3d",
+  "entries": [
+    {
+      "key": "measure3d.circumference",
+      "area": "measure3d",
+      "name": "Circumference garment measure",
+      "name_es": "Medida de contorno de la prenda",
+      "ref": "Circumference Measure (Garment)",
+      "kind": "tool",
+      "summary": "Measures the length around the garment at the place clicked and shows it at once.",
+      "summary_es": "Mide la longitud alrededor de la prenda en el punto en que se hace clic y la muestra al instante.",
+      "where": "3D Toolbar ▶ Circumference Measure (Garment); Main Menu ▶ 3D ▶ Measurement ▶ Circumference Measure (Garment)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Editable in the Property Editor."
+        },
+        {
+          "name": "Surface Length",
+          "type": "length",
+          "note": "Read-only result."
+        },
+        {
+          "name": "Circle Diameter",
+          "type": "length",
+          "note": "Diameter of the circle drawn around the measure."
+        }
+      ],
+      "behaviour": [
+        "A single click on an area creates the measurement.",
+        "Works only in the 3D window."
+      ],
+      "sources": [
+        53807775933337
+      ]
+    },
+    {
+      "key": "measure3d.edit",
+      "area": "measure3d",
+      "name": "Edit garment measures",
+      "name_es": "Editar medidas de la prenda",
+      "ref": "Edit Measure (Garment)",
+      "kind": "tool",
+      "summary": "Selects an existing 3D garment measure to rename it, read its value, change its marker size or delete it.",
+      "summary_es": "Selecciona una medida 3D existente de la prenda para cambiarle el nombre, leer su valor, cambiar el tamaño de su marcador o eliminarla.",
+      "where": "3D Toolbar ▶ Edit Measure (Garment); Main Menu ▶ 3D ▶ Measurement ▶ Edit Measure (Garment)",
+      "behaviour": [
+        "Clicking a measure highlights it and shows its properties in the Property Editor.",
+        "Linear measures expose Name, Length and Square Width; circumference measures expose Name, Surface Length and Circle Diameter.",
+        "Measures can be deleted with this tool.",
+        "Works only in the 3D window."
+      ],
+      "sources": [
+        53807775933337
+      ]
+    },
+    {
+      "key": "measure3d.linear",
+      "area": "measure3d",
+      "name": "Linear garment measure",
+      "name_es": "Medida lineal de la prenda",
+      "ref": "Linear Measure (Garment)",
+      "kind": "tool",
+      "summary": "Places a straight-line measurement between two clicked points on the 3D garment and shows its length at once.",
+      "summary_es": "Coloca una medición en línea recta entre dos puntos seleccionados de la prenda 3D y muestra su longitud al instante.",
+      "where": "3D Toolbar ▶ Linear Measure (Garment); Main Menu ▶ 3D ▶ Measurement ▶ Linear Measure (Garment)",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains the direction of the measure to 45° steps instead of freehand."
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Editable in the Property Editor."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Read-only result."
+        },
+        {
+          "name": "Square Width",
+          "type": "length",
+          "note": "Width of the square marker drawn at the end of the measure."
+        }
+      ],
+      "behaviour": [
+        "First click sets the start; a green dot and a rectangle appear.",
+        "Second click sets the end and creates the measurement.",
+        "Works only in the 3D window.",
+        "Shares a toolbar group with the circumference tool; keep the left button pressed on the group to open its submenu."
+      ],
+      "sources": [
+        53807775933337
+      ]
+    },
+    {
+      "key": "measure3d.volume",
+      "area": "measure3d",
+      "name": "Volume measure (bag or garment)",
+      "name_es": "Medida de volumen (bolso o prenda)",
+      "ref": "Volume Measure (Garment/Bag)",
+      "kind": "tool",
+      "summary": "Computes the capacity, in litres, of the space enclosed by a chosen set of patterns; made for bags and accessories.",
+      "summary_es": "Calcula la capacidad, en litros, del espacio que encierra un conjunto de patrones seleccionado; pensada para bolsos y accesorios.",
+      "where": "3D Toolbar ▶ menu group of Linear Measure (Garment) ▶ Volume Measure (Garment/Bag)",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Confirms the chosen patterns and runs the calculation."
+        }
+      ],
+      "behaviour": [
+        "Select the patterns that enclose the space, in the 2D or the 3D window, then press Enter.",
+        "Confirmed patterns are highlighted green in the 3D window.",
+        "An orange measurement mesh is generated inside the enclosed space; the volume is that of this mesh.",
+        "The volume properties appear immediately in the Property Editor.",
+        "The measurement mesh is a snapshot: it does not update when patterns are edited or simulation is run again.",
+        "To refresh the value, delete the mesh and measure again."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.delete",
+      "area": "measure3d",
+      "name": "Delete volume measure",
+      "name_es": "Eliminar medida de volumen",
+      "ref": "Delete (Volume Measure)",
+      "kind": "action",
+      "summary": "Removes the selected measurement mesh and clears its properties.",
+      "summary_es": "Elimina la malla de medición seleccionada y borra sus propiedades.",
+      "where": "Edit Volume Measure (Garment/Bag) ▶ right-click on the measurement mesh ▶ Delete",
+      "shortcut": "Del",
+      "behaviour": [
+        "Deleting and measuring again is the way to update a volume after the patterns or the drape changed."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.edit",
+      "area": "measure3d",
+      "name": "Edit volume measure",
+      "name_es": "Editar medida de volumen",
+      "ref": "Edit Volume Measure (Garment/Bag)",
+      "kind": "tool",
+      "summary": "Selects a volume measurement mesh to move it, resize it, inspect its properties, reset it or delete it.",
+      "summary_es": "Selecciona una malla de medición de volumen para moverla, cambiar su tamaño, inspeccionar sus propiedades, restablecerla o eliminarla.",
+      "where": "3D Toolbar ▶ menu group of Edit Measure (Garment) ▶ Edit Volume Measure (Garment/Bag)",
+      "params": [
+        {
+          "name": "Scale button",
+          "type": "bool",
+          "note": "Switches the handle to resizing; pressing it again returns to the normal select and move state."
+        }
+      ],
+      "behaviour": [
+        "Click the orange measurement mesh to select that volume block; its properties show in the Property Editor.",
+        "The mesh is moved along X, Y or Z with three direction arrows in the 3D window.",
+        "Right-click on the mesh offers Reset and Delete."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.mesh-scale",
+      "area": "measure3d",
+      "name": "Volume mesh scale",
+      "name_es": "Escala de la malla de volumen",
+      "ref": "Mesh Scale",
+      "kind": "property",
+      "summary": "Grows or shrinks the measurement mesh in the 3D window.",
+      "summary_es": "Agranda o reduce la malla de medición en la ventana 3D.",
+      "where": "Volume measure selected ▶ Property Editor",
+      "params": [
+        {
+          "name": "Mesh Scale",
+          "type": "number",
+          "note": "Higher pushes the mesh outward, lower pulls it inward."
+        }
+      ],
+      "behaviour": [
+        "Reset returns it to the value from the first calculation."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.reset",
+      "area": "measure3d",
+      "name": "Reset volume measure mesh",
+      "name_es": "Restablecer la malla de volumen",
+      "ref": "Reset (Volume Measure)",
+      "kind": "action",
+      "summary": "Returns the measurement mesh to the position and scale obtained from the first calculation.",
+      "summary_es": "Devuelve la malla de medición a la posición y escala obtenidas en el primer cálculo.",
+      "where": "Edit Volume Measure (Garment/Bag) ▶ right-click on the measurement mesh ▶ Reset",
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.result",
+      "area": "measure3d",
+      "name": "Measured volume",
+      "name_es": "Volumen medido",
+      "ref": "Volume Measurement (L)",
+      "kind": "property",
+      "summary": "Read-only result of the calculation: the volume of the measurement mesh, in litres. Each volume also has an editable name.",
+      "summary_es": "Resultado de solo lectura del cálculo: el volumen de la malla de medición, en litros. Cada volumen tiene además un nombre editable.",
+      "where": "Volume measure selected ▶ Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Name of the volume."
+        },
+        {
+          "name": "Volume Measurement (L)",
+          "type": "number",
+          "note": "Litres; read-only."
+        }
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.target",
+      "area": "measure3d",
+      "name": "Target volume",
+      "name_es": "Volumen objetivo",
+      "ref": "Target Volume (L)",
+      "kind": "property",
+      "summary": "Capacity the design is meant to reach, in litres, against which the measured volume is compared.",
+      "summary_es": "Capacidad que el diseño debe alcanzar, en litros, con la que se compara el volumen medido.",
+      "where": "Volume measure selected ▶ Property Editor",
+      "params": [
+        {
+          "name": "Target Volume (L)",
+          "type": "number",
+          "note": "Litres."
+        }
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    },
+    {
+      "key": "measure3d.volume.tolerance",
+      "area": "measure3d",
+      "name": "Volume tolerance",
+      "name_es": "Tolerancia de volumen",
+      "ref": "Tolerance (L)/(%) and Unit",
+      "kind": "property",
+      "summary": "Accepted deviation of the measured volume from the target, given either in litres or as a percentage.",
+      "summary_es": "Desviación aceptada del volumen medido respecto al objetivo, indicada en litros o en porcentaje.",
+      "where": "Volume measure selected ▶ Property Editor",
+      "params": [
+        {
+          "name": "Tolerance",
+          "type": "number",
+          "note": "Applied as plus and minus around the target."
+        },
+        {
+          "name": "Unit",
+          "type": "enum",
+          "range": "L | %",
+          "note": "Whether the tolerance is in litres or in percent."
+        }
+      ],
+      "behaviour": [
+        "Example from the manual: target 10 L with tolerance ±2 L accepts 8 to 12 L."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59642843348505
+      ]
+    }
+  ]
+}

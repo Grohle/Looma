@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Two permissions, both for updating the app from inside it (Updater.java), which happens
+        only when the person presses Install:
+
+        - INTERNET, to ask GitHub for the latest release and to download it;
+        - REQUEST_INSTALL_PACKAGES, to hand the downloaded APK to Android's own installer, which
+          always asks the person. (UPDATE_PACKAGES_WITHOUT_USER_ACTION, which would let Android
+          skip that question, is left out on purpose.)
+
+        packaging/verify.sh fails when the APK asks for anything else.
+
+        The page itself stays offline. The interface and the engine are in the APK, and the WebView
+        gets every file of them from MainActivity's shouldInterceptRequest, under
+        https://appassets.androidplatform.net/ (a host that Google keeps unresolvable, so that it
+        can serve as an app's private origin). MainActivity blocks the WebView's network loads with
+        setBlockNetworkLoads(true) and answers any other address with a refusal, and AppAssets
+        sends a policy that forbids the page other connections.
+
+        Files are saved to Downloads/Looma through MediaStore, which from Android 10
+        (the minimum here) needs no storage permission for files the app creates, and opened
+        through the system's document picker, which needs none either.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Looma"
+        android:usesCleartextTraffic="false">
+
+        <!-- The page comes from the APK: there is nothing for Safe Browsing to check, and the
+             WebView reports no usage metrics for this app. -->
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
+        <meta-data
+            android:name="android.webkit.WebView.MetricsOptOut"
+            android:value="true" />
+
+        <!-- configChanges: the activity is kept when the screen turns or is resized, so the
+             page (and the garment being worked on) is not loaded again. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|fontScale"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- What Android's installer answers to an update this app handed it (Updater.java). -->
+        <receiver
+            android:name=".Updater$Answer"
+            android:exported="false" />
+    </application>
+</manifest>

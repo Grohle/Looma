@@ -1,0 +1,139 @@
+/* The mannequin's joints over the fitting room, and its parts in the inspector. */
+
+.joints {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.joints .bone {
+  stroke: var(--ink-0);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.joints .joint {
+  fill: var(--bg-0);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  pointer-events: all;
+  cursor: grab;
+}
+
+.joints .joint:hover,
+.joints .joint.picked {
+  fill: var(--ink-0);
+}
+
+.joints .joint.kept {
+  stroke-dasharray: 2 2;
+  fill: var(--ink-2);
+}
+
+.joints .joint-kept,
+.joints .joint-name {
+  fill: var(--ink-0);
+  paint-order: stroke;
+  stroke: var(--viewport-bg);
+  stroke-width: 3px;
+  font-size: 11px;
+}
+
+.joints .joint-kept {
+  text-anchor: middle;
+  font-weight: 700;
+}
+
+.joints .ring {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 2;
+}
+
+.joints .ring-side {
+  stroke-dasharray: 7 4;
+}
+
+.joints .ring-twist {
+  stroke-dasharray: 1.5 4;
+  stroke-linecap: round;
+}
+
+.joints .ring-grip {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+  cursor: grab;
+}
+
+.fold {
+  border-top: 1px solid var(--line);
+}
+
+.fold > summary {
+  padding: var(--s2) 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--ink-1);
+  cursor: pointer;
+}
+
+.fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+}
+
+.fold-body p {
+  margin: 0;
+}
+
+.fold-head {
+  margin: var(--s2) 0 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.chip-pair {
+  display: inline-flex;
+  align-items: center;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: center;
+  gap: var(--s1) var(--s2);
+  min-height: var(--control);
+  font-size: var(--fs-label);
+}
+
+.detail label {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--ink-1);
+}
+
+.detail .readout {
+  color: var(--ink-2);
+}
+
+.detail p {
+  grid-column: 1 / -1;
+}
+
+.axis {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--fs-label);
+  color: var(--ink-2);
+}

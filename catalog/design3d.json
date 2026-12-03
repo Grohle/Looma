@@ -1,0 +1,3160 @@
+{
+  "file": "design3d",
+  "entries": [
+    {
+      "key": "design3d.3d-line-cut",
+      "area": "design3d",
+      "name": "Cut pattern along 3D line",
+      "name_es": "Cortar patrón por la línea 3D",
+      "ref": "Cut (3D Line)",
+      "kind": "action",
+      "summary": "Cuts the pattern along the selected 3D line.",
+      "summary_es": "Corta el patrón a lo largo de la línea 3D seleccionada.",
+      "where": "3D window ▶ Edit Line (3D Pattern) tool ▶ right-click on a 3D Line ▶ Cut",
+      "behaviour": [
+        "If the 3D line exists on just one pattern of a symmetric pair, only that pattern is cut.",
+        "In that case the linked editing between the two patterns is removed."
+      ],
+      "sources": [
+        115012380068
+      ]
+    },
+    {
+      "key": "design3d.3d-line-cut-and-sew",
+      "area": "design3d",
+      "name": "Cut and sew along 3D line",
+      "name_es": "Cortar y coser por la línea 3D",
+      "ref": "Cut & Sew (3D Line)",
+      "kind": "action",
+      "summary": "Cuts the pattern along the selected 3D line and sews the cut.",
+      "summary_es": "Corta el patrón a lo largo de la línea 3D seleccionada y cose el corte.",
+      "where": "3D window ▶ Edit Line (3D Pattern) tool ▶ right-click on a 3D Line ▶ Cut & Sew",
+      "behaviour": [
+        "If the 3D line exists on just one pattern of a symmetric pair, only that pattern is cut and sewn.",
+        "In that case the linked editing between the two patterns is removed."
+      ],
+      "sources": [
+        115012380068
+      ]
+    },
+    {
+      "key": "design3d.3d-line-delete",
+      "area": "design3d",
+      "name": "Delete 3D line",
+      "name_es": "Eliminar línea 3D",
+      "ref": "Delete (3D Line)",
+      "kind": "action",
+      "summary": "Removes the selected 3D line from the garment.",
+      "summary_es": "Elimina la línea 3D seleccionada de la prenda.",
+      "where": "3D window ▶ Edit Line (3D Pattern) tool ▶ right-click on a 3D Line ▶ Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Delete and Backspace both work on a line selected with the Edit Line (3D Pattern) tool."
+      ],
+      "sources": [
+        115012380068
+      ]
+    },
+    {
+      "key": "design3d.3d-line-symmetry-cut",
+      "area": "design3d",
+      "name": "Symmetric cut along 3D line",
+      "name_es": "Corte simétrico por la línea 3D",
+      "ref": "(Symmetry) Cut",
+      "kind": "action",
+      "summary": "Cuts the pattern along the selected 3D line and repeats the cut on its symmetric partner.",
+      "summary_es": "Corta el patrón a lo largo de la línea 3D seleccionada y repite el corte en su simétrica.",
+      "where": "3D window ▶ Edit Line (3D Pattern) tool ▶ right-click on a 3D Line ▶ (Symmetry) Cut",
+      "behaviour": [
+        "Both symmetric patterns are cut even when the 3D line exists on only one of them.",
+        "Linked editing between the patterns is kept."
+      ],
+      "sources": [
+        115012380068
+      ]
+    },
+    {
+      "key": "design3d.3d-line-symmetry-cut-and-sew",
+      "area": "design3d",
+      "name": "Symmetric cut and sew along 3D line",
+      "name_es": "Corte y costura simétricos por la línea 3D",
+      "ref": "(Symmetry) Cut & Sew",
+      "kind": "action",
+      "summary": "Cuts and sews the pattern along the selected 3D line and repeats the operation on its symmetric partner.",
+      "summary_es": "Corta y cose el patrón a lo largo de la línea 3D seleccionada y repite la operación en su simétrica.",
+      "where": "3D window ▶ Edit Line (3D Pattern) tool ▶ right-click on a 3D Line ▶ (Symmetry) Cut & Sew",
+      "behaviour": [
+        "Both symmetric patterns are cut and sewn even when the 3D line exists on only one of them.",
+        "Linked editing between the patterns is kept."
+      ],
+      "sources": [
+        115012380068
+      ]
+    },
+    {
+      "key": "design3d.base-pen",
+      "area": "design3d",
+      "name": "Screen-space baseline pen",
+      "name_es": "Lápiz de líneas base en pantalla",
+      "ref": "3D Base Pen",
+      "kind": "tool",
+      "summary": "Draws a baseline as seen on screen rather than along the garment surface; the line lands inside the pattern under it.",
+      "summary_es": "Dibuja una línea base tal como se ve en pantalla, no sobre la superficie de la prenda; la línea queda dentro del patrón que hay debajo.",
+      "where": "Main Menu ▶ 3D Garment ▶ 3D Base Pen; 3D Toolbar ▶ 3D Base Pen",
+      "behaviour": [
+        "Drawn with the left button on a 3D garment or on a 2D pattern.",
+        "The result is a baseline of the pattern and can be edited afterwards with the Edit Pattern tool."
+      ],
+      "since": "6.1",
+      "sources": [
+        900006335983
+      ]
+    },
+    {
+      "key": "design3d.edit-3d-line",
+      "area": "design3d",
+      "name": "Edit 3D line on garment",
+      "name_es": "Editar línea 3D sobre la prenda",
+      "ref": "Edit Line (3D Pattern)",
+      "kind": "tool",
+      "summary": "Selects, reshapes and deletes the 3D lines drawn on a draped garment in the 3D window, and gives access to the commands that turn such a line into a cut, a seam or an internal shape.",
+      "summary_es": "Selecciona, remodela y elimina las líneas 3D dibujadas sobre una prenda drapeada en la ventana 3D, y da acceso a los comandos que convierten esa línea en un corte, una costura o una forma interna.",
+      "where": "3D toolbar ▶ Edit Line (3D Pattern)",
+      "behaviour": [
+        "Dragging a point of a 3D line adjusts the line.",
+        "Clicking a 3D line selects it; Delete or Backspace removes it.",
+        "Right-clicking a 3D line opens its menu: Delete, Cut, Cut & Sew, (Symmetry) Cut, (Symmetry) Cut & Sew, Trace as Internal Shape, Convert to Internal Shape.",
+        "The article's body text names the tool 'Edit Line (3D Line)'."
+      ],
+      "sources": [
+        115012380068
+      ]
+    },
+    {
+      "key": "design3d.flatten",
+      "area": "design3d",
+      "name": "Flatten avatar shapes into patterns",
+      "name_es": "Aplanar formas del avatar en patrones",
+      "ref": "Flatten",
+      "kind": "tool",
+      "summary": "Turns closed shapes drawn on the avatar into flat patterns, which appear in the 2D and 3D windows already sewn to their neighbours.",
+      "summary_es": "Convierte las formas cerradas dibujadas sobre el avatar en patrones planos, que aparecen en las ventanas 2D y 3D ya cosidos a sus vecinos.",
+      "where": "3D Toolbar ▶ press and hold 3D Pen (Avatar) ▶ Flatten",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Extracts the selected areas as patterns."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held while clicking to add more areas to the selection."
+        },
+        {
+          "name": "Ctrl+A",
+          "type": "modifier",
+          "note": "Selects every shape on the avatar for extraction."
+        },
+        {
+          "name": "Esc / Ctrl+Z",
+          "type": "modifier",
+          "note": "Clears the whole selection."
+        }
+      ],
+      "behaviour": [
+        "Only closed shapes can be extracted.",
+        "Hover an area to target it, click to select, press Enter to extract.",
+        "Sewing lines are created automatically between patterns that were adjacent on the avatar.",
+        "Since version 2024.2 the position and rotation of the new 2D patterns follow their placement on the avatar more closely.",
+        "One of the reference product's own avatars is recommended for sensible front and back positions in the 2D window; another avatar (for example FBX) or a missing avatar can give poor 2D placement.",
+        "Lines marked Flattening as Straight Line come out straight.",
+        "Requires shapes drawn on the avatar with the Line (Avatar) tool.",
+        "Hovering a shape highlights it in light blue; clicking adds it to the selection; clicking a selected shape again deselects it.",
+        "Enter performs the extraction for all selected shapes.",
+        "The extracted patterns appear in both the 3D window and the 2D window.",
+        "The Default Fabric is assigned to every extracted pattern.",
+        "Patterns that were adjacent shapes on the avatar are sewn to each other automatically.",
+        "The avatar lines are not consumed: they stay on the avatar after extraction."
+      ],
+      "sources": [
+        115008890627,
+        115012223847
+      ]
+    },
+    {
+      "key": "design3d.flatten-merged",
+      "area": "design3d",
+      "name": "Flatten selection as one pattern",
+      "name_es": "Aplanar la selección como un solo patrón",
+      "ref": "Flatten ▶ Shift + Enter",
+      "kind": "action",
+      "summary": "Extracts the selected, intersecting areas as a single pattern instead of one pattern per area.",
+      "summary_es": "Extrae las áreas seleccionadas que se cruzan como un único patrón en lugar de un patrón por área.",
+      "where": "Flatten tool",
+      "shortcut": "Shift+Enter",
+      "sources": [
+        115008890627
+      ]
+    },
+    {
+      "key": "design3d.fray",
+      "area": "design3d",
+      "name": "Fray span tool",
+      "name_es": "Herramienta de tramo deshilachado",
+      "ref": "Fray",
+      "kind": "tool",
+      "summary": "Marks a stretch of a pattern outline or internal line with two clicks and grows frayed threads only along that stretch. It works without a sewing line and without a seam rip.",
+      "summary_es": "Marca un tramo del contorno de un patrón o de una línea interna con dos clics y genera hilos deshilachados solo a lo largo de ese tramo. Funciona sin línea de costura y sin descosido.",
+      "where": "3D Toolbar ▶ Rip tool group ▶ Fray; Main Menu ▶ 3D ▶ Ripping ▶ Fray",
+      "params": [
+        {
+          "name": "Total Length",
+          "type": "length",
+          "note": "Typed in the Create Fray window, opened by right-clicking after the start point, instead of clicking the end point."
+        }
+      ],
+      "behaviour": [
+        "Choosing the tool puts both the 2D and the 3D window in a Fray mode: sewing lines are hidden and existing Fray lines are shown.",
+        "A simulation that is running keeps running when the tool is chosen.",
+        "Hovering a pattern outline or internal line shows a guide point; the first click sets the start, and moving along the line previews the span and its end point.",
+        "The second click creates the Fray line, and Fuzz grows in 3D only inside the span.",
+        "Valid hosts are outlines, including sewn stretches, and internal lines, including those produced by Cut; being sewn or not is irrelevant.",
+        "Frays may overlap; on a shared stretch each Fray grows its own strands, so densities add up.",
+        "On an internal line strands grow on one side only, the right-hand side of the drawing direction; draw the opposite way or set Tilt to 180 to use the other side.",
+        "On an open line, ending on the start point creates nothing.",
+        "A new Fray is named Fray_<UID>.",
+        "A new Fray starts from the preset that was applied last.",
+        "On a symmetric pattern the mirrored Fray is created at the same time."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-activate",
+      "area": "design3d",
+      "name": "Fray master switch",
+      "name_es": "Interruptor general del deshilachado",
+      "ref": "Common ▶ Activate",
+      "kind": "property",
+      "summary": "Turns all strands of one Fray or of one rip's fraying on or off.",
+      "summary_es": "Activa o desactiva todos los hilos de un Fray o del deshilachado de un descosido.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Common",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "When off, every strand of that object disappears.",
+        "The per-family Activate switches only take effect while this one is on.",
+        "The Seamline Rip article recommends leaving it on."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-create-window",
+      "area": "design3d",
+      "name": "Create fray by length",
+      "name_es": "Crear deshilachado por longitud",
+      "ref": "Create Fray window",
+      "kind": "panel",
+      "summary": "A small dialog that finishes a Fray span from a typed length instead of a second click.",
+      "summary_es": "Un pequeño cuadro de diálogo que completa un tramo de Fray a partir de una longitud escrita en lugar de un segundo clic.",
+      "where": "Fray tool ▶ right-click after placing the start point",
+      "params": [
+        {
+          "name": "Total Length",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Confirmed with OK."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-delete",
+      "area": "design3d",
+      "name": "Delete fray",
+      "name_es": "Eliminar deshilachado",
+      "ref": "Delete Fray",
+      "kind": "action",
+      "summary": "Removes the selected Fray together with its strands.",
+      "summary_es": "Elimina el Fray seleccionado junto con sus hilos.",
+      "where": "Fray Options menu (right-click a Fray line)",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Undo and Redo bring back or remove both the line and its strands."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-edit",
+      "area": "design3d",
+      "name": "Edit fray tool",
+      "name_es": "Herramienta de edición de deshilachado",
+      "ref": "Edit Fray",
+      "kind": "tool",
+      "summary": "Selects Fray lines and changes their length or position by dragging an end point or the line body.",
+      "summary_es": "Selecciona líneas de Fray y cambia su longitud o posición arrastrando un punto final o el cuerpo de la línea.",
+      "where": "3D Toolbar ▶ Rip tool group",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Typed after right-clicking while an end point is being dragged."
+        },
+        {
+          "name": "Total Length",
+          "type": "length",
+          "note": "Typed in the same dialog; sets the resulting length."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds Frays to the selection."
+        }
+      ],
+      "behaviour": [
+        "A Fray is picked by clicking either of its end points or its body; its properties then show in the Property Editor.",
+        "Dragging an end point moves only that point, so the length changes; a ghost is shown during the drag.",
+        "Dragging the body moves both end points together, so the position changes and the length is kept.",
+        "In the 2D window a box or a lasso selects several Frays; Ctrl+A selects all of them.",
+        "This tool picks Frays only, and the Edit Rip tool never picks a Fray.",
+        "Where Frays overlap, only the one under the click is selected; click a part that does not overlap to reach the other.",
+        "On a symmetric pattern, creation and property values are mirrored to the linked Fray.",
+        "The manual gives no separate toolbar location for Edit Fray; its edit steps start from the same Fray tool location."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-exposed",
+      "area": "design3d",
+      "name": "Exposed yarn generation",
+      "name_es": "Generación de hilos expuestos",
+      "ref": "Exposed ▶ Generation / Clumping",
+      "kind": "property",
+      "summary": "Shared settings of the exposed weft and warp strands: how many are generated, how many snap, and how they clump.",
+      "summary_es": "Ajustes comunes de los hilos de trama y urdimbre expuestos: cuántos se generan, cuántos se rompen y cómo se agrupan.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Exposed",
+      "params": [
+        {
+          "name": "Density (/mm)",
+          "type": "number",
+          "note": "Exposed strands, weft and warp together, per millimetre of edge."
+        },
+        {
+          "name": "Exposed Weft Snapping Probability",
+          "type": "number",
+          "note": "Governs the split between intact Exposed Weft strands and snapped ends (Exposed Warp)."
+        },
+        {
+          "name": "Clumping Radius (mm)",
+          "type": "length",
+          "note": "Strands closer than this distance along the edge clump together."
+        },
+        {
+          "name": "Clumping Strength",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The two articles describe the snapping probability in opposite senses: the Fray article as the chance that a weft snaps into a warp end, the Seamline Rip article as the chance that it stays a weft."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-exposed-warp",
+      "area": "design3d",
+      "name": "Exposed warp ends",
+      "name_es": "Cabos de urdimbre expuesta",
+      "ref": "Exposed ▶ Warp",
+      "kind": "property",
+      "summary": "Snapped thread ends sticking out of the edge.",
+      "summary_es": "Extremos de hilo rotos que sobresalen del borde.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Exposed ▶ Warp",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Thickness",
+          "type": "length",
+          "note": "Thickness (mm) for a Seamline Rip."
+        },
+        {
+          "name": "Segments",
+          "type": "int"
+        },
+        {
+          "name": "Length (mm)",
+          "type": "length"
+        },
+        {
+          "name": "Length Variation",
+          "type": "number"
+        },
+        {
+          "name": "Taper",
+          "type": "number"
+        },
+        {
+          "name": "Taper Variation",
+          "type": "number"
+        },
+        {
+          "name": "Spiral Noise Strength",
+          "type": "number"
+        },
+        {
+          "name": "Spiral Noise Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Radial Noise Strength",
+          "type": "number"
+        },
+        {
+          "name": "Radial Noise Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Height Noise Strength",
+          "type": "number"
+        },
+        {
+          "name": "Height Noise Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Glossiness",
+          "type": "number",
+          "note": "Seamline Rip only."
+        },
+        {
+          "name": "Softness",
+          "type": "number",
+          "note": "Seamline Rip only."
+        }
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-exposed-weft",
+      "area": "design3d",
+      "name": "Exposed weft strands",
+      "name_es": "Hebras de trama expuesta",
+      "ref": "Exposed ▶ Weft",
+      "kind": "property",
+      "summary": "Arched weft strands laid bare along the edge.",
+      "summary_es": "Hilos de trama arqueados que quedan al descubierto a lo largo del borde.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Exposed ▶ Weft",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Thickness",
+          "type": "length",
+          "note": "Thickness (mm) for a Seamline Rip."
+        },
+        {
+          "name": "Segments",
+          "type": "int"
+        },
+        {
+          "name": "Arch",
+          "type": "number",
+          "note": "Height of the arch formed by the strand."
+        },
+        {
+          "name": "Asymmetry",
+          "type": "number"
+        },
+        {
+          "name": "Wavy Strength",
+          "type": "number"
+        },
+        {
+          "name": "Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Glossiness",
+          "type": "number",
+          "note": "Seamline Rip only."
+        },
+        {
+          "name": "Softness",
+          "type": "number",
+          "note": "Seamline Rip only."
+        }
+      ],
+      "behaviour": [
+        "In the Seamline Rip table the descriptions of the Weft and Warp Activate switches are swapped (Weft says it draws Exposed Warp and the reverse)."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz",
+      "area": "design3d",
+      "name": "Fuzz strands",
+      "name_es": "Hebras de pelusa",
+      "ref": "Fuzz ▶ Activate / Basic",
+      "kind": "property",
+      "summary": "The short free strands of a frayed edge: on/off switch plus their basic size settings.",
+      "summary_es": "Los hilos cortos y sueltos de un borde deshilachado: interruptor de activación y ajustes básicos de tamaño.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Basic",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool",
+          "note": "Shows or hides the Fuzz; needs the Common Activate to be on."
+        },
+        {
+          "name": "Density (/mm)",
+          "type": "number",
+          "note": "Strands per millimetre of edge."
+        },
+        {
+          "name": "Thickness (mm)",
+          "type": "length",
+          "note": "Base strand thickness."
+        },
+        {
+          "name": "Coverage (%)",
+          "type": "percent",
+          "note": "Random thinning of the generated strands."
+        },
+        {
+          "name": "Length (mm)",
+          "type": "length",
+          "note": "Base strand length: short fuzz near the edge up to long hanging threads."
+        },
+        {
+          "name": "Length Variation",
+          "type": "number",
+          "note": "Randomises the length."
+        },
+        {
+          "name": "Taper",
+          "type": "number",
+          "note": "Thickness at the strand end."
+        },
+        {
+          "name": "Taper Variation",
+          "type": "number",
+          "note": "Randomises the taper."
+        },
+        {
+          "name": "Segments",
+          "type": "int",
+          "note": "Subdivisions of the strand curve (described as a maximum in the Seamline Rip article); more is smoother and slower."
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Colour of the Fuzz strands."
+        }
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-clumping",
+      "area": "design3d",
+      "name": "Fuzz clumping",
+      "name_es": "Agrupamiento de la pelusa",
+      "ref": "Fuzz ▶ Clumping",
+      "kind": "property",
+      "summary": "Pulls neighbouring Fuzz strands together into tufts.",
+      "summary_es": "Junta los hilos de Fuzz cercanos formando mechones.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Clumping",
+      "params": [
+        {
+          "name": "Clumping Strands",
+          "type": "int",
+          "note": "How many neighbouring strands form one clump. The Seamline Rip article names this field Clumping Radius and says it should be an integer."
+        },
+        {
+          "name": "Clumping Strength",
+          "type": "number",
+          "note": "How strongly strands are drawn together. The Seamline Rip article names this field Clumping Damping Power."
+        }
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-coverage",
+      "area": "design3d",
+      "name": "Fuzz coverage",
+      "name_es": "Cobertura de la pelusa",
+      "ref": "Fuzz ▶ Coverage (%)",
+      "kind": "property",
+      "summary": "Share of the generated strands that survive a random thinning pass.",
+      "summary_es": "Proporción de los hilos generados que quedan tras una pasada de aclarado aleatorio.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Basic",
+      "params": [
+        {
+          "name": "Coverage (%)",
+          "type": "percent"
+        }
+      ],
+      "behaviour": [
+        "At 100% every strand is kept; lower values leave a patchier edge."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-curl",
+      "area": "design3d",
+      "name": "Fuzz curl and noise",
+      "name_es": "Rizo y ruido de la pelusa",
+      "ref": "Fuzz ▶ Curl",
+      "kind": "property",
+      "summary": "Spiral shape of Fuzz strands and the noise that makes it irregular.",
+      "summary_es": "Forma en espiral de los hilos de Fuzz y el ruido que la hace irregular.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Curl",
+      "params": [
+        {
+          "name": "Curliness",
+          "type": "number",
+          "note": "How many times a strand spirals."
+        },
+        {
+          "name": "Curling Width",
+          "type": "number",
+          "note": "Width of the spiral."
+        },
+        {
+          "name": "Damping Power",
+          "type": "number",
+          "note": "Tames excessive movement and deformation; the Seamline Rip article says it damps the curvature at the strand end."
+        },
+        {
+          "name": "Spiral Noise Strength",
+          "type": "number",
+          "note": "Noise on the angular curling."
+        },
+        {
+          "name": "Spiral Noise Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Radial Noise Strength",
+          "type": "number",
+          "note": "Noise on the radial curling."
+        },
+        {
+          "name": "Radial Noise Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Height Noise Strength",
+          "type": "number",
+          "note": "Noise on the spacing along the strand."
+        },
+        {
+          "name": "Height Noise Frequency",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "A larger strength makes the shape more irregular; a larger frequency makes it change more often."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-density",
+      "area": "design3d",
+      "name": "Fuzz density",
+      "name_es": "Densidad de la pelusa",
+      "ref": "Fuzz ▶ Density (/mm)",
+      "kind": "property",
+      "summary": "Number of Fuzz strands generated per millimetre of edge.",
+      "summary_es": "Número de hilos de Fuzz generados por milímetro de borde.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Basic",
+      "params": [
+        {
+          "name": "Density (/mm)",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Low values give a sparse edge, high values a dense one.",
+        "Where two Frays overlap, the densities of both are added."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-orientation",
+      "area": "design3d",
+      "name": "Fuzz orientation",
+      "name_es": "Orientación de la pelusa",
+      "ref": "Fuzz ▶ Orientation",
+      "kind": "property",
+      "summary": "Settings that lean, rotate and curl Fuzz strands relative to the edge and the fabric.",
+      "summary_es": "Ajustes que inclinan, giran y curvan los hilos de Fuzz respecto al borde y al tejido.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Orientation",
+      "params": [
+        {
+          "name": "Lean Probability",
+          "type": "number",
+          "note": "Chance that a strand receives the lean."
+        },
+        {
+          "name": "Lean Strength",
+          "type": "number",
+          "note": "How far a leaning strand is tilted."
+        },
+        {
+          "name": "Rotation",
+          "type": "angle",
+          "note": "Turns the strand around its generation direction; shown as Rotation (°) for a Seamline Rip."
+        },
+        {
+          "name": "Grain Angle",
+          "type": "angle",
+          "note": "Rotates the growth direction toward the fabric grain, within the plane of the seam; shown as Grain Angle (°) for a Seamline Rip."
+        },
+        {
+          "name": "Eyelash Rolling",
+          "type": "number",
+          "note": "Curls the whole strand toward the fabric surface like an eyelash; larger curls more."
+        }
+      ],
+      "behaviour": [
+        "The Fray article describes the lean as outward, away from the fabric.",
+        "The Seamline Rip article describes the lean as a blend toward a fixed direction pointing at the other side of the rip, chosen once when the strand is generated.",
+        "Tilt, Tilt Variation, Rolling Balance and Rolling Distribution are listed only for a Fray."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-rolling",
+      "area": "design3d",
+      "name": "Fuzz roll side and grouping",
+      "name_es": "Lado y agrupación del rizado de la pelusa",
+      "ref": "Fuzz ▶ Rolling Balance / Rolling Distribution",
+      "kind": "property",
+      "summary": "Decides toward which fabric face curled strands roll and how the two roll directions are mixed along the edge.",
+      "summary_es": "Decide hacia qué cara del tejido se enrollan los hilos curvados y cómo se mezclan las dos direcciones de enrollado a lo largo del borde.",
+      "where": "Property Editor (Fray selected) ▶ Fuzz ▶ Orientation",
+      "params": [
+        {
+          "name": "Rolling Balance",
+          "type": "number",
+          "note": "-1 = all toward the back, 0 = even mix, 1 = all toward the front."
+        },
+        {
+          "name": "Rolling Distribution",
+          "type": "number",
+          "note": "0 = mixed strand by strand, 1 = same-direction strands grouped in patches."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-taper",
+      "area": "design3d",
+      "name": "Fuzz taper",
+      "name_es": "Afinado de la pelusa",
+      "ref": "Fuzz ▶ Taper / Taper Variation",
+      "kind": "property",
+      "summary": "Controls how much a strand thins toward its tip, with an optional random spread.",
+      "summary_es": "Controla cuánto se afina un hilo hacia su punta, con una dispersión aleatoria opcional.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Fuzz ▶ Basic",
+      "params": [
+        {
+          "name": "Taper",
+          "type": "number",
+          "note": "0 keeps the thickness constant; 1 narrows the end to a point."
+        },
+        {
+          "name": "Taper Variation",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-fuzz-tilt",
+      "area": "design3d",
+      "name": "Fuzz tilt about the edge",
+      "name_es": "Inclinación de la pelusa respecto al borde",
+      "ref": "Fuzz ▶ Tilt / Tilt Variation",
+      "kind": "property",
+      "summary": "Rotates Fuzz strands around the edge they grow from, which decides whether they point outward, out of a face or inward.",
+      "summary_es": "Gira los hilos de Fuzz alrededor del borde del que nacen, lo que decide si apuntan hacia fuera, salen de una cara o apuntan hacia dentro.",
+      "where": "Property Editor (Fray selected) ▶ Fuzz ▶ Orientation",
+      "params": [
+        {
+          "name": "Tilt",
+          "type": "angle",
+          "note": "0 = outward in the fabric plane, 90 = out of the front face, -90 = out of the back face, 180 = inward."
+        },
+        {
+          "name": "Tilt Variation",
+          "type": "angle",
+          "note": "Per-strand random spread, as an angle range."
+        }
+      ],
+      "behaviour": [
+        "On an internal line, 180 moves the strands to the other side of the line."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-gravity",
+      "area": "design3d",
+      "name": "Strand gravity",
+      "name_es": "Gravedad de las hebras",
+      "ref": "Gravity Strength / Gravity Direction X, Y, Z",
+      "kind": "property",
+      "summary": "Makes strands sag toward their tips along a chosen direction.",
+      "summary_es": "Hace que los hilos se descuelguen hacia sus puntas en una dirección elegida.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Common",
+      "params": [
+        {
+          "name": "Gravity Strength",
+          "type": "number",
+          "note": "A small value leaves the strands as grown; a large value makes the tips hang."
+        },
+        {
+          "name": "Gravity Direction X",
+          "type": "number"
+        },
+        {
+          "name": "Gravity Direction Y",
+          "type": "number"
+        },
+        {
+          "name": "Gravity Direction Z",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The default direction points down.",
+        "The Seamline Rip article labels the strength field 'Gravity Gravity'."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-hide-selected",
+      "area": "design3d",
+      "name": "Hide selected fray",
+      "name_es": "Ocultar el deshilachado seleccionado",
+      "ref": "Hide Fray (Selected)",
+      "kind": "action",
+      "summary": "Hides the line and the strands of the selected Fray in the 2D and 3D windows without deleting it.",
+      "summary_es": "Oculta la línea y los hilos del Fray seleccionado en las ventanas 2D y 3D sin eliminarlo.",
+      "where": "Fray Options menu (right-click a Fray line)",
+      "behaviour": [
+        "A hidden Fray stays listed in the Scene tab of the Object Browser.",
+        "The hidden state is stored in the project."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-loose-weft",
+      "area": "design3d",
+      "name": "Loose weft loops",
+      "name_es": "Bucles de trama suelta",
+      "ref": "Loose Weft",
+      "kind": "property",
+      "summary": "Loop strands that leave the edge and return to it, joining two roots on the same span.",
+      "summary_es": "Hilos en forma de bucle que salen del borde y vuelven a él, uniendo dos raíces del mismo tramo.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Loose Weft",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool",
+          "note": "Needs the Common Activate to be on."
+        },
+        {
+          "name": "Density (/mm)",
+          "type": "number",
+          "note": "Loops per millimetre of edge; the Seamline Rip article words it as per edge pair and labels it Density (mm)."
+        },
+        {
+          "name": "Thickness",
+          "type": "length",
+          "note": "Shown as Thickness (mm) for a Seamline Rip."
+        },
+        {
+          "name": "Segments",
+          "type": "int",
+          "note": "Subdivisions of the loop curve."
+        },
+        {
+          "name": "Asymmetry",
+          "type": "number",
+          "note": "Skews the loop so its two sides look less alike."
+        },
+        {
+          "name": "Arch",
+          "type": "number",
+          "note": "Height of the loop above the edge."
+        },
+        {
+          "name": "Wavy Strength",
+          "type": "number",
+          "note": "Amplitude of the wave along the loop."
+        },
+        {
+          "name": "Frequency",
+          "type": "number",
+          "note": "How often the wave repeats along the strand."
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Glossiness",
+          "type": "number",
+          "note": "Listed per family for a Seamline Rip only."
+        },
+        {
+          "name": "Softness",
+          "type": "number",
+          "note": "Listed per family for a Seamline Rip only."
+        }
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-material",
+      "area": "design3d",
+      "name": "Strand material",
+      "name_es": "Material de las hebras",
+      "ref": "Use Fabric Material / Color / Glossiness / Softness",
+      "kind": "property",
+      "summary": "Chooses whether strands take the garment's fabric material or a dedicated material defined by colour, gloss and softness.",
+      "summary_es": "Elige si los hilos usan el material del tejido de la prenda o un material específico definido por color, brillo y suavidad.",
+      "where": "Property Editor (Fray or Seamline Rip selected)",
+      "params": [
+        {
+          "name": "Use Fabric Material",
+          "type": "bool",
+          "note": "On: the fabric material of the garment is used. Off: the dedicated material below is used."
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Base colour of the strand material."
+        },
+        {
+          "name": "Glossiness",
+          "type": "number",
+          "note": "Higher is glossier; governs strength and sharpness of reflections."
+        },
+        {
+          "name": "Softness",
+          "type": "number",
+          "note": "How softly the strand surface is shaded."
+        }
+      ],
+      "behaviour": [
+        "For a Fray, Color, Glossiness and Softness sit in the Common tab and each strand family additionally has its own Color.",
+        "For a Seamline Rip, each strand family has its own Material group with Color, Glossiness and Softness, and Use Fabric Material applies to all of them."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-preset-apply",
+      "area": "design3d",
+      "name": "Apply fray preset",
+      "name_es": "Aplicar preajuste de deshilachado",
+      "ref": "Preset (preset combo)",
+      "kind": "action",
+      "summary": "Loads a stored set of fray settings onto the selected Fray or Seamline Rip from the preset list.",
+      "summary_es": "Aplica al Fray o al Seamline Rip seleccionado un conjunto guardado de ajustes de deshilachado de la lista de preajustes.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Preset",
+      "behaviour": [
+        "All settings first return to their defaults and then every value held by the preset is applied.",
+        "Values a preset does not contain fall back to the defaults.",
+        "Applying a preset can be undone.",
+        "The list mirrors the .zfray files found in the preset folder.",
+        "A newly drawn Fray starts from the last preset applied."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-preset-file",
+      "area": "design3d",
+      "name": "Fray preset file",
+      "name_es": "Archivo de preajuste de deshilachado",
+      "ref": "ZFRAY (*.zfray)",
+      "kind": "format",
+      "summary": "The file that stores one complete set of fray settings; Fray spans and Seamline Rips share it.",
+      "summary_es": "El archivo que guarda un conjunto completo de ajustes de deshilachado; lo comparten los tramos de Fray y los Seamline Rip.",
+      "where": "C:\\Users\\Public\\Documents\\CLO\\CLO Assets\\Fabric\\Fray",
+      "behaviour": [
+        "The preset list of the Property Editor is kept in sync with the .zfray files in that folder.",
+        "A file may omit items; missing ones take their default on load."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-preset-open",
+      "area": "design3d",
+      "name": "Open fray preset file",
+      "name_es": "Abrir archivo de preajuste de deshilachado",
+      "ref": "Open Fray Preset",
+      "kind": "action",
+      "summary": "Picks a .zfray file from disk and applies it to the selected Fray.",
+      "summary_es": "Selecciona un archivo .zfray del disco y lo aplica al Fray seleccionado.",
+      "where": "Property Editor (Fray selected) ▶ Open Fray Preset",
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-preset-save",
+      "area": "design3d",
+      "name": "Save fray preset",
+      "name_es": "Guardar preajuste de deshilachado",
+      "ref": "Save Fray Preset",
+      "kind": "action",
+      "summary": "Writes all settings of the selected Fray to a .zfray file, which then shows up in the preset list.",
+      "summary_es": "Guarda todos los ajustes del Fray seleccionado en un archivo .zfray, que aparece después en la lista de preajustes.",
+      "where": "Property Editor (Fray selected) ▶ Save Fray Preset",
+      "behaviour": [
+        "The user supplies the file name.",
+        "The manual recommends a preset whenever the same fraying is needed repeatedly."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-properties",
+      "area": "design3d",
+      "name": "Fray properties",
+      "name_es": "Propiedades del deshilachado",
+      "ref": "Fray properties (Common / Fuzz / Loose Weft / Exposed tabs)",
+      "kind": "panel",
+      "summary": "The inspector of a selected Fray, split into tabs for the settings common to all strands and for each strand family.",
+      "summary_es": "El inspector de un Fray seleccionado, dividido en pestañas para los ajustes comunes a todos los hilos y para cada familia de hilos.",
+      "where": "Property Editor (Fray selected)",
+      "params": [
+        {
+          "name": "Tab",
+          "type": "enum",
+          "range": "Common | Fuzz | Loose Weft | Exposed"
+        }
+      ],
+      "behaviour": [
+        "Edits show in the 3D window immediately, even with the simulation stopped.",
+        "Every Fray owns its values; editing one affects neither other Frays nor any Seamline Rip.",
+        "Fray Distance Threshold, Bridge Probability and the Loose Warp tab exist only for Seamline Rip and are not shown for a Fray.",
+        "Turning off the Activate of one strand family hides just that family; turning off the Common Activate hides all strands."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-remove-linked-editing",
+      "area": "design3d",
+      "name": "Unlink mirrored fray",
+      "name_es": "Desvincular deshilachado simétrico",
+      "ref": "Remove Linked Editing",
+      "kind": "action",
+      "summary": "On a symmetric pattern, cuts the link between a Fray and its mirrored twin so the two can be edited independently.",
+      "summary_es": "En un patrón simétrico, corta el vínculo entre un Fray y su gemelo reflejado para poder editarlos por separado.",
+      "where": "Fray Options menu (right-click a Fray line)",
+      "behaviour": [
+        "Before unlinking, creation and property edits are applied to both Frays of the pair."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-root-offset",
+      "area": "design3d",
+      "name": "Strand root offset",
+      "name_es": "Desplazamiento de la raíz de las hebras",
+      "ref": "Root Offset (mm)",
+      "kind": "property",
+      "summary": "How far inside the edge the strands are rooted.",
+      "summary_es": "Distancia hacia el interior del borde a la que se anclan los hilos.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Common",
+      "params": [
+        {
+          "name": "Root Offset (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "A small value keeps the roots on the cut edge; a large value starts the strands further into the fabric."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-scene-list",
+      "area": "design3d",
+      "name": "Frays in the scene list",
+      "name_es": "Deshilachados en la lista de escena",
+      "ref": "Object Browser ▶ Scene tab (Fray)",
+      "kind": "panel",
+      "summary": "Every Fray is listed by name under the pattern that carries it, and all of its state is stored in the project.",
+      "summary_es": "Cada Fray aparece con su nombre bajo el patrón que lo contiene, y todo su estado se guarda en el proyecto.",
+      "where": "Object Browser ▶ Scene tab",
+      "behaviour": [
+        "Saving and reopening a project restores position, length, name, hidden state and per-line properties of each Fray.",
+        "Hidden Frays remain in the list.",
+        "A project with Frays opened in a build that lacks the feature shows none of them."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-show-all",
+      "area": "design3d",
+      "name": "Show all frays",
+      "name_es": "Mostrar todos los deshilachados",
+      "ref": "Show Fray (All)",
+      "kind": "action",
+      "summary": "Makes every hidden Fray visible again.",
+      "summary_es": "Vuelve a mostrar todos los Fray ocultos.",
+      "where": "Fray Options menu (right-click a Fray line)",
+      "since": "2026.2",
+      "sources": [
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-strand-types",
+      "area": "design3d",
+      "name": "Fray strand families",
+      "name_es": "Familias de hebras del deshilachado",
+      "ref": "Fuzz / Loose Weft / Loose Warp / Exposed Weft / Exposed Warp",
+      "kind": "concept",
+      "summary": "Frayed edges are built from several kinds of generated strands, each with its own switch and settings.",
+      "summary_es": "Los bordes deshilachados se componen de varios tipos de hilos generados, cada uno con su propio interruptor y ajustes.",
+      "where": "Property Editor (Fray or Seamline Rip selected)",
+      "behaviour": [
+        "Fuzz: short free strands growing from the edge.",
+        "Loose Weft: loop strands that join two roots on the same span.",
+        "Loose Warp: bridging threads left across a partly opened seam; Seamline Rip only.",
+        "Exposed Weft: exposed weft strands along the edge.",
+        "Exposed Warp: snapped thread ends, produced when an Exposed Weft snaps.",
+        "For a Seamline Rip the strands appear only once the two sewn patterns have actually been torn apart, so the manual advises tuning them after the tear is visible.",
+        "The 2026.1 Seamline Rip article calls the strands rendering-only and not exportable as geometry, while the 2026.2 Fray article adds a USD export of Fray curves.",
+        "The Seamline Rip article states that macOS is not supported yet."
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.fray-variation",
+      "area": "design3d",
+      "name": "Per-strand random variation",
+      "name_es": "Variación aleatoria por hebra",
+      "ref": "Thickness Variation / Arch Variation / Wavy Variation",
+      "kind": "property",
+      "summary": "Randomises thickness, arch amount and wave strength from strand to strand to avoid a repetitive look.",
+      "summary_es": "Aleatoriza el grosor, el arqueo y la intensidad de la onda de una hebra a otra para evitar un aspecto repetitivo.",
+      "where": "Property Editor (Fray or Seamline Rip selected) ▶ Common",
+      "params": [
+        {
+          "name": "Thickness Variation",
+          "type": "number",
+          "note": "Larger values spread the strand thickness more."
+        },
+        {
+          "name": "Arch Variation",
+          "type": "number",
+          "note": "Affects the strand families that have an Arch setting."
+        },
+        {
+          "name": "Wavy Variation",
+          "type": "number",
+          "note": "Affects the strand families that have a Wavy setting."
+        }
+      ],
+      "sources": [
+        59818009516569,
+        63996807934105
+      ]
+    },
+    {
+      "key": "design3d.knot",
+      "area": "design3d",
+      "name": "Knot tool",
+      "name_es": "Herramienta de nudos",
+      "ref": "Knot",
+      "kind": "tool",
+      "summary": "Ties pattern pieces into a realistic knot around the avatar: the knot path is drawn in 3D, patterns are attached to it, tightness and twist are tuned, and a dedicated solver pulls it tight without pins or freezing.",
+      "summary_es": "Ata piezas de patrón formando un nudo realista alrededor del avatar: la trayectoria del nudo se dibuja en 3D, los patrones se unen a ella, se ajustan la tensión y el retorcido, y un solver específico lo aprieta sin alfileres ni congelación.",
+      "where": "3D Toolbar ▶ Knot; Main Menu ▶ 3D ▶ Knot",
+      "params": [
+        {
+          "name": "Tab",
+          "type": "enum",
+          "range": "Shape | Tying | Save",
+          "note": "Shown once a knot has been placed or a new one added."
+        }
+      ],
+      "behaviour": [
+        "Opens the Knot dialog on its Start view.",
+        "Needs an avatar in the 3D window; without one the tool does not open and the message 'There is no avatar. Please load avatar.' is shown.",
+        "The Tying and Save tabs unlock only when the knot has at least one curve.",
+        "Knot shapes can be stored as .knot files and reused on other avatars."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-add",
+      "area": "design3d",
+      "name": "New knot",
+      "name_es": "Nudo nuevo",
+      "ref": "+ (Add)",
+      "kind": "action",
+      "summary": "Starts an empty knot and opens the Shape tab ready for freehand drawing.",
+      "summary_es": "Crea un nudo vacío y abre la pestaña Shape lista para dibujar a mano alzada.",
+      "where": "Knot dialog ▶ Start view ▶ +",
+      "behaviour": [
+        "The Shape tab opens with Sketch ▶ Draw selected."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-avatar-reference",
+      "area": "design3d",
+      "name": "Avatar as knot reference",
+      "name_es": "El avatar como referencia del nudo",
+      "ref": "Knot ▶ avatar requirement",
+      "kind": "concept",
+      "summary": "Knots are created, placed and edited against an avatar, but their data does not depend on it.",
+      "summary_es": "Los nudos se crean, se colocan y se editan sobre un avatar, pero sus datos no dependen de él.",
+      "where": "",
+      "behaviour": [
+        "Knot data survives the removal of the avatar.",
+        "If the avatar is removed while the dialog is open, the dialog and existing knots stay visible but creating, placing, editing, assigning and tying are disabled.",
+        "Selecting a knot in that state shows 'An avatar is required to create or edit knots.'.",
+        "Loading an avatar again re-enables editing, and the knot then takes the current avatar as its reference.",
+        "Knots can still be edited with Show Avatar switched off."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-add-curve-point",
+      "area": "design3d",
+      "name": "Add curve point to knot curve",
+      "name_es": "Añadir punto de curva a la curva de nudo",
+      "ref": "Add Curve Point (knot curve menu)",
+      "kind": "action",
+      "summary": "Inserts a curve point on the knot curve.",
+      "summary_es": "Inserta un punto de curva en la curva del nudo.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ right-click ▶ Add Curve Point",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-add-point",
+      "area": "design3d",
+      "name": "Add point to knot curve",
+      "name_es": "Añadir punto a la curva de nudo",
+      "ref": "Add Point (knot curve menu)",
+      "kind": "action",
+      "summary": "Inserts a point on the knot curve.",
+      "summary_es": "Inserta un punto en la curva del nudo.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ right-click ▶ Add Point",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-create",
+      "area": "design3d",
+      "name": "Create knot curve by points",
+      "name_es": "Crear curva de nudo por puntos",
+      "ref": "Shape ▶ Curve ▶ Create",
+      "kind": "tool",
+      "summary": "Builds a knot curve by clicking points in the 3D window.",
+      "summary_es": "Crea una curva de nudo haciendo clic en puntos de la ventana 3D.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ Create",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-delete",
+      "area": "design3d",
+      "name": "Delete knot curve selection",
+      "name_es": "Eliminar selección de curva de nudo",
+      "ref": "Delete (knot curve menu)",
+      "kind": "action",
+      "summary": "Deletes the selected curve or segment of a knot.",
+      "summary_es": "Elimina la curva o el segmento seleccionado de un nudo.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ right-click a curve or segment ▶ Delete",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-delete-all",
+      "area": "design3d",
+      "name": "Delete all knot curves",
+      "name_es": "Eliminar todas las curvas del nudo",
+      "ref": "Delete All (knot curve menu)",
+      "kind": "action",
+      "summary": "Deletes every curve of the knot.",
+      "summary_es": "Elimina todas las curvas del nudo.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ right-click ▶ Delete All",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-edit",
+      "area": "design3d",
+      "name": "Edit knot curve points",
+      "name_es": "Editar puntos de la curva de nudo",
+      "ref": "Shape ▶ Curve ▶ Edit",
+      "kind": "tool",
+      "summary": "Selects and moves the points of a knot curve to refine its shape.",
+      "summary_es": "Selecciona y mueve los puntos de una curva de nudo para afinar su forma.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ Edit",
+      "behaviour": [
+        "Right-clicking a curve or a segment opens a menu with Delete, Delete All, Add Point, Add Curve Point and Show Length / Hide Length."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-curve-show-length",
+      "area": "design3d",
+      "name": "Show or hide knot curve length",
+      "name_es": "Mostrar u ocultar la longitud de la curva",
+      "ref": "Show Length / Hide Length",
+      "kind": "action",
+      "summary": "Toggles the length readout of a knot curve.",
+      "summary_es": "Activa o desactiva la visualización de la longitud de una curva de nudo.",
+      "where": "Knot dialog ▶ Shape tab ▶ Curve ▶ right-click ▶ Show Length / Hide Length",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-delete-placed",
+      "area": "design3d",
+      "name": "Delete placed knot",
+      "name_es": "Eliminar nudo colocado",
+      "ref": "Select the knot curve ▶ Delete",
+      "kind": "action",
+      "summary": "Removes a whole placed knot, with all its curves and control rigs.",
+      "summary_es": "Elimina un nudo colocado al completo, con todas sus curvas y rigs de control.",
+      "where": "3D Window ▶ select the knot curve",
+      "shortcut": "Delete",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-file",
+      "area": "design3d",
+      "name": "Knot file",
+      "name_es": "Archivo de nudo",
+      "ref": "Knot File (*.knot)",
+      "kind": "format",
+      "summary": "Stores one knot shape with its thumbnail so it can be reused in other projects and on other avatars.",
+      "summary_es": "Guarda una forma de nudo con su miniatura para poder reutilizarla en otros proyectos y en otros avatares.",
+      "where": "Knot dialog ▶ Save tab (write); Start view ▶ folder icon (read)",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-layout",
+      "area": "design3d",
+      "name": "Assign pattern to knot span",
+      "name_es": "Asignar patrón a un tramo del nudo",
+      "ref": "Tying ▶ Layout",
+      "kind": "tool",
+      "summary": "Pairs a span of the knot curve with a span of a pattern by clicking a start and an end point on each; the pattern is then laid along the curve.",
+      "summary_es": "Empareja un tramo de la curva del nudo con un tramo de un patrón haciendo clic en un punto inicial y otro final en cada uno; después el patrón se coloca a lo largo de la curva.",
+      "where": "Knot dialog ▶ Tying tab ▶ Layout",
+      "params": [
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels a span before its end point is clicked."
+        }
+      ],
+      "behaviour": [
+        "The curve span and the pattern span can be clicked in either order.",
+        "Between the two clicks the end point follows the cursor; on a pattern it runs along the pattern's longest axis.",
+        "The end point snaps where the two spans have equal length.",
+        "A length readout turns blue or red according to the difference between the two span lengths.",
+        "The click order fixes the direction of the pair.",
+        "Refused with 'This pattern is already assigned to another knot.' when the pattern belongs to another knot.",
+        "Refused with 'This part of the curve is already assigned to a pattern.' when the span overlaps an assigned span.",
+        "Refused with 'This span crosses an existing pair.' when the span would cross an existing pair.",
+        "A refusal shows the warning and creates no pair."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-move",
+      "area": "design3d",
+      "name": "Move a whole knot",
+      "name_es": "Mover un nudo completo",
+      "ref": "Control Rig ▶ select the knot curve",
+      "kind": "tool",
+      "summary": "With the knot curve selected in Control Rig mode, a gizmo moves the entire knot.",
+      "summary_es": "Con la curva del nudo seleccionada en el modo Control Rig, un gizmo mueve el nudo entero.",
+      "where": "Knot dialog ▶ Shape tab ▶ Control Rig",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-open",
+      "area": "design3d",
+      "name": "Import knot file",
+      "name_es": "Importar archivo de nudo",
+      "ref": "Open (folder icon)",
+      "kind": "action",
+      "summary": "Adds a .knot file from disk to the knot list.",
+      "summary_es": "Añade un archivo .knot del disco a la lista de nudos.",
+      "where": "Knot dialog ▶ Start view ▶ folder icon",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-pair-delete",
+      "area": "design3d",
+      "name": "Delete pair",
+      "name_es": "Eliminar par",
+      "ref": "Delete (pair line)",
+      "kind": "action",
+      "summary": "Removes the link between a knot span and a pattern.",
+      "summary_es": "Elimina el vínculo entre un tramo del nudo y un patrón.",
+      "where": "Knot dialog ▶ Tying tab ▶ right-click a pair line ▶ Delete",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-pair-reset-layout",
+      "area": "design3d",
+      "name": "Reset pattern layout",
+      "name_es": "Restablecer la disposición del patrón",
+      "ref": "Reset Layout",
+      "kind": "action",
+      "summary": "Removes the pair and sends the pattern back to where it was arranged before.",
+      "summary_es": "Elimina el emparejamiento y devuelve el patrón a donde estaba colocado antes.",
+      "where": "Knot dialog ▶ Tying tab ▶ right-click an assigned pattern ▶ Reset Layout",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-pair-reverse",
+      "area": "design3d",
+      "name": "Reverse pair direction",
+      "name_es": "Invertir la dirección del par",
+      "ref": "Reverse Direction",
+      "kind": "action",
+      "summary": "Flips the direction in which a pattern is laid along its knot span.",
+      "summary_es": "Invierte la dirección en la que un patrón se coloca a lo largo de su tramo del nudo.",
+      "where": "Knot dialog ▶ Tying tab ▶ right-click a pair line ▶ Reverse Direction",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-place",
+      "area": "design3d",
+      "name": "Place a knot on the avatar",
+      "name_es": "Colocar un nudo en el avatar",
+      "ref": "Place Knot",
+      "kind": "tool",
+      "summary": "After a knot is picked in the list, a preview slides over the avatar surface and a click drops the knot there.",
+      "summary_es": "Tras elegir un nudo en la lista, una vista previa se desliza por la superficie del avatar y un clic coloca el nudo ahí.",
+      "where": "Knot dialog ▶ Start view ▶ click a knot ▶ click the avatar",
+      "params": [
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels the placement."
+        }
+      ],
+      "behaviour": [
+        "After placing, the dialog switches to the Shape tab with Control Rig ▶ Edit selected.",
+        "The placed knot is an independent copy; editing it does not alter the knot in the list.",
+        "Clicking the curve of a placed knot later selects it for editing in the Shape tab."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-remove-from-list",
+      "area": "design3d",
+      "name": "Remove knot from list",
+      "name_es": "Quitar nudo de la lista",
+      "ref": "Trash icon",
+      "kind": "action",
+      "summary": "Takes a knot out of the list.",
+      "summary_es": "Quita un nudo de la lista.",
+      "where": "Knot dialog ▶ Start view ▶ trash icon",
+      "behaviour": [
+        "Only the list item goes away: knots already placed on the avatar and .knot files on disk are untouched."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-rename",
+      "area": "design3d",
+      "name": "Rename knot",
+      "name_es": "Renombrar nudo",
+      "ref": "Click a knot name",
+      "kind": "action",
+      "summary": "Edits the name of a knot in the list.",
+      "summary_es": "Edita el nombre de un nudo en la lista.",
+      "where": "Knot dialog ▶ Start view ▶ knot name",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-rig-create",
+      "area": "design3d",
+      "name": "Create knot controller",
+      "name_es": "Crear controlador de nudo",
+      "ref": "Shape ▶ Control Rig ▶ Create",
+      "kind": "tool",
+      "summary": "Groups selected curve points under a local controller so they can be handled together.",
+      "summary_es": "Agrupa los puntos de curva seleccionados bajo un controlador local para poder manejarlos juntos.",
+      "where": "Knot dialog ▶ Shape tab ▶ Control Rig ▶ Create",
+      "shortcut": "Enter",
+      "behaviour": [
+        "Select the curve points and press Enter to make the controller.",
+        "Repeating the step makes further controllers."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-rig-edit",
+      "area": "design3d",
+      "name": "Move knot controller",
+      "name_es": "Mover controlador de nudo",
+      "ref": "Shape ▶ Control Rig ▶ Edit",
+      "kind": "tool",
+      "summary": "Selecting a controller shows a gizmo that moves all the points linked to it.",
+      "summary_es": "Al seleccionar un controlador aparece un gizmo que mueve todos los puntos vinculados a él.",
+      "where": "Knot dialog ▶ Shape tab ▶ Control Rig ▶ Edit",
+      "behaviour": [
+        "This is the state the dialog lands in right after a knot is placed."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-save",
+      "area": "design3d",
+      "name": "Save knot shape",
+      "name_es": "Guardar la forma del nudo",
+      "ref": "Save tab",
+      "kind": "action",
+      "summary": "Exports the current knot shape to a .knot file and adds it to the knot list.",
+      "summary_es": "Exporta la forma de nudo actual a un archivo .knot y la añade a la lista de nudos.",
+      "where": "Knot dialog ▶ Save tab",
+      "params": [
+        {
+          "name": "Thumbnail",
+          "type": "enum",
+          "range": "Auto | Custom",
+          "note": "Auto renders the knot curves from the current view; Custom uses an image file chosen with +."
+        },
+        {
+          "name": "File name",
+          "type": "text",
+          "note": "Becomes the name of the knot."
+        }
+      ],
+      "behaviour": [
+        "With Custom, OK stays disabled until an image has been chosen.",
+        "OK opens a save dialog for a Knot File (*.knot).",
+        "The confirmation message offers Open the Folder, which opens the save location, or Close.",
+        "The knot that was being edited is left unchanged; the saved one is a new list item.",
+        "Available only when the knot has a curve.",
+        "Saving works even when no avatar is loaded."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-shape",
+      "area": "design3d",
+      "name": "Knot shape editing",
+      "name_es": "Edición de la forma del nudo",
+      "ref": "Shape tab",
+      "kind": "mode",
+      "summary": "The dialog tab in which the knot path is drawn and refined directly in the 3D window.",
+      "summary_es": "La pestaña del diálogo en la que se dibuja y se afina la trayectoria del nudo directamente en la ventana 3D.",
+      "where": "Knot dialog ▶ Shape tab",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Sketch | Curve | Control Rig"
+        },
+        {
+          "name": "Type",
+          "type": "enum",
+          "note": "Depends on the mode: Draw | Erase | Order for Sketch, Create | Edit for Curve and for Control Rig."
+        }
+      ],
+      "behaviour": [
+        "Garments are dimmed while this tab is active so the curves stand out.",
+        "A mode is chosen first, then a type, and the 3D window then acts with that tool."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-sketch-draw",
+      "area": "design3d",
+      "name": "Sketch a knot curve",
+      "name_es": "Dibujar a mano una curva de nudo",
+      "ref": "Shape ▶ Sketch ▶ Draw",
+      "kind": "tool",
+      "summary": "Draws a knot curve freehand by dragging over the avatar.",
+      "summary_es": "Dibuja una curva de nudo a mano alzada arrastrando sobre el avatar.",
+      "where": "Knot dialog ▶ Shape tab ▶ Sketch ▶ Draw",
+      "behaviour": [
+        "Each stroke becomes one curve."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-sketch-erase",
+      "area": "design3d",
+      "name": "Erase part of a knot curve",
+      "name_es": "Borrar parte de una curva de nudo",
+      "ref": "Shape ▶ Sketch ▶ Erase",
+      "kind": "tool",
+      "summary": "Drags an eraser ring across a curve to remove the part it passes over.",
+      "summary_es": "Arrastra un anillo de borrador sobre una curva para eliminar la parte por la que pasa.",
+      "where": "Knot dialog ▶ Shape tab ▶ Sketch ▶ Erase",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-sketch-order",
+      "area": "design3d",
+      "name": "Set crossing order",
+      "name_es": "Definir el orden de cruce",
+      "ref": "Shape ▶ Sketch ▶ Order",
+      "kind": "tool",
+      "summary": "Clicking a crossing flips which of the two curves passes over the other.",
+      "summary_es": "Al hacer clic en un cruce se invierte cuál de las dos curvas pasa por encima de la otra.",
+      "where": "Knot dialog ▶ Shape tab ▶ Sketch ▶ Order",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-slide-handle",
+      "area": "design3d",
+      "name": "Slide handle",
+      "name_es": "Tirador deslizante",
+      "ref": "Slide Handle",
+      "kind": "tool",
+      "summary": "A handle dragged along the knot curve to push fabric from one side of it to the other.",
+      "summary_es": "Un tirador que se arrastra a lo largo de la curva del nudo para empujar el tejido de un lado al otro.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust (3D window)",
+      "behaviour": [
+        "Each pair gets three handles automatically: one at each end and one in the middle.",
+        "Hidden while tying is in progress.",
+        "Moving one after the knot was tied rearranges the patterns and asks for the knot to be tied again."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-slide-handle-add",
+      "area": "design3d",
+      "name": "Add slide handle",
+      "name_es": "Añadir tirador deslizante",
+      "ref": "Add Slide Handle",
+      "kind": "action",
+      "summary": "Creates an extra slide handle on the knot curve.",
+      "summary_es": "Crea un tirador de deslizamiento adicional en la curva del nudo.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click the curve ▶ Add Slide Handle",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-slide-handle-delete",
+      "area": "design3d",
+      "name": "Delete slide handle",
+      "name_es": "Eliminar tirador deslizante",
+      "ref": "Delete Slide Handle",
+      "kind": "action",
+      "summary": "Removes a slide handle.",
+      "summary_es": "Elimina un tirador de deslizamiento.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click a slide handle ▶ Delete Slide Handle",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-slide-handle-lock",
+      "area": "design3d",
+      "name": "Lock or unlock slide handle",
+      "name_es": "Bloquear o desbloquear tirador deslizante",
+      "ref": "Lock/Unlock Slide Handle",
+      "kind": "action",
+      "summary": "Pins a slide handle so it stays put when tightness is adjusted, or frees it again.",
+      "summary_es": "Fija un tirador de deslizamiento para que no se mueva al ajustar la tensión, o lo libera de nuevo.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click a slide handle ▶ Lock/Unlock Slide Handle",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-start-view",
+      "area": "design3d",
+      "name": "Knot list",
+      "name_es": "Lista de nudos",
+      "ref": "Knot dialog ▶ Start view",
+      "kind": "panel",
+      "summary": "The opening page of the Knot dialog: a thumbnail list of the knot shapes available for placement.",
+      "summary_es": "La página inicial del diálogo Knot: una lista de miniaturas de las formas de nudo disponibles para colocar.",
+      "where": "Knot dialog ▶ Start view",
+      "behaviour": [
+        "Clicking a thumbnail picks that knot for placement on the avatar.",
+        "Saved knots are appended to this list."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-tie",
+      "area": "design3d",
+      "name": "Tie the knot",
+      "name_es": "Atar el nudo",
+      "ref": "Tie",
+      "kind": "action",
+      "summary": "Runs the tying simulation that pulls the assigned patterns into the knot.",
+      "summary_es": "Ejecuta la simulación de anudado que arrastra los patrones asignados hacia el nudo.",
+      "where": "Knot dialog ▶ Tying tab ▶ Tie",
+      "behaviour": [
+        "Enabled once at least one pattern is assigned to the knot.",
+        "Progress fills the Tie button from the left and tying stops by itself at 100%.",
+        "Clicking Tie during the run stops it early; clicking it again resumes the simulation.",
+        "During the run all other controls are locked and slide and twist handles are hidden.",
+        "A tied knot stays editable: moving handles or changing things in the Shape tab or in Layout re-lays the patterns along the curves and shows 'The patterns were rearranged. Please tie again.'.",
+        "Tying again clears that message."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-tightness",
+      "area": "design3d",
+      "name": "Knot tightness",
+      "name_es": "Tensión del nudo",
+      "ref": "Tying ▶ Adjust ▶ Tightness",
+      "kind": "property",
+      "summary": "Overall tightness of the knot; the patterns are rearranged along the path as the value changes.",
+      "summary_es": "Tensión general del nudo; los patrones se recolocan a lo largo de la trayectoria al cambiar el valor.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust",
+      "params": [
+        {
+          "name": "Tightness",
+          "type": "number",
+          "range": "-100 to 100",
+          "note": "Negative is looser, positive is tighter."
+        }
+      ],
+      "behaviour": [
+        "Local or lopsided tightness is done with the slide handles in the 3D window instead.",
+        "Twist handles keep their position when Tightness changes.",
+        "Locked slide handles do not move when Tightness changes."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-twist-handle",
+      "area": "design3d",
+      "name": "Twist handle",
+      "name_es": "Tirador de torsión",
+      "ref": "Twist Handle",
+      "kind": "tool",
+      "summary": "A ring handle rotated to twist the fabric around the knot curve.",
+      "summary_es": "Un tirador en forma de anillo que se gira para retorcer el tejido alrededor de la curva del nudo.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust (3D window)",
+      "behaviour": [
+        "The twist angle is written on the ring.",
+        "Twist handles stay where they are when Tightness changes or slide handles move.",
+        "Hidden while tying is in progress."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-twist-handle-add",
+      "area": "design3d",
+      "name": "Add twist handle",
+      "name_es": "Añadir tirador de torsión",
+      "ref": "Add Twist Handle",
+      "kind": "action",
+      "summary": "Creates a twist handle on the knot curve.",
+      "summary_es": "Crea un tirador de retorcido en la curva del nudo.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click the curve ▶ Add Twist Handle",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-twist-handle-delete",
+      "area": "design3d",
+      "name": "Delete twist handle",
+      "name_es": "Eliminar tirador de torsión",
+      "ref": "Delete Handle",
+      "kind": "action",
+      "summary": "Removes a twist handle.",
+      "summary_es": "Elimina un tirador de retorcido.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click a twist handle ▶ Delete Handle",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-twist-reset",
+      "area": "design3d",
+      "name": "Reset twist",
+      "name_es": "Restablecer torsión",
+      "ref": "Reset Twist",
+      "kind": "action",
+      "summary": "Resets the twist of one handle.",
+      "summary_es": "Restablece el retorcido de un tirador.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click a twist handle ▶ Reset Twist",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-twist-reset-all",
+      "area": "design3d",
+      "name": "Reset all twists",
+      "name_es": "Restablecer todas las torsiones",
+      "ref": "Reset All Twist",
+      "kind": "action",
+      "summary": "Clears the twist of every twist handle of the knot.",
+      "summary_es": "Pone a cero el giro de todos los tiradores de giro del nudo.",
+      "where": "Knot dialog ▶ Tying tab ▶ Adjust ▶ right-click a twist handle ▶ Reset All Twist",
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.knot-tying",
+      "area": "design3d",
+      "name": "Knot tying stage",
+      "name_es": "Fase de anudado",
+      "ref": "Tying tab",
+      "kind": "mode",
+      "summary": "The dialog tab in which patterns are attached to the knot path, the lie of the fabric is adjusted and the knot is tied.",
+      "summary_es": "La pestaña del diálogo en la que se fijan los patrones a la trayectoria del nudo, se ajusta la caída del tejido y se anuda el nudo.",
+      "where": "Knot dialog ▶ Tying tab",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Layout | Adjust"
+        }
+      ],
+      "behaviour": [
+        "Available only when the knot has a curve.",
+        "Adjust becomes available once at least one pair exists."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63458246974617
+      ]
+    },
+    {
+      "key": "design3d.line-3d-pattern",
+      "area": "design3d",
+      "name": "Draw a line on the 3D garment",
+      "name_es": "Dibujar una línea sobre la prenda 3D",
+      "ref": "Line (3D Pattern)",
+      "kind": "tool",
+      "summary": "Draws lines or closed shapes directly on the draped garment in the 3D window; they are stored on the patterns as baselines.",
+      "summary_es": "Dibuja líneas o formas cerradas directamente sobre la prenda drapeada en la ventana 3D; se guardan en los patrones como líneas base.",
+      "where": "3D toolbar ▶ Line (3D Pattern)",
+      "params": [
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Adds a point on the garment."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held to make the line curve."
+        },
+        {
+          "name": "Double click on the end point",
+          "type": "modifier",
+          "note": "Finishes an open line."
+        },
+        {
+          "name": "Click on the start point",
+          "type": "modifier",
+          "note": "Closes the drawing into a shape."
+        }
+      ],
+      "behaviour": [
+        "While drawing, a yellow point follows the pointer and a black segment joins it to the previous point.",
+        "The finished line or shape is highlighted in yellow.",
+        "The result is visible on the 3D garment and, at the matching place, on the 2D pattern as a baseline.",
+        "Baselines can afterwards be turned into internal lines or patterns with the Trace tool."
+      ],
+      "sources": [
+        115012226707
+      ]
+    },
+    {
+      "key": "design3d.nurbs-convert-to-pen",
+      "area": "design3d",
+      "name": "Convert NURBS to 3D pen line",
+      "name_es": "Convertir NURBS en línea de lápiz 3D",
+      "ref": "Convert to 3D Pen (Avatar)",
+      "kind": "action",
+      "summary": "Turns the selected NURBS curves into editable 3D pen lines on the avatar.",
+      "summary_es": "Convierte las curvas NURBS seleccionadas en líneas de pluma 3D editables sobre el avatar.",
+      "where": "3D Window ▶ Select/Move tool ▶ select the NURBS ▶ right-click ▶ Convert to 3D Pen (Avatar)",
+      "behaviour": [
+        "Selecting a connected chain first yields one continuous pen line."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55526434159129
+      ]
+    },
+    {
+      "key": "design3d.nurbs-curves",
+      "area": "design3d",
+      "name": "Imported NURBS curves",
+      "name_es": "Curvas NURBS importadas",
+      "ref": "NURBS Curve Support",
+      "kind": "concept",
+      "summary": "NURBS curves authored in other software can be displayed in the scene and turned into 3D pen lines from which patterns are extracted.",
+      "summary_es": "Las curvas NURBS creadas en otro software se pueden mostrar en la escena y convertir en líneas de pluma 3D a partir de las cuales se extraen los patrones.",
+      "where": "",
+      "behaviour": [
+        "The curves are usable only when the file that carries them is loaded as an Avatar type.",
+        "Imported curves are frequently split into many short segments.",
+        "After conversion, Flatten makes a pattern from each closed area, and the NURBS curves lying inside that area are added to the new pattern as baselines.",
+        "Those baselines can carry topstitches or be turned into seam lines with Convert to Internal Line."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55526434159129
+      ]
+    },
+    {
+      "key": "design3d.nurbs-select-all",
+      "area": "design3d",
+      "name": "Select all NURBS curves",
+      "name_es": "Seleccionar todas las curvas NURBS",
+      "ref": "Select All Curves",
+      "kind": "action",
+      "summary": "Selects every NURBS curve in the scene.",
+      "summary_es": "Selecciona todas las curvas NURBS de la escena.",
+      "where": "3D Window ▶ right-click a NURBS curve ▶ Select All Curves",
+      "behaviour": [
+        "Show NURBS Curves must be on; the manual asks for the Transform tool of the 3D window here."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55526434159129
+      ]
+    },
+    {
+      "key": "design3d.nurbs-select-connected",
+      "area": "design3d",
+      "name": "Select connected NURBS curves",
+      "name_es": "Seleccionar curvas NURBS conectadas",
+      "ref": "Select Connected Curves",
+      "kind": "action",
+      "summary": "Selects the whole chain of curves joined end to end with the clicked one.",
+      "summary_es": "Selecciona toda la cadena de curvas unidas de extremo a extremo con la curva en la que se hace clic.",
+      "where": "3D Window ▶ right-click a NURBS curve ▶ Select Connected Curves",
+      "params": [
+        {
+          "name": "Double-click",
+          "type": "modifier",
+          "note": "Double-clicking a curve does the same."
+        },
+        {
+          "name": "Ctrl / Shift + click",
+          "type": "modifier",
+          "note": "Adds a single segment to the selection or takes it out."
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55526434159129
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar",
+      "area": "design3d",
+      "name": "Draw on the avatar",
+      "name_es": "Dibujar sobre el avatar",
+      "ref": "3D Pen (Avatar)",
+      "kind": "tool",
+      "summary": "Draws lines and closed shapes on the surface of the avatar, point by point, as the outline of patterns to be extracted.",
+      "summary_es": "Dibuja líneas y formas cerradas sobre la superficie del avatar, punto a punto, como contorno de los patrones que se van a extraer.",
+      "where": "3D Toolbar ▶ 3D Pen (Avatar)",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Ends the line being drawn."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held while clicking to place a curve point (Cmd on Mac)."
+        },
+        {
+          "name": "Delete",
+          "type": "modifier",
+          "note": "Cancels the latest action."
+        },
+        {
+          "name": "Esc / Ctrl+Z",
+          "type": "modifier",
+          "note": "Cancels all actions of the line in progress."
+        }
+      ],
+      "behaviour": [
+        "A garment on the avatar becomes translucent while the tool is active.",
+        "A black dot follows the pointer over the avatar; lines are drawn in black.",
+        "Clicking the start point completes the line or shape; Enter also ends a line.",
+        "Everything drawn on the avatar is stored when saving in project, garment or avatar file formats.",
+        "Selecting the tool shows the 3D Pen (Avatar) window with the Drawing Mode options."
+      ],
+      "sources": [
+        115008920368
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-add-curve-point",
+      "area": "design3d",
+      "name": "Add curve point to avatar pen line",
+      "name_es": "Añadir punto de curva a la línea del avatar",
+      "ref": "Add Curve Point",
+      "kind": "action",
+      "summary": "Inserts a curve point where the line on the avatar was right-clicked.",
+      "summary_es": "Inserta un punto de curva allí donde se ha hecho clic derecho sobre la línea del avatar.",
+      "where": "Edit 3D Pen (Avatar) ▶ right-click a line ▶ Add Curve Point",
+      "sources": [
+        115008890367,
+        360000349788
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-add-point",
+      "area": "design3d",
+      "name": "Add point to avatar pen line",
+      "name_es": "Añadir punto a la línea del avatar",
+      "ref": "Add Point",
+      "kind": "action",
+      "summary": "Inserts a segment point where the line on the avatar was right-clicked.",
+      "summary_es": "Inserta un punto de segmento allí donde se ha hecho clic derecho sobre la línea del avatar.",
+      "where": "Edit 3D Pen (Avatar) ▶ right-click a line ▶ Add Point",
+      "behaviour": [
+        "The new point is then moved with the same Edit 3D Pen (Avatar) tool."
+      ],
+      "sources": [
+        115008890367,
+        360000349788
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-delete",
+      "area": "design3d",
+      "name": "Delete avatar pen line",
+      "name_es": "Eliminar línea dibujada en el avatar",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Deletes the selected line drawn on the avatar.",
+      "summary_es": "Elimina la línea seleccionada dibujada sobre el avatar.",
+      "where": "Edit 3D Pen (Avatar) ▶ right-click a line ▶ Delete",
+      "sources": [
+        115008890367
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-delete-all",
+      "area": "design3d",
+      "name": "Delete all avatar pen lines",
+      "name_es": "Eliminar todas las líneas del avatar",
+      "ref": "Delete All",
+      "kind": "action",
+      "summary": "Deletes the lines drawn on the avatar in one go.",
+      "summary_es": "Elimina de una vez todas las líneas dibujadas sobre el avatar.",
+      "where": "Edit 3D Pen (Avatar) ▶ right-click a line ▶ Delete All",
+      "behaviour": [
+        "The manual documents Delete and Delete All in a single row with one description."
+      ],
+      "sources": [
+        115008890367
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-edit",
+      "area": "design3d",
+      "name": "Edit lines on the avatar",
+      "name_es": "Editar líneas sobre el avatar",
+      "ref": "Edit 3D Pen (Avatar)",
+      "kind": "tool",
+      "summary": "Selects the lines and points drawn on the avatar and drags them to a new position.",
+      "summary_es": "Selecciona las líneas y los puntos dibujados sobre el avatar y los arrastra a una nueva posición.",
+      "where": "3D Toolbar ▶ Edit 3D Pen (Avatar); Main Menu ▶ 3D Garment ▶ Edit 3D Pen (Avatar)",
+      "params": [
+        {
+          "name": "Ctrl+A",
+          "type": "modifier",
+          "note": "Selects all lines and shapes on the avatar."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds further lines or shapes to the selection."
+        }
+      ],
+      "behaviour": [
+        "A garment on the avatar becomes translucent while the tool is active.",
+        "Deleting the avatar deletes every line and shape drawn on it.",
+        "Right-click menu on a line: Delete, Delete All, Add Point, Add Curve Point, Hide Length, Flattening as Straight Line."
+      ],
+      "sources": [
+        115008890367,
+        360000344167,
+        360000349788
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-flatten-straight",
+      "area": "design3d",
+      "name": "Keep line straight when flattening",
+      "name_es": "Mantener la línea recta al aplanar",
+      "ref": "Flattening as Straight Line",
+      "kind": "action",
+      "summary": "Marks a line on the avatar, such as a centre front or centre back, so that it comes out as a straight edge in the flattened pattern.",
+      "summary_es": "Marca una línea sobre el avatar, como un centro delantero o un centro de espalda, para que salga como borde recto en el patrón plano.",
+      "where": "Edit 3D Pen (Avatar) ▶ right-click a line ▶ Flattening as Straight Line",
+      "behaviour": [
+        "The marked line is drawn bold."
+      ],
+      "sources": [
+        360000344167
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-free-space",
+      "area": "design3d",
+      "name": "Draw in free 3D space",
+      "name_es": "Dibujar en el espacio 3D libre",
+      "ref": "3D Pen in 3D Space",
+      "kind": "mode",
+      "summary": "Lets pen points be placed in the air around the avatar instead of on its surface, to draw a garment silhouette that is then flattened into patterns.",
+      "summary_es": "Permite colocar los puntos de pluma en el aire alrededor del avatar en lugar de sobre su superficie, para dibujar la silueta de una prenda que después se aplana en patrones.",
+      "where": "3D Pen (Avatar) tool",
+      "shortcut": "P",
+      "params": [
+        {
+          "name": "D",
+          "type": "modifier",
+          "note": "Shows the distance between the point and the avatar."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Locks the camera view and shows an eight-direction guideline."
+        },
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Ends the line."
+        }
+      ],
+      "behaviour": [
+        "P switches placing points in free space on and off.",
+        "Guide circles show where the point sits on each axis: blue for Z, red for X, green for Y."
+      ],
+      "sources": [
+        115008920368
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-hide-length",
+      "area": "design3d",
+      "name": "Hide avatar pen line length",
+      "name_es": "Ocultar la longitud de la línea del avatar",
+      "ref": "Hide Length",
+      "kind": "action",
+      "summary": "Hides the length readout of the selected line drawn on the avatar.",
+      "summary_es": "Oculta la indicación de longitud de la línea seleccionada dibujada sobre el avatar.",
+      "where": "Edit 3D Pen (Avatar) ▶ right-click a line ▶ Hide Length",
+      "sources": [
+        115008890367
+      ]
+    },
+    {
+      "key": "design3d.pen-avatar-symmetry",
+      "area": "design3d",
+      "name": "Symmetric drawing on the avatar",
+      "name_es": "Dibujo simétrico sobre el avatar",
+      "ref": "Drawing Mode ▶ Symmetry",
+      "kind": "property",
+      "summary": "Mirrors every point and line drawn on the avatar to the opposite side of its centre line.",
+      "summary_es": "Refleja todos los puntos y líneas dibujados sobre el avatar al lado opuesto de su línea central.",
+      "where": "3D Pen (Avatar) window ▶ Drawing Mode ▶ Symmetry",
+      "params": [
+        {
+          "name": "Symmetry",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The avatar's centre line is shown as a black dashed line while the option is on.",
+        "Each new point previews its mirrored point and line on the other side.",
+        "Completing the line, by clicking the start point or pressing Enter, creates both lines; the mirrored one is light blue."
+      ],
+      "sources": [
+        115008920368
+      ]
+    },
+    {
+      "key": "design3d.pen-garment",
+      "area": "design3d",
+      "name": "Draw on the 3D garment",
+      "name_es": "Dibujar sobre la prenda 3D",
+      "ref": "3D Pen (Garment)",
+      "kind": "tool",
+      "summary": "Draws lines and closed shapes on the surface of the dressed garment; they become baselines of the patterns in both 3D and 2D.",
+      "summary_es": "Dibuja líneas y formas cerradas sobre la superficie de la prenda vestida; pasan a ser líneas base de los patrones tanto en 3D como en 2D.",
+      "where": "3D Toolbar ▶ 3D Pen (Garment); Main Menu ▶ 3D ▶ 3D Pen (Garment)",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held while drawing to make the line curved."
+        }
+      ],
+      "behaviour": [
+        "A black dot follows the pointer over the garment and the line in progress is black.",
+        "A double-click on the last point ends an open line.",
+        "A shape is closed by ending on its start point.",
+        "Finished lines and shapes are highlighted in yellow.",
+        "The length of the line is displayed while it is drawn (from version 5.0.0)."
+      ],
+      "since": "3.0.0",
+      "sources": [
+        115000526208
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-add-curve-point",
+      "area": "design3d",
+      "name": "Add curve point to garment pen line",
+      "name_es": "Añadir punto de curva a la línea de la prenda",
+      "ref": "Add Curve Point",
+      "kind": "action",
+      "summary": "Inserts a curve point on the selected line drawn on the garment.",
+      "summary_es": "Inserta un punto de curva en la línea seleccionada dibujada sobre la prenda.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Add Curve Point",
+      "sources": [
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-add-point",
+      "area": "design3d",
+      "name": "Add point to garment pen line",
+      "name_es": "Añadir punto a la línea de la prenda",
+      "ref": "Add Point",
+      "kind": "action",
+      "summary": "Inserts a segment point on the selected line drawn on the garment.",
+      "summary_es": "Inserta un punto de segmento en la línea seleccionada dibujada sobre la prenda.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Add Point",
+      "sources": [
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-convert-internal",
+      "area": "design3d",
+      "name": "Convert 3D line to internal shape",
+      "name_es": "Convertir la línea 3D en forma interna",
+      "ref": "Convert to Internal Shape",
+      "kind": "action",
+      "summary": "Turns the selected baselines or internal lines of the 3D garment into internal shapes of the pattern.",
+      "summary_es": "Convierte las líneas base o líneas internas seleccionadas de la prenda 3D en formas internas del patrón.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Convert to Internal Shape",
+      "behaviour": [
+        "The right-click menu article says the result is made on the pattern and on its symmetric pattern.",
+        "The manual words this command in the plural (3D Lines) and does not explain how it differs from Trace as Internal Shape."
+      ],
+      "sources": [
+        115002727248,
+        115012380068,
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-cut",
+      "area": "design3d",
+      "name": "Cut pattern along a 3D line",
+      "name_es": "Cortar el patrón por una línea 3D",
+      "ref": "Cut",
+      "kind": "action",
+      "summary": "Splits the pattern into separate pieces along the selected baseline or internal line.",
+      "summary_es": "Divide el patrón en piezas separadas a lo largo de la línea base o línea interna seleccionada.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Cut",
+      "behaviour": [
+        "The line is selected first with Edit 3D Pen (Garment) and turns yellow."
+      ],
+      "sources": [
+        115000526328,
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-cut-sew",
+      "area": "design3d",
+      "name": "Cut and sew along a 3D line",
+      "name_es": "Cortar y coser por una línea 3D",
+      "ref": "Cut & Sew",
+      "kind": "action",
+      "summary": "Splits the pattern along the selected line and immediately sews the two new edges together.",
+      "summary_es": "Divide el patrón a lo largo de la línea seleccionada y cose a continuación los dos bordes nuevos.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Cut & Sew",
+      "sources": [
+        115000526328,
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-delete",
+      "area": "design3d",
+      "name": "Delete garment pen line",
+      "name_es": "Eliminar línea dibujada en la prenda",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Deletes the selected point or line drawn on the garment.",
+      "summary_es": "Elimina el punto o la línea seleccionada dibujada sobre la prenda.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Delete",
+      "shortcut": "Delete",
+      "sources": [
+        360000012627,
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-duplicate-symmetric",
+      "area": "design3d",
+      "name": "Copy line to the symmetric pattern",
+      "name_es": "Copiar la línea al patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern",
+      "kind": "action",
+      "summary": "Copies the selected garment pen line onto the symmetric twin of its pattern.",
+      "summary_es": "Copia la línea de pluma seleccionada de la prenda en el gemelo simétrico de su patrón.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Duplicate to Symmetric Pattern",
+      "since": "5.0.0",
+      "sources": [
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-edit",
+      "area": "design3d",
+      "name": "Edit lines on the 3D garment",
+      "name_es": "Editar líneas sobre la prenda 3D",
+      "ref": "Edit 3D Pen (Garment)",
+      "kind": "tool",
+      "summary": "Selects lines drawn on the garment and moves their end points; its right-click menu holds the cut, trace and convert commands.",
+      "summary_es": "Selecciona las líneas dibujadas sobre la prenda y mueve sus puntos finales; su menú de clic derecho contiene los comandos de cortar, calcar y convertir.",
+      "where": "3D Toolbar ▶ Edit 3D Pen (Garment)",
+      "behaviour": [
+        "A clicked segment turns yellow and shows its length (from version 5.0.0).",
+        "Dragging an end point of the segment moves that point.",
+        "Baselines and internal lines on the 3D garment can both be picked.",
+        "Right-click menu: Delete, Add Point, Add Curve Point, Cut, Cut & Sew, Duplicate to Symmetric Pattern, Symmetric (Cut, Cut & Sew), Trace as Internal Shape, Convert to Internal Shape."
+      ],
+      "sources": [
+        115000526328,
+        115002727248,
+        360000012627,
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-symmetric-cut",
+      "area": "design3d",
+      "name": "Cut both symmetric patterns",
+      "name_es": "Cortar ambos patrones simétricos",
+      "ref": "Symmetric ▶ Cut",
+      "kind": "action",
+      "summary": "Cuts the pattern and its symmetric twin along the selected line.",
+      "summary_es": "Corta el patrón y su gemelo simétrico a lo largo de la línea seleccionada.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Symmetric ▶ Cut",
+      "sources": [
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-symmetric-cut-sew",
+      "area": "design3d",
+      "name": "Cut and sew both symmetric patterns",
+      "name_es": "Cortar y coser ambos patrones simétricos",
+      "ref": "Symmetric ▶ Cut & Sew",
+      "kind": "action",
+      "summary": "Cuts and sews the pattern and its symmetric twin along the selected line.",
+      "summary_es": "Corta y cose el patrón y su gemelo simétrico a lo largo de la línea seleccionada.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Symmetric ▶ Cut & Sew",
+      "sources": [
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pen-garment-trace-internal",
+      "area": "design3d",
+      "name": "Trace 3D line as internal shape",
+      "name_es": "Calcar la línea 3D como forma interna",
+      "ref": "Trace as Internal Shape",
+      "kind": "action",
+      "summary": "Produces internal lines or shapes on the pattern from the selected baselines or internal lines of the 3D garment.",
+      "summary_es": "Genera líneas o formas internas en el patrón a partir de las líneas base o líneas internas seleccionadas de la prenda 3D.",
+      "where": "Edit 3D Pen (Garment) ▶ right-click ▶ Trace as Internal Shape",
+      "behaviour": [
+        "The right-click menu article says the result is made on the pattern and on its symmetric pattern.",
+        "The manual does not spell out how Trace differs from Convert.",
+        "The manual lists it next to Convert to Internal Shape without explaining how the two differ."
+      ],
+      "sources": [
+        115002727248,
+        115012380068,
+        360011094354
+      ]
+    },
+    {
+      "key": "design3d.pencil-avatar",
+      "area": "design3d",
+      "name": "Freehand sketch on the avatar",
+      "name_es": "Boceto a mano alzada sobre el avatar",
+      "ref": "3D Pencil (Avatar)",
+      "kind": "tool",
+      "summary": "Sketches garment lines freehand on the avatar by dragging; the strokes are later converted into 3D pen lines and patterns.",
+      "summary_es": "Dibuja a mano alzada líneas de prenda sobre el avatar arrastrando; después los trazos se convierten en líneas de pluma 3D y patrones.",
+      "where": "3D Toolbar ▶ press and hold 3D Pen (Avatar) ▶ 3D Pencil (Avatar)",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Pencil | Eraser"
+        }
+      ],
+      "behaviour": [
+        "Needs an avatar in the 3D window.",
+        "Choosing the tool opens the Sketch window and turns the camera to the front view.",
+        "The view is locked to the front or the back so the sketch converts correctly; only zooming is allowed.",
+        "Ctrl+A selects all sketched lines and Delete then removes them.",
+        "The 3D view navigator is hidden while the tool is active."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55461410696345
+      ]
+    },
+    {
+      "key": "design3d.pencil-avatar-conversion-guide",
+      "area": "design3d",
+      "name": "Conversion guide",
+      "name_es": "Guía de conversión",
+      "ref": "Sketch window ▶ Pencil ▶ Conversion Guide",
+      "kind": "property",
+      "summary": "Previews how the sketch will be turned into pen lines, including where segment points will fall.",
+      "summary_es": "Muestra una vista previa de cómo se convertirá el boceto en líneas de pluma, incluido dónde caerán los puntos de segmento.",
+      "where": "Sketch window ▶ Type ▶ Pencil ▶ Conversion Guide",
+      "params": [
+        {
+          "name": "Conversion Guide",
+          "type": "enum",
+          "range": "Detailed | Rough",
+          "default": "Detailed",
+          "note": "Detailed keeps small lines such as narrow collars and cuffs; Rough tidies loose sketches more aggressively."
+        }
+      ],
+      "behaviour": [
+        "Stretches of the guide without a point become curves.",
+        "A corner needs a point at that spot; otherwise it may come out rounded.",
+        "The manual advises checking the guide and correcting the strokes before converting."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55461410696345
+      ]
+    },
+    {
+      "key": "design3d.pencil-avatar-convert",
+      "area": "design3d",
+      "name": "Convert sketch to 3D pen lines",
+      "name_es": "Convertir el boceto en líneas de lápiz 3D",
+      "ref": "Convert to 3D Pen",
+      "kind": "action",
+      "summary": "Turns the freehand sketch into 3D pen lines on the avatar.",
+      "summary_es": "Convierte el boceto a mano alzada en líneas de pluma 3D sobre el avatar.",
+      "where": "Sketch window ▶ Convert to 3D Pen",
+      "behaviour": [
+        "The active tool changes to Edit 3D Pen (Avatar) so the result can be corrected straight away.",
+        "When a sketch covers front and back at once, flattening both sides sews the front and back patterns together automatically."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55461410696345
+      ]
+    },
+    {
+      "key": "design3d.pencil-avatar-eraser",
+      "area": "design3d",
+      "name": "Sketch eraser",
+      "name_es": "Goma del boceto",
+      "ref": "Sketch window ▶ Type ▶ Eraser",
+      "kind": "tool",
+      "summary": "Removes the sketched lines inside the area dragged over.",
+      "summary_es": "Borra las líneas del boceto que quedan dentro de la zona sobre la que se arrastra.",
+      "where": "Sketch window ▶ Type ▶ Eraser",
+      "params": [
+        {
+          "name": "Size",
+          "type": "number",
+          "note": "Eraser size: how much is removed in one pass."
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55461410696345
+      ]
+    },
+    {
+      "key": "design3d.pencil-avatar-symmetry",
+      "area": "design3d",
+      "name": "Symmetric sketching",
+      "name_es": "Boceto simétrico",
+      "ref": "Sketch window ▶ Pencil ▶ Symmetry",
+      "kind": "property",
+      "summary": "Mirrors each sketched stroke across the avatar's centre axis.",
+      "summary_es": "Refleja cada trazo del boceto respecto al eje central del avatar.",
+      "where": "Sketch window ▶ Type ▶ Pencil ▶ Symmetry",
+      "params": [
+        {
+          "name": "Symmetry",
+          "type": "bool"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55461410696345
+      ]
+    },
+    {
+      "key": "design3d.pencil-avatar-viewpoint",
+      "area": "design3d",
+      "name": "Sketch viewpoint",
+      "name_es": "Punto de vista del boceto",
+      "ref": "Sketch window ▶ Viewpoint",
+      "kind": "property",
+      "summary": "Switches the locked sketching view between the front and the back of the avatar.",
+      "summary_es": "Cambia la vista de dibujo bloqueada entre la parte delantera y la trasera del avatar.",
+      "where": "Sketch window ▶ Viewpoint",
+      "params": [
+        {
+          "name": "Viewpoint",
+          "type": "enum",
+          "range": "Front | Back"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55461410696345
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip",
+      "area": "design3d",
+      "name": "Seam rip tool",
+      "name_es": "Herramienta de rasgado de costura",
+      "ref": "Seamline Rip",
+      "kind": "tool",
+      "summary": "Marks part of a sewing line as an area that can tear open during simulation, by clicking a start and an end point on that line.",
+      "summary_es": "Marca parte de una línea de costura como zona que puede desgarrarse durante la simulación, haciendo clic en un punto inicial y otro final de esa línea.",
+      "where": "3D Toolbar ▶ Seamline Rip",
+      "behaviour": [
+        "Works on the 3D garment and on the 2D pattern.",
+        "Hovering a sewing line shows a preview point where a rip can start.",
+        "The first click sets the start point, which is also shown at the matching place on the paired sewing line.",
+        "Moving along the same sewing line previews the span; the second click creates a green rip object between the two points.",
+        "The new rip stays selected and its properties appear in the Property Editor.",
+        "A rip can be created only on a sewing line and only inside one sewing line; it cannot continue onto a connected sewing line.",
+        "Two rips cannot occupy the same vertex of the same sewing line.",
+        "The effects aimed at are burst seams, damaged garments and worn fabric details."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-activate",
+      "area": "design3d",
+      "name": "Enable tearing",
+      "name_es": "Activar el rasgado",
+      "ref": "Rip Properties ▶ Activate",
+      "kind": "property",
+      "summary": "Lets the marked seam stretch tear in real time once the force on it passes a threshold.",
+      "summary_es": "Permite que el tramo de costura marcado se desgarre en tiempo real cuando la fuerza sobre él supera un umbral.",
+      "where": "Property Editor (Seamline Rip selected) ▶ Rip Properties",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Can be changed while the simulation is running."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-bridge-probability",
+      "area": "design3d",
+      "name": "Bridge probability",
+      "name_es": "Probabilidad de puente",
+      "ref": "Bridge Probability",
+      "kind": "property",
+      "summary": "Inside a distress region, the chance that a strand stays as a bridging Loose Warp instead of being generated as Fuzz.",
+      "summary_es": "Dentro de una zona de deterioro, la probabilidad de que un hilo permanezca como Loose Warp de puente en lugar de generarse como Fuzz.",
+      "where": "Property Editor (Seamline Rip selected) ▶ Common ▶ Generation",
+      "params": [
+        {
+          "name": "Bridge Probability",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Not shown for a Fray span."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-delete",
+      "area": "design3d",
+      "name": "Delete seam rip",
+      "name_es": "Eliminar rasgado de costura",
+      "ref": "Delete Rip",
+      "kind": "action",
+      "summary": "Removes the rip object itself from the sewing line.",
+      "summary_es": "Quita de la línea de costura el propio objeto de desgarro.",
+      "where": "Edit Rip tool",
+      "behaviour": [
+        "Simulating after a rip is deleted closes the stretch that had been torn.",
+        "Deleting a rip during simulation stops the simulation.",
+        "Different from restoring: restoring re-closes the seam but keeps the rip object."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-distress-threshold",
+      "area": "design3d",
+      "name": "Distress region threshold",
+      "name_es": "Umbral de zona desgastada",
+      "ref": "Fray Distance Threshold (mm)",
+      "kind": "property",
+      "summary": "Gap between the two sides of a rip below which the stretch counts as a distress region rather than as fully torn.",
+      "summary_es": "Hueco entre ambos lados de un desgarro por debajo del cual el tramo se considera zona de deterioro y no un desgarro total.",
+      "where": "Property Editor (Seamline Rip selected) ▶ Common ▶ Generation",
+      "params": [
+        {
+          "name": "Fray Distance Threshold (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Not shown for a Fray span."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-edit",
+      "area": "design3d",
+      "name": "Edit seam rip tool",
+      "name_es": "Herramienta de edición de rasgado",
+      "ref": "Edit Rip",
+      "kind": "tool",
+      "summary": "Selects a seam rip and changes its length or slides it along its sewing line.",
+      "summary_es": "Selecciona un descosido de costura y cambia su longitud o lo desliza a lo largo de su línea de costura.",
+      "where": "",
+      "behaviour": [
+        "The manual names the tool without giving its toolbar position.",
+        "Selecting a rip highlights its start point, end point and line, and shows the paired rip too.",
+        "Dragging the start or end point changes the length; dragging the line moves the rip along the same sewing line.",
+        "The change is committed on mouse release.",
+        "Later simulation uses the updated area.",
+        "Changing the length or position of a rip while the simulation runs stops the simulation.",
+        "This tool does not pick Fray spans."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-loose-warp",
+      "area": "design3d",
+      "name": "Loose warp bridges",
+      "name_es": "Puentes de urdimbre suelta",
+      "ref": "Loose ▶ Warp",
+      "kind": "property",
+      "summary": "Threads that stay stretched across a seam that has opened only partly. They exist for seam rips, not for Fray spans.",
+      "summary_es": "Hilos que quedan tensos a través de una costura que solo se ha abierto en parte. Existen para los descosidos de costura, no para Fray spans.",
+      "where": "Property Editor (Seamline Rip selected) ▶ Loose ▶ Warp",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool",
+          "note": "Needs the Common Activate to be on."
+        },
+        {
+          "name": "Density (mm)",
+          "type": "number",
+          "note": "Number of loose warp threads generated per edge."
+        },
+        {
+          "name": "Thickness (mm)",
+          "type": "length"
+        },
+        {
+          "name": "Segments",
+          "type": "int",
+          "note": "Maximum number of segments of the strand."
+        },
+        {
+          "name": "Asymmetry",
+          "type": "number"
+        },
+        {
+          "name": "Arch",
+          "type": "number",
+          "note": "Arch amplitude of the thread."
+        },
+        {
+          "name": "Wavy Strength",
+          "type": "number"
+        },
+        {
+          "name": "Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Glossiness",
+          "type": "number"
+        },
+        {
+          "name": "Softness",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Whether a strand in a nearly closed stretch becomes a Loose Warp or Fuzz is decided by Bridge Probability."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-pair",
+      "area": "design3d",
+      "name": "Paired seam rip",
+      "name_es": "Rasgado emparejado",
+      "ref": "Paired Seamline Rip",
+      "kind": "concept",
+      "summary": "Each rip automatically has a twin on the sewing line that is sewn to the one it was drawn on.",
+      "summary_es": "Cada descosido tiene automáticamente un gemelo en la línea de costura que va cosido al que se dibujó.",
+      "where": "",
+      "behaviour": [
+        "The twin is created together with the rip and kept synchronised with it.",
+        "The properties that control tearing can still be set separately on each of the two."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-resistance",
+      "area": "design3d",
+      "name": "Rip resistance",
+      "name_es": "Resistencia al rasgado",
+      "ref": "Rip Resistance",
+      "kind": "property",
+      "summary": "How hard the seam is to tear: low values tear easily, high values withstand sustained force.",
+      "summary_es": "Lo difícil que resulta romper la costura: los valores bajos se rompen con facilidad y los altos resisten una fuerza sostenida.",
+      "where": "Property Editor (Seamline Rip selected) ▶ Rip Properties",
+      "params": [
+        {
+          "name": "Rip Resistance",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Internally it is turned into two quantities: Yield Strength, the force at which damage starts, and Damage Rate, the speed at which damage builds up over time."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-restore",
+      "area": "design3d",
+      "name": "Restore on deactivation",
+      "name_es": "Restaurar al desactivar",
+      "ref": "Restore on Deactivation",
+      "kind": "property",
+      "summary": "When ticked, simulating after tearing has been switched off sews the torn stretch back together while keeping the rip object.",
+      "summary_es": "Si se marca, al simular con el descosido desactivado se vuelve a coser el tramo rasgado y se conserva el objeto del descosido.",
+      "where": "Property Editor (Seamline Rip selected) ▶ Rip Properties",
+      "params": [
+        {
+          "name": "Restore on Deactivation",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Sequence: select the rip, tick the option, turn Activate off, run the simulation."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.seamline-rip-tearing",
+      "area": "design3d",
+      "name": "Tearing a seam during simulation",
+      "name_es": "Rasgado de una costura durante la simulación",
+      "ref": "Produce Rip Result",
+      "kind": "concept",
+      "summary": "A prepared rip opens only while the simulation runs and something pulls on the seam hard enough.",
+      "summary_es": "Un descosido preparado solo se abre mientras se ejecuta la simulación y algo tira de la costura con la fuerza suficiente.",
+      "where": "",
+      "behaviour": [
+        "Steps: prepare a garment with a rip, turn Activate on, start the simulation, then load the seam with an outside force such as pinching.",
+        "The seam opens when the tension meets the Rip Resistance condition.",
+        "Rip and Fray values may be edited while the simulation runs, and Fray values also with the simulation stopped.",
+        "If the result is wrong, change the length or position with Edit Rip and simulate again."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "design3d.select-move",
+      "area": "design3d",
+      "name": "Select and move in 3D",
+      "name_es": "Seleccionar y mover en 3D",
+      "ref": "Select/Move",
+      "kind": "tool",
+      "summary": "The basic 3D pointer: picks patterns of the garment in the 3D window and drags them.",
+      "summary_es": "El puntero 3D básico: selecciona patrones de la prenda en la ventana 3D y los arrastra.",
+      "where": "3D Toolbar ▶ Select/Move; Main Menu ▶ 3D ▶ Select/Move",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds patterns to the selection, or removes an already selected one."
+        }
+      ],
+      "behaviour": [
+        "Hovering shows which pattern will be picked; a click selects it.",
+        "Shift-clicking further patterns builds a multiple selection.",
+        "Clicking the empty 3D window clears the selection.",
+        "Shift-clicking a selected pattern removes just that pattern from the selection.",
+        "Clicking and dragging a pattern moves it.",
+        "The same tool also selects bindings and zipper sliders."
+      ],
+      "sources": [
+        360001055767,
+        360001066848,
+        360001199768
+      ]
+    },
+    {
+      "key": "design3d.styleline-add",
+      "area": "design3d",
+      "name": "Draw a new style line",
+      "name_es": "Dibujar una nueva línea de estilo",
+      "ref": "Add StyleLine",
+      "kind": "tool",
+      "summary": "Draws a line across a pattern on the 3D garment and cuts the pattern along it.",
+      "summary_es": "Dibuja una línea sobre un patrón de la prenda 3D y corta el patrón a lo largo de ella.",
+      "where": "3D Toolbar ▶ Add StyleLine Tool",
+      "behaviour": [
+        "Clicking the garment shows its pattern outlines and points translucently.",
+        "Hovering a segment shows a blue point; clicking there starts the line and adds a point to the segment.",
+        "Clicks inside the pattern give a curved line; a double-click on the segment where it should end finishes it.",
+        "Double-clicking the end point directly gives a straight line.",
+        "The pattern piece is split along the finished line."
+      ],
+      "sources": [
+        900006940243
+      ]
+    },
+    {
+      "key": "design3d.styleline-edit",
+      "area": "design3d",
+      "name": "Edit style line on the 3D garment",
+      "name_es": "Editar línea de estilo en la prenda 3D",
+      "ref": "Edit StyleLine",
+      "kind": "tool",
+      "summary": "Reshapes a dressed garment directly in 3D by dragging the points and segments of its pattern outlines; sewn counterparts follow.",
+      "summary_es": "Reforma una prenda vestida directamente en 3D arrastrando los puntos y segmentos de los contornos de su patrón; las partes cosidas correspondientes le siguen.",
+      "where": "3D Toolbar ▶ Edit StyleLine Tool",
+      "params": [
+        {
+          "name": "Right-click",
+          "type": "modifier",
+          "note": "During the edit, opens a field to type the exact dimension."
+        }
+      ],
+      "behaviour": [
+        "Clicking the garment shows its pattern outlines and points with a black outline.",
+        "Dragging a point moves it together with the line and point sewn to it.",
+        "Dragging a segment changes the curvature of that line.",
+        "Typing a dimension by right-click is documented for version 7.1 onward."
+      ],
+      "sources": [
+        900006940243
+      ]
+    },
+    {
+      "key": "design3d.styleline-scale",
+      "area": "design3d",
+      "name": "Scale or move style line",
+      "name_es": "Escalar o mover línea de estilo",
+      "ref": "Scale StyleLine",
+      "kind": "tool",
+      "summary": "Drags a segment of a dressed garment so the garment is scaled or shifted in that direction along with the lines sewn to it.",
+      "summary_es": "Arrastra un segmento de una prenda vestida para escalar o desplazar la prenda en esa dirección junto con las líneas cosidas a ella.",
+      "where": "3D Toolbar ▶ Scale StyleLine Tool",
+      "params": [
+        {
+          "name": "Right-click",
+          "type": "modifier",
+          "note": "During the drag, opens a field to type the exact dimension."
+        }
+      ],
+      "behaviour": [
+        "Clicking the garment shows its pattern outlines and points translucently.",
+        "Scaling or moving only one side of a sewn pair was removed in version 6.2, with a reworked version announced.",
+        "Typing a dimension by right-click is documented for version 7.1 onward."
+      ],
+      "sources": [
+        900006940243
+      ]
+    }
+  ]
+}

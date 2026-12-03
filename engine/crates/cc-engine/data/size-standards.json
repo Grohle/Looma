@@ -1,0 +1,1685 @@
+{
+  "retrieved": "2026-12-03",
+  "standards": [
+    {
+      "key": "en-13402-women",
+      "name": {
+        "en": "Europe (EN 13402), women",
+        "es": "Europa (EN 13402), mujer"
+      },
+      "region": "Europe",
+      "body": "female",
+      "basis": "The size is the bust girth in centimetres (EN 13402-3 standard values for the drop of -16 cm between waist and bust); the standard prints one design value per size together with its range, and the design value is recorded, so no range had to be reduced.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Wikipedia: Joint European standard for size labelling of clothes (EN 13402), tables citing BS EN 13402-3:2004",
+          "url": "https://en.wikipedia.org/wiki/Joint_European_standard_for_size_labelling_of_clothes"
+        }
+      ],
+      "notes": "Values as reproduced from BS EN 13402-3:2004; later editions (2013/2017) were not compared. Each value stands for a range of half a step either side (bust 88 covers 86-90). The standard gives no height per bust size: height is a separate dimension in steps of 8 cm (..., 160, 168, 176, ...). German Wikipedia reproduces the same three rows and additionally lists 68 and 72 from a dismissed 2005 draft of part 4; those two are not included.",
+      "sizes": [
+        {
+          "label": "76",
+          "bust": 760,
+          "waist": 600,
+          "hip": 840
+        },
+        {
+          "label": "80",
+          "bust": 800,
+          "waist": 640,
+          "hip": 880
+        },
+        {
+          "label": "84",
+          "bust": 840,
+          "waist": 680,
+          "hip": 920
+        },
+        {
+          "label": "88",
+          "bust": 880,
+          "waist": 720,
+          "hip": 960
+        },
+        {
+          "label": "92",
+          "bust": 920,
+          "waist": 760,
+          "hip": 1000
+        },
+        {
+          "label": "96",
+          "bust": 960,
+          "waist": 800,
+          "hip": 1040
+        },
+        {
+          "label": "100",
+          "bust": 1000,
+          "waist": 840,
+          "hip": 1080
+        },
+        {
+          "label": "104",
+          "bust": 1040,
+          "waist": 880,
+          "hip": 1120
+        },
+        {
+          "label": "110",
+          "bust": 1100,
+          "waist": 940,
+          "hip": 1170
+        },
+        {
+          "label": "116",
+          "bust": 1160,
+          "waist": 1000,
+          "hip": 1220
+        },
+        {
+          "label": "122",
+          "bust": 1220,
+          "waist": 1060,
+          "hip": 1270
+        },
+        {
+          "label": "128",
+          "bust": 1280,
+          "waist": 1120,
+          "hip": 1320
+        },
+        {
+          "label": "134",
+          "bust": 1340,
+          "waist": 1180,
+          "hip": 1370
+        },
+        {
+          "label": "140",
+          "bust": 1400,
+          "waist": 1240,
+          "hip": 1420
+        },
+        {
+          "label": "146",
+          "bust": 1460,
+          "waist": 1300,
+          "hip": 1470
+        },
+        {
+          "label": "152",
+          "bust": 1520,
+          "waist": 1360,
+          "hip": 1520
+        }
+      ],
+      "basis_es": "La talla es el contorno de pecho en centímetros (valores normalizados de la EN 13402-3 para una diferencia de -16 cm entre cintura y pecho); la norma indica un valor de diseño por talla junto con su intervalo, y se registra el valor de diseño, por lo que no hubo que reducir ningún intervalo."
+    },
+    {
+      "key": "en-13402-men",
+      "name": {
+        "en": "Europe (EN 13402), men",
+        "es": "Europa (EN 13402), hombre"
+      },
+      "region": "Europe",
+      "body": "male",
+      "basis": "The size is the chest girth in centimetres (EN 13402-3 standard values for the drop of -12 cm between waist and chest); the standard prints one design value per size together with its range, and the design value is recorded.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "Wikipedia: Joint European standard for size labelling of clothes (EN 13402), tables citing BS EN 13402-3:2004",
+          "url": "https://en.wikipedia.org/wiki/Joint_European_standard_for_size_labelling_of_clothes"
+        }
+      ],
+      "notes": "Values as reproduced from BS EN 13402-3:2004; later editions were not compared. `bust` holds the chest girth. `neck` is the neck girth the standard associates with each chest girth; the source gives none for chest 84. The standard gives no hip girth for men and no height per chest size (height is a separate dimension in 8 cm steps, with an arm length associated to height, not to chest).",
+      "sizes": [
+        {
+          "label": "84",
+          "bust": 840,
+          "waist": 720
+        },
+        {
+          "label": "88",
+          "bust": 880,
+          "waist": 760,
+          "neck": 370
+        },
+        {
+          "label": "92",
+          "bust": 920,
+          "waist": 800,
+          "neck": 380
+        },
+        {
+          "label": "96",
+          "bust": 960,
+          "waist": 840,
+          "neck": 390
+        },
+        {
+          "label": "100",
+          "bust": 1000,
+          "waist": 880,
+          "neck": 400
+        },
+        {
+          "label": "104",
+          "bust": 1040,
+          "waist": 920,
+          "neck": 410
+        },
+        {
+          "label": "108",
+          "bust": 1080,
+          "waist": 960,
+          "neck": 420
+        },
+        {
+          "label": "112",
+          "bust": 1120,
+          "waist": 1000,
+          "neck": 430
+        },
+        {
+          "label": "116",
+          "bust": 1160,
+          "waist": 1040,
+          "neck": 440
+        },
+        {
+          "label": "120",
+          "bust": 1200,
+          "waist": 1080,
+          "neck": 450
+        },
+        {
+          "label": "126",
+          "bust": 1260,
+          "waist": 1140,
+          "neck": 465
+        },
+        {
+          "label": "132",
+          "bust": 1320,
+          "waist": 1200,
+          "neck": 480
+        },
+        {
+          "label": "138",
+          "bust": 1380,
+          "waist": 1260,
+          "neck": 495
+        },
+        {
+          "label": "144",
+          "bust": 1440,
+          "waist": 1320,
+          "neck": 510
+        }
+      ],
+      "basis_es": "La talla es el contorno de pecho en centímetros (valores normalizados de la EN 13402-3 para una diferencia de -12 cm entre cintura y pecho); la norma indica un valor de diseño por talla junto con su intervalo, y se registra el valor de diseño."
+    },
+    {
+      "key": "astm-d5585-11-curvy-women",
+      "name": {
+        "en": "United States (ASTM D5585-11, misses, curvy), women",
+        "es": "Estados Unidos (ASTM D5585-11, misses, silueta curvas), mujer"
+      },
+      "region": "United States",
+      "body": "female",
+      "basis": "The size is the US misses size number (00 to 20), an arbitrary code with one body measurement per size in inches; inches were converted to millimetres (x 25.4, rounded) and no ranges were involved.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Wikipedia: U.S. standard clothing size (tables for PS 42-70, ASTM D5585-95(R2001) and ASTM D5585-11e1)",
+          "url": "https://en.wikipedia.org/wiki/U.S._standard_clothing_size"
+        }
+      ],
+      "notes": "ASTM D5585-11e1 was withdrawn in 2020 and replaced by D5585-21, whose tables are sold by ASTM and were not seen; the numbers come from Wikipedia's reproduction of the 2011 table and could not be checked against the ASTM text (the free preview of the standard is no longer online), hence medium confidence. The 2011 edition gives two waist and hip series, 'curvy' and 'straight', for the same bust; this entry is the curvy series. Height is the single stature (5 ft 5 1/2 in) the source states for all sizes.",
+      "sizes": [
+        {
+          "label": "00",
+          "height": 1664,
+          "bust": 791,
+          "waist": 606,
+          "hip": 864
+        },
+        {
+          "label": "0",
+          "height": 1664,
+          "bust": 806,
+          "waist": 625,
+          "hip": 879
+        },
+        {
+          "label": "2",
+          "height": 1664,
+          "bust": 838,
+          "waist": 645,
+          "hip": 911
+        },
+        {
+          "label": "4",
+          "height": 1664,
+          "bust": 867,
+          "waist": 664,
+          "hip": 943
+        },
+        {
+          "label": "6",
+          "height": 1664,
+          "bust": 895,
+          "waist": 686,
+          "hip": 972
+        },
+        {
+          "label": "8",
+          "height": 1664,
+          "bust": 921,
+          "waist": 711,
+          "hip": 997
+        },
+        {
+          "label": "10",
+          "height": 1664,
+          "bust": 946,
+          "waist": 737,
+          "hip": 1022
+        },
+        {
+          "label": "12",
+          "height": 1664,
+          "bust": 984,
+          "waist": 781,
+          "hip": 1060
+        },
+        {
+          "label": "14",
+          "height": 1664,
+          "bust": 1026,
+          "waist": 826,
+          "hip": 1099
+        },
+        {
+          "label": "16",
+          "height": 1664,
+          "bust": 1070,
+          "waist": 876,
+          "hip": 1143
+        },
+        {
+          "label": "18",
+          "height": 1664,
+          "bust": 1118,
+          "waist": 933,
+          "hip": 1187
+        },
+        {
+          "label": "20",
+          "height": 1664,
+          "bust": 1168,
+          "waist": 991,
+          "hip": 1238
+        }
+      ],
+      "basis_es": "La talla es el número de talla misses de EE. UU. (00 a 20), un código arbitrario con una medida corporal por talla en pulgadas; las pulgadas se convirtieron a milímetros (x 25.4, redondeado) y no intervinieron intervalos."
+    },
+    {
+      "key": "astm-d5585-11-straight-women",
+      "name": {
+        "en": "United States (ASTM D5585-11, misses, straight), women",
+        "es": "Estados Unidos (ASTM D5585-11, misses, silueta recta), mujer"
+      },
+      "region": "United States",
+      "body": "female",
+      "basis": "The size is the US misses size number (00 to 20), an arbitrary code with one body measurement per size in inches; inches were converted to millimetres (x 25.4, rounded) and no ranges were involved.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Wikipedia: U.S. standard clothing size (tables for PS 42-70, ASTM D5585-95(R2001) and ASTM D5585-11e1)",
+          "url": "https://en.wikipedia.org/wiki/U.S._standard_clothing_size"
+        }
+      ],
+      "notes": "ASTM D5585-11e1 was withdrawn in 2020 and replaced by D5585-21, whose tables are sold by ASTM and were not seen; the numbers come from Wikipedia's reproduction of the 2011 table and could not be checked against the ASTM text (the free preview of the standard is no longer online), hence medium confidence. The 2011 edition gives two waist and hip series, 'curvy' and 'straight', for the same bust; this entry is the straight series. Height is the single stature (5 ft 5 1/2 in) the source states for all sizes.",
+      "sizes": [
+        {
+          "label": "00",
+          "height": 1664,
+          "bust": 791,
+          "waist": 645,
+          "hip": 845
+        },
+        {
+          "label": "0",
+          "height": 1664,
+          "bust": 806,
+          "waist": 664,
+          "hip": 860
+        },
+        {
+          "label": "2",
+          "height": 1664,
+          "bust": 838,
+          "waist": 683,
+          "hip": 892
+        },
+        {
+          "label": "4",
+          "height": 1664,
+          "bust": 867,
+          "waist": 702,
+          "hip": 924
+        },
+        {
+          "label": "6",
+          "height": 1664,
+          "bust": 895,
+          "waist": 724,
+          "hip": 952
+        },
+        {
+          "label": "8",
+          "height": 1664,
+          "bust": 921,
+          "waist": 749,
+          "hip": 978
+        },
+        {
+          "label": "10",
+          "height": 1664,
+          "bust": 946,
+          "waist": 775,
+          "hip": 1003
+        },
+        {
+          "label": "12",
+          "height": 1664,
+          "bust": 984,
+          "waist": 819,
+          "hip": 1041
+        },
+        {
+          "label": "14",
+          "height": 1664,
+          "bust": 1026,
+          "waist": 864,
+          "hip": 1080
+        },
+        {
+          "label": "16",
+          "height": 1664,
+          "bust": 1070,
+          "waist": 914,
+          "hip": 1124
+        },
+        {
+          "label": "18",
+          "height": 1664,
+          "bust": 1118,
+          "waist": 972,
+          "hip": 1168
+        },
+        {
+          "label": "20",
+          "height": 1664,
+          "bust": 1168,
+          "waist": 1029,
+          "hip": 1219
+        }
+      ],
+      "basis_es": "La talla es el número de talla misses de EE. UU. (00 a 20), un código arbitrario con una medida corporal por talla en pulgadas; las pulgadas se convirtieron a milímetros (x 25.4, redondeado) y no intervinieron intervalos."
+    },
+    {
+      "key": "astm-d5585-95-women",
+      "name": {
+        "en": "United States (ASTM D5585-95, misses 2-20), women",
+        "es": "Estados Unidos (ASTM D5585-95, misses 2-20), mujer"
+      },
+      "region": "United States",
+      "body": "female",
+      "basis": "The size is the US misses size number (2 to 20), an arbitrary code with one body measurement per size in inches; inches were converted to millimetres (x 25.4, rounded) and no ranges were involved.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Wikipedia: U.S. standard clothing size (tables for PS 42-70, ASTM D5585-95(R2001) and ASTM D5585-11e1)",
+          "url": "https://en.wikipedia.org/wiki/U.S._standard_clothing_size"
+        }
+      ],
+      "notes": "Superseded edition (1995, reapproved 2001, withdrawn 2010); kept because it is the classic US misses table. Read from Wikipedia's reproduction; a search-engine summary of the publisher's former free preview gave the same end values (bust 32 to 44 1/2 in, waist 24 to 36 1/2 in). The source gives only a height range for the whole table (5 ft 3 1/2 in to 5 ft 8 in), so no height is recorded.",
+      "sizes": [
+        {
+          "label": "2",
+          "bust": 813,
+          "waist": 610,
+          "hip": 876
+        },
+        {
+          "label": "4",
+          "bust": 838,
+          "waist": 635,
+          "hip": 902
+        },
+        {
+          "label": "6",
+          "bust": 864,
+          "waist": 660,
+          "hip": 927
+        },
+        {
+          "label": "8",
+          "bust": 889,
+          "waist": 686,
+          "hip": 952
+        },
+        {
+          "label": "10",
+          "bust": 914,
+          "waist": 711,
+          "hip": 978
+        },
+        {
+          "label": "12",
+          "bust": 952,
+          "waist": 749,
+          "hip": 1016
+        },
+        {
+          "label": "14",
+          "bust": 991,
+          "waist": 787,
+          "hip": 1054
+        },
+        {
+          "label": "16",
+          "bust": 1029,
+          "waist": 826,
+          "hip": 1092
+        },
+        {
+          "label": "18",
+          "bust": 1080,
+          "waist": 876,
+          "hip": 1143
+        },
+        {
+          "label": "20",
+          "bust": 1130,
+          "waist": 927,
+          "hip": 1194
+        }
+      ],
+      "basis_es": "La talla es el número de talla misses de EE. UU. (2 a 20), un código arbitrario con una medida corporal por talla en pulgadas; las pulgadas se convirtieron a milímetros (x 25.4, redondeado) y no intervinieron intervalos."
+    },
+    {
+      "key": "us-ps-42-70-misses-women",
+      "name": {
+        "en": "United States (NBS PS 42-70, misses), women",
+        "es": "Estados Unidos (NBS PS 42-70, misses), mujer"
+      },
+      "region": "United States",
+      "body": "female",
+      "basis": "The size is the US misses size number (6 to 22) of the 1970 government standard, with one body measurement per size in inches; inches were converted to millimetres (x 25.4, rounded) and no ranges were involved.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "NBS Voluntary Product Standard PS 42-70, Body Measurements for the Sizing of Women's Patterns and Apparel, Table 4 Misses' (scan formerly at gsi.nist.gov, Internet Archive copy)",
+          "url": "http://web.archive.org/web/20170124113637/http://gsi.nist.gov/global/docs/stds/womens-ps42-70.pdf"
+        },
+        {
+          "title": "Wikipedia: U.S. standard clothing size (tables for PS 42-70, ASTM D5585-95(R2001) and ASTM D5585-11e1)",
+          "url": "https://en.wikipedia.org/wiki/U.S._standard_clothing_size"
+        }
+      ],
+      "notes": "Historical: published 1971, withdrawn 1983; the bodies are much smaller than today's size numbers suggest. Read from a scan of the standard; bust, waist and hip agree with Wikipedia's reproduction. `inseam` is the table's crotch height and `arm_length` its 'arm length, shoulder to wrist'. The table also has a mid-neck girth, left out because the eighth-inch fractions of that row are not legible with certainty in the scan. The same document has tables for junior, petite, tall, women's and half sizes, not transcribed.",
+      "sizes": [
+        {
+          "label": "6",
+          "height": 1588,
+          "bust": 800,
+          "waist": 572,
+          "hip": 851,
+          "inseam": 721,
+          "arm_length": 576
+        },
+        {
+          "label": "8",
+          "height": 1600,
+          "bust": 826,
+          "waist": 597,
+          "hip": 876,
+          "inseam": 724,
+          "arm_length": 581
+        },
+        {
+          "label": "10",
+          "height": 1613,
+          "bust": 851,
+          "waist": 622,
+          "hip": 902,
+          "inseam": 727,
+          "arm_length": 586
+        },
+        {
+          "label": "12",
+          "height": 1626,
+          "bust": 889,
+          "waist": 660,
+          "hip": 940,
+          "inseam": 730,
+          "arm_length": 591
+        },
+        {
+          "label": "14",
+          "height": 1638,
+          "bust": 927,
+          "waist": 698,
+          "hip": 978,
+          "inseam": 733,
+          "arm_length": 595
+        },
+        {
+          "label": "16",
+          "height": 1651,
+          "bust": 965,
+          "waist": 737,
+          "hip": 1016,
+          "inseam": 737,
+          "arm_length": 600
+        },
+        {
+          "label": "18",
+          "height": 1664,
+          "bust": 1016,
+          "waist": 787,
+          "hip": 1067,
+          "inseam": 740,
+          "arm_length": 605
+        },
+        {
+          "label": "20",
+          "height": 1676,
+          "bust": 1067,
+          "waist": 838,
+          "hip": 1118,
+          "inseam": 743,
+          "arm_length": 610
+        },
+        {
+          "label": "22",
+          "height": 1689,
+          "bust": 1118,
+          "waist": 889,
+          "hip": 1168,
+          "inseam": 746,
+          "arm_length": 614
+        }
+      ],
+      "basis_es": "La talla es el número de talla misses de EE. UU. (6 a 22) de la norma gubernamental de 1970, con una medida corporal por talla en pulgadas; las pulgadas se convirtieron a milímetros (x 25.4, redondeado) y no intervinieron intervalos."
+    },
+    {
+      "key": "bs-3666-women",
+      "name": {
+        "en": "United Kingdom (BS 3666:1982), women",
+        "es": "Reino Unido (BS 3666:1982), mujer"
+      },
+      "region": "United Kingdom",
+      "body": "female",
+      "basis": "The size is the UK dress size code (8 to 32), which the standard defines by a bust range and a hip range in centimetres; the midpoint of each range is recorded.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Dress Sizes: UK dress size measurements (table attributed to BS 3666)",
+          "url": "https://www.dresssizes.org/uk.htm"
+        }
+      ],
+      "notes": "BS 3666:1982 defines sizes by bust and hips only, so there is no waist or height. The table comes from a consumer reference site that attributes it to the standard; the BSI text is paywalled and was not seen, so the ranges could not be checked against the standard itself. Manufacturers rarely followed the standard and current UK high-street sizes run larger; no official current UK table exists (EN 13402 is the nominal successor).",
+      "sizes": [
+        {
+          "label": "8",
+          "bust": 800,
+          "hip": 850
+        },
+        {
+          "label": "10",
+          "bust": 840,
+          "hip": 890
+        },
+        {
+          "label": "12",
+          "bust": 880,
+          "hip": 930
+        },
+        {
+          "label": "14",
+          "bust": 920,
+          "hip": 970
+        },
+        {
+          "label": "16",
+          "bust": 970,
+          "hip": 1020
+        },
+        {
+          "label": "18",
+          "bust": 1020,
+          "hip": 1070
+        },
+        {
+          "label": "20",
+          "bust": 1070,
+          "hip": 1120
+        },
+        {
+          "label": "22",
+          "bust": 1120,
+          "hip": 1170
+        },
+        {
+          "label": "24",
+          "bust": 1170,
+          "hip": 1220
+        },
+        {
+          "label": "26",
+          "bust": 1220,
+          "hip": 1270
+        },
+        {
+          "label": "28",
+          "bust": 1270,
+          "hip": 1320
+        },
+        {
+          "label": "30",
+          "bust": 1320,
+          "hip": 1370
+        },
+        {
+          "label": "32",
+          "bust": 1370,
+          "hip": 1420
+        }
+      ],
+      "basis_es": "La talla es el código de talla de vestido del Reino Unido (8 a 32), que la norma define mediante un intervalo de contorno de pecho y un intervalo de cadera en centímetros; se registra el punto medio de cada intervalo."
+    },
+    {
+      "key": "jis-l-4005-a-regular-women",
+      "name": {
+        "en": "Japan (JIS L 4005, body type A, regular 158 cm), women",
+        "es": "Japón (JIS L 4005, tipo A, regular 158 cm), mujer"
+      },
+      "region": "Japan",
+      "body": "female",
+      "basis": "The label is bust number + body type + height code (9AR = bust 83 cm, type A, height 158 cm); bust, hip and height are the single control values of the table and no ranges were reduced, while the waist is the standard's informative reference value for women aged 20 to 29.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4005:2001 Sizing systems for women's garments (full text as reproduced by kikakurui.com; tables 2.1-2.4 and 11.3)",
+          "url": "https://kikakurui.com/l/L4005-2001-01.html"
+        }
+      ],
+      "notes": "Body type A is the most frequent hip for each bust and height (types Y, AB and B have hips 4 cm smaller, 4 cm larger and 8 cm larger and are not transcribed). Waist is not a control dimension here: the standard only lists reference waists by age group, which rise with age (9AR: 64 cm up to 29 years, 67 cm for 30 to 59, 70 cm for 60 to 69); the 20-29 value is recorded, it can repeat between neighbouring sizes, and it is left out where the table has a dash. Read from page images of the standard. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "3AR",
+          "height": 1580,
+          "bust": 740,
+          "waist": 580,
+          "hip": 850
+        },
+        {
+          "label": "5AR",
+          "height": 1580,
+          "bust": 770,
+          "waist": 610,
+          "hip": 870
+        },
+        {
+          "label": "7AR",
+          "height": 1580,
+          "bust": 800,
+          "waist": 610,
+          "hip": 890
+        },
+        {
+          "label": "9AR",
+          "height": 1580,
+          "bust": 830,
+          "waist": 640,
+          "hip": 910
+        },
+        {
+          "label": "11AR",
+          "height": 1580,
+          "bust": 860,
+          "waist": 670,
+          "hip": 930
+        },
+        {
+          "label": "13AR",
+          "height": 1580,
+          "bust": 890,
+          "waist": 700,
+          "hip": 950
+        },
+        {
+          "label": "15AR",
+          "height": 1580,
+          "bust": 920,
+          "waist": 730,
+          "hip": 970
+        },
+        {
+          "label": "17AR",
+          "height": 1580,
+          "bust": 960,
+          "waist": 760,
+          "hip": 990
+        },
+        {
+          "label": "19AR",
+          "height": 1580,
+          "bust": 1000,
+          "waist": 800,
+          "hip": 1010
+        }
+      ],
+      "basis_es": "La etiqueta es número de pecho + tipo de cuerpo + código de altura (9AR = pecho 83 cm, tipo A, altura 158 cm); el pecho, la cadera y la altura son los únicos valores de control de la tabla y no se redujo ningún intervalo, mientras que la cintura es el valor de referencia informativo de la norma para mujeres de 20 a 29 años."
+    },
+    {
+      "key": "jis-l-4005-a-petite-women",
+      "name": {
+        "en": "Japan (JIS L 4005, body type A, petite 150 cm), women",
+        "es": "Japón (JIS L 4005, tipo A, baja 150 cm), mujer"
+      },
+      "region": "Japan",
+      "body": "female",
+      "basis": "The label is bust number + body type + height code (9AP = bust 83 cm, type A, height 150 cm); bust, hip and height are the single control values of the table and no ranges were reduced, while the waist is the standard's informative reference value for women aged 20 to 29.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4005:2001 Sizing systems for women's garments (full text as reproduced by kikakurui.com; tables 2.1-2.4 and 11.3)",
+          "url": "https://kikakurui.com/l/L4005-2001-01.html"
+        }
+      ],
+      "notes": "Body type A is the most frequent hip for each bust and height (types Y, AB and B have hips 4 cm smaller, 4 cm larger and 8 cm larger and are not transcribed). Waist is not a control dimension here: the standard only lists reference waists by age group, which rise with age (9AR: 64 cm up to 29 years, 67 cm for 30 to 59, 70 cm for 60 to 69); the 20-29 value is recorded, it can repeat between neighbouring sizes, and it is left out where the table has a dash. Read from page images of the standard. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "3AP",
+          "height": 1500,
+          "bust": 740,
+          "waist": 580,
+          "hip": 830
+        },
+        {
+          "label": "5AP",
+          "height": 1500,
+          "bust": 770,
+          "waist": 610,
+          "hip": 850
+        },
+        {
+          "label": "7AP",
+          "height": 1500,
+          "bust": 800,
+          "waist": 640,
+          "hip": 870
+        },
+        {
+          "label": "9AP",
+          "height": 1500,
+          "bust": 830,
+          "waist": 640,
+          "hip": 890
+        },
+        {
+          "label": "11AP",
+          "height": 1500,
+          "bust": 860,
+          "waist": 670,
+          "hip": 910
+        },
+        {
+          "label": "13AP",
+          "height": 1500,
+          "bust": 890,
+          "waist": 700,
+          "hip": 930
+        },
+        {
+          "label": "15AP",
+          "height": 1500,
+          "bust": 920,
+          "waist": 730,
+          "hip": 950
+        },
+        {
+          "label": "17AP",
+          "height": 1500,
+          "bust": 960,
+          "waist": 760,
+          "hip": 970
+        },
+        {
+          "label": "19AP",
+          "height": 1500,
+          "bust": 1000,
+          "waist": 800,
+          "hip": 990
+        },
+        {
+          "label": "21AP",
+          "height": 1500,
+          "bust": 1040,
+          "waist": 840,
+          "hip": 1010
+        }
+      ],
+      "basis_es": "La etiqueta es número de pecho + tipo de cuerpo + código de altura (9AP = pecho 83 cm, tipo A, altura 150 cm); el pecho, la cadera y la altura son los únicos valores de control de la tabla y no se redujo ningún intervalo, mientras que la cintura es el valor de referencia informativo de la norma para mujeres de 20 a 29 años."
+    },
+    {
+      "key": "jis-l-4005-a-double-petite-women",
+      "name": {
+        "en": "Japan (JIS L 4005, body type A, double petite 142 cm), women",
+        "es": "Japón (JIS L 4005, tipo A, muy baja 142 cm), mujer"
+      },
+      "region": "Japan",
+      "body": "female",
+      "basis": "The label is bust number + body type + height code (9APP = bust 83 cm, type A, height 142 cm); bust, hip and height are the single control values of the table and no ranges were reduced, while the waist is the standard's informative reference value for women aged 20 to 29.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4005:2001 Sizing systems for women's garments (full text as reproduced by kikakurui.com; tables 2.1-2.4 and 11.3)",
+          "url": "https://kikakurui.com/l/L4005-2001-01.html"
+        }
+      ],
+      "notes": "Body type A is the most frequent hip for each bust and height (types Y, AB and B have hips 4 cm smaller, 4 cm larger and 8 cm larger and are not transcribed). Waist is not a control dimension here: the standard only lists reference waists by age group, which rise with age (9AR: 64 cm up to 29 years, 67 cm for 30 to 59, 70 cm for 60 to 69); the 20-29 value is recorded, it can repeat between neighbouring sizes, and it is left out where the table has a dash. Read from page images of the standard. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "5APP",
+          "height": 1420,
+          "bust": 770,
+          "waist": 610,
+          "hip": 850
+        },
+        {
+          "label": "7APP",
+          "height": 1420,
+          "bust": 800,
+          "waist": 640,
+          "hip": 870
+        },
+        {
+          "label": "9APP",
+          "height": 1420,
+          "bust": 830,
+          "waist": 670,
+          "hip": 890
+        },
+        {
+          "label": "11APP",
+          "height": 1420,
+          "bust": 860,
+          "waist": 700,
+          "hip": 910
+        },
+        {
+          "label": "13APP",
+          "height": 1420,
+          "bust": 890,
+          "waist": 730,
+          "hip": 930
+        },
+        {
+          "label": "15APP",
+          "height": 1420,
+          "bust": 920,
+          "waist": 760,
+          "hip": 950
+        },
+        {
+          "label": "17APP",
+          "height": 1420,
+          "bust": 960,
+          "hip": 970
+        },
+        {
+          "label": "19APP",
+          "height": 1420,
+          "bust": 1000,
+          "hip": 990
+        }
+      ],
+      "basis_es": "La etiqueta es número de pecho + tipo de cuerpo + código de altura (9APP = pecho 83 cm, tipo A, altura 142 cm); el pecho, la cadera y la altura son los únicos valores de control de la tabla y no se redujo ningún intervalo, mientras que la cintura es el valor de referencia informativo de la norma para mujeres de 20 a 29 años."
+    },
+    {
+      "key": "jis-l-4005-a-tall-women",
+      "name": {
+        "en": "Japan (JIS L 4005, body type A, tall 166 cm), women",
+        "es": "Japón (JIS L 4005, tipo A, alta 166 cm), mujer"
+      },
+      "region": "Japan",
+      "body": "female",
+      "basis": "The label is bust number + body type + height code (9AT = bust 83 cm, type A, height 166 cm); bust, hip and height are the single control values of the table and no ranges were reduced, while the waist is the standard's informative reference value for women aged 20 to 29.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4005:2001 Sizing systems for women's garments (full text as reproduced by kikakurui.com; tables 2.1-2.4 and 11.3)",
+          "url": "https://kikakurui.com/l/L4005-2001-01.html"
+        }
+      ],
+      "notes": "Body type A is the most frequent hip for each bust and height (types Y, AB and B have hips 4 cm smaller, 4 cm larger and 8 cm larger and are not transcribed). Waist is not a control dimension here: the standard only lists reference waists by age group, which rise with age (9AR: 64 cm up to 29 years, 67 cm for 30 to 59, 70 cm for 60 to 69); the 20-29 value is recorded, it can repeat between neighbouring sizes, and it is left out where the table has a dash. Read from page images of the standard. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "3AT",
+          "height": 1660,
+          "bust": 740,
+          "waist": 610,
+          "hip": 870
+        },
+        {
+          "label": "5AT",
+          "height": 1660,
+          "bust": 770,
+          "waist": 610,
+          "hip": 890
+        },
+        {
+          "label": "7AT",
+          "height": 1660,
+          "bust": 800,
+          "waist": 640,
+          "hip": 910
+        },
+        {
+          "label": "9AT",
+          "height": 1660,
+          "bust": 830,
+          "waist": 640,
+          "hip": 930
+        },
+        {
+          "label": "11AT",
+          "height": 1660,
+          "bust": 860,
+          "waist": 670,
+          "hip": 950
+        },
+        {
+          "label": "13AT",
+          "height": 1660,
+          "bust": 890,
+          "waist": 700,
+          "hip": 970
+        },
+        {
+          "label": "15AT",
+          "height": 1660,
+          "bust": 920,
+          "waist": 730,
+          "hip": 990
+        },
+        {
+          "label": "17AT",
+          "height": 1660,
+          "bust": 960,
+          "waist": 760,
+          "hip": 1010
+        },
+        {
+          "label": "19AT",
+          "height": 1660,
+          "bust": 1000,
+          "waist": 800,
+          "hip": 1030
+        }
+      ],
+      "basis_es": "La etiqueta es número de pecho + tipo de cuerpo + código de altura (9AT = pecho 83 cm, tipo A, altura 166 cm); el pecho, la cadera y la altura son los únicos valores de control de la tabla y no se redujo ningún intervalo, mientras que la cintura es el valor de referencia informativo de la norma para mujeres de 20 a 29 años."
+    },
+    {
+      "key": "jis-l-4005-sml-women",
+      "name": {
+        "en": "Japan (JIS L 4005, S-M-L range sizes), women",
+        "es": "Japón (JIS L 4005, tallas S-M-L por rangos), mujer"
+      },
+      "region": "Japan",
+      "body": "female",
+      "basis": "The label is the letter size of the standard's range designation for heights of 154 to 162 cm; bust, hip, waist and height are all given as ranges and the midpoint of each range is recorded.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4005:2001 Sizing systems for women's garments (full text as reproduced by kikakurui.com; tables 2.1-2.4 and 11.3)",
+          "url": "https://kikakurui.com/l/L4005-2001-01.html"
+        }
+      ],
+      "notes": "Table 11.3 of the standard. Neighbouring bust ranges overlap by 1 cm (S 72-80, M 79-87, L 86-94, LL 93-101, 3L 100-108). The other height bands (PP, P, T) only define bust ranges and are not transcribed. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "S",
+          "height": 1580,
+          "bust": 760,
+          "waist": 610,
+          "hip": 860
+        },
+        {
+          "label": "M",
+          "height": 1580,
+          "bust": 830,
+          "waist": 670,
+          "hip": 910
+        },
+        {
+          "label": "L",
+          "height": 1580,
+          "bust": 900,
+          "waist": 730,
+          "hip": 960
+        },
+        {
+          "label": "LL",
+          "height": 1580,
+          "bust": 970,
+          "waist": 810,
+          "hip": 1010
+        },
+        {
+          "label": "3L",
+          "height": 1580,
+          "bust": 1040,
+          "waist": 890,
+          "hip": 1060
+        }
+      ],
+      "basis_es": "La etiqueta es la talla por letra de la designación por intervalos de la norma para alturas de 154 a 162 cm; el pecho, la cadera, la cintura y la altura se dan como intervalos y se registra el punto medio de cada uno."
+    },
+    {
+      "key": "jis-l-4004-a-men",
+      "name": {
+        "en": "Japan (JIS L 4004, body type A), men",
+        "es": "Japón (JIS L 4004, tipo A), hombre"
+      },
+      "region": "Japan",
+      "body": "male",
+      "basis": "The label is chest girth + body type + height number (92A5 = chest 92 cm, type A with a waist 12 cm smaller than the chest, height 170 cm; height numbers 2 to 9 are 155 to 190 cm in 5 cm steps); the table gives single values, so no ranges were reduced.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4004:2001 Sizing systems for men's garments (full text as reproduced by kikakurui.com; tables 6 and 14)",
+          "url": "https://kikakurui.com/l/L4004-2001-01.html"
+        }
+      ],
+      "notes": "`bust` holds the chest girth. Sizes are ordered by chest and then height, so height does not grow monotonically down the list. The standard has ten body types by chest-waist drop (J 20 cm, JY 18, Y 16, YA 14, A 12, AB 10, B 8, BB 6, BE 4, E 0); only type A is transcribed, and the standard gives no hip girth. Read from page images of the standard. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "86A2",
+          "height": 1550,
+          "bust": 860,
+          "waist": 740
+        },
+        {
+          "label": "88A2",
+          "height": 1550,
+          "bust": 880,
+          "waist": 760
+        },
+        {
+          "label": "88A3",
+          "height": 1600,
+          "bust": 880,
+          "waist": 760
+        },
+        {
+          "label": "90A2",
+          "height": 1550,
+          "bust": 900,
+          "waist": 780
+        },
+        {
+          "label": "90A3",
+          "height": 1600,
+          "bust": 900,
+          "waist": 780
+        },
+        {
+          "label": "90A4",
+          "height": 1650,
+          "bust": 900,
+          "waist": 780
+        },
+        {
+          "label": "92A3",
+          "height": 1600,
+          "bust": 920,
+          "waist": 800
+        },
+        {
+          "label": "92A4",
+          "height": 1650,
+          "bust": 920,
+          "waist": 800
+        },
+        {
+          "label": "92A5",
+          "height": 1700,
+          "bust": 920,
+          "waist": 800
+        },
+        {
+          "label": "94A4",
+          "height": 1650,
+          "bust": 940,
+          "waist": 820
+        },
+        {
+          "label": "94A5",
+          "height": 1700,
+          "bust": 940,
+          "waist": 820
+        },
+        {
+          "label": "94A6",
+          "height": 1750,
+          "bust": 940,
+          "waist": 820
+        },
+        {
+          "label": "96A5",
+          "height": 1700,
+          "bust": 960,
+          "waist": 840
+        },
+        {
+          "label": "96A6",
+          "height": 1750,
+          "bust": 960,
+          "waist": 840
+        },
+        {
+          "label": "96A7",
+          "height": 1800,
+          "bust": 960,
+          "waist": 840
+        },
+        {
+          "label": "98A6",
+          "height": 1750,
+          "bust": 980,
+          "waist": 860
+        },
+        {
+          "label": "98A7",
+          "height": 1800,
+          "bust": 980,
+          "waist": 860
+        },
+        {
+          "label": "98A8",
+          "height": 1850,
+          "bust": 980,
+          "waist": 860
+        },
+        {
+          "label": "100A7",
+          "height": 1800,
+          "bust": 1000,
+          "waist": 880
+        },
+        {
+          "label": "100A8",
+          "height": 1850,
+          "bust": 1000,
+          "waist": 880
+        },
+        {
+          "label": "102A8",
+          "height": 1850,
+          "bust": 1020,
+          "waist": 900
+        },
+        {
+          "label": "102A9",
+          "height": 1900,
+          "bust": 1020,
+          "waist": 900
+        }
+      ],
+      "basis_es": "La etiqueta es contorno de pecho + tipo de cuerpo + número de altura (92A5 = pecho 92 cm, tipo A con una cintura 12 cm menor que el pecho, altura 170 cm; los números de altura 2 a 9 van de 155 a 190 cm en pasos de 5 cm); la tabla da valores únicos, por lo que no se redujo ningún intervalo."
+    },
+    {
+      "key": "jis-l-4004-sml-men",
+      "name": {
+        "en": "Japan (JIS L 4004, S-M-L range sizes), men",
+        "es": "Japón (JIS L 4004, tallas S-M-L por rangos), hombre"
+      },
+      "region": "Japan",
+      "body": "male",
+      "basis": "The label is the letter size of the standard's range designation (first letter P, S, M, L or T for the height band, second letter Y, A or B for the girth band); chest, waist and height are given as ranges and the midpoint of each range is recorded.",
+      "confidence": "high",
+      "sources": [
+        {
+          "title": "JIS L 4004:2001 Sizing systems for men's garments (full text as reproduced by kikakurui.com; tables 6 and 14)",
+          "url": "https://kikakurui.com/l/L4004-2001-01.html"
+        }
+      ],
+      "notes": "`bust` holds the chest girth. Table 14 of the standard, which allows SA, MA and LA to be written S, M and L. Sizes are ordered by chest and then height; sizes sharing a girth band have identical chest and waist and differ only in height. No hip girth is given. Read from the 2001 edition. JIS L 4004 and JIS L 4005 were revised on 2023-03-20; the 2023 tables are not freely published (the Japanese Standards Association preview stops before them) and were not compared.",
+      "sizes": [
+        {
+          "label": "PB",
+          "height": 1500,
+          "bust": 840,
+          "waist": 720
+        },
+        {
+          "label": "SA",
+          "height": 1600,
+          "bust": 840,
+          "waist": 720
+        },
+        {
+          "label": "MY",
+          "height": 1700,
+          "bust": 840,
+          "waist": 720
+        },
+        {
+          "label": "SB",
+          "height": 1600,
+          "bust": 920,
+          "waist": 800
+        },
+        {
+          "label": "MA",
+          "height": 1700,
+          "bust": 920,
+          "waist": 800
+        },
+        {
+          "label": "LY",
+          "height": 1800,
+          "bust": 920,
+          "waist": 800
+        },
+        {
+          "label": "MB",
+          "height": 1700,
+          "bust": 1000,
+          "waist": 890
+        },
+        {
+          "label": "LA",
+          "height": 1800,
+          "bust": 1000,
+          "waist": 890
+        },
+        {
+          "label": "TY",
+          "height": 1900,
+          "bust": 1000,
+          "waist": 890
+        },
+        {
+          "label": "LB",
+          "height": 1800,
+          "bust": 1080,
+          "waist": 990
+        }
+      ],
+      "basis_es": "La etiqueta es la talla por letra de la designación por intervalos de la norma (la primera letra, P, S, M, L o T, para la franja de altura; la segunda letra, Y, A o B, para la franja de contorno); el pecho, la cintura y la altura se dan como intervalos y se registra el punto medio de cada uno."
+    },
+    {
+      "key": "de-dob-1994-women",
+      "name": {
+        "en": "Germany (DOB size table 1994), women",
+        "es": "Alemania (tabla DOB 1994), mujer"
+      },
+      "region": "Germany",
+      "body": "female",
+      "basis": "The size is the German women's ready-to-wear size (normal figure, half the bust girth in centimetres minus 6); the table gives one body measurement per size, so no ranges were reduced.",
+      "confidence": "medium",
+      "sources": [
+        {
+          "title": "Europa-Lehrmittel: DOB-Größentabelle der Damen-Konfektionsgrößen basierend auf den Reihenmessungen von 1994",
+          "url": "https://www.europa-lehrmittel.de/media/dc/ce/g0/1756301265/DOB%20Groentabelle%201994%20+%20Internationale.pdf"
+        },
+        {
+          "title": "Wikipedia (de): Konfektionsgröße, table of women's sizes by body measurement ranges",
+          "url": "https://de.wikipedia.org/wiki/Konfektionsgr%C3%B6%C3%9Fe"
+        }
+      ],
+      "notes": "This is the German women's outerwear industry table (DOB-Verband, from the 1994 serial measurements carried out with the Hohenstein institute), not a DIN standard; the numbers are read from a textbook publisher's reproduction, which has two visible misprints in rows that are not used here. Height is 168 cm for every size (normal sizes). `inseam` is the table's crotch height (Schritthöhe), which falls as the size grows; `arm_length` is Armlänge. The source also lists a neck-base girth and a shoulder seam length, left out because they are not the neck girth and shoulder width meant by this file. German Wikipedia prints ranges that contain these values (36: bust 82-85, waist 65-68, hips 90-94).",
+      "sizes": [
+        {
+          "label": "32",
+          "height": 1680,
+          "bust": 760,
+          "underbust": 680,
+          "waist": 620,
+          "hip": 860,
+          "inseam": 811,
+          "arm_length": 594
+        },
+        {
+          "label": "34",
+          "height": 1680,
+          "bust": 800,
+          "underbust": 710,
+          "waist": 650,
+          "hip": 900,
+          "inseam": 807,
+          "arm_length": 596
+        },
+        {
+          "label": "36",
+          "height": 1680,
+          "bust": 840,
+          "underbust": 740,
+          "waist": 680,
+          "hip": 940,
+          "inseam": 803,
+          "arm_length": 598
+        },
+        {
+          "label": "38",
+          "height": 1680,
+          "bust": 880,
+          "underbust": 770,
+          "waist": 720,
+          "hip": 970,
+          "inseam": 799,
+          "arm_length": 600
+        },
+        {
+          "label": "40",
+          "height": 1680,
+          "bust": 920,
+          "underbust": 800,
+          "waist": 760,
+          "hip": 1000,
+          "inseam": 795,
+          "arm_length": 602
+        },
+        {
+          "label": "42",
+          "height": 1680,
+          "bust": 960,
+          "underbust": 840,
+          "waist": 800,
+          "hip": 1030,
+          "inseam": 791,
+          "arm_length": 604
+        },
+        {
+          "label": "44",
+          "height": 1680,
+          "bust": 1000,
+          "underbust": 880,
+          "waist": 840,
+          "hip": 1060,
+          "inseam": 787,
+          "arm_length": 606
+        },
+        {
+          "label": "46",
+          "height": 1680,
+          "bust": 1040,
+          "underbust": 920,
+          "waist": 880,
+          "hip": 1090,
+          "inseam": 783,
+          "arm_length": 608
+        },
+        {
+          "label": "48",
+          "height": 1680,
+          "bust": 1100,
+          "underbust": 980,
+          "waist": 945,
+          "hip": 1140,
+          "inseam": 777,
+          "arm_length": 611
+        },
+        {
+          "label": "50",
+          "height": 1680,
+          "bust": 1160,
+          "underbust": 1040,
+          "waist": 1010,
+          "hip": 1190,
+          "inseam": 771,
+          "arm_length": 614
+        },
+        {
+          "label": "52",
+          "height": 1680,
+          "bust": 1220,
+          "underbust": 1100,
+          "waist": 1075,
+          "hip": 1240,
+          "inseam": 765,
+          "arm_length": 617
+        },
+        {
+          "label": "54",
+          "height": 1680,
+          "bust": 1280,
+          "underbust": 1160,
+          "waist": 1140,
+          "hip": 1290,
+          "inseam": 759,
+          "arm_length": 620
+        },
+        {
+          "label": "56",
+          "height": 1680,
+          "bust": 1340,
+          "underbust": 1220,
+          "waist": 1205,
+          "hip": 1340,
+          "inseam": 753,
+          "arm_length": 620
+        },
+        {
+          "label": "58",
+          "height": 1680,
+          "bust": 1400,
+          "underbust": 1280,
+          "waist": 1270,
+          "hip": 1390,
+          "inseam": 747,
+          "arm_length": 620
+        },
+        {
+          "label": "60",
+          "height": 1680,
+          "bust": 1460,
+          "underbust": 1340,
+          "waist": 1335,
+          "hip": 1440,
+          "inseam": 741,
+          "arm_length": 620
+        }
+      ],
+      "basis_es": "La talla es la talla confeccionada femenina alemana (figura normal, la mitad del contorno de pecho en centímetros menos 6); la tabla da una medida corporal por talla, por lo que no se redujo ningún intervalo."
+    },
+    {
+      "key": "de-haka-men",
+      "name": {
+        "en": "Germany (men's ready-to-wear sizes), men",
+        "es": "Alemania (tallas de confección masculina), hombre"
+      },
+      "region": "Germany",
+      "body": "male",
+      "basis": "The size is the German men's normal size (about half the chest girth in centimetres); chest, waist, hip and height are given as ranges and the midpoint of each range is recorded.",
+      "confidence": "low",
+      "sources": [
+        {
+          "title": "Wikipedia (de): Konfektionsgröße, table 'Konfektionsgrößen Herren in Bezug zu den Körpermaßen'",
+          "url": "https://de.wikipedia.org/wiki/Konfektionsgr%C3%B6%C3%9Fe"
+        }
+      ],
+      "notes": "Low confidence: the German Wikipedia table cites a retailer's size chart, not the HAKA/Hohenstein measurement tables, which are sold and were not found in any free publication; it is included because nothing better was found for German men's sizes, and the article itself calls the values guidance only. `bust` holds the chest girth. The source gives hip ranges only up to size 62. The same table also has short (22-37), portly (51-73) and tall (90-122) series, not transcribed.",
+      "sizes": [
+        {
+          "label": "44",
+          "height": 1680,
+          "bust": 875,
+          "waist": 755,
+          "hip": 915
+        },
+        {
+          "label": "46",
+          "height": 1705,
+          "bust": 915,
+          "waist": 795,
+          "hip": 955
+        },
+        {
+          "label": "48",
+          "height": 1735,
+          "bust": 955,
+          "waist": 835,
+          "hip": 995
+        },
+        {
+          "label": "50",
+          "height": 1765,
+          "bust": 995,
+          "waist": 875,
+          "hip": 1035
+        },
+        {
+          "label": "52",
+          "height": 1795,
+          "bust": 1035,
+          "waist": 920,
+          "hip": 1075
+        },
+        {
+          "label": "54",
+          "height": 1820,
+          "bust": 1075,
+          "waist": 970,
+          "hip": 1115
+        },
+        {
+          "label": "56",
+          "height": 1840,
+          "bust": 1115,
+          "waist": 1020,
+          "hip": 1155
+        },
+        {
+          "label": "58",
+          "height": 1860,
+          "bust": 1155,
+          "waist": 1070,
+          "hip": 1195
+        },
+        {
+          "label": "60",
+          "height": 1870,
+          "bust": 1195,
+          "waist": 1120,
+          "hip": 1235
+        },
+        {
+          "label": "62",
+          "height": 1885,
+          "bust": 1235,
+          "waist": 1170,
+          "hip": 1275
+        },
+        {
+          "label": "64",
+          "height": 1915,
+          "bust": 1270,
+          "waist": 1220
+        },
+        {
+          "label": "66",
+          "height": 1935,
+          "bust": 1305,
+          "waist": 1265
+        },
+        {
+          "label": "68",
+          "height": 1955,
+          "bust": 1345,
+          "waist": 1305
+        },
+        {
+          "label": "70",
+          "height": 1975,
+          "bust": 1385,
+          "waist": 1335
+        },
+        {
+          "label": "72",
+          "height": 1995,
+          "bust": 1425,
+          "waist": 1365
+        },
+        {
+          "label": "74",
+          "height": 2015,
+          "bust": 1465,
+          "waist": 1405
+        }
+      ],
+      "basis_es": "La talla es la talla normal masculina alemana (aproximadamente la mitad del contorno de pecho en centímetros); el pecho, la cintura, la cadera y la altura se dan como intervalos y se registra el punto medio de cada uno."
+    }
+  ],
+  "not_found": [
+    {
+      "standard": "ASTM D6240 (United States, men)",
+      "tried": "ASTM store and ANSI webstore pages (paywalled, about 86 USD); the iTeh free previews of D6240-98 and D6240/D6240M-12 that search engines still index now return 'blob not found' and are not in the Internet Archive; the English Wikipedia article on US sizes has no men's table; no thesis or university page reproducing the table was found."
+    },
+    {
+      "standard": "ASTM D6960 (United States, women's plus 14W-32W/40W)",
+      "tried": "ASTM store (paywalled); iTeh preview of D6960-04 is gone (404) and not archived; the only full copy found is an unauthorised mirror of the 2004 ASTM volume on a university server, which timed out. A search-engine summary quotes only the end values of the withdrawn 2004 table (bust 39.5 in at 14W to 57.5 in at 32W, waist 31.5 to 49.5 in), which is not enough to record sizes."
+    },
+    {
+      "standard": "ASTM D5585-21 (United States, misses, current edition)",
+      "tried": "Paywalled; only the withdrawn 2011 and 1995 editions are reproduced in free sources, and those are what the file contains."
+    },
+    {
+      "standard": "ISO 8559-2",
+      "tried": "ISO 8559-2:2017 defines primary and secondary dimension indicators per garment type, not sizes with body measurements; ISO 8559-3 describes how to build measurement tables and its example tables are paywalled. There is no ISO size table to record; EN 13402-3 is the closest published system."
+    },
+    {
+      "standard": "Current UK system (UK 6-22)",
+      "tried": "No official current table exists: BS 3666:1982 (included) is the last UK standard with size codes, and its nominal successor BS EN 13402 labels by body measurement. Retailer charts were deliberately not used."
+    },
+    {
+      "standard": "GB/T 1335.1-2008 and GB/T 1335.2-2008 (China, men and women)",
+      "tried": "The control-dimension tables (Annex B) were not found in any trustworthy free source: Baidu Baike returned HTTP 403, the authorised preview on antpedia.com shows only the first three pages, codeofchina.com, chinesestandard.net and simop.com.cn show the scope only, a Wuhan Textile University paper discusses the standard without the tables, and the government full-text system needs a captcha. Retail guides that quote 160/84A disagree with each other (waist 64, 66 or 67.5 cm) and were rejected. Nothing was written from memory."
+    },
+    {
+      "standard": "JIS L 4004:2023 and JIS L 4005:2023 (Japan, current editions)",
+      "tried": "The Japanese Standards Association preview PDFs contain only the cover, contents and scope; kikakurui.com has no 2023 text. The 2001 editions are included instead."
+    },
+    {
+      "standard": "KS K 0051 (Korea, women) and KS K 0050 (Korea, men)",
+      "tried": "Korean journal papers that review KS K 0051:2009 (koreascience.kr) describe its structure (bust-hip-height designations in 3 cm and 5 cm steps, body types by drop) but do not reproduce a size table; standard.go.kr needs a purchase. Wikipedia lists only a bust series for letter sizes (3XS 70 cm to XXL 105 cm), which is a single column and was left out."
+    },
+    {
+      "standard": "AS 1344-1997 (Australia, women)",
+      "tried": "Standards Australia store page and resellers (paywalled, standard withdrawn); the SAI Global preview PDF link returns an HTML error page and is not archived; no secondary reproduction found."
+    },
+    {
+      "standard": "ABNT NBR 16060:2012 (Brazil, men), ABNT NBR 16933:2021 (Brazil, women), ABNT NBR 15800 (Brazil, children)",
+      "tried": "ABNT and Target Normas (paywalled). A UDESC e-book on men's pattern making cites NBR 16060 but prints its own teaching tables; a Redalyc paper discusses the standards without tables. An IFSC repository paper (https://repositorio.ifsc.edu.br/bitstreams/4a22235b-272b-43db-b011-8f54ba0a1da3/download) reproduces NBR 16933 values for sizes 38 and 40 only (spoon type: bust 88/92, underbust 74/78, waist 70/74, hip 100/104 cm; rectangle type: bust 88/92, underbust 76/80, waist 74/78, hip 94/98 cm); two sizes are not a usable table, so it was not added as a standard."
+    },
+    {
+      "standard": "France (AFNOR NF G 03-002 / G 03-003)",
+      "tried": "French Wikipedia 'Pointures et tailles en habillement' has a conversion table by under-bust range compiled from retailer size guides, with no table from the NF documents; nothing closer to the standard was found."
+    },
+    {
+      "standard": "Italy (UNI) and HAKA/Hohenstein official men's tables (Germany)",
+      "tried": "Italian Wikipedia 'Taglie di abbigliamento' has no body-measurement table; the Hohenstein/HAKA tables are sold and only retailer charts turned up (the German men's entry in this file is the Wikipedia table, marked low)."
+    }
+  ]
+}

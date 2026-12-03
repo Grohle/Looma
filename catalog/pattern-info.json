@@ -1,0 +1,1769 @@
+{
+  "file": "pattern-info",
+  "entries": [
+    {
+      "key": "pattern-info.annotation.copy-paste",
+      "area": "pattern-info",
+      "name": "Copy and paste annotation",
+      "name_es": "Copiar y pegar anotación",
+      "ref": "Copy & Paste",
+      "kind": "action",
+      "summary": "Duplicates an annotation and places the copy at a position chosen by the user.",
+      "summary_es": "Duplica una anotación y coloca la copia en la posición que elija el usuario.",
+      "where": "Edit Annotation ▶ right-click on an annotation ▶ Copy / Paste",
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.create",
+      "area": "pattern-info",
+      "name": "Pattern annotation tool",
+      "name_es": "Herramienta de anotación de patrón",
+      "ref": "Pattern Annotation",
+      "kind": "tool",
+      "summary": "Types a free text note onto a pattern in the 2D window.",
+      "summary_es": "Escribe una nota de texto libre sobre un patrón en la ventana 2D.",
+      "where": "2D Toolbar ▶ Pattern Annotation",
+      "shortcut": "Ctrl+Enter",
+      "params": [
+        {
+          "name": "Ctrl+Enter",
+          "type": "modifier",
+          "note": "Finishes the text entry."
+        }
+      ],
+      "behaviour": [
+        "Click the pattern where the text should go, type, then finish with Ctrl+Enter or by clicking anywhere else.",
+        "Hover over the pattern, then click once or click and drag to create the annotation.",
+        "A marquee box opens for typing.",
+        "Clicking on the pattern, or Ctrl+Enter, ends the entry.",
+        "A finished annotation is shown as blue text.",
+        "Clicking an existing annotation with the tool reactivates it for editing; it is closed the same way.",
+        "Using the tool turns on the display of annotations and symbols."
+      ],
+      "sources": [
+        115004324627,
+        360000486687
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.delete",
+      "area": "pattern-info",
+      "name": "Delete annotation",
+      "name_es": "Eliminar anotación",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected annotation.",
+      "summary_es": "Elimina la anotación seleccionada.",
+      "where": "Edit Annotation ▶ right-click on an annotation ▶ Delete",
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.edit",
+      "area": "pattern-info",
+      "name": "Edit annotation tool",
+      "name_es": "Herramienta de edición de anotaciones",
+      "ref": "Edit Annotation",
+      "kind": "tool",
+      "summary": "Selects annotations to move, rotate, retype and restyle them.",
+      "summary_es": "Selecciona anotaciones para moverlas, girarlas, cambiar su texto y su estilo.",
+      "where": "2D Toolbar ▶ Edit Annotation",
+      "shortcut": "Delete",
+      "params": [
+        {
+          "name": "Text",
+          "type": "text",
+          "note": "Content of the annotation or pattern name, in the Property Editor."
+        },
+        {
+          "name": "Orientation",
+          "type": "enum",
+          "note": "Direction of the text; the options are not listed in the manual."
+        },
+        {
+          "name": "Font Size",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        }
+      ],
+      "behaviour": [
+        "Drag an annotation to move it.",
+        "Drag its pivot point to rotate it towards the pointer.",
+        "Double-clicking the text edits it in place; alternatively select it and change the Text field in the Property Editor.",
+        "Pattern names shown on 2D patterns can be selected and edited with this tool in the same way as annotations.",
+        "Dragging an annotation moves it.",
+        "A clicked annotation is deleted from the right-click menu (Delete) or with the Delete key.",
+        "Pattern symbols can be selected, edited and deleted with this tool as well as with Pattern Symbol."
+      ],
+      "sources": [
+        115004324627,
+        360000726407,
+        360000740568,
+        360000751107
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.flip-side",
+      "area": "pattern-info",
+      "name": "Flip annotation to the other side",
+      "name_es": "Pasar la anotación al otro lado",
+      "ref": "Flip Side",
+      "kind": "action",
+      "summary": "Moves a line-linked annotation to the opposite side of its line.",
+      "summary_es": "Mueve una anotación vinculada a una línea al lado opuesto de su línea.",
+      "where": "Property Editor, with a line-linked annotation selected ▶ Flip Side button",
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.follow-path",
+      "area": "pattern-info",
+      "name": "Annotation text follows its line",
+      "name_es": "Texto de anotación siguiendo su línea",
+      "ref": "Follow Path",
+      "kind": "property",
+      "summary": "Bends the annotation text along the curved or elliptical line it is linked to instead of keeping it straight.",
+      "summary_es": "Curva el texto de la anotación siguiendo la línea curva o elíptica a la que está vinculado, en lugar de mantenerlo recto.",
+      "where": "Property Editor, with a line-linked annotation selected",
+      "params": [
+        {
+          "name": "Follow Path",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The option exists in the Property Editor only after the annotation has been linked to a line."
+      ],
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.link",
+      "area": "pattern-info",
+      "name": "Link annotation to a line or point",
+      "name_es": "Vincular anotación a una línea o punto",
+      "ref": "Link to",
+      "kind": "action",
+      "summary": "Anchors an annotation to a pattern outline, internal line or one of their points so it keeps its relative place when the pattern changes.",
+      "summary_es": "Ancla una anotación a un contorno del patrón, a una línea interior o a uno de sus puntos para que conserve su posición relativa cuando cambie el patrón.",
+      "where": "Edit Annotation ▶ right-click on an annotation ▶ Link to, then click the target",
+      "behaviour": [
+        "Targets: pattern outlines and their points, internal lines and their points.",
+        "After choosing Link to, the next click on a line performs the link; a dashed connector is drawn between annotation and anchor.",
+        "A linked annotation follows every move and transformation of its parent line.",
+        "The dashed connector is visible only while the annotation is selected or the Annotation tool is active.",
+        "Linking to a line unlocks the Follow Path property and the Flip Side button."
+      ],
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.rotate",
+      "area": "pattern-info",
+      "name": "Rotate annotation",
+      "name_es": "Girar anotación",
+      "ref": "Rotate",
+      "kind": "action",
+      "summary": "Turns the selected annotation to a chosen direction from its right-click menu.",
+      "summary_es": "Gira la anotación seleccionada hacia la dirección elegida desde el menú del botón derecho.",
+      "where": "Edit Annotation ▶ right-click on an annotation ▶ Rotate",
+      "behaviour": [
+        "The rotation choices of the submenu are not listed in the manual."
+      ],
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.show",
+      "area": "pattern-info",
+      "name": "Show or hide annotations",
+      "name_es": "Mostrar u ocultar anotaciones",
+      "ref": "Show Annotation / Show Annotations",
+      "kind": "mode",
+      "summary": "Display toggle for pattern annotations and pattern symbols in the 2D window.",
+      "summary_es": "Muestra u oculta las anotaciones y los símbolos del patrón en la ventana 2D.",
+      "where": "2D Window ▶ Information Display ▶ Show Annotation; Main Menu ▶ Display ▶ 2D Information ▶ Show Annotations",
+      "behaviour": [
+        "The same toggle hides and shows pattern symbols.",
+        "Menu and 2D-window toggle locations apply from version 5.0.",
+        "Below version 4.0 the toggle was Show Annotations in the right-click menu of the 2D window with the Edit Pattern tool."
+      ],
+      "sources": [
+        115004324627,
+        115014763827
+      ]
+    },
+    {
+      "key": "pattern-info.annotation.unlink",
+      "area": "pattern-info",
+      "name": "Unlink annotation",
+      "name_es": "Desvincular anotación",
+      "ref": "Unlink",
+      "kind": "action",
+      "summary": "Releases an annotation from the line or point it was linked to.",
+      "summary_es": "Libera una anotación de la línea o el punto al que estaba vinculada.",
+      "where": "Edit Annotation ▶ right-click on a linked annotation ▶ Unlink",
+      "sources": [
+        115004324627
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.add-stage",
+      "area": "pattern-info",
+      "name": "Add custom stage",
+      "name_es": "Añadir fase personalizada",
+      "ref": "Add New Stage",
+      "kind": "action",
+      "summary": "Defines an extra stage name that can then be chosen in the Stage column.",
+      "summary_es": "Define un nombre de fase adicional que después se puede elegir en la columna Stage.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Stage column ▶ Add New Stage",
+      "behaviour": [
+        "Custom stages extend the three built-in ones (Drafting, Editing, Production)."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.cut-amount",
+      "area": "pattern-info",
+      "name": "Cut amount",
+      "name_es": "Cantidad de cortes",
+      "ref": "Cut Amount",
+      "kind": "property",
+      "summary": "Number of times the pattern piece is to be cut.",
+      "summary_es": "Número de veces que se va a cortar la pieza del patrón.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Cut Amount column",
+      "behaviour": [
+        "The value is set automatically according to whether Linked Editing is enabled for the pattern.",
+        "A value of 2 or more makes the Mirror axis relevant."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.export-csv",
+      "area": "pattern-info",
+      "name": "Export pattern table to CSV",
+      "name_es": "Exportar la tabla de patrones a CSV",
+      "ref": "Pattern Information ▶ Save",
+      "kind": "format",
+      "summary": "Writes the contents of the pattern information table to a CSV table file.",
+      "summary_es": "Guarda el contenido de la tabla de información del patrón en un archivo de tabla CSV.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Save button (upper right corner)",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "CSV table."
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.mirror",
+      "area": "pattern-info",
+      "name": "Mirror axis for repeated cuts",
+      "name_es": "Eje de simetría para cortes repetidos",
+      "ref": "Mirror",
+      "kind": "property",
+      "summary": "Chooses the axis about which the extra copies of a pattern are flipped when it is cut two or more times.",
+      "summary_es": "Elige el eje sobre el que se voltean las copias adicionales de un patrón cuando se corta dos o más veces.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Mirror column",
+      "behaviour": [
+        "Only matters when Cut Amount is 2 or more: it decides whether the copy is flipped horizontally or vertically.",
+        "For symmetric (linked-editing) patterns the Horizontal axis is set automatically and cannot be changed by hand.",
+        "To use another axis on such a pattern, the linked editing has to be removed first."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.open",
+      "area": "pattern-info",
+      "name": "Pattern information table",
+      "name_es": "Tabla de información de patrones",
+      "ref": "Pattern Information",
+      "kind": "panel",
+      "summary": "A table listing every 2D pattern of the garment with the data needed for sampling and production, editable in place.",
+      "summary_es": "Una tabla que enumera todos los patrones 2D de la prenda con los datos necesarios para la muestra y la producción, editable directamente en ella.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom)",
+      "params": [
+        {
+          "name": "Item No.",
+          "type": "text",
+          "note": "Number or code of the pattern."
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Pattern name."
+        },
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Shell | Lining | Facing | Binding | Neck Tape | Sleeve Head | Piping"
+        },
+        {
+          "name": "Fabric",
+          "type": "choice-list",
+          "note": "Fabric assigned to the pattern; can be changed here."
+        },
+        {
+          "name": "Grainline",
+          "type": "angle",
+          "note": "Grainline angle of the pattern."
+        },
+        {
+          "name": "Shrinkage",
+          "type": "number",
+          "note": "Horizontal and vertical shrinkage, taken from the fabric properties and applied from here; the unit is not stated."
+        },
+        {
+          "name": "Mirror",
+          "type": "enum",
+          "note": "Axis used to mirror the pattern when it is cut more than once."
+        },
+        {
+          "name": "Cut Amount",
+          "type": "int",
+          "note": "How many times the piece is cut."
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "note": "Free notes about the pattern."
+        },
+        {
+          "name": "Stage",
+          "type": "enum",
+          "range": "Drafting | Editing | Production",
+          "note": "Custom stages can be added."
+        },
+        {
+          "name": "Version History",
+          "type": "choice-list",
+          "note": "Saved revisions of the pattern, with a History button to save a new one."
+        },
+        {
+          "name": "Shift / Ctrl (multi-select)",
+          "type": "modifier",
+          "note": "Selects several cells of the same column so they are edited together."
+        }
+      ],
+      "behaviour": [
+        "Opens docked at the bottom of the application and lists the patterns currently in the 2D window.",
+        "One row per pattern; each column is one of the fields listed in params, plus an Image column with a read-only thumbnail of the pattern shape.",
+        "Several entries of one column can be selected with Shift or Ctrl and changed in one edit; multi-selection does not cross columns.",
+        "The Save button in the upper right corner exports the table as a CSV file."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.restore-version",
+      "area": "pattern-info",
+      "name": "Restore pattern version",
+      "name_es": "Restaurar versión del patrón",
+      "ref": "Version History",
+      "kind": "action",
+      "summary": "Switches a pattern back to any revision saved earlier in its version history.",
+      "summary_es": "Devuelve un patrón a cualquier revisión guardada antes en su historial de versiones.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Version History column",
+      "behaviour": [
+        "Any saved version can be restored at any time.",
+        "The window lets the user view and switch between the different revisions of a pattern."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.save-version",
+      "area": "pattern-info",
+      "name": "Save pattern version",
+      "name_es": "Guardar versión del patrón",
+      "ref": "Version History ▶ History button",
+      "kind": "action",
+      "summary": "Stores the current state of one pattern as a version in its revision history.",
+      "summary_es": "Guarda el estado actual de un patrón como una versión en su historial de revisiones.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Version History column ▶ History button",
+      "behaviour": [
+        "History is kept per pattern, not per garment.",
+        "Each click of the History button on the right of the cell saves the pattern as it is now."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.shrinkage",
+      "area": "pattern-info",
+      "name": "Pattern shrinkage from the table",
+      "name_es": "Encogimiento del patrón desde la tabla",
+      "ref": "Shrinkage",
+      "kind": "property",
+      "summary": "Shows the horizontal and vertical shrinkage of a pattern, derived from its fabric, and lets the user apply it.",
+      "summary_es": "Muestra el encogimiento horizontal y vertical de un patrón, calculado a partir de su tejido, y permite aplicarlo.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Shrinkage column",
+      "behaviour": [
+        "Two values per pattern: horizontal and vertical.",
+        "The values come from the properties of the fabric assigned to the pattern."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.stage",
+      "area": "pattern-info",
+      "name": "Pattern development stage",
+      "name_es": "Fase de desarrollo del patrón",
+      "ref": "Stage",
+      "kind": "property",
+      "summary": "Marks how far along a pattern is in development.",
+      "summary_es": "Indica en qué punto del desarrollo se encuentra un patrón.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Stage column",
+      "params": [
+        {
+          "name": "Stage",
+          "type": "enum",
+          "range": "Drafting | Editing | Production",
+          "note": "Plus any custom stages."
+        }
+      ],
+      "behaviour": [
+        "Drafting: first development of the piece.",
+        "Editing: being changed for design or fit.",
+        "Production: final and ready to be produced."
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.info-window.type",
+      "area": "pattern-info",
+      "name": "Pattern type",
+      "name_es": "Tipo de patrón",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Classifies a pattern piece by its role in the garment.",
+      "summary_es": "Clasifica una pieza del patrón según su función en la prenda.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Information (window docked at the bottom) ▶ Type column",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Shell | Lining | Facing | Binding | Neck Tape | Sleeve Head | Piping"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        59635504938777
+      ]
+    },
+    {
+      "key": "pattern-info.notch-convert.flat-auto",
+      "area": "pattern-info",
+      "name": "Flatten wedge notches automatically",
+      "name_es": "Aplanar piquetes en cuña automáticamente",
+      "ref": "Convert to Flat Notch (Auto) / Convert Notch ▶ Flat Notch (Auto)",
+      "kind": "action",
+      "summary": "Finds the small, clearly formed wedge cut-outs in the selected outline and replaces each one with a straight edge carrying a standard notch at its middle.",
+      "summary_es": "Localiza las pequeñas aberturas en forma de cuña bien definidas del contorno seleccionado y sustituye cada una por un borde recto con una muesca estándar en su centro.",
+      "where": "Right-click menu on a pattern (Transform Pattern) and on a point or line (Edit Pattern)",
+      "behaviour": [
+        "Intended for footwear and leather-goods patterns, whose notches are wedges cut into the outline; a flat outline simulates more stably.",
+        "Flattening deletes the points that form the wedge, joins the two wedge ends with one straight line and places a standard notch at the centre of that line.",
+        "Works on the current selection: a whole pattern with Transform Pattern, or selected points or lines with Edit Pattern.",
+        "Box-selecting only part of an outline with Edit Pattern restricts the conversion to the wedges inside that box.",
+        "Only wedges that are small and clearly shaped are detected; others are skipped and need the Selected variant.",
+        "The original wedge outline is remembered, so the conversion can be reversed with Convert to Wedge Notch."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63644010810649
+      ]
+    },
+    {
+      "key": "pattern-info.notch-convert.flat-selected",
+      "area": "pattern-info",
+      "name": "Flatten the selected wedge points",
+      "name_es": "Aplanar los puntos de cuña seleccionados",
+      "ref": "Convert Notch ▶ Flat Notch (Selected)",
+      "kind": "action",
+      "summary": "Flattens exactly the outline points the user selected, for wedge shapes that the automatic detection does not recognise.",
+      "summary_es": "Aplana exactamente los puntos del contorno que haya seleccionado el usuario, para las formas en cuña que la detección automática no reconoce.",
+      "where": "Right-click menu on a point or line (Edit Pattern)",
+      "behaviour": [
+        "Offered only on the point and line menus of Edit Pattern, not on the pattern menu of Transform Pattern.",
+        "No shape detection is applied: the selected points are treated as the wedge to remove.",
+        "Result is the same as the automatic variant: a straight joining line with a standard notch at its centre."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63644010810649
+      ]
+    },
+    {
+      "key": "pattern-info.notch-convert.original-outline",
+      "area": "pattern-info",
+      "name": "Wedge outline kept for export and nesting",
+      "name_es": "Contorno en cuña conservado al exportar y anidar",
+      "ref": "Export and Nesting (wedge notches)",
+      "kind": "concept",
+      "summary": "A pattern whose wedge notches were flattened still carries its original wedge outline, and that outline is what leaves the program.",
+      "summary_es": "Un patrón cuyas muescas en cuña se han aplanado sigue conservando su contorno original en cuña, y ese contorno es el que sale del programa.",
+      "where": "",
+      "behaviour": [
+        "DXF export always writes the original wedge outline, whatever the current flat/wedge state.",
+        "Print Layout nests patterns on the original wedge outline when Preferred Outline is Pattern Outline or Shrinkage.",
+        "The manual does not say which outline is nested for other Preferred Outline values."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63644010810649
+      ]
+    },
+    {
+      "key": "pattern-info.notch-convert.wedge",
+      "area": "pattern-info",
+      "name": "Rebuild wedge notch",
+      "name_es": "Reconstruir piquete en cuña",
+      "ref": "Convert to Wedge Notch",
+      "kind": "action",
+      "summary": "Turns a flattened notch back into the original wedge cut into the outline.",
+      "summary_es": "Convierte una muesca aplanada de nuevo en la cuña original recortada en el contorno.",
+      "where": "Right-click menu on points or lines selected with Edit Pattern, or on notches selected with the Notch tool",
+      "behaviour": [
+        "The straight replacement line is split and the wedge that was there before flattening is restored.",
+        "Used when the original outline is needed again after simulating on the flat outline."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63644010810649
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.angle",
+      "area": "pattern-info",
+      "name": "Notch angle",
+      "name_es": "Ángulo del piquete",
+      "ref": "Angle",
+      "kind": "property",
+      "summary": "Sets whether the notch stands square to its line or at an angle chosen by the user.",
+      "summary_es": "Determina si la muesca queda perpendicular a su línea o en un ángulo elegido por el usuario.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "enum",
+          "range": "Perpendicular | Custom",
+          "note": "Custom lets the user give the angle relative to the line."
+        }
+      ],
+      "behaviour": [
+        "Perpendicular keeps the notch at a right angle to the line at its position."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.direction",
+      "area": "pattern-info",
+      "name": "Corner notch direction",
+      "name_es": "Dirección del piquete en esquina",
+      "ref": "Direction",
+      "kind": "property",
+      "summary": "For a notch placed on a corner, decides whether it bisects the corner or leans to one of the two lines.",
+      "summary_es": "En una muesca colocada en una esquina, decide si la bisecta o se inclina hacia una de las dos líneas.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Point (Center) | Segment 1 | Segment 2"
+        }
+      ],
+      "behaviour": [
+        "Enabled only for notches created at a corner.",
+        "Point (Center): the notch lies midway between the two lines that form the corner.",
+        "Segment 1 / Segment 2: the notch is shifted towards one line or the other."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.flip",
+      "area": "pattern-info",
+      "name": "Flip notch side",
+      "name_es": "Voltear lado del piquete",
+      "ref": "Flip",
+      "kind": "property",
+      "summary": "Moves the notch mark to the opposite side of its line.",
+      "summary_es": "Mueve la marca de la muesca al lado opuesto de su línea.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Flip",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The option is shown only for symbols placed on an internal line."
+      ],
+      "sources": [
+        115013369268,
+        360000740568
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.grading-distance",
+      "area": "pattern-info",
+      "name": "Notch grading mode",
+      "name_es": "Modo de escalado del piquete",
+      "ref": "Grading Distance",
+      "kind": "property",
+      "summary": "Chooses how a notch is positioned on its line in the other graded sizes.",
+      "summary_es": "Elige cómo se coloca una muesca en su línea en las demás tallas del escalado.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Grading Distance",
+          "type": "enum",
+          "range": "Ratio | Fixed | Fixed Start Point"
+        }
+      ],
+      "behaviour": [
+        "Ratio: the notch keeps the same proportional position along the line in every size.",
+        "Fixed: the notch keeps the same distance from the start point of the line in every size; this mode can be chosen when importing DXF files.",
+        "Fixed Start Point: the starting points of all notches are fixed from the first size, and a Distance per size can be typed in the Distance Chart with the Edit Grading tool.",
+        "A per-size notch distance can be set only in Fixed Start Point mode.",
+        "The notch distance is edited with the Edit Grading tool."
+      ],
+      "sources": [
+        115013369268,
+        115015798567
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.length",
+      "area": "pattern-info",
+      "name": "Notch length",
+      "name_es": "Longitud del piquete",
+      "ref": "Length",
+      "kind": "property",
+      "summary": "Length of the notch mark.",
+      "summary_es": "Longitud de la marca de la muesca.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "The field is shown or hidden depending on the notch setting in Settings ▶ User Settings ▶ 2D.",
+        "Notches are exported at the configured size."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.link-to-point",
+      "area": "pattern-info",
+      "name": "Link notch to its point",
+      "name_es": "Vincular piquete a su punto",
+      "ref": "Link to Point",
+      "kind": "property",
+      "summary": "Ties a notch to the pattern point it sits on so that it is graded together with that point.",
+      "summary_es": "Vincula una muesca al punto del patrón donde se encuentra para que se escale junto con ese punto.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Link to Point",
+          "type": "bool",
+          "note": "Unchecked: the notch is graded on its own."
+        }
+      ],
+      "behaviour": [
+        "Only shown for notches that lie on a point; other notches are unaffected.",
+        "With the Edit Grading tool, clicking a linked notch selects the point instead, so the point's X/Y grading is what gets edited."
+      ],
+      "sources": [
+        115013369268,
+        115015798567
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.lock",
+      "area": "pattern-info",
+      "name": "Lock notch position",
+      "name_es": "Bloquear posición del piquete",
+      "ref": "Lock / Lock Position",
+      "kind": "property",
+      "summary": "Keeps a notch at a fixed place when the outline point where it was created is moved.",
+      "summary_es": "Mantiene una muesca en un lugar fijo cuando se mueve el punto del contorno donde se creó.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Lock",
+          "type": "bool"
+        },
+        {
+          "name": "Lock Position",
+          "type": "enum",
+          "range": "Start Point | End Point",
+          "note": "Which end of the line the fixed position is measured from."
+        }
+      ],
+      "behaviour": [
+        "Lock Position chooses the reference point used to hold the notch in place."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.name",
+      "area": "pattern-info",
+      "name": "Notch name",
+      "name_es": "Nombre del piquete",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "A label for the individual notch.",
+      "summary_es": "Una etiqueta para la muesca concreta.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.placement",
+      "area": "pattern-info",
+      "name": "Notch placement in seam allowance",
+      "name_es": "Colocación del piquete en el margen de costura",
+      "ref": "Notch Placement",
+      "kind": "property",
+      "summary": "Decides where and how a notch is drawn within the seam allowance.",
+      "summary_es": "Decide dónde y cómo se dibuja una muesca dentro del margen de costura.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Notch Placement",
+          "type": "enum",
+          "range": "Point (Center) | Seamline Extension | Point Perpendicular | Seam Allowance Perpendicular"
+        }
+      ],
+      "behaviour": [
+        "Point (Center): the notch is placed at the centre.",
+        "Seamline Extension: the notch continues the direction of the pattern outline.",
+        "Point Perpendicular: the notch is perpendicular at the segment point; only offered when Direction is Point (Center).",
+        "Seam Allowance Perpendicular: the notch is perpendicular to the seam allowance edge; only offered when Direction is Point (Center)."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch-property.type",
+      "area": "pattern-info",
+      "name": "Notch shape",
+      "name_es": "Forma del piquete",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Chooses the drawn and exported shape of the notch.",
+      "summary_es": "Elige la forma con la que se dibuja y se exporta la muesca.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "T | V | I | L | U | Box"
+        }
+      ],
+      "behaviour": [
+        "The default shape for new notches is a user setting (Settings ▶ User Settings ▶ 2D)."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch.add-at-point",
+      "area": "pattern-info",
+      "name": "Add notch at a point",
+      "name_es": "Añadir piquete en un punto",
+      "ref": "Add Notch",
+      "kind": "action",
+      "summary": "Creates a notch exactly on an existing outline point.",
+      "summary_es": "Crea una muesca exactamente sobre un punto del contorno existente.",
+      "where": "Right-click on a point with Edit Pattern or Edit Curve Point ▶ Add Notch",
+      "behaviour": [
+        "Available without switching to the Notch tool."
+      ],
+      "since": "6.1",
+      "sources": [
+        115013214287
+      ]
+    },
+    {
+      "key": "pattern-info.notch.add-point",
+      "area": "pattern-info",
+      "name": "Add point at a notch",
+      "name_es": "Añadir punto en un piquete",
+      "ref": "Add Point to Notch",
+      "kind": "action",
+      "summary": "Inserts a straight (non-curve) outline point at the position of a notch.",
+      "summary_es": "Inserta un punto del contorno recto (no curvo) en la posición de una muesca.",
+      "where": "Notch tool ▶ right-click on a notch ▶ Add Point to Notch",
+      "behaviour": [
+        "The point added is a straight point, not a curve point."
+      ],
+      "sources": [
+        115013214287
+      ]
+    },
+    {
+      "key": "pattern-info.notch.create",
+      "area": "pattern-info",
+      "name": "Notch tool",
+      "name_es": "Herramienta de piquete",
+      "ref": "Notch",
+      "kind": "tool",
+      "summary": "Places a notch mark on a pattern outline at the position pointed to, to help match seams accurately.",
+      "summary_es": "Coloca una marca de muesca en el contorno de un patrón en la posición indicada, para ayudar a casar las costuras con precisión.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Notch; 2D Toolbar ▶ Notch",
+      "params": [
+        {
+          "name": "Click on a segment",
+          "type": "modifier",
+          "note": "Creates a notch at the point under the pointer."
+        },
+        {
+          "name": "Right click on a segment",
+          "type": "modifier",
+          "note": "Opens the Notch window to place notches by ratio, length or count."
+        },
+        {
+          "name": "Drag a notch",
+          "type": "modifier",
+          "note": "Slides the notch along its line."
+        },
+        {
+          "name": "Right click while dragging",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window to type the displacement."
+        }
+      ],
+      "behaviour": [
+        "With the tool active, pointing at a place on a pattern outline creates the notch there (the manual describes hovering; a click to confirm is implied).",
+        "The new notch is selected and its properties appear in the Property Editor.",
+        "Notches can sit on pattern outlines and on internal lines.",
+        "If the pattern has a seam allowance, the notch is drawn in the seam allowance as well.",
+        "A notch made at a corner of a pattern with seam allowance shows up in only one of the two adjoining seam allowances, and which one is not controlled.",
+        "The same tool selects, moves and deletes notches.",
+        "Default shape and length of new notches come from Settings ▶ User Settings ▶ 2D.",
+        "While the pointer is over a pattern outline or an internal line, a red point previews where the notch will go.",
+        "A notch created by a click becomes the selection straight away and is drawn in yellow.",
+        "Clicking an existing notch selects it and highlights it in yellow.",
+        "The properties of the selected notch are shown in the Property Editor."
+      ],
+      "sources": [
+        115013214287,
+        115013214367,
+        115015735467,
+        115015735687
+      ]
+    },
+    {
+      "key": "pattern-info.notch.create-by-values",
+      "area": "pattern-info",
+      "name": "Create notches by measured split",
+      "name_es": "Crear piquetes por división medida",
+      "ref": "Notch ▶ right-click on outline (split window)",
+      "kind": "action",
+      "summary": "Opens a dialog on the pointed outline segment to place one or several notches at exact lengths, ratios or equal divisions.",
+      "summary_es": "Abre un cuadro de diálogo en el segmento del contorno indicado para colocar una o varias muescas con longitudes exactas, proporciones o divisiones iguales.",
+      "where": "Notch tool ▶ right-click on a pattern outline",
+      "params": [
+        {
+          "name": "Split Into Two Lines ▶ Line 1 / Line 2",
+          "type": "length",
+          "note": "Lengths of the two parts on either side of the right-clicked reference position; Line 1 is the shorter side, Line 2 the longer. Typing one fixes the other."
+        },
+        {
+          "name": "Split Into Two Lines ▶ Ratio (Line 1 / Line 2)",
+          "type": "percent",
+          "note": "Share of the whole line (100%) given to each part; e.g. 50 for the midpoint or 33.3 for a third."
+        },
+        {
+          "name": "Split by Length ▶ Segment Length",
+          "type": "length",
+          "note": "Interval at which marks are placed along the whole line."
+        },
+        {
+          "name": "Split by Length ▶ Number of Segments",
+          "type": "int",
+          "default": "2",
+          "note": "How many segments the line is divided into."
+        },
+        {
+          "name": "Split by Length ▶ Direction (Reverse Direction)",
+          "type": "bool",
+          "note": "Starts measuring from the other end of the line."
+        },
+        {
+          "name": "Uniform Split",
+          "type": "int",
+          "note": "Number of equal segments; notches go at every division."
+        }
+      ],
+      "behaviour": [
+        "The reference position is the place on the segment where the pointer was when the right button was pressed.",
+        "Line 1 always names the shorter side of the reference position and Line 2 the longer.",
+        "Notches are created according to the option filled in when the dialog is confirmed."
+      ],
+      "sources": [
+        115013214287
+      ]
+    },
+    {
+      "key": "pattern-info.notch.default-setting",
+      "area": "pattern-info",
+      "name": "Default notch shape and length",
+      "name_es": "Forma y longitud de piquete por defecto",
+      "ref": "User Settings ▶ 2D (notch)",
+      "kind": "setting",
+      "summary": "Preference giving the shape and length used for newly created notches.",
+      "summary_es": "Preferencia que define la forma y la longitud que se usan para las muescas nuevas.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ 2D",
+      "behaviour": [
+        "Also controls whether the Length field of a notch is visible in the Property Editor.",
+        "The preference page itself is documented outside this area."
+      ],
+      "sources": [
+        115013369268
+      ]
+    },
+    {
+      "key": "pattern-info.notch.delete",
+      "area": "pattern-info",
+      "name": "Delete notch",
+      "name_es": "Eliminar piquete",
+      "ref": "Notch ▶ Delete",
+      "kind": "action",
+      "summary": "Removes the selected notch.",
+      "summary_es": "Elimina la muesca seleccionada.",
+      "where": "Notch tool ▶ select a notch ▶ Delete key, or right-click ▶ Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Two equivalent routes: the Delete key, or Delete in the notch's right-click menu.",
+        "The notch can be removed with the Delete key after selecting it, or from its right-click menu."
+      ],
+      "sources": [
+        115013215447,
+        115015735467
+      ]
+    },
+    {
+      "key": "pattern-info.notch.length",
+      "area": "pattern-info",
+      "name": "Notch length",
+      "name_es": "Longitud del piquete",
+      "ref": "Notch Length",
+      "kind": "property",
+      "summary": "Length of the notch mark, editable per notch.",
+      "summary_es": "Longitud de la marca de la muesca, editable para cada muesca.",
+      "where": "Property Editor, with a notch selected",
+      "behaviour": [
+        "The field is shown only when the notch display preference is Actual Length.",
+        "With the preference Length Fixed to Screen the field is removed from the Property Editor."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115015735467,
+        115015735687
+      ]
+    },
+    {
+      "key": "pattern-info.notch.move",
+      "area": "pattern-info",
+      "name": "Move notch along its line",
+      "name_es": "Mover piquete a lo largo de su línea",
+      "ref": "Notch (move)",
+      "kind": "action",
+      "summary": "Dragging a notch with the Notch tool slides it along the outline or internal line it belongs to.",
+      "summary_es": "Al arrastrar una muesca con la herramienta Notch, esta se desliza a lo largo del contorno o de la línea interna a la que pertenece.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Notch; 2D Toolbar ▶ Notch",
+      "params": [
+        {
+          "name": "Right-click while dragging",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window."
+        },
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Exact distance to move the notch, confirmed with OK."
+        },
+        {
+          "name": "Moving Distance",
+          "type": "length",
+          "note": "Typed in the Moving Distance window, opened by right clicking during the drag."
+        }
+      ],
+      "behaviour": [
+        "The notch is dropped where the mouse button is released.",
+        "A single right-click during the drag switches to numeric entry: the notch moves by the Distance Moved value.",
+        "Dragging the notch and releasing the button drops it at the new position.",
+        "A right click made while the notch is being dragged opens the Moving Distance window; the notch is moved by the value entered."
+      ],
+      "sources": [
+        115013214367,
+        115015735467
+      ]
+    },
+    {
+      "key": "pattern-info.notch.on-seam-allowance",
+      "area": "pattern-info",
+      "name": "Notches repeated on the seam allowance",
+      "name_es": "Piquetes repetidos en el margen de costura",
+      "ref": "Notch on Seam Allowance",
+      "kind": "concept",
+      "summary": "A notch is drawn twice: on the pattern outline and on the outer edge of the seam allowance of that outline.",
+      "summary_es": "La muesca se dibuja dos veces: en el contorno del patrón y en el borde exterior del margen de costura de ese contorno.",
+      "where": "",
+      "behaviour": [
+        "Adding a notch to an outline that has seam allowance shows it on both lines.",
+        "Adding seam allowance to an outline that already has a notch copies the notch to the allowance.",
+        "For a notch at a corner that has seam allowance, the manual says the copy lands on one of the two sides of the allowance without a fixed rule."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115015735467
+      ]
+    },
+    {
+      "key": "pattern-info.notch.place-by-value",
+      "area": "pattern-info",
+      "name": "Place notches by ratio, length or count",
+      "name_es": "Colocar piquetes por proporción, longitud o número",
+      "ref": "Notch window (Split into Two Lines / Split by Length / Uniform Split)",
+      "kind": "action",
+      "summary": "Dialog opened by right clicking a segment with the notch tool; it places one or several notches at exact positions along that line.",
+      "summary_es": "Cuadro de diálogo que se abre al hacer clic con el botón derecho en un segmento con la herramienta Notch; coloca una o varias muescas en posiciones exactas a lo largo de esa línea.",
+      "where": "2D window: right click on a segment with the Notch tool",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Split into Two Lines | Split by Length | Uniform Split",
+          "note": "Two Lines: one notch dividing the line in two. By Length: notches repeated at a fixed interval. Uniform: equal parts."
+        },
+        {
+          "name": "Line 1",
+          "type": "percent",
+          "note": "Split into Two Lines: share of the shorter side. Line 1 and Line 2 add up to 100%."
+        },
+        {
+          "name": "Line 2",
+          "type": "percent",
+          "note": "Split into Two Lines: share of the longer side."
+        },
+        {
+          "name": "Segment Length",
+          "type": "length",
+          "note": "Split by Length: interval between consecutive notches."
+        },
+        {
+          "name": "Number of Segments",
+          "type": "int",
+          "note": "How many pieces the line is divided into; used by Split by Length and by Uniform Split."
+        },
+        {
+          "name": "Direction / Reverse Direction",
+          "type": "bool",
+          "note": "Split by Length: starts adding the points from the other end of the line."
+        }
+      ],
+      "behaviour": [
+        "In Split into Two Lines the shorter side from the reference point is called Line 1 and the longer one Line 2.",
+        "Typing a ratio in either Line 1 or Line 2 is enough; the other one is the remainder up to 100%.",
+        "Uniform Split spaces the notches evenly along the whole line."
+      ],
+      "sources": [
+        115015735467
+      ]
+    },
+    {
+      "key": "pattern-info.notch.properties",
+      "area": "pattern-info",
+      "name": "Notch properties",
+      "name_es": "Propiedades del piquete",
+      "ref": "Notch Properties",
+      "kind": "property",
+      "summary": "Inspector fields of a selected notch: its name, its shape type, the angle it makes with the line, which way it points at a corner and on which side of the line it is drawn.",
+      "summary_es": "Campos del inspector de una muesca seleccionada: su nombre, su tipo de forma, el ángulo que forma con la línea, hacia dónde apunta en una esquina y en qué lado de la línea se dibuja.",
+      "where": "Property Editor, with a notch selected by the Notch tool",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Renames the notch."
+        },
+        {
+          "name": "Type",
+          "type": "choice-list",
+          "note": "Shape of the notch; the manual does not list the choices here."
+        },
+        {
+          "name": "Angle",
+          "type": "enum",
+          "range": "Perpendicular | Custom",
+          "note": "Perpendicular keeps the notch at a right angle to its segment; Custom lets the angle relative to the segment be set."
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Point (Center) | Segment 1 | Segment 2",
+          "note": "Only shown for a notch created at a corner. Center places it on the corner itself, the other two lean it towards one of the two segments that meet there."
+        },
+        {
+          "name": "Flip",
+          "type": "bool",
+          "note": "Draws the notch on the opposite side of the segment."
+        }
+      ],
+      "behaviour": [
+        "The Direction field exists only for notches placed at a corner point.",
+        "Custom angle is measured with respect to the segment the notch sits on."
+      ],
+      "sources": [
+        115015735687
+      ]
+    },
+    {
+      "key": "pattern-info.notch.select",
+      "area": "pattern-info",
+      "name": "Select notch",
+      "name_es": "Seleccionar piquete",
+      "ref": "Notch (select)",
+      "kind": "action",
+      "summary": "Clicking a notch with the Notch tool selects it for editing, moving or deleting.",
+      "summary_es": "Al hacer clic en una muesca con la herramienta Notch, se selecciona para editarla, moverla o eliminarla.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Notch; 2D Toolbar ▶ Notch",
+      "shortcut": "Ctrl+A",
+      "behaviour": [
+        "Works on notches on pattern outlines and on internal lines.",
+        "A selected notch is highlighted in yellow.",
+        "Ctrl+A with the Notch tool active selects every notch."
+      ],
+      "sources": [
+        115013214367
+      ]
+    },
+    {
+      "key": "pattern-info.pattern-symbol.delete",
+      "area": "pattern-info",
+      "name": "Delete pattern symbol",
+      "name_es": "Eliminar símbolo de patrón",
+      "ref": "Delete (Pattern Symbol)",
+      "kind": "action",
+      "summary": "Removes a pattern symbol from its segment.",
+      "summary_es": "Elimina un símbolo del patrón de su segmento.",
+      "where": "2D Toolbar ▶ Pattern Symbol or Edit Annotation (Main Menu ▶ 2D Pattern ▶ Pattern Annotation) ▶ click the segment ▶ right-click ▶ Delete",
+      "shortcut": "Delete",
+      "sources": [
+        115015802448,
+        360000726407
+      ]
+    },
+    {
+      "key": "pattern-info.pattern-symbol.line-type",
+      "area": "pattern-info",
+      "name": "Pattern symbol shape",
+      "name_es": "Forma del símbolo de patrón",
+      "ref": "Line Type",
+      "kind": "property",
+      "summary": "Chooses which symbol shape is drawn.",
+      "summary_es": "Elige qué forma de símbolo se dibuja.",
+      "where": "2D Toolbar ▶ Pattern Symbol or Edit Annotation (Main Menu ▶ 2D Pattern ▶ Pattern Annotation) ▶ Property Editor ▶ Line Type",
+      "params": [
+        {
+          "name": "Line Type",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "A newly added symbol is a Place on Fold symbol."
+      ],
+      "sources": [
+        360000740568
+      ]
+    },
+    {
+      "key": "pattern-info.pattern-symbol.properties",
+      "area": "pattern-info",
+      "name": "Pattern symbol name",
+      "name_es": "Nombre del símbolo de patrón",
+      "ref": "Name (Pattern Symbol)",
+      "kind": "property",
+      "summary": "Clicking a pattern symbol shows its properties in the Property Editor, starting with an editable name.",
+      "summary_es": "Al hacer clic en un símbolo del patrón, sus propiedades aparecen en el Property Editor, empezando por un nombre editable.",
+      "where": "2D Toolbar ▶ Pattern Symbol or Edit Annotation (Main Menu ▶ 2D Pattern ▶ Pattern Annotation) ▶ Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Line Type",
+          "type": "choice-list",
+          "note": "Kind of symbol drawn; the choices are not listed in this article (the default is Place on Fold 1)."
+        },
+        {
+          "name": "Flip",
+          "type": "bool",
+          "note": "Moves the symbol to the other side of the line. Only offered for a symbol on an internal line."
+        }
+      ],
+      "behaviour": [
+        "The other properties of a symbol are Line Type and, on internal lines, Flip.",
+        "The symbol can be picked for editing with either the Pattern Symbol tool or the Edit Annotation tool."
+      ],
+      "sources": [
+        115015816148,
+        360000740568
+      ]
+    },
+    {
+      "key": "pattern-info.pattern-symbol.select",
+      "area": "pattern-info",
+      "name": "Select pattern symbols",
+      "name_es": "Seleccionar símbolos de patrón",
+      "ref": "Select (Pattern Symbol)",
+      "kind": "action",
+      "summary": "Selects a pattern symbol by clicking the outline or internal line that carries it.",
+      "summary_es": "Selecciona un símbolo del patrón haciendo clic en el contorno o en la línea interna que lo lleva.",
+      "where": "2D Toolbar ▶ Pattern Symbol or Edit Annotation (Main Menu ▶ 2D Pattern ▶ Pattern Annotation)",
+      "shortcut": "Ctrl+A",
+      "behaviour": [
+        "The selected symbol is highlighted.",
+        "Ctrl+A selects every pattern symbol.",
+        "Works with either the Pattern Symbol tool or the Edit Annotation tool."
+      ],
+      "sources": [
+        360000726407
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.corner-type",
+      "area": "pattern-info",
+      "name": "Seam allowance corner type",
+      "name_es": "Tipo de esquina del margen de costura",
+      "ref": "Corner Type ▶ Intersection",
+      "kind": "property",
+      "summary": "Sets the corner construction of the seam allowance at a selected outline point.",
+      "summary_es": "Define la construcción de la esquina del margen de costura en un punto del contorno seleccionado.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool ▶ Corner Type",
+      "params": [
+        {
+          "name": "Intersection",
+          "type": "enum",
+          "note": "8 options; Extension, Perpendicular and Turnback are the three the manual names."
+        }
+      ],
+      "behaviour": [
+        "Shown when a point of the pattern outline is selected.",
+        "Setting a Hem Allowance changes both corners of the line to Turnback automatically.",
+        "Hem Allowance requires both corners to be Extension, Perpendicular or Turnback.",
+        "The manual attaches a version 2026.1 note to this option but does not state outright that it was introduced then."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.create",
+      "area": "pattern-info",
+      "name": "Seam allowance tool",
+      "name_es": "Herramienta de margen de costura",
+      "ref": "Seam Allowance",
+      "kind": "tool",
+      "summary": "Adds a seam allowance to the pattern outline that is clicked.",
+      "summary_es": "Añade un margen de costura al contorno del patrón en el que se hace clic.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Seam Allowance; 2D Toolbar ▶ Seam Allowance",
+      "params": [
+        {
+          "name": "Click on a segment",
+          "type": "modifier",
+          "note": "Creates the allowance if the segment has none; otherwise selects it."
+        }
+      ],
+      "behaviour": [
+        "Clicking a pattern outline with the tool adds the allowance, drawn in grey outside the outline.",
+        "By default the allowance cannot be edited directly: it is regenerated from the pattern outline, so the outline is what must be edited.",
+        "All seam allowances stay visible while this tool is active, even if Show Seam Allowance is off.",
+        "The same tool selects and deletes seam allowances and gives access to their properties.",
+        "A new allowance is drawn in light grey outside the line.",
+        "Clicking a line that already has allowance selects the allowance; its segment is highlighted in yellow.",
+        "The allowance belongs to the segment it was created on: width and corner type are edited per segment.",
+        "Works on pattern outlines and on internal lines."
+      ],
+      "sources": [
+        115013215727,
+        115013215787,
+        115015631887,
+        115015632207,
+        115015714428
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.custom",
+      "area": "pattern-info",
+      "name": "Custom seam allowance editing",
+      "name_es": "Edición libre del margen de costura",
+      "ref": "Custom Seam Allowance",
+      "kind": "property",
+      "summary": "Switches a pattern's seam allowances between automatic generation from presets and free 2D editing.",
+      "summary_es": "Cambia los márgenes de costura de un patrón entre la generación automática a partir de preajustes y la edición libre en 2D.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool",
+      "params": [
+        {
+          "name": "Custom Seam Allowance",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Off: allowances follow the default presets and cannot be edited as geometry.",
+        "Off: when the pattern outline is edited the allowance follows and snaps to the new outline automatically.",
+        "On: every seam allowance of the whole pattern can be edited with the normal 2D editing tools.",
+        "On: when the outline is edited the allowance keeps its own shape until it is refreshed with F4."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.delete",
+      "area": "pattern-info",
+      "name": "Delete seam allowance",
+      "name_es": "Eliminar margen de costura",
+      "ref": "Seam Allowance ▶ Delete",
+      "kind": "action",
+      "summary": "Removes the seam allowance of the selected outline.",
+      "summary_es": "Elimina el margen de costura del contorno seleccionado.",
+      "where": "Seam Allowance tool ▶ select the outline ▶ Delete key, or right-click ▶ Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Two equivalent routes: the Delete key, or Delete in the right-click menu of the outline.",
+        "Select the outline or internal line that carries the allowance first; it turns yellow."
+      ],
+      "sources": [
+        115013370348,
+        115015714428
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.hem-allowance",
+      "area": "pattern-info",
+      "name": "Hem allowance (automatic turned hem)",
+      "name_es": "Margen de dobladillo (dobladillo automático)",
+      "ref": "Width ▶ Hem Allowance",
+      "kind": "property",
+      "summary": "Depth of a hem that is turned back: the program builds the folded hem behind the pattern and sews it without manual steps.",
+      "summary_es": "Profundidad de un dobladillo que se vuelve hacia el revés: el programa construye el dobladillo doblado por detrás del patrón y lo cose sin pasos manuales.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool ▶ Width",
+      "params": [
+        {
+          "name": "Hem Allowance",
+          "type": "length",
+          "default": "0.0",
+          "note": "Width (mm); 0 means no hem."
+        }
+      ],
+      "behaviour": [
+        "Workflow: Seam Allowance tool, click the outline to turn back (for example the bottom hem), type Hem Allowance and press Enter, then simulate.",
+        "The hem zone is drawn in light purple in the 2D window and the hem folds up behind the pattern in the 3D window.",
+        "Both corners of the line switch to the Turnback corner type automatically.",
+        "The value applies to every connected line of the same hem; they need not be selected one by one.",
+        "Clicking the light purple hem zone with the Seam Allowance tool selects all lines of that hem.",
+        "Entering 0 removes the hem.",
+        "Total width equals Seam Allowance plus Hem Allowance, e.g. 10 mm + 20 mm = 30 mm.",
+        "2D display has three parts: the light purple hem zone that folds back, the seam allowance remaining below it, and a purple line inside the pattern showing where the hem edge lands once folded.",
+        "Enabled only when both corners of the line are Extension, Perpendicular or Turnback; any other corner type disables it.",
+        "Two neighbouring lines cannot both have a hem (top and bottom lines can; bottom and side cannot).",
+        "Only a single fold is supported.",
+        "The hem uses the same fabric as its pattern.",
+        "Each pattern gets its own hem; hems of adjacent patterns are not sewn to one another.",
+        "Not available in version 2026.1 and earlier."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.hem-ironing",
+      "area": "pattern-info",
+      "name": "Iron the folded hem",
+      "name_es": "Planchar el dobladillo doblado",
+      "ref": "Ironing",
+      "kind": "property",
+      "summary": "Presses the automatic hem fold flat during simulation.",
+      "summary_es": "Plancha el dobladillo automático para dejarlo plano durante la simulación.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool",
+      "params": [
+        {
+          "name": "Ironing",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Available only when Hem Allowance is greater than 0.",
+        "Takes effect when the garment is simulated."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.lock",
+      "area": "pattern-info",
+      "name": "Lock seam allowance",
+      "name_es": "Bloquear margen de costura",
+      "ref": "Lock Seam Allowance",
+      "kind": "property",
+      "summary": "Protects seam allowances from being selected or clicked by the 2D editing tools.",
+      "summary_es": "Protege los márgenes de costura para que las herramientas de edición 2D no puedan seleccionarlos ni hacer clic en ellos.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool",
+      "params": [
+        {
+          "name": "Lock Seam Allowance",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Locked: 2D editing tools cannot select or act on the allowances.",
+        "Unlocked: the allowances can be clicked and edited."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.refresh",
+      "area": "pattern-info",
+      "name": "Refresh custom seam allowance",
+      "name_es": "Actualizar margen de costura personalizado",
+      "ref": "F4 (refresh seam allowance)",
+      "kind": "action",
+      "summary": "Regenerates a custom seam allowance so that it follows the current pattern outline again.",
+      "summary_es": "Regenera un margen de costura personalizado para que vuelva a seguir el contorno actual del patrón.",
+      "where": "Keyboard, with Custom Seam Allowance on",
+      "shortcut": "F4",
+      "behaviour": [
+        "Needed only when Custom Seam Allowance is on, because then outline edits do not move the allowance."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.seam-type",
+      "area": "pattern-info",
+      "name": "Seam allowance end shape",
+      "name_es": "Forma de los extremos del margen de costura",
+      "ref": "Seam Type (Start / End / Intersection)",
+      "kind": "property",
+      "summary": "Chooses how a seam allowance is finished at its start, at its end and where two allowances meet.",
+      "summary_es": "Elige cómo se remata un margen de costura en su inicio, en su final y donde se encuentran dos márgenes.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool ▶ Seam Type",
+      "params": [
+        {
+          "name": "Start",
+          "type": "enum",
+          "note": "3 options; active when an allowance exists only at the start point."
+        },
+        {
+          "name": "End",
+          "type": "enum",
+          "note": "3 options; active when an allowance exists only at the end point."
+        },
+        {
+          "name": "Intersection",
+          "type": "enum",
+          "note": "6 options, 8 from version 2026.1; active when allowances exist on both sides of the point."
+        }
+      ],
+      "behaviour": [
+        "Which of Start, End and Intersection is active depends on the selected point and on which sides carry an allowance.",
+        "The option names are shown as icons in the manual and are not spelled out, apart from Extension, Perpendicular and Turnback mentioned for hems.",
+        "Which of the three fields is enabled depends on the selected point and on where allowances exist around the segment.",
+        "Start and End shape the free ends of an allowance; Intersection shapes the place where allowances meet.",
+        "The manual does not name the three end shapes or the six intersection shapes in this article."
+      ],
+      "sources": [
+        115013370408,
+        115015631887
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.select",
+      "area": "pattern-info",
+      "name": "Select seam allowance",
+      "name_es": "Seleccionar margen de costura",
+      "ref": "Seam Allowance (select)",
+      "kind": "action",
+      "summary": "Clicking an outline that carries a seam allowance selects that allowance.",
+      "summary_es": "Al hacer clic en un contorno que lleva margen de costura, se selecciona ese margen.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Seam Allowance; 2D Toolbar ▶ Seam Allowance",
+      "behaviour": [
+        "The pattern outline under the selected allowance is highlighted in yellow.",
+        "Clicking a line or a point of the outline shows the matching seam allowance options in the Property Editor.",
+        "Which options are active depends on whether a line or a point is selected."
+      ],
+      "sources": [
+        115013215747,
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.show",
+      "area": "pattern-info",
+      "name": "Show or hide seam allowances",
+      "name_es": "Mostrar u ocultar márgenes de costura",
+      "ref": "Show Seam Allowance",
+      "kind": "mode",
+      "summary": "Display toggle for seam allowances in the 2D window and in Print Layout Mode.",
+      "summary_es": "Interruptor de visibilidad de los márgenes de costura en la ventana 2D y en el Print Layout Mode.",
+      "where": "Main Menu ▶ Display ▶ 2D Pattern ▶ Show Seam Allowance; 2D Window ▶ 2D Pattern Display ▶ Show Seam Allowance",
+      "behaviour": [
+        "Menu and vertical toggle bar locations apply from version 5.0; the same path hides them again.",
+        "In version 4.2 and earlier the toggle was Show Seam Allowance in the right-click menu on empty 2D space with Transform Pattern.",
+        "While the Seam Allowance tool is active all allowances are shown regardless of the toggle.",
+        "The toggle also works in Print Layout Mode.",
+        "Allowances are visible by default, so the first use of the command hides them.",
+        "Choosing it again shows them."
+      ],
+      "sources": [
+        115013215787,
+        115015632207
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.smooth-intersection",
+      "area": "pattern-info",
+      "name": "Smooth seam allowance intersection",
+      "name_es": "Suavizar intersección de márgenes",
+      "ref": "Smooth Intersection",
+      "kind": "property",
+      "summary": "Blends the step between two adjoining seam allowances of different widths into a smooth connection.",
+      "summary_es": "Suaviza el escalón entre dos márgenes de costura contiguos de distinta anchura para convertirlo en una transición fluida.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool",
+      "behaviour": [
+        "Applied at the intersection between the allowances of two line segments whose widths differ.",
+        "The manual notes that Smooth Intersection is not supported in version 2026.1."
+      ],
+      "sources": [
+        115013370408
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.texture-opacity",
+      "area": "pattern-info",
+      "name": "Seam allowance texture opacity",
+      "name_es": "Opacidad de textura en margen de costura",
+      "ref": "Seam Allowance Texture Opacity",
+      "kind": "setting",
+      "summary": "Preference for how strongly the fabric texture is drawn inside seam allowances in the 2D window.",
+      "summary_es": "Preferencia sobre la intensidad con la que se dibuja la textura del tejido dentro de los márgenes de costura en la ventana 2D.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ User Interface ▶ Appearance",
+      "params": [
+        {
+          "name": "Seam Allowance Texture Opacity",
+          "type": "percent",
+          "range": "0-100",
+          "default": "60"
+        }
+      ],
+      "behaviour": [
+        "The 2D window updates immediately when the value changes.",
+        "Lower values make the allowance easier to tell from the pattern; 100 shows the texture at full strength."
+      ],
+      "sources": [
+        115013215787
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.texture-preview",
+      "area": "pattern-info",
+      "name": "Fabric and graphics in seam allowance",
+      "name_es": "Tejido y gráficos en el margen de costura",
+      "ref": "View Texture and Graphic in Seam Allowance",
+      "kind": "concept",
+      "summary": "When seam allowances are shown, the fabric texture and any graphics continue into the allowance, drawn semi-transparent.",
+      "summary_es": "Cuando se muestran los márgenes de costura, la textura del tejido y los gráficos continúan dentro del margen, dibujados semitransparentes.",
+      "where": "2D window, with Show Seam Allowance on",
+      "behaviour": [
+        "Default opacity of the texture in the allowance is 60%.",
+        "The texture in the allowance follows the pattern when it is moved, rotated, edited or resized.",
+        "Lets the user check how prints and graphics run past the seam line."
+      ],
+      "sources": [
+        115013215787
+      ]
+    },
+    {
+      "key": "pattern-info.seam-allowance.width",
+      "area": "pattern-info",
+      "name": "Seam allowance width",
+      "name_es": "Ancho del margen de costura",
+      "ref": "Width ▶ Seam Allowance",
+      "kind": "property",
+      "summary": "Width of the seam allowance for the selected line or point.",
+      "summary_es": "Anchura del margen de costura de la línea o el punto seleccionados.",
+      "where": "Property Editor, with a seam allowance line or point selected by the Seam Allowance tool ▶ Width",
+      "params": [
+        {
+          "name": "Seam Allowance",
+          "type": "length",
+          "note": "Shown in millimetres (Width (mm))."
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Can be entered per line or per point.",
+        "The manual notes that seam allowance width by point is not supported in version 2026.1.",
+        "Adds to Hem Allowance: the total width outside the outline is seam allowance plus hem allowance."
+      ],
+      "sources": [
+        115013370408,
+        115015631887
+      ]
+    },
+    {
+      "key": "pattern-info.select-move-annotation",
+      "area": "pattern-info",
+      "name": "Select and move pattern annotation",
+      "name_es": "Seleccionar y mover anotación de patrón",
+      "ref": "Select/Move Pattern Annotation",
+      "kind": "tool",
+      "summary": "Drags pattern annotations to a new place and deletes them.",
+      "summary_es": "Arrastra las anotaciones del patrón a otro lugar y las elimina.",
+      "where": "2D Toolbar ▶ Select/Move Pattern Annotation",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Clicking and dragging an annotation moves it.",
+        "Right-click ▶ Delete removes the annotation; so does the Delete key with the annotation selected.",
+        "The manual documents the same move and delete functions under a second tool name, Edit Annotation."
+      ],
+      "sources": [
+        360000476728
+      ]
+    },
+    {
+      "key": "pattern-info.symbol.create",
+      "area": "pattern-info",
+      "name": "Pattern symbol tool",
+      "name_es": "Herramienta de símbolo de patrón",
+      "ref": "Pattern Symbol",
+      "kind": "tool",
+      "summary": "Adds a production instruction mark, such as a place-on-fold sign, to a pattern outline or internal line.",
+      "summary_es": "Añade una marca de instrucción de producción, como la marca de al doblez, a un contorno o a una línea interna del patrón.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Pattern Annotation ▶ Pattern Symbol; 2D Toolbar ▶ Pattern Symbol",
+      "shortcut": "Ctrl+A (select all symbols)",
+      "params": [
+        {
+          "name": "Shift+click",
+          "type": "modifier",
+          "note": "Adds further outlines or internal lines to the selection so several get a symbol."
+        },
+        {
+          "name": "Drag in the 2D window",
+          "type": "modifier",
+          "note": "Box-selects several segments at once."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held while clicking, puts symbols on several segments."
+        },
+        {
+          "name": "Click on a segment",
+          "type": "modifier",
+          "note": "Creates one symbol on that segment."
+        },
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Selects several segments at once."
+        },
+        {
+          "name": "Lasso Selection",
+          "type": "modifier",
+          "note": "Selects several segments with a free outline."
+        }
+      ],
+      "behaviour": [
+        "Hovering a pattern outline or internal line highlights it in light blue; clicking puts a symbol on that segment.",
+        "The symbol created by default is Place on Fold 1.",
+        "Several segments can receive a symbol together: Shift-click them, drag a box, or use Polygon Lasso Selection.",
+        "Symbols are hidden and shown with the Show Annotations toggle.",
+        "The manual in this bundle does not list the other symbol types or their properties.",
+        "A click on an outline or internal line adds a symbol to that segment.",
+        "The symbol added by default is Place on Fold.",
+        "Dragging a box or using lasso selection applies symbols to several segments at once.",
+        "Using the tool turns on the display of annotations and symbols.",
+        "The segment under the pointer is highlighted in light blue before the click.",
+        "A new symbol is of the type Place on Fold 1 by default.",
+        "A symbol is selected by selecting the outline or internal line that carries it; it is then highlighted in yellow.",
+        "Ctrl+A selects every pattern symbol.",
+        "Symbols can be placed on pattern outlines and on internal lines."
+      ],
+      "sources": [
+        115014763827,
+        115015802448,
+        115015816148,
+        360000767328
+      ]
+    }
+  ]
+}

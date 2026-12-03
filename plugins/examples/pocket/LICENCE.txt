@@ -1,0 +1,2 @@
+This example is part of Looma and is under Looma's licence: PolyForm Noncommercial 1.0.0
+(https://polyformproject.org/licenses/noncommercial/1.0.0).

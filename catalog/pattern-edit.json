@@ -1,0 +1,3409 @@
+{
+  "file": "pattern-edit",
+  "entries": [
+    {
+      "key": "pattern-edit.add-point",
+      "area": "pattern-edit",
+      "name": "Add point on a segment",
+      "name_es": "Añadir punto en un segmento",
+      "ref": "Add Point/Split Line",
+      "kind": "tool",
+      "summary": "Clicking a segment inserts a segment point there, dividing the segment in two.",
+      "summary_es": "Al hacer clic en un segmento se inserta ahí un punto de segmento, dividiendo el segmento en dos.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Add Point/Split Line; 2D toolbar ▶ Add Point/Split Line",
+      "behaviour": [
+        "Hovering a segment shows the Smart Guide and snaps the pointer to intersections with the segment (since 7.0).",
+        "Right-clicking a line opens the Split Line window for placement by numbers.",
+        "Points can be added on pattern outlines and on internal lines.",
+        "Every added point divides the line into separate segments.",
+        "Right-clicking a segment and choosing Split opens the Split Line window for exact divisions."
+      ],
+      "sources": [
+        115000375727,
+        115012181207
+      ]
+    },
+    {
+      "key": "pattern-edit.align-points",
+      "area": "pattern-edit",
+      "name": "Align points",
+      "name_es": "Alinear puntos",
+      "ref": "Align Points",
+      "kind": "action",
+      "summary": "Lines up several selected points along one direction, relative to their extremes, their middle or a chosen reference point.",
+      "summary_es": "Alinea varios puntos seleccionados en una misma dirección, respecto a sus extremos, su punto medio o un punto de referencia elegido.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the reference point of a multi-point selection",
+      "params": [
+        {
+          "name": "Alignment",
+          "type": "enum",
+          "range": "Left | Center | Right | Top | Middle | Bottom | To Point (X-Axis) | To Point (Y-Axis)"
+        }
+      ],
+      "behaviour": [
+        "The point that is right-clicked acts as the reference for the To Point options.",
+        "The manual asks for more than two selected points."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115000306688
+      ]
+    },
+    {
+      "key": "pattern-edit.apply-instance",
+      "area": "pattern-edit",
+      "name": "Apply instance linked editing",
+      "name_es": "Aplicar edición vinculada de instancia",
+      "ref": "Apply Linked Editing – Instance Pattern",
+      "kind": "action",
+      "summary": "Links existing identical patterns so that later edits are repeated identically, not mirrored, on each of them.",
+      "summary_es": "Vincula patrones idénticos ya existentes para que las ediciones posteriores se repitan de forma idéntica, no reflejada, en cada uno de ellos.",
+      "where": "2D window ▶ Transform Pattern or Edit Pattern tool ▶ right-click on a Patterns ▶ Apply Linked Editing – Instance Pattern",
+      "behaviour": [
+        "Linked patterns are highlighted in yellow-green.",
+        "From then on they are edited at the same time."
+      ],
+      "sources": [
+        115012377628
+      ]
+    },
+    {
+      "key": "pattern-edit.apply-linked-editing",
+      "area": "pattern-edit",
+      "name": "Link two existing patterns",
+      "name_es": "Enlazar dos patrones existentes",
+      "ref": "Apply Linked Editing",
+      "kind": "action",
+      "summary": "Establishes linked editing between two patterns that already exist, without cloning.",
+      "summary_es": "Establece edición vinculada entre dos patrones que ya existen, sin clonarlos.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on both unlinked patterns ▶ Apply Linked Editing",
+      "sources": [
+        115000354528
+      ]
+    },
+    {
+      "key": "pattern-edit.apply-symmetry",
+      "area": "pattern-edit",
+      "name": "Apply symmetric linked editing",
+      "name_es": "Aplicar edición vinculada simétrica",
+      "ref": "Apply Linked Editing – Symmetry Pattern",
+      "kind": "action",
+      "summary": "Links existing identical patterns so that later edits are mirrored from one to the other.",
+      "summary_es": "Vincula patrones idénticos ya existentes para que las ediciones posteriores se reflejen de uno a otro.",
+      "where": "2D window ▶ Transform Pattern or Edit Pattern tool ▶ right-click on a Patterns ▶ Apply Linked Editing – Symmetry Pattern",
+      "behaviour": [
+        "Applied to the patterns that are to be linked; the manual describes it for identical patterns.",
+        "Linked patterns are highlighted in light blue.",
+        "From then on they are edited symmetrically at the same time."
+      ],
+      "sources": [
+        115012377668
+      ]
+    },
+    {
+      "key": "pattern-edit.apply-symmetry-with-sewing",
+      "area": "pattern-edit",
+      "name": "Apply symmetric linked editing with sewing",
+      "name_es": "Aplicar edición vinculada simétrica con costura",
+      "ref": "Apply Linked Editing – Symmetry Pattern (with Sewing)",
+      "kind": "action",
+      "summary": "Links existing identical patterns so that later edits, including edits to their sewing lines, are mirrored from one to the other.",
+      "summary_es": "Vincula patrones idénticos ya existentes para que las ediciones posteriores, incluidas las de sus líneas de costura, se reflejen de uno a otro.",
+      "where": "2D window ▶ Transform Pattern or Edit Pattern tool ▶ right-click on a Patterns ▶ Apply Linked Editing – Symmetry Pattern (with Sewing)",
+      "behaviour": [
+        "Linked patterns are highlighted in blue.",
+        "Pattern edits and sewing-line edits are both carried over symmetrically."
+      ],
+      "sources": [
+        115012377688
+      ]
+    },
+    {
+      "key": "pattern-edit.bezier.delete-handle",
+      "area": "pattern-edit",
+      "name": "Delete Bézier handles",
+      "name_es": "Eliminar manejadores Bézier",
+      "ref": "Delete Point (handle)",
+      "kind": "action",
+      "summary": "Removes a handle of a Bézier point, which turns the curve it controlled back into a straight line.",
+      "summary_es": "Elimina un manejador de un punto Bézier, lo que devuelve a línea recta la curva que controlaba.",
+      "where": "Edit Curve Point or Edit Pattern ▶ right-click on a handle end ▶ Delete Point, or select it and press Delete",
+      "params": [
+        {
+          "name": "Alt",
+          "type": "modifier",
+          "note": "Selecting the segment point with Alt held removes both handles at once."
+        }
+      ],
+      "sources": [
+        115002753388
+      ]
+    },
+    {
+      "key": "pattern-edit.bezier.edit-handles",
+      "area": "pattern-edit",
+      "name": "Edit Bézier handles",
+      "name_es": "Editar manejadores Bézier",
+      "ref": "Bézier handles",
+      "kind": "action",
+      "summary": "Clicking a segment point of a Bézier curve reveals its handles; dragging a handle end reshapes the curve.",
+      "summary_es": "Al hacer clic en un punto de segmento de una curva Bézier se muestran sus manejadores; al arrastrar el extremo de un manejador se modifica la forma de la curva.",
+      "where": "Edit Curve Point or Edit Pattern ▶ click a segment point on a Bézier curve",
+      "params": [
+        {
+          "name": "Alt",
+          "type": "modifier",
+          "note": "While dragging a handle end, changes the curve on that side only."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "While dragging the curve, keeps the handle angle and changes only the curvature."
+        }
+      ],
+      "sources": [
+        115002753388
+      ]
+    },
+    {
+      "key": "pattern-edit.bezier.from-segment-point",
+      "area": "pattern-edit",
+      "name": "Turn a corner into a Bézier point",
+      "name_es": "Convertir una esquina en punto Bézier",
+      "ref": "Convert a Segment Point to a Bézier Curve",
+      "kind": "action",
+      "summary": "Holding Alt and dragging a segment point pulls handles out of it, making the adjoining segments Bézier curves.",
+      "summary_es": "Si se mantiene pulsada Alt y se arrastra un punto de segmento, se extraen manejadores de él, convirtiendo los segmentos contiguos en curvas Bézier.",
+      "where": "Edit Curve Point or Edit Pattern ▶ Alt + drag a segment point",
+      "params": [
+        {
+          "name": "Alt",
+          "type": "modifier",
+          "note": "Required while dragging the segment point."
+        }
+      ],
+      "behaviour": [
+        "The blue handles appear as soon as the conversion happens."
+      ],
+      "sources": [
+        115002753388
+      ]
+    },
+    {
+      "key": "pattern-edit.change-length",
+      "area": "pattern-edit",
+      "name": "Set segment length",
+      "name_es": "Fijar la longitud de un segmento",
+      "ref": "Change Length",
+      "kind": "action",
+      "summary": "Resizes a segment to a typed length, in a chosen direction.",
+      "summary_es": "Cambia el tamaño de un segmento a una longitud introducida, en una dirección elegida.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a segment ▶ Change Length",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "New length of the segment."
+        },
+        {
+          "name": "Direction",
+          "type": "choice-list",
+          "note": "Which way the segment grows or shrinks."
+        },
+        {
+          "name": "Lock Curve Points",
+          "type": "bool",
+          "note": "When a neighbouring line is a curve its curve points normally shift with the change; with this on only the straight point moves."
+        },
+        {
+          "name": "Location",
+          "type": "enum",
+          "range": "Start | End | Both",
+          "note": "Which end moves to reach the new length."
+        }
+      ],
+      "behaviour": [
+        "A run of consecutive segments selected together is treated as one segment and resized as a whole (since 7.1).",
+        "Start moves the start point of the segment; End moves the end point.",
+        "Both shares the change equally between the two ends.",
+        "Values are entered in the Change Length window."
+      ],
+      "sources": [
+        115000416847,
+        115012226787
+      ]
+    },
+    {
+      "key": "pattern-edit.clone-as-internal-shape",
+      "area": "pattern-edit",
+      "name": "Clone pattern as internal shape",
+      "name_es": "Clonar patrón como forma interna",
+      "ref": "Clone as Internal Shape",
+      "kind": "action",
+      "summary": "The reverse of Clone as Pattern: duplicates a pattern outline as an internal shape placed on a pattern.",
+      "summary_es": "Lo contrario de Clone as Pattern: duplica el contorno de un patrón como una forma interna colocada sobre un patrón.",
+      "where": "2D window ▶ Transform Pattern or Edit Pattern tool ▶ right-click on a Pattern ▶ Clone as Internal Shape",
+      "behaviour": [
+        "The manual names this direction in the article title and objective but gives no separate steps or menu path for it.",
+        "The new internal shape follows the pointer and is dropped with a click in the 2D window."
+      ],
+      "sources": [
+        115000343287,
+        115012379868
+      ]
+    },
+    {
+      "key": "pattern-edit.clone-as-pattern",
+      "area": "pattern-edit",
+      "name": "Clone internal shape as pattern",
+      "name_es": "Clonar forma interna como patrón",
+      "ref": "Clone as Pattern",
+      "kind": "action",
+      "summary": "Makes a new pattern with the same outline as an internal shape.",
+      "summary_es": "Crea un patrón nuevo con el mismo contorno que una forma interna.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on an internal shape ▶ Clone as Pattern",
+      "behaviour": [
+        "The new pattern follows the pointer and is dropped with a click in the 2D window."
+      ],
+      "sources": [
+        115000343287
+      ]
+    },
+    {
+      "key": "pattern-edit.clone-as-pattern-with-sewing",
+      "area": "pattern-edit",
+      "name": "Clone as pattern and sew",
+      "name_es": "Clonar como patrón y coser",
+      "ref": "Clone as Pattern (with Sewing)",
+      "kind": "action",
+      "summary": "Makes a new pattern from a selection of lines and sews it to the lines it was cloned from in the same step.",
+      "summary_es": "Crea un patrón nuevo a partir de una selección de líneas y lo cose a las líneas de las que se clonó en el mismo paso.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the selection ▶ Clone as Pattern (with Sewing)",
+      "behaviour": [
+        "The selection is made of the lines to duplicate plus the connecting segments that should be sewn.",
+        "The new pattern is closed by joining the start and end points of the selected run.",
+        "It follows the pointer and is placed with a click; the selected internal line is then sewn to it automatically.",
+        "When a whole internal shape is selected, the entire new pattern is sewn all the way round."
+      ],
+      "since": "7.3",
+      "sources": [
+        115000343287
+      ]
+    },
+    {
+      "key": "pattern-edit.clone-as-reference-line",
+      "area": "pattern-edit",
+      "name": "Keep a ghost of the current outline",
+      "name_es": "Guardar una silueta del contorno actual",
+      "ref": "Clone as Reference Line",
+      "kind": "action",
+      "summary": "Freezes the present shape of a pattern as a reference line so later edits can be compared with it.",
+      "summary_es": "Congela la forma actual de un patrón como línea de referencia para poder comparar con ella las ediciones posteriores.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on a pattern ▶ Clone as Reference Line",
+      "behaviour": [
+        "A reference line can be picked with the Trace tool and traced as an internal line or shape (since 7.2).",
+        "The reference line coincides with the pattern at creation, so it only becomes visible once points or lines are moved with the Edit Pattern tool.",
+        "It shows the shape the pattern had when the command was run.",
+        "It is a guide only."
+      ],
+      "sources": [
+        115000472448,
+        115012377708
+      ]
+    },
+    {
+      "key": "pattern-edit.clone-linked-symmetry",
+      "area": "pattern-edit",
+      "name": "Clone as a linked mirror pattern",
+      "name_es": "Clonar como patrón simétrico enlazado",
+      "ref": "Clone Pattern with Linked Editing - Symmetry Pattern",
+      "kind": "action",
+      "summary": "Makes a mirrored copy of a pattern that stays linked to the original, so that an edit made on one is applied mirrored on the other.",
+      "summary_es": "Crea una copia reflejada de un patrón que queda vinculada al original, de modo que una edición hecha en uno se aplica reflejada en el otro.",
+      "where": "2D window: right click on a pattern with the Transform Pattern or Edit Pattern tool ▶ Clone Pattern with Linked Editing – Symmetry Pattern",
+      "behaviour": [
+        "After choosing the command the copy follows the pointer; a click in the 2D window places it.",
+        "Both patterns of a symmetric pair are outlined in light blue.",
+        "Editing either pattern edits the other at the same time, mirrored."
+      ],
+      "sources": [
+        115012333407
+      ]
+    },
+    {
+      "key": "pattern-edit.clone-symmetry-with-sewing",
+      "area": "pattern-edit",
+      "name": "Clone as symmetric pattern with sewing",
+      "name_es": "Clonar como patrón simétrico con costura",
+      "ref": "Clone Pattern with Linked Editing – Symmetry Pattern (With Sewing)",
+      "kind": "action",
+      "summary": "Creates a mirrored copy of a pattern that stays linked to the original, so both the patterns and their sewing lines are edited symmetrically.",
+      "summary_es": "Crea una copia reflejada de un patrón que queda vinculada al original, de modo que tanto los patrones como sus líneas de costura se editan de forma simétrica.",
+      "where": "2D window ▶ Transform Pattern or Edit Pattern tool ▶ right-click on a Pattern ▶ Clone Pattern with Linked Editing – Symmetry Pattern (With Sewing)",
+      "behaviour": [
+        "The copy follows the pointer and is dropped with a click in the 2D window.",
+        "The linked pair is highlighted in blue.",
+        "Sewing lines are part of the link: they are edited together with the patterns."
+      ],
+      "sources": [
+        115012226067
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-baseline",
+      "area": "pattern-edit",
+      "name": "Convert internal line to baseline",
+      "name_es": "Convertir línea interna en línea base",
+      "ref": "Convert to Baseline",
+      "kind": "action",
+      "summary": "Demotes selected internal lines or shapes to baselines so they serve as guides only.",
+      "summary_es": "Degrada las líneas o formas internas seleccionadas a líneas base para que solo sirvan de guía.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on selected internal lines or shapes ▶ Convert to Baseline",
+      "behaviour": [
+        "The selection is highlighted in yellow before conversion and drawn in purple afterwards."
+      ],
+      "sources": [
+        115004423028
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-curve-point",
+      "area": "pattern-edit",
+      "name": "Convert segment point to curve point",
+      "name_es": "Convertir punto de segmento en punto de curva",
+      "ref": "Convert to Curve Point",
+      "kind": "action",
+      "summary": "Turns a segment point into a curve point.",
+      "summary_es": "Convierte un punto de segmento en un punto de curva.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a segment point ▶ Convert to Curve Point",
+      "behaviour": [
+        "Reached from the Edit Pattern tool, whereas the opposite conversion is on the Edit Curve Point tool."
+      ],
+      "sources": [
+        115012379888
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-curve-point.bezier",
+      "area": "pattern-edit",
+      "name": "Convert Bézier curve to free curve",
+      "name_es": "Convertir curva Bézier en curva libre",
+      "ref": "Convert to Curve Point (AI Bezier Curve)",
+      "kind": "action",
+      "summary": "Replaces a Bézier curve by an equivalent free curve: the handles disappear and enough free curve points are inserted to keep the same shape.",
+      "summary_es": "Sustituye una curva Bézier por una curva libre equivalente: los manejadores desaparecen y se insertan los puntos de curva libres necesarios para mantener la misma forma.",
+      "where": "Edit Pattern or Edit Curve Point ▶ right-click on a Bézier curve, on its segment point or on a handle end ▶ Convert to Curve Point",
+      "behaviour": [
+        "Invoked on the curve or its segment point, the whole curve is converted.",
+        "Invoked on the end of a handle after clicking the curve to show its handles, the curvature is likewise preserved with free curve points."
+      ],
+      "sources": [
+        115004472788
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-curve-point.convert-only",
+      "area": "pattern-edit",
+      "name": "Convert point type only",
+      "name_es": "Convertir solo el tipo de punto",
+      "ref": "Convert to Curve Point ▶ Convert Only",
+      "kind": "action",
+      "summary": "Changes the type of the selected points without adding any compensating curve points, so the line may change shape slightly.",
+      "summary_es": "Cambia el tipo de los puntos seleccionados sin añadir puntos de curva compensatorios, por lo que la línea puede cambiar ligeramente de forma.",
+      "where": "Edit Pattern ▶ right-click on a segment point, or Edit Curve Point ▶ right-click on a curve point ▶ Convert to Curve Point ▶ Convert Only",
+      "behaviour": [
+        "Several points can be selected with Shift and converted together."
+      ],
+      "sources": [
+        115000527667
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-curve-point.maintain-curve",
+      "area": "pattern-edit",
+      "name": "Convert point type keeping the shape",
+      "name_es": "Convertir tipo de punto conservando la forma",
+      "ref": "Convert to Curve Point ▶ Maintain Curve",
+      "kind": "action",
+      "summary": "Changes selected segment points into curve points, or curve points into segment points, and adds whatever curve points are needed so the line keeps its shape.",
+      "summary_es": "Convierte los puntos de segmento seleccionados en puntos de curva, o los puntos de curva en puntos de segmento, y añade los puntos de curva necesarios para que la línea conserve su forma.",
+      "where": "Edit Pattern ▶ right-click on a segment point, or Edit Curve Point ▶ right-click on a curve point ▶ Convert to Curve Point ▶ Maintain Curve",
+      "behaviour": [
+        "No curve points are added when the segment is already smooth enough.",
+        "Several points can be selected with Shift and converted together.",
+        "The manual uses the single menu name Convert to Curve Point for both directions of the conversion."
+      ],
+      "sources": [
+        115000527667
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-hole",
+      "area": "pattern-edit",
+      "name": "Convert internal shape to hole",
+      "name_es": "Convertir forma interna en agujero",
+      "ref": "Convert to Hole",
+      "kind": "action",
+      "summary": "Cuts the area of a closed internal shape out of the pattern.",
+      "summary_es": "Recorta del patrón el área de una forma interna cerrada.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on an internal shape ▶ Convert to Hole",
+      "behaviour": [
+        "In versions before 2.3.0 the command lived in the Sync tool."
+      ],
+      "sources": [
+        115000337527
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-internal-shape",
+      "area": "pattern-edit",
+      "name": "Convert hole to internal shape",
+      "name_es": "Convertir agujero en forma interna",
+      "ref": "Convert to Internal Shape",
+      "kind": "action",
+      "summary": "Fills a hole back in, keeping its edge as an internal shape.",
+      "summary_es": "Rellena de nuevo un agujero, manteniendo su borde como forma interna.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on a hole ▶ Convert to Internal Shape",
+      "behaviour": [
+        "In versions before 2.3.0 the command lived in the Sync tool."
+      ],
+      "sources": [
+        115000337527
+      ]
+    },
+    {
+      "key": "pattern-edit.convert-to-segment-point",
+      "area": "pattern-edit",
+      "name": "Convert curve point to segment point",
+      "name_es": "Convertir punto de curva en punto de segmento",
+      "ref": "Convert to Segment Point",
+      "kind": "action",
+      "summary": "Turns a curve point into a segment point.",
+      "summary_es": "Convierte un punto de curva en un punto de segmento.",
+      "where": "2D toolbar ▶ Edit Curve Point ▶ right-click on a curve point ▶ Convert to Segment Point",
+      "sources": [
+        115012379908
+      ]
+    },
+    {
+      "key": "pattern-edit.copy",
+      "area": "pattern-edit",
+      "name": "Copy pattern or internal line",
+      "name_es": "Copiar patrón o línea interna",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Puts the right-clicked pattern or internal line on the clipboard.",
+      "summary_es": "Copia al portapapeles el patrón o la línea interna sobre los que se hace clic derecho.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on a pattern or internal line ▶ Copy",
+      "shortcut": "Ctrl+C",
+      "behaviour": [
+        "The clipboard is shared between several running instances of the application.",
+        "Works on patterns and on internal shapes.",
+        "Available with the Transform Pattern tool and with the Edit Pattern tool.",
+        "The copy is placed with Paste or Mirror Paste."
+      ],
+      "sources": [
+        115000353808,
+        115001930287,
+        115012224647,
+        115012377728,
+        115012378448
+      ]
+    },
+    {
+      "key": "pattern-edit.cut",
+      "area": "pattern-edit",
+      "name": "Cut pattern along a line",
+      "name_es": "Cortar el patrón por una línea",
+      "ref": "Cut",
+      "kind": "action",
+      "summary": "Splits a pattern into separate patterns along an internal line, internal shape or baseline.",
+      "summary_es": "Divide un patrón en patrones separados a lo largo de una línea interna, una forma interna o una línea base.",
+      "where": "Transform Pattern, Edit Pattern or Trace ▶ right-click on the line ▶ Cut",
+      "behaviour": [
+        "If an end of the internal line stops less than 5 mm short of the outline, the line is extended to the outline before cutting (since 6.0).",
+        "Available from three tools: Transform Pattern and Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit) and Trace (Main Menu ▶ 2D Pattern ▶ Trace)."
+      ],
+      "sources": [
+        115000374607,
+        115012380668
+      ]
+    },
+    {
+      "key": "pattern-edit.cut-and-sew",
+      "area": "pattern-edit",
+      "name": "Cut and sew back",
+      "name_es": "Cortar y coser",
+      "ref": "Cut & Sew",
+      "kind": "action",
+      "summary": "Splits a pattern along an internal line, internal shape or baseline and immediately sews the two new edges to each other.",
+      "summary_es": "Divide un patrón a lo largo de una línea interna, una forma interna o una línea base y cose inmediatamente entre sí los dos bordes nuevos.",
+      "where": "Transform Pattern, Edit Pattern or Trace ▶ right-click on the line ▶ Cut & Sew",
+      "behaviour": [
+        "If an end of the internal line stops less than 5 mm short of the outline, the line is extended to the outline before cutting (since 6.0).",
+        "Equivalent to Cut followed by sewing the two cut edges to each other.",
+        "Available from the same three tools as Cut."
+      ],
+      "sources": [
+        115000374607,
+        115012380648
+      ]
+    },
+    {
+      "key": "pattern-edit.delete",
+      "area": "pattern-edit",
+      "name": "Delete selected 2D objects",
+      "name_es": "Eliminar objetos 2D seleccionados",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Deletes whatever is selected in the 2D window: points, segments, whole patterns and other objects.",
+      "summary_es": "Elimina lo que esté seleccionado en la ventana 2D: puntos, segmentos, patrones enteros y otros objetos.",
+      "where": "2D window ▶ Transform Pattern tool ▶ right-click on the selection ▶ Delete",
+      "shortcut": "Delete",
+      "sources": [
+        115012226207
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-all-curve-points",
+      "area": "pattern-edit",
+      "name": "Straighten a segment",
+      "name_es": "Enderezar un segmento",
+      "ref": "Delete All Curve Points",
+      "kind": "action",
+      "summary": "Removes every curve point of the selected segment in one step, leaving it straight.",
+      "summary_es": "Elimina en un solo paso todos los puntos de curva del segmento seleccionado, dejándolo recto.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a segment ▶ Delete All Curve Points",
+      "behaviour": [
+        "Acts on the segment that was right-clicked."
+      ],
+      "sources": [
+        115000373907,
+        115012226167
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-all-overlapping-points",
+      "area": "pattern-edit",
+      "name": "Delete overlapping points",
+      "name_es": "Eliminar puntos superpuestos",
+      "ref": "Delete All Overlapping Points",
+      "kind": "action",
+      "summary": "Removes, on all patterns and internal shapes, segment points that sit closer together than the minimum distance the application allows.",
+      "summary_es": "Elimina, en todos los patrones y formas internas, los puntos de segmento que están más juntos que la distancia mínima que permite la aplicación.",
+      "where": "Right-click on the 2D window ▶ Delete All Overlapping Points",
+      "behaviour": [
+        "Such point pairs typically come from DXF files made in other CAD programs or from cutting patterns.",
+        "A pattern containing them cannot be moved or edited until they are removed."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115002272547
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-curve-point",
+      "area": "pattern-edit",
+      "name": "Delete a curve point",
+      "name_es": "Eliminar un punto de curva",
+      "ref": "Delete (curve point)",
+      "kind": "action",
+      "summary": "Removes the selected curve point from its segment.",
+      "summary_es": "Elimina el punto de curva seleccionado de su segmento.",
+      "where": "Edit Curve Point ▶ right-click on a curve point ▶ Delete, or the Delete key",
+      "behaviour": [
+        "A segment that loses all its curve points becomes straight.",
+        "Deleting a segment point that was added on a curved line removes every curve point of that line, and with them its curvature."
+      ],
+      "sources": [
+        115000373907
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-line",
+      "area": "pattern-edit",
+      "name": "Delete a line",
+      "name_es": "Eliminar una línea",
+      "ref": "Delete Line",
+      "kind": "action",
+      "summary": "Removes the right-clicked line from the 2D window.",
+      "summary_es": "Elimina de la ventana 2D la línea sobre la que se hace clic derecho.",
+      "where": "2D window: right click on a line with the Edit Pattern tool ▶ Delete Line",
+      "sources": [
+        115012226807
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-pattern",
+      "area": "pattern-edit",
+      "name": "Delete pattern",
+      "name_es": "Eliminar patrón",
+      "ref": "Delete (pattern)",
+      "kind": "action",
+      "summary": "Removes the right-clicked pattern from the project.",
+      "summary_es": "Elimina del proyecto el patrón sobre el que se hace clic derecho.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on the pattern ▶ Delete",
+      "sources": [
+        115000390108
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-point",
+      "area": "pattern-edit",
+      "name": "Delete point",
+      "name_es": "Eliminar punto",
+      "ref": "Delete Point",
+      "kind": "action",
+      "summary": "Removes a point from a pattern in the 2D window.",
+      "summary_es": "Elimina un punto de un patrón en la ventana 2D.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a point ▶ Delete Point",
+      "sources": [
+        115012226187
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-point-line",
+      "area": "pattern-edit",
+      "name": "Delete point or line",
+      "name_es": "Eliminar punto o línea",
+      "ref": "Delete (point/line)",
+      "kind": "action",
+      "summary": "Removes the right-clicked point, line or internal shape.",
+      "summary_es": "Elimina el punto, la línea o la forma interna sobre los que se hace clic derecho.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the item ▶ Delete",
+      "sources": [
+        115000390108
+      ]
+    },
+    {
+      "key": "pattern-edit.delete-reference-line",
+      "area": "pattern-edit",
+      "name": "Delete reference line",
+      "name_es": "Eliminar línea de referencia",
+      "ref": "Delete Reference Line",
+      "kind": "action",
+      "summary": "Removes the reference line stored on a pattern.",
+      "summary_es": "Elimina la línea de referencia guardada en un patrón.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on the pattern ▶ Delete Reference Line",
+      "behaviour": [
+        "Moving a point or line of the pattern with the Edit Pattern tool afterwards confirms that no reference outline remains."
+      ],
+      "sources": [
+        115000472448,
+        115012377748
+      ]
+    },
+    {
+      "key": "pattern-edit.divide-internal-line",
+      "area": "pattern-edit",
+      "name": "Detach a segment of an internal shape",
+      "name_es": "Separar un segmento de una forma interna",
+      "ref": "Divide Internal Line",
+      "kind": "action",
+      "summary": "Separates one segment from the internal shape or continuous internal line it belonged to, making it a line of its own.",
+      "summary_es": "Separa un segmento de la forma interna o de la línea interna continua a la que pertenecía, convirtiéndolo en una línea propia.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on an internal line ▶ Divide Internal Line",
+      "behaviour": [
+        "Both ends of the detached line are afterwards drawn without fill.",
+        "Afterwards both end points of the line are drawn hollow instead of filled."
+      ],
+      "sources": [
+        115013405508,
+        115015755907
+      ]
+    },
+    {
+      "key": "pattern-edit.divide-internal-point",
+      "area": "pattern-edit",
+      "name": "Disconnect internal line at a point",
+      "name_es": "Desconectar línea interna en un punto",
+      "ref": "Divide Internal Point",
+      "kind": "action",
+      "summary": "Breaks an internal line or shape open at the selected point.",
+      "summary_es": "Abre una línea o forma interna por el punto seleccionado.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on an internal point ▶ Divide Internal Point",
+      "behaviour": [
+        "The point is afterwards drawn without fill, marking it as an open end.",
+        "Afterwards the point is drawn hollow instead of filled."
+      ],
+      "sources": [
+        115013405508,
+        115015755907
+      ]
+    },
+    {
+      "key": "pattern-edit.divide-over-seamline",
+      "area": "pattern-edit",
+      "name": "Split internal shape at seams",
+      "name_es": "Dividir forma interna en las costuras",
+      "ref": "Divide over Seamline",
+      "kind": "action",
+      "summary": "An internal shape that spans two patterns sewn together is cut where it crosses the pattern outlines, leaving each pattern with its own piece.",
+      "summary_es": "Una forma interna que abarca dos patrones cosidos entre sí se corta allí donde cruza los contornos de los patrones, de modo que cada patrón se queda con su propia pieza.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D toolbar ▶ Edit Pattern ▶ Divide over Seamline",
+      "behaviour": [
+        "The split points are the intersections of the shape with the outlines of the sewn patterns."
+      ],
+      "since": "7.1",
+      "sources": [
+        13389684191641
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.clone-as-reference-shape",
+      "area": "pattern-edit",
+      "name": "Clone pattern as draft shape",
+      "name_es": "Clonar patrón como forma de borrador",
+      "ref": "Clone as Reference Shape",
+      "kind": "action",
+      "summary": "Makes an independent draft shape out of a pattern while leaving the pattern itself in place.",
+      "summary_es": "Crea una forma de borrador independiente a partir de un patrón, dejando el patrón tal como está.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.cut",
+      "area": "pattern-edit",
+      "name": "Cut draft line at point",
+      "name_es": "Cortar línea de borrador en un punto",
+      "ref": "Cut",
+      "kind": "action",
+      "summary": "Splits a draft line into two lines at the selected point.",
+      "summary_es": "Divide una línea de trazado en dos líneas en el punto seleccionado.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.dart",
+      "area": "pattern-edit",
+      "name": "Add dart to draft line",
+      "name_es": "Añadir pinza a línea de borrador",
+      "ref": "Dart",
+      "kind": "action",
+      "summary": "Inserts a dart on the selected draft line.",
+      "summary_es": "Inserta una pinza en la línea de trazado seleccionada.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.distribute",
+      "area": "pattern-edit",
+      "name": "Distribute draft points",
+      "name_es": "Distribuir puntos de borrador",
+      "ref": "Distribute",
+      "kind": "action",
+      "summary": "Spaces the selected draft points evenly.",
+      "summary_es": "Reparte por igual los puntos de trazado seleccionados.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.edit",
+      "area": "pattern-edit",
+      "name": "Edit draft lines",
+      "name_es": "Editar líneas de borrador",
+      "ref": "Edit Draft Lines and Shapes",
+      "kind": "concept",
+      "summary": "Draft lines and shapes are edited with the same pointer tool and gestures as pattern lines: select their points or segments with Edit Pattern and use the right-click menu.",
+      "summary_es": "Las líneas y formas de trazado se editan con la misma herramienta de puntero y los mismos gestos que las líneas del patrón: selecciona sus puntos o segmentos con Edit Pattern y usa el menú del botón derecho.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "behaviour": [
+        "The right-click menu on a draft selection offers Cut, Merge to Point, Extend, Dart, Perpendicular Line, Distribute, Offset as Internal Line, Clone as Reference Shape and Duplicate as Mirrored Reference Shape.",
+        "Right-clicking while a draft point is being dragged opens the Moving Distance pop-up for an exact displacement.",
+        "Open ends stay open until the user joins them, for example with Merge to Point, or closes the gap at tracing time."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.extend",
+      "area": "pattern-edit",
+      "name": "Extend draft line",
+      "name_es": "Prolongar línea de borrador",
+      "ref": "Extend",
+      "kind": "action",
+      "summary": "Lengthens a draft line either by a chosen length or until it reaches a chosen line.",
+      "summary_es": "Alarga una línea de trazado en una longitud elegida o hasta que alcanza una línea elegida.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.merge-to-point",
+      "area": "pattern-edit",
+      "name": "Merge draft points",
+      "name_es": "Fusionar puntos de borrador",
+      "ref": "Merge to Point",
+      "kind": "action",
+      "summary": "Collapses the selected draft points into a single point, which is the usual way to join two line ends.",
+      "summary_es": "Reduce los puntos de trazado seleccionados a un solo punto, que es la forma habitual de unir dos extremos de línea.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.mirrored-reference-shape",
+      "area": "pattern-edit",
+      "name": "Mirrored copy of draft shape",
+      "name_es": "Copia reflejada de forma de borrador",
+      "ref": "Duplicate as Mirrored Reference Shape",
+      "kind": "action",
+      "summary": "Creates a mirror-image copy of the selected draft shape.",
+      "summary_es": "Crea una copia reflejada de la forma de trazado seleccionada.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.offset-as-internal-line",
+      "area": "pattern-edit",
+      "name": "Offset draft line as internal line",
+      "name_es": "Desplazar línea de borrador como línea interna",
+      "ref": "Offset as Internal Line",
+      "kind": "action",
+      "summary": "Creates an internal line parallel to the selected draft line at an offset.",
+      "summary_es": "Crea una línea interna paralela a la línea de trazado seleccionada con un desplazamiento.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "params": [
+        {
+          "name": "Number of Offsets",
+          "type": "int",
+          "note": "How many copies."
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Interval between copies."
+        },
+        {
+          "name": "Reverse Direction",
+          "type": "bool",
+          "note": "Creates the copies on the other side."
+        },
+        {
+          "name": "Extend",
+          "type": "bool",
+          "note": "Internal line only: prolongs the copies until they reach the pattern outline."
+        }
+      ],
+      "behaviour": [
+        "The copies are previewed in the 2D window while the dialog is open.",
+        "OK creates them.",
+        "The Extend option is described only for internal lines, not for internal shapes."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115012380888,
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.draft.perpendicular-line",
+      "area": "pattern-edit",
+      "name": "Perpendicular draft line",
+      "name_es": "Línea perpendicular de borrador",
+      "ref": "Perpendicular Line",
+      "kind": "action",
+      "summary": "Draws a new line at a right angle to the selected draft line.",
+      "summary_es": "Dibuja una nueva línea perpendicular a la línea de trazado seleccionada.",
+      "where": "2D window ▶ Edit Pattern tool ▶ right-click on selected draft points or lines",
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.duplicate-as-mirrored-internal-line",
+      "area": "pattern-edit",
+      "name": "Mirror a line as internal line",
+      "name_es": "Reflejar una línea como línea interna",
+      "ref": "Duplicate as Mirrored Internal Line",
+      "kind": "action",
+      "summary": "Copies a pattern outline or internal line, mirrored about a reference line chosen by the user, as a new internal line, to serve as a comparison aid while editing.",
+      "summary_es": "Copia el contorno de un patrón o una línea interna, de forma simétrica respecto a una línea de referencia elegida por el usuario, como una nueva línea interna que sirva de ayuda para comparar durante la edición.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a pattern outline or internal line ▶ Duplicate as Mirrored Internal Line",
+      "behaviour": [
+        "After the command a guide asks for the mirror line.",
+        "The candidate line under the pointer turns light blue and a preview of the mirrored copy is shown.",
+        "Clicking the line confirms it.",
+        "The new internal line belongs to the pattern on which the command was invoked."
+      ],
+      "sources": [
+        360013211694
+      ]
+    },
+    {
+      "key": "pattern-edit.edit-curvature",
+      "area": "pattern-edit",
+      "name": "Bend a segment by dragging",
+      "name_es": "Curvar un segmento arrastrando",
+      "ref": "Edit Curvature",
+      "kind": "tool",
+      "summary": "Dragging a straight segment turns it into a curve, and dragging a curved segment changes how much it bends.",
+      "summary_es": "Al arrastrar un segmento recto, se convierte en una curva; al arrastrar un segmento curvo, cambia su grado de curvatura.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Curvature; 2D toolbar ▶ Edit Curvature",
+      "behaviour": [
+        "A straight line converted this way receives Bézier handles at both of its ends.",
+        "Dragging any part of a straight line converts it to a curved line.",
+        "Dragging a curve exaggerates or flattens its curvature.",
+        "Works on curves made with the Edit Curve Point tool and on curves made with the Bezier curve method (the manual's wording is 'AI Bezier Curve')."
+      ],
+      "sources": [
+        115000375047,
+        115012380008
+      ]
+    },
+    {
+      "key": "pattern-edit.edit-curve-point",
+      "area": "pattern-edit",
+      "name": "Add and move curve points",
+      "name_es": "Añadir y mover puntos de curva",
+      "ref": "Edit Curve Point",
+      "kind": "tool",
+      "summary": "Places free curve points on pattern outlines and internal lines and moves existing ones to shape a curve.",
+      "summary_es": "Coloca puntos de curva libres en los contornos de los patrones y en las líneas internas, y mueve los que ya existen para dar forma a una curva.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Curve Point; 2D toolbar ▶ Edit Curve Point",
+      "params": [
+        {
+          "name": "Right-click (during drag)",
+          "type": "modifier",
+          "note": "Type an exact Distance Moved for the curve points being moved (since 4.2.0)."
+        }
+      ],
+      "behaviour": [
+        "Clicking a position on a segment adds a free curve point there.",
+        "Right-clicking a segment opens the split dialog and inserts curve points at computed positions (since 7.1).",
+        "Adding a free curve point to a Bézier curve changes its curvature to follow the new point.",
+        "A curve point is moved by dragging or with the arrow keys; right-clicking during the drag opens the distance window.",
+        "Several curve points cannot be moved together.",
+        "The tool also shows and edits Bézier handles.",
+        "Clicking a segment adds a curve point there.",
+        "Dragging a curve point changes the curvature.",
+        "Dragging the segment itself adds a curve point and bends the segment in one gesture.",
+        "Adding a curve point to an existing free curve reshapes the curve around the new point.",
+        "Several curve points can be selected and moved together.",
+        "A selected curve point is removed with the Delete key; several can be deleted at once (since 4.2.0).",
+        "Its right-click menu holds Delete All Curve Point (on a segment) and Convert to Segment Point (on a curve point)."
+      ],
+      "sources": [
+        115000373907,
+        115000375127,
+        115002753388,
+        115012226307
+      ]
+    },
+    {
+      "key": "pattern-edit.edit-link",
+      "area": "pattern-edit",
+      "name": "Edit segment links",
+      "name_es": "Editar enlaces de segmentos",
+      "ref": "Edit Link",
+      "kind": "tool",
+      "summary": "A tool for inspecting and changing existing segment links through its right-click menu.",
+      "summary_es": "Una herramienta para inspeccionar y cambiar los enlaces de segmentos existentes mediante su menú del botón derecho.",
+      "where": "2D toolbar ▶ Edit Link",
+      "behaviour": [
+        "Right-clicking a linked segment offers Unlink, Flip Direction and Add Sewing to Linking."
+      ],
+      "sources": [
+        24228902330265
+      ]
+    },
+    {
+      "key": "pattern-edit.edit-pattern",
+      "area": "pattern-edit",
+      "name": "Select and move points and segments",
+      "name_es": "Seleccionar y mover puntos y segmentos",
+      "ref": "Edit Pattern",
+      "kind": "tool",
+      "summary": "The point-level pointer of the 2D window: it selects and moves points and segments of pattern outlines, internal shapes and base shapes, and gives access to most editing commands through its right-click menu.",
+      "summary_es": "El puntero que actúa al nivel de los puntos en la ventana 2D: selecciona y mueve puntos y segmentos de los contornos de los patrones, las formas internas y las formas base, y da acceso a la mayoría de los comandos de edición mediante su menú del botón derecho.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D toolbar ▶ Edit Pattern",
+      "shortcut": "Z",
+      "params": [
+        {
+          "name": "Shift (selecting)",
+          "type": "modifier",
+          "note": "Adds each clicked point or segment to the selection."
+        },
+        {
+          "name": "Shift or Ctrl (moving)",
+          "type": "modifier",
+          "note": "Constrains the move to vertical, horizontal or diagonal, or along the element's own slope."
+        },
+        {
+          "name": "Right-click or F1 (moving)",
+          "type": "modifier",
+          "note": "Opens the distance window."
+        },
+        {
+          "name": "D",
+          "type": "modifier",
+          "note": "While dragging a free curve segment, releases its two end points so only the curvature changes."
+        },
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Selects a point or a segment."
+        },
+        {
+          "name": "Double click on a point or segment",
+          "type": "modifier",
+          "note": "Selects the whole pattern."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds points or segments to the selection."
+        },
+        {
+          "name": "Double click on empty space",
+          "type": "modifier",
+          "note": "Starts a lasso selection."
+        },
+        {
+          "name": "Shift (click)",
+          "type": "modifier",
+          "note": "Adds points and lines to the selection."
+        },
+        {
+          "name": "Shift (drag)",
+          "type": "modifier",
+          "note": "Shows guidelines and constrains the move to a straight or a diagonal line."
+        },
+        {
+          "name": "Ctrl (drag)",
+          "type": "modifier",
+          "note": "Constrains the move to the slope of the selected item."
+        },
+        {
+          "name": "Right-click (during drag)",
+          "type": "modifier",
+          "note": "Opens the Moving Distance window for an exact move."
+        },
+        {
+          "name": "Arrow keys",
+          "type": "modifier",
+          "note": "Nudge the selection in fixed steps."
+        }
+      ],
+      "behaviour": [
+        "A click selects the point or segment under the pointer; if several coincide there, a pop-up list lets the user pick one.",
+        "Dragging on empty space draws a marquee that selects all points and segments inside it.",
+        "Selected elements are moved by dragging or with the arrow keys.",
+        "Dragging a free curve segment normally selects and moves its two end points with it.",
+        "A dart's centre point moves along the tilt of the dart's centre line when constrained (since 7.3).",
+        "Base shapes can be edited with this tool since 5.2.",
+        "For picking whole patterns the Transform Pattern tool is more convenient.",
+        "Double-clicking in the 2D window starts a polygon lasso selection of points and segments.",
+        "Selected items are highlighted in yellow.",
+        "Its right-click menu on a point offers Add Dart; on selected dart segments, Edit Dart.",
+        "The lasso only takes patterns that are entirely inside it.",
+        "A click selects one point or one line.",
+        "Dragging a rectangle selects everything inside it; holding Shift while clicking extends the selection.",
+        "Double-clicking on the 2D window switches to lasso selection.",
+        "Dragging a point or line moves it."
+      ],
+      "sources": [
+        115000343287,
+        115004324447,
+        115012227067,
+        115012380108,
+        115012381608,
+        360000012828,
+        24228902330265
+      ]
+    },
+    {
+      "key": "pattern-edit.edit-pattern.lasso",
+      "area": "pattern-edit",
+      "name": "Lasso selection of points and lines",
+      "name_es": "Selección con lazo de puntos y líneas",
+      "ref": "Lasso Selection",
+      "kind": "mode",
+      "summary": "Selects points and lines by drawing a selection outline around them with the Edit Pattern tool.",
+      "summary_es": "Selecciona puntos y líneas dibujando un contorno de selección a su alrededor con la herramienta Edit Pattern.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ double-click on the 2D window",
+      "behaviour": [
+        "Started by a double-click on the 2D window while the Edit Pattern tool is active.",
+        "The outline is drawn around the items and completed by clicking its start point again.",
+        "Only points and lines lying completely inside the outline are selected.",
+        "The result is highlighted in yellow."
+      ],
+      "sources": [
+        115012380108
+      ]
+    },
+    {
+      "key": "pattern-edit.extend-trim",
+      "area": "pattern-edit",
+      "name": "Extend or trim internal line",
+      "name_es": "Prolongar o recortar línea interna",
+      "ref": "Extend/Trim",
+      "kind": "action",
+      "summary": "Lengthens or shortens an internal line so its end lands exactly on a nearby line.",
+      "summary_es": "Alarga o acorta una línea interna para que su extremo quede exactamente sobre una línea cercana.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on an internal line or point ▶ Extend/Trim",
+      "params": [
+        {
+          "name": "Target",
+          "type": "enum",
+          "range": "To Pattern Outline | To Internal Line | To Seamless Block Line | Unfolded Line"
+        }
+      ],
+      "behaviour": [
+        "Targets: To Pattern Outline, To Internal Line, To Seamless Block Line, and Unfolded Line.",
+        "The Unfolded Line target exists for this command only."
+      ],
+      "sources": [
+        115000393048
+      ]
+    },
+    {
+      "key": "pattern-edit.extend-trim-add-point",
+      "area": "pattern-edit",
+      "name": "Extend or trim and add a point",
+      "name_es": "Prolongar o recortar y añadir punto",
+      "ref": "Extend/Trim & Add Point",
+      "kind": "action",
+      "summary": "Lengthens or shortens an internal line to a nearby line and also inserts a point on that line at the meeting place.",
+      "summary_es": "Alarga o acorta una línea interna hasta una línea cercana y además inserta un punto en esa línea en el punto de encuentro.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on an internal line or point ▶ Extend/Trim & Add Point",
+      "params": [
+        {
+          "name": "Target",
+          "type": "enum",
+          "range": "To Pattern Outline | To Internal Line | To Seamless Block Line"
+        }
+      ],
+      "behaviour": [
+        "Targets: To Pattern Outline, To Internal Line and To Seamless Block Line.",
+        "The added points divide the outline into segments where the ends of the line meet it."
+      ],
+      "sources": [
+        115000393048,
+        115012380688
+      ]
+    },
+    {
+      "key": "pattern-edit.extend-trim-to-outline",
+      "area": "pattern-edit",
+      "name": "Extend or trim an internal line to the outline",
+      "name_es": "Extender o recortar una línea interna al contorno",
+      "ref": "Extend/Trim to Pattern Outline",
+      "kind": "action",
+      "summary": "Lengthens or shortens an internal line so that it ends exactly on the pattern outline.",
+      "summary_es": "Alarga o acorta una línea interna para que termine exactamente en el contorno del patrón.",
+      "where": "2D window: right click on an internal line with the Transform Pattern or Edit Pattern tool ▶ Extend/Trim to Pattern Outline",
+      "behaviour": [
+        "A line that stops short is extended; a line that overshoots is trimmed.",
+        "No point is added to the outline; the companion command Extend/Trim & Add Point to Pattern Outline does that."
+      ],
+      "sources": [
+        115012380708
+      ]
+    },
+    {
+      "key": "pattern-edit.group-internal.group",
+      "area": "pattern-edit",
+      "name": "Group internal lines and shapes",
+      "name_es": "Agrupar líneas y formas internas",
+      "ref": "Group ▶ Group (internal lines)",
+      "kind": "action",
+      "summary": "Binds two or more internal lines, internal shapes, baselines or base shapes into a group that is selected as one.",
+      "summary_es": "Agrupa dos o más líneas internas, formas internas, líneas base o formas base en un grupo que se selecciona como una sola unidad.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on the selection ▶ Group ▶ Group",
+      "shortcut": "Ctrl+G",
+      "behaviour": [
+        "With Transform Pattern, at least two lines or shapes must be selected.",
+        "With Edit Pattern, every line and segment point of the future group must be selected; if a line or shape is only partly selected the Group menu is not shown.",
+        "On a symmetric or half-symmetric pattern, grouping on one side groups the other side too.",
+        "Groups survive pattern copy and paste, symmetric copy, cutting and merging.",
+        "With Transform Pattern, a click on a member selects the whole group and a second click selects that single line or shape.",
+        "On macOS the shortcut is Command+G."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44154967894553
+      ]
+    },
+    {
+      "key": "pattern-edit.group-internal.ungroup",
+      "area": "pattern-edit",
+      "name": "Ungroup internal lines and shapes",
+      "name_es": "Desagrupar líneas y formas internas",
+      "ref": "Group ▶ Ungroup (internal lines)",
+      "kind": "action",
+      "summary": "Dissolves a group of internal lines and shapes back into independent items.",
+      "summary_es": "Deshace un grupo de líneas y formas internas, que vuelven a ser elementos independientes.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on the group ▶ Group ▶ Ungroup",
+      "shortcut": "Ctrl+Delete",
+      "behaviour": [
+        "On a symmetric or half-symmetric pattern both sides are ungrouped.",
+        "On macOS the shortcut is Command+Delete, or Command+Fn+Backspace."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44154967894553
+      ]
+    },
+    {
+      "key": "pattern-edit.group-patterns.group",
+      "area": "pattern-edit",
+      "name": "Group patterns",
+      "name_es": "Agrupar patrones",
+      "ref": "Group ▶ Group (patterns)",
+      "kind": "action",
+      "summary": "Binds the selected patterns into a group that is selected and edited together.",
+      "summary_es": "Agrupa los patrones seleccionados en un grupo que se selecciona y edita en conjunto.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on the selected patterns ▶ Group ▶ Group",
+      "behaviour": [
+        "Clicking a pattern twice selects it alone while it remains in the group."
+      ],
+      "sources": [
+        360042611694
+      ]
+    },
+    {
+      "key": "pattern-edit.group-patterns.ungroup",
+      "area": "pattern-edit",
+      "name": "Ungroup patterns",
+      "name_es": "Desagrupar patrones",
+      "ref": "Group ▶ Ungroup (patterns)",
+      "kind": "action",
+      "summary": "Dissolves a group of patterns.",
+      "summary_es": "Deshace un grupo de patrones.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on the grouped patterns ▶ Group ▶ Ungroup",
+      "sources": [
+        360042611694
+      ]
+    },
+    {
+      "key": "pattern-edit.internal-line-fold.angle",
+      "area": "pattern-edit",
+      "name": "Fold angle of an internal line",
+      "name_es": "Ángulo de pliegue de una línea interna",
+      "ref": "Fold Angle",
+      "kind": "property",
+      "summary": "The angle the cloth is folded to along an internal line; 180 degrees means flat.",
+      "summary_es": "El ángulo al que se pliega el tejido a lo largo de una línea interna; 180 grados significa plano.",
+      "where": "Edit Pattern ▶ select an internal line ▶ Property Editor ▶ Fold ▶ Fold Angle",
+      "params": [
+        {
+          "name": "Fold Angle",
+          "type": "angle",
+          "range": "0-360°",
+          "note": "Slider."
+        }
+      ],
+      "behaviour": [
+        "In Variable mode the value is the angle at the active end only.",
+        "On symmetric internal lines the value is mirrored to the counterpart while linked editing is in place."
+      ],
+      "sources": [
+        59498609129369
+      ]
+    },
+    {
+      "key": "pattern-edit.internal-line-fold.mode",
+      "area": "pattern-edit",
+      "name": "Uniform or variable fold",
+      "name_es": "Pliegue uniforme o variable",
+      "ref": "Fold ▶ Uniform / Variable",
+      "kind": "property",
+      "summary": "Chooses whether the fold angle of an internal line is the same along the whole line or tapers from the set angle at one end to flat at the other.",
+      "summary_es": "Elige si el ángulo de pliegue de una línea interna es el mismo a lo largo de toda la línea o si va disminuyendo desde el ángulo establecido en un extremo hasta quedar plano en el otro.",
+      "where": "Edit Pattern ▶ select an internal line ▶ Property Editor ▶ Fold",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Uniform | Variable",
+          "default": "Uniform"
+        }
+      ],
+      "behaviour": [
+        "Uniform applies the Fold Angle along the entire line, as in earlier versions.",
+        "Variable applies the Fold Angle at one end and blends to 180 degrees (flat) at the other end.",
+        "In Variable mode an arrow drawn on the line points to the end that carries the Fold Angle.",
+        "On symmetric internal lines the mode change is mirrored to the counterpart unless Remove Linked Editing was applied to the line first."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59498609129369
+      ]
+    },
+    {
+      "key": "pattern-edit.internal-line-fold.reverse",
+      "area": "pattern-edit",
+      "name": "Reverse variable fold direction",
+      "name_es": "Invertir el sentido del pliegue variable",
+      "ref": "Reverse direction (⇄)",
+      "kind": "action",
+      "summary": "Swaps the two ends of a variable fold, so the end that was flat now carries the fold angle and vice versa.",
+      "summary_es": "Intercambia los dos extremos de un pliegue variable, de modo que el extremo que estaba plano ahora tiene el ángulo de pliegue y viceversa.",
+      "where": "Property Editor ▶ Fold ▶ icon beside the Variable button",
+      "behaviour": [
+        "Available in Variable mode only."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59498609129369
+      ]
+    },
+    {
+      "key": "pattern-edit.intersect-and-merge",
+      "area": "pattern-edit",
+      "name": "Merge points at line intersection",
+      "name_es": "Fusionar puntos en la intersección",
+      "ref": "Intersect & Merge",
+      "kind": "action",
+      "summary": "Lengthens or shortens the two lines ending at the selected points, each along its own slope, until they cross, and joins them there.",
+      "summary_es": "Alarga o acorta las dos líneas que terminan en los puntos seleccionados, cada una según su propia pendiente, hasta que se cruzan, y las une en ese punto.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the selected points ▶ Intersect & Merge",
+      "sources": [
+        115000390268
+      ]
+    },
+    {
+      "key": "pattern-edit.invert-selection",
+      "area": "pattern-edit",
+      "name": "Invert pattern selection",
+      "name_es": "Invertir la selección de patrones",
+      "ref": "Invert Selection",
+      "kind": "action",
+      "summary": "Swaps the selection: selected patterns become unselected and all the others become selected.",
+      "summary_es": "Invierte la selección: los patrones seleccionados dejan de estarlo y todos los demás pasan a estar seleccionados.",
+      "where": "Right-click on a pattern ▶ Invert Selection; Main Menu ▶ Edit ▶ Invert Selection",
+      "sources": [
+        115012223947,
+        115012373487
+      ]
+    },
+    {
+      "key": "pattern-edit.join-overlapping-points",
+      "area": "pattern-edit",
+      "name": "Join overlapping open points",
+      "name_es": "Unir puntos abiertos superpuestos",
+      "ref": "Join Overlapping Points",
+      "kind": "action",
+      "summary": "Connects two open internal-line end points that lie on top of each other into one closed point.",
+      "summary_es": "Conecta dos extremos abiertos de líneas internas que están superpuestos para formar un único punto cerrado.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on the overlapping points ▶ Join Overlapping Points",
+      "sources": [
+        115000390268
+      ]
+    },
+    {
+      "key": "pattern-edit.lasso-selection",
+      "area": "pattern-edit",
+      "name": "Lasso selection in the 2D window",
+      "name_es": "Selección con lazo en la ventana 2D",
+      "ref": "Lasso Selection",
+      "kind": "tool",
+      "summary": "Selects patterns with a free polygon drawn click by click around them.",
+      "summary_es": "Selecciona patrones con un polígono libre dibujado haciendo clic alrededor de ellos.",
+      "where": "2D window with the Transform Pattern or Edit Pattern tool: double click on the window",
+      "params": [
+        {
+          "name": "Double click",
+          "type": "modifier",
+          "note": "Starts the lasso."
+        },
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Adds a corner of the lasso."
+        },
+        {
+          "name": "Click on the start point",
+          "type": "modifier",
+          "note": "Closes the lasso and applies the selection."
+        }
+      ],
+      "behaviour": [
+        "Patterns inside the closed lasso are selected and highlighted in yellow.",
+        "A pattern is taken only when it is completely enclosed, as with the selection box."
+      ],
+      "sources": [
+        115012227067,
+        115012381568
+      ]
+    },
+    {
+      "key": "pattern-edit.layer-clone.over",
+      "area": "pattern-edit",
+      "name": "Layer clone on top",
+      "name_es": "Clon en capa por encima",
+      "ref": "Layer Clone (Over)",
+      "kind": "action",
+      "summary": "Creates a linked copy of the selected patterns placed above them in 3D, with its outlines and internal lines sewn to those of the originals.",
+      "summary_es": "Crea una copia vinculada de los patrones seleccionados colocada por encima de ellos en 3D, con sus contornos y líneas internas cosidos a los de los originales.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on the selected patterns ▶ Layer Clone (Over)",
+      "behaviour": [
+        "The clone is an instance of the pattern taken in its current 3D state.",
+        "Simulation must be run for the new layer to settle according to the chosen side.",
+        "Typical uses are padded jackets, collars, cuffs and other multi-layer details.",
+        "The 2D copy follows the pointer and is dropped with a click in the 2D window.",
+        "In the 3D window the copy lies directly over the original.",
+        "Sewing lines are created automatically between the outlines and the internal lines of the copy and those of the original.",
+        "In the 2D window the pair is shown in light green, and linked editing is applied to it.",
+        "Intended for double-layered parts such as padding, collars and cuffs."
+      ],
+      "sources": [
+        115000352908,
+        115012378408
+      ]
+    },
+    {
+      "key": "pattern-edit.layer-clone.under",
+      "area": "pattern-edit",
+      "name": "Layer clone underneath",
+      "name_es": "Clon en capa por debajo",
+      "ref": "Layer Clone (Under)",
+      "kind": "action",
+      "summary": "Creates a linked copy of the selected patterns placed beneath them in 3D, with its outlines and internal lines sewn to those of the originals.",
+      "summary_es": "Crea una copia vinculada de los patrones seleccionados colocada por debajo de ellos en 3D, con sus contornos y líneas internas cosidos a los de los originales.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on the selected patterns ▶ Layer Clone (Under)",
+      "behaviour": [
+        "The clone is an instance of the pattern taken in its current 3D state.",
+        "Simulation must be run for the new layer to settle according to the chosen side.",
+        "The 2D copy follows the pointer and is dropped with a click in the 2D window.",
+        "In the 3D window the copy lies directly under the original.",
+        "Sewing lines are created automatically between the outlines and the internal lines of the copy and those of the original.",
+        "In the 2D window the pair is shown in light green, and linked editing is applied to it.",
+        "Intended for double-layered parts such as padding, collars and cuffs."
+      ],
+      "sources": [
+        115000352908,
+        115012378428
+      ]
+    },
+    {
+      "key": "pattern-edit.link-lines",
+      "area": "pattern-edit",
+      "name": "Link segments for joint editing",
+      "name_es": "Enlazar segmentos para editarlos juntos",
+      "ref": "Link Lines",
+      "kind": "action",
+      "summary": "Ties pattern outline segments together so that reshaping one of them reshapes the others at the same time.",
+      "summary_es": "Vincula segmentos del contorno del patrón para que, al cambiar la forma de uno de ellos, también cambie la de los demás al mismo tiempo.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on one or more selected segments ▶ Link Lines, then click the counterpart segments",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Selects several segments on either side of the link."
+        }
+      ],
+      "behaviour": [
+        "The first selection is one segment or several; after choosing the command the user clicks the opposite segment or segments.",
+        "On patterns already sewn, the same command is offered by right-clicking the sewing line with Edit Sewing, which is the easier route.",
+        "The manual advises sewing first and linking afterwards.",
+        "Editing one linked segment with Edit Pattern edits its partner, by default as a mirror image."
+      ],
+      "sources": [
+        24228902330265
+      ]
+    },
+    {
+      "key": "pattern-edit.link-lines.add-sewing",
+      "area": "pattern-edit",
+      "name": "Sew linked segments",
+      "name_es": "Coser los segmentos enlazados",
+      "ref": "Add Sewing to Linking",
+      "kind": "action",
+      "summary": "Creates a sewing line between the two sides of a segment link when they are not sewn yet.",
+      "summary_es": "Crea una línea de costura entre los dos lados de un enlace de segmentos cuando todavía no están cosidos.",
+      "where": "2D toolbar ▶ Edit Link ▶ right-click on a linked segment ▶ Add Sewing to Linking",
+      "sources": [
+        24228902330265
+      ]
+    },
+    {
+      "key": "pattern-edit.link-lines.flip-direction",
+      "area": "pattern-edit",
+      "name": "Flip link direction",
+      "name_es": "Invertir el sentido del enlace",
+      "ref": "Flip Direction",
+      "kind": "property",
+      "summary": "Switches a segment link between mirrored following and same-direction following.",
+      "summary_es": "Cambia un enlace de segmentos entre seguimiento reflejado y seguimiento en la misma dirección.",
+      "where": "2D toolbar ▶ Edit Link ▶ right-click on a linked segment ▶ Flip Direction; also in the Property Editor of a linked segment",
+      "params": [
+        {
+          "name": "Flip Direction",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        24228902330265
+      ]
+    },
+    {
+      "key": "pattern-edit.link-lines.unlink",
+      "area": "pattern-edit",
+      "name": "Unlink segments",
+      "name_es": "Desenlazar segmentos",
+      "ref": "Unlink",
+      "kind": "action",
+      "summary": "Removes the link from the right-clicked segment.",
+      "summary_es": "Quita el enlace del segmento en el que se ha hecho clic con el botón derecho.",
+      "where": "2D toolbar ▶ Edit Link ▶ right-click on a linked segment ▶ Unlink",
+      "sources": [
+        24228902330265
+      ]
+    },
+    {
+      "key": "pattern-edit.linked-clone.instance",
+      "area": "pattern-edit",
+      "name": "Instance linked clone",
+      "name_es": "Clon de instancia enlazado",
+      "ref": "Clone Pattern with Linked Editing ▶ Instance Pattern",
+      "kind": "action",
+      "summary": "Creates an unmirrored copy of a pattern that stays linked to it, so both always have the same shape.",
+      "summary_es": "Crea una copia no reflejada de un patrón que sigue vinculada a él, de modo que ambos tengan siempre la misma forma.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on a pattern ▶ Clone Pattern with Linked Editing ▶ Instance Pattern",
+      "params": [
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "Right-click while placing."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Right-click while placing."
+        }
+      ],
+      "behaviour": [
+        "The clone is placed with a click; a right-click during placement allows several instances at a set spacing.",
+        "The copy follows the pointer and is dropped with a click in the 2D window.",
+        "The linked pair is highlighted in yellow-green."
+      ],
+      "sources": [
+        115000354528,
+        115012226047
+      ]
+    },
+    {
+      "key": "pattern-edit.linked-clone.symmetric",
+      "area": "pattern-edit",
+      "name": "Symmetric linked clone",
+      "name_es": "Clon simétrico enlazado",
+      "ref": "Clone Pattern with Linked Editing ▶ Symmetric Pattern",
+      "kind": "action",
+      "summary": "Creates a mirrored copy of a pattern that stays linked to it, so an edit to either one is mirrored on the other.",
+      "summary_es": "Crea una copia reflejada de un patrón que sigue vinculada a él, de modo que cualquier edición en uno se refleje en el otro.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on a pattern ▶ Clone Pattern with Linked Editing ▶ Symmetric Pattern",
+      "behaviour": [
+        "The clone is placed with a click in the 2D window."
+      ],
+      "sources": [
+        115000354528
+      ]
+    },
+    {
+      "key": "pattern-edit.linked-clone.symmetric-with-sewing",
+      "area": "pattern-edit",
+      "name": "Symmetric linked clone with sewing",
+      "name_es": "Clon simétrico enlazado con costuras",
+      "ref": "Clone Pattern with Linked Editing ▶ Symmetric Pattern (with Sewing)",
+      "kind": "action",
+      "summary": "Creates a mirrored, linked copy of a pattern and also duplicates its sewing onto the copy.",
+      "summary_es": "Crea una copia reflejada y vinculada de un patrón y además duplica su costura en la copia.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on a pattern ▶ Clone Pattern with Linked Editing ▶ Symmetric Pattern (with Sewing)",
+      "behaviour": [
+        "The clone is placed with a click in the 2D window."
+      ],
+      "sources": [
+        115000354528
+      ]
+    },
+    {
+      "key": "pattern-edit.linked-editing",
+      "area": "pattern-edit",
+      "name": "Linked editing between patterns",
+      "name_es": "Edición vinculada entre patrones",
+      "ref": "Linked Editing",
+      "kind": "concept",
+      "summary": "Relationship between two patterns that makes an edit on one happen on the other too: mirrored (symmetry), mirrored including seams (symmetry with sewing), or identical (instance).",
+      "summary_es": "Relación entre dos patrones que hace que una edición en uno también se aplique al otro: reflejada (simetría), reflejada incluyendo las costuras (simetría con costura) o idéntica (instancia).",
+      "where": "2D window ▶ pattern right-click menu",
+      "behaviour": [
+        "Symmetry Pattern: the patterns are edited as mirror images; the pair is highlighted in light blue.",
+        "Symmetry Pattern (with Sewing): as symmetry, and sewing lines are edited symmetrically too; the pair is highlighted in blue.",
+        "Instance Pattern: the patterns are edited identically; the pair is highlighted in yellow-green.",
+        "A link is created either on existing identical patterns (Apply Linked Editing) or together with a new copy (Clone Pattern with Linked Editing).",
+        "Layer Clone also produces a linked pair, highlighted in light green.",
+        "Remove Linked Editing breaks any of these links; the patterns can then be edited separately.",
+        "Cutting only one of two symmetric patterns along a 3D line removes their link; the symmetry variants of the cut keep it."
+      ],
+      "sources": [
+        115012226047,
+        115012226067,
+        115012377628,
+        115012377668,
+        115012377688,
+        115012378408,
+        115012378428
+      ]
+    },
+    {
+      "key": "pattern-edit.lock-all-internal-lines",
+      "area": "pattern-edit",
+      "name": "Lock all internal lines",
+      "name_es": "Bloquear todas las líneas internas",
+      "ref": "Lock All Internal Lines",
+      "kind": "action",
+      "summary": "Makes every internal line unselectable and uneditable in the 2D window, leaving only the patterns active.",
+      "summary_es": "Hace que todas las líneas internas no se puedan seleccionar ni editar en la ventana 2D, dejando solo los patrones activos.",
+      "where": "2D window: right click ▶ Lock All Internal Lines",
+      "behaviour": [
+        "Locked internal lines are drawn in grey.",
+        "Patterns that are not locked stay selectable and editable."
+      ],
+      "sources": [
+        115012380788
+      ]
+    },
+    {
+      "key": "pattern-edit.lock-all-patterns",
+      "area": "pattern-edit",
+      "name": "Lock all patterns",
+      "name_es": "Bloquear todos los patrones",
+      "ref": "Lock All Patterns",
+      "kind": "action",
+      "summary": "Makes every pattern unselectable and uneditable in the 2D window, so that internal lines can be picked and edited without touching the patterns.",
+      "summary_es": "Hace que ningún patrón se pueda seleccionar ni editar en la ventana 2D, para poder coger y editar las líneas internas sin tocar los patrones.",
+      "where": "2D window: right click ▶ Lock All Patterns",
+      "behaviour": [
+        "Locked patterns are drawn in grey.",
+        "Internal lines that are not locked stay selectable and editable."
+      ],
+      "sources": [
+        115012380808
+      ]
+    },
+    {
+      "key": "pattern-edit.lock-pattern",
+      "area": "pattern-edit",
+      "name": "Lock selected pattern",
+      "name_es": "Bloquear el patrón seleccionado",
+      "ref": "Lock Pattern",
+      "kind": "action",
+      "summary": "Locks one pattern together with all the internal lines inside it, so none of them can be selected.",
+      "summary_es": "Bloquea un patrón junto con todas las líneas internas que contiene, de modo que no se pueda seleccionar ninguna de ellas.",
+      "where": "2D window: right click on a pattern with the Transform Pattern or Edit Pattern tool ▶ Lock Pattern",
+      "behaviour": [
+        "The pattern and its internal lines turn grey.",
+        "Unlike Lock All Patterns, the internal lines of the pattern are locked as well."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115012380808
+      ]
+    },
+    {
+      "key": "pattern-edit.lock-selected",
+      "area": "pattern-edit",
+      "name": "Lock selected segment or point",
+      "name_es": "Bloquear segmento o punto seleccionado",
+      "ref": "Lock",
+      "kind": "action",
+      "summary": "Locks just the selected segment or point, rather than a whole category of objects.",
+      "summary_es": "Bloquea solo el segmento o el punto seleccionado, en lugar de toda una categoría de objetos.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a selected segment or point ▶ Lock",
+      "sources": [
+        115000306328
+      ]
+    },
+    {
+      "key": "pattern-edit.merge-to-average",
+      "area": "pattern-edit",
+      "name": "Merge points at their midpoint",
+      "name_es": "Fusionar puntos en su punto medio",
+      "ref": "Merge to Average",
+      "kind": "action",
+      "summary": "Joins two selected internal-line points at the position halfway between them.",
+      "summary_es": "Une dos puntos de línea interna seleccionados en la posición intermedia entre ambos.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on either selected point ▶ Merge to Average",
+      "sources": [
+        115000390268
+      ]
+    },
+    {
+      "key": "pattern-edit.merge-to-point",
+      "area": "pattern-edit",
+      "name": "Merge point onto another",
+      "name_es": "Fusionar un punto sobre otro",
+      "ref": "Merge to Point",
+      "kind": "action",
+      "summary": "Moves one of two selected internal-line points onto the other and joins them.",
+      "summary_es": "Lleva uno de los dos puntos de línea interna seleccionados hasta el otro y los une.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the target point ▶ Merge to Point",
+      "behaviour": [
+        "The point that is right-clicked stays where it is; the other selected point is brought to it."
+      ],
+      "sources": [
+        115000390268
+      ]
+    },
+    {
+      "key": "pattern-edit.merge.by-outline",
+      "area": "pattern-edit",
+      "name": "Merge two patterns at their edges",
+      "name_es": "Unir dos patrones por sus bordes",
+      "ref": "Merge (pattern outlines)",
+      "kind": "action",
+      "summary": "Joins two patterns into one along one selected outline segment of each.",
+      "summary_es": "Une dos patrones en uno a lo largo de un segmento de contorno seleccionado de cada uno.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on two selected pattern outlines ▶ Merge",
+      "behaviour": [
+        "The two outlines along which the patterns are joined become baselines of the merged pattern.",
+        "For patterns that are symmetrically linked, selecting the outline on one of the two is enough."
+      ],
+      "sources": [
+        115002033748
+      ]
+    },
+    {
+      "key": "pattern-edit.merge.by-sewing-line",
+      "area": "pattern-edit",
+      "name": "Merge two patterns at a seam",
+      "name_es": "Unir dos patrones por una costura",
+      "ref": "Merge (sewing line)",
+      "kind": "action",
+      "summary": "Joins the two patterns connected by a sewing line into one pattern along that seam.",
+      "summary_es": "Une en un solo patrón los dos patrones conectados por una línea de costura, a lo largo de esa costura.",
+      "where": "Main Menu ▶ 2D ▶ Sewing ▶ Edit Sewing; 2D toolbar ▶ Edit Sewing ▶ right-click on a sewing line ▶ Merge",
+      "behaviour": [
+        "The former outlines along the seam become baselines of the merged pattern."
+      ],
+      "sources": [
+        115002033748
+      ]
+    },
+    {
+      "key": "pattern-edit.mirror-paste",
+      "area": "pattern-edit",
+      "name": "Mirror paste",
+      "name_es": "Pegar reflejado",
+      "ref": "Mirror Paste",
+      "kind": "action",
+      "summary": "Pastes a mirror image of the copied pattern or internal shape.",
+      "summary_es": "Pega una copia en espejo del patrón o de la forma interna copiados.",
+      "where": "Right-click on a pattern or internal shape ▶ Mirror Paste",
+      "shortcut": "Ctrl+R",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Keeps the copy on a straight or diagonal line from the original."
+        },
+        {
+          "name": "Right-click (while placing)",
+          "type": "modifier",
+          "note": "Opens the Paste window to place one or several mirrored copies by values."
+        }
+      ],
+      "behaviour": [
+        "The mirrored copy follows the pointer until a click places it, on the 2D window for a pattern or on a pattern for an internal shape.",
+        "Works across separate application windows together with copy (since 3.0.0).",
+        "After choosing Mirror Paste the copy follows the pointer; a click drops it.",
+        "A pattern can be dropped anywhere in the 2D window; an internal shape must be dropped inside a pattern.",
+        "Uses the same Paste window as Paste for exact and repeated placement."
+      ],
+      "sources": [
+        115001930287,
+        115012224647
+      ]
+    },
+    {
+      "key": "pattern-edit.move-distance",
+      "area": "pattern-edit",
+      "name": "Move by exact distance",
+      "name_es": "Mover una distancia exacta",
+      "ref": "Distance Moved / Moving Distance",
+      "kind": "panel",
+      "summary": "A small window, opened in the middle of a drag, where the displacement of the dragged pattern, point, segment or curve point is typed instead of set by eye.",
+      "summary_es": "Una ventana pequeña que se abre en mitad de un arrastre y en la que se escribe el desplazamiento del patrón, punto, segmento o punto de curva que se está arrastrando, en lugar de ajustarlo a ojo.",
+      "where": "Right-click or F1 while dragging with Transform Pattern, Edit Pattern or Edit Curve Point",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Distance along the direction of the drag."
+        },
+        {
+          "name": "X-Axis",
+          "type": "length",
+          "note": "Horizontal component; points only, not segments (since 4.2.0)."
+        },
+        {
+          "name": "Y-Axis",
+          "type": "length",
+          "note": "Vertical component; points only, not segments (since 4.2.0)."
+        }
+      ],
+      "behaviour": [
+        "On macOS the key is Ctrl instead of F1.",
+        "The same gesture works on draft points and on seamless block lines."
+      ],
+      "sources": [
+        115000375127,
+        360000012128,
+        360000012828,
+        48549969594905,
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.move-with-arrow-keys",
+      "area": "pattern-edit",
+      "name": "Nudge points and lines with arrow keys",
+      "name_es": "Desplazar puntos y líneas con las flechas",
+      "ref": "Move Point/Line with Arrow Keys",
+      "kind": "action",
+      "summary": "Moves the selected point or line by a fixed step each time an arrow key is pressed.",
+      "summary_es": "Mueve el punto o la línea seleccionados un paso fijo cada vez que se pulsa una tecla de flecha.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ select a point or line ▶ arrow keys",
+      "shortcut": "Arrow keys",
+      "behaviour": [
+        "Each key press moves the selection by 0.25 in, as stated in the manual."
+      ],
+      "sources": [
+        115012380108
+      ]
+    },
+    {
+      "key": "pattern-edit.moving-distance",
+      "area": "pattern-edit",
+      "name": "Move by exact distance",
+      "name_es": "Mover una distancia exacta",
+      "ref": "Moving Distance window",
+      "kind": "panel",
+      "summary": "Dialog that replaces a free drag by a typed distance. It is shared by the tools that drag points, lines, curve points and sewing end points.",
+      "summary_es": "Diálogo que sustituye un arrastre libre por una distancia escrita. Lo comparten las herramientas que arrastran puntos, líneas, puntos de curva y extremos de costura.",
+      "where": "Right-click while dragging with Edit Pattern, Edit Curve Point or Edit Sewing",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Distance by which the dragged item is moved."
+        }
+      ],
+      "behaviour": [
+        "Opened with a right-click while the left button still holds the dragged item.",
+        "Edit Pattern: moves the selected point or line by the typed distance on OK.",
+        "Edit Curve Point: the same for one or several selected curve points (since 4.2.0).",
+        "Edit Sewing: sets how far the dragged end point of a sewing line moves."
+      ],
+      "sources": [
+        115012226307,
+        115012380108,
+        115012380148
+      ]
+    },
+    {
+      "key": "pattern-edit.offset-internal-line-along-curve",
+      "area": "pattern-edit",
+      "name": "Offset internal lines between two lines",
+      "name_es": "Líneas internas equidistantes entre dos líneas",
+      "ref": "Offset as Internal Line along Curve",
+      "kind": "action",
+      "summary": "Creates a series of internal lines between two selected pattern outlines, following their curves.",
+      "summary_es": "Crea una serie de líneas internas entre dos contornos de patrón seleccionados, siguiendo sus curvas.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ select two lines ▶ right-click ▶ Offset as Internal Line along Curve",
+      "params": [
+        {
+          "name": "Number of Offsets",
+          "type": "int",
+          "note": "How many internal lines are created between the two lines."
+        },
+        {
+          "name": "Offset",
+          "type": "length",
+          "note": "Distance between consecutive internal lines."
+        },
+        {
+          "name": "Distance to Segment Edge",
+          "type": "length",
+          "note": "How far the internal lines stay from the pattern outline."
+        },
+        {
+          "name": "Reverse Direction",
+          "type": "bool",
+          "note": "Flips the internal lines horizontally with respect to the Distance to Segment Edge."
+        },
+        {
+          "name": "Opposite Segment",
+          "type": "bool",
+          "note": "Flips the internal lines vertically with respect to the Distance to Segment Edge."
+        },
+        {
+          "name": "Straight Line",
+          "type": "bool",
+          "note": "Creates the internal lines as straight lines."
+        },
+        {
+          "name": "Perpendicular Direction",
+          "type": "bool",
+          "note": "Creates the internal lines perpendicular to the pattern outlines."
+        }
+      ],
+      "behaviour": [
+        "Exactly two lines have to be selected with the Edit Pattern tool before the menu is opened.",
+        "The command opens a window of the same name with the options above.",
+        "Reverse Direction and Opposite Segment are sub-options of Distance to Segment Edge."
+      ],
+      "sources": [
+        115012224027
+      ]
+    },
+    {
+      "key": "pattern-edit.offset-pattern-outline",
+      "area": "pattern-edit",
+      "name": "Offset pattern outline",
+      "name_es": "Desplazar el contorno del patrón",
+      "ref": "Offset Pattern Outline",
+      "kind": "action",
+      "summary": "Grows or shrinks a pattern by moving all or part of its outline outward or inward by a distance, keeping the outline shape.",
+      "summary_es": "Agranda o reduce un patrón desplazando todo o parte de su contorno hacia fuera o hacia dentro una distancia, manteniendo la forma del contorno.",
+      "where": "2D toolbar ▶ Transform Pattern or Edit Pattern ▶ right-click on a whole or partial outline selection ▶ Offset Pattern Outline",
+      "params": [
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Extend | Retract",
+          "note": "Since 5.1.0. With Retract only Distance can be changed."
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "How far each offset moves the outline."
+        },
+        {
+          "name": "Number of Offsets",
+          "type": "int"
+        },
+        {
+          "name": "Total Distance",
+          "type": "length",
+          "note": "Distance multiplied by Number of Offsets."
+        },
+        {
+          "name": "Create Internal Line",
+          "type": "bool",
+          "note": "Leaves internal lines where the outline was before."
+        },
+        {
+          "name": "Side Segment Type",
+          "type": "enum",
+          "range": "Perpendicular | Extend Side Segments | Mirror",
+          "note": "How the sides of the offset are formed: at right angles to the selected outline; by prolonging the neighbouring segments at their own angles (since 3.0.0); or mirrored about the corner angle formed with the adjacent outline (since 5.0.0)."
+        },
+        {
+          "name": "Corner",
+          "type": "enum",
+          "range": "Default Corner | Right Angled Corner | Unfilled Corner",
+          "note": "When offsetting all around: plain corners, corners squared to right angles, or corners left out. The manual lists these in the same table without naming the group."
+        },
+        {
+          "name": "Extend Side Segments",
+          "type": "bool",
+          "note": "Segment offset only: the neighbouring outlines are prolonged along their own slope to meet the moved segment."
+        }
+      ],
+      "behaviour": [
+        "Extending exists since 3.0.0 and retracting since 5.1.0.",
+        "Curve points of the result are optimised automatically (since 5.2).",
+        "Right clicking a segment offsets that segment; right clicking the pattern offsets the entire outline.",
+        "Extend Side Segments is not used when the whole pattern is offset.",
+        "The corner choice is not used when a single segment is offset.",
+        "Total Distance is always Distance times Number of Offsets."
+      ],
+      "sources": [
+        115000563768,
+        115012380908
+      ]
+    },
+    {
+      "key": "pattern-edit.optimize-all-curve-points",
+      "area": "pattern-edit",
+      "name": "Reduce curve points",
+      "name_es": "Reducir puntos de curva",
+      "ref": "Optimize All Curve Points",
+      "kind": "action",
+      "summary": "Thins out the curve points of segments so curves are easier to edit, with a ratio that trades point count against fidelity to the original curve.",
+      "summary_es": "Reduce los puntos de curva de los segmentos para que las curvas sean más fáciles de editar, con un factor que equilibra el número de puntos y la fidelidad a la curva original.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the 2D window (all) or on selected lines ▶ Optimize All Curve Points",
+      "params": [
+        {
+          "name": "Ratio",
+          "type": "percent",
+          "note": "Lower values leave fewer curve points; near 0% the curve may drift from its original curvature."
+        }
+      ],
+      "behaviour": [
+        "The Optimize Curve Points window opens with a ratio already chosen automatically (since 7.2).",
+        "Right-clicking the empty 2D window targets everything; right-clicking lines targets those lines.",
+        "The Edit Curve Point tool makes the curve points of all patterns visible.",
+        "Acts on all patterns at once, not on a selection.",
+        "The curve shapes are meant to stay the same; only surplus points are deleted.",
+        "Useful after importing patterns that carry very many curve points; the DXF import dialog offers the same clean-up as an option."
+      ],
+      "sources": [
+        115000527527,
+        115000563768,
+        115012380928,
+        900005378986
+      ]
+    },
+    {
+      "key": "pattern-edit.paste",
+      "area": "pattern-edit",
+      "name": "Paste pattern or internal line",
+      "name_es": "Pegar patrón o línea interna",
+      "ref": "Paste",
+      "kind": "action",
+      "summary": "Places a copy of the clipboard content where the user clicks, optionally as several copies at a set spacing.",
+      "summary_es": "Coloca una copia del contenido del portapapeles donde hace clic el usuario, opcionalmente como varias copias a un espaciado fijo.",
+      "where": "Right-click on the 2D background ▶ Paste",
+      "shortcut": "Ctrl+V",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Keeps the copy on a vertical, horizontal or 45 degree line from the original."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Right-click while placing."
+        },
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "Right-click while placing."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Right-click while placing; internal lines only."
+        },
+        {
+          "name": "Right-click (while placing)",
+          "type": "modifier",
+          "note": "Opens the Paste window to place one or several copies by values."
+        }
+      ],
+      "behaviour": [
+        "Patterns can be pasted into another running instance of the application.",
+        "After choosing Paste the copy follows the pointer; a click drops it.",
+        "A pattern can be dropped anywhere in the 2D window; an internal shape must be dropped inside a pattern.",
+        "The result is identical to the original.",
+        "Trims attached to a pattern are copied and pasted with it (since 5.0.0)."
+      ],
+      "sources": [
+        115000353808,
+        115001930287,
+        115012378448
+      ]
+    },
+    {
+      "key": "pattern-edit.paste-window",
+      "area": "pattern-edit",
+      "name": "Paste by values",
+      "name_es": "Pegar por valores",
+      "ref": "Paste window",
+      "kind": "panel",
+      "summary": "Dialog that places copies at exact spacing and in a chosen quantity instead of with a single click.",
+      "summary_es": "Diálogo que coloca copias con un espaciado exacto y en la cantidad elegida, en lugar de con un solo clic.",
+      "where": "Paste or Mirror Paste ▶ right-click on the 2D window while the copy follows the pointer",
+      "params": [
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Spacing between consecutive copies."
+        },
+        {
+          "name": "Number Of Shapes",
+          "type": "int",
+          "note": "How many copies are created."
+        },
+        {
+          "name": "Position",
+          "type": "number",
+          "note": "Only when pasting an internal shape: where it is placed. The manual does not describe the form of the value."
+        }
+      ],
+      "behaviour": [
+        "For patterns the fields are Interval and Number Of Shapes.",
+        "For internal shapes there is an additional Position field.",
+        "The same window serves Paste and Mirror Paste."
+      ],
+      "sources": [
+        115012224647,
+        115012378448
+      ]
+    },
+    {
+      "key": "pattern-edit.pattern-lock",
+      "area": "pattern-edit",
+      "name": "Lock all objects of a kind",
+      "name_es": "Bloquear todos los objetos de un tipo",
+      "ref": "Pattern Lock",
+      "kind": "action",
+      "summary": "A control in the 2D window that locks whole categories of objects, such as patterns, internal and base shapes or guidelines, so the objects the user does want are easier to select.",
+      "summary_es": "Un control de la ventana 2D que bloquea categorías enteras de objetos, como patrones, formas internas y formas base o líneas guía, para que sea más fácil seleccionar los objetos que sí se quieren.",
+      "where": "2D window ▶ hover the Pattern Lock icon ▶ choose the kind of object",
+      "params": [
+        {
+          "name": "Object kind",
+          "type": "choice-list",
+          "note": "The manual mentions patterns, internal/base shapes and guidelines."
+        }
+      ],
+      "sources": [
+        115000306328
+      ]
+    },
+    {
+      "key": "pattern-edit.perpendicular-pattern-corner",
+      "area": "pattern-edit",
+      "name": "Square a pattern corner",
+      "name_es": "Escuadrar una esquina del patrón",
+      "ref": "Perpendicular Pattern Corner",
+      "kind": "action",
+      "summary": "Reshapes a corner where a curve meets another edge, such as an armhole or a trouser rise, so the two edges meet at a right angle over a given length.",
+      "summary_es": "Reforma una esquina en la que una curva se encuentra con otro borde, como una sisa o un tiro del pantalón, para que ambos bordes se junten en ángulo recto a lo largo de una distancia dada.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a corner point ▶ Perpendicular Pattern Corner",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Length of the portion made perpendicular to the opposite segment."
+        },
+        {
+          "name": "Direction",
+          "type": "choice-list",
+          "note": "Which direction is made perpendicular."
+        }
+      ],
+      "behaviour": [
+        "Curve points may be added to keep the original curvature; optimising the curve points afterwards is advised."
+      ],
+      "since": "6.1",
+      "sources": [
+        900005378986
+      ]
+    },
+    {
+      "key": "pattern-edit.point-and-line-types",
+      "area": "pattern-edit",
+      "name": "Kinds of points and lines",
+      "name_es": "Tipos de puntos y líneas",
+      "ref": "Segment Point / Curve Point / Bézier handle / Baseline / Reference Line",
+      "kind": "concept",
+      "summary": "The vocabulary of 2D geometry: what a segment point, a free curve point and a Bézier handle are, and how internal lines, baselines and reference lines differ.",
+      "summary_es": "El vocabulario de la geometría 2D: qué son un punto de segmento, un punto de curva libre y un tirador Bézier, y en qué se diferencian las líneas internas, las líneas base y las líneas de referencia.",
+      "where": "",
+      "behaviour": [
+        "A segment point is a corner that separates two segments of an outline or internal line.",
+        "A free curve point lies on a segment and bends it; a segment with no curve points and no handles is straight.",
+        "A Bézier curve (called AI Bezier Curve) is shaped by a pair of handles at a segment point instead of by curve points.",
+        "On an internal line, an open end point is drawn hollow and a joined (closed) point is drawn filled.",
+        "A baseline is a guide line on a pattern, drawn in purple.",
+        "A reference line is a ghost of an earlier outline kept for comparison.",
+        "Two segment points closer than the application's minimum distance make a pattern impossible to move or edit."
+      ],
+      "sources": [
+        115000373907,
+        115000375127,
+        115000390268,
+        115000472448,
+        115002272547,
+        115002752688,
+        115002753388,
+        115004274167,
+        115004423028,
+        115004472788,
+        115013405508,
+        360000012828
+      ]
+    },
+    {
+      "key": "pattern-edit.polygon-lasso-selection",
+      "area": "pattern-edit",
+      "name": "Polygon lasso selection",
+      "name_es": "Selección con lazo poligonal",
+      "ref": "Polygon Lasso Selection",
+      "kind": "action",
+      "summary": "Selects items by enclosing them in a freely drawn polygon instead of a rectangular marquee.",
+      "summary_es": "Selecciona elementos encerrándolos en un polígono dibujado a mano alzada en lugar de un marco rectangular.",
+      "where": "Any edit tool in the 2D or 3D toolbar ▶ double-click in the 2D window",
+      "behaviour": [
+        "A double-click places the first lasso point and a line then follows the pointer.",
+        "Each click adds a corner; clicking the first point again closes the lasso and makes the selection.",
+        "Only the kind of item handled by the active tool is selected, and it is highlighted in yellow.",
+        "Tools that support it: Transform Pattern (patterns), Edit Pattern (lines and points), Edit Sewing, Edit Topstitch, Edit Puckering, Select/Move Button (buttons and buttonholes), Seam Allowance, Grading and Edit UV."
+      ],
+      "sources": [
+        115004324447
+      ]
+    },
+    {
+      "key": "pattern-edit.remove-linked-editing",
+      "area": "pattern-edit",
+      "name": "Remove linked editing",
+      "name_es": "Quitar la edición enlazada",
+      "ref": "Remove Linked Editing",
+      "kind": "action",
+      "summary": "Breaks the link between a pattern and its symmetric or instance counterpart, or only for chosen internal lines.",
+      "summary_es": "Rompe el vínculo entre un patrón y su simétrico o su instancia, o solo para las líneas internas elegidas.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on a pattern ▶ Remove Linked Editing; right-click on an internal line ▶ Remove Linked Editing",
+      "behaviour": [
+        "The link can be removed for internal lines alone while the pattern as a whole stays linked.",
+        "Unlinking an internal line is what allows a different fold mode or fold angle on each side of a symmetric pair.",
+        "The same command removes symmetry, symmetry-with-sewing and instance links.",
+        "The patterns themselves are kept; only the link is removed."
+      ],
+      "sources": [
+        115000354528,
+        115012377628,
+        115012377668,
+        115012377688,
+        59498609129369
+      ]
+    },
+    {
+      "key": "pattern-edit.replace",
+      "area": "pattern-edit",
+      "name": "Replace pattern shape with copied one",
+      "name_es": "Sustituir la forma por la del patrón copiado",
+      "ref": "Replace",
+      "kind": "action",
+      "summary": "Gives a pattern the shape of the pattern on the clipboard while it keeps its own construction and material data.",
+      "summary_es": "Da a un patrón la forma del patrón del portapapeles sin perder su propia construcción ni sus datos de material.",
+      "where": "Right-click on the pattern to be replaced ▶ Replace",
+      "behaviour": [
+        "Taken from the copied pattern: segment point positions, curves, notches, baselines, pattern name and grading.",
+        "Kept from the original: sewing lines, internal shapes, graphics, fabric, topstitching, puckering and buttons.",
+        "Only possible when both patterns have the same number of segment points."
+      ],
+      "sources": [
+        115000353808
+      ]
+    },
+    {
+      "key": "pattern-edit.replace-as-pattern-outline",
+      "area": "pattern-edit",
+      "name": "Make internal line the new outline",
+      "name_es": "Usar línea interna como nuevo contorno",
+      "ref": "Replace as Pattern Outline",
+      "kind": "action",
+      "summary": "Substitutes a stretch of pattern outline by an internal line drawn for that purpose.",
+      "summary_es": "Sustituye un tramo del contorno de un patrón por una línea interna dibujada para ello.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on a selection of one internal line and one outline ▶ Replace as Pattern Outline",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Used to select the internal line and the outline together."
+        }
+      ],
+      "behaviour": [
+        "Both the internal line and the outline to replace must be selected; they are highlighted in yellow.",
+        "The previous outline remains visible as a reference line.",
+        "The selected internal line and outline are highlighted in yellow.",
+        "After the swap the former outline stays visible as a baseline."
+      ],
+      "sources": [
+        115004274167,
+        360000510928
+      ]
+    },
+    {
+      "key": "pattern-edit.replaced-by",
+      "area": "pattern-edit",
+      "name": "Replace shape by matching points",
+      "name_es": "Sustituir forma emparejando puntos",
+      "ref": "Replaced by",
+      "kind": "action",
+      "summary": "Replaces a pattern, internal line, internal shape, baseline or baseline shape by another one picked in the 2D window, even when the two have different numbers of segment points, by letting the user pair up corresponding points.",
+      "summary_es": "Sustituye un patrón, una línea interna, una forma interna, una línea base o una forma base por otro elegido en la ventana 2D, incluso cuando los dos tienen distinto número de puntos de segmento, dejando que el usuario empareje los puntos correspondientes.",
+      "where": "Right-click on the item to be replaced ▶ Replaced by",
+      "behaviour": [
+        "After the command the user clicks the new item.",
+        "With equal numbers of segment points the replacement finishes at once.",
+        "With different numbers, the user clicks a segment point of the original and then its counterpart on the new item, repeatedly.",
+        "The replacement finishes by itself once enough points are paired, or on Enter when enough key points are paired or none remain.",
+        "Two half-symmetric patterns have their centre points paired automatically.",
+        "Open internal shapes and baseline shapes have their end points paired automatically.",
+        "Delete undoes the last pairing; Esc abandons the command.",
+        "The same data is taken over and kept as with Replace."
+      ],
+      "sources": [
+        115000353808
+      ]
+    },
+    {
+      "key": "pattern-edit.seamless-block-line",
+      "area": "pattern-edit",
+      "name": "Edit seamless block lines",
+      "name_es": "Editar líneas de bloque sin costura",
+      "ref": "Edit Pattern on a seamless block line",
+      "kind": "action",
+      "summary": "Seamless block lines and their points are moved, reshaped and deleted with the ordinary pattern editing tools, and they stay attached to the pattern when it changes.",
+      "summary_es": "Las líneas de bloque sin costura y sus puntos se mueven, se reforman y se borran con las herramientas habituales de edición de patrones, y siguen unidas al patrón cuando este cambia.",
+      "where": "2D toolbar ▶ Edit Pattern / Transform Pattern",
+      "behaviour": [
+        "With Edit Pattern, a single click selects a block line or point and dragging moves it.",
+        "Right-clicking during the drag opens a box for exact values.",
+        "A selected block line or point can be deleted.",
+        "When the pattern outline or one of its points is edited, the block lines follow the outline.",
+        "When the whole pattern is scaled with Transform Pattern, the block lines scale with it proportionally."
+      ],
+      "since": "2025.1",
+      "sources": [
+        48549969594905
+      ]
+    },
+    {
+      "key": "pattern-edit.select-all",
+      "area": "pattern-edit",
+      "name": "Select all",
+      "name_es": "Seleccionar todo",
+      "ref": "Select All",
+      "kind": "action",
+      "summary": "Selects every object of the kind the current tool works on.",
+      "summary_es": "Selecciona todos los objetos del tipo con el que trabaja la herramienta actual.",
+      "where": "Keyboard, in the 2D or 3D window",
+      "shortcut": "Ctrl+A",
+      "behaviour": [
+        "With a pattern tool it selects all patterns, in the 2D and the 3D window together.",
+        "With the Edit Sewing tool active it selects all sewing lines.",
+        "With the Select/Move Button tool active it selects all buttons in the 3D window.",
+        "Dragging a box around everything in the 2D window is the mouse equivalent for patterns."
+      ],
+      "sources": [
+        115012227067
+      ]
+    },
+    {
+      "key": "pattern-edit.select-all-sewn",
+      "area": "pattern-edit",
+      "name": "Select all sewn patterns",
+      "name_es": "Seleccionar todos los patrones cosidos",
+      "ref": "Select All Sewn",
+      "kind": "action",
+      "summary": "Extends the selection from one pattern to every pattern sewn to it.",
+      "summary_es": "Amplía la selección de un patrón a todos los patrones cosidos a él.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on a pattern ▶ Select All Sewn",
+      "shortcut": "Ctrl+Alt+A",
+      "since": "7.3",
+      "sources": [
+        360000012128
+      ]
+    },
+    {
+      "key": "pattern-edit.select-same-property",
+      "area": "pattern-edit",
+      "name": "Select patterns with the same property",
+      "name_es": "Seleccionar patrones con la misma propiedad",
+      "ref": "Select All with Same Property",
+      "kind": "action",
+      "summary": "Selects every pattern that shares a chosen property value with the right-clicked pattern.",
+      "summary_es": "Selecciona todos los patrones que comparten un valor de propiedad elegido con el patrón en el que se ha hecho clic con el botón derecho.",
+      "where": "2D window: right click on a pattern with the Transform Pattern tool ▶ Select All with Same Property ▶ Particle Distance / Layer / Fabric",
+      "params": [
+        {
+          "name": "Property",
+          "type": "enum",
+          "range": "Particle Distance | Layer | Fabric",
+          "note": "Submenu item that names the property to match."
+        }
+      ],
+      "behaviour": [
+        "Particle Distance selects all patterns with the same particle distance.",
+        "Layer selects all patterns with the same layer number.",
+        "Fabric selects all patterns that use the same fabric."
+      ],
+      "sources": [
+        115012226987
+      ]
+    },
+    {
+      "key": "pattern-edit.select-same-property.inspector",
+      "area": "pattern-edit",
+      "name": "Select same property from the inspector",
+      "name_es": "Seleccionar misma propiedad desde el inspector",
+      "ref": "Select All with Same Property (Property Editor)",
+      "kind": "action",
+      "summary": "The same selection started from a field of the Property Editor: all patterns with the same value in that field are selected.",
+      "summary_es": "La misma selección, iniciada desde un campo del Editor de propiedades: se seleccionan todos los patrones con el mismo valor en ese campo.",
+      "where": "Property Editor ▶ Simulation Properties: right click on a field ▶ Select All with Same Property",
+      "behaviour": [
+        "A pattern has to be selected in the 2D window first.",
+        "Works on the fields listed under Simulation Properties."
+      ],
+      "sources": [
+        115012226987
+      ]
+    },
+    {
+      "key": "pattern-edit.set-sublayer-glue",
+      "area": "pattern-edit",
+      "name": "Sublayers for all glued patterns",
+      "name_es": "Subcapas para todos los patrones pegados",
+      "ref": "Set Sublayer (Glue)",
+      "kind": "action",
+      "summary": "Creates the sublayer relation for every glued pair among the selected patterns in one command, instead of defining them pair by pair.",
+      "summary_es": "Crea la relación de subcapa de todos los pares pegados entre los patrones seleccionados con un solo comando, en lugar de definirla par a par.",
+      "where": "2D toolbar ▶ Transform Pattern ▶ right-click on two or more selected glued patterns ▶ Set Sublayer (Glue)",
+      "behaviour": [
+        "For each glue joining two selected patterns, the base pattern becomes the main pattern and the overlay becomes the subpattern.",
+        "Pairs of patterns with no glue between them get nothing.",
+        "Sublayers that already exist are left as they are; only missing ones are added.",
+        "The outcome can be inspected with the Set Sublayer tool."
+      ],
+      "sources": [
+        63750967441945
+      ]
+    },
+    {
+      "key": "pattern-edit.smooth-curve",
+      "area": "pattern-edit",
+      "name": "Round a corner",
+      "name_es": "Redondear una esquina",
+      "ref": "Smooth Curve",
+      "kind": "tool",
+      "summary": "Turns a sharp corner of a pattern or internal shape into a rounded one by dragging the corner.",
+      "summary_es": "Convierte una esquina afilada de un patrón o de una forma interna en una esquina redondeada arrastrando la esquina.",
+      "where": "2D Toolbar ▶ Smooth Curve; Main Menu ▶ 2D Pattern ▶ Edit ▶ Smooth Curve",
+      "behaviour": [
+        "Hover over the corner, then click and drag it; the corner becomes round.",
+        "The tool has two further ways of working: by typed length and by reference line."
+      ],
+      "sources": [
+        360000451587
+      ]
+    },
+    {
+      "key": "pattern-edit.smooth-curve.by-length",
+      "area": "pattern-edit",
+      "name": "Round a corner by length",
+      "name_es": "Redondear una esquina por longitud",
+      "ref": "Round Corner by Length",
+      "kind": "action",
+      "summary": "Sets the rounded corner by numbers instead of by eye.",
+      "summary_es": "Define la esquina redondeada con números en lugar de a ojo.",
+      "where": "Smooth Curve tool ▶ right-click the 2D window while dragging the corner",
+      "params": [
+        {
+          "name": "Line length",
+          "type": "length"
+        },
+        {
+          "name": "Curvature",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The Round Corner by Length window is confirmed with OK."
+      ],
+      "sources": [
+        360000451587
+      ]
+    },
+    {
+      "key": "pattern-edit.smooth-curve.reference-line",
+      "area": "pattern-edit",
+      "name": "Round a corner with a reference line",
+      "name_es": "Redondear una esquina con línea de referencia",
+      "ref": "Smooth Curve with Reference Line",
+      "kind": "action",
+      "summary": "Rounds a corner by drawing a guide between its two outlines and bending that guide into the wanted curve.",
+      "summary_es": "Redondea una esquina dibujando una guía entre sus dos contornos y curvando esa guía hasta la curva deseada.",
+      "where": "Smooth Curve tool ▶ click the two pattern outlines that form the corner",
+      "behaviour": [
+        "Clicking the two outlines creates a reference line between them.",
+        "The side to be rounded is then selected.",
+        "Dragging the reference line shapes the curve; on release that side of the outline is replaced by the curve."
+      ],
+      "sources": [
+        360000451587
+      ]
+    },
+    {
+      "key": "pattern-edit.split-by-length",
+      "area": "pattern-edit",
+      "name": "Split line by segment length",
+      "name_es": "Dividir línea por longitud de segmento",
+      "ref": "Split by Length",
+      "kind": "mode",
+      "summary": "Adds points along a segment at a fixed spacing, counted from one of its ends.",
+      "summary_es": "Añade puntos a lo largo de un segmento con un espaciado fijo, contado desde uno de sus extremos.",
+      "where": "Add Point/Split Line tool ▶ right-click on a segment ▶ Split ▶ Split Line window ▶ Split by Length",
+      "params": [
+        {
+          "name": "Segment Length",
+          "type": "length",
+          "note": "Spacing between the added points."
+        },
+        {
+          "name": "Number of Segments",
+          "type": "int",
+          "note": "How many segments the line is divided into."
+        },
+        {
+          "name": "Direction",
+          "type": "choice-list",
+          "note": "From which end of the line the points are laid out."
+        }
+      ],
+      "behaviour": [
+        "Points are laid out from one end of the line, one Segment Length apart."
+      ],
+      "sources": [
+        115012181207
+      ]
+    },
+    {
+      "key": "pattern-edit.split-into-two-lines",
+      "area": "pattern-edit",
+      "name": "Split line in two",
+      "name_es": "Dividir línea en dos",
+      "ref": "Split into Two Lines",
+      "kind": "mode",
+      "summary": "Divides a segment into two parts of chosen lengths or proportions.",
+      "summary_es": "Divide un segmento en dos partes con longitudes o proporciones elegidas.",
+      "where": "Add Point/Split Line tool ▶ right-click on a segment ▶ Split ▶ Split Line window ▶ Split into Two Lines",
+      "params": [
+        {
+          "name": "Line 1 (length)",
+          "type": "length",
+          "note": "Length of the shorter part."
+        },
+        {
+          "name": "Line 2 (length)",
+          "type": "length",
+          "note": "Length of the longer part."
+        },
+        {
+          "name": "Line 1 (ratio)",
+          "type": "percent",
+          "note": "Share of the shorter part."
+        },
+        {
+          "name": "Line 2 (ratio)",
+          "type": "percent",
+          "note": "Share of the longer part."
+        }
+      ],
+      "behaviour": [
+        "A purple guide point on the segment marks where the split falls.",
+        "The division can be given as lengths or as proportions of the two parts.",
+        "Line 1 is the shorter part and Line 2 the longer one."
+      ],
+      "sources": [
+        115012181207
+      ]
+    },
+    {
+      "key": "pattern-edit.split-line",
+      "area": "pattern-edit",
+      "name": "Split a line by numbers",
+      "name_es": "Dividir una línea con valores",
+      "ref": "Split Line",
+      "kind": "panel",
+      "summary": "A dialog that inserts one or several points on a line at computed positions: at a given length or ratio, at repeated intervals, or evenly.",
+      "summary_es": "Un diálogo que inserta uno o varios puntos en una línea en posiciones calculadas: a una longitud o proporción dadas, a intervalos repetidos o de forma uniforme.",
+      "where": "Add Point/Split Line or Edit Curve Point ▶ right-click on a line",
+      "params": [
+        {
+          "name": "Split into Two Lines",
+          "type": "length",
+          "note": "Lengths of the two parts on either side of the right-clicked position, or their ratio."
+        },
+        {
+          "name": "Split by Length",
+          "type": "int",
+          "note": "Number of segments to create; the points are laid out from the start, from the opposite end or from the centre."
+        },
+        {
+          "name": "Split by Length direction",
+          "type": "enum",
+          "range": "start | opposite | center"
+        },
+        {
+          "name": "Uniform Split",
+          "type": "int",
+          "note": "Number of equal segments."
+        },
+        {
+          "name": "Method",
+          "type": "enum",
+          "range": "Split into Two Lines | Split by Length | Uniform Split"
+        }
+      ],
+      "behaviour": [
+        "Opened from Add Point/Split Line it inserts segment points; opened from Edit Curve Point it inserts free curve points (since 7.1).",
+        "The manual describes the Split by Length input as a number of segments, not as a length.",
+        "Each method has its own fields in the window."
+      ],
+      "sources": [
+        115000375127,
+        115000375727,
+        115012181207
+      ]
+    },
+    {
+      "key": "pattern-edit.split-selected",
+      "area": "pattern-edit",
+      "name": "Split several segments as one line",
+      "name_es": "Dividir varios segmentos como una línea",
+      "ref": "Split",
+      "kind": "action",
+      "summary": "Adds split points across several selected segments at once, treating the selected run as one continuous line.",
+      "summary_es": "Añade puntos de división en varios segmentos seleccionados a la vez, tratando el tramo seleccionado como una sola línea continua.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on several selected segments ▶ Split",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Split into Two Lines | Split by Length | Uniform Split"
+        },
+        {
+          "name": "LINE 1",
+          "type": "length",
+          "note": "Split into Two Lines: length or ratio of the first part."
+        },
+        {
+          "name": "LINE 2",
+          "type": "length",
+          "note": "Split into Two Lines: length or ratio of the second part."
+        },
+        {
+          "name": "Segment Length",
+          "type": "length",
+          "note": "Split by Length: length of each piece."
+        },
+        {
+          "name": "Number of Segments",
+          "type": "int",
+          "note": "Split by Length and Uniform Split: number of pieces."
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "note": "Split by Length: end of the segment from which the pieces are measured."
+        }
+      ],
+      "behaviour": [
+        "The Split window opens from the right-click menu; OK applies it.",
+        "Split into Two Lines accepts either lengths or ratios for the two parts.",
+        "Uniform Split makes all pieces equal.",
+        "The new division points become points of the outline.",
+        "The notch tool uses the same three modes to place notches instead of points."
+      ],
+      "sources": [
+        115000375727,
+        115012380948
+      ]
+    },
+    {
+      "key": "pattern-edit.stamp-to-stacked.by-2d",
+      "area": "pattern-edit",
+      "name": "Stamp shape through 2D stack",
+      "name_es": "Estampar forma según la pila 2D",
+      "ref": "Stamp to Stacked Patterns ▶ Based on 2D Arrangement",
+      "kind": "action",
+      "summary": "Copies a selected hole, internal shape or line from the top pattern onto every pattern lying under it in the 2D window, at the same place.",
+      "summary_es": "Copia un agujero, una forma interna o una línea seleccionados del patrón superior a todos los patrones que quedan debajo en la ventana 2D, en el mismo sitio.",
+      "where": "2D window ▶ right-click on the selected shape ▶ Stamp to Stacked Patterns ▶ Based on 2D Arrangement",
+      "behaviour": [
+        "Meant for layers that are stacked correctly in the 2D window.",
+        "A pattern outline must not lie across the stack at the stamped place.",
+        "The stamped shapes are independent copies; grading of the original is not copied.",
+        "Aimed at footwear and leather goods, whose layers are often cut or marked as one stack."
+      ],
+      "sources": [
+        63749765736473
+      ]
+    },
+    {
+      "key": "pattern-edit.stamp-to-stacked.by-3d",
+      "area": "pattern-edit",
+      "name": "Stamp shape through 3D stack",
+      "name_es": "Estampar forma según la pila 3D",
+      "ref": "Stamp to Stacked Patterns ▶ Based on 3D Arrangement",
+      "kind": "action",
+      "summary": "Copies a selected hole, internal shape or line from the top pattern onto the patterns beneath it as they sit in 3D, matching each layer's real position.",
+      "summary_es": "Copia un agujero, una forma interna o una línea seleccionados del patrón superior a los patrones que hay debajo tal como están situados en 3D, respetando la posición real de cada capa.",
+      "where": "2D window ▶ right-click on the selected shape ▶ Stamp to Stacked Patterns ▶ Based on 3D Arrangement",
+      "behaviour": [
+        "Meant for layers that are draped and arranged correctly in 3D.",
+        "The result does not depend on how each layer is oriented in 2D.",
+        "A pattern outline must not lie across the stack at the stamped place.",
+        "The stamped shapes are independent copies; grading of the original is not copied."
+      ],
+      "sources": [
+        63749765736473
+      ]
+    },
+    {
+      "key": "pattern-edit.trace",
+      "area": "pattern-edit",
+      "name": "Trace tool",
+      "name_es": "Herramienta de calco",
+      "ref": "Trace",
+      "kind": "tool",
+      "summary": "Builds new patterns, internal shapes or points of measure out of existing lines, and combines or cuts overlapping patterns. It has a Line mode that works on selected lines and a Shape mode that works on areas and whole patterns.",
+      "summary_es": "Crea nuevos patrones, formas internas o puntos de medida a partir de líneas existentes, y combina o corta patrones superpuestos. Tiene un modo Línea, que trabaja sobre las líneas seleccionadas, y un modo Forma, que trabaja sobre áreas y patrones completos.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Trace; 2D toolbar ▶ Trace",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Line | Shape",
+          "note": "Chosen in the Trace dialog."
+        },
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Selects a line."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds lines to the selection."
+        },
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Selects the lines inside the box."
+        },
+        {
+          "name": "Right click on the selection",
+          "type": "modifier",
+          "note": "Opens the menu with the trace commands."
+        }
+      ],
+      "behaviour": [
+        "Line mode accepts baselines, internal lines, pattern outlines, draft lines and reference lines.",
+        "Dragging a marquee selects every line inside it; double-clicking a line selects the closed shape it belongs to.",
+        "The right-click menu in Line mode also offers Cut, Cut & Sew and conversion to a seamless block line.",
+        "Shape mode offers the Trace, Fill & Trace, Trim and Slice buttons and click-to-trace of closed draft areas.",
+        "Selected lines are highlighted in yellow.",
+        "The source lines can be baselines, internal lines, pattern outlines and, from 5.0.0, guidelines.",
+        "When guidelines are part of the selection, the right click that opens the menu must be made on an internal line or a pattern outline, not on the guideline."
+      ],
+      "sources": [
+        115000307728,
+        115000374607,
+        115000472448,
+        115012381528,
+        48549969594905,
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.as-internal-lines",
+      "area": "pattern-edit",
+      "name": "Trace baselines as they are",
+      "name_es": "Calcar líneas base tal cual",
+      "ref": "Trace as Internal Lines/Shapes",
+      "kind": "action",
+      "summary": "Turns selected baselines into internal lines or shapes one for one, without joining them.",
+      "summary_es": "Convierte las líneas base seleccionadas en líneas internas o formas una a una, sin unirlas.",
+      "where": "2D toolbar ▶ Trace ▶ Line mode ▶ right-click on the selected baselines ▶ Trace as Internal Lines/Shapes",
+      "behaviour": [
+        "A reference line can be traced the same way (since 7.2).",
+        "Each traced line is an object of its own: picking the result with the Transform Pattern tool selects one line at a time.",
+        "Use it when the individual lines are wanted, not the area they enclose."
+      ],
+      "sources": [
+        115000307728,
+        115000472448,
+        115012381528
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.as-internal-shape",
+      "area": "pattern-edit",
+      "name": "Trace baselines as one internal shape",
+      "name_es": "Calcar líneas base como una forma interna",
+      "ref": "Trace as an Internal Shape",
+      "kind": "action",
+      "summary": "Turns selected baselines into a single internal shape, joining them where they cross.",
+      "summary_es": "Convierte las líneas base seleccionadas en una única forma interna, uniéndolas donde se cruzan.",
+      "where": "2D toolbar ▶ Trace ▶ Line mode ▶ right-click on the selected baselines ▶ Trace as an Internal Shape",
+      "behaviour": [
+        "Intersections between the selected lines are welded so the result is one connected shape.",
+        "The selected lines must join so that they enclose a closed area.",
+        "Select every baseline, internal line and outline that bounds the area before tracing.",
+        "The result is a single closed shape: the Transform Pattern tool selects it as one piece."
+      ],
+      "sources": [
+        115000307728,
+        115012381528
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.as-pattern",
+      "area": "pattern-edit",
+      "name": "Trace lines as a pattern",
+      "name_es": "Calcar líneas como patrón",
+      "ref": "Trace as a Pattern",
+      "kind": "action",
+      "summary": "Creates a new pattern whose outline is the closed loop formed by the selected lines.",
+      "summary_es": "Crea un nuevo patrón cuyo contorno es el bucle cerrado que forman las líneas seleccionadas.",
+      "where": "2D toolbar ▶ Trace ▶ Line mode ▶ right-click on the selected lines ▶ Trace as a Pattern",
+      "behaviour": [
+        "The selection may mix baselines, internal lines, outlines and draft lines.",
+        "The line ends must meet exactly to form a closed shape.",
+        "Selecting the lines on both sides of a half-symmetric pattern yields a traced pattern that keeps the half symmetry and includes the baselines and internal lines inside the selected area.",
+        "When tracing draft lines, internal lines and baselines inside the outline are kept on the new pattern and the draft lines remain.",
+        "The ends of the lines must meet so that the outline is closed.",
+        "When the selection has several crossing lines (the manual says more than three), the shape they enclose is what becomes the pattern."
+      ],
+      "sources": [
+        115000307728,
+        115012381528,
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.as-pom",
+      "area": "pattern-edit",
+      "name": "Trace lines as a point of measure",
+      "name_es": "Calcar líneas como punto de medida",
+      "ref": "Trace as Point of Measure",
+      "kind": "action",
+      "summary": "Creates a point of measure from the selected baseline, internal line or outline.",
+      "summary_es": "Crea un punto de medida a partir de la línea base, la línea interna o el contorno seleccionados.",
+      "where": "2D toolbar ▶ Trace ▶ Line mode ▶ right-click on the selected lines ▶ Trace as Point of Measure",
+      "behaviour": [
+        "Segments of different patterns selected together become one group POM.",
+        "In a group POM the choice of which points are connected is arbitrary."
+      ],
+      "sources": [
+        115000307728
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.draft-area",
+      "area": "pattern-edit",
+      "name": "Trace a closed draft area",
+      "name_es": "Calcar un área cerrada de borrador",
+      "ref": "Trace (Shape mode on draft lines)",
+      "kind": "action",
+      "summary": "With the Trace tool in Shape mode, one click inside a region fully enclosed by draft lines turns that region into a pattern.",
+      "summary_es": "Con la herramienta Trace en modo Shape, un clic dentro de una región delimitada por completo por líneas de borrador convierte esa región en un patrón.",
+      "where": "2D toolbar ▶ Trace ▶ Shape mode",
+      "behaviour": [
+        "Only closed areas can be picked this way.",
+        "The draft lines are left unchanged after tracing."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.draft-close-gap",
+      "area": "pattern-edit",
+      "name": "Trace draft lines closing gaps",
+      "name_es": "Calcar borrador cerrando huecos",
+      "ref": "Trace as a Pattern (Close Gap)",
+      "kind": "action",
+      "summary": "Builds a pattern from selected draft lines even when they do not form a perfectly closed loop, bridging small gaps on the new pattern only.",
+      "summary_es": "Crea un patrón a partir de las líneas de borrador seleccionadas aunque no formen un bucle perfectamente cerrado, cerrando los pequeños huecos únicamente en el patrón nuevo.",
+      "where": "2D toolbar ▶ Trace ▶ Line mode ▶ right-click on selected draft lines",
+      "behaviour": [
+        "Gaps, unjoined ends and slightly overlapping ends are connected when they are within 5 mm.",
+        "The correction is applied to the resulting pattern only; the draft lines keep their open ends.",
+        "Internal lines and baselines lying inside the traced outline are carried onto the new pattern.",
+        "The plain Trace as a Pattern command, by contrast, requires the line ends to meet exactly."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.fill-and-trace",
+      "area": "pattern-edit",
+      "name": "Filled union of overlapping patterns",
+      "name_es": "Unión rellena de patrones superpuestos",
+      "ref": "Fill & Trace",
+      "kind": "action",
+      "summary": "Makes one new solid pattern from two or more overlapping patterns, closing any gap or opening between them.",
+      "summary_es": "Crea un único patrón sólido nuevo a partir de dos o más patrones superpuestos, cerrando cualquier hueco o abertura entre ellos.",
+      "where": "2D toolbar ▶ Trace ▶ Shape mode ▶ Fill & Trace button",
+      "behaviour": [
+        "A preview follows the pointer; a click places the new pattern.",
+        "Unlike the plain union, internal lines and shapes of the sources are not carried over.",
+        "The result inherits the data of a source pattern and not just its shape: sewing, internal lines, notches, topstitch, puckering, POMs, annotations, graphics, buttonholes, fabric, grading, seam allowance and so on.",
+        "The inherited data comes from the pattern selected last."
+      ],
+      "sources": [
+        115000307728
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.shape-union",
+      "area": "pattern-edit",
+      "name": "Union of overlapping patterns",
+      "name_es": "Unión de patrones superpuestos",
+      "ref": "Trace (Shape mode)",
+      "kind": "action",
+      "summary": "Makes one new pattern covering the combined area of two or more overlapping patterns.",
+      "summary_es": "Crea un nuevo patrón que cubre el área combinada de dos o más patrones superpuestos.",
+      "where": "2D toolbar ▶ Trace ▶ Shape mode ▶ Trace button",
+      "behaviour": [
+        "A preview of the merged outline follows the pointer; a click places the new pattern.",
+        "Holes, notches and internal lines or shapes of the selected patterns are carried into the result.",
+        "The result inherits the data of a source pattern and not just its shape: sewing, internal lines, notches, topstitch, puckering, POMs, annotations, graphics, buttonholes, fabric, grading, seam allowance and so on.",
+        "The inherited data comes from the pattern selected last."
+      ],
+      "sources": [
+        115000307728
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.slice",
+      "area": "pattern-edit",
+      "name": "Split overlapping patterns into regions",
+      "name_es": "Dividir patrones superpuestos en regiones",
+      "ref": "Slice",
+      "kind": "action",
+      "summary": "Cuts two or more overlapping patterns apart along every overlap boundary, so each distinct region becomes its own pattern.",
+      "summary_es": "Corta dos o más patrones superpuestos a lo largo de cada límite de superposición, de forma que cada región distinta pase a ser un patrón independiente.",
+      "where": "2D toolbar ▶ Trace ▶ Shape mode ▶ Slice button",
+      "behaviour": [
+        "A preview of the separate pieces follows the pointer; a click places them.",
+        "The result inherits the data of a source pattern and not just its shape: sewing, internal lines, notches, topstitch, puckering, POMs, annotations, graphics, buttonholes, fabric, grading, seam allowance and so on.",
+        "Each resulting piece takes its fabric from the source pattern that contributes the largest share of its area."
+      ],
+      "sources": [
+        115000307728
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.to-seamless-block-line",
+      "area": "pattern-edit",
+      "name": "Convert line to seamless block line",
+      "name_es": "Convertir línea en bloque sin costura",
+      "ref": "Convert to Seamless Block Line",
+      "kind": "action",
+      "summary": "Turns an internal line or baseline into a seamless block line.",
+      "summary_es": "Convierte una línea interna o una línea base en una línea de bloque sin costuras.",
+      "where": "2D toolbar ▶ Trace ▶ right-click on an internal line or baseline",
+      "behaviour": [
+        "The conversion is refused when the line or shape does not enclose a closed region."
+      ],
+      "since": "2025.1",
+      "sources": [
+        48549969594905
+      ]
+    },
+    {
+      "key": "pattern-edit.trace.trim",
+      "area": "pattern-edit",
+      "name": "Subtract one pattern from others",
+      "name_es": "Restar un patrón de otros",
+      "ref": "Trim",
+      "kind": "action",
+      "summary": "Removes from the selected patterns the area covered by the pattern selected last, which acts as the cutter.",
+      "summary_es": "Elimina de los patrones seleccionados el área cubierta por el patrón seleccionado en último lugar, que actúa como elemento de corte.",
+      "where": "2D toolbar ▶ Trace ▶ Shape mode ▶ Trim button",
+      "behaviour": [
+        "Hovering the Trim button colours the cutter red so the choice can be checked before clicking.",
+        "A preview follows the pointer; a click places the remaining pieces as new patterns.",
+        "If the cutter lies entirely inside another pattern, the result has a hole of the cutter's shape instead.",
+        "The result inherits the data of a source pattern and not just its shape: sewing, internal lines, notches, topstitch, puckering, POMs, annotations, graphics, buttonholes, fabric, grading, seam allowance and so on.",
+        "The inherited data comes from the pattern selected just before the cutter."
+      ],
+      "sources": [
+        115000307728
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-pattern",
+      "area": "pattern-edit",
+      "name": "Select, move and transform patterns",
+      "name_es": "Seleccionar, mover y transformar patrones",
+      "ref": "Transform Pattern",
+      "kind": "tool",
+      "summary": "The whole-pattern pointer of the 2D window: it selects patterns, moves them, and scales or rotates them around a pivot.",
+      "summary_es": "El puntero de patrón completo de la ventana 2D: selecciona patrones, los mueve y los escala o gira alrededor de un pivote.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Transform Pattern; 2D toolbar ▶ Transform Pattern",
+      "shortcut": "A",
+      "params": [
+        {
+          "name": "Shift (selecting)",
+          "type": "modifier",
+          "note": "Adds each clicked pattern to the selection."
+        },
+        {
+          "name": "Shift or Ctrl (moving)",
+          "type": "modifier",
+          "note": "Constrains the move to vertical, horizontal or diagonal, or along the pattern's own slope."
+        },
+        {
+          "name": "Right-click or F1 (moving)",
+          "type": "modifier",
+          "note": "Opens a field for the exact distance moved."
+        },
+        {
+          "name": "Click inside a pattern",
+          "type": "modifier",
+          "note": "Selects it."
+        },
+        {
+          "name": "Drag a box",
+          "type": "modifier",
+          "note": "Selects the patterns that lie completely inside the box."
+        },
+        {
+          "name": "Double click on empty space",
+          "type": "modifier",
+          "note": "Starts a lasso selection."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds to the selection; while dragging a pattern, constrains the move to guide directions."
+        }
+      ],
+      "behaviour": [
+        "A click selects one pattern; dragging on empty space draws a marquee and selects every pattern inside it.",
+        "Selected patterns are moved by dragging or with the arrow keys.",
+        "Selecting a pattern shows a pivot and a scale guide around it.",
+        "Double-clicking the pivot point activates it; dragging a handle or the rotation handle of the guide then scales or rotates about that pivot.",
+        "It does not select individual points or segments; the Transform Point/Segment tool does that.",
+        "Clicking a grouped pattern selects its group; a second click selects the single pattern.",
+        "Double-clicking in the 2D window starts a polygon lasso selection.",
+        "The outline of the pattern under the pointer is highlighted in light blue; a selected pattern is highlighted in yellow.",
+        "Box and lasso selection only take patterns that are fully enclosed.",
+        "A selected pattern shows a bounding box with white handles and a pivot point at its centre.",
+        "Selecting a pattern shows its properties in the Property Editor.",
+        "Clicking empty space in the 2D window clears the selection.",
+        "The right-click menu of a pattern under this tool carries pattern commands such as Strengthen, Solidify, Select All with Same Property and the linked clone commands."
+      ],
+      "sources": [
+        115000343287,
+        115004324447,
+        115012227067,
+        115012381568,
+        360000012128,
+        360042611694
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-pattern.move",
+      "area": "pattern-edit",
+      "name": "Move patterns in 2D",
+      "name_es": "Mover patrones en 2D",
+      "ref": "Move Pattern",
+      "kind": "action",
+      "summary": "Moves the selected patterns in the 2D window by dragging or with the arrow keys.",
+      "summary_es": "Mueve los patrones seleccionados en la ventana 2D arrastrándolos o con las teclas de flecha.",
+      "where": "2D window with the Transform Pattern tool",
+      "shortcut": "Arrow keys",
+      "params": [
+        {
+          "name": "Drag",
+          "type": "modifier",
+          "note": "Free move."
+        },
+        {
+          "name": "Arrow keys",
+          "type": "modifier",
+          "note": "Move the selected pattern 1 cm per key press."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held during the drag, shows guidelines and restricts the move to straight or diagonal directions."
+        }
+      ],
+      "behaviour": [
+        "Each arrow key press moves the pattern 1 cm."
+      ],
+      "sources": [
+        115012381568
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-pattern.rotate",
+      "area": "pattern-edit",
+      "name": "Rotate patterns in 2D",
+      "name_es": "Girar patrones en 2D",
+      "ref": "Rotate Pattern",
+      "kind": "action",
+      "summary": "Turns the selected pattern around a pivot by dragging the handle above its bounding box; the pivot can be moved.",
+      "summary_es": "Gira el patrón seleccionado alrededor de un pivote arrastrando el tirador que hay encima de su caja delimitadora; el pivote se puede mover.",
+      "where": "2D window with the Transform Pattern tool: white point above the bounding box",
+      "params": [
+        {
+          "name": "Pivot Point",
+          "type": "modifier",
+          "note": "Point at the centre of the box. Double click to activate it, then drag it to a new position."
+        }
+      ],
+      "behaviour": [
+        "The pivot starts at the centre of the pattern.",
+        "After the pivot is activated with a double click and moved, rotations turn about its new position."
+      ],
+      "sources": [
+        115012381568
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-pattern.scale",
+      "area": "pattern-edit",
+      "name": "Scale patterns in 2D",
+      "name_es": "Escalar patrones en 2D",
+      "ref": "Scale Pattern",
+      "kind": "action",
+      "summary": "Enlarges or shrinks the selected pattern by dragging a handle of its bounding box, or by exact values.",
+      "summary_es": "Amplía o reduce el patrón seleccionado arrastrando un tirador de su caja delimitadora o introduciendo valores exactos.",
+      "where": "2D window with the Transform Pattern tool: white points of the bounding box; right click during the drag for the Transform window",
+      "params": [
+        {
+          "name": "Percentage",
+          "type": "percent",
+          "note": "Field of the Transform window."
+        },
+        {
+          "name": "Dimension",
+          "type": "length",
+          "note": "Field of the Transform window: target size."
+        }
+      ],
+      "behaviour": [
+        "Clicking a pattern shows its bounding box; dragging a white point on the box resizes the pattern.",
+        "A right click made while dragging the handle opens the Transform window, where the scale is typed as a percentage or as a dimension."
+      ],
+      "sources": [
+        115012381568
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-point-segment",
+      "area": "pattern-edit",
+      "name": "Scale and rotate points and segments",
+      "name_es": "Escalar y girar puntos y segmentos",
+      "ref": "Transform Point/Segment",
+      "kind": "tool",
+      "summary": "Applies a move, scale or rotation to a selection of points and segments rather than to the whole pattern, reshaping the pattern accordingly.",
+      "summary_es": "Aplica un movimiento, un cambio de escala o una rotación a una selección de puntos y segmentos en lugar de al patrón completo, y cambia la forma del patrón en consecuencia.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Transform Point/Segment; 2D toolbar ▶ hold the Edit Pattern button ▶ Transform Point/Segment",
+      "behaviour": [
+        "The selection is highlighted in yellow and enclosed in a transform box.",
+        "Transforming segments reshapes the pattern; transforming points moves them.",
+        "The tool is in the flyout under Edit Pattern, shown by holding that button down.",
+        "Clicking a segment highlights it in yellow and draws a marquee box with scale points and a central pivot point.",
+        "Rotation, scaling and movement are separate gestures of the same tool."
+      ],
+      "sources": [
+        115004423068,
+        360000012128,
+        360000451767
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-point-segment.move",
+      "area": "pattern-edit",
+      "name": "Move a point or segment",
+      "name_es": "Mover un punto o segmento",
+      "ref": "Moving Point/Segment",
+      "kind": "action",
+      "summary": "Drags a point or segment to a new place, or moves it by a typed distance.",
+      "summary_es": "Arrastra un punto o un segmento hasta otro lugar, o lo desplaza introduciendo una distancia.",
+      "where": "2D Toolbar ▶ Edit Pattern (click and hold) ▶ Transform Point/Segment ▶ drag a point or segment",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Moving Distance window."
+        }
+      ],
+      "behaviour": [
+        "Releasing the mouse completes the move.",
+        "Right-clicking while the point or segment is still held opens the Moving Distance window; OK applies the typed value."
+      ],
+      "sources": [
+        360000451767
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-point-segment.pivot",
+      "area": "pattern-edit",
+      "name": "Transform pivot point",
+      "name_es": "Punto de pivote de la transformación",
+      "ref": "Pivot Point",
+      "kind": "property",
+      "summary": "The centre about which a segment is rotated or scaled, which can be activated and moved.",
+      "summary_es": "El centro alrededor del cual se gira o se escala un segmento, que se puede activar y mover.",
+      "where": "2D Toolbar ▶ Edit Pattern (click and hold) ▶ Transform Point/Segment ▶ click a segment ▶ double-click the pivot point at the centre of the marquee box",
+      "behaviour": [
+        "The pivot point sits at the centre of the marquee box.",
+        "A double-click activates it; an active pivot is shown in orange.",
+        "The active pivot is dragged to the place that should be the centre of the rotation or scaling."
+      ],
+      "sources": [
+        360000451767
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-point-segment.rotate",
+      "area": "pattern-edit",
+      "name": "Rotate a segment",
+      "name_es": "Girar un segmento",
+      "ref": "Rotating Segment",
+      "kind": "action",
+      "summary": "Turns the selected segment by dragging the handle above its marquee box.",
+      "summary_es": "Gira el segmento seleccionado arrastrando el tirador que hay encima de su marco de selección.",
+      "where": "2D Toolbar ▶ Edit Pattern (click and hold) ▶ Transform Point/Segment ▶ click a segment ▶ drag the top scale point",
+      "behaviour": [
+        "Over the scale point at the top of the box the pointer changes to a rotation wheel.",
+        "By default the segment turns about its own centre.",
+        "With the pivot point activated and moved, it turns about the pivot instead."
+      ],
+      "sources": [
+        360000451767
+      ]
+    },
+    {
+      "key": "pattern-edit.transform-point-segment.scale",
+      "area": "pattern-edit",
+      "name": "Scale a segment",
+      "name_es": "Escalar un segmento",
+      "ref": "Scaling Segment",
+      "kind": "action",
+      "summary": "Lengthens or shortens the selected segment by dragging a scale point, or by typed values.",
+      "summary_es": "Alarga o acorta el segmento seleccionado arrastrando un punto de escala o introduciendo valores.",
+      "where": "2D Toolbar ▶ Edit Pattern (click and hold) ▶ Transform Point/Segment ▶ click a segment ▶ drag a scale point",
+      "params": [
+        {
+          "name": "Percentage",
+          "type": "percent",
+          "note": "Transform window."
+        },
+        {
+          "name": "Dimension",
+          "type": "length",
+          "note": "Transform window."
+        }
+      ],
+      "behaviour": [
+        "Dragging one of the scale points of the marquee box scales the segment.",
+        "Right-clicking while the scale point is still held opens the Transform window; OK applies the typed values.",
+        "With the pivot point activated and moved, the segment grows or shrinks about the pivot."
+      ],
+      "sources": [
+        360000451767
+      ]
+    },
+    {
+      "key": "pattern-edit.unfold",
+      "area": "pattern-edit",
+      "name": "Unfold half pattern",
+      "name_es": "Desdoblar medio patrón",
+      "ref": "Unfold",
+      "kind": "action",
+      "summary": "Turns a half pattern into a full pattern by mirroring it about a chosen edge, with no seam or line left at the centre.",
+      "summary_es": "Convierte un medio patrón en un patrón completo reflejándolo respecto a un borde elegido, sin dejar costura ni línea en el centro.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the edge to mirror about ▶ Unfold",
+      "behaviour": [
+        "Internal polygons are mirrored together with the outline.",
+        "Several patterns can be unfolded in one go by selecting all their centre lines first (since 7.2).",
+        "The right-clicked segment is the fold line, the axis of the mirror.",
+        "The result is one pattern, not two linked ones.",
+        "Typical use: draft half of a symmetric piece, then unfold it."
+      ],
+      "sources": [
+        115000337267,
+        115012226827
+      ]
+    },
+    {
+      "key": "pattern-edit.unfold-outline-only",
+      "area": "pattern-edit",
+      "name": "Unfold outline only",
+      "name_es": "Desdoblar solo el contorno",
+      "ref": "Unfold Pattern Outline Only",
+      "kind": "action",
+      "summary": "Unfolds a half pattern into a full one but leaves internal polygons and baselines on their original side instead of mirroring them.",
+      "summary_es": "Despliega un medio patrón en uno completo, pero deja los polígonos internos y las líneas base en su lado original en lugar de reflejarlos.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click on the edge to mirror about ▶ Unfold Pattern Outline Only",
+      "since": "7.2",
+      "sources": [
+        115000337267
+      ]
+    },
+    {
+      "key": "pattern-edit.uniform-split",
+      "area": "pattern-edit",
+      "name": "Split line evenly",
+      "name_es": "Dividir línea en partes iguales",
+      "ref": "Uniform Split",
+      "kind": "mode",
+      "summary": "Divides a segment into a number of equal parts.",
+      "summary_es": "Divide un segmento en varias partes iguales.",
+      "where": "Add Point/Split Line tool ▶ right-click on a segment ▶ Split ▶ Split Line window ▶ Uniform Split",
+      "params": [
+        {
+          "name": "Number of Segments",
+          "type": "int",
+          "note": "Number of equal segments."
+        }
+      ],
+      "sources": [
+        115012181207
+      ]
+    },
+    {
+      "key": "pattern-edit.unlock-all-pattern-outlines",
+      "area": "pattern-edit",
+      "name": "Unlock all pattern outlines",
+      "name_es": "Desbloquear todos los contornos de patrón",
+      "ref": "Unlock All Pattern Outlines",
+      "kind": "action",
+      "summary": "Releases locked patterns so they can be selected and edited again.",
+      "summary_es": "Libera los patrones bloqueados para poder seleccionarlos y editarlos de nuevo.",
+      "where": "2D window: right click ▶ Unlock All Pattern Outlines",
+      "behaviour": [
+        "It is the way given by the manual to unlock a pattern locked with Lock Pattern."
+      ],
+      "sources": [
+        115012380808
+      ]
+    }
+  ]
+}

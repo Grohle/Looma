@@ -1,0 +1,1166 @@
+{
+  "file": "simulation",
+  "entries": [
+    {
+      "key": "simulation.activate",
+      "area": "simulation",
+      "name": "Reactivate pattern",
+      "name_es": "Reactivar patrón",
+      "ref": "Activate",
+      "kind": "action",
+      "summary": "Brings deactivated patterns (and, where they were deactivated with them, their sewing lines) back into the simulation.",
+      "summary_es": "Devuelve a la simulación los patrones desactivados (y, cuando se desactivaron con ellos, sus líneas de costura).",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Garment Right-Click Pop-up Menu ▶ Activate; 2D Toolbar ▶ Transform Pattern ▶ 2D Pattern Right-Click Pop-up Menu ▶ Activate",
+      "behaviour": [
+        "Shown in the same menu position as the two Deactivate commands, as their counterpart.",
+        "Offered on the right-click menu of patterns that are currently deactivated.",
+        "Undoes both Deactivate (Pattern Only) and Deactivate (Pattern & Sewing)."
+      ],
+      "sources": [
+        115000376987,
+        115000393428,
+        115012379948,
+        115012379968
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching",
+      "area": "simulation",
+      "name": "Pinch with soft falloff",
+      "name_es": "Pellizcar con atenuación suave",
+      "ref": "Advanced Pinching",
+      "kind": "tool",
+      "summary": "Pinching during simulation with a soft-selection region: cloth around the grabbed point follows the pull with a weight that fades with distance.",
+      "summary_es": "Pellizcar durante la simulación con una región de selección suave: el tejido alrededor del punto agarrado sigue el tirón con un peso que se desvanece con la distancia.",
+      "where": "3D Toolbar ▶ Simulate on ▶ click and hold Select/Move for more than 2 seconds ▶ Advanced Pinching",
+      "behaviour": [
+        "Requires simulation to be on.",
+        "Opens the Advanced Pinch Settings window, whose values can be changed between pinches.",
+        "The region is defined by a falloff shape, distance (radius) and power, and by how distance is measured."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.display-weights",
+      "area": "simulation",
+      "name": "Show pinch weights",
+      "name_es": "Mostrar pesos del pellizco",
+      "ref": "Display Weights",
+      "kind": "property",
+      "summary": "Colours the mesh in a contrasting colour where a pinch weight applies, so the affected region is visible.",
+      "summary_es": "Colorea la malla con un color contrastado donde se aplica un peso de pellizco, para que la región afectada sea visible.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Display Weights",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.distance-indicator",
+      "area": "simulation",
+      "name": "Pinch distance indicator",
+      "name_es": "Indicador de distancia del pellizco",
+      "ref": "Distance Indicator",
+      "kind": "property",
+      "summary": "Shows two concentric circles around the pinch icon that visualise the Falloff Distance and Power values.",
+      "summary_es": "Muestra dos círculos concéntricos alrededor del icono de pellizco que visualizan los valores de Falloff Distance y Power.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Distance Indicator",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Switching it off removes the circles."
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.distance-measure",
+      "area": "simulation",
+      "name": "Pinch distance measure",
+      "name_es": "Medida de distancia del pellizco",
+      "ref": "Distance Measure",
+      "kind": "property",
+      "summary": "How distance from the grabbed point is measured when deciding which cloth is inside the region.",
+      "summary_es": "Cómo se mide la distancia desde el punto agarrado al decidir qué tejido queda dentro de la región.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Distance Measure",
+          "type": "enum",
+          "range": "Surface | Straight"
+        }
+      ],
+      "behaviour": [
+        "Surface: where several layers of pattern lie together, only the one independent layer that was picked is affected.",
+        "Straight: every pattern within the set distance of the picking point is affected, whatever layer was picked."
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.falloff-distance",
+      "area": "simulation",
+      "name": "Pinch falloff distance",
+      "name_es": "Distancia de atenuación del pellizco",
+      "ref": "Falloff Distance",
+      "kind": "property",
+      "summary": "Radius of the region affected around the grabbed point.",
+      "summary_es": "Radio de la región afectada alrededor del punto agarrado.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Falloff Distance",
+          "type": "number",
+          "range": "1-500",
+          "note": "The manual gives no unit."
+        }
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.falloff-power",
+      "area": "simulation",
+      "name": "Pinch falloff power",
+      "name_es": "Potencia de atenuación del pellizco",
+      "ref": "Falloff Power",
+      "kind": "property",
+      "summary": "Strength of the falloff, bending the weight curve one way or the other.",
+      "summary_es": "Intensidad del desvanecimiento, que inclina la curva de peso en un sentido o en otro.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Falloff Power",
+          "type": "number",
+          "range": "-2.0 to +2.0"
+        }
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.falloff-shape",
+      "area": "simulation",
+      "name": "Pinch falloff shape",
+      "name_es": "Forma de atenuación del pellizco",
+      "ref": "Falloff Shape",
+      "kind": "property",
+      "summary": "Profile with which the pinch weight decreases from the grabbed point to the edge of the region.",
+      "summary_es": "Perfil con el que disminuye el peso del pellizco desde el punto agarrado hasta el borde de la región.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Falloff Shape",
+          "type": "enum",
+          "range": "Bump | Linear"
+        }
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.limit-to-selected",
+      "area": "simulation",
+      "name": "Limit pinch to picked pattern",
+      "name_es": "Limitar el pellizco al patrón elegido",
+      "ref": "Limit to Selected Patterns",
+      "kind": "property",
+      "summary": "With straight-line distance, restricts the affected region to the pattern that was grabbed first.",
+      "summary_es": "Con distancia en línea recta, limita la región afectada al patrón que se agarró primero.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Limit to Selected Patterns",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Only meaningful when Distance Measure is Straight."
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-pinching.settings",
+      "area": "simulation",
+      "name": "Advanced pinch settings window",
+      "name_es": "Ventana de ajustes del pellizco avanzado",
+      "ref": "Advanced Pinch Settings",
+      "kind": "panel",
+      "summary": "Window with the soft-selection controls of Advanced Pinching: a Range section (graph, Falloff Shape, Distance, Power) and an Options section.",
+      "summary_es": "Ventana con los controles de selección suave de Advanced Pinching: una sección Range (gráfico, Falloff Shape, Distance, Power) y una sección Options.",
+      "where": "Simulate on ▶ Advanced Pinching ▶ Advanced Pinch Settings window",
+      "params": [
+        {
+          "name": "Range graph",
+          "type": "choice-list",
+          "note": "Read-only curve that reflects the chosen Falloff Shape, Distance and Power; it cannot be dragged."
+        }
+      ],
+      "behaviour": [
+        "Options section: Distance Measure, Distance Indicator, Limit to Selected Patterns, Display Weights."
+      ],
+      "sources": [
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.advanced-properties",
+      "area": "simulation",
+      "name": "Scene simulation properties",
+      "name_es": "Propiedades de simulación de la escena",
+      "ref": "Simulation Properties",
+      "kind": "panel",
+      "summary": "The scene-level solver settings, shown in the Property Editor when the simulation properties node of the scene is selected.",
+      "summary_es": "Los ajustes del solucionador a nivel de escena, que se muestran en el Property Editor cuando se selecciona el nodo de propiedades de simulación de la escena.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties",
+      "behaviour": [
+        "Almost every value is recommended to stay at its default.",
+        "The whole set can be saved to a file and loaded again."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.air-damping",
+      "area": "simulation",
+      "name": "Air damping",
+      "name_es": "Amortiguación del aire",
+      "ref": "Air Damping",
+      "kind": "property",
+      "summary": "The resistance the air opposes to the moving garment.",
+      "summary_es": "La resistencia que el aire opone a la prenda en movimiento.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Air Damping",
+      "params": [
+        {
+          "name": "Air Damping",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.cg-finish",
+      "area": "simulation",
+      "name": "Linear solver stop condition",
+      "name_es": "Condición de parada del solucionador lineal",
+      "ref": "CG Finish Condition / CG Iteration Count / CG Residual",
+      "kind": "property",
+      "summary": "How the conjugate-gradient solver used for the cloth's linear system decides to stop: after a fixed number of iterations or once the error is small enough.",
+      "summary_es": "Cómo decide detenerse el solucionador de gradiente conjugado que se usa para el sistema lineal del tejido: tras un número fijo de iteraciones o cuando el error es lo bastante pequeño.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor",
+      "params": [
+        {
+          "name": "CG Finish Condition",
+          "type": "enum",
+          "range": "Iteration | Residual"
+        },
+        {
+          "name": "CG Iteration Count",
+          "type": "int",
+          "note": "Used with the Iteration condition."
+        },
+        {
+          "name": "CG Residual",
+          "type": "number",
+          "note": "Error threshold used with the Residual condition."
+        }
+      ],
+      "behaviour": [
+        "Cloth simulation amounts to solving a large linear system, refined iteratively.",
+        "Iteration stops unconditionally after the count: faster, possibly less accurate.",
+        "Residual stops when the error drops below the threshold: slower, possibly more accurate."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.collision",
+      "area": "simulation",
+      "name": "Collision detection switches",
+      "name_es": "Interruptores de detección de colisiones",
+      "ref": "Ground / Avatar-Cloth Collision Detection / Self-Collision Detection / Proximity Detection",
+      "kind": "property",
+      "summary": "Four settings governing which contacts the solver handles: with the ground, between cloth and avatar, cloth with itself, and near-contact proximity.",
+      "summary_es": "Cuatro ajustes que determinan qué contactos gestiona el solucionador: con el suelo, entre el tejido y el avatar, del tejido consigo mismo y la proximidad en contactos cercanos.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor",
+      "behaviour": [
+        "Together they produce collision and friction between garment and body.",
+        "All are recommended to stay at their defaults.",
+        "The manual names the four settings (Ground, Avatar-Cloth Collision Detection, Self-Collision Detection, Proximity Detection) without stating their value types or defaults."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.cpu-count",
+      "area": "simulation",
+      "name": "CPU cores used for simulation",
+      "name_es": "Núcleos de CPU usados en la simulación",
+      "ref": "Number of CPU in Use",
+      "kind": "property",
+      "summary": "The number of physical processor cores the simulation may use.",
+      "summary_es": "El número de núcleos físicos del procesador que puede usar la simulación.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Number of CPU in Use",
+      "params": [
+        {
+          "name": "Number of CPU in Use",
+          "type": "int",
+          "note": "Set automatically from the machine; at most 12 are used."
+        }
+      ],
+      "behaviour": [
+        "The reference product uses up to 12 cores even on processors with more, for example 16.",
+        "The usable number can vary with the processor maker and model.",
+        "A separate FAQ states that speed barely improves beyond four cores."
+      ],
+      "sources": [
+        360001049088,
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.gravity",
+      "area": "simulation",
+      "name": "Gravity",
+      "name_es": "Gravedad",
+      "ref": "Gravity",
+      "kind": "property",
+      "summary": "The gravitational acceleration applied to the cloth.",
+      "summary_es": "La aceleración gravitatoria aplicada al tejido.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Gravity",
+      "params": [
+        {
+          "name": "Gravity",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Changing it makes results unrealistic; the default is meant to be kept.",
+        "The named legitimate use is a weightless simulation."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.nonlinear",
+      "area": "simulation",
+      "name": "Nonlinear simulation",
+      "name_es": "Simulación no lineal",
+      "ref": "Nonlinear Simulation",
+      "kind": "property",
+      "summary": "Makes the solver treat the cloth problem nonlinearly instead of linearly, which looks closer to reality and is noticeably slower.",
+      "summary_es": "Hace que el solucionador trate el problema del tejido de forma no lineal en lugar de lineal, lo que se parece más a la realidad y es notablemente más lento.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Nonlinear Simulation",
+      "params": [
+        {
+          "name": "Nonlinear Simulation",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "It is switched on when the Fitting simulation is run."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.preset",
+      "area": "simulation",
+      "name": "Simulation preset",
+      "name_es": "Preajuste de simulación",
+      "ref": "Preset",
+      "kind": "property",
+      "summary": "Picks a predefined bundle of solver settings, as an alternative to choosing the simulation mode on the 3D toolbar.",
+      "summary_es": "Elige un conjunto predefinido de ajustes del solucionador, como alternativa a elegir el modo de simulación en la barra de herramientas 3D.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Preset",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Normal, Fitting and GPU are the ones mainly used."
+        }
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.save-open",
+      "area": "simulation",
+      "name": "Save and open simulation settings",
+      "name_es": "Guardar y abrir ajustes de simulación",
+      "ref": "Open / Save (Simulation Properties)",
+      "kind": "action",
+      "summary": "Stores the current simulation properties to a file and loads them back for reuse.",
+      "summary_es": "Guarda las propiedades de simulación actuales en un archivo y las vuelve a cargar para reutilizarlas.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Open and Save buttons at the top",
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.self-collision-iterations",
+      "area": "simulation",
+      "name": "Self-collision iteration count",
+      "name_es": "Iteraciones de autocolisión",
+      "ref": "Self Collision Iteration Count",
+      "kind": "property",
+      "summary": "How many collision passes are computed for the cloth against itself.",
+      "summary_es": "Cuántas pasadas de colisión se calculan del tejido contra sí mismo.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Self Collision Iteration Count",
+      "params": [
+        {
+          "name": "Self Collision Iteration Count",
+          "type": "int"
+        }
+      ],
+      "behaviour": [
+        "More passes are more precise and slower; the default is recommended."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.substeps",
+      "area": "simulation",
+      "name": "Simulation substeps",
+      "name_es": "Subpasos de simulación",
+      "ref": "Number of Simulation",
+      "kind": "property",
+      "summary": "The number of substeps into which each time step is divided.",
+      "summary_es": "El número de subpasos en que se divide cada paso de tiempo.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Number of Simulation",
+      "params": [
+        {
+          "name": "Number of Simulation",
+          "type": "int"
+        }
+      ],
+      "behaviour": [
+        "Effective step = Time Step / Number of Simulation; for example 0.03 with 10 substeps gives 0.003.",
+        "More substeps improve numerical accuracy and make collision handling more stable, at a large cost in time."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.advanced.time-step",
+      "area": "simulation",
+      "name": "Simulation time step",
+      "name_es": "Paso de tiempo de la simulación",
+      "ref": "Time Step",
+      "kind": "property",
+      "summary": "The amount of simulated time advanced by one solver step.",
+      "summary_es": "La cantidad de tiempo simulado que avanza un paso del solucionador.",
+      "where": "Object Browser ▶ Scene ▶ Environment ▶ Simulation Properties ▶ Property Editor ▶ Time Step",
+      "params": [
+        {
+          "name": "Time Step",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Smaller steps are more precise and cost more computation, so the simulation runs slower.",
+        "The manual's worked example uses a time step of 0.03."
+      ],
+      "sources": [
+        30201166554649
+      ]
+    },
+    {
+      "key": "simulation.custom-resolution",
+      "area": "simulation",
+      "name": "Custom resolution presets",
+      "name_es": "Preajustes de resolución personalizados",
+      "ref": "Custom Resolution",
+      "kind": "panel",
+      "summary": "A list of saved resolution states of the garment that can be recalled while working.",
+      "summary_es": "Una lista de estados de resolución de la prenda guardados que se pueden recuperar mientras se trabaja.",
+      "where": "3D Toolbar ▶ Custom Resolution; Main Menu ▶ 3D Garment ▶ Custom Resolution",
+      "behaviour": [
+        "Each saved state holds: the particle distance of every pattern, the collision thickness of every pattern, the avatar skin offset and the simulation quality.",
+        "Because values are stored per pattern, patterns may have different resolutions within one state."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000410547
+      ]
+    },
+    {
+      "key": "simulation.custom-resolution-add",
+      "area": "simulation",
+      "name": "Save current resolution",
+      "name_es": "Guardar la resolución actual",
+      "ref": "Add Custom Resolution",
+      "kind": "action",
+      "summary": "Stores the garment's present resolution settings as a new item of the custom resolution list.",
+      "summary_es": "Guarda los ajustes de resolución actuales de la prenda como un elemento nuevo de la lista de resolución personalizada.",
+      "where": "Custom Resolution window ▶ Add Custom Resolution (top right)",
+      "since": "2.5.0",
+      "sources": [
+        115000410547
+      ]
+    },
+    {
+      "key": "simulation.custom-resolution-apply",
+      "area": "simulation",
+      "name": "Recall a saved resolution",
+      "name_es": "Recuperar una resolución guardada",
+      "ref": "Custom Resolution ▶ double-click an item",
+      "kind": "action",
+      "summary": "Puts the garment back in a previously saved resolution state.",
+      "summary_es": "Devuelve la prenda a un estado de resolución guardado anteriormente.",
+      "where": "Custom Resolution window ▶ double-click a saved item",
+      "since": "2.5.0",
+      "sources": [
+        115000410547
+      ]
+    },
+    {
+      "key": "simulation.deactivate.pattern-and-sewing",
+      "area": "simulation",
+      "name": "Deactivate pattern and its seams",
+      "name_es": "Desactivar el patrón y sus costuras",
+      "ref": "Deactivate (Pattern & Sewing)",
+      "kind": "action",
+      "summary": "Takes the selected patterns out of the simulation together with every sewing line connected to them.",
+      "summary_es": "Saca de la simulación los patrones seleccionados junto con todas las líneas de costura conectadas a ellos.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Garment Right-Click Pop-up Menu ▶ Deactivate (Pattern & Sewing) / Activate; 2D Toolbar ▶ Transform Pattern ▶ 2D Pattern Right-Click Pop-up Menu ▶ Deactivate (Pattern & Sewing) / Activate",
+      "behaviour": [
+        "A deactivated pattern is treated as if it were not in the 3D window: other patterns pass straight through it.",
+        "Its connected sewing lines are deactivated with it.",
+        "Used to keep delicate details such as pleats or slits from collapsing while the rest is simulated.",
+        "Simulation gets faster, since deactivated patterns are left out of the calculation.",
+        "Deactivated patterns are shown in translucent navy and their sewing lines turn white.",
+        "During simulation the deactivated patterns and sewing lines do not move.",
+        "Active patterns are not sewn to the deactivated ones while the state lasts.",
+        "Deactivated patterns are excluded from collision detection.",
+        "An active pattern overlapping a deactivated one passes through it freely.",
+        "Reversed with Activate from the same menu."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115000376987,
+        115012379948
+      ]
+    },
+    {
+      "key": "simulation.deactivate.pattern-only",
+      "area": "simulation",
+      "name": "Deactivate pattern only",
+      "name_es": "Desactivar solo el patrón",
+      "ref": "Deactivate (Pattern Only)",
+      "kind": "action",
+      "summary": "Takes the selected pattern out of the simulation but leaves its sewing lines active.",
+      "summary_es": "Saca el patrón seleccionado de la simulación, pero deja activas sus líneas de costura.",
+      "where": "3D Toolbar ▶ Select/Move ▶ 3D Garment Right-Click Pop-up Menu ▶ Deactivate (Pattern Only) / Activate; 2D Toolbar ▶ Transform Pattern ▶ 2D Pattern Right-Click Pop-up Menu ▶ Deactivate (Pattern Only) / Activate",
+      "behaviour": [
+        "A deactivated pattern is treated as if it were not in the 3D window: other patterns pass straight through it.",
+        "Only the pattern is deactivated; the manual does not describe what its still-active seams do to the neighbouring patterns.",
+        "Used to keep details such as pleats or slits from collapsing.",
+        "Simulation gets faster, since the pattern is left out of the calculation.",
+        "Deactivated patterns are shown in translucent navy.",
+        "During simulation the deactivated patterns do not move.",
+        "Their sewing lines stay active.",
+        "Deactivated patterns are excluded from collision detection.",
+        "An active pattern overlapping a deactivated one passes through it freely.",
+        "Reversed with Activate from the same menu."
+      ],
+      "sources": [
+        115000393428,
+        115012379968
+      ]
+    },
+    {
+      "key": "simulation.faq-slow-fine-mesh",
+      "area": "simulation",
+      "name": "Slow editing with a fine mesh",
+      "name_es": "Edición lenta con malla fina",
+      "ref": "CLO runs very slowly with Particle Distance 5",
+      "kind": "concept",
+      "summary": "Simulation speed falls as the number of mesh elements grows, so a small Particle Distance should be kept for the final pass only.",
+      "summary_es": "La velocidad de simulación baja a medida que crece el número de elementos de malla, así que un Particle Distance pequeño conviene reservarlo para la pasada final.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Recommended practice: work at Particle Distance 20 while editing and lower it to 5 only when the garment is complete, then simulate for about 1 to 2 minutes.",
+        "Very large patterns, such as flared skirts, contain many elements whatever the Particle Distance.",
+        "A Quadrangular mesh can be slower than a triangular one; it should be chosen only when needed.",
+        "Hardware specification also affects speed."
+      ],
+      "sources": [
+        360001049328
+      ]
+    },
+    {
+      "key": "simulation.freeze",
+      "area": "simulation",
+      "name": "Freeze or unfreeze pattern",
+      "name_es": "Congelar o descongelar patrón",
+      "ref": "Freeze/Unfreeze",
+      "kind": "action",
+      "summary": "Holds the selected patterns in their current shape like solid objects while other cloth still collides with them.",
+      "summary_es": "Mantiene los patrones seleccionados con su forma actual como objetos sólidos, mientras el resto del tejido sigue colisionando con ellos.",
+      "where": "3D Toolbar ▶ Select/Move, or 2D Toolbar ▶ Transform Pattern ▶ right-click on pattern ▶ Freeze/Unfreeze",
+      "behaviour": [
+        "A frozen pattern does not move in simulation but keeps colliding, unlike a deactivated pattern, which does not collide.",
+        "Recommended for layered outfits: drape and freeze the inner garment, then drape the outer one over it, which avoids occasional instability.",
+        "The same command toggles the state off.",
+        "Frozen patterns are tinted; the tint can be hidden (Show Freeze).",
+        "Applies to the patterns selected when the menu is opened.",
+        "Frozen patterns are shown in light blue.",
+        "While simulation runs, frozen patterns stay fixed where they are in 3D space.",
+        "Frozen patterns still take part in collision: they are treated as solid obstacles, like an avatar.",
+        "Active patterns therefore cannot pass through a frozen pattern.",
+        "Reversed with Unfreeze from the same menu."
+      ],
+      "sources": [
+        115000376807,
+        115012380488
+      ]
+    },
+    {
+      "key": "simulation.hi-res-garment",
+      "area": "simulation",
+      "name": "High-resolution garment",
+      "name_es": "Prenda en alta resolución",
+      "ref": "Hi-Res Garment",
+      "kind": "action",
+      "summary": "Raises the resolution of the whole garment in one step, for a finished, realistic result.",
+      "summary_es": "Sube la resolución de toda la prenda de una vez, para un resultado acabado y realista.",
+      "where": "Main Menu ▶ 3D ▶ Hi-Res Garment / Low-Res Garment; 3D Toolbar ▶ Hi-Res Garment / Low-Res Garment",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length",
+          "note": "Applied to all patterns. Default 5 mm for Hi-Res, 20 mm for Low-Res."
+        },
+        {
+          "name": "Particle Distance tolerance",
+          "type": "length",
+          "range": "default 5 mm ~ 20 mm",
+          "note": "Only patterns whose current value lies inside this range are changed."
+        },
+        {
+          "name": "Add'l Thickness - Collision",
+          "type": "length",
+          "note": "Applied to all patterns. Default 1 mm for Hi-Res, 2.5 mm for Low-Res."
+        },
+        {
+          "name": "Add'l Thickness - Collision tolerance",
+          "type": "length",
+          "note": "Only patterns inside the range are changed."
+        },
+        {
+          "name": "Skin Offset",
+          "type": "length",
+          "note": "Applied to the avatar. Default 0 mm for Hi-Res, 3 mm for Low-Res."
+        },
+        {
+          "name": "Skin Offset tolerance",
+          "type": "length",
+          "note": "Only avatars inside the range are changed."
+        },
+        {
+          "name": "Simulation Quality",
+          "type": "enum",
+          "range": "Complete | Normal",
+          "note": "Default Complete for Hi-Res, Normal for Low-Res."
+        },
+        {
+          "name": "Garment / Avatar / Simulation check boxes",
+          "type": "bool",
+          "note": "Each group can be left out of the operation."
+        }
+      ],
+      "behaviour": [
+        "Opens the Hi/Low-Res Properties window; OK applies the values and the next simulation uses them.",
+        "The particle distance tolerance exists so that small patterns already below 5 mm keep their own value, which keeps them stable.",
+        "Complete quality is the accurate choice for material properties produced in Emulator Mode, at the price of speed."
+      ],
+      "sources": [
+        115000430668
+      ]
+    },
+    {
+      "key": "simulation.layer",
+      "area": "simulation",
+      "name": "Pattern layer",
+      "name_es": "Capa del patrón",
+      "ref": "Layer",
+      "kind": "property",
+      "summary": "Tells the simulation which of several overlapping patterns should end up outside and which inside.",
+      "summary_es": "Indica a la simulación cuál de varios patrones superpuestos debe quedar por fuera y cuál por dentro.",
+      "where": "Property Editor ▶ Simulation ▶ Layer",
+      "params": [
+        {
+          "name": "Layer",
+          "type": "int",
+          "default": "0",
+          "note": "0 means layering is off and the arrangement order decides."
+        }
+      ],
+      "behaviour": [
+        "A pattern gets a higher number than the pattern it must lie outside, and a lower number than the pattern it must lie inside.",
+        "The pattern is selected in the 3D window with Select/Move.",
+        "Patterns with a layer value are shown in colour.",
+        "Uses: pulling out pockets or buttons that were simulated inward by mistake, and putting an outer garment over a dress or shirt.",
+        "Once the order is right, all values should be set back to 0 for a stable simulation; the simulated result keeps its order.",
+        "Patterns that have a layer value other than 0 are shown in neon green.",
+        "The value takes effect when the simulation runs.",
+        "It is meant as a temporary aid: once the garment has settled in the right order, stop the simulation and set every pattern back to 0.",
+        "With 0, patterns collide according to how they were placed in the 3D window."
+      ],
+      "sources": [
+        115000294487,
+        115012381588
+      ]
+    },
+    {
+      "key": "simulation.low-res-garment",
+      "area": "simulation",
+      "name": "Low-resolution garment",
+      "name_es": "Prenda en baja resolución",
+      "ref": "Low-Res Garment",
+      "kind": "action",
+      "summary": "Lowers the resolution of the whole garment in one step, for faster adjustments.",
+      "summary_es": "Baja la resolución de toda la prenda de una vez, para ajustar más rápido.",
+      "where": "Main Menu ▶ 3D ▶ Hi-Res Garment / Low-Res Garment; 3D Toolbar ▶ Hi-Res Garment / Low-Res Garment",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length",
+          "note": "Applied to all patterns. Default 5 mm for Hi-Res, 20 mm for Low-Res."
+        },
+        {
+          "name": "Particle Distance tolerance",
+          "type": "length",
+          "range": "default 5 mm ~ 20 mm",
+          "note": "Only patterns whose current value lies inside this range are changed."
+        },
+        {
+          "name": "Add'l Thickness - Collision",
+          "type": "length",
+          "note": "Applied to all patterns. Default 1 mm for Hi-Res, 2.5 mm for Low-Res."
+        },
+        {
+          "name": "Add'l Thickness - Collision tolerance",
+          "type": "length",
+          "note": "Only patterns inside the range are changed."
+        },
+        {
+          "name": "Skin Offset",
+          "type": "length",
+          "note": "Applied to the avatar. Default 0 mm for Hi-Res, 3 mm for Low-Res."
+        },
+        {
+          "name": "Skin Offset tolerance",
+          "type": "length",
+          "note": "Only avatars inside the range are changed."
+        },
+        {
+          "name": "Simulation Quality",
+          "type": "enum",
+          "range": "Complete | Normal",
+          "note": "Default Complete for Hi-Res, Normal for Low-Res."
+        },
+        {
+          "name": "Garment / Avatar / Simulation check boxes",
+          "type": "bool",
+          "note": "Each group can be left out of the operation."
+        }
+      ],
+      "behaviour": [
+        "Opens the Hi/Low-Res Properties window; OK applies the values and the next simulation uses them."
+      ],
+      "sources": [
+        115000430668
+      ]
+    },
+    {
+      "key": "simulation.mode.animation",
+      "area": "simulation",
+      "name": "Animation simulation mode",
+      "name_es": "Modo de simulación de animación",
+      "ref": "Animation (Stable)",
+      "kind": "mode",
+      "summary": "Simulation mode aimed at stability with a more detailed result, at the cost of possibly lower speed.",
+      "summary_es": "Modo de simulación orientado a la estabilidad con un resultado más detallado, a costa de una velocidad posiblemente menor.",
+      "where": "3D Toolbar ▶ Simulate (click and hold to choose the mode); Main Menu ▶ 3D ▶ Simulate",
+      "behaviour": [
+        "Available on CPU and on GPU.",
+        "May run slower than the other modes."
+      ],
+      "sources": [
+        53856382869657
+      ]
+    },
+    {
+      "key": "simulation.mode.fitting",
+      "area": "simulation",
+      "name": "Fitting simulation mode",
+      "name_es": "Modo de simulación de ajuste",
+      "ref": "Fitting (Accurate Fabric)",
+      "kind": "mode",
+      "summary": "Simulation mode that resolves the cloth in more detail and reproduces fabric stretch more faithfully, for judging fit.",
+      "summary_es": "Modo de simulación que resuelve el tejido con más detalle y reproduce más fielmente el estiramiento de la tela, para valorar el ajuste.",
+      "where": "3D Toolbar ▶ Simulate (click and hold to choose the mode); Main Menu ▶ 3D ▶ Simulate",
+      "behaviour": [
+        "Available on CPU and on GPU."
+      ],
+      "sources": [
+        53856382869657
+      ]
+    },
+    {
+      "key": "simulation.mode.normal",
+      "area": "simulation",
+      "name": "Normal simulation mode",
+      "name_es": "Modo de simulación normal",
+      "ref": "Normal (Default)",
+      "kind": "mode",
+      "summary": "Default simulation mode, tuned for speed and efficiency during everyday garment construction.",
+      "summary_es": "Modo de simulación predeterminado, ajustado para la velocidad y la eficiencia durante la creación de prendas del día a día.",
+      "where": "3D Toolbar ▶ Simulate (click and hold to choose the mode); Main Menu ▶ 3D ▶ Simulate",
+      "behaviour": [
+        "It is the default mode.",
+        "Available on CPU and on GPU."
+      ],
+      "sources": [
+        53856382869657
+      ]
+    },
+    {
+      "key": "simulation.particle-distance",
+      "area": "simulation",
+      "name": "Particle distance",
+      "name_es": "Distancia entre partículas",
+      "ref": "Particle Distance",
+      "kind": "property",
+      "summary": "Average spacing of the mesh points of a pattern, in other words its mesh size. It trades garment quality against simulation speed.",
+      "summary_es": "Separación media de los puntos de malla de un patrón, es decir, el tamaño de su malla. Intercambia calidad de la prenda por velocidad de simulación.",
+      "where": "Property Editor ▶ Simulation Properties ▶ Particle Distance",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length",
+          "range": "0.8-700.0",
+          "note": "Typed for the selected patterns and applied with Enter."
+        }
+      ],
+      "behaviour": [
+        "Recommended working value while building and dressing a garment: 20 mm, for speed.",
+        "Recommended finishing value: under 5 mm, for quality.",
+        "Default 20.",
+        "Set per pattern.",
+        "Quality rises as the value drops; the change is seen after simulating.",
+        "The Low-Res Garment command sets it to 20 mm on all patterns and the Hi-Res Garment command to 5 mm."
+      ],
+      "sources": [
+        115000414447,
+        115012227227,
+        115012380608,
+        115012380828
+      ]
+    },
+    {
+      "key": "simulation.pressure",
+      "area": "simulation",
+      "name": "Pattern pressure",
+      "name_es": "Presión del patrón",
+      "ref": "Pressure",
+      "kind": "property",
+      "summary": "Inflates a pattern as if air or padding were behind it, for padded jackets, pillows, cushions or balloons.",
+      "summary_es": "Hincha un patrón como si tuviera aire o relleno detrás, para chaquetas acolchadas, almohadas, cojines o globos.",
+      "where": "Property Editor ▶ Simulation Properties ▶ Pressure",
+      "params": [
+        {
+          "name": "Pressure",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The pattern is selected with Edit Pattern or Transform Pattern.",
+        "The sign selects the face the pressure acts on: positive on the back, negative on the front.",
+        "For an inflated piece made of two patterns, the manual's example gives the outer one 10 and the inner one -10; the two values should have the same absolute value.",
+        "The inflation appears when the simulation runs."
+      ],
+      "sources": [
+        115000436148,
+        115012381348
+      ]
+    },
+    {
+      "key": "simulation.processor",
+      "area": "simulation",
+      "name": "CPU or GPU simulation",
+      "name_es": "Simulación por CPU o GPU",
+      "ref": "CPU / GPU",
+      "kind": "mode",
+      "summary": "Chooses whether collision is computed on the processor or on the graphics card.",
+      "summary_es": "Elige si la colisión se calcula en el procesador o en la tarjeta gráfica.",
+      "where": "3D Toolbar ▶ Simulate (click and hold to choose the mode); Main Menu ▶ 3D ▶ Simulate",
+      "params": [
+        {
+          "name": "Device",
+          "type": "enum",
+          "range": "CPU | GPU"
+        }
+      ],
+      "behaviour": [
+        "Each of the three simulation modes exists in a CPU and a GPU variant, six toolbar entries in all.",
+        "GPU is stated to give the same accuracy and collision handling as CPU in every mode.",
+        "Collision and weight of trims are only computed in CPU simulation."
+      ],
+      "sources": [
+        53856382869657
+      ]
+    },
+    {
+      "key": "simulation.quick-pinch",
+      "area": "simulation",
+      "name": "Pull cloth while simulating",
+      "name_es": "Tirar del tejido durante la simulación",
+      "ref": "Quick Pinch",
+      "kind": "tool",
+      "summary": "While simulation runs, grabbing the garment with the mouse pulls the picked spot as a single point, for quick manual adjustment of the drape.",
+      "summary_es": "Mientras se ejecuta la simulación, agarrar la prenda con el ratón tira del punto elegido como un solo punto, para ajustar a mano el caído de forma rápida.",
+      "where": "3D Toolbar ▶ Simulate on ▶ Select/Move becomes Quick Pinch",
+      "behaviour": [
+        "Not chosen separately: turning Simulate on converts Select/Move into it.",
+        "The picked location is dragged as one point; no falloff is applied (see Advanced Pinching for that).",
+        "Supports Symmetric Pinch on symmetric and half-symmetric patterns."
+      ],
+      "sources": [
+        360000012987,
+        59391689744281
+      ]
+    },
+    {
+      "key": "simulation.select-move",
+      "area": "simulation",
+      "name": "Select and move in 3D",
+      "name_es": "Seleccionar y mover en 3D",
+      "ref": "Select/Move",
+      "kind": "tool",
+      "summary": "Main pointer tool of the 3D window. With simulation off it selects patterns and moves them as rigid pieces; with simulation on it tugs the cloth.",
+      "summary_es": "Herramienta de puntero principal de la ventana 3D. Con la simulación desactivada selecciona patrones y los mueve como piezas rígidas; con la simulación activada tira del tejido.",
+      "where": "Main Menu ▶ 3D ▶ Select/Move (other articles say Main Menu ▶ 3D Garment ▶ Select/Move); 3D Toolbar ▶ Select/Move",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds patterns to the selection."
+        }
+      ],
+      "behaviour": [
+        "Simulation on: click and drag part of the garment and it follows naturally, for fine-tuning the drape.",
+        "Simulation off: click and drag switches the 3D window to pattern arrangement, moving the garment as separate pattern pieces.",
+        "Its right-click menu on a 3D pattern carries Freeze/Unfreeze, Strengthen/Unstrengthen and the Deactivate and Activate commands, besides the 3D arrangement commands.",
+        "Holding the toolbar button for more than 2 seconds exposes Advanced Pinching while simulation is on.",
+        "A click on a 3D pattern selects it; a click on empty space of the 3D window clears the selection.",
+        "It is also the tool that selects zipper tapes and sliders and drags a slider along its tape."
+      ],
+      "sources": [
+        115000376807,
+        115000376987,
+        115000393428,
+        115012227067,
+        115012227467,
+        360000012987,
+        900006386543,
+        44156231455129
+      ]
+    },
+    {
+      "key": "simulation.show-freeze",
+      "area": "simulation",
+      "name": "Show freeze colour",
+      "name_es": "Mostrar color de congelado",
+      "ref": "Show Freeze",
+      "kind": "mode",
+      "summary": "Shows or hides the tint that marks frozen patterns in the 3D window.",
+      "summary_es": "Muestra u oculta el tinte que marca los patrones congelados en la ventana 3D.",
+      "where": "Right-click on empty space of the 3D window ▶ Show/Hide Color ▶ Show Freeze",
+      "since": "6.1",
+      "sources": [
+        115000376807
+      ]
+    },
+    {
+      "key": "simulation.show-strengthen",
+      "area": "simulation",
+      "name": "Show strengthen colour",
+      "name_es": "Mostrar color de refuerzo",
+      "ref": "Show Strengthen",
+      "kind": "mode",
+      "summary": "Shows or hides the tint that marks strengthened patterns in the 3D window.",
+      "summary_es": "Muestra u oculta el tinte que marca los patrones reforzados en la ventana 3D.",
+      "where": "Right-click on the 3D window background ▶ Show/Hide Color ▶ Show Strengthen",
+      "since": "6.1",
+      "sources": [
+        900006386543
+      ]
+    },
+    {
+      "key": "simulation.simulate",
+      "area": "simulation",
+      "name": "Run cloth simulation",
+      "name_es": "Ejecutar la simulación de tejido",
+      "ref": "Simulate",
+      "kind": "tool",
+      "summary": "Toggle that runs the physical simulation continuously: gravity pulls every pattern down, the cloth collides with and drapes over the avatar and other static collision objects, and seams draw their two halves together.",
+      "summary_es": "Interruptor que ejecuta la simulación física de forma continua: la gravedad tira de cada patrón hacia abajo, el tejido colisiona con el avatar y con otros objetos de colisión estáticos y se drapea sobre ellos, y las costuras unen sus dos mitades.",
+      "where": "3D Toolbar ▶ Simulate (click and hold to choose the mode); Main Menu ▶ 3D ▶ Simulate",
+      "behaviour": [
+        "While it is on, all pattern pieces fall toward the floor and come to rest on whatever static collision objects are in the way, such as the avatar.",
+        "Where seams are defined, the pieces are sewn together while they fall and drape.",
+        "The toolbar button is a group of six variants: three modes (Normal, Fitting, Animation), each on CPU or on GPU; holding the button opens the pop-up to switch.",
+        "Switching simulation on also switches on synchronisation of the 2D patterns into 3D if it was off.",
+        "Editing a 2D pattern while simulation is running stops the simulation (2.3.0).",
+        "While simulation is on, the Select/Move tool turns into the Quick Pinch tool: dragging the cloth pulls it interactively.",
+        "While simulation is off, dragging a pattern with Select/Move moves it rigidly instead (arrangement mode).",
+        "Frozen patterns stay rigid but still collide; deactivated patterns are skipped entirely."
+      ],
+      "sources": [
+        115000306748,
+        115000376807,
+        115000376987,
+        360000012987,
+        53856382869657,
+        59391689744281
+      ]
+    },
+    {
+      "key": "simulation.strengthen",
+      "area": "simulation",
+      "name": "Strengthen or unstrengthen pattern",
+      "name_es": "Reforzar o quitar refuerzo del patrón",
+      "ref": "Strengthen/Unstrengthen",
+      "kind": "action",
+      "summary": "Temporarily makes the selected patterns behave as a much stiffer material, which helps folds form reliably and helps untangle overlapping pieces.",
+      "summary_es": "Hace que los patrones seleccionados se comporten temporalmente como un material mucho más rígido, lo que ayuda a que los pliegues se formen de forma fiable y a desenredar las piezas superpuestas.",
+      "where": "3D Toolbar ▶ Select/Move, or 2D Toolbar ▶ Transform Pattern ▶ right-click on pattern ▶ Strengthen/Unstrengthen",
+      "shortcut": "Ctrl+H",
+      "behaviour": [
+        "The stiffness is a temporary state of the pattern, not a change to its fabric.",
+        "A strengthened pattern receives a stronger force from lines that carry a fold angle, so it folds more dependably.",
+        "When garment pieces were simulated overlapping each other, the rigid behaviour lets them flatten out and resolve.",
+        "The same command toggles the state off.",
+        "Strengthened patterns are tinted; the tint can be hidden (Show Strengthen).",
+        "Strengthened patterns are drawn in orange.",
+        "The extra stiffness is temporary and gives clean creases where fold angles are set.",
+        "On Mac the shortcut is Ctrl+L, from version 5.0.0.",
+        "The same shortcut removes the effect."
+      ],
+      "sources": [
+        115012381468,
+        900006386543
+      ]
+    },
+    {
+      "key": "simulation.symmetric-pinch",
+      "area": "simulation",
+      "name": "Symmetric pinch",
+      "name_es": "Pellizco simétrico",
+      "ref": "Symmetric Pinch",
+      "kind": "mode",
+      "summary": "Pinching variant for symmetric and half-symmetric patterns in which, as the name says, the pull is applied symmetrically.",
+      "summary_es": "Variante de pinzado para patrones simétricos y semisimétricos en la que, como su nombre indica, el tirón se aplica de forma simétrica.",
+      "where": "Quick Pinch (Simulate on)",
+      "shortcut": "Ctrl+Q",
+      "behaviour": [
+        "Available for symmetric and half-symmetric patterns.",
+        "The manual names the feature without describing its effect further.",
+        "Ctrl+Q toggles it (Control+Q on macOS).",
+        "The shortcut can be reassigned in Settings > Shortcuts."
+      ],
+      "sources": [
+        59391689744281
+      ]
+    },
+    {
+      "key": "simulation.sync",
+      "area": "simulation",
+      "name": "Synchronise 2D patterns to 3D",
+      "name_es": "Sincronizar los patrones 2D con el 3D",
+      "ref": "Sync (Synchronize Pattern)",
+      "kind": "mode",
+      "summary": "Carries changes made in the 2D window over to the 3D garment: shape edits, sewing lines, print textures and particle distance.",
+      "summary_es": "Traslada a la prenda 3D los cambios hechos en la ventana 2D: ediciones de forma, líneas de costura, texturas de estampado y distancia entre partículas.",
+      "where": "Main Menu ▶ Sync; 2D Toolbar ▶ Sync",
+      "shortcut": "Ctrl+D",
+      "behaviour": [
+        "Since 2.3.0 every adjustment in the 2D window is synchronised to the 3D window automatically.",
+        "Since 2.3.0 changing a 2D pattern during simulation ends the simulation.",
+        "In 2.2.0 behaviour: with the sync button on, all kinds of change are reflected, not only shape edits; and even with it off, starting simulation turns sync on and applies the pending changes.",
+        "Colour code: a pattern never synchronised is shown transparent; one synchronised at least once is shown red; one whose synchronisation is currently active is shown blue."
+      ],
+      "sources": [
+        115000306748
+      ]
+    },
+    {
+      "key": "simulation.unfreeze",
+      "area": "simulation",
+      "name": "Unfreeze patterns",
+      "name_es": "Descongelar patrones",
+      "ref": "Unfreeze",
+      "kind": "action",
+      "summary": "Releases frozen pattern pieces so they are simulated again.",
+      "summary_es": "Libera las piezas de patrón congeladas para que se simulen de nuevo.",
+      "where": "Right-click pop-up menu on the selected Patterns ▶ Unfreeze",
+      "behaviour": [
+        "Offered on the right-click menu of patterns that are currently frozen."
+      ],
+      "sources": [
+        115012380488
+      ]
+    },
+    {
+      "key": "simulation.unstrengthen",
+      "area": "simulation",
+      "name": "Remove pattern strengthening",
+      "name_es": "Quitar el refuerzo de los patrones",
+      "ref": "Unstrengthen",
+      "kind": "action",
+      "summary": "Returns strengthened patterns to their normal stiffness.",
+      "summary_es": "Devuelve los patrones reforzados a su rigidez normal.",
+      "where": "Right click on patterns selected with the Transform Pattern tool ▶ Unstrengthen",
+      "shortcut": "Ctrl+H",
+      "behaviour": [
+        "On Mac the shortcut is Ctrl+L, from version 5.0.0."
+      ],
+      "sources": [
+        115012381468
+      ]
+    }
+  ]
+}

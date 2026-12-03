@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_webview">Looma necesita el WebView del sistema Android, y en este dispositivo falta o se está actualizando. Instálalo o actualízalo desde Play Store y toca aquí para volver a intentarlo.</string>
+    <string name="page_stopped">Android ha detenido la página de Looma varias veces seguidas. Puede que el dispositivo tenga poca memoria o que el WebView del sistema Android esté desactualizado. Toca aquí para volver a intentarlo.</string>
+</resources>

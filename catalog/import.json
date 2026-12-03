@@ -1,0 +1,1028 @@
+{
+  "file": "import",
+  "entries": [
+    {
+      "key": "import.add-mode",
+      "area": "import",
+      "name": "Import versus import and add",
+      "name_es": "Importar frente a importar y añadir",
+      "ref": "Import / Import (Add)",
+      "kind": "concept",
+      "summary": "Most importers exist twice in the File menu: Import replaces what is open, Import (Add) brings the file into the current session.",
+      "summary_es": "La mayoría de los importadores aparecen dos veces en el menú File: Import sustituye lo que está abierto e Import (Add) trae el archivo a la sesión actual.",
+      "where": "Main Menu ▶ File ▶ Import; Main Menu ▶ File ▶ Import (Add)",
+      "behaviour": [
+        "Documented with both entries: DXF, Adobe (AI/PDF), OBJ, FBX, USD, DNA and Plotter (PLT).",
+        "Some dialogs repeat the choice inside the window as a Load Type or Open Type field (Open or Add).",
+        "When a 3D file is added, its position can be set on the X, Y and Z axes."
+      ],
+      "sources": [
+        115000493067,
+        115000494107,
+        115000526908,
+        115004273427,
+        360001557927,
+        29738864727449,
+        51821648831257
+      ]
+    },
+    {
+      "key": "import.adobe-ai-pdf",
+      "area": "import",
+      "name": "Import Adobe AI or PDF patterns",
+      "name_es": "Importar patrones de Adobe AI o PDF",
+      "ref": "Import ▶ Adobe (AI/PDF)",
+      "kind": "action",
+      "summary": "Reads patterns drawn as vector shapes in an Illustrator or PDF file.",
+      "summary_es": "Lee patrones dibujados como formas vectoriales en un archivo de Illustrator o PDF.",
+      "where": "Main Menu ▶ File ▶ Import ▶ Adobe (AI/PDF); Main Menu ▶ Import (Add) ▶ Adobe (AI/PDF)",
+      "params": [
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "The unit used in the source file."
+        },
+        {
+          "name": "Rotation",
+          "type": "choice-list",
+          "note": "Rotates all patterns while importing."
+        },
+        {
+          "name": "Option",
+          "type": "enum",
+          "range": "Import as Baseline | Import as Internal Shapes | Import as Graphic",
+          "note": "What the shapes enclosed by an outer shape (a pattern) become."
+        },
+        {
+          "name": "AI file",
+          "type": "file"
+        },
+        {
+          "name": "Import as Internal Shape",
+          "type": "bool",
+          "note": "Switched on to bring patterns in together with their artwork."
+        },
+        {
+          "name": "Import as Graphic",
+          "type": "bool",
+          "note": "Switched on to bring patterns in together with their artwork."
+        }
+      ],
+      "behaviour": [
+        "Import as Internal Shapes and Import as Graphic date from version 3.1.0.",
+        "With Import as Graphic, enclosed shapes and images become graphics, and open shapes that carry colour become graphics too.",
+        "Import (Add) uses the same options.",
+        "After the file is chosen, the Import AI/PDF window opens with these and related options.",
+        "With both options on, the patterns arrive with their prints and graphics.",
+        "Every imported item remains individually editable."
+      ],
+      "sources": [
+        115000493067,
+        115004273427,
+        360000686828
+      ]
+    },
+    {
+      "key": "import.alembic",
+      "area": "import",
+      "name": "Import Alembic",
+      "name_es": "Importar Alembic",
+      "ref": "Import ▶ Alembic",
+      "kind": "action",
+      "summary": "Reads the objects, caches, normals and animation stored in an Alembic file.",
+      "summary_es": "Lee los objetos, las cachés, las normales y la animación guardados en un archivo Alembic.",
+      "where": "Main Menu ▶ File ▶ Import ▶ Alembic",
+      "params": [
+        {
+          "name": "FPS",
+          "type": "number",
+          "note": "Frame rate of the cache data."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list."
+        },
+        {
+          "name": "Garment Position",
+          "type": "bool",
+          "note": "Moves the garment to where the first frame places it."
+        }
+      ],
+      "sources": [
+        115000499067,
+        115002000227,
+        115012726588
+      ]
+    },
+    {
+      "key": "import.animation-cache",
+      "area": "import",
+      "name": "Import animation cache",
+      "name_es": "Importar caché de animación",
+      "ref": "Import ▶ Animation",
+      "kind": "action",
+      "summary": "Applies vertex animation cache data made in another 3D package to the objects of the scene.",
+      "summary_es": "Aplica a los objetos de la escena los datos de caché de animación de vértices creados en otro programa 3D.",
+      "where": "Main Menu ▶ File ▶ Import ▶ Animation ▶ Maya Cache(.mc) / Maya Cache(.mcx) / Point Cache 2 / MDD Cache(Standard) / MDD Cache(Maya/3ds Max)",
+      "params": [
+        {
+          "name": "Cache type",
+          "type": "enum",
+          "range": "Maya Cache(.mc) | Maya Cache(.mcx) | Point Cache 2 | MDD Cache(Standard) | MDD Cache(Maya/3ds Max)",
+          "note": "Chosen through the sub-menu."
+        },
+        {
+          "name": "Select All Avatars",
+          "type": "choice-list",
+          "note": "Apply the cache to every object of the 3D scene, or to individual objects from the sub-menu."
+        },
+        {
+          "name": "FPS",
+          "type": "number",
+          "note": "Frame rate of the cache; shown only for Point Cache 2 files."
+        },
+        {
+          "name": "Scale",
+          "type": "number"
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Axis direction of the cache data; Y is vertical by default."
+        },
+        {
+          "name": "Move Avatar & Garment to Start Position",
+          "type": "bool",
+          "note": "Moves avatar and garment to where the first frame places them. Added in version 2.5.0."
+        },
+        {
+          "name": "Transition Animation",
+          "type": "bool",
+          "note": "Builds a staged animation from a T-pose to the first pose of the motion."
+        }
+      ],
+      "behaviour": [
+        "The option window adapts to the cache type chosen.",
+        "A transition animation is generated when the avatar's current pose differs from the pose of the first frame.",
+        "FBX and Alembic animation come in through their own importers."
+      ],
+      "sources": [
+        115000556028,
+        115002000227
+      ]
+    },
+    {
+      "key": "import.apexfiz",
+      "area": "import",
+      "name": "Import knit materials from APEXFiz",
+      "name_es": "Importar materiales de punto desde APEXFiz",
+      "ref": "Plugins ▶ APEXFiz ▶ Import from APEXFiz",
+      "kind": "action",
+      "summary": "Loads the knit material data exported by SHIMA SEIKI APEXFiz, with PBR textures, and assigns it to the matching pattern pieces automatically.",
+      "summary_es": "Carga los datos de material de punto exportados por SHIMA SEIKI APEXFiz, con texturas PBR, y los asigna automáticamente a las piezas del patrón que correspondan.",
+      "where": "Main Menu ▶ Plugins ▶ APEXFiz ▶ Import from APEXFiz",
+      "behaviour": [
+        "Needs version 2026.0 or later here and APEXFiz V-09C or later.",
+        "A project (.zprj), a garment (.zpac) or DXF patterns must be open first.",
+        "The command loads the PBR textures and maps materials to patterns by name.",
+        "The Edit Texture tool then scales or moves the textures on the patterns or on the 3D garment.",
+        "Print Layout Mode helps to line the patterns up precisely against the texture map.",
+        "To update a design, it is changed in APEXFiz, exported again and imported again."
+      ],
+      "since": "2026.0",
+      "sources": [
+        56360391343257
+      ]
+    },
+    {
+      "key": "import.apexfiz.name-mapping",
+      "area": "import",
+      "name": "APEXFiz part to pattern mapping",
+      "name_es": "Correspondencia de piezas de APEXFiz con patrones",
+      "ref": "Overview of How Data is Mapped",
+      "kind": "concept",
+      "summary": "The rule that links knit data to the garment: each APEXFiz part corresponds to one pattern piece with exactly the same name.",
+      "summary_es": "La regla que vincula los datos de punto con la prenda: cada pieza de APEXFiz corresponde a una pieza del patrón con exactamente el mismo nombre.",
+      "where": "",
+      "behaviour": [
+        "The pattern name must equal the APEXFiz part name exactly; the match triggers the assignment.",
+        "On a match, all materials and PBR textures of that part are applied to that pattern only.",
+        "Names should use single-byte letters and digits (A-Z, 0-9).",
+        "Double-byte characters such as Kanji or Cyrillic and the characters \\ / : * ? \" < > | should be avoided."
+      ],
+      "since": "2026.0",
+      "sources": [
+        56360391343257
+      ]
+    },
+    {
+      "key": "import.apexfiz.source-export",
+      "area": "import",
+      "name": "APEXFiz export folder layout",
+      "name_es": "Estructura de carpetas exportada por APEXFiz",
+      "ref": "Exporting Data from APEXFiz",
+      "kind": "concept",
+      "summary": "What the other program hands over: a main folder with one sub-folder per part, each holding U3M material data and PBR texture maps.",
+      "summary_es": "Lo que entrega el otro programa: una carpeta principal con una subcarpeta por pieza, y en cada una los datos de material U3M y los mapas de textura PBR.",
+      "where": "APEXFiz: 3D Mapping Editor ▶ arrow next to Save ▶ Export to CLO",
+      "params": [
+        {
+          "name": "Colorway",
+          "type": "choice-list"
+        },
+        {
+          "name": "Resolution",
+          "type": "choice-list"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "File Type",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "Default export path: C:\\Users\\Public\\Documents\\CLO\\External\\ShimaSeiki.",
+        "The default path is required for the files to be recognised automatically by the importer.",
+        "Sub-folders are named Name_Colorway_PartName."
+      ],
+      "since": "2026.0",
+      "sources": [
+        56360391343257
+      ]
+    },
+    {
+      "key": "import.body-scan",
+      "area": "import",
+      "name": "Importing 3D body scans",
+      "name_es": "Importar escaneos corporales 3D",
+      "ref": "Can I import 3D body scan data into CLO?",
+      "kind": "concept",
+      "summary": "A 3D body scan can serve as an avatar when it is delivered as OBJ or FBX.",
+      "summary_es": "Un escaneo corporal 3D puede servir como avatar cuando se entrega en OBJ o FBX.",
+      "where": "",
+      "behaviour": [
+        "The scan mesh has to be cleaned first (no holes, no noise); otherwise garments do not fit on it correctly."
+      ],
+      "sources": [
+        115013509128
+      ]
+    },
+    {
+      "key": "import.cad-compatibility",
+      "area": "import",
+      "name": "Pattern CAD compatibility",
+      "name_es": "Compatibilidad con CAD de patronaje",
+      "ref": "Is it compatible with other CAD?",
+      "kind": "concept",
+      "summary": "Patterns move between this application and other 2D pattern CAD programs as DXF files in the AAMA or ASTM dialect, in both directions.",
+      "summary_es": "Los patrones van y vienen entre esta aplicación y otros programas CAD de patronaje 2D como archivos DXF en dialecto AAMA o ASTM, en ambos sentidos.",
+      "where": "",
+      "behaviour": [
+        "Systems named as working: Yuka, Gerber, Lectra, StyleCAD, Optitex and PAD System.",
+        "Standard AutoCAD DXF and Adobe Illustrator files are also exchanged with most 2D CAD software."
+      ],
+      "sources": [
+        115000493067,
+        115002000227,
+        115013821828
+      ]
+    },
+    {
+      "key": "import.collada",
+      "area": "import",
+      "name": "Import COLLADA",
+      "name_es": "Importar COLLADA",
+      "ref": "Import ▶ OpenCOLLADA",
+      "kind": "action",
+      "summary": "Reads a COLLADA file as an avatar, with rig and motion, or as scene and props.",
+      "summary_es": "Lee un archivo COLLADA como avatar, con esqueleto y movimiento, o como escena y objetos.",
+      "where": "Main Menu ▶ File ▶ Import ▶ OpenCOLLADA",
+      "params": [
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "range": "Import as Avatar | Import as Prop/Scene"
+        },
+        {
+          "name": "Morphing Frame Count",
+          "type": "int",
+          "note": "Transition frame count; the higher it is, the slower the morph."
+        },
+        {
+          "name": "Scale",
+          "type": "number"
+        },
+        {
+          "name": "Move Garment to Start Position",
+          "type": "bool",
+          "note": "Moves avatar and garment to where the first frame places them. Added in version 2.5.0."
+        }
+      ],
+      "behaviour": [
+        "Files from 3ds Max or Maya should be exported with the OpenCOLLADA plug-in, not the stock exporter.",
+        "A '#' character in the file path can stop the file from loading.",
+        "A file on a network drive should be copied to the local computer first.",
+        "Imported motion can afterwards be saved as a native motion file (.mtn).",
+        "The manual's text for Import as Avatar describes morphing the original object into the one named as morph target."
+      ],
+      "sources": [
+        115000531948,
+        115002000227,
+        115002577467
+      ]
+    },
+    {
+      "key": "import.dna",
+      "area": "import",
+      "name": "Import MetaHuman DNA",
+      "name_es": "Importar DNA de MetaHuman",
+      "ref": "Import ▶ DNA (MetaHuman DNA Importer)",
+      "kind": "action",
+      "summary": "Builds an avatar from the Body and Head DNA files of a MetaHuman character, so garments can follow its real proportions.",
+      "summary_es": "Crea un avatar a partir de los archivos DNA de Body y Head de un personaje MetaHuman, para que las prendas sigan sus proporciones reales.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ DNA",
+      "params": [
+        {
+          "name": "Body",
+          "type": "file",
+          "note": "Body .dna file of the MetaHuman."
+        },
+        {
+          "name": "Head",
+          "type": "file",
+          "note": "Head .dna file of the MetaHuman."
+        },
+        {
+          "name": "Unit",
+          "type": "choice-list",
+          "note": "A unit, with the scale entered as a number."
+        },
+        {
+          "name": "Auto Add Arrangement Points",
+          "type": "bool",
+          "note": "Arrangement points are made while importing; works for humanoid avatars only."
+        },
+        {
+          "name": "Auto Create Fitting Suit",
+          "type": "bool",
+          "note": "A fitting suit is made while importing; works for humanoid avatars only."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Changes the direction of the object's axes."
+        }
+      ],
+      "behaviour": [
+        "Both files are extracted from the MetaHuman editor of Unreal Engine and both are loaded.",
+        "Head and body are joined seamlessly and the result is imported as an avatar.",
+        "Posing is done by showing the avatar joints (Avatar Display ▶ Show Avatar Joint).",
+        "Animations are made by keying the joints.",
+        "Motion files (.mtn) cannot be applied to such an avatar."
+      ],
+      "since": "2025.2",
+      "sources": [
+        51821648831257,
+        53322960594969
+      ]
+    },
+    {
+      "key": "import.dxf",
+      "area": "import",
+      "name": "Import DXF patterns",
+      "name_es": "Importar patrones DXF",
+      "ref": "Import ▶ DXF",
+      "kind": "action",
+      "summary": "Reads 2D patterns from an industrial pattern CAD exchange file.",
+      "summary_es": "Lee patrones 2D de un archivo de intercambio de CAD de patronaje industrial.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ DXF",
+      "params": [
+        {
+          "name": "File Format",
+          "type": "enum",
+          "range": "Standard DXF | AAMA | ASTM",
+          "note": "Chosen by the user; earlier versions detected it automatically."
+        },
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "The unit used in the source pattern CAD."
+        },
+        {
+          "name": "Rotation",
+          "type": "enum",
+          "range": "Clockwise | Counterclockwise",
+          "note": "Rotates all patterns together."
+        },
+        {
+          "name": "Import Pattern Annotation",
+          "type": "bool",
+          "note": "Brings pattern annotations in as well."
+        },
+        {
+          "name": "Auto-Trace as Internal Line",
+          "type": "bool",
+          "note": "Traces every baseline as an internal line."
+        },
+        {
+          "name": "Swap Cutting Line and Sewing Line",
+          "type": "bool",
+          "note": "For files in which the two line types arrive exchanged, which depends on the export settings of the source CAD."
+        },
+        {
+          "name": "Include Notches",
+          "type": "bool",
+          "note": "Sub-option of the swap: notches move together with the swapped lines."
+        },
+        {
+          "name": "Import Notch to",
+          "type": "enum",
+          "range": "Seam Allowance | Pattern Outline | Both"
+        },
+        {
+          "name": "Notch Position",
+          "type": "choice-list",
+          "note": "Keep a notch fixed at a specific place, or place it by ratio along the line."
+        },
+        {
+          "name": "Auto Distribute",
+          "type": "bool",
+          "note": "Rearranges the patterns of the file close to each other."
+        },
+        {
+          "name": "Optimize All Curve Points",
+          "type": "bool",
+          "note": "Reduces the number of curve points."
+        },
+        {
+          "name": "Convert to Seam Allowance",
+          "type": "bool",
+          "note": "Turns CAD seam allowance into native seam allowance; unsupported start, end or edge types get the default. Removed in version 2026.1."
+        },
+        {
+          "name": "Remove Non-Grading Points",
+          "type": "bool",
+          "note": "Deletes straight and curve points without grading data; only needed for AAMA files."
+        },
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "note": "Open the file or add it to the current project."
+        },
+        {
+          "name": "Auto-Trace as Internal Lines",
+          "type": "bool"
+        },
+        {
+          "name": "Preview arrow",
+          "type": "modifier",
+          "note": "From 2026.2: the arrow at the right edge of the window opens a preview of the patterns with the current options."
+        }
+      ],
+      "behaviour": [
+        "From version 2026.1 the seam allowance stored in a DXF is always read and becomes a custom seam allowance in locked state; it must be unlocked before editing.",
+        "The non-grading point clean-up exists because AAMA curve points differ from the application's own default curve points.",
+        "The manual lists YUKA, Gerber, Lectra, StyleCAD, Optitex and PAD System as CAD systems whose DXF-AAMA / DXF-ASTM files are accepted.",
+        "After the file is chosen, the Import DXF window appears; OK loads the patterns with those settings.",
+        "From version 2026.2 the result can be previewed before importing."
+      ],
+      "sources": [
+        115000493067,
+        115002000227,
+        115012380628,
+        115013821828
+      ]
+    },
+    {
+      "key": "import.dxf-add",
+      "area": "import",
+      "name": "Import (add) DXF",
+      "name_es": "Importar (añadir) DXF",
+      "ref": "Import (Add) ▶ DXF (AAMA/ASTM)",
+      "kind": "action",
+      "summary": "Adds the patterns of a DXF file to the current workspace without replacing what is open.",
+      "summary_es": "Añade los patrones de un archivo DXF al espacio de trabajo actual sin sustituir lo que está abierto.",
+      "where": "Main Menu ▶ File ▶ Import (Add) ▶ DXF (AAMA/ASTM)",
+      "sources": [
+        115012380628
+      ]
+    },
+    {
+      "key": "import.dxf-cad-interchange",
+      "area": "import",
+      "name": "Pattern exchange with 2D CAD systems",
+      "name_es": "Intercambio de patrones con sistemas CAD 2D",
+      "ref": "DXF-AAMA / DXF-ASTM",
+      "kind": "format",
+      "summary": "Patterns made in another vendor's 2D CAD system can be brought in as long as they are exported as DXF-AAMA or DXF-ASTM.",
+      "summary_es": "Se pueden importar patrones hechos en el sistema CAD 2D de otro fabricante siempre que se exporten como DXF-AAMA o DXF-ASTM.",
+      "where": "",
+      "behaviour": [
+        "The same two formats are exported to send production-ready patterns to a manufacturer."
+      ],
+      "sources": [
+        115012666547,
+        115013367108
+      ]
+    },
+    {
+      "key": "import.dxf.from-gerber",
+      "area": "import",
+      "name": "Preparing DXF in Gerber CAD",
+      "name_es": "Preparar DXF en el CAD Gerber",
+      "ref": "Exporting Patterns from Gerber (Gerber Pattern Design)",
+      "kind": "concept",
+      "summary": "Steps for writing a DXF from Gerber Pattern Design so that it can be used here.",
+      "summary_es": "Pasos para generar un DXF desde Gerber Pattern Design y poder usarlo aquí.",
+      "where": "",
+      "behaviour": [
+        "In Gerber: File ▶ Export, click the patterns to export, set the file type to the AAMA DXF entry and open Options.",
+        "All sections of the options are ticked.",
+        "After confirming, the exported pattern is checked for irregularities before closing."
+      ],
+      "sources": [
+        115002692507
+      ]
+    },
+    {
+      "key": "import.dxf.from-yuka",
+      "area": "import",
+      "name": "Preparing DXF in Yuka CAD",
+      "name_es": "Preparar DXF en el CAD Yuka",
+      "ref": "Exporting Patterns from Yuka (SuperALPHA: Plus)",
+      "kind": "concept",
+      "summary": "Checklist and steps for writing an AAMA DXF from the Yuka pattern CAD so that it imports cleanly.",
+      "summary_es": "Lista de comprobación y pasos para generar un DXF AAMA desde el CAD de patronaje Yuka y que se importe sin problemas.",
+      "where": "",
+      "behaviour": [
+        "Patterns must be closed shapes with all segments connected; only closed patterns can be turned into 3D.",
+        "Patterns must not intersect: where their bounding boxes overlap, the overlapped area is not exported correctly.",
+        "In the DXF export set-up, only Margins (Cutting Lines) is ticked under pattern outer lines and the CAD type is set to Etc.",
+        "The file type is AAMA; whether the pattern has margins is set under print pattern classification, and the entire area is exported.",
+        "A warning about patterns leads to a status list: all OK means done, NG entries must be fixed.",
+        "A usual cause of NG is outer and sewing lines being exchanged."
+      ],
+      "sources": [
+        115002805688
+      ]
+    },
+    {
+      "key": "import.dxf.pattern-annotation",
+      "area": "import",
+      "name": "Import annotations with a DXF",
+      "name_es": "Importar anotaciones con un DXF",
+      "ref": "Import Pattern Annotation",
+      "kind": "property",
+      "summary": "Option of the DXF import that brings in the pattern annotations stored in the file together with the patterns.",
+      "summary_es": "Opción de la importación DXF que trae las anotaciones de patrón guardadas en el archivo junto con los patrones.",
+      "where": "Add DXF window ▶ Import Pattern Annotation",
+      "params": [
+        {
+          "name": "Import Pattern Annotation",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        360000488287
+      ]
+    },
+    {
+      "key": "import.faq-ai-import-failure",
+      "area": "import",
+      "name": "Illustrator file fails to import",
+      "name_es": "Fallo al importar un archivo de Illustrator",
+      "ref": "I cannot import my AI as patterns",
+      "kind": "concept",
+      "summary": "An AI file can fail to import as patterns for several reasons; the manual sends the user to a troubleshooting article.",
+      "summary_es": "Un archivo AI puede no importarse como patrones por varios motivos; el manual remite al usuario a un artículo de solución de problemas.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "The article Troubleshooting AI Import Failures, outside this bundle, lists the causes."
+      ],
+      "sources": [
+        115012724868
+      ]
+    },
+    {
+      "key": "import.faq-dxf-deformed-patterns",
+      "area": "import",
+      "name": "Deformed patterns after DXF import",
+      "name_es": "Patrones deformados tras importar DXF",
+      "ref": "DXF import ▶ Swap Cutting line and Sewing Line (deformation)",
+      "kind": "concept",
+      "summary": "Patterns can come in distorted when a DXF is imported with the option that swaps cutting and sewing lines, if the source CAD file is not built from closed outlines.",
+      "summary_es": "Los patrones pueden llegar deformados si se importa un DXF con la opción que intercambia las líneas de corte y de costura, cuando el archivo CAD de origen no está construido con contornos cerrados.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Swap Cutting line and Sewing Line is a DXF import option that exchanges the roles of the sewing line and the cutting line of each pattern.",
+        "Cause 1: the sewing or cutting line was drawn in the CAD program as a Baseline; such patterns may not be compatible, and Outlines are recommended instead.",
+        "Cause 2: the pattern is an unclosed shape; with the swap option some of these are deformed on import.",
+        "Fix: close the shape (and use outlines) in the source CAD file, then import again."
+      ],
+      "sources": [
+        360042849934
+      ]
+    },
+    {
+      "key": "import.fbx",
+      "area": "import",
+      "name": "Import FBX",
+      "name_es": "Importar FBX",
+      "ref": "Import ▶ FBX",
+      "kind": "action",
+      "summary": "Reads an FBX file as an avatar or a trim, with optional camera, animation and cache data.",
+      "summary_es": "Lee un archivo FBX como avatar o como adorno, con cámara, animación y datos de caché opcionales.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ FBX",
+      "params": [
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "range": "Open | Add"
+        },
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "range": "Avatar | Trim"
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list."
+        },
+        {
+          "name": "Camera",
+          "type": "bool",
+          "note": "Brings in camera data and camera animation."
+        },
+        {
+          "name": "Animation",
+          "type": "bool"
+        },
+        {
+          "name": "Cache Animation (MC)",
+          "type": "bool"
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Reorients the object's axes one by one."
+        },
+        {
+          "name": "Move Garment to Start Position",
+          "type": "bool",
+          "note": "Moves the loaded garment to the position of the motion's start frame."
+        }
+      ],
+      "behaviour": [
+        "The importer brings in five kinds of data: geometry, materials, joints, cameras and camera animation.",
+        "Two skinning types of avatars are unsupported: Dual Quaternion and Eblend."
+      ],
+      "sources": [
+        115000526908,
+        115002000227,
+        115012726588,
+        115013509128
+      ]
+    },
+    {
+      "key": "import.gltf",
+      "area": "import",
+      "name": "Import glTF 2.0",
+      "name_es": "Importar glTF 2.0",
+      "ref": "Import ▶ glTF 2.0 (GLTF/GLB)",
+      "kind": "action",
+      "summary": "Reads a glTF 2.0 file, text or binary, as an avatar or a trim.",
+      "summary_es": "Lee un archivo glTF 2.0, de texto o binario, como avatar o como adorno.",
+      "where": "Main Menu ▶ File ▶ Import ▶ glTF 2.0 (GLTF/GLB)",
+      "params": [
+        {
+          "name": "Open Type",
+          "type": "enum",
+          "range": "Open | Add"
+        },
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "range": "Load as Avatar | Load as Trim"
+        },
+        {
+          "name": "Arrangement Points Auto Generate",
+          "type": "bool",
+          "note": "Builds bounding volumes and arrangement points suited to the file."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value or a unit; the unit commonly used by glTF files is the metre."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Inverts individual axes."
+        }
+      ],
+      "sources": [
+        360051525034
+      ]
+    },
+    {
+      "key": "import.jean",
+      "area": "import",
+      "name": "Import Jeanologia washing",
+      "name_es": "Importar lavado de Jeanologia",
+      "ref": "Import JEAN File",
+      "kind": "action",
+      "summary": "Loads a laser-washing design from eDesigner and places it on the garment as a graphic.",
+      "summary_es": "Carga un diseño de lavado láser desde eDesigner y lo coloca en la prenda como gráfico.",
+      "where": "3D/2D Toolbar ▶ Graphic (3D/2D Pattern) tool",
+      "params": [
+        {
+          "name": "eDesigner ID",
+          "type": "text"
+        },
+        {
+          "name": "eDesigner password",
+          "type": "text"
+        },
+        {
+          "name": "Apply",
+          "type": "enum",
+          "range": "Apply All | OK (single image)",
+          "note": "Apply All detects the face of the patterns and places every washing image of the file; OK adds only the image shown in the preview."
+        }
+      ],
+      "behaviour": [
+        "The eDesigner plug-in must be installed on the computer.",
+        "Choosing a JEAN file with the Graphic tool opens the eDesigner login; after login the Import JEAN File window shows a preview of the washing.",
+        "Apply All works reliably for trousers when the JEAN file was exported from this garment, edited in eDesigner and brought back.",
+        "When garment and file do not correspond, images can be missing or misplaced in position and scale; missing ones are imported one by one.",
+        "For a double layer such as a back pocket: copy the back piece with the washing, cut the pocket's internal shape out of it, sew the cut pocket piece back on, then delete the original pocket and leftover pieces.",
+        "A JEAN file can also be dropped from the Library or the OS file manager onto the 3D or 2D window."
+      ],
+      "sources": [
+        360056634294
+      ]
+    },
+    {
+      "key": "import.myu",
+      "area": "import",
+      "name": "Import Alpha Myu patterns",
+      "name_es": "Importar patrones de Alpha Myu",
+      "ref": "Import ▶ MYU",
+      "kind": "action",
+      "summary": "Reads pattern files of the Japanese pattern CAD Alpha Myu.",
+      "summary_es": "Lee archivos de patrón del CAD de patronaje japonés Alpha Myu.",
+      "where": "Main Menu ▶ File ▶ Import ▶ MYU",
+      "params": [
+        {
+          "name": "Scale",
+          "type": "choice-list",
+          "note": "Millimeter, the default unit of Alpha Myu, should be selected."
+        },
+        {
+          "name": "Swap Cutting Line and Sewing Line",
+          "type": "bool",
+          "note": "For files whose cutting and sewing lines do not come in correctly."
+        }
+      ],
+      "behaviour": [
+        "The options are shown in the Import DXF window.",
+        "Whether the two line types arrive exchanged depends on how the patterns were exported from the other CAD."
+      ],
+      "sources": [
+        115000493107
+      ]
+    },
+    {
+      "key": "import.obj",
+      "area": "import",
+      "name": "Import OBJ",
+      "name_es": "Importar OBJ",
+      "ref": "Import ▶ OBJ",
+      "kind": "action",
+      "summary": "Reads an OBJ mesh as an avatar, a trim, a garment or a morph target.",
+      "summary_es": "Lee una malla OBJ como avatar, adorno, prenda u objetivo de morph.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ OBJ",
+      "params": [
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "range": "Load as Avatar | Load as Trim | Load as Garment | Load as Morph Target"
+        },
+        {
+          "name": "Automatically Add Arrangement Points",
+          "type": "bool",
+          "note": "With Load as Avatar: builds arrangement points from the mesh."
+        },
+        {
+          "name": "Trace 2D Patterns from UV Map",
+          "type": "bool",
+          "note": "With Load as Garment: generates patterns from the UV layout."
+        },
+        {
+          "name": "Morphing Frame Count",
+          "type": "int",
+          "note": "With Load as Morph Target: more frames mean a slower morph."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value, or a unit picked from the list."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Inverts individual axes of the mesh."
+        },
+        {
+          "name": "Translation",
+          "type": "length",
+          "note": "Position at which the mesh is placed."
+        },
+        {
+          "name": "Align Bottom to Ground",
+          "type": "bool",
+          "note": "Lifts a mesh that would sit below the ground onto it."
+        },
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "note": "Open the file (replacing) or add it to the scene."
+        }
+      ],
+      "behaviour": [
+        "Automatic arrangement points come out right only for avatars standing in an A-pose or a T-pose.",
+        "An OBJ loaded as a trim takes no part in collision.",
+        "Load as Garment imports a mesh modelled elsewhere (Maya, 3ds Max and the like) and simulates it.",
+        "Morphing reshapes an already imported OBJ towards another OBJ; it needs two or more files with identical mesh structure.",
+        "Morph targets are the way to change shape or pose of a foreign OBJ, which has no usable joints for the avatar size and joint editors.",
+        "An OBJ can also be imported as scene and props.",
+        "After the file is chosen, the Import OBJ window appears; OK loads it with those settings.",
+        "OBJ files serve as avatars or as background props of the 3D scene."
+      ],
+      "sources": [
+        115000494107,
+        115002000227,
+        115012226667,
+        115012726588,
+        115013509128
+      ]
+    },
+    {
+      "key": "import.obj-add",
+      "area": "import",
+      "name": "Import (add) OBJ",
+      "name_es": "Importar (añadir) OBJ",
+      "ref": "Import (Add) ▶ OBJ",
+      "kind": "action",
+      "summary": "Adds an OBJ file to the current workspace without replacing what is open.",
+      "summary_es": "Añade un archivo OBJ al espacio de trabajo actual sin sustituir lo que está abierto.",
+      "where": "Main Menu ▶ File ▶ Import (Add) ▶ OBJ",
+      "sources": [
+        115012226667
+      ]
+    },
+    {
+      "key": "import.obj.load-as-trim",
+      "area": "import",
+      "name": "Load an OBJ as a trim",
+      "name_es": "Cargar un OBJ como fornitura",
+      "ref": "Load as Trim",
+      "kind": "action",
+      "summary": "Choice in the OBJ import that brings the mesh in as a trim, the prerequisite for saving it as a trim file.",
+      "summary_es": "Opción de la importación OBJ que trae la malla como adorno, requisito previo para guardarla como archivo de adorno.",
+      "where": "Main Menu ▶ File ▶ Import ▶ OBJ ▶ Load as Trim",
+      "sources": [
+        360001060807
+      ]
+    },
+    {
+      "key": "import.plt",
+      "area": "import",
+      "name": "Import plotter file",
+      "name_es": "Importar archivo de plóter",
+      "ref": "Import ▶ Plotter(PLT)",
+      "kind": "action",
+      "summary": "Reads a plotter file (.plt) as 2D patterns.",
+      "summary_es": "Lee un archivo de plotter (.plt) como patrones 2D.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ Plotter(PLT)",
+      "behaviour": [
+        "An Import PLT window with settings appears after the file is chosen; the article does not list those settings.",
+        "Dragging a PLT file into the application loads it as well."
+      ],
+      "sources": [
+        360001557927
+      ]
+    },
+    {
+      "key": "import.usd",
+      "area": "import",
+      "name": "Import USD",
+      "name_es": "Importar USD",
+      "ref": "Import ▶ USD",
+      "kind": "action",
+      "summary": "Reads a USD file as an avatar, as trims or as scene and props.",
+      "summary_es": "Lee un archivo USD como avatar, como adornos o como escena y objetos.",
+      "where": "Main Menu ▶ File ▶ Import / Import (Add) ▶ USD",
+      "params": [
+        {
+          "name": "Load Type",
+          "type": "enum",
+          "range": "Open | Add"
+        },
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "range": "Avatar | Trims | Scene and Props"
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value or a unit."
+        },
+        {
+          "name": "Align Bottom to Ground",
+          "type": "bool",
+          "note": "Translation option that sets the object on the ground."
+        },
+        {
+          "name": "Translation X / Y / Z",
+          "type": "length",
+          "note": "Offered when the file is added to the scene."
+        }
+      ],
+      "since": "2024.0",
+      "sources": [
+        29738864727449
+      ]
+    },
+    {
+      "key": "import.vrm",
+      "area": "import",
+      "name": "Import VRM avatar",
+      "name_es": "Importar avatar VRM",
+      "ref": "Import ▶ VRM",
+      "kind": "action",
+      "summary": "Loads a VRM character directly as an avatar that keeps its look and movement, ready to be dressed.",
+      "summary_es": "Carga un personaje VRM directamente como avatar que conserva su aspecto y su movimiento, listo para vestirlo.",
+      "where": "Main Menu ▶ File ▶ Import ▶ VRM",
+      "params": [
+        {
+          "name": "Open Type",
+          "type": "enum",
+          "range": "Open | Add"
+        },
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "range": "Load as Avatar | Load as Trim"
+        },
+        {
+          "name": "Arrangement Points Auto Generate",
+          "type": "bool",
+          "note": "Builds bounding volumes and arrangement points suited to the file."
+        },
+        {
+          "name": "Scale",
+          "type": "number",
+          "note": "A value or a unit; the unit commonly used by glTF files is the metre."
+        },
+        {
+          "name": "Axis Conversion",
+          "type": "choice-list",
+          "note": "Inverts individual axes."
+        }
+      ],
+      "behaviour": [
+        "The file path is chosen first; the Import VRM dialog follows.",
+        "VRM is based on glTF 2.0 and the manual states that the dialog offers the same properties as the glTF 2.0 importer; the parameter list is taken from there."
+      ],
+      "since": "2026.0",
+      "sources": [
+        360051525034,
+        55474493240217
+      ]
+    },
+    {
+      "key": "import.xtex",
+      "area": "import",
+      "name": "Import Xtex material",
+      "name_es": "Importar material Xtex",
+      "ref": "How can I import Xtex files?",
+      "kind": "concept",
+      "summary": "Xtex files can be imported; the procedure is given in a document attached to the support article.",
+      "summary_es": "Los archivos Xtex se pueden importar; el procedimiento se explica en un documento adjunto al artículo de soporte.",
+      "where": "",
+      "behaviour": [
+        "The .xtex file must be in the same folder as its texture files to avoid import problems."
+      ],
+      "sources": [
+        360001155128
+      ]
+    }
+  ]
+}

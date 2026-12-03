@@ -1,0 +1,2992 @@
+{
+  "file": "animation",
+  "entries": [
+    {
+      "key": "animation.camera.add-keyframe",
+      "area": "animation",
+      "name": "Add or replace a camera key",
+      "name_es": "Añadir o sustituir clave de cámara",
+      "ref": "Add/Replace Camera Keyframe",
+      "kind": "action",
+      "summary": "Stores the current 3D-window view as a camera key at the playhead position.",
+      "summary_es": "Guarda la vista actual de la ventana 3D como una clave de cámara en la posición del cabezal de reproducción.",
+      "where": "Animation Mode ▶ Animation Editor",
+      "behaviour": [
+        "The user first clicks the timeline or moves the playhead to the wanted frame, then frames the view.",
+        "Selecting an existing camera key and changing the view rewrites the view of that key."
+      ],
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.camera.delete-keyframe",
+      "area": "animation",
+      "name": "Delete a camera key",
+      "name_es": "Eliminar clave de cámara",
+      "ref": "Delete KeyFrame",
+      "kind": "action",
+      "summary": "Removes a camera key through a right click on it.",
+      "summary_es": "Elimina una clave de cámara haciendo clic con el botón derecho sobre ella.",
+      "where": "Animation Mode ▶ Animation Editor ▶ timeline ▶ right-click the keyframe",
+      "behaviour": [
+        "The article describes the right click as deleting the key and does not mention a menu item."
+      ],
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.camera.export",
+      "area": "animation",
+      "name": "Export camera animation (FBX/glTF)",
+      "name_es": "Exportar animación de cámara (FBX/glTF)",
+      "ref": "Export FBX / glTF (camera keyframes)",
+      "kind": "format",
+      "summary": "Writes the camera keys made in the animation editor into an FBX or glTF file so another 3D tool can replay the move.",
+      "summary_es": "Escribe las claves de cámara creadas en el editor de animación en un archivo FBX o glTF para que otra herramienta 3D pueda reproducir el movimiento.",
+      "where": "Main Menu ▶ File ▶ Export ▶ FBX / glTF",
+      "behaviour": [
+        "Keys go to the first camera only; any other cameras are exported static.",
+        "Camera curves are always sampled on every frame, independent of the joint bake option.",
+        "At most the first 3600 seconds are written.",
+        "In FBX the camera goes into its own animation stack named CameraAnimation, separate from the avatar joints.",
+        "Field of view is saved only in FBX.",
+        "glTF samples only spans that contain keys, within the playback range or the whole range."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64028515640729
+      ]
+    },
+    {
+      "key": "animation.camera.gizmo",
+      "area": "animation",
+      "name": "Move the camera or its target",
+      "name_es": "Mover la cámara o su objetivo",
+      "ref": "Camera gizmo",
+      "kind": "tool",
+      "summary": "Clicking the camera object, or the point drawn at its target, shows a gizmo whose axes are dragged to place it. Each change writes a camera key at the playhead.",
+      "summary_es": "Al hacer clic en el objeto cámara, o en el punto dibujado en su objetivo, aparece un gizmo cuyos ejes se arrastran para colocarla. Cada cambio escribe una clave de cámara en el cabezal de reproducción.",
+      "where": "3D window (Camera ViewFinder on)",
+      "params": [
+        {
+          "name": "Group button",
+          "type": "bool",
+          "note": "Button at the top right of the gizmo: move and rotate the camera together with its target, keeping their relative position."
+        }
+      ],
+      "behaviour": [
+        "Values can also be typed in the Property Editor instead of dragging.",
+        "The key is added on the timeline at the playhead position."
+      ],
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.camera.import",
+      "area": "animation",
+      "name": "Import camera animation (FBX/glTF)",
+      "name_es": "Importar animación de cámara (FBX/glTF)",
+      "ref": "Import FBX / glTF ▶ Camera",
+      "kind": "format",
+      "summary": "Reads the animated camera of an FBX or glTF file and turns it into keys on the camera layer of the animation editor.",
+      "summary_es": "Lee la cámara animada de un archivo FBX o glTF y la convierte en claves en la capa de cámara del editor de animación.",
+      "where": "Main Menu ▶ File ▶ Import ▶ FBX / glTF",
+      "params": [
+        {
+          "name": "Camera",
+          "type": "bool",
+          "note": "Imports the camera together with its animation; off skips both."
+        }
+      ],
+      "behaviour": [
+        "Only the first camera found in the file is used, even if the file has several.",
+        "An existing camera layer is replaced; Undo and Redo restore it and refresh the 3D camera immediately.",
+        "Keys at a negative time or beyond 3600 seconds are skipped; if nothing valid remains the existing camera layer is left alone.",
+        "An FBX holding nothing but a camera opens without an avatar loading error.",
+        "Camera roll (rotation about the view direction) is not represented.",
+        "glTF STEP interpolation becomes linear; glTF carries no FOV keys, so none are imported.",
+        "FBX cameras animated only through an aim target or a constraint are not supported.",
+        "After import, playing the timeline moves the camera of the 3D window along the keys."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64028515640729
+      ]
+    },
+    {
+      "key": "animation.camera.motion-file",
+      "area": "animation",
+      "name": "Camera motion file (CAK)",
+      "name_es": "Archivo de movimiento de cámara (CAK)",
+      "ref": "Camera Motion (CAK)",
+      "kind": "format",
+      "summary": "Saves the camera keys to a camera motion file, or loads them from one.",
+      "summary_es": "Guarda las claves de cámara en un archivo de movimiento de cámara, o las carga desde uno.",
+      "where": "Main Menu ▶ Save As / Open ▶ Camera Motion",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Camera motion file, CAK."
+        }
+      ],
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.camera.move-keyframe",
+      "area": "animation",
+      "name": "Move a camera key",
+      "name_es": "Mover clave de cámara",
+      "ref": "Move KeyFrame",
+      "kind": "tool",
+      "summary": "A camera key is dragged along the timeline to another frame.",
+      "summary_es": "Una clave de cámara se arrastra a lo largo de la línea de tiempo hasta otro fotograma.",
+      "where": "Animation Mode ▶ Animation Editor ▶ timeline",
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.camera.show-path",
+      "area": "animation",
+      "name": "Show camera path",
+      "name_es": "Mostrar trayectoria de la cámara",
+      "ref": "Show Camera Path",
+      "kind": "mode",
+      "summary": "Toggles the drawing of the path that links the camera positions of successive keys.",
+      "summary_es": "Activa o desactiva el dibujo de la trayectoria que une las posiciones de cámara de claves sucesivas.",
+      "where": "Animation Mode ▶ Animation Editor ▶ Show Camera Path",
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.camera.viewfinder",
+      "area": "animation",
+      "name": "Camera viewfinder",
+      "name_es": "Visor de cámara",
+      "ref": "Camera ViewFinder",
+      "kind": "panel",
+      "summary": "Shows the animation camera as an object in the 3D window and opens a preview window with what that camera sees.",
+      "summary_es": "Muestra la cámara de animación como un objeto en la ventana 3D y abre una ventana de previsualización con lo que ve esa cámara.",
+      "where": "Animation Mode ▶ Animation Editor ▶ Camera ViewFinder",
+      "behaviour": [
+        "The preview takes its proportions from the size set in the render image properties.",
+        "The preview window is resized by dragging its bottom-right corner.",
+        "Used when the camera itself is to be moved and rotated rather than the viewport."
+      ],
+      "sources": [
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.clip",
+      "area": "animation",
+      "name": "Motion clip",
+      "name_es": "Clip de movimiento",
+      "ref": "Motion Clip / Animation Clip",
+      "kind": "concept",
+      "summary": "A block that wraps one continuous run of keys from a loaded motion so the whole motion can be moved, cut, copied and merged as a unit instead of selecting key ranges.",
+      "summary_es": "Un bloque que engloba una secuencia continua de claves de un movimiento cargado, para poder mover, cortar, copiar y fusionar todo el movimiento como una unidad en lugar de seleccionar rangos de claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet",
+      "behaviour": [
+        "A clip covers its start frame up to but not including its end frame (half-open range).",
+        "Clips exist on the Joint Motion, Blend Shape and Facial Controls layers.",
+        "A clip is named after the file it was loaded from; its default colour depends on the source file.",
+        "Transition keys generated on load form their own grey clip.",
+        "A name too long for the block is cut with an ellipsis and shown in full as a tooltip.",
+        "Clips are stored in the project and come back unchanged when it is reopened.",
+        "Saving only a range trims the clips to the saved key range.",
+        "A file saved before clips existed loads with all keys of each layer wrapped in one clip.",
+        "Every clip operation can be undone and redone."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.context-menu",
+      "area": "animation",
+      "name": "Clip context menu",
+      "name_es": "Menú contextual del clip",
+      "ref": "Clip right-click menu",
+      "kind": "panel",
+      "summary": "Right-click menu of a clip. It is divided under the headings Clip, Clip (Edit), Track and Keyframe and lists only the commands that are usable at that moment.",
+      "summary_es": "Menú que aparece al hacer clic con el botón derecho en un clip. Está dividido bajo los encabezados Clip, Clip (Edit), Track y Keyframe y solo muestra los comandos que se pueden usar en ese momento.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu",
+      "params": [
+        {
+          "name": "Items",
+          "type": "choice-list",
+          "range": "Edit Clip | Back to Clip | Split | Merge | Rename | Delete | Cut | Copy | Paste"
+        }
+      ],
+      "behaviour": [
+        "The menu prints the keyboard shortcuts of Delete, Cut, Copy and Paste; the manual does not list them."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.copy",
+      "area": "animation",
+      "name": "Copy a clip",
+      "name_es": "Copiar un clip",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Places a copy of the clip on the clipboard.",
+      "summary_es": "Coloca una copia del clip en el portapapeles.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Copy",
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.cut",
+      "area": "animation",
+      "name": "Cut a clip",
+      "name_es": "Cortar un clip",
+      "ref": "Cut",
+      "kind": "action",
+      "summary": "Removes the clip and keeps it on the clipboard for pasting.",
+      "summary_es": "Quita el clip y lo mantiene en el portapapeles para pegarlo.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Cut",
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.delete",
+      "area": "animation",
+      "name": "Delete a clip",
+      "name_es": "Eliminar un clip",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the clip from the track.",
+      "summary_es": "Elimina el clip de la pista.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Delete",
+      "behaviour": [
+        "The clip also disappears from the Property Editor.",
+        "Can be undone."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.edit",
+      "area": "animation",
+      "name": "Edit the keys inside a clip",
+      "name_es": "Editar las claves dentro de un clip",
+      "ref": "Edit Clip / Back to Clip",
+      "kind": "mode",
+      "summary": "Opens a clip so its individual keys can be edited, and returns to clip-level editing afterwards.",
+      "summary_es": "Abre un clip para poder editar sus claves individuales y después vuelve a la edición a nivel de clip.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Edit Clip; Back to Clip",
+      "behaviour": [
+        "Keys inserted or pasted while editing become part of the clip, which grows to hold them; one Undo reverts this.",
+        "A dragged key can only move within the span of the keys of the clip being edited.",
+        "If another key or clip lies in the way, a warning is shown and the edit is refused.",
+        "Back to Clip leaves key editing and returns to whole-clip editing."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.load-as-clip",
+      "area": "animation",
+      "name": "Load a motion as a clip",
+      "name_es": "Cargar un movimiento como clip",
+      "ref": "Load as Clip",
+      "kind": "action",
+      "summary": "Option of the motion load window that wraps the incoming keys in a clip named after the file.",
+      "summary_es": "Opción de la ventana de carga de movimientos que engloba las claves entrantes en un clip con el nombre del archivo.",
+      "where": "Main Menu ▶ File ▶ Open ▶ Motion / Pose; Main Menu ▶ File ▶ Import ▶ FBX (DNA Animation)",
+      "params": [
+        {
+          "name": "Load as Clip",
+          "type": "bool",
+          "default": "on",
+          "note": "Off leaves bare keys on the layer, as before clips existed."
+        },
+        {
+          "name": "Load type",
+          "type": "enum",
+          "range": "Open | Add",
+          "note": "Add appends the motion; each appended file gets a clip of its own."
+        }
+      ],
+      "behaviour": [
+        "Works for .mtn and .pos files and for a DNA animation FBX.",
+        "After loading, the layer and the new clip are selected, the layer tree is expanded and the timeline scrolls to the clip.",
+        "With several files appended through Add, the separate clips show which keys came from which file."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.merge",
+      "area": "animation",
+      "name": "Merge clips",
+      "name_es": "Combinar clips",
+      "ref": "Merge",
+      "kind": "action",
+      "summary": "Joins the selected clips into a single clip.",
+      "summary_es": "Une los clips seleccionados en un solo clip.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Merge",
+      "behaviour": [
+        "The clip that was selected first is the base of the merged clip."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.paste",
+      "area": "animation",
+      "name": "Paste a clip",
+      "name_es": "Pegar un clip",
+      "ref": "Paste",
+      "kind": "action",
+      "summary": "Inserts the clipboard clip so that it starts at the current frame.",
+      "summary_es": "Inserta el clip del portapapeles de forma que empiece en el fotograma actual.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Paste",
+      "behaviour": [
+        "The playhead is first moved to the frame where the clip should start.",
+        "Refused with the message \"Cannot paste because the current frame is already occupied.\" when the current frame already holds a key or another clip."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.properties",
+      "area": "animation",
+      "name": "Clip properties",
+      "name_es": "Propiedades del clip",
+      "ref": "Clip properties (Property Editor)",
+      "kind": "property",
+      "summary": "Fields shown in the Property Editor for the selected clip.",
+      "summary_es": "Campos que se muestran en el Property Editor para el clip seleccionado.",
+      "where": "Property Editor (clip selected in the Dope Sheet)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Defaults to the source file name."
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Default differs per source file."
+        },
+        {
+          "name": "Start Frame",
+          "type": "int"
+        },
+        {
+          "name": "End Frame",
+          "type": "int",
+          "note": "Exclusive: the clip does not include this frame."
+        },
+        {
+          "name": "Length",
+          "type": "int"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.rename",
+      "area": "animation",
+      "name": "Rename a clip",
+      "name_es": "Renombrar un clip",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Changes the name of a clip.",
+      "summary_es": "Cambia el nombre de un clip.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Rename",
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.select-move",
+      "area": "animation",
+      "name": "Select, move and resize a clip",
+      "name_es": "Seleccionar, mover y redimensionar un clip",
+      "ref": "Select and Move a Clip",
+      "kind": "tool",
+      "summary": "Clicking a clip selects it and shows its properties; dragging its body shifts it in time; dragging either end changes its length.",
+      "summary_es": "Al hacer clic en un clip se selecciona y se muestran sus propiedades; al arrastrar su cuerpo se desplaza en el tiempo; al arrastrar cualquiera de sus extremos se cambia su duración.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet",
+      "behaviour": [
+        "Dragging the body moves the whole clip along the frame axis.",
+        "The selected clip is shown in the Property Editor; a deleted clip disappears from it."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.clip.split",
+      "area": "animation",
+      "name": "Split a clip",
+      "name_es": "Dividir un clip",
+      "ref": "Split",
+      "kind": "action",
+      "summary": "Cuts a clip into two at the current frame.",
+      "summary_es": "Corta un clip en dos en el fotograma actual.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet ▶ clip right-click menu ▶ Split",
+      "behaviour": [
+        "A key is created on the cut frame for every channel so both halves keep their shape."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.current-frame",
+      "area": "animation",
+      "name": "Current frame (playhead)",
+      "name_es": "Fotograma actual (cabezal)",
+      "ref": "Current Frame / playhead",
+      "kind": "tool",
+      "summary": "The position on the timeline that playback shows and that keying, pasting and splitting act on. It is moved by clicking the timeline or dragging the playhead.",
+      "summary_es": "La posición de la línea de tiempo que muestra la reproducción y sobre la que actúan la creación de claves, el pegado y el corte. Se mueve haciendo clic en la línea de tiempo o arrastrando el cabezal de reproducción.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline",
+      "behaviour": [
+        "Insert Key writes the current property value at this frame.",
+        "Pasted keys, clips and markers land relative to this frame.",
+        "Clip Split cuts at this frame.",
+        "Set Start Frame and Set End Frame take their value from it."
+      ],
+      "sources": [
+        19539245207193,
+        44802289682073,
+        55472412299417,
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.delete",
+      "area": "animation",
+      "name": "Delete an animation",
+      "name_es": "Eliminar una animación",
+      "ref": "Delete (animation right-click menu)",
+      "kind": "action",
+      "summary": "Deletes the selected avatar motion or recorded garment animation from the editor.",
+      "summary_es": "Elimina del editor el movimiento del avatar o la animación de la prenda grabada que esté seleccionado.",
+      "where": "Animation Mode ▶ Animation Editor ▶ animation right-click menu ▶ Delete",
+      "behaviour": [
+        "The manual warns that frames deleted this way cannot be brought back with Undo."
+      ],
+      "sources": [
+        115000560268
+      ]
+    },
+    {
+      "key": "animation.dna.import",
+      "area": "animation",
+      "name": "Import animation onto a DNA avatar",
+      "name_es": "Importar animación a un avatar DNA",
+      "ref": "Import DNA Animation",
+      "kind": "format",
+      "summary": "Applies the animation stored in an FBX (or MTN motion) file to a MetaHuman DNA avatar already in the scene. Body keys and facial expression keys can be brought in separately or together.",
+      "summary_es": "Aplica la animación guardada en un archivo FBX (o de movimiento MTN) a un avatar MetaHuman DNA que ya está en la escena. Las claves del cuerpo y las de expresión facial se pueden traer por separado o juntas.",
+      "where": "Main Menu ▶ File ▶ Import ▶ FBX ▶ Object Type: DNA Animation",
+      "params": [
+        {
+          "name": "Object Type",
+          "type": "enum",
+          "note": "Choose DNA Animation; the choice is listed only while a DNA avatar is open."
+        },
+        {
+          "name": "Target Avatar",
+          "type": "choice-list",
+          "note": "The DNA avatar that receives the animation."
+        },
+        {
+          "name": "Body Animation",
+          "type": "bool",
+          "note": "Imports translation, rotation and scale keys of the body joints."
+        },
+        {
+          "name": "Facial Animation",
+          "type": "bool",
+          "note": "Imports the facial expression curves (CTRL_expressions) and stores them as keys of the face control values."
+        },
+        {
+          "name": "Load as Clip",
+          "type": "bool",
+          "default": "on",
+          "note": "Groups the imported keys in a clip."
+        }
+      ],
+      "behaviour": [
+        "Requires an open MetaHuman DNA avatar.",
+        "Target Avatar and the two checkboxes appear once DNA Animation is selected.",
+        "Confirming with both checkboxes off shows \"Select at least one animation type.\" and imports nothing.",
+        "No avatar is created, so the window has no Open/Add, move, scale or axis options.",
+        "A progress bar runs during import.",
+        "Body keys land on the Motion layer of the avatar; face keys land under Control Rig ▶ Face as x and y channels per face control.",
+        "No layer is created: keys overwrite the existing animation of the avatar, but only inside the frame range of the file; keys outside stay.",
+        "Importing a body file and then a face file accumulates both in the avatar animation.",
+        "Importing body joint keys deletes the Control Rig ▶ Body keys in that frame range and reports it with a message, so that the imported joints are what plays.",
+        "No keys are made for face joints (FACIAL_*); the face is driven only by the control value keys.",
+        "The whole import is one Undo step."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64000846989337,
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.dope-sheet",
+      "area": "animation",
+      "name": "Dope sheet view",
+      "name_es": "Vista de claves (Dope Sheet)",
+      "ref": "Dope Sheet",
+      "kind": "mode",
+      "summary": "Track view of the animation editor that shows keys and clips as marks along the frame axis, one row per layer.",
+      "summary_es": "Vista de pistas del editor de animación que muestra las claves y los clips como marcas a lo largo del eje de fotogramas, una fila por capa.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet",
+      "behaviour": [
+        "Clips are selected, moved and resized in this view.",
+        "Dragging keys or the body of a layer block here shows the movement offset readout in the toolbar.",
+        "Scale Grips appear here exactly as they do in the Graph view."
+      ],
+      "sources": [
+        44802289682073,
+        64001241797785,
+        64030285469337
+      ]
+    },
+    {
+      "key": "animation.dope-sheet-channel-rows",
+      "area": "animation",
+      "name": "Move through channel rows",
+      "name_es": "Recorrer las filas de canales",
+      "ref": "Arrow keys (Channels list)",
+      "kind": "action",
+      "summary": "Moves the current row in the Channels list with the arrow keys.",
+      "summary_es": "Mueve la fila actual de la lista Channels con las teclas de dirección.",
+      "where": "Animation Editor ▶ Dope Sheet tab ▶ Channels list",
+      "behaviour": [
+        "The movement starts from the row that is selected."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.dope-sheet-key-select",
+      "area": "animation",
+      "name": "Select keys in the dope sheet",
+      "name_es": "Seleccionar claves en la hoja de claves",
+      "ref": "Box / Shift range selection (Dope Sheet)",
+      "kind": "tool",
+      "summary": "Selects keys in the key list with a box or as a range between two keys.",
+      "summary_es": "Selecciona claves en la lista de claves con un recuadro o como un rango entre dos claves.",
+      "where": "Animation Editor ▶ Dope Sheet tab",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Toggles the boxed keys."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds the boxed keys; Shift+click on a second key selects the range from the base key."
+        }
+      ],
+      "behaviour": [
+        "A box is drawn by dragging from an empty spot.",
+        "Collapsed rows are left out of a Shift range selection.",
+        "Esc or a right click cancels the box or a key drag."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.dope-sheet-navigate",
+      "area": "animation",
+      "name": "Zoom and pan the dope sheet",
+      "name_es": "Ampliar y desplazar la hoja de claves",
+      "ref": "Ctrl + mouse wheel / middle mouse drag (Dope Sheet)",
+      "kind": "action",
+      "summary": "Zooms the dope sheet around the cursor and pans it with the middle mouse button.",
+      "summary_es": "Hace zoom en el dope sheet alrededor del cursor y lo desplaza con el botón central del ratón.",
+      "where": "Animation Editor ▶ Dope Sheet tab",
+      "params": [
+        {
+          "name": "Ctrl + mouse wheel",
+          "type": "modifier",
+          "note": "Zooms in or out around the cursor."
+        },
+        {
+          "name": "Middle mouse button drag",
+          "type": "modifier",
+          "note": "Pans, as in the graph."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.dope-sheet-view",
+      "area": "animation",
+      "name": "Dope sheet view",
+      "name_es": "Vista de hoja de claves",
+      "ref": "Dope Sheet tab",
+      "kind": "panel",
+      "summary": "The keyframe list view of the animation editor, the counterpart of the graph view.",
+      "summary_es": "La vista de lista de fotogramas clave del editor de animación, la contrapartida de la vista de gráfico.",
+      "where": "Animation Editor ▶ Dope Sheet tab",
+      "behaviour": [
+        "Switching from Graph to Dope Sheet keeps the playhead and annotation lines.",
+        "Scale Grips for the selected keys appear here as well as in the graph."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.editor",
+      "area": "animation",
+      "name": "Animation editor",
+      "name_es": "Editor de animación",
+      "ref": "Animation Editor",
+      "kind": "panel",
+      "summary": "The panel where animation is authored: a tree of animation layers on the left and their tracks, keys and clips over a frame timeline on the right, with a toolbar for keying, recording and playback.",
+      "summary_es": "El panel donde se crea la animación: a la izquierda un árbol de capas de animación y a la derecha sus pistas, claves y clips sobre una línea de tiempo de fotogramas, con una barra de herramientas para crear claves, grabar y reproducir.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor",
+      "behaviour": [
+        "Opens docked along the bottom of the application window.",
+        "The left side is a hierarchical list of layers; the right side shows the track of each layer under a timeline ruler with a playhead marking the current frame.",
+        "Tracks can be viewed as a Dope Sheet or as a Graph.",
+        "A slider under the timeline controls which part of the frame range is visible.",
+        "The editor is also reached through Animation Mode, where the older articles place Record, playback and Scene Time Warp."
+      ],
+      "sources": [
+        115000523667,
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.faq-animate-garments",
+      "area": "animation",
+      "name": "Animating garments",
+      "name_es": "Animar prendas",
+      "ref": "Can I animate my garments in CLO?",
+      "kind": "concept",
+      "summary": "Finished garments can be animated in Animation Mode, where animations are recorded.",
+      "summary_es": "Las prendas terminadas se pueden animar en Animation Mode, donde se graban las animaciones.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "sources": [
+        115012765947
+      ]
+    },
+    {
+      "key": "animation.faq-floating-garment",
+      "area": "animation",
+      "name": "Garment looks weightless in animation",
+      "name_es": "La prenda parece flotar en la animación",
+      "ref": "Garment looks very light as if it is floating",
+      "kind": "concept",
+      "summary": "A garment that seems to float in a recorded animation usually has too little friction, or is simulated with the lighter simulation option.",
+      "summary_es": "Una prenda que parece flotar en una animación grabada suele tener demasiado poca fricción, o se simula con la opción de simulación más ligera.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Cause: low friction between avatar and garment and between garment and garment.",
+        "Remedy 1: raise those friction values.",
+        "Remedy 2: change the Simulation option from Normal to Complete for a more realistic fabric."
+      ],
+      "sources": [
+        115013820928
+      ]
+    },
+    {
+      "key": "animation.fps",
+      "area": "animation",
+      "name": "Project frame rate (FPS)",
+      "name_es": "Velocidad de fotogramas del proyecto (FPS)",
+      "ref": "FPS",
+      "kind": "property",
+      "summary": "Frames per second of the project timeline. It converts between frames and seconds and, when changed, rescales the frame of every key.",
+      "summary_es": "Fotogramas por segundo de la línea de tiempo del proyecto. Convierte entre fotogramas y segundos y, al cambiarlo, reescala el fotograma de cada clave.",
+      "where": "",
+      "params": [
+        {
+          "name": "FPS",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Changing it multiplies every key time by the same ratio, which can leave keys between frames (30 fps to 24 fps turns frames 0, 10, 20 into 0, 8.33, 16.67).",
+        "The seconds shown in the key movement offset readout are computed from it.",
+        "The manual mentions the value but does not say where it is edited."
+      ],
+      "sources": [
+        44802289682073,
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.garment-tips",
+      "area": "animation",
+      "name": "Guidelines for stable garment animation",
+      "name_es": "Pautas para una animación de prenda estable",
+      "ref": "Garment Animation Making",
+      "kind": "concept",
+      "summary": "Workflow advice for recording layered garments without instability: lighten the mesh, fasten the garment, lengthen the transition and pick the right simulation quality.",
+      "summary_es": "Consejos de flujo de trabajo para grabar prendas por capas sin inestabilidad: aligerar la malla, abrochar la prenda, alargar la transición y elegir la calidad de simulación adecuada.",
+      "where": "Animation Mode",
+      "behaviour": [
+        "A heavier garment records more slowly and less reliably.",
+        "Inner layers that are barely visible: raise particle distance to 20 mm.",
+        "Remove invisible and unneeded layers.",
+        "Outer layers: 10 mm where fine wrinkles are not needed, 5 mm where they are; if many layers are at 5 mm, use 7 mm for all of them.",
+        "An unfastened garment slides around the avatar; attach shoulders and sides with Avatar Tape or Tack on Avatar, and use Tack for overlapping layers and dangling parts.",
+        "Use simulation quality Complete for the first recording; Normal is acceptable in the middle to save time, but return to Complete for the end of the transition.",
+        "After recording, go to Simulation Mode, simulate, fix unstable areas with Select/Move, then return to Animation Mode.",
+        "Since version 2.5.0 the Simulation button can be used to simulate without recording.",
+        "Final recordings should use Complete, which looks clearly more realistic than Normal."
+      ],
+      "sources": [
+        115000560428
+      ]
+    },
+    {
+      "key": "animation.go-to-end",
+      "area": "animation",
+      "name": "Go to end of animation",
+      "name_es": "Ir al final de la animación",
+      "ref": "Go to End",
+      "kind": "action",
+      "summary": "Jumps forward to the end of the recording.",
+      "summary_es": "Salta hacia delante hasta el final de la grabación.",
+      "where": "Animation Mode ▶ Animation Editor Toolbar ▶ Go to End",
+      "behaviour": [
+        "The frame bar jumps to the end of the play time."
+      ],
+      "sources": [
+        360000718367
+      ]
+    },
+    {
+      "key": "animation.go-to-start",
+      "area": "animation",
+      "name": "Go to start of animation",
+      "name_es": "Ir al inicio de la animación",
+      "ref": "Go to Start",
+      "kind": "action",
+      "summary": "Rewinds to the beginning of the recording.",
+      "summary_es": "Rebobina hasta el principio de la grabación.",
+      "where": "Animation Mode ▶ Animation Editor Toolbar ▶ Go to Start",
+      "behaviour": [
+        "The frame bar jumps to the beginning of the play time."
+      ],
+      "sources": [
+        360000731188
+      ]
+    },
+    {
+      "key": "animation.graph",
+      "area": "animation",
+      "name": "Graph view",
+      "name_es": "Vista de curvas (Graph)",
+      "ref": "Graph",
+      "kind": "mode",
+      "summary": "Track view of the animation editor that draws each channel as a value curve through its keys.",
+      "summary_es": "Vista de pistas del editor de animación que dibuja cada canal como una curva de valores a través de sus claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Graph",
+      "behaviour": [
+        "Keys can be dragged here; the movement offset readout is shown while dragging.",
+        "While a Scale Grip is dragged the curve as it was before the drag remains visible as a faint ghost.",
+        "A box selection in the graph can pick keys that belong to a clip even when the clip is not being edited."
+      ],
+      "sources": [
+        44802289682073,
+        64001241797785,
+        64030285469337
+      ]
+    },
+    {
+      "key": "animation.graph-cancel",
+      "area": "animation",
+      "name": "Cancel the current graph operation",
+      "name_es": "Cancelar la operación en curso de la gráfica",
+      "ref": "Esc",
+      "kind": "action",
+      "summary": "Aborts a key drag, a handle drag, a box selection or a scale drag and puts things back as they were.",
+      "summary_es": "Cancela un arrastre de clave, un arrastre de manejador, una selección de recuadro o un arrastre de escala y deja las cosas como estaban.",
+      "where": "Animation Editor ▶ Graph tab",
+      "shortcut": "Esc",
+      "behaviour": [
+        "A right click during a drag cancels it in the same way.",
+        "With nothing in progress, Esc clears the selection instead.",
+        "In the Dope Sheet, after a cancel, releasing the mouse button does not change the layer selection."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-clear-selection",
+      "area": "animation",
+      "name": "Clear the key selection",
+      "name_es": "Vaciar la selección de claves",
+      "ref": "Alt + A",
+      "kind": "action",
+      "summary": "Deselects all keys and handles in the graph.",
+      "summary_es": "Deselecciona todas las claves y manejadores del gráfico.",
+      "where": "Animation Editor ▶ Graph tab",
+      "shortcut": "Alt+A",
+      "behaviour": [
+        "Clicking an empty spot has the same effect.",
+        "Esc also clears the selection, but only when no drag or box is in progress."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-context-menu",
+      "area": "animation",
+      "name": "Graph right-click menu",
+      "name_es": "Menú contextual de la gráfica",
+      "ref": "Right-Click Menu (Graph)",
+      "kind": "panel",
+      "summary": "The context menu opened on a key or on an empty spot of the graph; it gathers the key, selection, fit and tangent commands.",
+      "summary_es": "El menú contextual que se abre sobre una clave o sobre un punto vacío del gráfico; reúne los comandos de clave, selección, encuadre y tangente.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click",
+      "params": [
+        {
+          "name": "Menu items",
+          "type": "choice-list",
+          "range": "Copy Key | Paste Key | Delete Key | Interpolation | Select All Keys on Curve | Select All Visible Keys | Fit Graph to Keys | Break Tangent | Unify Tangent | Reset Tangent | Tangent Handles"
+        }
+      ],
+      "behaviour": [
+        "Right-clicking a handle offers Reset Tangent, Break Tangent and Unify Tangent."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-fit",
+      "area": "animation",
+      "name": "Fit graph to keys",
+      "name_es": "Ajustar la gráfica a las claves",
+      "ref": "Fit Graph to Keys",
+      "kind": "action",
+      "summary": "Frames the graph so that every key is visible.",
+      "summary_es": "Encuadra el gráfico para que todas las claves queden visibles.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click menu ▶ Fit Graph to Keys",
+      "shortcut": "F",
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-interpolation",
+      "area": "animation",
+      "name": "Key interpolation mode",
+      "name_es": "Modo de interpolación de claves",
+      "ref": "Interpolation",
+      "kind": "property",
+      "summary": "Sets how the value travels from the selected keys to the next key.",
+      "summary_es": "Define cómo pasa el valor de las claves seleccionadas a la siguiente clave.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click selected keys ▶ Interpolation",
+      "params": [
+        {
+          "name": "Interpolation",
+          "type": "enum",
+          "range": "Constant | Linear | Cubic | Quaternion"
+        }
+      ],
+      "behaviour": [
+        "The mode applies to the segment that follows each selected key.",
+        "Constant holds the value and jumps at the next key.",
+        "Linear joins two keys with a straight line.",
+        "Cubic joins them with a smooth curve whose shape is edited with tangent handles.",
+        "Quaternion is the interpolation meant for rotation channels.",
+        "Which modes can be chosen depends on the channel type; an unsupported mode is listed as 'Not supported'."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-key-copy",
+      "area": "animation",
+      "name": "Copy keys",
+      "name_es": "Copiar claves",
+      "ref": "Copy Key",
+      "kind": "action",
+      "summary": "Copies the selected keys so they can be pasted.",
+      "summary_es": "Copia las claves seleccionadas para poder pegarlas.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click menu ▶ Copy Key",
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-key-delete",
+      "area": "animation",
+      "name": "Delete keys",
+      "name_es": "Eliminar claves",
+      "ref": "Delete Key",
+      "kind": "action",
+      "summary": "Removes the selected keys.",
+      "summary_es": "Elimina las claves seleccionadas.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click menu ▶ Delete Key",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Only the keys are removed; the layer they belong to stays.",
+        "Not available while a key is being dragged."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-key-move",
+      "area": "animation",
+      "name": "Move keys in the graph",
+      "name_es": "Mover claves en la gráfica",
+      "ref": "Move Keys",
+      "kind": "tool",
+      "summary": "Drags the selected keys to change their frame and value at once, with the 3D view following live.",
+      "summary_es": "Arrastra las claves seleccionadas para cambiar su fotograma y su valor a la vez, mientras la vista 3D se actualiza en directo.",
+      "where": "Animation Editor ▶ Graph tab",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Locks the movement to a single axis, horizontal or vertical."
+        }
+      ],
+      "behaviour": [
+        "While dragging, a label reports the amount moved, in the form 'Offset: +12f (0.40s), 42f'.",
+        "Esc or a right click during the drag cancels it and restores the original positions.",
+        "Keys on an int or bool channel snap to the integer lines.",
+        "A whole drag is one undo step.",
+        "Undo, Delete and Paste are ignored while a key is being dragged."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-key-paste",
+      "area": "animation",
+      "name": "Paste keys",
+      "name_es": "Pegar claves",
+      "ref": "Paste Key",
+      "kind": "action",
+      "summary": "Pastes previously copied keys.",
+      "summary_es": "Pega las claves copiadas anteriormente.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click menu ▶ Paste Key",
+      "behaviour": [
+        "Not available while a key is being dragged."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-key-select",
+      "area": "animation",
+      "name": "Select keys in the graph",
+      "name_es": "Seleccionar claves en la gráfica",
+      "ref": "Select Keys",
+      "kind": "tool",
+      "summary": "Picks keys in the graph by clicking them or by dragging a box from an empty spot.",
+      "summary_es": "Selecciona claves en el gráfico haciendo clic sobre ellas o arrastrando un recuadro desde un punto vacío.",
+      "where": "Animation Editor ▶ Graph tab",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Adds the clicked or boxed keys to the selection."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Toggles the clicked or boxed keys."
+        },
+        {
+          "name": "Ctrl+Shift",
+          "type": "modifier",
+          "note": "Removes the clicked or boxed keys from the selection."
+        }
+      ],
+      "behaviour": [
+        "A plain click selects only the clicked key.",
+        "A box dragged from an empty spot selects the keys inside it and obeys the same modifiers as a click.",
+        "Clicking an empty spot clears both the key selection and the handle selection.",
+        "The anchor key of a Shift range selection moves to the key that is clicked or dragged again."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-pan",
+      "area": "animation",
+      "name": "Pan the animation graph",
+      "name_es": "Desplazar la gráfica de animación",
+      "ref": "Middle mouse button drag (Graph)",
+      "kind": "action",
+      "summary": "Scrolls the graph by dragging with the middle mouse button.",
+      "summary_es": "Desplaza el gráfico arrastrando con el botón central del ratón.",
+      "where": "Animation Editor ▶ Graph tab",
+      "behaviour": [
+        "The pan follows the pointer and stops at the limits of the whole range."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-scale-keys",
+      "area": "animation",
+      "name": "Scale key spacing",
+      "name_es": "Escalar la separación de claves",
+      "ref": "Scale Keys (Scale Grips)",
+      "kind": "tool",
+      "summary": "Stretches or squeezes the timing of the selected keys by dragging a grip at either end of the selection.",
+      "summary_es": "Estira o comprime la duración de las claves seleccionadas arrastrando uno de los tiradores de los extremos de la selección.",
+      "where": "Animation Editor ▶ Graph tab and Dope Sheet tab",
+      "params": [
+        {
+          "name": "Alt",
+          "type": "modifier",
+          "note": "Scales both ends together around the centre of the selection."
+        }
+      ],
+      "behaviour": [
+        "Needs two or more selected keys on different frames; vertical grips then appear at the first and last selected frames, in Graph and in Dope Sheet.",
+        "Dragging one grip scales the spacing by one ratio, pivoting on the opposite end.",
+        "A readout next to the pointer gives the ratio and length, in the form '×1.50 (10f → 15f)'.",
+        "Releasing the button commits the change as a single 'Scale Keys' undo step; Esc or a right click restores the original.",
+        "Only the held end snaps to a whole frame, so keys in between may land on fractional frames.",
+        "Selected keys are never merged: neither the closest pair nor the whole width shrinks below about 0.1 frame.",
+        "Dragging past the pivot does not flip the keys.",
+        "The horizontal length of user-set tangent handles is scaled by the same ratio."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-select-curve-keys",
+      "area": "animation",
+      "name": "Select all keys on a curve",
+      "name_es": "Seleccionar todas las claves de una curva",
+      "ref": "Select All Keys on Curve",
+      "kind": "action",
+      "summary": "Selects every key that belongs to one curve.",
+      "summary_es": "Selecciona todas las claves que pertenecen a una misma curva.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click menu ▶ Select All Keys on Curve",
+      "shortcut": "Ctrl+A",
+      "behaviour": [
+        "Clicking a curve selects all of its keys and leaves the layer selection untouched.",
+        "Ctrl+A selects all keys on every curve that already has a selected key."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-select-visible-keys",
+      "area": "animation",
+      "name": "Select all visible keys",
+      "name_es": "Seleccionar todas las claves visibles",
+      "ref": "Select All Visible Keys",
+      "kind": "action",
+      "summary": "Selects every key currently visible in the graph.",
+      "summary_es": "Selecciona todas las claves visibles en ese momento en el gráfico.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click menu ▶ Select All Visible Keys",
+      "shortcut": "A",
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-tangent-break",
+      "area": "animation",
+      "name": "Break tangent",
+      "name_es": "Romper tangente",
+      "ref": "Break Tangent",
+      "kind": "action",
+      "summary": "Separates the two handles of a key so each side can be shaped on its own.",
+      "summary_es": "Separa los dos tiradores de una clave para poder dar forma a cada lado por separado.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click a handle ▶ Break Tangent",
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-tangent-display",
+      "area": "animation",
+      "name": "Tangent handle display",
+      "name_es": "Visualización de tiradores de tangente",
+      "ref": "Tangent Handles",
+      "kind": "property",
+      "summary": "Chooses on which keys the tangent handles are drawn.",
+      "summary_es": "Elige en qué claves se dibujan los tiradores de tangente.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click the graph ▶ Tangent Handles",
+      "params": [
+        {
+          "name": "Tangent Handles",
+          "type": "enum",
+          "range": "On Selected Keys | On All Keys | Hidden"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-tangent-edit",
+      "area": "animation",
+      "name": "Edit tangent handles",
+      "name_es": "Editar tiradores de tangente",
+      "ref": "Edit Tangent Handles",
+      "kind": "tool",
+      "summary": "Shapes a curve by dragging the tangent handles shown on either side of a key that uses Cubic interpolation.",
+      "summary_es": "Da forma a una curva arrastrando los tiradores de tangente que aparecen a ambos lados de una clave con interpolación Cubic.",
+      "where": "Animation Editor ▶ Graph tab",
+      "params": [
+        {
+          "name": "Alt",
+          "type": "modifier",
+          "note": "Breaks the link with the opposite handle so only the dragged side moves."
+        }
+      ],
+      "behaviour": [
+        "Handles appear on both sides of a selected key whose interpolation is Cubic.",
+        "By default the opposite handle follows the dragged one, measured by its angle on screen.",
+        "Several handles picked with a box rotate together, and the shape before the drag is shown as a ghost.",
+        "Curves whose handles were never touched, and files made before this feature, play back with unchanged values.",
+        "Grabbing an automatic handle for the first time does not make the curve jump.",
+        "Tangents are stored in the project file.",
+        "A Vec3 channel has no handles and always uses the automatic curve.",
+        "New keys get Cubic interpolation by default on channels that support it."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-tangent-reset",
+      "area": "animation",
+      "name": "Reset tangent",
+      "name_es": "Restablecer tangente",
+      "ref": "Reset Tangent",
+      "kind": "action",
+      "summary": "Returns a tangent to the value the program computes automatically.",
+      "summary_es": "Devuelve una tangente al valor que calcula el programa automáticamente.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click a handle ▶ Reset Tangent",
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-tangent-unify",
+      "area": "animation",
+      "name": "Unify tangent",
+      "name_es": "Unificar tangente",
+      "ref": "Unify Tangent",
+      "kind": "action",
+      "summary": "Links the two handles of a key again so they move as one.",
+      "summary_es": "Vuelve a unir los dos tiradores de una clave para que se muevan como uno solo.",
+      "where": "Animation Editor ▶ Graph tab ▶ right-click a handle ▶ Unify Tangent",
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-view",
+      "area": "animation",
+      "name": "Animation graph view",
+      "name_es": "Vista de gráfica de animación",
+      "ref": "Animation Graph (Graph tab)",
+      "kind": "panel",
+      "summary": "Shows the keyframe values of the animation editor as curves over time, so keys can be selected, moved and shaped instead of being read from a key list.",
+      "summary_es": "Muestra los valores de los fotogramas clave del editor de animación como curvas a lo largo del tiempo, de modo que las claves se pueden seleccionar, mover y modelar en lugar de leerlas en una lista de claves.",
+      "where": "Animation Editor ▶ Graph tab",
+      "behaviour": [
+        "Opened with the Graph tab at the top of the Animation Editor; the Dope Sheet tab returns to the key list.",
+        "The curve of the selected channel is emphasised and every other curve is dimmed.",
+        "X, Y and Z channels are drawn in red, green and blue.",
+        "The playhead and the annotation lines are kept in both the Graph and the Dope Sheet views.",
+        "The view fits itself to the key range when the channel changes and when the first key is created on an empty channel.",
+        "A channel type the graph does not draw (the manual names Color and Vec3) shows no curve.",
+        "Keys that sit on the same frame are drawn as separate keys."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.graph-zoom",
+      "area": "animation",
+      "name": "Zoom the animation graph",
+      "name_es": "Ampliar la gráfica de animación",
+      "ref": "Mouse wheel (Graph)",
+      "kind": "action",
+      "summary": "Zooms the graph in or out with the mouse wheel.",
+      "summary_es": "Acerca o aleja el gráfico con la rueda del ratón.",
+      "where": "Animation Editor ▶ Graph tab",
+      "behaviour": [
+        "The zoom is centred on the visible range."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63997552201625
+      ]
+    },
+    {
+      "key": "animation.key.add-all-layers",
+      "area": "animation",
+      "name": "Key all layers",
+      "name_es": "Añadir clave a todas las capas",
+      "ref": "Add Keyframe for All Layers",
+      "kind": "action",
+      "summary": "Creates a key at the current frame on every layer of the editor.",
+      "summary_es": "Crea una clave en el fotograma actual en todas las capas del editor.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Animation Toolbar",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.add-selected-layers",
+      "area": "animation",
+      "name": "Key all selected layers",
+      "name_es": "Añadir clave a las capas seleccionadas",
+      "ref": "Add Keyframe for Selected Layers",
+      "kind": "action",
+      "summary": "Creates a key at the current frame on every layer that is currently selected.",
+      "summary_es": "Crea una clave en el fotograma actual en todas las capas seleccionadas.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Animation Toolbar",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.auto-keying",
+      "area": "animation",
+      "name": "Automatic keying",
+      "name_es": "Claves automáticas",
+      "ref": "Auto Keying",
+      "kind": "mode",
+      "summary": "When on, changing a property that already has a key writes a new key at the current frame without pressing Insert Key.",
+      "summary_es": "Cuando está activado, al cambiar una propiedad que ya tiene una clave se escribe una clave nueva en el fotograma actual sin pulsar Insert Key.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ toolbar",
+      "behaviour": [
+        "The first key of each property must still be inserted by hand; only properties that already have a key are auto-keyed."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.bake",
+      "area": "animation",
+      "name": "Bake keys to whole frames",
+      "name_es": "Hornear claves en fotogramas enteros",
+      "ref": "Bake Keyframes",
+      "kind": "action",
+      "summary": "Writes a key on every whole frame between the first and last key of each selected layer, sampled from the existing curve, and removes the keys that sat between frames.",
+      "summary_es": "Escribe una clave en cada fotograma entero entre la primera y la última clave de cada capa seleccionada, muestreando la curva existente, y elimina las claves que quedaban entre fotogramas.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ left channel layer ▶ right-click ▶ Bake Keyframes",
+      "behaviour": [
+        "The item sits under the divider at the bottom of the layer menu.",
+        "Enabled only when a selected layer has at least two keys.",
+        "Each layer is filled between its own first and last key; the ranges of several selected layers are not merged into one.",
+        "New key values are computed from the original curve before anything is inserted, so adding keys does not alter the interpolation of later spans.",
+        "A key that is already on a whole frame keeps its value and its interpolation type.",
+        "An Information confirmation appears only when sub-frame keys are about to be deleted; Cancel leaves the scene untouched.",
+        "Acts on all selected layers; right-clicking an unselected layer selects just that one first.",
+        "On an object layer, such as the Joints of an avatar, it runs on every channel underneath; channels without keys are skipped.",
+        "Selecting a parent together with its children is equivalent to selecting the parent alone.",
+        "A single Undo reverts the whole operation even when many layers were processed."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.key.clean-up-subframe",
+      "area": "animation",
+      "name": "Snap sub-frame keys to frames",
+      "name_es": "Ajustar claves de subfotograma a fotogramas",
+      "ref": "Clean Up Sub-frame Keys",
+      "kind": "action",
+      "summary": "Moves every key that sits between frames to the closest whole frame, keeping its value. No keys are added.",
+      "summary_es": "Mueve cada clave que está entre fotogramas al fotograma entero más cercano, conservando su valor. No se añade ninguna clave.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ left channel layer ▶ right-click ▶ Clean Up Sub-frame Keys",
+      "behaviour": [
+        "The item sits under the divider at the bottom of the layer menu.",
+        "Enabled only when a selected layer contains a sub-frame key.",
+        "Keys are relocated, not resampled: the value travels with the key, so extreme values are preserved.",
+        "If the destination frame already holds a key, that key stays and the sub-frame key is deleted.",
+        "If two sub-frame keys round to the same frame, the nearer one is moved and the other deleted; on a tie the earlier key is the one moved.",
+        "Targeting rules are the same as Bake Keyframes: all selected layers, object layers recurse into their keyed channels.",
+        "One Undo reverts the whole operation."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.key.copy-paste",
+      "area": "animation",
+      "name": "Copy and paste keys",
+      "name_es": "Copiar y pegar claves",
+      "ref": "Copy / Paste (keyframes)",
+      "kind": "action",
+      "summary": "Copies one or more selected keys and pastes them at the current frame.",
+      "summary_es": "Copia una o varias claves seleccionadas y las pega en el fotograma actual.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ key right-click menu",
+      "behaviour": [
+        "Pasting is relative to the current frame; several keys keep the spacing they had.",
+        "The result only makes sense when the destination layer holds the same data type as the source.",
+        "Keys pasted while a clip is being edited join that clip."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.insert",
+      "area": "animation",
+      "name": "Insert key",
+      "name_es": "Insertar clave",
+      "ref": "Insert Key",
+      "kind": "action",
+      "summary": "Stores the current value of a property as a key at the current frame.",
+      "summary_es": "Guarda el valor actual de una propiedad como clave en el fotograma actual.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer row ▶ Insert Key; Property Editor ▶ Insert Key",
+      "behaviour": [
+        "The button in the animation layer and the one in the Property Editor do the same thing.",
+        "Typical loop: set a value, insert a key, move the current frame, change the value, insert again.",
+        "For colorways the button sits at the top right of the Colorway Editor.",
+        "While a clip is being edited, an inserted key becomes part of that clip and the clip grows."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.interpolation",
+      "area": "animation",
+      "name": "Key interpolation type",
+      "name_es": "Tipo de interpolación de la clave",
+      "ref": "Keyframe Interpolation Types",
+      "kind": "property",
+      "summary": "How the value travels from a key to the next one. Chosen per key from the right-click menu of the selected keys.",
+      "summary_es": "Cómo pasa el valor de una clave a la siguiente. Se elige por clave en el menú contextual de las claves seleccionadas.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ key right-click menu",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Linear | Cubic | Constant"
+        }
+      ],
+      "behaviour": [
+        "Changing the type on a parent key applies it to all child keys of that property.",
+        "Bake Keyframes keeps the interpolation type of keys that already sit on whole frames.",
+        "On glTF camera import, STEP interpolation arrives as linear."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.interpolation.constant",
+      "area": "animation",
+      "name": "Constant (stepped) interpolation",
+      "name_es": "Interpolación constante (escalonada)",
+      "ref": "Constant",
+      "kind": "property",
+      "summary": "Holds the value of a key unchanged until the frame just before the next key, then jumps.",
+      "summary_es": "Mantiene el valor de una clave sin cambios hasta el fotograma justo anterior a la siguiente clave y después salta.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ key right-click menu ▶ Constant",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.interpolation.cubic",
+      "area": "animation",
+      "name": "Cubic interpolation",
+      "name_es": "Interpolación cúbica",
+      "ref": "Cubic",
+      "kind": "property",
+      "summary": "Joins keys with a smooth curve, giving a rate of change that varies along the segment.",
+      "summary_es": "Une las claves con una curva suave, lo que da una velocidad de cambio que varía a lo largo del tramo.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ key right-click menu ▶ Cubic",
+      "behaviour": [
+        "The curvature only becomes visible once the channel has three or more keys."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.interpolation.linear",
+      "area": "animation",
+      "name": "Linear interpolation",
+      "name_es": "Interpolación lineal",
+      "ref": "Linear",
+      "kind": "property",
+      "summary": "Joins a key to the next with a straight segment, so the value changes at a constant rate.",
+      "summary_es": "Une una clave con la siguiente mediante un tramo recto, de modo que el valor cambia a velocidad constante.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ key right-click menu ▶ Linear",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.move",
+      "area": "animation",
+      "name": "Move keys by dragging",
+      "name_es": "Mover claves arrastrando",
+      "ref": "Keyframe Movement Offset",
+      "kind": "tool",
+      "summary": "Selected keys are dragged along the frame axis in the Dope Sheet or the Graph. During the drag the toolbar reports how far they have moved.",
+      "summary_es": "Las claves seleccionadas se arrastran a lo largo del eje de fotogramas en el Dope Sheet o en el Graph. Mientras se arrastran, la barra de herramientas indica cuánto se han movido.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet / Graph; readout in the last tool group of the toolbar",
+      "params": [
+        {
+          "name": "Offset",
+          "type": "int",
+          "note": "Frames moved since the drag began, signed: + to the right, - to the left. Shown like 'Offset: +12f'."
+        },
+        {
+          "name": "Seconds",
+          "type": "number",
+          "note": "The same distance in seconds with two decimals, derived from the project FPS. Shown like '(0.40s)'."
+        },
+        {
+          "name": "Frame",
+          "type": "int",
+          "note": "Present frame of the first of the dragged keys. Shown like '42f'."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels the drag; a right click does the same."
+        }
+      ],
+      "behaviour": [
+        "The readout appears for key drags in the Dope Sheet, for drags of a layer block body, and for key drags in the Graph.",
+        "It disappears when the mouse button is released.",
+        "Cancelling puts the keys back where they were and hides the readout.",
+        "While a Scale Grip is dragged the readout shows a ratio instead of an offset.",
+        "The article refers to a menu location for opening the editor but does not print it in this section."
+      ],
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.key.scale",
+      "area": "animation",
+      "name": "Scale key spacing",
+      "name_es": "Escalar la separación de las claves",
+      "ref": "Scale Keys / Scale Grip",
+      "kind": "tool",
+      "summary": "Stretches or compresses the time between the selected keys by one common ratio, changing the length of a motion without changing its rhythm. Done by dragging one of the two grips that bracket the selection.",
+      "summary_es": "Estira o comprime el tiempo entre las claves seleccionadas con un mismo factor, cambiando la duración de un movimiento sin cambiar su ritmo. Se hace arrastrando uno de los dos tiradores que rodean la selección.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Dope Sheet / Graph",
+      "params": [
+        {
+          "name": "Alt",
+          "type": "modifier",
+          "note": "Scale both ends at once about the middle of the selection instead of about the opposite end."
+        }
+      ],
+      "behaviour": [
+        "Grips appear as vertical lines on the first and the last frame of the selection once two or more keys on different frames are selected.",
+        "No grips are shown when all selected keys share one frame.",
+        "The grips look and behave the same in the Dope Sheet and in the Graph.",
+        "Dragging a grip scales about the opposite end of the selection.",
+        "The ratio is applied when the mouse button is released.",
+        "During the drag a label next to the pointer shows the ratio and the span before and after, for example ×1.50 (10f → 15f).",
+        "In the Graph the pre-drag curve stays visible as a faint shadow.",
+        "Manual example: stretching a walk cycle from 24 to 36 frames."
+      ],
+      "since": "2026.2",
+      "sources": [
+        44802289682073,
+        64030285469337
+      ]
+    },
+    {
+      "key": "animation.keyable.avatar",
+      "area": "animation",
+      "name": "Keyable: avatar",
+      "name_es": "Animable: avatar",
+      "ref": "Avatar",
+      "kind": "concept",
+      "summary": "An avatar layer exposes its joints for keying, which is how poses are animated by hand.",
+      "summary_es": "Una capa de avatar expone sus articulaciones para asignarles claves, que es como se animan las poses a mano.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Joint",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "The Joints object layer has one channel set per joint; layer-wide commands recurse into them."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073,
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.keyable.cache",
+      "area": "animation",
+      "name": "Recorded cache layers",
+      "name_es": "Capas de caché grabada",
+      "ref": "Cache (Recorded Cache)",
+      "kind": "concept",
+      "summary": "Recordings appear in the editor as cache layers of two kinds: the garment cache written while simulating, and the softbody cache of avatar motion recorded with Softbody on.",
+      "summary_es": "Las grabaciones aparecen en el editor como capas de caché de dos tipos: la caché de la prenda que se escribe al simular y la caché de softbody del movimiento del avatar grabado con Softbody activado.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Garment Cache | Softbody Cache"
+        }
+      ],
+      "behaviour": [
+        "Garment cache is keyed per frame and split into Pattern and Trim layers.",
+        "Cache layers can only be cut and merged, each within its own type."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.camera",
+      "area": "animation",
+      "name": "Keyable: camera",
+      "name_es": "Animable: cámara",
+      "ref": "Camera",
+      "kind": "concept",
+      "summary": "The camera layer exposes position, aim and lens angle for keying.",
+      "summary_es": "La capa de cámara expone la posición, el punto de mira y el ángulo de objetivo para asignarles claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Transform",
+          "type": "number"
+        },
+        {
+          "name": "Local Camera Position",
+          "type": "number"
+        },
+        {
+          "name": "Aim Position",
+          "type": "number"
+        },
+        {
+          "name": "Field of View",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Camera keys imported from FBX or glTF are written to this layer."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073,
+        64028515640729
+      ]
+    },
+    {
+      "key": "animation.keyable.colorway",
+      "area": "animation",
+      "name": "Keyable: colorway",
+      "name_es": "Animable: variante de color",
+      "ref": "Colorway",
+      "kind": "concept",
+      "summary": "The active colorway can be keyed, so the garment switches colorway over time.",
+      "summary_es": "Se puede asignar clave a la combinación de colores activa, de modo que la prenda va cambiando de combinación de colores con el tiempo.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Colorways",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "A key is inserted with the Insert Key button at the top right of the Colorway Editor."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.fabric",
+      "area": "animation",
+      "name": "Keyable: fabric",
+      "name_es": "Animable: tejido",
+      "ref": "Fabric",
+      "kind": "concept",
+      "summary": "A fabric layer exposes its materials and its physical property for keying.",
+      "summary_es": "Una capa de tejido expone sus materiales y sus propiedades físicas para asignarles claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Front Material",
+          "type": "choice-list"
+        },
+        {
+          "name": "Back Material",
+          "type": "choice-list"
+        },
+        {
+          "name": "Side Material",
+          "type": "choice-list"
+        },
+        {
+          "name": "Physical Property",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "Back or side material is not listed as a layer while Use Same Material as Front is on for it."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.light-directional",
+      "area": "animation",
+      "name": "Keyable: directional light",
+      "name_es": "Animable: luz direccional",
+      "ref": "Render Light ▶ Directional Light",
+      "kind": "concept",
+      "summary": "Keyable properties of a directional render light.",
+      "summary_es": "Propiedades animables con claves de una luz direccional de render.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation ▶ Render Light",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.light-dome",
+      "area": "animation",
+      "name": "Keyable: dome light",
+      "name_es": "Animable: luz de cúpula",
+      "ref": "Render Light ▶ Dome Light",
+      "kind": "concept",
+      "summary": "Keyable properties of the dome (environment) render light.",
+      "summary_es": "Propiedades animables con claves de la luz de cúpula (entorno) de render.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation ▶ Render Light",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Light Intensity",
+          "type": "number"
+        },
+        {
+          "name": "Light Angle",
+          "type": "angle"
+        },
+        {
+          "name": "Radius",
+          "type": "length",
+          "note": "Only with Finite Dome on."
+        },
+        {
+          "name": "Projection Height",
+          "type": "length",
+          "note": "Only with Finite Dome on."
+        },
+        {
+          "name": "Ground Blend",
+          "type": "number",
+          "note": "Only with Finite Dome on."
+        }
+      ],
+      "behaviour": [
+        "If Finite Dome is keyed on and later switched off, its dependent layers are hidden but their key values are kept."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.light-ies",
+      "area": "animation",
+      "name": "Keyable: IES light",
+      "name_es": "Animable: luz IES",
+      "ref": "Render Light ▶ IES Light",
+      "kind": "concept",
+      "summary": "Keyable properties of an IES render light.",
+      "summary_es": "Propiedades animables con claves de una luz de render IES.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation ▶ Render Light",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Intensity Value",
+          "type": "number",
+          "note": "Keyable only while Intensity is set to Custom."
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.light-rectangle",
+      "area": "animation",
+      "name": "Keyable: rectangle light",
+      "name_es": "Animable: luz rectangular",
+      "ref": "Render Light ▶ Rectangle Light",
+      "kind": "concept",
+      "summary": "Keyable properties of a rectangle render light.",
+      "summary_es": "Propiedades animables de una luz rectangular.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation ▶ Render Light",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.light-sphere",
+      "area": "animation",
+      "name": "Keyable: sphere light",
+      "name_es": "Animable: luz esférica",
+      "ref": "Render Light ▶ Sphere Light",
+      "kind": "concept",
+      "summary": "Keyable properties of a sphere render light.",
+      "summary_es": "Propiedades animables de una luz esférica.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation ▶ Render Light",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Radius",
+          "type": "length"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.light-spot",
+      "area": "animation",
+      "name": "Keyable: spot light",
+      "name_es": "Animable: foco",
+      "ref": "Render Light ▶ Spot Light",
+      "kind": "concept",
+      "summary": "Keyable properties of a spot render light.",
+      "summary_es": "Propiedades animables de una luz focal.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation ▶ Render Light",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Intensity",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Cone Angle",
+          "type": "angle"
+        },
+        {
+          "name": "Penumbra Angle",
+          "type": "angle"
+        },
+        {
+          "name": "Shadow Radius",
+          "type": "number"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.pattern",
+      "area": "animation",
+      "name": "Keyable: pattern",
+      "name_es": "Animable: patrón",
+      "ref": "Pattern",
+      "kind": "concept",
+      "summary": "A pattern layer exposes the assigned fabric and a few simulation properties for keying.",
+      "summary_es": "Una capa de patrón expone el tejido asignado y algunas propiedades de simulación para poder asignarles claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Fabric Index",
+          "type": "int"
+        },
+        {
+          "name": "Solidify",
+          "type": "bool"
+        },
+        {
+          "name": "Shrinkage Weft (%)",
+          "type": "percent"
+        },
+        {
+          "name": "Shrinkage Warp (%)",
+          "type": "percent"
+        },
+        {
+          "name": "Pressure",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Keying Fabric Index makes a pattern pass from one fabric to another; the property values of the two fabrics are interpolated during the switch."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.pin",
+      "area": "animation",
+      "name": "Keyable: pin",
+      "name_es": "Animable: alfiler",
+      "ref": "Pin",
+      "kind": "concept",
+      "summary": "A pin layer lets the pin be switched on and off over time.",
+      "summary_es": "Una capa de alfiler permite activar y desactivar el alfiler a lo largo del tiempo.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.simulation",
+      "area": "animation",
+      "name": "Keyable: simulation property",
+      "name_es": "Animable: propiedad de simulación",
+      "ref": "Simulation Property",
+      "kind": "concept",
+      "summary": "The global simulation layer exposes gravity and air damping for keying.",
+      "summary_es": "La capa de simulación global expone la gravedad y la amortiguación del aire para asignarles claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Gravity",
+          "type": "number"
+        },
+        {
+          "name": "Air Damping",
+          "type": "number"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.tack",
+      "area": "animation",
+      "name": "Keyable: tack",
+      "name_es": "Animable: hilván",
+      "ref": "Tack",
+      "kind": "concept",
+      "summary": "A tack layer lets the tack be switched on and off and its thread length be changed over time.",
+      "summary_es": "Una capa de hilván permite activar y desactivar el hilván y cambiar la longitud de su hilo a lo largo del tiempo.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        },
+        {
+          "name": "Thread Length (mm)",
+          "type": "length"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.trim",
+      "area": "animation",
+      "name": "Keyable: trim",
+      "name_es": "Animable: fornitura",
+      "ref": "Trim",
+      "kind": "concept",
+      "summary": "A trim layer exposes the weight of the trim for keying.",
+      "summary_es": "Una capa de ribete expone el peso del ribete para asignarle claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Weight (g)",
+          "type": "number"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyable.wind",
+      "area": "animation",
+      "name": "Keyable: wind controller",
+      "name_es": "Animable: controlador de viento",
+      "ref": "Wind Controller",
+      "kind": "concept",
+      "summary": "A wind controller layer exposes the wind parameters, so wind can build up, die down or move during the animation.",
+      "summary_es": "Una capa de control de viento expone los parámetros del viento, de modo que este puede arreciar, amainar o desplazarse durante la animación.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation",
+      "params": [
+        {
+          "name": "Active",
+          "type": "bool"
+        },
+        {
+          "name": "Unlimited Bound",
+          "type": "bool"
+        },
+        {
+          "name": "Transform",
+          "type": "number"
+        },
+        {
+          "name": "Strength",
+          "type": "number"
+        },
+        {
+          "name": "Decay",
+          "type": "number"
+        },
+        {
+          "name": "Frequency",
+          "type": "number"
+        },
+        {
+          "name": "Turbulence",
+          "type": "number"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.keyframe",
+      "area": "animation",
+      "name": "Keyframe animation",
+      "name_es": "Animación por fotogramas clave",
+      "ref": "Keyframe Animation",
+      "kind": "concept",
+      "summary": "Values of object properties are stored as keys on frames and the application interpolates between them over time, for example to move avatar joints or to vary wind strength during a simulation.",
+      "summary_es": "Los valores de las propiedades de los objetos se guardan como claves en fotogramas y la aplicación interpola entre ellos a lo largo del tiempo, por ejemplo para mover las articulaciones del avatar o para variar la fuerza del viento durante una simulación.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor",
+      "behaviour": [
+        "Only properties flagged as keyable can receive keys.",
+        "Playing between two or more keys shows the property changing over time.",
+        "Keyable object types: Colorway, Fabric, Pattern, Avatar, Trim, Camera, Pin, Tack, Wind Controller, Simulation Property, Cache and Render Light."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer",
+      "area": "animation",
+      "name": "Animation layer",
+      "name_es": "Capa de animación",
+      "ref": "Animation Layer",
+      "kind": "concept",
+      "summary": "A row of the animation editor bound to one scene object or to one keyable property of it. Layers are nested: an object layer at the top and, beneath it, only those properties of the object that can take keys.",
+      "summary_es": "Una fila del editor de animación vinculada a un objeto de la escena o a una de sus propiedades animables. Las capas están anidadas: una capa de objeto arriba y, debajo, solo aquellas propiedades del objeto que admiten claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer list (left)",
+      "params": [
+        {
+          "name": "Active Button",
+          "type": "bool",
+          "note": "Turns the keys of the layer on or off; children follow the state of their parent."
+        },
+        {
+          "name": "Layer Name",
+          "type": "text",
+          "note": "Top-level layers show an icon plus name, property layers the name only; the name mirrors the name of the real target."
+        },
+        {
+          "name": "Parameter Value",
+          "type": "number",
+          "note": "Current value of the property, editable in place and kept in sync with the Property Editor."
+        },
+        {
+          "name": "Key Controller",
+          "type": "choice-list",
+          "note": "Insert a key, or jump to the previous or next key of the layer."
+        }
+      ],
+      "behaviour": [
+        "Right-clicking a layer opens its context menu.",
+        "A layer created from the Add Animation list starts empty, with no keys.",
+        "Layers can be deleted; a deleted property layer can be created again from the Add Layer menu of its parent.",
+        "A Recorded Cache layer supports only cut and merge.",
+        "Several layers can be selected; Cut, Merge, Delete Layer and the sub-frame clean-up items act on the whole selection.",
+        "Right-clicking a layer that is not part of the selection makes it the only selected layer."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer.active",
+      "area": "animation",
+      "name": "Layer active switch",
+      "name_es": "Interruptor de capa activa",
+      "ref": "Active Button",
+      "kind": "property",
+      "summary": "Per-layer switch that decides whether the keys of the layer drive the scene.",
+      "summary_es": "Interruptor por capa que decide si las claves de la capa controlan la escena.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer list",
+      "params": [
+        {
+          "name": "Active",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "A child layer only takes effect while its parent layer is active."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer.add",
+      "area": "animation",
+      "name": "Add an animation layer",
+      "name_es": "Añadir capa de animación",
+      "ref": "Add Animation",
+      "kind": "action",
+      "summary": "Opens the list of scene objects that can be animated and creates an empty layer for the one chosen.",
+      "summary_es": "Abre la lista de objetos de la escena que se pueden animar y crea una capa vacía para el que se elija.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Add Animation button (top left)",
+      "behaviour": [
+        "The new layer has no keys until one is inserted.",
+        "After expanding the layer, the user sets a keyable property and presses Insert Key to create the first key."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer.add-sub-layer",
+      "area": "animation",
+      "name": "Re-create a property layer",
+      "name_es": "Volver a crear una capa de propiedad",
+      "ref": "Add Layer",
+      "kind": "action",
+      "summary": "Adds back a property layer under an object layer after it has been deleted.",
+      "summary_es": "Vuelve a añadir una capa de propiedad bajo una capa de objeto después de haberla eliminado.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ parent layer right-click menu ▶ Add Layer",
+      "behaviour": [
+        "Only properties of the object that can be keyed are offered."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer.create-all",
+      "area": "animation",
+      "name": "Create layers for all objects",
+      "name_es": "Crear capas para todos los objetos",
+      "ref": "Create All Object Layers",
+      "kind": "action",
+      "summary": "Adds an animation layer for every scene object that exists in the current world.",
+      "summary_es": "Añade una capa de animación para cada objeto de la escena que existe en el mundo actual.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Animation Toolbar",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer.cut",
+      "area": "animation",
+      "name": "Cut an animation layer",
+      "name_es": "Cortar capa de animación",
+      "ref": "Cut",
+      "kind": "action",
+      "summary": "Cuts the selected layer; for recorded cache layers this is one of the only two edits allowed.",
+      "summary_es": "Corta la capa seleccionada; en las capas de caché grabadas es una de las dos únicas ediciones permitidas.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer right-click menu",
+      "behaviour": [
+        "Applies to every selected layer.",
+        "Garment cache and softbody cache layers are cut separately, each by its own type.",
+        "The manual names the item without describing where the cut falls."
+      ],
+      "sources": [
+        44802289682073,
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.layer.delete",
+      "area": "animation",
+      "name": "Delete an animation layer",
+      "name_es": "Eliminar capa de animación",
+      "ref": "Delete Layer",
+      "kind": "action",
+      "summary": "Removes the selected layers and their keys from the editor.",
+      "summary_es": "Elimina del editor las capas seleccionadas y sus claves.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer right-click menu",
+      "behaviour": [
+        "Applies to every selected layer.",
+        "Not available for Recorded Cache layers, which can only be cut or merged."
+      ],
+      "sources": [
+        44802289682073,
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.layer.key-controller",
+      "area": "animation",
+      "name": "Layer key controller",
+      "name_es": "Controlador de claves de la capa",
+      "ref": "Key Controller",
+      "kind": "action",
+      "summary": "Small control on each layer row for inserting a key and for stepping the playhead to the previous or next key of that layer.",
+      "summary_es": "Pequeño control en cada fila de capa para insertar una clave y para llevar el cursor de reproducción a la clave anterior o siguiente de esa capa.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer list",
+      "params": [
+        {
+          "name": "Action",
+          "type": "enum",
+          "range": "Insert key | Previous keyframe | Next keyframe"
+        }
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.layer.merge",
+      "area": "animation",
+      "name": "Merge animation layers",
+      "name_es": "Combinar capas de animación",
+      "ref": "Merge",
+      "kind": "action",
+      "summary": "Merges the selected layers; together with Cut it is the only edit a recorded cache layer accepts.",
+      "summary_es": "Fusiona las capas seleccionadas; junto con Cortar es la única edición que acepta una capa de caché grabada.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer right-click menu",
+      "behaviour": [
+        "Applies to every selected layer.",
+        "Cache layers merge only with layers of their own type."
+      ],
+      "sources": [
+        44802289682073,
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.layer.parameter-value",
+      "area": "animation",
+      "name": "Layer value field",
+      "name_es": "Campo de valor de la capa",
+      "ref": "Parameter Value",
+      "kind": "property",
+      "summary": "Shows the present value of the property a layer controls and lets the user type a new one directly in the layer list.",
+      "summary_es": "Muestra el valor actual de la propiedad que controla una capa y permite escribir uno nuevo directamente en la lista de capas.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ layer list",
+      "behaviour": [
+        "Two-way synchronised with the same field in the Property Editor.",
+        "Changing it and pressing Insert Key stores the value at the current frame."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.marker",
+      "area": "animation",
+      "name": "Timeline marker",
+      "name_es": "Marcador de la línea de tiempo",
+      "ref": "Animation Marker",
+      "kind": "concept",
+      "summary": "A named flag placed on a frame of the timeline to point out scene changes, events or important keys. Its name can also serve as an event trigger for the API.",
+      "summary_es": "Una marca con nombre colocada en un fotograma de la línea de tiempo para señalar cambios de escena, eventos o claves importantes. Su nombre también puede servir como desencadenante de eventos para la API.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline Ruler",
+      "behaviour": [
+        "Hovering a marker shows a tooltip with its name and frame.",
+        "The manual says notes can be attached to markers but the dialog it describes only has a name and a frame.",
+        "Several markers can be selected at once for copy and delete."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55472412299417
+      ]
+    },
+    {
+      "key": "animation.marker.add",
+      "area": "animation",
+      "name": "Add a marker",
+      "name_es": "Añadir marcador",
+      "ref": "Marker ▶ Add",
+      "kind": "action",
+      "summary": "Opens the Marker dialog and creates a marker with the given name on the given frame.",
+      "summary_es": "Abre el diálogo Marker y crea un marcador con el nombre y el fotograma indicados.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline Ruler right-click ▶ Marker ▶ Add",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Frame",
+          "type": "int"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55472412299417
+      ]
+    },
+    {
+      "key": "animation.marker.copy-paste",
+      "area": "animation",
+      "name": "Copy and paste markers",
+      "name_es": "Copiar y pegar marcadores",
+      "ref": "Marker ▶ Copy / Paste",
+      "kind": "action",
+      "summary": "Copies the selected markers and pastes them at the frame under the playhead.",
+      "summary_es": "Copia los marcadores seleccionados y los pega en el fotograma que hay bajo el cursor de reproducción.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ marker right-click ▶ Copy / Paste",
+      "shortcut": "Ctrl+C / Ctrl+V",
+      "behaviour": [
+        "The paste position is the current frame."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55472412299417
+      ]
+    },
+    {
+      "key": "animation.marker.delete",
+      "area": "animation",
+      "name": "Delete markers",
+      "name_es": "Eliminar marcadores",
+      "ref": "Marker ▶ Delete",
+      "kind": "action",
+      "summary": "Removes the selected markers.",
+      "summary_es": "Elimina los marcadores seleccionados.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ marker right-click ▶ Delete",
+      "shortcut": "Delete",
+      "since": "2026.0",
+      "sources": [
+        55472412299417
+      ]
+    },
+    {
+      "key": "animation.marker.edit",
+      "area": "animation",
+      "name": "Edit a marker",
+      "name_es": "Editar marcador",
+      "ref": "Marker ▶ Edit",
+      "kind": "action",
+      "summary": "Reopens the Marker dialog to change the name or frame of an existing marker.",
+      "summary_es": "Vuelve a abrir el diálogo Marker para cambiar el nombre o el fotograma de un marcador existente.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ double-click the marker, or marker right-click ▶ Edit",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Frame",
+          "type": "int"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55472412299417
+      ]
+    },
+    {
+      "key": "animation.marker.move",
+      "area": "animation",
+      "name": "Move a marker",
+      "name_es": "Mover marcador",
+      "ref": "Marker drag",
+      "kind": "tool",
+      "summary": "A selected marker is dragged left or right along the ruler to another frame.",
+      "summary_es": "Un marcador seleccionado se arrastra a izquierda o derecha a lo largo de la regla hasta otro fotograma.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline Ruler",
+      "since": "2026.0",
+      "sources": [
+        55472412299417
+      ]
+    },
+    {
+      "key": "animation.mode",
+      "area": "animation",
+      "name": "Animation workspace",
+      "name_es": "Modo de animación",
+      "ref": "Animation Mode",
+      "kind": "mode",
+      "summary": "The workspace used to record, play back, edit and capture garment and avatar animation. Recording, the playback toolbar, camera keyframes and animation video capture are all documented as living in this mode.",
+      "summary_es": "El espacio de trabajo que se usa para grabar, reproducir, editar y capturar la animación de la prenda y del avatar. La grabación, la barra de herramientas de reproducción, los fotogramas clave de cámara y la captura de vídeo de la animación se documentan como parte de este modo.",
+      "where": "Animation Mode",
+      "behaviour": [
+        "Switching to it changes the screen layout to the animation environment.",
+        "While an animation video capture is running the mode cannot be changed.",
+        "To check the drape between recordings the user returns to Simulation Mode, stabilises the garment and comes back."
+      ],
+      "sources": [
+        115000559488,
+        115000560428,
+        115002801968,
+        115004522187,
+        19539245207193
+      ]
+    },
+    {
+      "key": "animation.play.end",
+      "area": "animation",
+      "name": "Go to end of range",
+      "name_es": "Ir al final del rango",
+      "ref": "End",
+      "kind": "action",
+      "summary": "Moves the playhead to the last frame of the play range.",
+      "summary_es": "Lleva el cursor de reproducción al último fotograma del rango de reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "sources": [
+        115002801968
+      ]
+    },
+    {
+      "key": "animation.play.pause",
+      "area": "animation",
+      "name": "Pause",
+      "name_es": "Pausa",
+      "ref": "Pause",
+      "kind": "action",
+      "summary": "Halts playback at the current frame; also the button that stops a recording in progress.",
+      "summary_es": "Detiene la reproducción en el fotograma actual; también es el botón que detiene una grabación en curso.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "sources": [
+        115000559488,
+        115002801968
+      ]
+    },
+    {
+      "key": "animation.play.play",
+      "area": "animation",
+      "name": "Play",
+      "name_es": "Reproducir",
+      "ref": "Play",
+      "kind": "action",
+      "summary": "Plays the frames of the play range.",
+      "summary_es": "Reproduce los fotogramas del rango de reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "behaviour": [
+        "During playback keyed properties and imported camera moves are shown changing over time.",
+        "Playback stops when the last frame is reached."
+      ],
+      "sources": [
+        115002801968,
+        360000718307,
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.play.range-end",
+      "area": "animation",
+      "name": "Play range end frame",
+      "name_es": "Fotograma final del rango",
+      "ref": "End frame field",
+      "kind": "property",
+      "summary": "Last frame that playback uses.",
+      "summary_es": "Último fotograma que usa la reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "params": [
+        {
+          "name": "End frame",
+          "type": "int"
+        }
+      ],
+      "behaviour": [
+        "Can also be set by click-dragging on the timeline, or from the range context menu with Set End Frame."
+      ],
+      "sources": [
+        115002801968,
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.play.range-start",
+      "area": "animation",
+      "name": "Play range start frame",
+      "name_es": "Fotograma inicial del rango",
+      "ref": "Start frame field",
+      "kind": "property",
+      "summary": "First frame that playback uses.",
+      "summary_es": "Primer fotograma que usa la reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "params": [
+        {
+          "name": "Start frame",
+          "type": "int"
+        }
+      ],
+      "behaviour": [
+        "Can also be set by click-dragging on the timeline, or from the range context menu with Set Start Frame."
+      ],
+      "sources": [
+        115002801968,
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.play.repeat",
+      "area": "animation",
+      "name": "Loop playback",
+      "name_es": "Reproducción en bucle",
+      "ref": "Repeat",
+      "kind": "mode",
+      "summary": "Makes playback start over when it reaches the end of the play range.",
+      "summary_es": "Hace que la reproducción empiece de nuevo al llegar al final del rango de reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "behaviour": [
+        "The manual page for this control is titled Tile, but its text describes the Repeat button."
+      ],
+      "sources": [
+        115002801968,
+        360000718427
+      ]
+    },
+    {
+      "key": "animation.play.speed",
+      "area": "animation",
+      "name": "Playback speed",
+      "name_es": "Velocidad de reproducción",
+      "ref": "1x (play speed)",
+      "kind": "property",
+      "summary": "Multiplier applied to playback speed.",
+      "summary_es": "Multiplicador aplicado a la velocidad de reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "params": [
+        {
+          "name": "Speed",
+          "type": "enum",
+          "range": "1/4x | 1/2x | 1x | 2x | 4x | 8x"
+        }
+      ],
+      "sources": [
+        115002801968
+      ]
+    },
+    {
+      "key": "animation.play.start",
+      "area": "animation",
+      "name": "Go to start of range",
+      "name_es": "Ir al inicio del rango",
+      "ref": "Start",
+      "kind": "action",
+      "summary": "Moves the playhead to the first frame of the play range.",
+      "summary_es": "Lleva el cursor de reproducción al primer fotograma del rango de reproducción.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "sources": [
+        115002801968
+      ]
+    },
+    {
+      "key": "animation.play.time-unit",
+      "area": "animation",
+      "name": "Frame stepping or real time",
+      "name_es": "Paso por fotograma o tiempo real",
+      "ref": "Frame Stepping / Real Time",
+      "kind": "mode",
+      "summary": "Chooses whether playback advances frame by frame or follows clock time in seconds.",
+      "summary_es": "Elige si la reproducción avanza fotograma a fotograma o sigue el tiempo del reloj en segundos.",
+      "where": "Animation Mode ▶ Animation Editor upper toolbar",
+      "params": [
+        {
+          "name": "Play unit",
+          "type": "enum",
+          "range": "Frame Stepping | Real Time"
+        }
+      ],
+      "sources": [
+        115002801968
+      ]
+    },
+    {
+      "key": "animation.playback-range.clamp-active",
+      "area": "animation",
+      "name": "Fit range to all keys",
+      "name_es": "Ajustar rango a todas las claves",
+      "ref": "Clamp Range to Active Frames",
+      "kind": "action",
+      "summary": "Sets the playback range to run from the earliest to the latest key found on any layer.",
+      "summary_es": "Ajusta el rango de reproducción desde la primera hasta la última clave encontrada en cualquier capa.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline ▶ Playback Range right-click menu",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.playback-range.clamp-selected",
+      "area": "animation",
+      "name": "Fit range to selected layers",
+      "name_es": "Ajustar rango a las capas seleccionadas",
+      "ref": "Clamp Range to Selected Layers",
+      "kind": "action",
+      "summary": "Sets the playback range to the first and last key of the layers that are selected.",
+      "summary_es": "Ajusta el rango de reproducción a la primera y la última clave de las capas seleccionadas.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ track right-click menu of an animation layer",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.playback-range.set-end",
+      "area": "animation",
+      "name": "Set range end at current frame",
+      "name_es": "Fijar fin del rango en el fotograma actual",
+      "ref": "Set End Frame",
+      "kind": "action",
+      "summary": "Makes the current frame the last frame of the playback range.",
+      "summary_es": "Hace del fotograma actual el último del rango de reproducción.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline ▶ Playback Range right-click menu",
+      "behaviour": [
+        "Disabled when the current frame lies before the start frame."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.playback-range.set-start",
+      "area": "animation",
+      "name": "Set range start at current frame",
+      "name_es": "Fijar inicio del rango en el fotograma actual",
+      "ref": "Set Start Frame",
+      "kind": "action",
+      "summary": "Makes the current frame the first frame of the playback range.",
+      "summary_es": "Hace del fotograma actual el primero del rango de reproducción.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ Timeline ▶ Playback Range right-click menu",
+      "behaviour": [
+        "Disabled when the current frame lies after the end frame."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.record",
+      "area": "animation",
+      "name": "Record garment animation",
+      "name_es": "Grabar animación de la prenda",
+      "ref": "Record",
+      "kind": "action",
+      "summary": "Runs the cloth simulation against the moving avatar and stores the result frame by frame as a garment animation.",
+      "summary_es": "Ejecuta la simulación del tejido sobre el avatar en movimiento y guarda el resultado fotograma a fotograma como una animación de la prenda.",
+      "where": "Animation Mode ▶ Animation Editor ▶ Record",
+      "behaviour": [
+        "Simulation is switched on automatically when recording starts.",
+        "Recording ends by itself when the avatar motion ends.",
+        "Pause stops a recording in progress.",
+        "When a Transition Animation exists, recording halts on its last frame and then starts again (behaviour introduced in 2.5.0).",
+        "The result appears in the editor as a recorded cache.",
+        "If a motion file has been added, recording stops by itself when the motion ends.",
+        "Clicking Record again stops the recording early."
+      ],
+      "sources": [
+        115000523667,
+        115000559488,
+        360000718187,
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.scene-time-warp",
+      "area": "animation",
+      "name": "Scene time warp",
+      "name_es": "Deformación temporal de la escena",
+      "ref": "Scene Time Warp",
+      "kind": "property",
+      "summary": "A single value that speeds up or slows down every garment and avatar animation in the editor by rescaling their frame timing.",
+      "summary_es": "Un único valor que acelera o ralentiza todas las animaciones de prendas y avatares del editor reescalando su temporización de fotogramas.",
+      "where": "Animation Mode ▶ Animation Editor ▶ Scene Time Warp",
+      "params": [
+        {
+          "name": "Value",
+          "type": "number",
+          "note": "Typed and confirmed with Enter."
+        }
+      ],
+      "behaviour": [
+        "Applies to all garment and avatar animation at once.",
+        "Because every key time is multiplied by the same ratio, keys can end up between frames (sub-frame keys)."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115002688427,
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.subframe-keys",
+      "area": "animation",
+      "name": "Sub-frame keys",
+      "name_es": "Claves en subfotogramas",
+      "ref": "Sub-frame Keys",
+      "kind": "concept",
+      "summary": "Keys whose time falls between two whole frames. They appear when the FPS or the Scene Time Warp is changed, because every key time is rescaled by the same ratio.",
+      "summary_es": "Claves cuya posición temporal cae entre dos fotogramas enteros. Aparecen cuando se cambia el FPS o el Scene Time Warp, porque todas las posiciones de las claves se reescalan con la misma proporción.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor",
+      "behaviour": [
+        "Example from the manual: keys on frames 0, 10 and 20 at 30 fps become 0, 8.33 and 16.67 at 24 fps.",
+        "A motion that contains sub-frame keys cannot be registered to the motion library.",
+        "Sub-frame keys can cause misaligned frames in FBX, glTF and USD export.",
+        "The Bake Keyframes option of the export window only changes the exported data; the layer menu items change the keys in the scene.",
+        "Two layer menu items fix them: Bake Keyframes and Clean Up Sub-frame Keys."
+      ],
+      "since": "2026.2",
+      "sources": [
+        64035403605273
+      ]
+    },
+    {
+      "key": "animation.timeline-view.fit-active",
+      "area": "animation",
+      "name": "Zoom timeline to keys",
+      "name_es": "Encuadrar la línea de tiempo en las claves",
+      "ref": "Fit to Active Frames",
+      "kind": "action",
+      "summary": "Scrolls and zooms the visible part of the timeline so it spans from the first key to the last key.",
+      "summary_es": "Desplaza y amplía la parte visible de la línea de tiempo para que abarque desde la primera clave hasta la última.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ slider under the Timeline ▶ right-click",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.timeline-view.fit-full",
+      "area": "animation",
+      "name": "Zoom timeline to full extent",
+      "name_es": "Encuadrar toda la línea de tiempo",
+      "ref": "Fit to Full Frames",
+      "kind": "action",
+      "summary": "Shows the whole timeline, from the defined Minimum Frame to the Maximum Frame.",
+      "summary_es": "Muestra toda la línea de tiempo, desde el Minimum Frame definido hasta el Maximum Frame.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ slider under the Timeline ▶ right-click",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.timeline-view.fit-range",
+      "area": "animation",
+      "name": "Zoom timeline to playback range",
+      "name_es": "Encuadrar la línea de tiempo en el rango",
+      "ref": "Fit to Playback Range",
+      "kind": "action",
+      "summary": "Scrolls and zooms the visible part of the timeline to the start and end frame of the playback range.",
+      "summary_es": "Desplaza y amplía la parte visible de la línea de tiempo hasta el fotograma inicial y final del rango de reproducción.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ slider under the Timeline ▶ right-click",
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.track.group-key",
+      "area": "animation",
+      "name": "Parent key of a property group",
+      "name_es": "Clave padre de un grupo de propiedades",
+      "ref": "Property Layer parent key",
+      "kind": "concept",
+      "summary": "Real keys live on property layers. Property layers can be grouped, and the group shows one parent key that stands for the child keys on the same frame.",
+      "summary_es": "Las claves reales están en las capas de propiedades. Las capas de propiedades se pueden agrupar, y el grupo muestra una clave principal que representa a las claves hijas del mismo fotograma.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ track of a property layer",
+      "behaviour": [
+        "Selecting a parent key selects all child keys on that frame.",
+        "Move, copy, delete and interpolation changes done on the parent key are applied to all those child keys together."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.track.object-bar",
+      "area": "animation",
+      "name": "Object range bar",
+      "name_es": "Barra de rango del objeto",
+      "ref": "Top Level Object Layer bar",
+      "kind": "tool",
+      "summary": "On the track of an object layer, a bar spans from the first to the last key of that object. Its ends can be dragged to retime everything beneath it.",
+      "summary_es": "En la pista de una capa de objeto, una barra abarca desde la primera hasta la última clave de ese objeto. Se pueden arrastrar sus extremos para cambiar la temporización de todo lo que hay debajo.",
+      "where": "Main Menu ▶ Animation ▶ Animation Editor ▶ track of a top-level object layer",
+      "behaviour": [
+        "Handles appear at the ends of the bar when the pointer is over it.",
+        "Changing the bar length stretches or squeezes the keys of all child layers while keeping their relative spacing.",
+        "Dragging the body of a layer block moves its keys and shows the movement offset readout."
+      ],
+      "since": "2025.0",
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "animation.transition",
+      "area": "animation",
+      "name": "Transition animation",
+      "name_es": "Animación de transición",
+      "ref": "Transition Animation",
+      "kind": "concept",
+      "summary": "Automatically generated lead-in that carries the avatar from its current pose to the first pose of a motion file, so the garment is not thrown off by a sudden jump.",
+      "summary_es": "Transición de entrada generada automáticamente que lleva al avatar desde su pose actual hasta la primera pose de un archivo de movimiento, para que la prenda no salga despedida por un salto brusco.",
+      "where": "Animation Mode ▶ Animation Editor",
+      "behaviour": [
+        "Created when the avatar pose differs from the first pose of the loaded motion.",
+        "It is no longer needed once avatar and garment have reached the new pose; recording stops there so the user can delete that part.",
+        "Heavier garments need a longer transition; the tips article suggests entering 5 FPS in the animation dialog so the avatar moves slowly and layers collide less.",
+        "When a motion is loaded as a clip the transition keys become a separate grey clip."
+      ],
+      "sources": [
+        115000559488,
+        115000560428,
+        64001241797785
+      ]
+    },
+    {
+      "key": "animation.video-capture",
+      "area": "animation",
+      "name": "Capture animation as video",
+      "name_es": "Capturar la animación en vídeo",
+      "ref": "Video Capture ▶ Animation",
+      "kind": "action",
+      "summary": "Plays the recorded garment animation from its beginning while recording the 3D window to a video file.",
+      "summary_es": "Reproduce desde el principio la animación de la prenda registrada mientras graba la ventana 3D en un archivo de vídeo.",
+      "where": "Main Menu ▶ File ▶ Video Capture ▶ Animation",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Ready-made video sizes."
+        },
+        {
+          "name": "Orientation",
+          "type": "enum"
+        },
+        {
+          "name": "Width",
+          "type": "int",
+          "note": "Pixels."
+        },
+        {
+          "name": "Height",
+          "type": "int",
+          "note": "Pixels."
+        },
+        {
+          "name": "Video Codec",
+          "type": "choice-list",
+          "note": "From version 6.0 MP4/AVI on Windows and MOV on Mac work without installing a codec."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Abandons the capture; Cancel and the window close button do the same."
+        }
+      ],
+      "behaviour": [
+        "Needs Animation Mode and an existing recording.",
+        "Record starts the capture from the first frame of the garment animation; Stop ends it and opens a preview window.",
+        "Save in the preview asks for folder and file name and writes the file.",
+        "While capturing, the main menu, the 3D view controls and the animation editor are locked.",
+        "Pause suspends capturing so the view can be changed or other functions used, but the mode cannot be switched."
+      ],
+      "sources": [
+        115004522187
+      ]
+    }
+  ]
+}

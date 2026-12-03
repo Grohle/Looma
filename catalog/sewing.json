@@ -1,0 +1,1755 @@
+{
+  "file": "sewing",
+  "entries": [
+    {
+      "key": "sewing.activate-sewing",
+      "area": "sewing",
+      "name": "Activate sewing",
+      "name_es": "Activar costura",
+      "ref": "Activate Sewing",
+      "kind": "action",
+      "summary": "Switches a deactivated sewing line back on so it joins its patterns again in simulation.",
+      "summary_es": "Vuelve a activar una línea de costura desactivada para que una de nuevo sus patrones en la simulación.",
+      "where": "2D window ▶ Edit Sewing tool ▶ right-click on a Sewing Line ▶ Activate Sewing",
+      "behaviour": [
+        "Offered on the right-click menu of a sewing line that is currently deactivated."
+      ],
+      "sources": [
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.add-point.end",
+      "area": "sewing",
+      "name": "Add outline point at seam end",
+      "name_es": "Añadir punto al contorno en el final de la costura",
+      "ref": "Add Point to Pattern on End",
+      "kind": "action",
+      "summary": "Inserts a point into the pattern outline exactly where the selected sewing line ends.",
+      "summary_es": "Inserta un punto en el contorno del patrón justo donde termina la línea de costura seleccionada.",
+      "where": "Main Menu ▶ Sewing ▶ Edit Sewing; 2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line)",
+      "behaviour": [
+        "The point is added only to the outline that carries the clicked half; repeat on the other half to add one there.",
+        "The end point of a sewing line is the end farthest from its directional notch."
+      ],
+      "sources": [
+        115002324968,
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.add-point.start",
+      "area": "sewing",
+      "name": "Add outline point at seam start",
+      "name_es": "Añadir punto al contorno en el inicio de la costura",
+      "ref": "Add Point to Pattern on Start",
+      "kind": "action",
+      "summary": "Inserts a point into the pattern outline exactly where the selected sewing line starts.",
+      "summary_es": "Inserta un punto en el contorno del patrón justo donde empieza la línea de costura seleccionada.",
+      "where": "Main Menu ▶ Sewing ▶ Edit Sewing; 2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line)",
+      "behaviour": [
+        "The point is added only to the outline that carries the clicked half; repeat on the other half to add one there.",
+        "The start point of a sewing line is the end nearest to its directional notch."
+      ],
+      "sources": [
+        115002324968,
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.add-seamline-rip",
+      "area": "sewing",
+      "name": "Add seam rip to sewing lines",
+      "name_es": "Añadir rasgado a líneas de costura",
+      "ref": "Add Seamline Rip",
+      "kind": "action",
+      "summary": "Creates seam rips that cover the whole length of every selected sewing line in one step.",
+      "summary_es": "Crea aberturas de costura a lo largo de toda la longitud de cada línea de costura seleccionada en un solo paso.",
+      "where": "Sewing tool ▶ select sewing lines ▶ right-click (Sewing Line context menu) ▶ Add Seamline Rip",
+      "behaviour": [
+        "The result is checked by switching to the Edit Rip tool."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59818009516569
+      ]
+    },
+    {
+      "key": "sewing.auto-sewing",
+      "area": "sewing",
+      "name": "Sew arranged patterns automatically",
+      "name_es": "Coser automáticamente los patrones colocados",
+      "ref": "Auto Sewing",
+      "kind": "action",
+      "summary": "Creates the seams of a garment in one step, deducing which edges belong together from the avatar arrangement points on which each pattern was placed.",
+      "summary_es": "Crea las costuras de una prenda en un solo paso, deduciendo qué bordes van juntos a partir de los puntos de colocación del avatar sobre los que se situó cada patrón.",
+      "where": "Main Menu ▶ Sewing ▶ Auto Sewing; 3D Toolbar ▶ Auto Sewing",
+      "behaviour": [
+        "Prerequisite: every pattern is first placed on an arrangement point of the avatar; the result depends on using the right point for each piece.",
+        "Only works with the bounding volumes supplied with the reference product, not with custom ones.",
+        "Collars and bands must sit on the neck arrangement points.",
+        "Body pieces must sit on the body arrangement points.",
+        "Sleeves must sit on the arm arrangement points; cuffs may use either the arm or the wrist points.",
+        "Bottoms (added in 6.1) must sit on the leg arrangement points.",
+        "For bottoms: if the waistband length includes a placket lying over the zipper, the placket piece must be arranged as well.",
+        "For bottoms: the internal line of a side pocket should be traced along the side seam.",
+        "For bottoms: when the trouser leg is wide, front and back pieces are arranged separately, each on its own arrangement point.",
+        "Supported garment types are tops (T-shirts, jackets, jumpers and the like) and one-pieces; the scope list still describes bottoms as unsupported although a 6.1 rule for them exists.",
+        "Supported parts: bodies, sleeves, collars, darts, pleats, cuffs, and sleeves with vent and placket.",
+        "Single-layer pieces such as pockets and linings are handled; patterns made of two layers are not.",
+        "Seams that already exist are kept; only the missing ones are added.",
+        "Darts and pleats can be sewn automatically even when the patterns have not been arranged.",
+        "Pleats are sewn automatically only if their internal lines are defined according to the fold direction of the pleat."
+      ],
+      "since": "6.0",
+      "sources": [
+        360053353574
+      ]
+    },
+    {
+      "key": "sewing.check-sewing-length",
+      "area": "sewing",
+      "name": "Highlight seam length mismatches",
+      "name_es": "Resaltar diferencias de longitud de costura",
+      "ref": "Check Sewing Length",
+      "kind": "mode",
+      "summary": "Marks every seam whose two halves differ in length by more than a threshold, to catch unintended mismatches introduced while building the garment.",
+      "summary_es": "Marca toda costura cuyas dos mitades difieran en longitud más de un umbral, para detectar desajustes involuntarios introducidos al montar la prenda.",
+      "where": "Main Menu ▶ Sewing ▶ Check Sewing Length; 2D Toolbar ▶ Check Sewing Length",
+      "params": [
+        {
+          "name": "Length difference threshold",
+          "type": "length",
+          "default": "5 mm",
+          "note": "The manual gives only the default, not where it is changed."
+        },
+        {
+          "name": "Length Difference",
+          "type": "length",
+          "note": "Toggle plus value: seams whose halves differ by more than this length are highlighted and drawn bold."
+        },
+        {
+          "name": "Ratio Difference",
+          "type": "number",
+          "note": "Toggle plus value: seams whose halves differ by more than this ratio are highlighted and drawn bold."
+        }
+      ],
+      "behaviour": [
+        "Offending sewing lines are drawn bold and red.",
+        "It is a toggle: while active, offending sewing lines are marked in the 2D window.",
+        "With the tool simply switched on, sewing lines whose length difference exceeds 3 mm are shown in red.",
+        "Each of the two criteria is enabled separately with its own toggle and threshold.",
+        "The manual does not give a default for the ratio threshold."
+      ],
+      "sources": [
+        115000495467,
+        115012226027
+      ]
+    },
+    {
+      "key": "sewing.deactivate-sewing",
+      "area": "sewing",
+      "name": "Deactivate or activate sewing lines",
+      "name_es": "Desactivar o activar líneas de costura",
+      "ref": "Deactivate/Activate Sewing (Selected)",
+      "kind": "action",
+      "summary": "Switches the selected seams off, so simulation ignores them, or back on. Meant for seams that should only take effect after the garment has been draped.",
+      "summary_es": "Desactiva las costuras seleccionadas para que la simulación las ignore, o las vuelve a activar. Pensado para costuras que solo deben surtir efecto una vez drapeada la prenda.",
+      "where": "2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line) ▶ Deactivate/Activate Sewing (Selected); Object Browser ▶ Scene Tab ▶ Right Click Pop-Up Menu (on Item) ▶ Deactivate/Activate Sewing (Selected)",
+      "behaviour": [
+        "An inactive seam is drawn white in the 2D and 3D windows.",
+        "Its name is shown in dark grey in the Scene tab of the Object Browser.",
+        "Typical use: the back vent of a men's jacket, sewn only after draping.",
+        "A deactivated sewing line turns white.",
+        "During simulation the patterns joined by a deactivated line are not sewn to each other.",
+        "Reversed with Activate Sewing on the right-click menu of the line."
+      ],
+      "sources": [
+        115000528308,
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.delete-sewing",
+      "area": "sewing",
+      "name": "Delete sewing line",
+      "name_es": "Eliminar línea de costura",
+      "ref": "Delete Sewing",
+      "kind": "action",
+      "summary": "Removes the selected seam.",
+      "summary_es": "Elimina la costura seleccionada.",
+      "where": "2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line) ▶ Delete Sewing",
+      "shortcut": "Delete",
+      "behaviour": [
+        "Selecting the seam with Edit Sewing and pressing the Delete key does the same.",
+        "Deleting one half always deletes its partner as well: a seam cannot exist with one side only.",
+        "The manual attaches to this item a remark recommending it for seams whose directional notches have become twisted, although that remark reads like a description of Reverse Sewing."
+      ],
+      "sources": [
+        115000528508,
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.directional-notch",
+      "area": "sewing",
+      "name": "Seam direction marker",
+      "name_es": "Marca de dirección de costura",
+      "ref": "Directional Notch",
+      "kind": "concept",
+      "summary": "Each half of a seam shows a small notch that tells which end is joined to which end of the other half. The two notches must run parallel for the pieces to be joined without a twist.",
+      "summary_es": "Cada mitad de una costura muestra una pequeña muesca que indica qué extremo se une con qué extremo de la otra mitad. Las dos muescas deben ir paralelas para que las piezas se unan sin que la costura se retuerza.",
+      "where": "2D window, on every Sewing Line",
+      "behaviour": [
+        "While placing the second half, moving the pointer along the segment chooses the direction of its notch before the click.",
+        "If the notches cross, the seam is drawn crossed in the 3D window too, and when simulated one of the two patterns is turned over before being sewn to the other.",
+        "For free sewing, which side the notch faces depends on the order in which the start and end points of the half were placed.",
+        "Reverse Sewing flips the notch of an existing seam.",
+        "With Free Sewing the notch side is decided by the direction the pointer moves while the half is drawn.",
+        "The end of a sewing line next to the notch is its start point; the far end is its end point.",
+        "Reverse Sewing flips the notch of an existing sewing line.",
+        "The manual speaks of 'twisted' directional notches as a fault to be corrected from the sewing right-click menu."
+      ],
+      "sources": [
+        115000496727,
+        115000498767,
+        115000531308,
+        115012226527,
+        115012380148,
+        360001754628,
+        360001771047
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing",
+      "area": "sewing",
+      "name": "Edit sewing lines",
+      "name_es": "Editar líneas de costura",
+      "ref": "Edit Sewing",
+      "kind": "tool",
+      "summary": "Selects seams to change their properties, and moves a seam half or one of its end points along the edge it lies on.",
+      "summary_es": "Selecciona costuras para cambiar sus propiedades y mueve una mitad de costura o uno de sus puntos extremos a lo largo del borde en el que está.",
+      "where": "Main Menu ▶ Sewing ▶ Edit Sewing; 2D Toolbar ▶ Edit Sewing; 3D Toolbar ▶ Edit Sewing",
+      "shortcut": "B",
+      "params": [
+        {
+          "name": "Distance Moved",
+          "type": "length",
+          "note": "Right click while dragging to type the distance instead of dragging freely."
+        },
+        {
+          "name": "Moving distance",
+          "type": "length",
+          "note": "Right-click while holding an end point being dragged opens the Moving Distance window to type how far the point moves."
+        }
+      ],
+      "behaviour": [
+        "Click a point or a segment of a sewing line and drag to move it.",
+        "Selecting a sewing line shows its properties in the Property Editor.",
+        "Choosing the tool makes every seam visible in the 2D window, because Show 2D Sewing is switched on automatically.",
+        "Right click on a sewing line opens the seam pop-up menu (delete, reverse, hide, activate or deactivate, add point on start or end).",
+        "A selected seam can also be deleted with the Delete key.",
+        "Clicking a sewing line selects it; the selected line is drawn bold.",
+        "When several sewing lines lie on the clicked outline, a pop-up lists all of them, each with a colour chip in front of its name, to pick the intended one.",
+        "The list is in ascending order, with the most recently created sewing line last.",
+        "Dragging the middle of a sewing line moves it along the edge.",
+        "If the line is on a pattern with symmetric linked editing, the corresponding half on the symmetric partner moves at the same time.",
+        "Dragging one end point changes the length of that half only.",
+        "The other half is not adjusted automatically; it has to be dragged too, and while doing so a blue point shows where its length matches the first half."
+      ],
+      "sources": [
+        115000496367,
+        115000528428,
+        115002324608,
+        115012380148,
+        115013404848
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing-3d",
+      "area": "sewing",
+      "name": "Edit sewing in 3D",
+      "name_es": "Editar costura en 3D",
+      "ref": "Edit Sewing (3D)",
+      "kind": "tool",
+      "summary": "Selects sewing lines on the 3D garment to move them, change their length or run right-click commands, with the same behaviour as the 2D tool.",
+      "summary_es": "Selecciona líneas de costura en la prenda 3D para moverlas, cambiar su longitud o ejecutar comandos con el botón derecho, con el mismo comportamiento que la herramienta 2D.",
+      "where": "3D Toolbar ▶ Edit Sewing",
+      "behaviour": [
+        "Dragging a sewing line moves it.",
+        "If the sewing line is symmetric, its mirror partner moves symmetrically with it.",
+        "Dragging one end point of a sewing line changes its length.",
+        "The right-click menu offers Delete, Merge, Reverse Sewing, Deactivate Sewing / Activate Sewing(Selected), Hide Sewing(Selected) and Show Sewing(All)."
+      ],
+      "sources": [
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing-3d.activate",
+      "area": "sewing",
+      "name": "Reactivate sewing in 3D",
+      "name_es": "Reactivar costura en 3D",
+      "ref": "Activate Sewing(Selected)",
+      "kind": "action",
+      "summary": "Switches a deactivated sewing line back on.",
+      "summary_es": "Vuelve a activar una línea de costura desactivada.",
+      "where": "3D Toolbar ▶ Edit Sewing ▶ right-click a sewing line ▶ Activate Sewing(Selected)",
+      "sources": [
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing-3d.deactivate",
+      "area": "sewing",
+      "name": "Deactivate sewing in 3D",
+      "name_es": "Desactivar costura en 3D",
+      "ref": "Deactivate Sewing",
+      "kind": "action",
+      "summary": "Switches the chosen sewing line off without deleting it.",
+      "summary_es": "Desactiva la línea de costura elegida sin borrarla.",
+      "where": "3D Toolbar ▶ Edit Sewing ▶ right-click a sewing line ▶ Deactivate Sewing",
+      "sources": [
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing-3d.delete",
+      "area": "sewing",
+      "name": "Delete sewing in 3D",
+      "name_es": "Eliminar costura en 3D",
+      "ref": "Delete / Delete Sewing",
+      "kind": "action",
+      "summary": "Removes the sewing line under the pointer or the selected one.",
+      "summary_es": "Elimina la línea de costura bajo el puntero o la seleccionada.",
+      "where": "3D Toolbar ▶ Edit Sewing ▶ right-click a sewing line ▶ Delete (or Delete Sewing)",
+      "shortcut": "Delete",
+      "behaviour": [
+        "The Delete key removes the sewing line that is currently selected."
+      ],
+      "sources": [
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing-3d.merge",
+      "area": "sewing",
+      "name": "Merge patterns along a sewing in 3D",
+      "name_es": "Fusionar patrones por una costura en 3D",
+      "ref": "Merge",
+      "kind": "action",
+      "summary": "Joins the patterns connected by the chosen sewing line into one, using that line as the join.",
+      "summary_es": "Une en uno solo los patrones conectados por la línea de costura elegida, usando esa línea como unión.",
+      "where": "3D Toolbar ▶ Edit Sewing ▶ right-click a sewing line ▶ Merge",
+      "sources": [
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.edit-sewing-3d.show-all",
+      "area": "sewing",
+      "name": "Show all sewing in 3D",
+      "name_es": "Mostrar todas las costuras en 3D",
+      "ref": "Show Sewing(All)",
+      "kind": "action",
+      "summary": "Brings every hidden sewing line back into view.",
+      "summary_es": "Vuelve a mostrar todas las líneas de costura ocultas.",
+      "where": "3D Toolbar ▶ Edit Sewing ▶ right-click any other sewing line ▶ Show Sewing(All)",
+      "behaviour": [
+        "The manual reaches the command by right-clicking a different sewing line from the hidden one."
+      ],
+      "sources": [
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.edit-tack",
+      "area": "sewing",
+      "name": "Edit tacks",
+      "name_es": "Editar hilvanes",
+      "ref": "Edit Tack",
+      "kind": "tool",
+      "summary": "Selects existing tacks to move their end points, which changes where they hold and how far apart the two ends are, or to delete, copy and duplicate them.",
+      "summary_es": "Selecciona alfileres existentes para mover sus puntos extremos, lo que cambia dónde sujetan y la distancia entre los dos extremos, o para eliminarlos, copiarlos y duplicarlos.",
+      "where": "Main Menu ▶ Sewing ▶ Tack ▶ Edit Tack; 3D Toolbar ▶ Edit Tack",
+      "behaviour": [
+        "The garment turns semi-transparent while the tool is active.",
+        "Drag an end point of a tack to change its position and the spacing.",
+        "Applies to tacks on the garment and to tacks on the avatar.",
+        "A clicked tack is highlighted in yellow.",
+        "Right click on a tack opens a menu with Delete, Copy, Paste, Mirror Paste and Duplicate to Symmetric Pattern.",
+        "While the tool is active the 3D garment is translucent.",
+        "A tack point is moved by dragging it; releasing the mouse completes the change.",
+        "Tacks can be moved in the 2D window as well as in the 3D window.",
+        "For a tack on the avatar, only the end that lies on the 2D pattern can be moved in the 2D window.",
+        "Selecting a tack in either window shows its properties in the Property Editor.",
+        "The same tool edits line tacks."
+      ],
+      "sources": [
+        115000511728,
+        360000430987,
+        360000435168,
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.fold-angle",
+      "area": "sewing",
+      "name": "Seam fold angle",
+      "name_es": "Ángulo de pliegue de la costura",
+      "ref": "Fold Angle",
+      "kind": "property",
+      "summary": "The angle the two sides try to keep at the seam when the line type is Custom Angle.",
+      "summary_es": "El ángulo que los dos lados intentan mantener en la costura cuando el tipo de línea es Custom Angle.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor",
+      "params": [
+        {
+          "name": "Fold Angle",
+          "type": "angle",
+          "note": "180° is flat."
+        }
+      ],
+      "behaviour": [
+        "180° means no fold.",
+        "Values approaching 0° fold toward the front (face) side of the pattern; values approaching 360° fold toward the back side.",
+        "Not editable when the line type is Turned."
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.fold-strength",
+      "area": "sewing",
+      "name": "Seam fold strength",
+      "name_es": "Fuerza de pliegue de la costura",
+      "ref": "Fold Strength",
+      "kind": "property",
+      "summary": "How strongly the seam is pushed toward its fold angle.",
+      "summary_es": "La fuerza con la que la costura es empujada hacia su ángulo de plegado.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor",
+      "params": [
+        {
+          "name": "Fold Strength",
+          "type": "number",
+          "note": "Higher brings the fold closer to the set angle; 0 removes the effect."
+        }
+      ],
+      "behaviour": [
+        "The higher the value, the closer the result gets to the set fold angle.",
+        "When a jacket and its lining are sewn together, the default angle and strength make the joined edge puff up; setting the strength to 0 flattens that boundary.",
+        "Not editable when the line type is Turned."
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.free-sewing",
+      "area": "sewing",
+      "name": "Sew free stretches of edges",
+      "name_es": "Coser tramos libres de contorno",
+      "ref": "Free Sewing",
+      "kind": "tool",
+      "summary": "Creates a seam between two stretches chosen freely along pattern outlines or internal lines or shapes, each given by a start and an end point.",
+      "summary_es": "Crea una costura entre dos tramos elegidos libremente a lo largo de contornos de patrón, líneas internas o formas, cada uno definido por un punto de inicio y un punto final.",
+      "where": "Main Menu ▶ Sewing ▶ Free Sewing; 2D or 3D Toolbar ▶ Free Sewing",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held after the first half, turns the operation into 1:N free sewing."
+        },
+        {
+          "name": "Right click",
+          "type": "modifier",
+          "note": "While placing a half, opens the Create Sewing Line window to type its length."
+        },
+        {
+          "name": "Sewing line length",
+          "type": "length",
+          "note": "Typed in the Create Sewing Line window, opened by right-clicking while dragging after the start point; the end point is then placed automatically."
+        },
+        {
+          "name": "Esc / Ctrl+Z",
+          "type": "modifier",
+          "note": "Cancels the first half while it is being defined."
+        },
+        {
+          "name": "Delete / Backspace",
+          "type": "modifier",
+          "note": "Cancels the second half while it is being defined."
+        }
+      ],
+      "behaviour": [
+        "First half: click the start point, move along the outline or internal line, click the end point (the 3D article says the end is set with a double click).",
+        "Second half: click its start point on another outline or internal line; while dragging, a blue point shows where the same length as the first half ends.",
+        "The pointer snaps to that blue guide point.",
+        "Click to finish the second half, making sure the notches are parallel.",
+        "The side the notch faces depends on the order in which start and end were placed.",
+        "In 3D, sewable segments are drawn bold and all seams are visible in both windows while the tool is active.",
+        "The M:N variant is reached by keeping the toolbar button pressed.",
+        "A pair of sewing lines takes four clicks: start and end of the first half, start and end of the second half.",
+        "While hovering a pattern outline or an internal line a blue point follows the pointer to show where the seam would start.",
+        "After the start click, moving the pointer along the line sets the direction; a second click ends that half.",
+        "While the second half is being dragged, a blue point marks the position at which its length equals the first half.",
+        "Both pattern outlines and internal lines can be sewn.",
+        "The position of the directional notch of each half follows the direction in which the pointer was moved.",
+        "The notch of the first half cannot be changed afterwards: that half has to be cancelled and drawn again.",
+        "The notch of the second half can only be changed by cancelling before its end point is placed and drawing it again."
+      ],
+      "sources": [
+        115000531308,
+        115012226527,
+        360001754628
+      ]
+    },
+    {
+      "key": "sewing.free-sewing-3d",
+      "area": "sewing",
+      "name": "Free sewing in 3D",
+      "name_es": "Costura libre en 3D",
+      "ref": "Free Sewing (3D)",
+      "kind": "tool",
+      "summary": "Sews two freely chosen stretches of outline together directly on the 3D garment.",
+      "summary_es": "Cose dos tramos de contorno elegidos libremente directamente en la prenda 3D.",
+      "where": "3D Toolbar ▶ Free Sewing",
+      "behaviour": [
+        "With the tool active, every segment and point of the 3D garment is highlighted.",
+        "First half: click to start, move along the line, double-click to end.",
+        "Second half: click to start, move along the line, double-click to end.",
+        "The resulting sewing line appears in both the 2D and the 3D window."
+      ],
+      "sources": [
+        360007863993
+      ]
+    },
+    {
+      "key": "sewing.free-sewing.length-dialog",
+      "area": "sewing",
+      "name": "Seam length entry window",
+      "name_es": "Ventana de longitud de costura",
+      "ref": "Create Sewing Line",
+      "kind": "panel",
+      "summary": "Small window, opened with a right click while drawing a free sewing line, in which the wanted length of that line is typed.",
+      "summary_es": "Pequeña ventana que se abre con el botón derecho mientras se dibuja una línea de costura libre, en la que se escribe la longitud deseada de esa línea.",
+      "where": "Free Sewing ▶ right click while establishing a line",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Length of the sewing line being created."
+        }
+      ],
+      "sources": [
+        115000531308,
+        360001754628
+      ]
+    },
+    {
+      "key": "sewing.free-sewing.length-window",
+      "area": "sewing",
+      "name": "Create sewing line by length",
+      "name_es": "Crear línea de costura por longitud",
+      "ref": "Create Sewing Line window",
+      "kind": "panel",
+      "summary": "Small dialog of the Free Sewing tool that takes an exact length for the half being drawn instead of a second click.",
+      "summary_es": "Pequeño cuadro de diálogo de la herramienta Free Sewing que toma una longitud exacta para la mitad que se está dibujando en lugar de un segundo clic.",
+      "where": "Free Sewing tool ▶ right-click while dragging after the start point",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Length of the sewing line measured from the start point in the dragged direction."
+        }
+      ],
+      "behaviour": [
+        "Only available while a half is in progress, i.e. after its start point exists.",
+        "On OK the end point is created automatically at the typed distance."
+      ],
+      "sources": [
+        115012226527
+      ]
+    },
+    {
+      "key": "sewing.free-sewing.m-to-n",
+      "area": "sewing",
+      "name": "Free-sew several stretches to several",
+      "name_es": "Coser libremente varios tramos con varios",
+      "ref": "M:N Free Sewing",
+      "kind": "tool",
+      "summary": "Sews a group of free stretches on several patterns (M) to another group of free stretches (N) in one seam.",
+      "summary_es": "Cose un grupo de tramos libres de varios patrones (M) con otro grupo de tramos libres (N) en una sola costura.",
+      "where": "Main Menu ▶ Sewing ▶ M:N Free Sewing; 2D or 3D Toolbar ▶ M:N Free Sewing (hold the Free Sewing button to reach it)",
+      "shortcut": "Enter (finish a group); Delete (undo last); Esc (cancel all)",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Closes the M group, and pressed again closes the N group and finishes."
+        },
+        {
+          "name": "Delete",
+          "type": "modifier",
+          "note": "While adding lines to the group, removes the last line placed."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels everything placed so far in the current operation."
+        },
+        {
+          "name": "Click start and end points",
+          "type": "modifier",
+          "note": "Defines one sewing line of the group on a pattern outline."
+        }
+      ],
+      "behaviour": [
+        "Place free stretches on the M patterns and press Enter: they turn neon.",
+        "Place the stretches of the N side, minding the notches, and press Enter: the neon highlight goes away and the seam is complete.",
+        "A segment that cannot be part of the seam turns red when clicked and no line is created on it.",
+        "Available in the 2D and in the 3D window; in 3D the sewable segments are bold and seams are shown in both windows.",
+        "A hint next to the pointer says which group, M or N, is being collected.",
+        "The resulting lines are linked as one M:N seam until they are unlinked."
+      ],
+      "sources": [
+        115002674488,
+        115012380848,
+        360001754668
+      ]
+    },
+    {
+      "key": "sewing.free-sewing.one-to-n",
+      "area": "sewing",
+      "name": "Free-sew one stretch to several",
+      "name_es": "Coser libremente un tramo con varios",
+      "ref": "1:N Free Sewing",
+      "kind": "tool",
+      "summary": "Sews free stretches on several patterns to one free stretch on a single pattern, using Free Sewing with Shift held.",
+      "summary_es": "Cose tramos libres de varios patrones con un único tramo libre de un solo patrón, usando Free Sewing con Shift pulsado.",
+      "where": "Main Menu ▶ Sewing ▶ Free Sewing; 2D or 3D Toolbar ▶ Free Sewing",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Hold after placing the single stretch; release to finish."
+        },
+        {
+          "name": "Delete",
+          "type": "modifier",
+          "note": "While adding lines to the group, removes the last line placed."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels everything placed so far in the current operation."
+        }
+      ],
+      "behaviour": [
+        "Place the start and end points of the single stretch (the side that receives several pieces).",
+        "Hold Shift: the line turns neon; while it is held, place a free stretch on each of the N patterns, minding the notches as in normal free sewing.",
+        "Releasing Shift completes the seam.",
+        "A segment that cannot be part of the seam turns red when clicked and no line is created on it.",
+        "Available in the 2D and in the 3D window."
+      ],
+      "since": "2.2.0",
+      "sources": [
+        115002562967,
+        360001771527
+      ]
+    },
+    {
+      "key": "sewing.fur-trimmer",
+      "area": "sewing",
+      "name": "Fur trimmer along a seam",
+      "name_es": "Recorte de pelo a lo largo de una costura",
+      "ref": "Fur Trimmer",
+      "kind": "property",
+      "summary": "Shortens fur near the selected seamline so the seam reads clearly on fur materials.",
+      "summary_es": "Acorta el pelo cerca de la línea de costura seleccionada para que la costura se vea con claridad en materiales de pelo.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor",
+      "behaviour": [
+        "The options only appear when the fabric uses the Fur (Render) or Fur_Strand material types.",
+        "Controlled by Thickness (how far the trimming reaches) and Gradation (where the length gradient starts)."
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.fur-trimmer.gradation",
+      "area": "sewing",
+      "name": "Fur trimmer gradation",
+      "name_es": "Degradado del recorte de pelo",
+      "ref": "Gradation (Fur Trimmer)",
+      "kind": "property",
+      "summary": "Position inside the trimmed zone where the fur length starts to grade back to full length, for a natural transition.",
+      "summary_es": "Posición dentro de la zona recortada donde la longitud del pelo empieza a volver gradualmente a su longitud completa, para lograr una transición natural.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ Fur Trimmer",
+      "params": [
+        {
+          "name": "Gradation",
+          "type": "number",
+          "note": "The manual's example compares 0 with 80."
+        }
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.fur-trimmer.thickness",
+      "area": "sewing",
+      "name": "Fur trimmer range",
+      "name_es": "Alcance del recorte de pelo",
+      "ref": "Thickness (Fur Trimmer)",
+      "kind": "property",
+      "summary": "Width of the zone around the seam in which the fur is trimmed.",
+      "summary_es": "Anchura de la zona alrededor de la costura en la que se recorta el pelo.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ Fur Trimmer",
+      "params": [
+        {
+          "name": "Thickness",
+          "type": "length",
+          "note": "The manual's example compares 10 mm with 50 mm."
+        }
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.hide-sewing",
+      "area": "sewing",
+      "name": "Hide sewing lines",
+      "name_es": "Ocultar líneas de costura",
+      "ref": "Hide Sewing",
+      "kind": "action",
+      "summary": "Stops the sewing lines from being drawn in the 2D window.",
+      "summary_es": "Deja de dibujar las líneas de costura en la ventana 2D.",
+      "where": "2D window ▶ Edit Sewing tool ▶ right-click on a Sewing Line ▶ Hide Sewing",
+      "behaviour": [
+        "Hidden sewing lines are no longer drawn in the 2D window.",
+        "Brought back with Show Sewing (All)."
+      ],
+      "sources": [
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.hide-sewing.all",
+      "area": "sewing",
+      "name": "Hide all sewing lines",
+      "name_es": "Ocultar todas las líneas de costura",
+      "ref": "Hide Sewing (All)",
+      "kind": "action",
+      "summary": "Hides (or shows again) every seam in the 2D and 3D windows.",
+      "summary_es": "Oculta (o vuelve a mostrar) todas las costuras en las ventanas 2D y 3D.",
+      "where": "2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line) ▶ Hide Sewing (All); Object Browser ▶ Right Click Pop-Up Menu (on Item) ▶ Hide Sewing (All)",
+      "sources": [
+        115000528428
+      ]
+    },
+    {
+      "key": "sewing.hide-sewing.selected",
+      "area": "sewing",
+      "name": "Hide selected sewing lines",
+      "name_es": "Ocultar las líneas de costura seleccionadas",
+      "ref": "Hide Sewing (Selected)",
+      "kind": "action",
+      "summary": "Hides (or shows again) the selected seams in the 2D and 3D windows to unclutter a complicated garment.",
+      "summary_es": "Oculta (o vuelve a mostrar) las costuras seleccionadas en las ventanas 2D y 3D para despejar una prenda complicada.",
+      "where": "2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line) ▶ Hide Sewing (Selected); Object Browser ▶ Right Click Pop-Up Menu (on Item) ▶ Hide Sewing (Selected)",
+      "behaviour": [
+        "While the Edit Sewing tool is active all seams appear in the 2D window regardless, because Show 2D Sewing is turned on automatically."
+      ],
+      "sources": [
+        115000528428,
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.line-tack",
+      "area": "sewing",
+      "name": "Line tack",
+      "name_es": "Hilván en línea",
+      "ref": "Line Tack",
+      "kind": "tool",
+      "summary": "Ties two parts together along a line instead of at a single point, so that a trim, a pattern or the avatar stays attached along a pattern edge or internal line.",
+      "summary_es": "Sujeta dos partes a lo largo de una línea en vez de en un solo punto, de modo que un adorno, un patrón o el avatar queden unidos a lo largo de un borde del patrón o de una línea interna.",
+      "where": "3D Toolbar ▶ Tack (click and hold) ▶ Line Tack",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held while drawing, makes the line curved."
+        }
+      ],
+      "behaviour": [
+        "A line tack is made of two lines: one drawn on the first part and one drawn on the part it attaches to.",
+        "Each line is drawn by clicking its start point and double-clicking its end point.",
+        "Single clicks between start and end add anchor points.",
+        "Either line can be drawn on a pattern, a trim or the avatar.",
+        "Allowed pairings are pattern to pattern, pattern to avatar and pattern to trim.",
+        "On a pattern the line follows an edge or an internal line.",
+        "Deleting a trim also removes the line tacks attached to it; Undo brings both back."
+      ],
+      "sources": [
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.line-tack.add-curve-point",
+      "area": "sewing",
+      "name": "Add a curve point to a line tack",
+      "name_es": "Añadir un punto de curva a un hilván en línea",
+      "ref": "Add Curve Point",
+      "kind": "action",
+      "summary": "Inserts a curve point on the line of the line tack.",
+      "summary_es": "Inserta un punto de curva en la línea del alfiler de línea.",
+      "where": "Edit Tack tool ▶ right-click a point or the line of a line tack ▶ Add Curve Point",
+      "sources": [
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.line-tack.add-point",
+      "area": "sewing",
+      "name": "Add a point to a line tack",
+      "name_es": "Añadir un punto a un hilván en línea",
+      "ref": "Add Point",
+      "kind": "action",
+      "summary": "Inserts a straight point on the line of the line tack.",
+      "summary_es": "Inserta un punto recto en la línea del alfiler de línea.",
+      "where": "Edit Tack tool ▶ right-click a point or the line of a line tack ▶ Add Point",
+      "sources": [
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.line-tack.delete",
+      "area": "sewing",
+      "name": "Delete a line tack",
+      "name_es": "Eliminar un hilván en línea",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the line tack.",
+      "summary_es": "Elimina el alfiler de línea.",
+      "where": "Edit Tack tool ▶ right-click a point or the line of a line tack ▶ Delete",
+      "shortcut": "Del",
+      "sources": [
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.line-tack.edit",
+      "area": "sewing",
+      "name": "Edit a line tack",
+      "name_es": "Editar un hilván en línea",
+      "ref": "Edit Tack (Line Tack)",
+      "kind": "tool",
+      "summary": "Line tacks are edited with the same tool as point tacks: pick a line tack to see its properties, drag its ends, or open its right-click menu.",
+      "summary_es": "Los alfileres de línea se editan con la misma herramienta que los alfileres de punto: elige un alfiler de línea para ver sus propiedades, arrastra sus extremos o abre su menú con el botón derecho.",
+      "where": "3D Toolbar ▶ Edit Tack",
+      "behaviour": [
+        "Clicking the start point, the end point or the line itself selects the line tack and shows the Line Tack Property Editor.",
+        "Dragging a start or end point moves it.",
+        "Right-clicking a point or the line offers Delete, Reverse Line Tack, Add Point and Add Curve Point."
+      ],
+      "sources": [
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.line-tack.reverse",
+      "area": "sewing",
+      "name": "Reverse a line tack",
+      "name_es": "Invertir un hilván en línea",
+      "ref": "Reverse Line Tack",
+      "kind": "action",
+      "summary": "Flips the direction of the line tack.",
+      "summary_es": "Invierte la dirección del alfiler de línea.",
+      "where": "Edit Tack tool ▶ right-click a point or the line of a line tack ▶ Reverse Line Tack",
+      "sources": [
+        64375815534873
+      ]
+    },
+    {
+      "key": "sewing.line-type",
+      "area": "sewing",
+      "name": "Seam line type",
+      "name_es": "Tipo de línea de costura",
+      "ref": "Sewing Line Type",
+      "kind": "property",
+      "summary": "Chooses how the two sides meet at the seam: at a set angle with a set stiffness (Custom Angle), or lying flat one on the other as two layers (Turned).",
+      "summary_es": "Elige cómo se encuentran los dos lados en la costura: con un ángulo y una rigidez determinados (Custom Angle) o planos uno sobre otro como dos capas (Turned).",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor",
+      "shortcut": "'",
+      "params": [
+        {
+          "name": "Sewing Line Type",
+          "type": "enum",
+          "range": "Custom Angle | Turned"
+        }
+      ],
+      "behaviour": [
+        "Custom Angle exposes Fold Angle and Fold Strength.",
+        "Turned joins two layers of pattern flat against each other; Fold Angle and Fold Strength cannot be edited while it is set.",
+        "With sewing lines selected, the apostrophe key switches the type immediately."
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.merge",
+      "area": "sewing",
+      "name": "Merge patterns along a sewing line",
+      "name_es": "Unir patrones por una línea de costura",
+      "ref": "Merge",
+      "kind": "action",
+      "summary": "Joins the two patterns connected by the selected sewing line into one pattern along that seam.",
+      "summary_es": "Une en un solo patrón los dos patrones conectados por la línea de costura seleccionada, a lo largo de esa costura.",
+      "where": "2D window ▶ Edit Sewing tool ▶ right-click on a Sewing Line ▶ Merge",
+      "behaviour": [
+        "The selected sewing line defines where the patterns are joined."
+      ],
+      "sources": [
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.mn-free-sewing-3d",
+      "area": "sewing",
+      "name": "M:N free sewing in 3D",
+      "name_es": "Costura M:N libre en 3D",
+      "ref": "M:N Free Sewing (3D)",
+      "kind": "tool",
+      "summary": "Sews one set of freely drawn stretches to another set, chosen on the 3D garment.",
+      "summary_es": "Cose un conjunto de tramos dibujados libremente con otro conjunto, elegidos en la prenda 3D.",
+      "where": "3D Toolbar ▶ M:N Free Sewing",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Closes the M set, then the N set."
+        }
+      ],
+      "behaviour": [
+        "With the tool active, every segment and point of the 3D garment is highlighted.",
+        "Each stretch is marked by click, drag and double-click.",
+        "Mark all stretches of the M side and press Enter, then all stretches of the N side and press Enter."
+      ],
+      "sources": [
+        360007863993
+      ]
+    },
+    {
+      "key": "sewing.mn-segment-sewing-3d",
+      "area": "sewing",
+      "name": "M:N segment sewing in 3D",
+      "name_es": "Costura M:N por segmentos en 3D",
+      "ref": "M:N Segment Sewing (3D)",
+      "kind": "tool",
+      "summary": "Sews one set of segments to another set of segments, chosen on the 3D garment.",
+      "summary_es": "Cose un conjunto de segmentos a otro conjunto de segmentos, elegidos en la prenda 3D.",
+      "where": "3D Toolbar ▶ M:N Segment Sewing",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Closes the M set, then the N set."
+        }
+      ],
+      "behaviour": [
+        "With the tool active, every segment and point of the 3D garment is highlighted.",
+        "Click all segments of the M side and press Enter.",
+        "Click all segments of the N side and press Enter; the M:N sewing is then complete."
+      ],
+      "sources": [
+        360007863993
+      ]
+    },
+    {
+      "key": "sewing.reverse-sewing",
+      "area": "sewing",
+      "name": "Reverse seam direction",
+      "name_es": "Invertir dirección de costura",
+      "ref": "Reverse Sewing",
+      "kind": "action",
+      "summary": "Flips the direction notch of the selected sewing lines, undoing a twisted seam without redrawing it.",
+      "summary_es": "Invierte la dirección de la muesca de las líneas de costura seleccionadas, deshaciendo una costura retorcida sin volver a dibujarla.",
+      "where": "2D Toolbar ▶ Edit Sewing ▶ Right Click Pop-Up Menu (on Sewing Line) ▶ Reverse Sewing",
+      "shortcut": "Ctrl+B",
+      "behaviour": [
+        "Works on all sewing lines selected with Edit Sewing.",
+        "Acts on the directional notch of the selected sewing line.",
+        "The directional notch of the chosen sewing line switches to the opposite direction."
+      ],
+      "sources": [
+        115000496727,
+        115012380148,
+        360007764034
+      ]
+    },
+    {
+      "key": "sewing.seam-topstitch-puckering",
+      "area": "sewing",
+      "name": "Topstitch and puckering on a seam",
+      "name_es": "Pespunte y fruncido en una costura",
+      "ref": "Topstitch/ Puckering",
+      "kind": "property",
+      "summary": "Assigns topstitch and puckering to a seam line from the seam's own properties, to build different seam finishes.",
+      "summary_es": "Asigna pespunte y fruncido a una línea de costura desde las propiedades de la propia costura, para crear distintos acabados de costura.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor",
+      "behaviour": [
+        "A sewing line can be saved together with the properties applied to it and then applied to other sewing lines.",
+        "Topstitch and puckering themselves are defined in their own areas of the catalogue."
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.seamline-3d",
+      "area": "sewing",
+      "name": "3D seamline",
+      "name_es": "Línea de costura 3D",
+      "ref": "3D Seamline",
+      "kind": "property",
+      "summary": "Rendering properties of a seam on the 3D garment: which way its seam allowance is pressed and the relief (normal map) drawn along it.",
+      "summary_es": "Propiedades de renderizado de una costura en la prenda 3D: hacia dónde se plancha su margen de costura y el relieve (mapa de normales) dibujado a lo largo de ella.",
+      "where": "Main Menu ▶ Sewing ▶ Edit Sewing; 3D/2D Toolbar ▶ Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ 3D Seamline",
+      "params": [
+        {
+          "name": "Seam allowance direction",
+          "type": "enum",
+          "note": "Sets to which side the seam allowance of the selected seamline points; the options are not listed."
+        }
+      ],
+      "behaviour": [
+        "Used to make seams look realistic in renders.",
+        "Has three sub-properties: Normal Map, Intensity and Thickness."
+      ],
+      "sources": [
+        115002324608,
+        115013404848
+      ]
+    },
+    {
+      "key": "sewing.seamline-3d.intensity",
+      "area": "sewing",
+      "name": "3D seamline intensity",
+      "name_es": "Intensidad de la costura 3D",
+      "ref": "Intensity (%)",
+      "kind": "property",
+      "summary": "How pronounced the seamline normal map appears.",
+      "summary_es": "Cuánto se marca el mapa de normales de la línea de costura.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ 3D Seamline",
+      "params": [
+        {
+          "name": "Intensity",
+          "type": "percent"
+        }
+      ],
+      "sources": [
+        115002324608,
+        115013404848
+      ]
+    },
+    {
+      "key": "sewing.seamline-3d.normal-map",
+      "area": "sewing",
+      "name": "3D seamline normal map",
+      "name_es": "Mapa de normales de la costura 3D",
+      "ref": "Normal Map",
+      "kind": "property",
+      "summary": "Image used as the relief texture of the seamline.",
+      "summary_es": "Imagen usada como textura de relieve de la línea de costura.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ 3D Seamline",
+      "params": [
+        {
+          "name": "Normal Map",
+          "type": "file",
+          "note": "Image file."
+        }
+      ],
+      "since": "5.2",
+      "sources": [
+        115002324608,
+        115013404848
+      ]
+    },
+    {
+      "key": "sewing.seamline-3d.thickness",
+      "area": "sewing",
+      "name": "3D seamline thickness",
+      "name_es": "Grosor de la costura 3D",
+      "ref": "Thickness (3D Seamline)",
+      "kind": "property",
+      "summary": "Width of the band along the seam over which the normal map is drawn.",
+      "summary_es": "Ancho de la banda a lo largo de la costura sobre la que se dibuja el mapa de normales.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ 3D Seamline",
+      "params": [
+        {
+          "name": "Thickness",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115002324608,
+        115013404848
+      ]
+    },
+    {
+      "key": "sewing.seamline-fold-angle",
+      "area": "sewing",
+      "name": "Fold angle of a seam",
+      "name_es": "Ángulo de pliegue de una costura",
+      "ref": "Fold ▶ Fold Angle (seamline)",
+      "kind": "property",
+      "summary": "Sets the angle at which two sewn pattern edges meet, giving the seam a pressed look.",
+      "summary_es": "Fija el ángulo con el que se encuentran dos bordes del patrón cosidos, dando a la costura un aspecto planchado.",
+      "where": "Edit Sewing tool ▶ select a seamline ▶ Pattern Property Editor ▶ Fold ▶ Fold Angle",
+      "params": [
+        {
+          "name": "Fold Angle",
+          "type": "angle",
+          "range": "0-360°",
+          "note": "180° is flat."
+        }
+      ],
+      "behaviour": [
+        "Toward 0° the fold goes to the front of the pattern; toward 360° it goes to the back.",
+        "Locked when the sewing type is Turned (from version 4.0.0)."
+      ],
+      "sources": [
+        115000414567
+      ]
+    },
+    {
+      "key": "sewing.seamline-fold-strength",
+      "area": "sewing",
+      "name": "Fold strength of a seam",
+      "name_es": "Fuerza de pliegue de una costura",
+      "ref": "Fold ▶ Fold Strength (seamline)",
+      "kind": "property",
+      "summary": "How firmly a seam is held at its fold angle.",
+      "summary_es": "Con qué firmeza se mantiene una costura en su ángulo de pliegue.",
+      "where": "Edit Sewing tool ▶ select a seamline ▶ Pattern Property Editor ▶ Fold ▶ Fold Strength",
+      "params": [
+        {
+          "name": "Fold Strength",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Higher values bring the seam closer to the set angle.",
+        "Setting 0 flattens a sewn boundary that puffs up under the default angle and strength, for example where a jacket is sewn to its lining.",
+        "Locked when the sewing type is Turned (from version 4.0.0)."
+      ],
+      "sources": [
+        115000414567
+      ]
+    },
+    {
+      "key": "sewing.segment-sewing",
+      "area": "sewing",
+      "name": "Sew segment to segment",
+      "name_es": "Coser segmento con segmento",
+      "ref": "Segment Sewing",
+      "kind": "tool",
+      "summary": "Creates a seam between two whole segments of pattern outlines or internal lines or shapes, with one click on each.",
+      "summary_es": "Crea una costura entre dos segmentos completos de contornos del patrón o de líneas o formas internas, con un clic en cada uno.",
+      "where": "Main Menu ▶ Sewing ▶ Segment Sewing (the 2D article gives Main Menu ▶ 2D ▶ Sewing ▶ Segment Sewing); 2D or 3D Toolbar ▶ Segment Sewing",
+      "shortcut": "Esc or Ctrl+Z (reset the pair in progress)",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held after the first segment, turns the operation into 1:N sewing."
+        },
+        {
+          "name": "First click",
+          "type": "modifier",
+          "note": "Sets the first half of the seam on a segment."
+        },
+        {
+          "name": "Pointer position on the second segment",
+          "type": "modifier",
+          "note": "Decides the direction of the directional notch before the second click."
+        },
+        {
+          "name": "Second click",
+          "type": "modifier",
+          "note": "Sets the second half and completes the pair."
+        }
+      ],
+      "behaviour": [
+        "First click picks the first half; hovering the second segment previews the seam and moving the pointer along it sets the notch direction; second click completes it.",
+        "Works in the 2D window and in the 3D window; the seam appears in both whichever one it was made in.",
+        "With the tool active in 3D, every segment that can be sewn is drawn bold and all existing seams are shown in both windows.",
+        "In 3D, while aiming at the second segment a blue point marks the length of the first half.",
+        "In 3D the seam snaps to that blue point when the pointer comes near it (5.1.0).",
+        "Crossed notches give a crossed seam in 3D, and on simulation one pattern is turned over to be sewn.",
+        "The M:N variant is reached by keeping the toolbar button pressed.",
+        "A segment is the stretch of outline or internal line between two points.",
+        "Each sewing line carries a directional notch, a tick that shows which end matches which; moving the pointer along the second segment flips its direction.",
+        "The length difference between the two lines is shown next to the pointer.",
+        "If the difference is larger than 1 mm the figure is shown in red as a warning.",
+        "Esc or Ctrl+Z discards the directional notches of the pair being made."
+      ],
+      "sources": [
+        115000498767,
+        115012381248,
+        360001771047
+      ]
+    },
+    {
+      "key": "sewing.segment-sewing-3d",
+      "area": "sewing",
+      "name": "Segment sewing in 3D",
+      "name_es": "Costura por segmentos en 3D",
+      "ref": "Segment Sewing (3D)",
+      "kind": "tool",
+      "summary": "Sews two whole segments together by clicking them on the 3D garment, exactly as the 2D tool does.",
+      "summary_es": "Cose dos segmentos completos haciendo clic en ellos en la prenda 3D, exactamente igual que la herramienta de 2D.",
+      "where": "3D Toolbar ▶ Segment Sewing",
+      "behaviour": [
+        "With the tool active, every segment and point of the 3D garment is highlighted.",
+        "Click the first segment, then the segment it pairs with.",
+        "The resulting sewing line appears in both the 2D and the 3D window."
+      ],
+      "sources": [
+        360007863993
+      ]
+    },
+    {
+      "key": "sewing.segment-sewing.m-to-n",
+      "area": "sewing",
+      "name": "Sew several segments to several",
+      "name_es": "Coser varios segmentos con varios",
+      "ref": "M:N Segment Sewing",
+      "kind": "tool",
+      "summary": "Sews one group of segments (M) to another group (N) in a single seam whose members are later edited together.",
+      "summary_es": "Cose un grupo de segmentos (M) a otro grupo (N) en una sola costura cuyos miembros se editan después juntos.",
+      "where": "Main Menu ▶ Sewing ▶ M:N Segment Sewing; 2D or 3D Toolbar ▶ M:N Segment Sewing (hold the Segment Sewing button to reach it)",
+      "shortcut": "Enter (finish a group); Delete (undo last); Esc (cancel all)",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Closes the M group, and pressed again closes the N group and finishes."
+        },
+        {
+          "name": "Delete",
+          "type": "modifier",
+          "note": "While adding lines to the group, removes the last line placed."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels everything placed so far in the current operation."
+        },
+        {
+          "name": "Click on a segment",
+          "type": "modifier",
+          "note": "Adds that segment to the group being built."
+        }
+      ],
+      "behaviour": [
+        "Click the segments of the M group, then press Enter: the M lines are highlighted in neon.",
+        "Click the segments of the N group, watching the notch direction, then press Enter: the neon highlight goes away and the seam is complete.",
+        "If the total length of the M group differs from that of the N group, the N segments are divided in proportion to the M segments.",
+        "A segment that cannot be part of the seam turns red when clicked and no line is created on it.",
+        "Available in the 2D and in the 3D window; in 3D the sewable segments are bold and seams are shown in both windows.",
+        "The resulting lines behave as one group when edited.",
+        "A hint next to the pointer says which group, M or N, is being collected.",
+        "When the total length of the M lines differs from that of the N lines, the N length is divided in proportion to the M lines.",
+        "The resulting lines are linked as one M:N seam until they are unlinked."
+      ],
+      "sources": [
+        115000497727,
+        115012380868,
+        360001771067
+      ]
+    },
+    {
+      "key": "sewing.segment-sewing.notch-snap",
+      "area": "sewing",
+      "name": "Sewing lines split at notches",
+      "name_es": "Líneas de costura divididas en los piquetes",
+      "ref": "Divide Sewing Lines Based on Notches",
+      "kind": "concept",
+      "summary": "Segment Sewing in the 2D window treats notches as division points, so a sewing line can start or stop at a notch without first adding a segment point there.",
+      "summary_es": "Segment Sewing en la ventana 2D trata las muescas como puntos de división, de modo que una línea de costura puede empezar o terminar en una muesca sin añadir antes un punto de segmento ahí.",
+      "where": "2D Toolbar ▶ Segment Sewing",
+      "behaviour": [
+        "Sewing lines snap to notches while they are being created."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        360001072327
+      ]
+    },
+    {
+      "key": "sewing.segment-sewing.notch-split",
+      "area": "sewing",
+      "name": "Segment sewing up to notches",
+      "name_es": "Costura por segmentos hasta los piquetes",
+      "ref": "Divide Sewing Lines Based on Notches",
+      "kind": "concept",
+      "summary": "Segment sewing treats notches as division points, so a sewing line can start or end at a notch without adding a point to the segment.",
+      "summary_es": "Segment Sewing trata las muescas como puntos de división, de modo que una línea de costura puede empezar o terminar en una muesca sin añadir un punto al segmento.",
+      "where": "2D toolbar ▶ Segment Sewing",
+      "behaviour": [
+        "The sewing line snaps to the notches of the segment."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115012381248
+      ]
+    },
+    {
+      "key": "sewing.segment-sewing.one-to-n",
+      "area": "sewing",
+      "name": "Sew one segment to several",
+      "name_es": "Coser un segmento con varios",
+      "ref": "1:N Segment Sewing",
+      "kind": "tool",
+      "summary": "Sews several segments in a row to one single segment, using the Segment Sewing tool with Shift held.",
+      "summary_es": "Cose varios segmentos seguidos a un único segmento con la herramienta Segment Sewing y Shift pulsado.",
+      "where": "Main Menu ▶ Sewing ▶ Segment Sewing; 2D or 3D Toolbar ▶ Segment Sewing",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Hold after choosing the single segment; release to finish."
+        },
+        {
+          "name": "Delete",
+          "type": "modifier",
+          "note": "While adding lines to the group, removes the last line placed."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels everything placed so far in the current operation."
+        }
+      ],
+      "behaviour": [
+        "Pick the single segment first, then hold Shift: the sewing lines turn neon to show the operation is open.",
+        "Still holding Shift, click each of the N segments, checking the notch direction before each click.",
+        "Releasing Shift completes the seam.",
+        "If the total length of the N segments differs from the length of the single segment, the single segment is split into equal parts, one per N segment.",
+        "A segment that cannot be part of the seam turns red when clicked and no line is created on it.",
+        "Available in the 2D and in the 3D window; in 3D the sewable segments are bold and seams are shown in both windows."
+      ],
+      "sources": [
+        115000531068,
+        360001771407
+      ]
+    },
+    {
+      "key": "sewing.select-all-same-property",
+      "area": "sewing",
+      "name": "Select sewing lines with the same property",
+      "name_es": "Seleccionar costuras con la misma propiedad",
+      "ref": "Select All with Same Property",
+      "kind": "action",
+      "summary": "Selects every sewing line whose chosen property has the same value as the clicked sewing line.",
+      "summary_es": "Selecciona todas las líneas de costura cuya propiedad elegida tiene el mismo valor que la línea de costura en la que se hace clic.",
+      "where": "2D window ▶ Edit Sewing tool ▶ right-click on a Sewing Line ▶ Select All with Same Property",
+      "params": [
+        {
+          "name": "Property",
+          "type": "enum",
+          "range": "Fold Strength | Fold Angle",
+          "note": "Which value is compared."
+        }
+      ],
+      "behaviour": [
+        "Fold Strength selects all sewing lines sharing the same Fold Strength value.",
+        "Fold Angle selects all sewing lines sharing the same Fold Angle value."
+      ],
+      "sources": [
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.sewing-line",
+      "area": "sewing",
+      "name": "Sewing line (seam pair)",
+      "name_es": "Línea de costura (par de costura)",
+      "ref": "Sewing Line",
+      "kind": "concept",
+      "summary": "A seam is a relation between two halves, each lying on a pattern outline or on an internal line or shape. During simulation the two halves are pulled together and held joined.",
+      "summary_es": "Una costura es una relación entre dos mitades, cada una situada en un contorno del patrón o en una línea o forma interna. Durante la simulación las dos mitades se atraen y se mantienen unidas.",
+      "where": "",
+      "behaviour": [
+        "Each half is either a whole segment (Segment Sewing) or a free stretch between two points along an outline or internal line (Free Sewing).",
+        "A half can lie on a pattern outline, an internal line or an internal shape.",
+        "A seam can be 1:1, 1:N (one half against several) or M:N (several against several); the M:N members are edited together as a group.",
+        "Seams are shown in both the 2D and the 3D window and can be created in either.",
+        "A seam carries its own properties: line type, fold angle and strength, tension, sublayer order, topstitch or puckering, 3D seamline appearance and fur trimming.",
+        "A seam can be active or inactive, and shown or hidden, independently of its patterns."
+      ],
+      "sources": [
+        115000498767,
+        115000531308,
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.show-sewing",
+      "area": "sewing",
+      "name": "Show sewing lines in 2D",
+      "name_es": "Mostrar líneas de costura en 2D",
+      "ref": "Show Sewing",
+      "kind": "mode",
+      "summary": "Display toggle of the 2D window that shows or hides seams there.",
+      "summary_es": "Alternancia de visualización de la ventana 2D que muestra u oculta las costuras en ella.",
+      "where": "2D Window ▶ Show Sewing icon ▶ Show Sewing",
+      "behaviour": [
+        "Selecting the Edit Sewing tool switches it on automatically."
+      ],
+      "since": "5.0",
+      "sources": [
+        115000528428
+      ]
+    },
+    {
+      "key": "sewing.show-sewing-all",
+      "area": "sewing",
+      "name": "Show all sewing lines",
+      "name_es": "Mostrar todas las líneas de costura",
+      "ref": "Show Sewing (All)",
+      "kind": "action",
+      "summary": "Makes every hidden sewing line visible again in the 2D window.",
+      "summary_es": "Vuelve a hacer visibles en la ventana 2D todas las líneas de costura ocultas.",
+      "where": "2D window ▶ Edit Sewing tool ▶ right-click on a Sewing Line ▶ Show Sewing (All)",
+      "sources": [
+        115012380148
+      ]
+    },
+    {
+      "key": "sewing.sublayer",
+      "area": "sewing",
+      "name": "Seam stacking order (sublayer)",
+      "name_es": "Orden de apilado de la costura (subcapa)",
+      "ref": "Set Sublayer",
+      "kind": "property",
+      "summary": "Gives a seam an explicit order between its two halves, so that a pattern folded onto itself (seam allowances, pleats) stacks the right way and simulates more stably.",
+      "summary_es": "Da a una costura un orden explícito entre sus dos mitades, para que un patrón doblado sobre sí mismo (márgenes de costura, pliegues) se apile en el sentido correcto y simule con más estabilidad.",
+      "where": "Main Menu ▶ Sewing ▶ Edit Sewing; 2D Toolbar ▶ Edit Sewing ▶ select Sewing Lines ▶ Property Editor ▶ Set Sublayer",
+      "params": [
+        {
+          "name": "Set Sublayer",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Switching it on draws a red arrow on the selected seam pair showing the order.",
+        "The half next to the arrow head stays fixed; the half next to the arrow tail is the one that moves according to the setting.",
+        "The change takes effect when simulation is run.",
+        "Unlocks the Reverse Direction option and the Front or Back choice."
+      ],
+      "sources": [
+        115000496367,
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.sublayer.reverse-direction",
+      "area": "sewing",
+      "name": "Swap fixed and moving seam half",
+      "name_es": "Intercambiar mitad fija y mitad móvil",
+      "ref": "Reverse Direction",
+      "kind": "property",
+      "summary": "Exchanges which half of a sublayered seam stays fixed and which one moves.",
+      "summary_es": "Intercambia qué mitad de una costura con subcapa queda fija y cuál se mueve.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ Set Sublayer",
+      "behaviour": [
+        "Only available when Set Sublayer is on.",
+        "The red order arrow flips accordingly."
+      ],
+      "sources": [
+        115000496367,
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.sublayer.side",
+      "area": "sewing",
+      "name": "Sublayer attachment side",
+      "name_es": "Lado de unión de la subcapa",
+      "ref": "Sublayer (Front / Back)",
+      "kind": "property",
+      "summary": "Chooses which face of the fabric, front or back, is joined to the fixed half of a sublayered seam.",
+      "summary_es": "Elige qué cara del tejido, delantera o trasera, se une a la mitad fija de una costura con subcapa.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ Set Sublayer",
+      "params": [
+        {
+          "name": "Sublayer",
+          "type": "enum",
+          "range": "Front | Back"
+        }
+      ],
+      "behaviour": [
+        "Only available when Set Sublayer is on."
+      ],
+      "sources": [
+        115000496367,
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.tack",
+      "area": "sewing",
+      "name": "Tack two garment points together",
+      "name_es": "Hilvanar dos puntos de la prenda",
+      "ref": "Tack (Tack on Garment)",
+      "kind": "tool",
+      "summary": "Temporarily ties one point of the draped garment to another, to try a fit adjustment without changing the pattern.",
+      "summary_es": "Ata temporalmente un punto de la prenda drapeada a otro, para probar un ajuste sin cambiar el patrón.",
+      "where": "Main Menu ▶ Sewing ▶ Tack ▶ Tack; 3D Toolbar ▶ Tack",
+      "behaviour": [
+        "First click on the draped garment creates a point, and a dotted line follows the pointer.",
+        "Second click creates the other point and the tack is drawn as a yellow line.",
+        "The same tack appears on the 2D patterns.",
+        "On the next simulation the two points are held together.",
+        "Tacks can also be created and modified in the 2D window (3.1.0).",
+        "Hovering over the garment shows a purple guide point.",
+        "Click the first spot; a dashed purple line then follows the pointer from it.",
+        "Click the second spot on the garment to set the attaching point.",
+        "The finished tack is highlighted in yellow."
+      ],
+      "sources": [
+        115000511548,
+        360000430887
+      ]
+    },
+    {
+      "key": "sewing.tack-on-avatar",
+      "area": "sewing",
+      "name": "Tack a garment point to the avatar",
+      "name_es": "Hilvanar un punto de la prenda al avatar",
+      "ref": "Tack on Avatar",
+      "kind": "tool",
+      "summary": "Temporarily fixes one point of the garment to a point on the avatar's surface.",
+      "summary_es": "Fija temporalmente un punto de la prenda a un punto de la superficie del avatar.",
+      "where": "Main Menu ▶ Sewing ▶ Tack ▶ Tack on Avatar; 3D Toolbar ▶ Tack on Avatar",
+      "behaviour": [
+        "First click on the 3D garment creates the point; a dotted line follows the pointer and the garment turns semi-transparent so the avatar can be reached.",
+        "Second click on the avatar completes the tack and the garment becomes opaque again.",
+        "The tack is also marked on the corresponding 2D pattern.",
+        "On the next simulation the garment point stays attached to the avatar.",
+        "Hovering over the garment shows a black guide point.",
+        "After the click on the garment, the garment turns translucent so the avatar can be seen.",
+        "A dashed black line follows the pointer from the first spot.",
+        "Click the place on the avatar the garment should be fixed to.",
+        "The finished tack is highlighted in yellow."
+      ],
+      "sources": [
+        115000511648,
+        360000431047
+      ]
+    },
+    {
+      "key": "sewing.tack.copy",
+      "area": "sewing",
+      "name": "Copy tack",
+      "name_es": "Copiar hilván",
+      "ref": "Copy (Tack)",
+      "kind": "action",
+      "summary": "Copies the tack under the pointer so it can be pasted elsewhere.",
+      "summary_es": "Copia la sujeción bajo el cursor para poder pegarla en otro sitio.",
+      "where": "Edit Tack ▶ Right Click Pop-Up Menu (on tack) ▶ Copy",
+      "sources": [
+        360000430987
+      ]
+    },
+    {
+      "key": "sewing.tack.delete",
+      "area": "sewing",
+      "name": "Delete tack",
+      "name_es": "Eliminar hilván",
+      "ref": "Delete (Tack)",
+      "kind": "action",
+      "summary": "Removes the selected tack.",
+      "summary_es": "Elimina la sujeción seleccionada.",
+      "where": "Edit Tack ▶ select a tack ▶ Delete key, or Right Click Pop-Up Menu ▶ Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "The Delete key removes the tack that is selected."
+      ],
+      "sources": [
+        115000511728,
+        360000435168
+      ]
+    },
+    {
+      "key": "sewing.tack.duplicate-symmetric",
+      "area": "sewing",
+      "name": "Duplicate tack to symmetric pattern",
+      "name_es": "Duplicar hilván en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Pattern (Tack)",
+      "kind": "action",
+      "summary": "Creates the same tack at the matching location on the symmetric partner of the pattern.",
+      "summary_es": "Crea la misma sujeción en el lugar correspondiente de la pieza simétrica del patrón.",
+      "where": "Edit Tack ▶ Right Click Pop-Up Menu (on tack) ▶ Duplicate to Symmetric Pattern",
+      "behaviour": [
+        "The selected tack must lie entirely within one pattern for it to be duplicated to that pattern's symmetric partner."
+      ],
+      "sources": [
+        360000430987
+      ]
+    },
+    {
+      "key": "sewing.tack.mirror-paste",
+      "area": "sewing",
+      "name": "Mirror-paste tack",
+      "name_es": "Pegar hilván en espejo",
+      "ref": "Mirror Paste (Tack)",
+      "kind": "action",
+      "summary": "Places a mirrored copy of the copied tack at a clicked location.",
+      "summary_es": "Coloca una copia reflejada de la sujeción copiada en el lugar donde se hace clic.",
+      "where": "Edit Tack ▶ Right Click Pop-Up Menu (on the copied tack) ▶ Mirror Paste",
+      "behaviour": [
+        "A preview follows the pointer in the 2D and 3D windows; a click drops it.",
+        "Any part of the previewed tack that falls outside a pattern is not shown in the 3D window."
+      ],
+      "sources": [
+        360000430987
+      ]
+    },
+    {
+      "key": "sewing.tack.paste",
+      "area": "sewing",
+      "name": "Paste tack",
+      "name_es": "Pegar hilván",
+      "ref": "Paste (Tack)",
+      "kind": "action",
+      "summary": "Places a copy of the copied tack at a clicked location.",
+      "summary_es": "Coloca una copia de la sujeción copiada en el lugar donde se hace clic.",
+      "where": "Edit Tack ▶ Right Click Pop-Up Menu (on the copied tack) ▶ Paste",
+      "behaviour": [
+        "A preview of the tack follows the pointer in both the 2D and the 3D window; a click drops it.",
+        "Any part of the previewed tack that falls outside a pattern is not shown in the 3D window."
+      ],
+      "sources": [
+        360000430987
+      ]
+    },
+    {
+      "key": "sewing.tack.thread-length",
+      "area": "sewing",
+      "name": "Tack thread length",
+      "name_es": "Longitud del hilo del hilván",
+      "ref": "Thread Length (tack)",
+      "kind": "property",
+      "summary": "Length of the thread that joins the two ends of a tack.",
+      "summary_es": "Longitud del hilo que une los dos extremos de una sujeción.",
+      "where": "Property Editor (tack selected with Edit Tack) ▶ Thread Length",
+      "params": [
+        {
+          "name": "Thread Length",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        360000435168
+      ]
+    },
+    {
+      "key": "sewing.tension",
+      "area": "sewing",
+      "name": "Seam tension",
+      "name_es": "Tensión de costura",
+      "ref": "Tension",
+      "kind": "property",
+      "summary": "Shortens or relaxes a seam in simulation to reproduce ease or stretch sewn into a real seam, for cases where the 3D garment looks more stretched than the real one.",
+      "summary_es": "Acorta o relaja una costura en la simulación para reproducir la holgura o el estiramiento cosidos en una costura real, en los casos en que la prenda 3D se ve más estirada que la real.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor",
+      "params": [
+        {
+          "name": "Ease / Stretch",
+          "type": "choice-list",
+          "note": "Options that decide whether the tension is based on the short or the long side; the manual does not show how they are presented."
+        }
+      ],
+      "behaviour": [
+        "Tension is computed relative to the shorter or the longer half of the seam, chosen through the Ease and Stretch options, as in real sewing.",
+        "Its amount is set with the Strength and Ratio properties of the seam."
+      ],
+      "sources": [
+        115002324608
+      ]
+    },
+    {
+      "key": "sewing.tension.ratio",
+      "area": "sewing",
+      "name": "Seam tension ratio",
+      "name_es": "Proporción de la tensión de costura",
+      "ref": "Ratio (Tension)",
+      "kind": "property",
+      "summary": "Proportion by which the seam is tensioned, used to imitate the drape produced by different sewing methods.",
+      "summary_es": "Proporción con la que se tensa la costura, usada para imitar la caída que producen distintos métodos de costura.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ Tension",
+      "params": [
+        {
+          "name": "Ratio",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Works together with Strength; the visible result depends on both.",
+        "The ratio cannot exceed 200 %."
+      ],
+      "sources": [
+        115002324608,
+        360001749347
+      ]
+    },
+    {
+      "key": "sewing.tension.strength",
+      "area": "sewing",
+      "name": "Seam tension strength",
+      "name_es": "Fuerza de la tensión de costura",
+      "ref": "Strength (Tension)",
+      "kind": "property",
+      "summary": "Numeric force with which the seam tension is applied.",
+      "summary_es": "Fuerza numérica con la que se aplica la tensión de la costura.",
+      "where": "Edit Sewing ▶ select a Sewing Line ▶ Property Editor ▶ Tension",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Raising or lowering it makes the tension stronger or weaker.",
+        "Two seams with the same Ratio can drape differently if their Strength differs."
+      ],
+      "sources": [
+        115002324608,
+        360001749347
+      ]
+    },
+    {
+      "key": "sewing.unlink-mn-sewing",
+      "area": "sewing",
+      "name": "Unlink an M:N seam",
+      "name_es": "Desvincular una costura M:N",
+      "ref": "Unlink M:N Sewing",
+      "kind": "action",
+      "summary": "Breaks an M:N seam into independent sewing lines that can then be edited one by one.",
+      "summary_es": "Rompe una costura M:N en líneas de costura independientes que después se pueden editar una a una.",
+      "where": "2D window: right click on the sewing line with the Edit Sewing tool ▶ Unlink M:N Sewing",
+      "sources": [
+        115012380848,
+        115012380868
+      ]
+    }
+  ]
+}

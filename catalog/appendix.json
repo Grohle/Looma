@@ -1,0 +1,291 @@
+{
+  "file": "appendix",
+  "entries": [
+    {
+      "key": "appendix.ai-import.intersecting-outlines",
+      "area": "appendix",
+      "name": "AI import error: intersecting outlines",
+      "name_es": "Error de importación AI: contornos que se cruzan",
+      "ref": "Pattern outlines are intersecting",
+      "kind": "concept",
+      "summary": "Importing fails when lines of a pattern outline cross each other.",
+      "summary_es": "La importación falla cuando las líneas del contorno de un patrón se cruzan entre sí.",
+      "where": "Main Menu ▶ File ▶ Import ▶ Adobe (AI/PDF)",
+      "behaviour": [
+        "Fix the crossing lines in the drawing program and import again.",
+        "Workaround without editing the shapes: draw a rectangle around the offending patterns, save, and import so that they arrive as internal lines of that rectangle; convert them to patterns afterwards with the Trace tool or Clone as Pattern."
+      ],
+      "sources": [
+        115011091788
+      ]
+    },
+    {
+      "key": "appendix.ai-import.points-too-close",
+      "area": "appendix",
+      "name": "AI import error: points too close",
+      "name_es": "Error de importación AI: puntos demasiado juntos",
+      "ref": "There are Pattern points that are too close together",
+      "kind": "concept",
+      "summary": "Importing an Illustrator file fails when two points of a pattern outline lie closer together than the importer tolerates.",
+      "summary_es": "La importación de un archivo de Illustrator falla cuando dos puntos del contorno de un patrón están más juntos de lo que tolera el importador.",
+      "where": "Main Menu ▶ File ▶ Import ▶ Adobe (AI/PDF)",
+      "behaviour": [
+        "Fix in the drawing program: delete one of the two points and rejoin the path (Average and Join).",
+        "Fix at import: in File ▶ Import ▶ Adobe (AI/PDF), clear Auto Scale and raise the Scale percentage or pick a larger pattern unit; repeat with larger values if it still fails.",
+        "Changing scale or unit means the imported pattern may no longer have its original size."
+      ],
+      "sources": [
+        115011091788
+      ]
+    },
+    {
+      "key": "appendix.ai-import.unsupported-file",
+      "area": "appendix",
+      "name": "AI import error: unsupported file type",
+      "name_es": "Error de importación AI: tipo de archivo no admitido",
+      "ref": "This is an unsupported file type.",
+      "kind": "concept",
+      "summary": "Importing fails with an unsupported-type message when the file was saved without embedded PDF data or when a pattern outline is an open path.",
+      "summary_es": "La importación falla con un mensaje de tipo no admitido cuando el archivo se guardó sin los datos PDF incrustados o cuando el contorno de un patrón es un trazado abierto.",
+      "where": "Main Menu ▶ File ▶ Import ▶ Adobe (AI/PDF)",
+      "behaviour": [
+        "Cause A: the file was saved from Illustrator without Create PDF Compatible File; save again with that option ticked.",
+        "Cause B: an outline is disconnected; rejoin it (Average and Join) and save.",
+        "The rectangle-and-internal-lines workaround applies here too."
+      ],
+      "sources": [
+        115011091788
+      ]
+    },
+    {
+      "key": "appendix.dongle-driver",
+      "area": "appendix",
+      "name": "Hardware-key driver install and removal",
+      "name_es": "Instalación y eliminación del controlador de la llave",
+      "ref": "HASP driver settings for CLO offline-auth products",
+      "kind": "concept",
+      "summary": "The driver for the hardware key is installed with the application but sometimes fails; it can be installed, purged and reinstalled by hand on each operating system.",
+      "summary_es": "El controlador de la llave de hardware se instala con la aplicación, pero a veces falla; se puede instalar, purgar y reinstalar a mano en cada sistema operativo.",
+      "where": "",
+      "behaviour": [
+        "Windows: run the driver installer from a command prompt with -i to install, or with -purge -r to remove before reinstalling.",
+        "Success is confirmed when http://localhost:1947 shows the admin page.",
+        "macOS: remove all keys, mount the runtime disk image, run the install item, allow incoming connections for the licence daemon if asked, open the admin page (retry after 10 seconds or reboot), then insert the key and check it under Sentinel Keys.",
+        "macOS reinstall: remove keys, run the uninstall item from the same image, reboot, install again; skipping this order can leave keys undetectable in both directions.",
+        "Known problems: an 'invalid XML scope (36)' error with a network key and an outdated Mac driver, cured by a newer driver; mounting several driver images at once hides files; the driver can take a few seconds to start and occasionally needs a reboot.",
+        "Drivers are published for Windows, macOS and Linux."
+      ],
+      "sources": [
+        115000558507
+      ]
+    },
+    {
+      "key": "appendix.dongle-errors",
+      "area": "appendix",
+      "name": "Hardware-key error codes",
+      "name_es": "Códigos de error de la llave física",
+      "ref": "HASP Error Message",
+      "kind": "concept",
+      "summary": "The error codes shown when authentication through a hardware key fails, with their causes and remedies.",
+      "summary_es": "Los códigos de error que aparecen cuando falla la autenticación con la llave de hardware, con sus causas y sus soluciones.",
+      "where": "",
+      "behaviour": [
+        "H0040 (communication error between local and remote licence managers): server and client cannot talk. Check that the licence manager service is running (start or restart it, reboot), that both machines run the same driver version (shown under Diagnostics), and that port 1947 is not blocked or taken by another program.",
+        "H0031 (feature not found): the key is seen but the installed edition does not match it, e.g. a stand-alone build with a network key; reinstall with the matching installer.",
+        "H0007 (key not found): the key is not plugged in, the client cannot see the server holding it (network edition), or the licence manager service failed to start. Check the key's red light and whether it is listed in the admin page; otherwise reinstall the driver.",
+        "H0038 (too many concurrent users): more users than purchased seats; the last one to connect is refused. Sessions are listed under Sentinel Keys ▶ Sessions in the admin page, where an unauthorised session can be disconnected.",
+        "H0033 (cannot access the run-time environment): the key driver is missing or damaged; if http://localhost:1947 does not show the admin page, reinstall the driver."
+      ],
+      "sources": [
+        115000615488,
+        115012930548
+      ]
+    },
+    {
+      "key": "appendix.faq-bags",
+      "area": "appendix",
+      "name": "Making bags",
+      "name_es": "Confección de bolsos",
+      "ref": "Can I use CLO to make bags?",
+      "kind": "concept",
+      "summary": "The application is also used for fabric bags, from simple canvas totes to complex utility backpacks.",
+      "summary_es": "La aplicación también se usa para bolsos de tejido, desde sencillas bolsas de lona hasta mochilas de trabajo complejas.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Online tutorials on bags are on the vendor's YouTube channel.",
+        "Examples made by users can be seen on CLO-SET CONNECT."
+      ],
+      "sources": [
+        115013661347
+      ]
+    },
+    {
+      "key": "appendix.faq-time-to-create",
+      "area": "appendix",
+      "name": "Typical time to build a garment",
+      "name_es": "Tiempo habitual para crear una prenda",
+      "ref": "How long does it take to create a 3D garment?",
+      "kind": "concept",
+      "summary": "Building a 3D garment takes from about 2 minutes for a simple T-shirt to about 2 hours for a complex jacket.",
+      "summary_es": "Crear una prenda en 3D lleva desde unos 2 minutos para una camiseta sencilla hasta unas 2 horas para una chaqueta compleja.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "sources": [
+        115013212267
+      ]
+    },
+    {
+      "key": "appendix.intel-graphics-driver-fix",
+      "area": "appendix",
+      "name": "Launch failure with Intel integrated graphics",
+      "name_es": "Fallo de arranque con gráficos Intel integrados",
+      "ref": "How to Fix the Error using Intel Graphics Card",
+      "kind": "concept",
+      "summary": "Background on a start-up crash seen with Intel HD Graphics: it is blamed on a display driver replaced by Windows automatic updates, and the cure is to stop driver updates and reinstall the manufacturer's driver.",
+      "summary_es": "Antecedentes de un fallo al arrancar con Intel HD Graphics: se atribuye a un controlador de pantalla sustituido por las actualizaciones automáticas de Windows, y la solución es bloquear las actualizaciones de controladores y reinstalar el controlador del fabricante.",
+      "where": "",
+      "behaviour": [
+        "Step one disables driver delivery through Windows Update with the group-policy editor; that policy is missing on Home editions of Windows, where a discrete graphics card is advised instead.",
+        "The display adapter and its driver software are then uninstalled, Windows is rebooted, and the driver is reinstalled with the manufacturer's support assistant; the article checks for driver version 23.20.16.4901.",
+        "If the error persists, the generic Intel graphics driver package is installed over the previous one."
+      ],
+      "platform": "Windows",
+      "sources": [
+        360001773247
+      ]
+    },
+    {
+      "key": "appendix.license-key-update",
+      "area": "appendix",
+      "name": "Updating a hardware licence key",
+      "name_es": "Actualización de una llave de licencia física",
+      "ref": "License Key Update (C2V / V2C)",
+      "kind": "concept",
+      "summary": "Network-licence customers change what a dongle authorises (account data, product type, number of seats) by exchanging two files with support instead of replacing the key.",
+      "summary_es": "Los clientes con licencia de red cambian lo que autoriza un dongle (datos de la cuenta, tipo de producto, número de puestos) intercambiando dos archivos con el soporte técnico en lugar de sustituir la llave.",
+      "where": "Update_License.exe utility; licence manager admin page ▶ Update/Attach",
+      "behaviour": [
+        "A C2V file goes from the customer to the vendor; a V2C file comes back.",
+        "The C2V file is produced with the key plugged in by running the update utility and choosing Collect Information.",
+        "The returned V2C file is applied in the admin page: Update/Attach ▶ Choose File ▶ Apply File.",
+        "The result is verified at http://localhost:1947 by opening the key's Features and checking the seat number.",
+        "Available on Windows only."
+      ],
+      "platform": "Windows",
+      "sources": [
+        115000574527
+      ]
+    },
+    {
+      "key": "appendix.macos-unidentified-developer",
+      "area": "appendix",
+      "name": "macOS gatekeeper warnings",
+      "name_es": "Avisos de seguridad de macOS",
+      "ref": "[Mac] Open an App from Unidentified Developer",
+      "kind": "concept",
+      "summary": "On macOS the system may warn that the application comes from an unidentified developer, is unverified or was downloaded from the Internet when it is installed, updated or first launched.",
+      "summary_es": "En macOS, el sistema puede avisar de que la aplicación procede de un desarrollador no identificado, no está verificada o se descargó de Internet cuando se instala, se actualiza o se abre por primera vez.",
+      "where": "",
+      "behaviour": [
+        "Older advice: in Security & Privacy allow apps downloaded from Anywhere, or from the App Store and identified developers when Anywhere is not offered.",
+        "Current advice: choose Show in Finder, then right-click the app and choose Open; the second warning includes an Open button.",
+        "The vendor states its builds carry a verified developer signature and Apple notarisation, and that the official site is the only safe download source."
+      ],
+      "platform": "macOS",
+      "sources": [
+        115005385707,
+        360042697774
+      ]
+    },
+    {
+      "key": "appendix.network-license.over-internet",
+      "area": "appendix",
+      "name": "Dongle licence server across the Internet",
+      "name_es": "Servidor de licencias con llave a través de Internet",
+      "ref": "Guide for Installing Network Version on the Internet Environment",
+      "kind": "concept",
+      "summary": "Set-up needed when the server holding the hardware key and the client PCs are not on the same local network.",
+      "summary_es": "Configuración necesaria cuando el servidor que contiene la llave de hardware y los PC cliente no están en la misma red local.",
+      "where": "Licence manager admin page in a browser: http://localhost:1947",
+      "behaviour": [
+        "Server: plug in the key and install the key driver (normally installed with the application; manually when installation failed or the server only hosts the key).",
+        "Server and client: port 1947 must be open in the firewall; the driver usually opens it but sometimes fails to.",
+        "Server: give the machine a static local IP so port forwarding survives router restarts.",
+        "Router: forward port 1947 for both TCP and UDP to the server's local IP.",
+        "Client: install the network edition, then in the admin page ▶ Configuration ▶ Access to Remote License Managers tick Aggressive Search for Remote License and enter the server's external (public) IP, which differs from its local IP."
+      ],
+      "sources": [
+        115000617048
+      ]
+    },
+    {
+      "key": "appendix.network-license.same-network",
+      "area": "appendix",
+      "name": "Dongle licence server on a local network",
+      "name_es": "Servidor de licencias con llave en red local",
+      "ref": "Guide for Installing Network Version in the Same Network Environment",
+      "kind": "concept",
+      "summary": "With the network (dongle) licence, a server PC holds the hardware key and client PCs on the same local network normally find it with no configuration; this covers what to do when a client does not.",
+      "summary_es": "Con la licencia de red (dongle), un PC servidor contiene la llave de hardware y los PC cliente de la misma red local suelen encontrarla sin configurar nada; aquí se explica qué hacer cuando un cliente no la encuentra.",
+      "where": "Licence manager admin page in a browser: http://localhost:1947",
+      "behaviour": [
+        "First check on the server that the key driver's admin page opens; if it does not, the driver must be reinstalled.",
+        "On the client, open the admin page ▶ Configuration ▶ Access to Remote License Managers, tick Aggressive Search for Remote Licenses, enter the server PC's IP address under Specify Search Parameters and Submit.",
+        "After about 10 seconds the key should be listed; if not, server and client are probably on different networks and the Internet set-up applies.",
+        "The server's IP address is read with ipconfig in a command prompt."
+      ],
+      "sources": [
+        115000298008,
+        115000574927
+      ]
+    },
+    {
+      "key": "appendix.network-license.windows-install",
+      "area": "appendix",
+      "name": "Installing the network edition on Windows",
+      "name_es": "Instalación de la edición en red en Windows",
+      "ref": "Windows - CLO Network Version Installation",
+      "kind": "concept",
+      "summary": "The installer steps of the network-licensed edition on Windows, followed by pointing the client at the licence server.",
+      "summary_es": "Los pasos del instalador de la edición con licencia de red en Windows y, después, cómo indicar al cliente dónde está el servidor de licencias.",
+      "where": "",
+      "behaviour": [
+        "Installer pages: welcome, licence agreement (I Agree), install location, Start Menu folder, install (under a minute), Finish.",
+        "Assets downloaded with a previous version are kept when a new version is installed (since 5.0.0).",
+        "After installation the licence server is configured through the key driver's admin page, as for the same-network case."
+      ],
+      "platform": "Windows",
+      "sources": [
+        115000298008
+      ]
+    },
+    {
+      "key": "appendix.tooltip-links",
+      "area": "appendix",
+      "name": "Manual and tutorial links on tooltips",
+      "name_es": "Enlaces a manual y tutorial en las ayudas",
+      "ref": "Manual / Tutorial links on tooltips",
+      "kind": "action",
+      "summary": "Hovering over a tool icon shows a tooltip with two links: one opens that tool's manual page, the other its tutorial video, both in the web browser.",
+      "summary_es": "Al pasar el ratón por el icono de una herramienta aparece una información emergente con dos enlaces: uno abre la página del manual de esa herramienta y el otro su vídeo tutorial, ambos en el navegador web.",
+      "where": "Hover the pointer over any tool icon",
+      "params": [
+        {
+          "name": "Manual",
+          "type": "modifier",
+          "note": "Link that opens the manual page of the tool."
+        },
+        {
+          "name": "Tutorial",
+          "type": "modifier",
+          "note": "Link that opens the tutorial for the tool."
+        }
+      ],
+      "behaviour": [
+        "The links can be hidden in the user settings."
+      ],
+      "sources": [
+        360000435028
+      ]
+    }
+  ]
+}

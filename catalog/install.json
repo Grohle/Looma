@@ -1,0 +1,836 @@
+{
+  "file": "install",
+  "entries": [
+    {
+      "key": "install.4k-display",
+      "area": "install",
+      "name": "4K display support",
+      "name_es": "Compatibilidad con pantallas 4K",
+      "ref": "Is 4K supported by CLO?",
+      "kind": "concept",
+      "summary": "The reference product supports 4K displays.",
+      "summary_es": "El producto de referencia es compatible con pantallas 4K.",
+      "where": "",
+      "since": "4.0.0",
+      "sources": [
+        115012564767
+      ]
+    },
+    {
+      "key": "install.check-computer-spec",
+      "area": "install",
+      "name": "Checking the computer's specification",
+      "name_es": "Comprobar las especificaciones del equipo",
+      "ref": "How can I check my computer specification?",
+      "kind": "concept",
+      "summary": "How a user finds out the hardware of their machine, typically to send it to support.",
+      "summary_es": "Cómo averigua un usuario el hardware de su equipo, normalmente para enviárselo al servicio de asistencia.",
+      "where": "",
+      "behaviour": [
+        "Windows: run dxdiag from the Run box (Windows+R), choose Save All Information and save the report as a text file.",
+        "Windows, other routes: the computer's Properties page (CPU, memory, Windows version), System Information (msinfo32), the graphics driver's control panel, or third-party tools.",
+        "Mac: About This Mac.",
+        "One of the two articles is written in Korean."
+      ],
+      "sources": [
+        115012914627,
+        360042411234
+      ]
+    },
+    {
+      "key": "install.cpu-cores",
+      "area": "install",
+      "name": "CPU core recommendation",
+      "name_es": "Recomendación de núcleos de CPU",
+      "ref": "More than 4 CPU cores",
+      "kind": "concept",
+      "summary": "The reference product gets faster with higher clock speed and more cores, but gains little beyond four cores.",
+      "summary_es": "El producto de referencia va más rápido con mayor frecuencia de reloj y más núcleos, pero apenas gana nada por encima de cuatro núcleos.",
+      "where": "",
+      "behaviour": [
+        "Recommended as cost-effective: four cores of 3.5 to 4.0 GHz or faster each."
+      ],
+      "sources": [
+        360001049088
+      ]
+    },
+    {
+      "key": "install.disk-access-rights",
+      "area": "install",
+      "name": "File permissions the application needs",
+      "name_es": "Permisos de archivo que necesita la aplicación",
+      "ref": "Disk access rights required when CLO is running",
+      "kind": "concept",
+      "summary": "The application needs read and write permission on the computer's storage; without it installation, start-up, asset download or saving can fail.",
+      "summary_es": "La aplicación necesita permiso de lectura y escritura en el almacenamiento del ordenador; sin él pueden fallar la instalación, el arranque, la descarga de recursos o el guardado.",
+      "where": "",
+      "behaviour": [
+        "Symptoms: write error during install, no response at launch or in certain functions, default assets (avatars, garments) missing after install, cannot save to some folders, hangs or crashes on load or save, a 'You don't have permission to download' warning.",
+        "Windows: install with Run as administrator; if the user cannot be an administrator, grant the Users group Read & execute, Read and Write on the program's executable (Properties ▶ Security).",
+        "macOS: add the app under System Settings ▶ Privacy & Security ▶ Full Disk Access and switch it on."
+      ],
+      "sources": [
+        17074279996697
+      ]
+    },
+    {
+      "key": "install.download-installer",
+      "area": "install",
+      "name": "Downloading the installer",
+      "name_es": "Descarga del instalador",
+      "ref": "How do I download the installer?",
+      "kind": "concept",
+      "summary": "Installers are downloaded from the vendor's website by signed-in users with an active subscription or trial; earlier releases are available from the same page.",
+      "summary_es": "Los instaladores se descargan de la web del fabricante con la sesión iniciada y una suscripción o prueba activa; las versiones anteriores están disponibles en la misma página.",
+      "where": "Vendor website ▶ Download (footer link)",
+      "behaviour": [
+        "Without a valid licence the download button is disabled or the software cannot be logged into.",
+        "Accounts created on or after 19 March 2024 can only download 2024.0.1 or later.",
+        "Only installers that correspond to licences the account owns are listed; previous versions are grouped by release year under View previous releases.",
+        "An account holding both a personal and an organisation licence switches between an individual tab (stand-alone online-auth build) and an enterprise tab (network online-auth build).",
+        "Enterprise and academic customers get their download link from the sales team.",
+        "Recommended install locations are the system defaults: C:\\Program Files on Windows and /Applications on macOS."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115015356927
+      ]
+    },
+    {
+      "key": "install.editions",
+      "area": "install",
+      "name": "Installer editions by licence type",
+      "name_es": "Ediciones del instalador según la licencia",
+      "ref": "Standalone / Network / OnlineAuth",
+      "kind": "concept",
+      "summary": "The reference product ships as four differently authenticated builds, and a licence only works with the matching one.",
+      "summary_es": "El producto de referencia se distribuye en cuatro compilaciones con distinta autenticación, y una licencia solo funciona con la que le corresponde.",
+      "where": "",
+      "behaviour": [
+        "Build names: Standalone, Network, Standalone OnlineAuth and Network OnlineAuth.",
+        "Individual subscriptions use Standalone OnlineAuth; installing another build makes login fail.",
+        "The non-online builds authenticate against a hardware key: locally for Standalone, on a server PC for Network.",
+        "Using a stand-alone build with a network key (or the reverse) produces the 'feature not found' key error."
+      ],
+      "sources": [
+        115000615488,
+        115013872467,
+        4409404113177
+      ]
+    },
+    {
+      "key": "install.file-corruption",
+      "area": "install",
+      "name": "Causes of project file corruption",
+      "name_es": "Causas de corrupción de archivos de proyecto",
+      "ref": "How to Prevent CLO File Corruption",
+      "kind": "concept",
+      "summary": "Why project (.zprj) and garment (.zpac) files become unreadable and how to avoid it.",
+      "summary_es": "Por qué los archivos de proyecto (.zprj) y de prenda (.zpac) se vuelven ilegibles y cómo evitarlo.",
+      "where": "",
+      "behaviour": [
+        "Symptoms: a read failure on the project at launch, an unreadable-file message on open, a cannot-save message, or a very long open that ends in failure.",
+        "Cause 1: disk full while saving; at least 20 GB of free space is advised.",
+        "Cause 2: failing disk or bad connection.",
+        "Cause 3: missing or partial read/write permission.",
+        "Cause 4: security software blocking or altering the files the application writes.",
+        "Cause 5: two or more instances of the application running at once; final saves should be made with a single instance.",
+        "Cause 6: external storage (USB stick, portable disk) disconnecting or reporting a copy as done before it is; compare file sizes after copying.",
+        "Cause 7: network drives and cloud-sync folders (for example a synced Desktop or Documents); exclude the folders the application uses from syncing.",
+        "Size clue: a project with the basic T-shirt and basic avatar is about 20 MB; a file under 1 MB has lost all garment data and cannot be recovered.",
+        "Long animation recordings of heavy garments make large, fragile files; recording in sections reduces the risk.",
+        "On macOS nothing should be saved inside the application bundle, because reinstalling or live-updating replaces its whole content.",
+        "The vendor attempts recovery of files sent through support; files over 50 MB are sent by a cloud-sharing link."
+      ],
+      "sources": [
+        23206278838681
+      ]
+    },
+    {
+      "key": "install.firewall",
+      "area": "install",
+      "name": "Firewall configuration",
+      "name_es": "Configuración del cortafuegos",
+      "ref": "Do I need to configure my firewall to use CLO?",
+      "kind": "concept",
+      "summary": "The reference product needs an internet connection but no special firewall rules; enterprise customers whose company policy requires rules are told to ask the vendor.",
+      "summary_es": "El producto de referencia necesita conexión a internet, pero ninguna regla de firewall especial; a los clientes de empresa cuya política obligue a tener reglas se les indica que pregunten al fabricante.",
+      "where": "",
+      "sources": [
+        115012765927
+      ]
+    },
+    {
+      "key": "install.firewall-allowlist",
+      "area": "install",
+      "name": "Corporate firewall allow-list",
+      "name_es": "Lista de permitidos del cortafuegos corporativo",
+      "ref": "Corporate Firewall Setup and Allow-listing CLO Endpoints",
+      "kind": "concept",
+      "summary": "What an enterprise network has to let through for login and asset download to work.",
+      "summary_es": "Qué debe dejar pasar una red de empresa para que funcionen el inicio de sesión y la descarga de recursos.",
+      "where": "",
+      "behaviour": [
+        "Authentication uses HTTPS only, so only port 443 is involved.",
+        "The vendor publishes fixed authentication-server addresses (one for all regions, one for mainland China) and two wildcard domains, one for the product site and one for the cloud service.",
+        "Certificate (peer) verification inside the program was off up to 6.1 and is on from 6.2, so SSL inspection on the corporate network has to exempt the program.",
+        "Failing in-app asset downloads are cured by allow-listing the cloud service's domain.",
+        "Firewalls built into Windows and macOS need no such configuration."
+      ],
+      "sources": [
+        115013872467,
+        4422839218713
+      ]
+    },
+    {
+      "key": "install.gpu-check",
+      "area": "install",
+      "name": "Graphics card check at launch",
+      "name_es": "Comprobación de la tarjeta gráfica al iniciar",
+      "ref": "Graphics card / OpenGL version warning",
+      "kind": "concept",
+      "summary": "At start-up the application inspects the graphics card and driver and warns when the card is unsupported or the driver is outdated.",
+      "summary_es": "Al arrancar, la aplicación revisa la tarjeta gráfica y el controlador y avisa cuando la tarjeta no es compatible o el controlador está desactualizado.",
+      "where": "Shown at launch",
+      "behaviour": [
+        "Typical symptoms of a graphics problem: a graphics-API version warning at launch, broken textures or strange rendering, GPU simulation or rendering slower than the hardware should allow.",
+        "Remedy: identify the GPU model (Performance tab of the Windows Task Manager), install the newest driver from the GPU maker for that exact machine type (laptop, desktop, workstation and server drivers differ), preferably with administrator rights, and reboot if asked.",
+        "On a desktop, the monitor cable must be plugged into the discrete card, not the motherboard output, or the integrated GPU is used; all monitors go on the discrete card.",
+        "On laptops with two GPUs, the high-performance GPU should be chosen for the application in the vendor control panel.",
+        "Drivers from the manufacturer are newer than those delivered by Windows Update; updating at least every 6 months is advised."
+      ],
+      "sources": [
+        115000296768
+      ]
+    },
+    {
+      "key": "install.graphics-api",
+      "area": "install",
+      "name": "Graphics API of the 3D view",
+      "name_es": "API gráfica de la vista 3D",
+      "ref": "Vulkan (2026.2) / OpenGL",
+      "kind": "concept",
+      "summary": "From 2026.2 the 3D view is drawn with Vulkan instead of OpenGL, which raises the GPU requirement to a card and driver supporting Vulkan 1.3 or later.",
+      "summary_es": "A partir de 2026.2 la vista 3D se dibuja con Vulkan en lugar de OpenGL, lo que eleva el requisito de GPU a una tarjeta y un controlador compatibles con Vulkan 1.3 o posterior.",
+      "where": "",
+      "behaviour": [
+        "One footnote ties the change to Windows only; the summary at the top of the page states it without that limit.",
+        "Earlier versions required OpenGL (printed as 1.6 or higher); integrated mobile GPUs without full OpenGL support could fail to launch the program."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115000307168
+      ]
+    },
+    {
+      "key": "install.intel-hd-graphics-crash",
+      "area": "install",
+      "name": "Crash on Intel HD Graphics 530/630",
+      "name_es": "Cierre inesperado con Intel HD Graphics 530/630",
+      "ref": "Intel HD Graphic 530 (or 630) crash on launch",
+      "kind": "concept",
+      "summary": "Known issue of the reference product: it closes immediately at start-up on machines using Intel HD Graphics 530 or 630, with the fix described in a separate article.",
+      "summary_es": "Problema conocido del producto de referencia: se cierra nada más arrancar en equipos que usan Intel HD Graphics 530 o 630; la solución se describe en un artículo aparte.",
+      "where": "",
+      "behaviour": [
+        "The fix itself is not part of the articles read for this file."
+      ],
+      "sources": [
+        360001315067
+      ]
+    },
+    {
+      "key": "install.linux",
+      "area": "install",
+      "name": "Linux availability",
+      "name_es": "Disponibilidad en Linux",
+      "ref": "Does CLO offer a Linux version?",
+      "kind": "concept",
+      "summary": "The reference product has no Linux version and no plan to make one; interested companies are invited to file a feature request.",
+      "summary_es": "El producto de referencia no tiene versión para Linux ni planes de hacerla; las empresas interesadas pueden enviar una solicitud de función.",
+      "where": "",
+      "sources": [
+        115012535567
+      ]
+    },
+    {
+      "key": "install.login-error-400",
+      "area": "install",
+      "name": "Login failure with error 400 or 10002",
+      "name_es": "Fallo de inicio de sesión con error 400 o 10002",
+      "ref": "How to Solve \"Error Code 400\" Login Failure",
+      "kind": "concept",
+      "summary": "Causes of the login error that appeared after the vendor merged its service accounts and moved the desktop login to a web sign-in.",
+      "summary_es": "Causas del error de inicio de sesión que apareció cuando el fabricante unificó sus cuentas de servicio y trasladó el inicio de sesión de escritorio a un acceso web.",
+      "where": "",
+      "behaviour": [
+        "From version 2024.0 the desktop program logs in through the cloud service's web page instead of an ID and password typed into the login window; 6.x and 7.x keep the typed login.",
+        "A mismatch between old and merged account data, or stale account data in the browser, makes login fail.",
+        "Causes and cures: security software blocking the program's Internet access (allow it); insufficient file permissions (grant administrator rights); wrong cloud password (reset it); strict browser security or stale cache (use another browser or clear the cache); configuration damaged by an update (completely uninstall and reinstall)."
+      ],
+      "sources": [
+        36700555249561
+      ]
+    },
+    {
+      "key": "install.login-firewall-option",
+      "area": "install",
+      "name": "Firewall option in the login window",
+      "name_es": "Opción de cortafuegos en la ventana de inicio de sesión",
+      "ref": "Firewall option (login window)",
+      "kind": "setting",
+      "summary": "A checkbox in the login window for users behind a corporate firewall product.",
+      "summary_es": "Una casilla en la ventana de inicio de sesión para usuarios que están detrás de un producto de firewall corporativo.",
+      "where": "Login window",
+      "params": [
+        {
+          "name": "Firewall",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Intended only for corporate firewall solutions, not for the firewall of the operating system."
+      ],
+      "sources": [
+        4422839218713
+      ]
+    },
+    {
+      "key": "install.login-network-error",
+      "area": "install",
+      "name": "Login blocked by a network problem",
+      "name_es": "Inicio de sesión bloqueado por un problema de red",
+      "ref": "\"Due to a network issue, you are unable to login at this time\" / \"Delayed network connection\"",
+      "kind": "concept",
+      "summary": "The six situations that produce the network-related login messages.",
+      "summary_es": "Las seis situaciones que producen los mensajes de inicio de sesión relacionados con la red.",
+      "where": "",
+      "behaviour": [
+        "No Internet connection.",
+        "A slow route to the authentication server; support can change the authentication type.",
+        "Antivirus software interfering.",
+        "The PC's own firewall.",
+        "A company firewall.",
+        "A proxy server configuration."
+      ],
+      "sources": [
+        115014278108
+      ]
+    },
+    {
+      "key": "install.login-restricted-version",
+      "area": "install",
+      "name": "Login refused for withdrawn versions",
+      "name_es": "Inicio de sesión rechazado en versiones retiradas",
+      "ref": "Restricting Logins For This Version",
+      "kind": "concept",
+      "summary": "Some released versions refuse to log in: when a version is found to have a defect that harms the user's work, its distribution stops and logins from it are blocked.",
+      "summary_es": "Algunas versiones publicadas se niegan a iniciar sesión: cuando se detecta que una versión tiene un defecto que perjudica el trabajo del usuario, se detiene su distribución y se bloquean los inicios de sesión desde ella.",
+      "where": "Login window",
+      "behaviour": [
+        "Covers versions the vendor calls deprecated and old open-beta builds.",
+        "The cure is to quit and install the latest version."
+      ],
+      "sources": [
+        17427559323673
+      ]
+    },
+    {
+      "key": "install.offline-licence-files",
+      "area": "install",
+      "name": "Offline licence request and registration",
+      "name_es": "Solicitud y registro de licencia sin conexión",
+      "ref": "Create HW File / Register LCN File",
+      "kind": "action",
+      "summary": "For licences authorised without an online check: the login window writes a hardware-identity file that is sent to support, and registers the licence file received in return.",
+      "summary_es": "Para licencias autorizadas sin comprobación en línea: la ventana de inicio de sesión genera un archivo de identidad de hardware que se envía al servicio de asistencia y registra el archivo de licencia que se recibe a cambio.",
+      "where": "Login window (expanded) ▶ Create HW File / Register LCN File",
+      "params": [
+        {
+          "name": ".HW file",
+          "type": "file",
+          "note": "Created by the program; to be named after the user ID."
+        },
+        {
+          "name": ".LCN file",
+          "type": "file",
+          "note": "Supplied by the vendor's support and registered in the login window."
+        }
+      ],
+      "behaviour": [
+        "The login window has to be expanded to reveal the buttons, and its checkboxes set as illustrated in the article (shown only as pictures).",
+        "After registration a 'Registered' mark appears under the Register LCN File button and Log In starts the program."
+      ],
+      "sources": [
+        115000575127
+      ]
+    },
+    {
+      "key": "install.performance",
+      "area": "install",
+      "name": "Performance guidance",
+      "name_es": "Recomendaciones de rendimiento",
+      "ref": "How to Speed Up CLO",
+      "kind": "concept",
+      "summary": "The factors the vendor lists as slowing the application down, across user settings, file content and simulation choices.",
+      "summary_es": "Los factores que el fabricante señala como causantes de que la aplicación vaya más lenta, entre ajustes del usuario, contenido del archivo y opciones de simulación.",
+      "where": "",
+      "behaviour": [
+        "Particle distance defaults to 20; lower values add realism but multiply vertex counts and computation several to tens of times. Designing at a coarse value and refining afterwards is advised.",
+        "3D-object (OBJ) topstitches subdivide long narrow strips of mesh finely; use them only where needed and texture-type topstitches elsewhere.",
+        "Projects with recorded animation or imported motion are several to tens of times larger, slower to open and save, and easier to damage.",
+        "Custom avatars and heavy OBJ or FBX trims slow a project; the program is optimised for the vendor's own avatars.",
+        "Texture or graphic images above 4000x4000 pixels can cause speed problems; reduce their resolution.",
+        "Very high export resolutions can freeze the program. For PDF export and 2D snapshots the default is 127 ppi; above 200 ppi image and file size balloon and saving as PDF may fail.",
+        "For rendering, begin small and at the default resolution, then step up.",
+        "Projects made in certain old versions can be slow in new ones; saving again in the latest version may cure it.",
+        "Graphic-option defaults (normal blending, default rendering, image resolution) are recommended unless there is a reason to change them.",
+        "The example measurement: a halter-neck dress of 6 patterns, 0 trims, 20 sewing lines and 15261 vertices at particle distance 10 simulates at about 52 fps in Normal CPU mode.",
+        "The program uses the network only for login, logout, asset download, cloud upload and download, and sending crash logs, so connection speed barely affects performance.",
+        "Heat throttles CPU and GPU; laptops on battery can drop to a quarter of full performance."
+      ],
+      "sources": [
+        23390057463577
+      ]
+    },
+    {
+      "key": "install.performance.cpu-gpu-simulation",
+      "area": "install",
+      "name": "CPU versus GPU simulation",
+      "name_es": "Simulación en CPU frente a GPU",
+      "ref": "CPU vs. GPU",
+      "kind": "concept",
+      "summary": "Cloth simulation runs on the CPU by default and can run on the GPU on supported hardware for a large speed-up.",
+      "summary_es": "La simulación de tejido se ejecuta en la CPU de forma predeterminada y puede ejecutarse en la GPU en hardware compatible, con una gran ganancia de velocidad.",
+      "where": "",
+      "behaviour": [
+        "CPU simulation is the default and works for every garment and scenario.",
+        "The performance article says GPU simulation is available only on Windows with an Nvidia card; the requirements page adds Apple silicon Macs from 2026.1.",
+        "Speed-up depends on the garment: up to 20 times, about 2 to 5 times on commonly used project files."
+      ],
+      "sources": [
+        115000307168,
+        23390057463577
+      ]
+    },
+    {
+      "key": "install.performance.simulation-presets",
+      "area": "install",
+      "name": "Simulation presets and their cost",
+      "name_es": "Preajustes de simulación y su coste",
+      "ref": "Normal (Default) / Fitting (Accurate Fabric) / Animation (Stable)",
+      "kind": "concept",
+      "summary": "The three simulation presets trade speed against accuracy and stability.",
+      "summary_es": "Los tres ajustes predefinidos de simulación intercambian velocidad por precisión y estabilidad.",
+      "where": "",
+      "params": [
+        {
+          "name": "Simulation mode",
+          "type": "enum",
+          "range": "Normal (Default) | Fitting (Accurate Fabric) | Animation (Stable)"
+        }
+      ],
+      "behaviour": [
+        "Normal (Default) is the general-purpose mode.",
+        "Fitting (Accurate Fabric) aims at very precise results and performs at least 5 times more computation than Normal.",
+        "Animation (Stable) is tuned for recording: it follows a moving avatar smoothly, where the other modes target a still avatar; it is the default for animation recording.",
+        "Animation recording simulates and stores every frame, so long recordings of heavy garments are best split into sections of about 100 frames."
+      ],
+      "sources": [
+        23390057463577
+      ]
+    },
+    {
+      "key": "install.proxy",
+      "area": "install",
+      "name": "Proxy server for login",
+      "name_es": "Servidor proxy para el inicio de sesión",
+      "ref": "CLO_HTTP_PROXY / CLO_HTTPS_PROXY",
+      "kind": "setting",
+      "summary": "Login requests are routed through a company proxy by defining an environment variable, since the login window no longer has proxy fields.",
+      "summary_es": "Las peticiones de inicio de sesión se enrutan a través del proxy de la empresa definiendo una variable de entorno, ya que la ventana de inicio de sesión ya no tiene campos de proxy.",
+      "where": "Operating-system environment variables",
+      "params": [
+        {
+          "name": "CLO_HTTP_PROXY",
+          "type": "text",
+          "note": "For an HTTP proxy. Upper case."
+        },
+        {
+          "name": "CLO_HTTPS_PROXY",
+          "type": "text",
+          "note": "For an HTTPS proxy. Upper case."
+        }
+      ],
+      "behaviour": [
+        "The value is either ip:port or userID:password@host:port, using the company's proxy credentials, not the product account.",
+        "Windows: add it as a System variable under Environment Variables.",
+        "macOS: assign and export it in the hidden .zprofile file in the home folder (zsh is the default shell from Catalina).",
+        "The login window of 6.1 had a proxy setting; it was removed in 6.2.",
+        "In a secured corporate network a login request passes security software, then the proxy, then the firewall.",
+        "Individual users normally need neither proxy nor firewall settings."
+      ],
+      "since": "6.2",
+      "sources": [
+        4417463135129
+      ]
+    },
+    {
+      "key": "install.remove-device",
+      "area": "install",
+      "name": "Release a licence stuck on another device",
+      "name_es": "Liberar una licencia retenida en otro dispositivo",
+      "ref": "Remove Device",
+      "kind": "action",
+      "summary": "A website command that force-ends the licence session left open on a computer where the program crashed or lost power, so the licence can be activated elsewhere.",
+      "summary_es": "Un comando de la web que fuerza el fin de la sesión de licencia que quedó abierta en un ordenador donde el programa se bloqueó o se cortó la corriente, para poder activar la licencia en otro sitio.",
+      "where": "Vendor website ▶ profile icon ▶ Subscription ▶ Remove Device",
+      "behaviour": [
+        "Applies to the stand-alone online-auth product only.",
+        "Meant for recovery after a crash, not for logging a live session out remotely: it has no effect while the program is still open on the other device.",
+        "Can take up to 15 minutes to take effect.",
+        "Does not cancel a trial or a paid subscription.",
+        "A licence may be installed on several computers but used on one at a time; the normal way to move is to log out on the current one.",
+        "The same button is the suggested cure when a genuine install wrongly shows the non-genuine-software pop-up: close the program, wait 15 minutes, click the button if it is active, relaunch; otherwise reinstall."
+      ],
+      "since": "7.2",
+      "platform": "online-only",
+      "sources": [
+        115013366908,
+        1500000942261,
+        4407180496665
+      ]
+    },
+    {
+      "key": "install.silent-install",
+      "area": "install",
+      "name": "Silent installation",
+      "name_es": "Instalación silenciosa",
+      "ref": "CLO Silent Install (No GUI Install)",
+      "kind": "action",
+      "summary": "Installs the application from the command line without showing the installer's windows, for rolling it out to many computers.",
+      "summary_es": "Instala la aplicación desde la línea de comandos sin mostrar las ventanas del instalador, para desplegarla en muchos ordenadores.",
+      "where": "Command prompt (Windows, as administrator) or Terminal (macOS)",
+      "params": [
+        {
+          "name": "/S",
+          "type": "modifier",
+          "note": "Windows: silent mode."
+        },
+        {
+          "name": "/USERNAME=",
+          "type": "text",
+          "note": "Windows: the Windows login name of the user."
+        },
+        {
+          "name": "/D=",
+          "type": "file",
+          "note": "Windows: installation path."
+        },
+        {
+          "name": "Disk image path",
+          "type": "file",
+          "note": "macOS: first argument of the helper script."
+        },
+        {
+          "name": "App name",
+          "type": "enum",
+          "range": "CLO_Network_OnlineAuth | CLO_Network | CLO_Standalone_OnlineAuth | CLO_Standalone",
+          "note": "macOS: second argument; must match the product type being installed."
+        }
+      ],
+      "behaviour": [
+        "On Windows the command is run from the folder holding the installer; a User Account Control prompt may still appear and must be accepted.",
+        "On macOS a vendor-supplied shell script is run with the path of the .dmg and the app name (suffix .app)."
+      ],
+      "sources": [
+        4409404113177
+      ]
+    },
+    {
+      "key": "install.system-requirements.macos",
+      "area": "install",
+      "name": "System requirements on macOS",
+      "name_es": "Requisitos del sistema en macOS",
+      "ref": "CLO System Requirements — macOS",
+      "kind": "concept",
+      "summary": "Minimum and recommended Mac hardware and macOS version for running the reference product (values for 2026.2).",
+      "summary_es": "Hardware Mac y versión de macOS mínimos y recomendados para ejecutar el producto de referencia (valores de 2026.2).",
+      "where": "",
+      "behaviour": [
+        "Mac: Apple silicon, M1 minimum; M5 or M6 recommended.",
+        "macOS: Sequoia 15 minimum; Tahoe 26 or Golden Gate 27 recommended. Installing 2024 and newer builds needs at least macOS Monterey 12.",
+        "Memory: 16 GB minimum, 64 GB recommended for heavy garments, animation or very high-quality rendering.",
+        "Storage: SSD with 10 GB free minimum, 20 GB recommended. Display: 1920x1080 minimum; Retina 4K and 5K supported.",
+        "Input: 3-button mouse. Network: Internet connection required.",
+        "2026.2 is the final release for Macs with Intel processors; from 2027.0 the program neither installs nor starts there.",
+        "On Apple silicon, V-Ray GPU rendering through Metal is supported from 2025.0 and GPU simulation from 2026.1.",
+        "The graphics driver is part of macOS, so updating the system updates the driver."
+      ],
+      "platform": "macOS",
+      "sources": [
+        115000307168
+      ]
+    },
+    {
+      "key": "install.system-requirements.unsupported",
+      "area": "install",
+      "name": "Unsupported platforms and devices",
+      "name_es": "Plataformas y dispositivos no compatibles",
+      "ref": "Not supported and limitations",
+      "kind": "concept",
+      "summary": "Environments in which the reference product is not supported.",
+      "summary_es": "Entornos en los que el producto de referencia no es compatible.",
+      "where": "",
+      "behaviour": [
+        "Operating systems: Windows 10 and earlier, Windows on ARM, any 32-bit system, Linux, ChromeOS, and mobile or TV systems (iOS, iPadOS, tvOS, Android, Windows Mobile).",
+        "Virtual machines, virtual desktop infrastructure, cloud desktops and desktop-virtualisation apps: no support and no technical assistance.",
+        "Garment pattern digitizers are not supported as input devices.",
+        "Wacom tablets are tested and supported; other tablet brands carry no guarantee.",
+        "Installers exist only as .exe (Windows) and .dmg (macOS) from the official website; no .msi or .pkg packages."
+      ],
+      "sources": [
+        115000307168,
+        115013366908
+      ]
+    },
+    {
+      "key": "install.system-requirements.windows",
+      "area": "install",
+      "name": "System requirements on Windows",
+      "name_es": "Requisitos del sistema en Windows",
+      "ref": "CLO System Requirements — Windows",
+      "kind": "concept",
+      "summary": "Minimum and recommended hardware and operating system for running the reference product (values for 2026.2) on Windows.",
+      "summary_es": "Hardware y sistema operativo mínimos y recomendados para ejecutar el producto de referencia (valores de 2026.2) en Windows.",
+      "where": "",
+      "behaviour": [
+        "OS: Windows 11 64-bit, version 24H2 minimum, 25H2 recommended; Windows 10 is not supported.",
+        "Processor: AMD Ryzen 3000 series or Intel Core 8th generation or newer as a minimum; Ryzen 9000 series or Core i9 14th generation recommended.",
+        "AVX2 is required for the built-in V-Ray renderer; without it rendering does not run.",
+        "Memory: 16 GB minimum; 64 GB advised when working with complex garments, animation or high-quality renders.",
+        "Graphics: an AMD, Intel or Nvidia GPU supporting Vulkan 1.3 or higher (2026.2 and later) or OpenGL 1.6 or higher (2026.1 and earlier, as printed); recommended Nvidia GeForce RTX 4000/5000 or the professional RTX Ada / RTX Pro Blackwell series.",
+        "Both GPU cloth simulation and GPU rendering rely on Nvidia CUDA; this requirements page says they are not hardware-accelerated on AMD and Intel GPUs, while the rendering troubleshooting page says AMD Radeon GPU rendering works from 2026.2.",
+        "Video memory: 4 GB minimum for basic use, 12 GB or more recommended for high-quality rendering and complex simulation.",
+        "Storage: SSD with 10 GB free minimum, 20 GB recommended.",
+        "Display: 1920x1080 minimum; 2560x1440 or 3840x2160 recommended.",
+        "Input: 3-button mouse. Network: Internet connection required."
+      ],
+      "platform": "Windows",
+      "sources": [
+        115000307168
+      ]
+    },
+    {
+      "key": "install.uninstall",
+      "area": "install",
+      "name": "Complete uninstall",
+      "name_es": "Desinstalación completa",
+      "ref": "How to uninstall CLO completely",
+      "kind": "concept",
+      "summary": "Removing the program together with every settings location, used as the cure when live updates or mixing versions have damaged the installation.",
+      "summary_es": "Eliminar el programa junto con todas las ubicaciones de ajustes; se usa como remedio cuando las actualizaciones en vivo o la mezcla de versiones han dañado la instalación.",
+      "where": "",
+      "behaviour": [
+        "Only program files and settings are removed; files the user created stay, but a backup beforehand is advised.",
+        "Step 1 on both systems: log out or deactivate the licence from the Settings menu (or deactivate from the website).",
+        "Windows: uninstall every installed edition and version from the system's app list; delete the vendor's key under the current user's Software registry branch; delete the install folder under Program Files; delete the shared assets folder under Public Documents; delete the hidden per-user folder under AppData\\Local.",
+        "Deleting only the registry key resets all user settings: the program then behaves as on first run.",
+        "macOS: move the app from the main Applications folder to the Trash; delete the product folder in Documents (assets); reveal hidden items and delete the product folder under Library/Application Support and the preference files whose names start with the vendor prefix under Library/Preferences.",
+        "After deleting only the preference files, the program starts as new: login, library favourites and user settings have to be set again.",
+        "If a custom install path was used, that folder has to be found and deleted too."
+      ],
+      "sources": [
+        16218721000601
+      ]
+    },
+    {
+      "key": "install.vc-redistributable",
+      "area": "install",
+      "name": "Missing Visual C++ runtime",
+      "name_es": "Falta el runtime de Visual C++",
+      "ref": "\"MSVCP100.dll was not found\" error",
+      "kind": "concept",
+      "summary": "On Windows the application will not start if the Visual C++ Redistributable is missing or out of date.",
+      "summary_es": "En Windows la aplicación no arranca si falta el Visual C++ Redistributable o está desactualizado.",
+      "where": "",
+      "behaviour": [
+        "The installer bundles and installs the runtime that matches its version.",
+        "Fix: install the latest redistributable from Microsoft (x64 for Intel and AMD processors); it is backwards compatible, so only the newest is needed, and old copies sometimes have to be removed."
+      ],
+      "platform": "Windows",
+      "sources": [
+        360000730068
+      ]
+    },
+    {
+      "key": "install.vray.cpu-supporting",
+      "area": "install",
+      "name": "CPU assist for GPU rendering",
+      "name_es": "Apoyo de CPU al render en GPU",
+      "ref": "CPU Supporting",
+      "kind": "property",
+      "summary": "Adds idle CPU capacity to a GPU render so it finishes faster and more smoothly.",
+      "summary_es": "Añade capacidad de CPU ociosa a un render por GPU para que termine antes y de forma más fluida.",
+      "where": "Render Properties ▶ Render Engine ▶ CPU Supporting",
+      "params": [
+        {
+          "name": "CPU Supporting",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Recommended on."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    },
+    {
+      "key": "install.vray.interactive-vs-final",
+      "area": "install",
+      "name": "Interactive render versus final render",
+      "name_es": "Render interactivo frente a render final",
+      "ref": "Interactive Render / Final Render",
+      "kind": "concept",
+      "summary": "The renderer has a live mode that re-renders as the 3D view changes and a final mode that renders the current scene to a file.",
+      "summary_es": "El motor de render tiene un modo en vivo que vuelve a renderizar a medida que cambia la vista 3D y un modo final que renderiza la escena actual a un archivo.",
+      "where": "Render window",
+      "behaviour": [
+        "Interactive Render reflects rotation and scaling in the 3D window at once inside the Render window, at reduced quality and detail.",
+        "Final Render uses the current garment and render settings and saves an image or a video.",
+        "The true result is the saved file, not the picture left in the render window; viewers may also show slightly different colour and tone."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    },
+    {
+      "key": "install.vray.low-gpu-priority",
+      "area": "install",
+      "name": "Low GPU priority",
+      "name_es": "Prioridad baja de GPU",
+      "ref": "Low GPU Priority",
+      "kind": "property",
+      "summary": "Reduces the share of the GPU a render takes so that other image or video work stays usable meanwhile.",
+      "summary_es": "Reduce la parte de la GPU que ocupa un render para que otros trabajos de imagen o vídeo sigan siendo utilizables mientras tanto.",
+      "where": "Render Properties ▶ Render Engine ▶ Low GPU Priority",
+      "params": [
+        {
+          "name": "Low GPU Priority",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Leave off for the fastest and most stable rendering."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    },
+    {
+      "key": "install.vray.max-render-time",
+      "area": "install",
+      "name": "Maximum render time",
+      "name_es": "Tiempo máximo de render",
+      "ref": "Max Render Time (min)",
+      "kind": "property",
+      "summary": "A time limit after which the renderer stops even if the image has not converged.",
+      "summary_es": "Un límite de tiempo tras el cual el motor de render se detiene aunque la imagen no haya convergido.",
+      "where": "Render Properties ▶ Finish Conditions ▶ Max Render Time (min)",
+      "params": [
+        {
+          "name": "Max Render Time (min)",
+          "type": "number",
+          "note": "The maximum is 100 minutes."
+        }
+      ],
+      "behaviour": [
+        "Lowering it does not make rendering faster; a low limit simply cuts the render off and leaves a rough image, so the maximum is advised."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    },
+    {
+      "key": "install.vray.noise-threshold",
+      "area": "install",
+      "name": "Noise threshold",
+      "name_es": "Umbral de ruido",
+      "ref": "Noise Threshold",
+      "kind": "property",
+      "summary": "The noise level at which a render is considered finished; lower values give cleaner images at sharply higher cost.",
+      "summary_es": "El nivel de ruido al que se considera terminado un render; valores más bajos dan imágenes más limpias con un coste mucho mayor.",
+      "where": "Render Properties ▶ Finish Conditions ▶ Noise Threshold",
+      "params": [
+        {
+          "name": "Noise Threshold",
+          "type": "number",
+          "default": "0.05",
+          "note": "Values near 0.001 take very long even on fast machines."
+        }
+      ],
+      "behaviour": [
+        "The suggested way to raise quality is to lower it in small steps (0.05, 0.04, 0.03) and inspect the result each time."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    },
+    {
+      "key": "install.vray.render-engine",
+      "area": "install",
+      "name": "Render engine choice",
+      "name_es": "Elección del motor de render",
+      "ref": "Render Engine",
+      "kind": "property",
+      "summary": "Selects whether the offline photoreal renderer computes on the CPU or on the GPU.",
+      "summary_es": "Elige si el motor de render fotorrealista offline calcula en la CPU o en la GPU.",
+      "where": "Render Properties ▶ Render Engine",
+      "params": [
+        {
+          "name": "Render Engine",
+          "type": "enum",
+          "range": "CPU | GPU (CUDA) | GPU (Metal)"
+        }
+      ],
+      "behaviour": [
+        "CPU is the default, and the only choice on Windows machines lacking an Nvidia or AMD Radeon GPU and on Macs with Intel processors.",
+        "GPU (CUDA) is for Windows with an Nvidia card; from 2026.2 GPU rendering also works on AMD Radeon cards with driver 32.0.31041.1004 or later.",
+        "GPU (Metal) is for Apple silicon Macs, from 2025.0.",
+        "A modern high-end Nvidia GPU finishes about 2 to 6 times faster than the CPU; for very light garments the difference is small.",
+        "CPU and GPU results are almost identical; small differences can appear with many lights and reflections or complex materials such as fur."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    },
+    {
+      "key": "install.vray.troubleshooting",
+      "area": "install",
+      "name": "Offline render troubleshooting",
+      "name_es": "Solución de problemas del render",
+      "ref": "Troubleshooting: Vray Render Problems",
+      "kind": "concept",
+      "summary": "Typical failures of the offline renderer and what resolves them.",
+      "summary_es": "Fallos típicos del motor de render offline y qué los resuelve.",
+      "where": "",
+      "behaviour": [
+        "GPU option missing on a machine with an Nvidia card: the GPU is disabled in the system, the monitor is cabled to the wrong output, or the driver is faulty.",
+        "Machines with Intel graphics and older Intel Macs render on the CPU only; on AMD Radeon update the driver if GPU rendering will not start.",
+        "Renders taking hours, freezing or crashing: reduce garment detail and render settings; update the graphics driver.",
+        "Out-of-video-memory error: lower render properties and image size and close other programs. The system plus a browser already take about 600 MB to 1 GB of video memory.",
+        "Unknown error message that stops rendering: a system setting or driver fault; update the driver.",
+        "Fur and knitwear need several to tens of times more computation and memory; on weak machines represent them with images or textures instead.",
+        "'Required V-Ray library could not be loaded': files could not be read because of permissions or security software; install with administrator rights and allow the program in the security tool.",
+        "Memory guidance: about 32 GB of RAM and/or 16 GB of video memory handle most renders; very large images and animation, turntable or colourway sequences can exceed that. Rendering typically starts around 3 GB of video memory and can pass 20 GB.",
+        "Larger image sizes raise CPU, GPU, memory use and time together.",
+        "During GPU rendering GPU load fluctuates rather than staying at 100%, because CPU-only and GPU-only phases alternate.",
+        "Resource use is watched with the Task Manager's Performance tab on Windows and Activity Monitor on macOS."
+      ],
+      "sources": [
+        44373505604889
+      ]
+    }
+  ]
+}

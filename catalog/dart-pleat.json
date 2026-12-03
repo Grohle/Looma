@@ -1,0 +1,793 @@
+{
+  "file": "dart-pleat",
+  "entries": [
+    {
+      "key": "dart-pleat.base-dart.create-by-values",
+      "area": "dart-pleat",
+      "name": "Create internal dart by values",
+      "name_es": "Crear pinza interior con valores",
+      "ref": "Create Dart",
+      "kind": "action",
+      "summary": "Dialog that builds an internal dart from four half-dimensions and an exact position within the pattern.",
+      "summary_es": "Cuadro de diálogo que crea una pinza interior a partir de cuatro dimensiones a la mitad y una posición exacta dentro del patrón.",
+      "where": "Dart / Base Dart tool ▶ single click inside a pattern",
+      "params": [
+        {
+          "name": "Dimension ▶ width (left)",
+          "type": "length",
+          "note": "Measured from the centre of the dart."
+        },
+        {
+          "name": "Dimension ▶ width (right)",
+          "type": "length",
+          "note": "Measured from the centre of the dart."
+        },
+        {
+          "name": "Dimension ▶ height (up)",
+          "type": "length",
+          "note": "Measured from the centre of the dart."
+        },
+        {
+          "name": "Dimension ▶ height (down)",
+          "type": "length",
+          "note": "Measured from the centre of the dart."
+        },
+        {
+          "name": "Position ▶ Outline",
+          "type": "length",
+          "note": "Margin between the dart's outline and the pattern outline (from version 2.5.0)."
+        },
+        {
+          "name": "Position ▶ Center",
+          "type": "length",
+          "note": "Distance between the centre of the dart and the pattern outline (from version 2.5.0)."
+        }
+      ],
+      "behaviour": [
+        "All four dimensions are measured from the dart centre, so left/right and up/down halves may differ.",
+        "Position can be given in two ways: by the gap from the dart's edge to the pattern outline, or by the distance from the dart's centre to the pattern outline."
+      ],
+      "sources": [
+        115000472748
+      ]
+    },
+    {
+      "key": "dart-pleat.base-dart.draw",
+      "area": "dart-pleat",
+      "name": "Internal dart tool",
+      "name_es": "Herramienta de pinza interior",
+      "ref": "Dart / Base Dart",
+      "kind": "tool",
+      "summary": "Draws a dart in the interior of a pattern by dragging.",
+      "summary_es": "Dibuja una pinza en el interior de un patrón arrastrando.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Dart / Base Dart; 2D Toolbar ▶ Dart / Base Dart",
+      "behaviour": [
+        "Click and drag inside a pattern to size the dart directly.",
+        "A single click inside the pattern opens the Create Dart window instead.",
+        "The toolbar label Base Dart is given for version 5.2.",
+        "This dart lies inside the pattern; darts that open on the outline are made with Add Dart in Edit Pattern."
+      ],
+      "sources": [
+        115000472748
+      ]
+    },
+    {
+      "key": "dart-pleat.create-dart-window",
+      "area": "dart-pleat",
+      "name": "Create dart by values",
+      "name_es": "Crear pinza por valores",
+      "ref": "Create Dart window",
+      "kind": "panel",
+      "summary": "Dialog of the Dart tool that sets the size of the dart and where it sits in the pattern.",
+      "summary_es": "Cuadro de diálogo de la herramienta Pinza que establece el tamaño de la pinza y su posición en el patrón.",
+      "where": "Dart tool ▶ click once inside a Pattern",
+      "params": [
+        {
+          "name": "Width (Left)",
+          "type": "length",
+          "note": "Size; measured from the centre of the dart."
+        },
+        {
+          "name": "Width (Right)",
+          "type": "length",
+          "note": "Size; measured from the centre of the dart."
+        },
+        {
+          "name": "Height (Up)",
+          "type": "length",
+          "note": "Size; measured from the centre of the dart."
+        },
+        {
+          "name": "Height (Down)",
+          "type": "length",
+          "note": "Size; measured from the centre of the dart."
+        },
+        {
+          "name": "Position reference",
+          "type": "enum",
+          "range": "Outline | Center",
+          "note": "Outline: the four values are margins from the pattern outline to the dart. Center: the four values are measured from the centre of the dart."
+        },
+        {
+          "name": "Left",
+          "type": "length",
+          "note": "Position."
+        },
+        {
+          "name": "Right",
+          "type": "length",
+          "note": "Position."
+        },
+        {
+          "name": "Up",
+          "type": "length",
+          "note": "Position."
+        },
+        {
+          "name": "Down",
+          "type": "length",
+          "note": "Position."
+        }
+      ],
+      "behaviour": [
+        "Size is given as four half-extents from the dart centre: left and right widths, upward and downward heights.",
+        "Position is given as Left, Right, Up and Down values under either the Outline or the Center heading."
+      ],
+      "sources": [
+        115012226127
+      ]
+    },
+    {
+      "key": "dart-pleat.dart",
+      "area": "dart-pleat",
+      "name": "Dart",
+      "name_es": "Pinza",
+      "ref": "Dart",
+      "kind": "tool",
+      "summary": "Creates a dart inside a pattern, by dragging or by typing its size and position.",
+      "summary_es": "Crea una pinza dentro de un patrón, arrastrando o escribiendo su tamaño y posición.",
+      "where": "2D toolbar ▶ Dart; Main Menu ▶ 2D Pattern ▶ Create ▶ Dart",
+      "behaviour": [
+        "Click and drag inside a pattern: a preview of the dart follows the drag and releasing the mouse creates it.",
+        "A single click inside a pattern opens the Create Dart window instead.",
+        "Patterns are sewn without seam allowance, so a dart is closed by sewing its edges, which are pattern outlines."
+      ],
+      "sources": [
+        115012226127
+      ]
+    },
+    {
+      "key": "dart-pleat.dart-to-outline",
+      "area": "dart-pleat",
+      "name": "Convert dart to plain outline",
+      "name_es": "Convertir pinza en contorno normal",
+      "ref": "Convert Dart to Outline",
+      "kind": "action",
+      "summary": "Dissolves a dart into ordinary outline lines of identical shape, so its two legs stop being a group and can be edited independently.",
+      "summary_es": "Disuelve una pinza en líneas de contorno normales de forma idéntica, de modo que sus dos lados dejan de ser un grupo y se pueden editar por separado.",
+      "where": "2D window ▶ right-click on a dart leg ▶ Convert Dart to Outline",
+      "behaviour": [
+        "Shape and position of both legs are unchanged by the conversion.",
+        "Afterwards each former leg is edited alone, e.g. by moving its points or changing its length; the other leg no longer follows.",
+        "This allows a dart whose legs have different lengths.",
+        "The angle displayed at the former tip switches from the dart's inner angle to the outer angle; the two add up to 360 degrees and the geometry is the same.",
+        "To handle the lines as a dart again, select both, right-click and choose Edit Dart, which also equalises the leg lengths."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115008753767,
+        63960369355801
+      ]
+    },
+    {
+      "key": "dart-pleat.dart-with-fullness",
+      "area": "dart-pleat",
+      "name": "Add dart with fullness",
+      "name_es": "Añadir pinza con vuelo",
+      "ref": "Add Dart with Fullness",
+      "kind": "action",
+      "summary": "Adds a dart at an outline point and at the same time opens the pattern along a line to add fullness.",
+      "summary_es": "Añade una pinza en un punto del contorno y, al mismo tiempo, abre el patrón a lo largo de una línea para añadir amplitud.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ right-click on a point ▶ Add Dart with Fullness",
+      "params": [
+        {
+          "name": "Right-click while sizing",
+          "type": "modifier",
+          "note": "Allows the dart width and length to be typed as exact values."
+        }
+      ],
+      "behaviour": [
+        "After choosing the command a reference line runs from the point to the pointer.",
+        "Clicking a pattern outline fixes that line and splits the pattern in two along it.",
+        "Next the user picks one side or the centre as the place for the dart, and moves the pointer to set the dart width; a preview of the reshaped pattern with dart and fullness is shown.",
+        "Finally the pointer is moved along the centreline to set the dart length."
+      ],
+      "since": "5.2",
+      "sources": [
+        360043100233
+      ]
+    },
+    {
+      "key": "dart-pleat.fullness.line",
+      "area": "dart-pleat",
+      "name": "Add even fullness along a line",
+      "name_es": "Añadir vuelo uniforme a lo largo de una línea",
+      "ref": "Fullness (Line)",
+      "kind": "tool",
+      "summary": "Spreads an area of a pattern evenly, defined by a fullness line and a slash line, by a typed amount.",
+      "summary_es": "Distribuye uniformemente un área de un patrón, definida por una línea de amplitud y una línea de corte, según una cantidad introducida.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Fullness (Line); 2D Toolbar ▶ hold Fullness (Point) ▶ Fullness (Line)",
+      "params": [
+        {
+          "name": "Direction",
+          "type": "enum"
+        },
+        {
+          "name": "Length",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "First pair of clicks (start and end on pattern outlines) defines the fullness line.",
+        "Second pair of clicks defines the slash line, after which the Fullness (Line) window opens.",
+        "Fullness is distributed evenly according to Direction and Length when OK is pressed."
+      ],
+      "sources": [
+        115000391168
+      ]
+    },
+    {
+      "key": "dart-pleat.fullness.point",
+      "area": "dart-pleat",
+      "name": "Slash and spread from a point",
+      "name_es": "Cortar y abrir desde un punto",
+      "ref": "Fullness (Point)",
+      "kind": "tool",
+      "summary": "Cuts a pattern along a slash line and rotates one side open by a distance and an angle, adding flare.",
+      "summary_es": "Corta un patrón a lo largo de una línea de corte y gira un lado para abrirlo una distancia y un ángulo, añadiendo vuelo.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Edit ▶ Fullness (Point); 2D Toolbar ▶ Fullness (Point) (group with Fullness (Line), opened by holding the button)",
+      "params": [
+        {
+          "name": "Right-click during rotation",
+          "type": "modifier",
+          "note": "Opens numeric entry of the spread."
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Spread distance typed after right-clicking."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Spread angle typed after right-clicking."
+        },
+        {
+          "name": "D",
+          "type": "modifier",
+          "note": "Keeps the original curvature of the cut outline instead of the natural curve (from version 6.2)."
+        }
+      ],
+      "behaviour": [
+        "The slash line is drawn by clicking a start point and an end point on pattern outlines, or by selecting an existing internal line or baseline.",
+        "The pattern is divided along the slash line; the arrow shows the direction that will open.",
+        "Click the side (or baseline) to rotate and move the pointer; the pattern opens by the matching distance and angle.",
+        "Internal lines on the rotated part move and rotate with it.",
+        "By default a natural curve is applied to the outline where the pattern was cut."
+      ],
+      "sources": [
+        115000391168
+      ]
+    },
+    {
+      "key": "dart-pleat.pleats.create",
+      "area": "dart-pleat",
+      "name": "Pleats tool",
+      "name_es": "Herramienta de pliegues",
+      "ref": "Pleats",
+      "kind": "tool",
+      "summary": "Opens a pattern along a reference line and inserts the extra width and fold lines for knife, box or accordion pleats.",
+      "summary_es": "Abre un patrón a lo largo de una línea de referencia e inserta el ancho adicional y las líneas de pliegue para pliegues de cuchillo, de caja o de acordeón.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Pleats ▶ Pleats; 2D Toolbar ▶ Pleats",
+      "params": [
+        {
+          "name": "Pleats Type",
+          "type": "enum",
+          "range": "Knife | Box | Accordion"
+        },
+        {
+          "name": "Specification ▶ Number of Pleats",
+          "type": "int"
+        },
+        {
+          "name": "Specification ▶ Depth",
+          "type": "length",
+          "note": "Depth of each folded pleat."
+        },
+        {
+          "name": "Specification ▶ Interval",
+          "type": "length",
+          "note": "Distance between pleats when there are two or more."
+        },
+        {
+          "name": "Create Notch",
+          "type": "enum",
+          "range": "Both | Start | End",
+          "note": "Where notches are made on the pleat lines."
+        },
+        {
+          "name": "Reverse Direction",
+          "type": "bool",
+          "note": "Adds the pleats towards the opposite direction."
+        },
+        {
+          "name": "Option ▶ Outside Fold angle",
+          "type": "angle",
+          "note": "Fold angle given to the outside fold lines."
+        },
+        {
+          "name": "Option ▶ Inside Fold angle",
+          "type": "angle",
+          "note": "Fold angle given to the inside fold lines."
+        }
+      ],
+      "behaviour": [
+        "Click a start and an end point on pattern outlines to draw the reference line; the pattern is divided in two.",
+        "Then click the side on which the pleats are to be added; the Pleats window opens.",
+        "The larger the difference between the Outside Fold and Inside Fold angles, the sharper the folds.",
+        "Internal lines on the pattern move and rotate with it (from version 6.0).",
+        "If the segment where pleats are made is already sewn to another pattern, the pleats are sewn automatically.",
+        "If it is not sewn, the Pleats Sewing tool is used to sew the pleats to the other pattern."
+      ],
+      "sources": [
+        360044081693
+      ]
+    },
+    {
+      "key": "dart-pleat.pleats.fold",
+      "area": "dart-pleat",
+      "name": "Pleats fold tool",
+      "name_es": "Herramienta de doblado de pliegues",
+      "ref": "Pleats Fold",
+      "kind": "tool",
+      "summary": "Assigns fold angles to the internal lines along a drawn direction so they fold as pleats of a chosen type.",
+      "summary_es": "Asigna ángulos de pliegue a las líneas internas a lo largo de una dirección dibujada para que se plieguen como pliegues de un tipo elegido.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Pleats ▶ Pleats Fold; 2D Toolbar ▶ Pleats Fold",
+      "params": [
+        {
+          "name": "Pleats type",
+          "type": "enum",
+          "note": "Chosen in the Pleats Fold window; the list of types is not given in this article."
+        },
+        {
+          "name": "Reverse Direction",
+          "type": "bool",
+          "note": "Folds the pleats the other way."
+        },
+        {
+          "name": "Fold Angle",
+          "type": "angle",
+          "note": "Fold angle range applied to the pleated pattern; pick a preset or type a value."
+        },
+        {
+          "name": "Number of Internal Lines per Pleats",
+          "type": "enum",
+          "range": "2 | 3",
+          "note": "Choose 2 when the pattern has no internal lines for the folds that would be 180°."
+        }
+      ],
+      "behaviour": [
+        "Click to set the first point of the pleat direction and double-click to set the end point; the Pleats Fold window opens.",
+        "Choosing a type highlights the internal lines by the fold angle they will get.",
+        "Yellow: outside fold line, fold angle 0 degrees.",
+        "Light blue: inside fold line, fold angle 360 degrees.",
+        "Not highlighted: no fold, fold angle 180 degrees.",
+        "OK applies the fold angles.",
+        "Click on the pattern to start the direction line, move towards the side the pleats fold to, and double-click to end it.",
+        "The line must cross every internal line that should receive a fold angle.",
+        "Finishing the line opens the Pleats Fold window; OK applies the settings.",
+        "Afterwards outside folds are highlighted in red and inside folds in green.",
+        "The pattern actually folds when the simulation is switched on."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115000307468,
+        360000459348
+      ]
+    },
+    {
+      "key": "dart-pleat.pleats.sewing",
+      "area": "dart-pleat",
+      "name": "Pleats sewing tool",
+      "name_es": "Herramienta de costura de pliegues",
+      "ref": "Pleats Sewing",
+      "kind": "tool",
+      "summary": "Sews a pleated edge to a plain seamline in one pass, pairing the pleat segments automatically.",
+      "summary_es": "Cose un borde plisado a una línea de costura sencilla en una sola pasada, emparejando automáticamente los segmentos de los pliegues.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Pleats ▶ Pleats Sewing; 2D Toolbar ▶ Pleats Sewing",
+      "params": [
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Skips the first stroke when only the pleat pattern itself is to be sewn (from version 6.0)."
+        }
+      ],
+      "behaviour": [
+        "First stroke: click the start and drag to the end of the seamline that the pleats are sewn to.",
+        "Second stroke: on the pleat pattern, click the first sewing line and move to the end point, then click to finish.",
+        "Sewing is created for every three segments, the number of segments that make up one pleat.",
+        "On completion the sewing lines change from the fluorescent preview colour to their own seam colours.",
+        "The manual's wording on which pattern the first stroke belongs to is unclear; it says the seamline is on the pleats pattern.",
+        "Both patterns need internal lines spaced with the same offset.",
+        "Counting outline and internal lines together, the pleated pattern must have three lines for every one on its partner (ratio 3:1).",
+        "Segment points must exist where the internal lines meet the pattern outline.",
+        "The first half of the sewing line must be drawn on the partner (non-pleated) pattern; the tool does not work properly otherwise.",
+        "First half: click one end of the outline, move in the sewing direction and click again; the sewing direction has to equal the pleat direction.",
+        "Second half: on the pleated pattern's outline, click one end, move in the sewing direction and click again.",
+        "The second half must run in the same direction as the first.",
+        "Accordion pleats are not sewn with this tool; Free Sewing is used for them."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115000307468,
+        360000469607
+      ]
+    },
+    {
+      "key": "dart-pleat.rotate-dart.into-dart",
+      "area": "dart-pleat",
+      "name": "Rotate dart into another dart",
+      "name_es": "Trasladar la pinza a otra pinza",
+      "ref": "Rotate Dart (into another dart)",
+      "kind": "action",
+      "summary": "Transfers the opening of one dart into a second existing dart by pivoting the pattern piece between them.",
+      "summary_es": "Traslada la abertura de una pinza a una segunda pinza existente girando la pieza del patrón entre ambas.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ select both legs of a dart ▶ right-click ▶ Rotate Dart, then click the other dart's intersection",
+      "params": [
+        {
+          "name": "Right-click while rotating or setting the length",
+          "type": "modifier",
+          "note": "Allows exact values to be typed."
+        }
+      ],
+      "behaviour": [
+        "Offered only when both legs of the dart are exactly the same length.",
+        "Clicking the second dart's intersection selects both of its legs automatically.",
+        "The pattern is split at the point where the centrelines of the two darts cross, which serves as pivot.",
+        "Click and move towards the side that should rotate, then set the new length along the centreline.",
+        "A baseline is generated automatically on the rotated dart."
+      ],
+      "sources": [
+        360042554294
+      ]
+    },
+    {
+      "key": "dart-pleat.rotate-dart.new-location",
+      "area": "dart-pleat",
+      "name": "Rotate dart to a new location",
+      "name_es": "Trasladar la pinza girándola a otro lugar",
+      "ref": "Rotate Dart",
+      "kind": "action",
+      "summary": "Pivots part of the pattern to close an existing dart, fully or partly, and open it at another place on the outline.",
+      "summary_es": "Gira parte del patrón para cerrar una pinza existente, total o parcialmente, y abrirla en otro lugar del contorno.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ select both legs of a dart ▶ right-click ▶ Rotate Dart",
+      "params": [
+        {
+          "name": "Right-click while rotating or setting the length",
+          "type": "modifier",
+          "note": "Allows exact values to be typed."
+        }
+      ],
+      "behaviour": [
+        "The command is offered only when both legs of the dart are exactly the same length.",
+        "After choosing it, click the pattern outline where the new dart should open; the centreline of the original dart appears as a guide.",
+        "Click on that guide to set the pivot point; the pattern is split into two parts.",
+        "Click and move towards the side that should rotate; the dart moves to the new location.",
+        "Then move the pointer along the new dart's centreline to set its length.",
+        "Rotating only part of the way divides the dart between the old and the new location.",
+        "A baseline is generated automatically on the rotated dart."
+      ],
+      "sources": [
+        360042554294
+      ]
+    },
+    {
+      "key": "dart-pleat.segment-dart.add",
+      "area": "dart-pleat",
+      "name": "Add dart on the outline",
+      "name_es": "Añadir pinza en el contorno",
+      "ref": "Add Dart",
+      "kind": "action",
+      "summary": "Creates a dart at a point of the pattern outline, sized through a dialog.",
+      "summary_es": "Crea una pinza en un punto del contorno del patrón, con el tamaño definido mediante un cuadro de diálogo.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ right-click on a point ▶ Add Dart",
+      "params": [
+        {
+          "name": "Size ▶ Total Width",
+          "type": "length",
+          "note": "Full opening of the dart."
+        },
+        {
+          "name": "Size ▶ Dart Arm Width",
+          "type": "length",
+          "note": "Width of each half of the dart."
+        },
+        {
+          "name": "Size ▶ Dart Angle",
+          "type": "angle",
+          "note": "Angle at the dart tip."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Length of the line segment of the dart being created."
+        },
+        {
+          "name": "Leg Length",
+          "type": "length",
+          "note": "Length of a dart leg."
+        },
+        {
+          "name": "Shape ▶ Flip Side",
+          "type": "bool",
+          "note": "Only for open shapes: puts the dart on the other side."
+        },
+        {
+          "name": "Shape ▶ Fold Direction",
+          "type": "enum",
+          "note": "Side to which the dart is folded, shown by a pink arrow."
+        },
+        {
+          "name": "Shape ▶ Dart Blending",
+          "type": "bool",
+          "note": "Smooths the outline across the closed dart; see its own entry."
+        },
+        {
+          "name": "Shape ▶ Apply Dart Cap",
+          "type": "bool",
+          "note": "Adds seam allowance to the dart."
+        },
+        {
+          "name": "Option ▶ Keep Line Length",
+          "type": "enum",
+          "note": "Restores the edge length the dart removes and chooses which edge stays fixed; see its own entry."
+        },
+        {
+          "name": "Total Width",
+          "type": "length",
+          "note": "Full opening of the dart at the outline."
+        },
+        {
+          "name": "Dart Arm Width",
+          "type": "length",
+          "note": "Half-size of the dart (the manual words it as the half-length of the dart)."
+        }
+      ],
+      "behaviour": [
+        "The dart is created on OK according to the options.",
+        "While the dialog is open the 2D window can still be zoomed and panned to inspect the result (from version 2026.2).",
+        "The manual lists both Length and Leg Length without explaining how they differ.",
+        "Flip Side is offered only for open shapes.",
+        "The Dart window opens when the command is chosen.",
+        "The dart becomes part of the outline: its two legs are outline segments."
+      ],
+      "sources": [
+        115008753767,
+        115012381608
+      ]
+    },
+    {
+      "key": "dart-pleat.segment-dart.apply-cap",
+      "area": "dart-pleat",
+      "name": "Dart cap (seam allowance on dart)",
+      "name_es": "Capuchón de pinza (margen en la pinza)",
+      "ref": "Apply Dart Cap",
+      "kind": "property",
+      "summary": "Gives the dart its own seam allowance.",
+      "summary_es": "Da a la pinza su propio margen de costura.",
+      "where": "Add Dart / Edit Dart dialog ▶ Shape",
+      "params": [
+        {
+          "name": "Apply Dart Cap",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115008753767
+      ]
+    },
+    {
+      "key": "dart-pleat.segment-dart.blending",
+      "area": "dart-pleat",
+      "name": "Dart blending",
+      "name_es": "Suavizado de la pinza",
+      "ref": "Dart Blending",
+      "kind": "property",
+      "summary": "Makes the pattern outline run smoothly across the mouth of the dart when it is closed, adding curve points that can be edited.",
+      "summary_es": "Hace que el contorno del patrón discurra de forma suave por la boca de la pinza cuando está cerrada, añadiendo puntos de curva que se pueden editar.",
+      "where": "Add Dart / Edit Dart dialog ▶ Shape",
+      "params": [
+        {
+          "name": "Dart Blending",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Off: the join across the closed dart stays a corner.",
+        "On: editable curve points are added to shape the blended outline.",
+        "Replaces the former right-click command Shape Dart Cap, which was renamed and moved into this dialog."
+      ],
+      "sources": [
+        115008753767,
+        360000451627
+      ]
+    },
+    {
+      "key": "dart-pleat.segment-dart.edit",
+      "area": "dart-pleat",
+      "name": "Edit dart",
+      "name_es": "Editar pinza",
+      "ref": "Edit Dart",
+      "kind": "action",
+      "summary": "Reopens the dart dialog for an existing outline dart so its options can be changed.",
+      "summary_es": "Vuelve a abrir el cuadro de diálogo de la pinza para una pinza de contorno existente, de modo que se puedan cambiar sus opciones.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ right-click on a dart ▶ Edit Dart",
+      "params": [
+        {
+          "name": "Total Width",
+          "type": "length"
+        },
+        {
+          "name": "Dart Arm Width",
+          "type": "length"
+        },
+        {
+          "name": "Length",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Shows the same options as Add Dart; changes are applied on OK.",
+        "Can also be run on two selected lines that were dart legs before Convert Dart to Outline, to treat them as one dart again.",
+        "Edit Dart brings the two legs back to equal length, so it restores a symmetric dart after the legs were shaped separately.",
+        "Every outline segment that forms the dart must be selected first; they are highlighted in yellow.",
+        "The dart is rebuilt with the new values when OK is pressed."
+      ],
+      "sources": [
+        115008753767,
+        115012381608,
+        63960369355801
+      ]
+    },
+    {
+      "key": "dart-pleat.segment-dart.keep-line-length",
+      "area": "dart-pleat",
+      "name": "Keep edge length after dart",
+      "name_es": "Mantener la longitud del borde tras la pinza",
+      "ref": "Keep Line Length",
+      "kind": "property",
+      "summary": "Gives back to the outline the length that the dart takes away, by moving the far ends of the edges.",
+      "summary_es": "Devuelve al contorno la longitud que la pinza le quita, desplazando los extremos más alejados de los bordes.",
+      "where": "Add Dart / Edit Dart dialog ▶ Option",
+      "params": [
+        {
+          "name": "Keep Line Length",
+          "type": "enum",
+          "note": "Chooses which edge stays fixed and which one receives the restored length; the option names are not listed."
+        }
+      ],
+      "behaviour": [
+        "The compensation is made at the far ends of the edges, not at the dart."
+      ],
+      "sources": [
+        115008753767
+      ]
+    },
+    {
+      "key": "dart-pleat.segment-dart.move-tip",
+      "area": "dart-pleat",
+      "name": "Drag the dart tip",
+      "name_es": "Arrastrar el vértice de la pinza",
+      "ref": "Dart tip point (drag)",
+      "kind": "action",
+      "summary": "Moves the tip of an existing dart, changing its direction and optionally its length.",
+      "summary_es": "Mueve la punta de una pinza existente, cambiando su dirección y, opcionalmente, su longitud.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ drag the dart tip point",
+      "behaviour": [
+        "While dragging, a green dashed arc is shown whose radius is the original dart length.",
+        "The tip snaps to that arc, which keeps the dart length; dragging off the arc changes the length.",
+        "Lengths and shapes of the segments attached to the dart are recalculated automatically."
+      ],
+      "sources": [
+        115008753767
+      ]
+    },
+    {
+      "key": "dart-pleat.shape-dart-cap",
+      "area": "dart-pleat",
+      "name": "Shape dart cap (legacy)",
+      "name_es": "Dar forma al capuchón de pinza (antiguo)",
+      "ref": "Shape Dart Cap",
+      "kind": "action",
+      "summary": "Older command that smoothed the outline over a segment dart by editing curve points in a small editing session.",
+      "summary_es": "Comando antiguo que suavizaba el contorno sobre una pinza de segmento editando puntos de curva en una pequeña sesión de edición.",
+      "where": "Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit ▶ Edit Pattern; 2D Toolbar ▶ Edit Pattern) ▶ right-click on a dart ▶ Shape Dart Cap",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Used to select the two segments that form the dart."
+        },
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Confirms the edited curve."
+        }
+      ],
+      "behaviour": [
+        "Needs a dart already created on a segment.",
+        "Drag an existing curve point to smooth the connected line, or click where there is none to add a curve point and drag it.",
+        "A curve point is removed by clicking it and pressing Delete.",
+        "The curvature is confirmed with OK.",
+        "Removed from the right-click menu in current versions; the function lives on as Dart Blending in the Add Dart / Edit Dart dialog.",
+        "A black preview line shows the outline as it would look with the dart closed.",
+        "Dragging the red point on that line bends the curve.",
+        "On confirmation the outline around the dart is rewritten to match the edited curve.",
+        "The outlines of the folded dart remain visible as baselines."
+      ],
+      "sources": [
+        360000451627,
+        360001072227
+      ]
+    },
+    {
+      "key": "dart-pleat.slash-and-spread",
+      "area": "dart-pleat",
+      "name": "Slash and spread tool",
+      "name_es": "Herramienta de cortar y abrir",
+      "ref": "Slash & Spread",
+      "kind": "tool",
+      "summary": "Divides a pattern along a slash line and rotates one side about the start of that line, to add or remove fullness.",
+      "summary_es": "Divide un patrón a lo largo de una línea de corte y gira un lado alrededor del inicio de esa línea, para añadir o quitar amplitud.",
+      "where": "2D toolbar ▶ Slash&Spread; Main Menu ▶ 2D Pattern ▶ Edit ▶ Slash&Spread",
+      "params": [
+        {
+          "name": "Click on outline, then click on outline",
+          "type": "modifier",
+          "note": "Draws the slash line from the first point to the second."
+        },
+        {
+          "name": "Click on one side",
+          "type": "modifier",
+          "note": "Picks the half that will turn."
+        },
+        {
+          "name": "Right click while moving",
+          "type": "modifier",
+          "note": "Opens the Spread window."
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Field of the Spread window."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Field of the Spread window."
+        }
+      ],
+      "behaviour": [
+        "A slash line must exist before anything can be rotated.",
+        "The slash line is drawn between two points of the pattern outline; its start point is the pivot of the rotation.",
+        "Existing baselines and internal lines can be used as slash lines instead of drawing one.",
+        "The half under the pointer is shown in light blue and turns yellow once clicked.",
+        "Moving the pointer previews the result; opening the cut spreads the pattern, closing it overlaps (clips) it.",
+        "A click confirms the new position; exact values can be given in the Spread window instead."
+      ],
+      "sources": [
+        115012381368
+      ]
+    }
+  ]
+}

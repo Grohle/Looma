@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Looma
+GenericName=Garment design
+GenericName[es]=Diseño de prendas
+Comment=Draft patterns, sew them and drape the garment on a mannequin
+Comment[es]=Traza patrones, cóselos y viste el maniquí con la prenda
+Exec=looma %f
+Icon=looma
+Terminal=false
+Categories=Graphics;2DGraphics;3DGraphics;
+Keywords=garment;pattern;sewing;fashion;clothing;
+Keywords[es]=prenda;patrón;costura;moda;ropa;
+MimeType=application/x-looma;

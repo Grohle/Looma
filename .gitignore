@@ -1,0 +1,48 @@
+# Looma hygiene: this is a CLEAN-ROOM project.
+# Nothing derived from the binaries, installers or project files of any other garment
+# application may ever enter this repository. These patterns are a second line of defence.
+
+# Installers, binaries and packages of other applications
+*.msi
+*.pkg
+*.dmg
+*.run
+*.AppImage
+# Native project and asset files of the reference product
+*.zprj
+*.zpac
+*.zfab
+*.avt
+*.pos
+*.zmod
+
+# Disassembly, decompilation and reverse-engineering tool output
+*.asm
+*.dump
+*.decompiled.*
+ghidra-projects/
+*.gpr
+hopper/
+ida/
+binary-ninja/
+
+# Build output
+engine/target/
+ui/node_modules/
+ui/dist/
+ui/public/engine/
+out/
+*.local
+.DS_Store
+
+# Android build
+packaging/android/build-assets/
+packaging/android/.gradle/
+packaging/android/build/
+packaging/android/app/build/
+packaging/android/local.properties
+
+# Signing keys never belong in the repository
+*.keystore
+*.jks
+*.p12

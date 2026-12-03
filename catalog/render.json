@@ -1,0 +1,2491 @@
+{
+  "file": "render",
+  "entries": [
+    {
+      "key": "render.built-in-renderer",
+      "area": "render",
+      "name": "Built-in photoreal renderer",
+      "name_es": "Motor de render fotorrealista integrado",
+      "ref": "Renderer (V-Ray Render)",
+      "kind": "concept",
+      "summary": "The application ships with its own renderer for producing photorealistic pictures of 3D garments; no external rendering product is needed.",
+      "summary_es": "La aplicación incluye su propio renderizador para producir imágenes fotorrealistas de prendas en 3D; no hace falta ningún producto de render externo.",
+      "where": "Main Menu ▶ Render ▶ Render",
+      "behaviour": [
+        "Compared with the 3D window it gives crisper seam lines and puckering and more vivid images."
+      ],
+      "sources": [
+        115013509148,
+        115013821968,
+        115014784747
+      ]
+    },
+    {
+      "key": "render.camera.clip-far",
+      "area": "render",
+      "name": "Far clipping distance",
+      "name_es": "Distancia de recorte lejana",
+      "ref": "Clipping Plane ▶ Far",
+      "kind": "property",
+      "summary": "Farthest distance at which the camera still captures geometry.",
+      "summary_es": "Distancia máxima a la que la cámara todavía capta geometría.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Clipping Plane",
+      "params": [
+        {
+          "name": "Far",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.clip-near",
+      "area": "render",
+      "name": "Near clipping distance",
+      "name_es": "Distancia de recorte cercana",
+      "ref": "Clipping Plane ▶ Near",
+      "kind": "property",
+      "summary": "Closest distance at which the camera still captures geometry.",
+      "summary_es": "Distancia mínima a la que la cámara todavía capta geometría.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Clipping Plane",
+      "params": [
+        {
+          "name": "Near",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.depth-of-field",
+      "area": "render",
+      "name": "Depth of field",
+      "name_es": "Profundidad de campo",
+      "ref": "Depth of Field",
+      "kind": "property",
+      "summary": "Group that controls focus blur: only a zone around the focus point is rendered sharp.",
+      "summary_es": "Grupo que controla el desenfoque de enfoque: solo se renderiza nítida una zona alrededor del punto de enfoque.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera",
+      "behaviour": [
+        "The extent of the sharp zone depends on both Focus Distance and F-Number."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.distance",
+      "area": "render",
+      "name": "Camera distance",
+      "name_es": "Distancia de la cámara",
+      "ref": "Spherical ▶ Distance",
+      "kind": "property",
+      "summary": "Distance from the camera to the subject in Spherical orientation; changing it zooms in or out.",
+      "summary_es": "Distancia de la cámara al sujeto en orientación Spherical; al cambiarla se acerca o se aleja el zoom.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ View Orientation ▶ Spherical",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.effects",
+      "area": "render",
+      "name": "Image stretch effect",
+      "name_es": "Efecto de estiramiento de imagen",
+      "ref": "Effects",
+      "kind": "property",
+      "summary": "Stretches the picture vertically or horizontally.",
+      "summary_es": "Estira la imagen vertical u horizontalmente.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Effects",
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.exposure",
+      "area": "render",
+      "name": "Physical exposure",
+      "name_es": "Exposición física",
+      "ref": "Physical Camera ▶ Exposure",
+      "kind": "property",
+      "summary": "Group that sets image brightness the way a real camera does, through ISO, aperture and shutter speed.",
+      "summary_es": "Grupo que ajusta el brillo de la imagen como lo haría una cámara real, mediante ISO, apertura y velocidad de obturación.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera",
+      "behaviour": [
+        "Adjusting exposure is the recommended way to brighten or darken a render, rather than changing the light intensities."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.f-number",
+      "area": "render",
+      "name": "Aperture f-number",
+      "name_es": "Número f de apertura",
+      "ref": "F-Number",
+      "kind": "property",
+      "summary": "Aperture of the lens. A high number darkens the image and deepens the sharp zone; a low number brightens it and narrows the sharp zone.",
+      "summary_es": "Apertura del objetivo. Un número alto oscurece la imagen y amplía la zona nítida; un número bajo la aclara y reduce la zona nítida.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Exposure",
+      "params": [
+        {
+          "name": "F-Number",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Together with Focus Distance it determines depth of field."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.field-of-view",
+      "area": "render",
+      "name": "Field of view",
+      "name_es": "Campo de visión",
+      "ref": "Field of View",
+      "kind": "property",
+      "summary": "Angle of view of the lens, which sets how much of the scene the camera takes in.",
+      "summary_es": "Ángulo de visión del objetivo, que determina cuánto de la escena abarca la cámara.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Lens",
+      "params": [
+        {
+          "name": "Field of View",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Keyable on the camera layer.",
+        "Travels in FBX camera export but not in glTF."
+      ],
+      "sources": [
+        360010917874,
+        44802289682073,
+        64028515640729
+      ]
+    },
+    {
+      "key": "render.camera.focus-by-click",
+      "area": "render",
+      "name": "Pick focus point by click",
+      "name_es": "Elegir el punto de enfoque con un clic",
+      "ref": "Focus by Left Click",
+      "kind": "tool",
+      "summary": "The user clicks the spot that should be sharp and the focus distance is computed from it.",
+      "summary_es": "El usuario hace clic en el punto que debe quedar nítido y a partir de ahí se calcula la distancia de enfoque.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Depth of Field",
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.focus-distance",
+      "area": "render",
+      "name": "Focus distance",
+      "name_es": "Distancia de enfoque",
+      "ref": "Focus Distance",
+      "kind": "property",
+      "summary": "Distance from the camera to the point that is in perfect focus.",
+      "summary_es": "Distancia de la cámara al punto que está perfectamente enfocado.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Depth of Field",
+      "params": [
+        {
+          "name": "Focus Distance",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "The sharp zone extends from this point; a larger F-Number widens it, a smaller one narrows it.",
+        "Setting it numerically is unintuitive, so Focus by Left Click is recommended."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.horizontal-angle",
+      "area": "render",
+      "name": "Camera horizontal angle",
+      "name_es": "Ángulo horizontal de la cámara",
+      "ref": "Horizontal Angle",
+      "kind": "property",
+      "summary": "Horizontal camera angle. In Spherical orientation it orbits the view around the subject; in Absolute it pans the view sideways.",
+      "summary_es": "Ángulo horizontal de la cámara. En orientación Spherical gira la vista alrededor del sujeto; en Absolute desplaza la vista hacia los lados.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ View Orientation",
+      "params": [
+        {
+          "name": "Horizontal Angle",
+          "type": "angle"
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.iso",
+      "area": "render",
+      "name": "ISO sensitivity",
+      "name_es": "Sensibilidad ISO",
+      "ref": "ISO",
+      "kind": "property",
+      "summary": "Sensitivity of the virtual film or sensor: low values darken the image, high values brighten it.",
+      "summary_es": "Sensibilidad del carrete o sensor virtual: los valores bajos oscurecen la imagen y los altos la aclaran.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Exposure",
+      "params": [
+        {
+          "name": "ISO",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.lens-type",
+      "area": "render",
+      "name": "Lens type",
+      "name_es": "Tipo de lente",
+      "ref": "Lens ▶ Default/Panorama (Render Only)",
+      "kind": "property",
+      "summary": "Chooses between a normal perspective lens and a panoramic one.",
+      "summary_es": "Permite elegir entre un objetivo de perspectiva normal y uno panorámico.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Lens",
+      "params": [
+        {
+          "name": "Lens",
+          "type": "enum",
+          "range": "Default | Panorama"
+        }
+      ],
+      "behaviour": [
+        "Panorama only affects the render.",
+        "Knitwear mesh optimisation is offered only with the Default lens."
+      ],
+      "sources": [
+        115014899148,
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.orientation-type",
+      "area": "render",
+      "name": "View orientation type",
+      "name_es": "Tipo de orientación de la vista",
+      "ref": "View Orientation ▶ Type",
+      "kind": "property",
+      "summary": "Chooses how the camera angles are interpreted: orbiting around the subject, or turning the camera itself.",
+      "summary_es": "Determina cómo se interpretan los ángulos de la cámara: girando alrededor del sujeto o girando la propia cámara.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ View Orientation",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Spherical | Absolute",
+          "note": "Spherical is object-centred; Absolute is centred on the X and Y axes."
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.properties",
+      "area": "render",
+      "name": "Camera properties",
+      "name_es": "Propiedades de la cámara",
+      "ref": "Camera Properties",
+      "kind": "panel",
+      "summary": "Property page of the scene's default camera, modelled on real film, DSLR and video cameras: lens, view orientation, clipping, exposure, depth of field and stretch effects.",
+      "summary_es": "Página de propiedades de la cámara predeterminada de la escena, inspirada en cámaras de cine, réflex y de vídeo reales: objetivo, orientación de la vista, recorte, exposición, profundidad de campo y efectos de estiramiento.",
+      "where": "Render window toolbar ▶ Camera Properties; Main Menu ▶ Settings ▶ Preferences ▶ Camera Properties ▶ Default Camera; Object Browser ▶ Scene tab ▶ Environment ▶ Camera ▶ Default Camera; 3D window right-click menu ▶ Camera Properties ▶ Default Camera",
+      "behaviour": [
+        "Groups: Lens, View Orientation, Clipping Plane, Physical Camera."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.shutter-speed",
+      "area": "render",
+      "name": "Shutter speed",
+      "name_es": "Velocidad de obturación",
+      "ref": "Shutter Speed (1/s)",
+      "kind": "property",
+      "summary": "Exposure time expressed as the denominator of a fraction of a second.",
+      "summary_es": "Tiempo de exposición expresado como el denominador de una fracción de segundo.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Exposure",
+      "params": [
+        {
+          "name": "Shutter Speed (1/s)",
+          "type": "number",
+          "note": "Enter 30 for 1/30 s."
+        }
+      ],
+      "behaviour": [
+        "A higher value lets in less light and darkens the image; a lower value brightens it."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.vertical-angle",
+      "area": "render",
+      "name": "Camera vertical angle",
+      "name_es": "Ángulo vertical de la cámara",
+      "ref": "Vertical Angle",
+      "kind": "property",
+      "summary": "Vertical camera angle. In Spherical orientation it orbits the view over the subject; in Absolute it pans the view up and down.",
+      "summary_es": "Ángulo vertical de la cámara. En orientación Spherical gira la vista por encima del sujeto; en Absolute desplaza la vista hacia arriba y hacia abajo.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ View Orientation",
+      "params": [
+        {
+          "name": "Vertical Angle",
+          "type": "angle"
+        }
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.camera.viewpoint-focus",
+      "area": "render",
+      "name": "Per-view focus distance",
+      "name_es": "Distancia de enfoque por vista",
+      "ref": "Viewpoint Focus",
+      "kind": "property",
+      "summary": "Lets every custom view carry its own focus distance, so each one renders with its own depth of field.",
+      "summary_es": "Permite que cada vista personalizada tenga su propia distancia de enfoque, de modo que cada una se renderiza con su propia profundidad de campo.",
+      "where": "Render window ▶ Render toolbar ▶ Camera Properties ▶ Property Editor ▶ Physical Camera ▶ Depth of Field; Custom View window",
+      "behaviour": [
+        "The focus distance can be typed into the fields of the Custom Views.",
+        "Alternatively, change Focus Distance during an interactive render and add a new view or overwrite an existing one in the Custom View window; the value is stored with it."
+      ],
+      "sources": [
+        360010917874
+      ]
+    },
+    {
+      "key": "render.color-correction",
+      "area": "render",
+      "name": "Render colour correction",
+      "name_es": "Corrección de color del render",
+      "ref": "Color Correction",
+      "kind": "property",
+      "summary": "Exposure and contrast applied to the rendered picture.",
+      "summary_es": "Exposición y contraste aplicados a la imagen renderizada.",
+      "where": "Render toolbar ▶ Image/Video Properties ▶ Property Editor ▶ Color Correction",
+      "params": [
+        {
+          "name": "Exposure",
+          "type": "number",
+          "note": "Higher values give a brighter image."
+        },
+        {
+          "name": "Contrast",
+          "type": "number",
+          "note": "Higher values separate bright and dark areas more strongly."
+        }
+      ],
+      "sources": [
+        115015715568
+      ]
+    },
+    {
+      "key": "render.color-management",
+      "area": "render",
+      "name": "Render colour management",
+      "name_es": "Gestión del color del render",
+      "ref": "Color Management (Render Only)",
+      "kind": "property",
+      "summary": "Chooses how the colours of the final render are processed: the classic colour-mapping path or an OpenColorIO pipeline.",
+      "summary_es": "Elige cómo se procesan los colores del render final: la vía clásica de mapeado de color o una tubería OpenColorIO.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Color Management (Render Only)",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Basic | OpenColorIO"
+        }
+      ],
+      "behaviour": [
+        "Basic behaves exactly as versions before 2026.2 did and exposes Color Mapping and Linear Workflow.",
+        "OpenColorIO exposes Working Color Space."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.color-mapping",
+      "area": "render",
+      "name": "Colour mapping",
+      "name_es": "Mapeo de color",
+      "ref": "Color Mapping",
+      "kind": "property",
+      "summary": "Tone-mapping curve used in Basic colour management.",
+      "summary_es": "Curva de mapeado tonal que se usa en la gestión de color Basic.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Color Management ▶ Basic",
+      "params": [
+        {
+          "name": "Color Mapping",
+          "type": "enum",
+          "range": "HSV exponential | Reinhard"
+        },
+        {
+          "name": "Burn",
+          "type": "number",
+          "note": "Reinhard only. Near 1.0 colours are simply multiplied by brightness; near 0.0 colours saturate with brightness."
+        }
+      ],
+      "behaviour": [
+        "HSV exponential keeps the ratio between R, G and B, like Reinhard with a Burn of 0.0."
+      ],
+      "since": "7.2",
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.copy-image",
+      "area": "render",
+      "name": "Copy preview image",
+      "name_es": "Copiar imagen de vista previa",
+      "ref": "Copy Current Image",
+      "kind": "action",
+      "summary": "Puts the preview currently shown in the Render window on the clipboard for pasting into other programs.",
+      "summary_es": "Copia al portapapeles la vista previa que se muestra en la ventana de render para pegarla en otros programas.",
+      "where": "Render window ▶ Render toolbar ▶ Copy Current Image",
+      "behaviour": [
+        "What is copied is the preview as it stands at that moment, not a new final render."
+      ],
+      "sources": [
+        115014785087,
+        115015632267
+      ]
+    },
+    {
+      "key": "render.engine",
+      "area": "render",
+      "name": "Render engine",
+      "name_es": "Motor de render",
+      "ref": "Render Engine",
+      "kind": "property",
+      "summary": "Selects the hardware path that computes the render.",
+      "summary_es": "Selecciona la vía de hardware que calcula el render.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Render Engine",
+      "params": [
+        {
+          "name": "Render Engine",
+          "type": "enum",
+          "range": "CPU | GPU (CUDA) | GPU (OpenCL)"
+        },
+        {
+          "name": "Engine",
+          "type": "enum",
+          "range": "CPU | GPU (CUDA) | GPU (OpenCL)"
+        }
+      ],
+      "behaviour": [
+        "Windows with an Nvidia card: GPU (CUDA) is fastest.",
+        "Windows with an AMD or Intel card: GPU (OpenCL) is fastest.",
+        "Mac with an Nvidia card: GPU (CUDA); Mac with AMD or Intel graphics: CPU (guidance dated 2025.0).",
+        "Fur is better rendered on CPU, at the cost of time.",
+        "GPU (OpenCL) is not offered on Mac.",
+        "From version 2026.2, on Windows, GPU rendering also runs on AMD Radeon cards with driver 32.0.31041.1004 or newer."
+      ],
+      "sources": [
+        115014899148,
+        115015559027,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.engine.cpu-supporting",
+      "area": "render",
+      "name": "Use CPU alongside GPU",
+      "name_es": "Usar la CPU junto con la GPU",
+      "ref": "CPU Supporting",
+      "kind": "property",
+      "summary": "Lets the processor take part in a GPU render; off leaves the work to the GPU alone.",
+      "summary_es": "Permite que el procesador participe en un render por GPU; desactivado, todo el trabajo queda para la GPU.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Render Engine",
+      "params": [
+        {
+          "name": "CPU Supporting",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Shown only when Render Engine is GPU (CUDA)."
+      ],
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.engine.low-gpu-priority",
+      "area": "render",
+      "name": "Low GPU priority",
+      "name_es": "Prioridad baja de GPU",
+      "ref": "Low GPU Priority",
+      "kind": "property",
+      "summary": "Lowers the priority of rendering on the graphics card: other functions get the GPU first and the render uses what is left.",
+      "summary_es": "Baja la prioridad del render en la tarjeta gráfica: las demás funciones reciben primero la GPU y el render usa lo que queda.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Render Engine",
+      "params": [
+        {
+          "name": "Low GPU Priority",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Shown only when Render Engine is GPU (CUDA) or GPU (OpenCL)."
+      ],
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.environment-map",
+      "area": "render",
+      "name": "Render environment map",
+      "name_es": "Mapa de entorno del render",
+      "ref": "Environment Map",
+      "kind": "property",
+      "summary": "Image-based lighting: an environment picture that lights the scene.",
+      "summary_es": "Iluminación basada en imágenes: una imagen de entorno que ilumina la escena.",
+      "where": "Render toolbar ▶ Light Properties ▶ Property Editor ▶ Environment Map",
+      "params": [
+        {
+          "name": "Environment Map",
+          "type": "choice-list",
+          "note": "Six environment maps are supplied."
+        }
+      ],
+      "behaviour": [
+        "Six maps are available by default.",
+        "When rectangle lights are combined with the dome (environment) light, the manual recommends an HDRI image that has no key light of its own."
+      ],
+      "sources": [
+        115015558727
+      ]
+    },
+    {
+      "key": "render.final",
+      "area": "render",
+      "name": "Final render",
+      "name_es": "Render final",
+      "ref": "Final Render (Image/ Video)",
+      "kind": "action",
+      "summary": "Produces and saves the finished output using the render, light and image/video properties.",
+      "summary_es": "Genera y guarda el resultado final usando las propiedades de render, luz e imagen/vídeo.",
+      "where": "Render window ▶ Render toolbar ▶ Final Render (Image/ Video)",
+      "behaviour": [
+        "Output type (single image, turntable, animation), size, background, file name, path and format come from Image/Video Properties.",
+        "Knitwear mesh optimisation and the colour management settings apply to this render only.",
+        "The AI Render tool picks up a final render as its target image when opened right after it.",
+        "Progress is displayed at the top right of the render toolbar.",
+        "On completion an Information window reports that the files were saved and offers an Open the Folder button.",
+        "The result is saved automatically to the File Path of the Image/Video Properties.",
+        "Image/Video Properties, Light Properties and Render Properties are all applied in full."
+      ],
+      "sources": [
+        115014784747,
+        115014785207,
+        115015559167,
+        33832336587545,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.image-video-properties.preset",
+      "area": "render",
+      "name": "Save or load render output settings",
+      "name_es": "Guardar o cargar los ajustes de salida del render",
+      "ref": "Open/Save Image/Video Properties",
+      "kind": "action",
+      "summary": "Stores the current output settings in a file and loads a stored file, so the same configuration can be reused in other projects.",
+      "summary_es": "Guarda la configuración de salida actual en un archivo y carga un archivo guardado, para poder reutilizar la misma configuración en otros proyectos.",
+      "where": "Render toolbar ▶ Image/Video Properties ▶ Property Editor ▶ Open / Save",
+      "params": [
+        {
+          "name": "Open",
+          "type": "file",
+          "note": "Loads previously saved Image/Video Properties."
+        },
+        {
+          "name": "Save",
+          "type": "file",
+          "note": "Writes the current Image/Video Properties."
+        }
+      ],
+      "sources": [
+        115015715568
+      ]
+    },
+    {
+      "key": "render.interactive",
+      "area": "render",
+      "name": "Interactive render",
+      "name_es": "Render interactivo",
+      "ref": "Interactive Render",
+      "kind": "action",
+      "summary": "Starts a continuously refining render of the 3D window view that follows camera moves and material edits live.",
+      "summary_es": "Inicia un render que se va refinando continuamente de la vista de la ventana 3D y sigue en vivo los movimientos de cámara y las ediciones de materiales.",
+      "where": "Render window ▶ Render toolbar ▶ Interactive Render; or the prompt in the middle of the Render window",
+      "behaviour": [
+        "Garment and avatar are rendered from the current 3D view.",
+        "Changes to material properties show up in the render while it runs.",
+        "Pressing it again after Stop Render restarts the render.",
+        "Changing Focus Distance during an interactive render can store the value in a custom view."
+      ],
+      "sources": [
+        115014784747,
+        360010917874,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.interactive-render",
+      "area": "render",
+      "name": "Interactive render",
+      "name_es": "Render interactivo",
+      "ref": "Interactive Render",
+      "kind": "mode",
+      "summary": "Live preview: the render window keeps rendering the garment and avatar and follows every change made in the 3D view.",
+      "summary_es": "Vista previa en vivo: la ventana de render sigue renderizando la prenda y el avatar y refleja cada cambio hecho en la vista 3D.",
+      "where": "Render toolbar ▶ Interactive Render, or click the message 'Click here to start the Interactive Render' in the Render window",
+      "behaviour": [
+        "Not running when the render window opens; it has to be started.",
+        "The manual locates the button on the 2D toolbar; every other render command is on the render toolbar.",
+        "While it runs, changes of the 3D view are reflected in the render window.",
+        "It is also the way to resume after Stop Render.",
+        "The preview does not apply all render settings; use the final render for output."
+      ],
+      "sources": [
+        115015559167
+      ]
+    },
+    {
+      "key": "render.interactive-size",
+      "area": "render",
+      "name": "Interactive render display size",
+      "name_es": "Tamaño de la vista de render interactivo",
+      "ref": "Interactive render screen size",
+      "kind": "property",
+      "summary": "Control at the bottom left of the Render window that changes how large the interactive render is shown.",
+      "summary_es": "Control en la esquina inferior izquierda de la ventana de render que cambia el tamaño con el que se muestra el render interactivo.",
+      "where": "Render window ▶ bottom left",
+      "sources": [
+        115014784747
+      ]
+    },
+    {
+      "key": "render.knit-frustum-culling",
+      "area": "render",
+      "name": "Knit mesh frustum culling",
+      "name_es": "Descarte de malla de punto fuera de cámara",
+      "ref": "Mesh Optimization ▶ Knitwear ▶ Frustum Culling",
+      "kind": "property",
+      "summary": "Skips building knitwear geometry for anything outside the camera view in the final render.",
+      "summary_es": "Omite la creación de geometría de punto para todo lo que queda fuera de la vista de la cámara en el render final.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Mesh Optimization (Final Render Only) ▶ Knitwear",
+      "params": [
+        {
+          "name": "Frustum Culling",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Final render only.",
+        "The Knitwear group is shown only when the camera Lens is Default (not Panorama).",
+        "Can cause a slight difference in the final picture."
+      ],
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.knit-lod",
+      "area": "render",
+      "name": "Knit mesh level of detail",
+      "name_es": "Nivel de detalle de la malla de punto",
+      "ref": "Mesh Optimization ▶ Knitwear ▶ LOD",
+      "kind": "property",
+      "summary": "Reduces the amount of knitwear geometry with distance from the camera: the farther away, the fewer meshes.",
+      "summary_es": "Reduce la cantidad de geometría de punto según la distancia a la cámara: cuanto más lejos, menos mallas.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Mesh Optimization (Final Render Only) ▶ Knitwear",
+      "params": [
+        {
+          "name": "LOD",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Final render only.",
+        "The Knitwear group is shown only when the camera Lens is Default."
+      ],
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.light-intensity",
+      "area": "render",
+      "name": "Render light intensity",
+      "name_es": "Intensidad de la luz del render",
+      "ref": "Light Intensity",
+      "kind": "property",
+      "summary": "Overall brightness of the garment in the final rendered picture.",
+      "summary_es": "Brillo general de la prenda en la imagen final renderizada.",
+      "where": "Render toolbar ▶ Light Properties ▶ Property Editor ▶ Light Intensity",
+      "params": [
+        {
+          "name": "Light Intensity",
+          "type": "number",
+          "range": "0.00-4.00",
+          "default": "1.00"
+        }
+      ],
+      "behaviour": [
+        "Higher value, brighter garment."
+      ],
+      "sources": [
+        115015558727
+      ]
+    },
+    {
+      "key": "render.light-properties.preset",
+      "area": "render",
+      "name": "Save or load render light settings",
+      "name_es": "Guardar o cargar los ajustes de iluminación",
+      "ref": "Open/Save Settings (Light Properties)",
+      "kind": "action",
+      "summary": "Stores the light configuration in a file and loads a stored one.",
+      "summary_es": "Guarda la configuración de luces en un archivo y carga una guardada.",
+      "where": "Render toolbar ▶ Light Properties ▶ Property Editor ▶ Open / Save buttons at the top right",
+      "params": [
+        {
+          "name": "Open",
+          "type": "file",
+          "note": "Loads saved Light Properties."
+        },
+        {
+          "name": "Save",
+          "type": "file",
+          "note": "Saves the current Light Properties."
+        }
+      ],
+      "sources": [
+        115015558727
+      ]
+    },
+    {
+      "key": "render.light.activate",
+      "area": "render",
+      "name": "Light on/off",
+      "name_es": "Luz activada/desactivada",
+      "ref": "Activate",
+      "kind": "property",
+      "summary": "Whether the light contributes to the render.",
+      "summary_es": "Indica si la luz contribuye al render.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Overall",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Keyable on every light type.",
+        "Also reachable as Deactivate Light in the right-click menu of a light."
+      ],
+      "sources": [
+        115014899168,
+        360042708294,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.color",
+      "area": "render",
+      "name": "Light colour",
+      "name_es": "Color de la luz",
+      "ref": "Color",
+      "kind": "property",
+      "summary": "The colour of the emitted light.",
+      "summary_es": "El color de la luz emitida.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Overall",
+      "params": [
+        {
+          "name": "Color",
+          "type": "color"
+        }
+      ],
+      "behaviour": [
+        "Keyable for rectangle, sphere, directional, spot and IES lights."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.create-directional",
+      "area": "render",
+      "name": "Create directional light",
+      "name_es": "Crear luz direccional",
+      "ref": "Directional Light",
+      "kind": "action",
+      "summary": "Adds a directional light; the manual gives it only the common properties (activation, intensity, colour).",
+      "summary_es": "Añade una luz direccional; el manual solo le da las propiedades comunes (activación, intensidad, color).",
+      "where": "Render window ▶ Render toolbar ▶ Rectangle/Sphere/Spot/Directional/IES/Dome Light",
+      "behaviour": [
+        "The light appears in the 3D window with a line showing the direction it points."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.create-dome",
+      "area": "render",
+      "name": "Create dome light",
+      "name_es": "Crear luz de cúpula",
+      "ref": "Dome Light",
+      "kind": "action",
+      "summary": "Adds the dome light that lights the scene from an HDR environment map.",
+      "summary_es": "Añade la luz de domo que ilumina la escena desde un mapa de entorno HDR.",
+      "where": "Render window ▶ Render toolbar ▶ Rectangle/Sphere/Spot/Directional/IES/Dome Light",
+      "behaviour": [
+        "The light appears in the 3D window with a line showing the direction it points."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.create-ies",
+      "area": "render",
+      "name": "Create IES light",
+      "name_es": "Crear luz IES",
+      "ref": "IES Light",
+      "kind": "action",
+      "summary": "Adds a light whose distribution and brightness come from an IES photometric file measured from a real luminaire.",
+      "summary_es": "Añade una luz cuya distribución y brillo provienen de un archivo fotométrico IES medido de una luminaria real.",
+      "where": "Render window ▶ Render toolbar ▶ Rectangle/Sphere/Spot/Directional/IES/Dome Light",
+      "behaviour": [
+        "The light appears in the 3D window with a line showing the direction it points."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.create-rectangle",
+      "area": "render",
+      "name": "Create rectangle light",
+      "name_es": "Crear luz rectangular",
+      "ref": "Rectangle Light",
+      "kind": "action",
+      "summary": "Adds a rectangle light with a width and a height, the type the manual associates with three-point lighting and key lights.",
+      "summary_es": "Añade una luz rectangular con una anchura y una altura, el tipo que el manual asocia a la iluminación de tres puntos y a las luces principales.",
+      "where": "Render window ▶ Render toolbar ▶ Rectangle/Sphere/Spot/Directional/IES/Dome Light",
+      "behaviour": [
+        "The light appears in the 3D window with a line showing the direction it points."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.create-sphere",
+      "area": "render",
+      "name": "Create sphere light",
+      "name_es": "Crear luz esférica",
+      "ref": "Sphere Light",
+      "kind": "action",
+      "summary": "Adds a sphere light, whose size is set by a radius.",
+      "summary_es": "Añade una luz esférica, cuyo tamaño se define por un radio.",
+      "where": "Render window ▶ Render toolbar ▶ Rectangle/Sphere/Spot/Directional/IES/Dome Light",
+      "behaviour": [
+        "The light appears in the 3D window with a line showing the direction it points."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.create-spot",
+      "area": "render",
+      "name": "Create spot light",
+      "name_es": "Crear foco",
+      "ref": "Spot Light",
+      "kind": "action",
+      "summary": "Adds a spot light that emits a cone with adjustable angle, edge softness and shadow softness.",
+      "summary_es": "Añade un foco que emite un cono con ángulo, suavidad de borde y suavidad de sombra ajustables.",
+      "where": "Render window ▶ Render toolbar ▶ Rectangle/Sphere/Spot/Directional/IES/Dome Light",
+      "behaviour": [
+        "The light appears in the 3D window with a line showing the direction it points."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.deactivate",
+      "area": "render",
+      "name": "Deactivate light",
+      "name_es": "Desactivar luz",
+      "ref": "Deactivate Light",
+      "kind": "action",
+      "summary": "Turns the selected light off without removing it.",
+      "summary_es": "Apaga la luz seleccionada sin eliminarla.",
+      "where": "3D window ▶ Select/Move ▶ light right-click menu",
+      "behaviour": [
+        "Equivalent to clearing Activate in the light properties."
+      ],
+      "since": "5.2",
+      "sources": [
+        115014899168,
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.delete",
+      "area": "render",
+      "name": "Delete light",
+      "name_es": "Eliminar luz",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected light from the scene.",
+      "summary_es": "Elimina la luz seleccionada de la escena.",
+      "where": "3D window ▶ Select/Move ▶ light right-click menu",
+      "since": "5.2",
+      "sources": [
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.display-toggle",
+      "area": "render",
+      "name": "Show render lights in 3D window",
+      "name_es": "Mostrar luces de render en la ventana 3D",
+      "ref": "Show Light (Render)",
+      "kind": "mode",
+      "summary": "Display switch that shows or hides the render light objects in the 3D window.",
+      "summary_es": "Interruptor de visualización que muestra u oculta los objetos de luz de render en la ventana 3D.",
+      "where": "3D window ▶ Environment Display ▶ Show Light (Render)",
+      "since": "5.2",
+      "sources": [
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.dome-angle",
+      "area": "render",
+      "name": "Dome light angle",
+      "name_es": "Ángulo de la luz de cúpula",
+      "ref": "Dome Light ▶ Light Angle",
+      "kind": "property",
+      "summary": "Angle at which the light of the dome falls on the avatar.",
+      "summary_es": "Ángulo con el que la luz del domo incide sobre el avatar.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Dome Light",
+      "params": [
+        {
+          "name": "Light Angle",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Keyable."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.dome-environment-map",
+      "area": "render",
+      "name": "Dome light environment map",
+      "name_es": "Mapa de entorno de la luz de cúpula",
+      "ref": "Dome Light ▶ Environment Map",
+      "kind": "property",
+      "summary": "Loads the HDR image whose content is used as the surrounding light.",
+      "summary_es": "Carga la imagen HDR cuyo contenido se usa como luz de entorno.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Dome Light",
+      "params": [
+        {
+          "name": "Environment Map",
+          "type": "file",
+          "note": "An HDR image that encodes a lighting setup."
+        }
+      ],
+      "behaviour": [
+        "When rectangle lights are combined with the dome, choose an HDRI without a bright spot, because the rectangle light already plays the key light."
+      ],
+      "sources": [
+        115014899168
+      ]
+    },
+    {
+      "key": "render.light.dome-finite",
+      "area": "render",
+      "name": "Finite dome",
+      "name_es": "Cúpula finita",
+      "ref": "Dome Light ▶ Finite Dome",
+      "kind": "property",
+      "summary": "Dome-light option that the manual only names in its list of keyable properties: when on, the dome gains a radius, a projection height and a ground blend.",
+      "summary_es": "Opción de la luz de domo que el manual solo nombra en su lista de propiedades animables: al activarla, el domo adquiere un radio, una altura de proyección y una mezcla con el suelo.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Dome Light",
+      "params": [
+        {
+          "name": "Finite Dome",
+          "type": "bool"
+        },
+        {
+          "name": "Radius",
+          "type": "length"
+        },
+        {
+          "name": "Projection Height",
+          "type": "length"
+        },
+        {
+          "name": "Ground Blend",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Radius, Projection Height and Ground Blend are keyable only while Finite Dome is on.",
+        "Turning Finite Dome off after keying hides those animation layers but keeps their key values.",
+        "The light properties article does not describe these fields."
+      ],
+      "sources": [
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.ground-shadow",
+      "area": "render",
+      "name": "Ground shadow",
+      "name_es": "Sombra en el suelo",
+      "ref": "Ground Shadow",
+      "kind": "property",
+      "summary": "Shows or hides the shadows cast on the ground.",
+      "summary_es": "Muestra u oculta las sombras proyectadas sobre el suelo.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor",
+      "params": [
+        {
+          "name": "Ground Shadow",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Recommended whenever a full avatar is rendered."
+      ],
+      "sources": [
+        115014899168,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.light.hide",
+      "area": "render",
+      "name": "Hide light",
+      "name_es": "Ocultar luz",
+      "ref": "Hide Light",
+      "kind": "action",
+      "summary": "Hides the selected light object in the 3D window.",
+      "summary_es": "Oculta el objeto de luz seleccionado en la ventana 3D.",
+      "where": "3D window ▶ Select/Move ▶ light right-click menu",
+      "since": "5.2",
+      "sources": [
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.ies-file",
+      "area": "render",
+      "name": "IES light file",
+      "name_es": "Archivo de la luz IES",
+      "ref": "IES Light ▶ IES File",
+      "kind": "property",
+      "summary": "Loads the IES file that describes the brightness and beam shape of a real-world lamp.",
+      "summary_es": "Carga el archivo IES que describe el brillo y la forma del haz de una lámpara real.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ IES Light",
+      "params": [
+        {
+          "name": "IES File",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        115014899168
+      ]
+    },
+    {
+      "key": "render.light.ies-intensity",
+      "area": "render",
+      "name": "IES light intensity",
+      "name_es": "Intensidad de la luz IES",
+      "ref": "IES Light ▶ Intensity (lm)",
+      "kind": "property",
+      "summary": "Chooses between the luminous flux stored in the IES file and a value entered by the user, in lumens.",
+      "summary_es": "Elige entre el flujo luminoso guardado en el archivo IES y un valor introducido por el usuario, en lúmenes.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ IES Light",
+      "params": [
+        {
+          "name": "Intensity (lm)",
+          "type": "enum",
+          "range": "Specified | Custom",
+          "note": "Specified uses the file value unchanged; Custom lets the user set it."
+        },
+        {
+          "name": "Intensity Value",
+          "type": "number",
+          "note": "Lumens; used and keyable only with Custom."
+        }
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.intensity",
+      "area": "render",
+      "name": "Light intensity",
+      "name_es": "Intensidad de la luz",
+      "ref": "Intensity",
+      "kind": "property",
+      "summary": "How strong the light is.",
+      "summary_es": "La intensidad de la luz.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Overall",
+      "params": [
+        {
+          "name": "Intensity",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Keyable for rectangle, sphere, directional and spot lights; the dome light exposes it as Light Intensity.",
+        "For overall image brightness the camera Exposure settings are preferred over changing light intensities."
+      ],
+      "sources": [
+        115014899168,
+        360010917874,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.name",
+      "area": "render",
+      "name": "Light name",
+      "name_es": "Nombre de la luz",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "A user-chosen name for a render light so it can be told apart from the others.",
+      "summary_es": "Un nombre elegido por el usuario para una luz de render, para distinguirla de las demás.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Overall",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115014899168
+      ]
+    },
+    {
+      "key": "render.light.open-save",
+      "area": "render",
+      "name": "Open or save light settings",
+      "name_es": "Abrir o guardar ajustes de luz",
+      "ref": "Open/Save (Light Properties)",
+      "kind": "action",
+      "summary": "Stores the light setup in a file or loads one.",
+      "summary_es": "Guarda la configuración de luces en un archivo o carga una.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Open/Save",
+      "params": [
+        {
+          "name": "File",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        115014899168
+      ]
+    },
+    {
+      "key": "render.light.preset",
+      "area": "render",
+      "name": "Lighting preset",
+      "name_es": "Preajuste de iluminación",
+      "ref": "Preset",
+      "kind": "property",
+      "summary": "Picks a ready-made lighting setup.",
+      "summary_es": "Elige una configuración de iluminación predefinida.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Preset",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "Hovering a preset previews the lighting it would give before it is applied.",
+        "The tuning article names the default preset Default (Studio Low Contrast)."
+      ],
+      "sources": [
+        115014899168,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.light.properties",
+      "area": "render",
+      "name": "Light properties",
+      "name_es": "Propiedades de la luz",
+      "ref": "Light Properties",
+      "kind": "panel",
+      "summary": "Property Editor page that configures the lighting used for the final render: a preset, the common fields of each light and the fields specific to each light type.",
+      "summary_es": "Página Property Editor que configura la iluminación usada para el render final: un ajuste predefinido, los campos comunes de cada luz y los campos específicos de cada tipo de luz.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties",
+      "behaviour": [
+        "Every extra light slows rendering, so only the lights that are needed should be kept.",
+        "Selecting a light in the 3D window shows the same properties."
+      ],
+      "sources": [
+        115014899168,
+        115015558727
+      ]
+    },
+    {
+      "key": "render.light.rectangle-size",
+      "area": "render",
+      "name": "Rectangle light size",
+      "name_es": "Tamaño de la luz rectangular",
+      "ref": "Rectangle Light ▶ Width/ Height",
+      "kind": "property",
+      "summary": "Width and height of a rectangle light.",
+      "summary_es": "Anchura y altura de una luz rectangular.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Rectangle Light (Three-Point Light)",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "A picture with depth needs a key light; more key lights can be added for a livelier image.",
+        "With a dome light present, a rectangle light usually acts as the key light.",
+        "Both values are keyable."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.select-all",
+      "area": "render",
+      "name": "Select all lights",
+      "name_es": "Seleccionar todas las luces",
+      "ref": "Select All Lights",
+      "kind": "action",
+      "summary": "Selects every render light in the scene.",
+      "summary_es": "Selecciona todas las luces de render de la escena.",
+      "where": "3D window ▶ Select/Move ▶ light right-click menu",
+      "since": "5.2",
+      "sources": [
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.select-move",
+      "area": "render",
+      "name": "Select, move and rotate a light",
+      "name_es": "Seleccionar, mover y girar una luz",
+      "ref": "Select/Move (light)",
+      "kind": "tool",
+      "summary": "With the general Select/Move tool a click on a light selects it, lists its properties and shows a gizmo for moving and rotating it.",
+      "summary_es": "Con la herramienta general Select/Move, al hacer clic en una luz se selecciona, se muestran sus propiedades y aparece un gizmo para moverla y rotarla.",
+      "where": "Main Menu ▶ 3D Garment ▶ Select/Move; 3D Toolbar ▶ Select/Move",
+      "behaviour": [
+        "The properties of the selected light open in the Property Editor."
+      ],
+      "since": "5.2",
+      "sources": [
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.show",
+      "area": "render",
+      "name": "Light visibility",
+      "name_es": "Visibilidad de la luz",
+      "ref": "Show",
+      "kind": "property",
+      "summary": "Whether the light object itself is drawn.",
+      "summary_es": "Si se dibuja o no el propio objeto de luz.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Overall",
+      "params": [
+        {
+          "name": "Show",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "For sphere, rectangle and dome lights visibility is set independently for the 3D window and for the Render window."
+      ],
+      "sources": [
+        115014899168
+      ]
+    },
+    {
+      "key": "render.light.show-all",
+      "area": "render",
+      "name": "Show all lights",
+      "name_es": "Mostrar todas las luces",
+      "ref": "Show All Lights",
+      "kind": "action",
+      "summary": "Brings back every hidden light in the 3D window.",
+      "summary_es": "Vuelve a mostrar todas las luces ocultas en la ventana 3D.",
+      "where": "3D window ▶ Select/Move ▶ light right-click menu",
+      "since": "5.2",
+      "sources": [
+        360042708294
+      ]
+    },
+    {
+      "key": "render.light.sphere-radius",
+      "area": "render",
+      "name": "Sphere light radius",
+      "name_es": "Radio de la luz esférica",
+      "ref": "Sphere Light ▶ Radius",
+      "kind": "property",
+      "summary": "Radius of a sphere light.",
+      "summary_es": "Radio de una luz esférica.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Sphere Light",
+      "params": [
+        {
+          "name": "Radius",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Keyable."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.spot-cone-angle",
+      "area": "render",
+      "name": "Spot light cone angle",
+      "name_es": "Ángulo del cono del foco",
+      "ref": "Spot Light ▶ Cone Angle",
+      "kind": "property",
+      "summary": "Opening angle of the spot light; a larger value lights a wider area.",
+      "summary_es": "Ángulo de apertura del foco; un valor mayor ilumina una zona más amplia.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Spot Light",
+      "params": [
+        {
+          "name": "Cone Angle",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Keyable."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.spot-penumbra-angle",
+      "area": "render",
+      "name": "Spot light penumbra angle",
+      "name_es": "Ángulo de penumbra del foco",
+      "ref": "Spot Light ▶ Penumbra Angle",
+      "kind": "property",
+      "summary": "Width of the soft edge of the spot; a larger value blends the border of the lit area more.",
+      "summary_es": "Anchura del borde suave del foco; un valor mayor difumina más el límite de la zona iluminada.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Spot Light",
+      "params": [
+        {
+          "name": "Penumbra Angle",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Keyable."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.light.spot-shadow-radius",
+      "area": "render",
+      "name": "Spot light shadow radius",
+      "name_es": "Radio de sombra del foco",
+      "ref": "Spot Light ▶ Shadow Radius",
+      "kind": "property",
+      "summary": "Controls how sharp the shadows of the spot are; a larger value gives softer shadows.",
+      "summary_es": "Controla la nitidez de las sombras del foco; un valor mayor produce sombras más suaves.",
+      "where": "Render window ▶ Render toolbar ▶ Light Properties ▶ Property Editor ▶ Spot Light",
+      "params": [
+        {
+          "name": "Shadow Radius",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Keyable."
+      ],
+      "sources": [
+        115014899168,
+        44802289682073
+      ]
+    },
+    {
+      "key": "render.linear-workflow",
+      "area": "render",
+      "name": "Linear workflow",
+      "name_es": "Flujo de trabajo lineal",
+      "ref": "Linear Workflow",
+      "kind": "property",
+      "summary": "Switch in Basic colour management that applies a linear workflow to the render.",
+      "summary_es": "Interruptor de la gestión de color Basic que aplica un flujo de trabajo lineal al render.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Color Management ▶ Basic",
+      "params": [
+        {
+          "name": "Linear Workflow",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.lock-camera",
+      "area": "render",
+      "name": "Lock render camera",
+      "name_es": "Bloquear cámara de render",
+      "ref": "Lock Camera",
+      "kind": "mode",
+      "summary": "Freezes the viewpoint of the render so the 3D window can be orbited without changing what is being rendered.",
+      "summary_es": "Congela el punto de vista del render para poder orbitar por la ventana 3D sin cambiar lo que se está renderizando.",
+      "where": "Render window ▶ Render toolbar ▶ Lock Camera",
+      "since": "2024.1",
+      "sources": [
+        115014784747
+      ]
+    },
+    {
+      "key": "render.max-ray-intensity",
+      "area": "render",
+      "name": "Maximum ray intensity",
+      "name_es": "Intensidad máxima del rayo",
+      "ref": "Max Ray Intensity",
+      "kind": "property",
+      "summary": "Caps the brightness a single light ray may contribute, which removes fireflies (isolated bright white pixels) caused by strong lights.",
+      "summary_es": "Limita el brillo que puede aportar un solo rayo de luz, lo que elimina las luciérnagas (píxeles blancos brillantes aislados) causadas por luces intensas.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor",
+      "params": [
+        {
+          "name": "Max Ray Intensity",
+          "type": "enum",
+          "range": "None | Low | Medium | High | Custom",
+          "default": "Medium",
+          "note": "None = no cap; Low = 5; Medium = 20; High = 50."
+        },
+        {
+          "name": "Value",
+          "type": "number",
+          "note": "The cap used when Custom is selected."
+        }
+      ],
+      "behaviour": [
+        "The lower the cap the stronger the clean-up: Low removes the most fireflies, High only the brightest.",
+        "New files start at Medium.",
+        "Files saved before 2026.2 open with None.",
+        "Listed in the table right after the finish conditions; the manual does not make clear which group it belongs to."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014899148
+      ]
+    },
+    {
+      "key": "render.max-render-time",
+      "area": "render",
+      "name": "Maximum render time",
+      "name_es": "Tiempo máximo de render",
+      "ref": "Max. Render Time (min)",
+      "kind": "property",
+      "summary": "Stop condition: the longest time, in minutes, that may be spent on each image.",
+      "summary_es": "Condición de parada: el tiempo máximo, en minutos, que se puede dedicar a cada imagen.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Finish Conditions",
+      "params": [
+        {
+          "name": "Max. Render Time (min)",
+          "type": "number",
+          "note": "Per image."
+        }
+      ],
+      "behaviour": [
+        "With all render, light and image/video settings at their defaults a render takes about two minutes on average.",
+        "The tuning article lists 20 min among its starting settings.",
+        "The renderer delivers the best result it can reach inside this limit.",
+        "With default light, output and render settings a render takes about two minutes on average.",
+        "Changing those settings changes the render time; the limit applies to each image separately."
+      ],
+      "sources": [
+        115014899148,
+        115015559027,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.noise-threshold",
+      "area": "render",
+      "name": "Noise threshold",
+      "name_es": "Umbral de ruido",
+      "ref": "Noise Threshold",
+      "kind": "property",
+      "summary": "Stop condition: the residual noise level at which the final image is considered done.",
+      "summary_es": "Condición de parada: el nivel de ruido residual con el que se considera terminada la imagen final.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Finish Conditions",
+      "params": [
+        {
+          "name": "Noise Threshold",
+          "type": "number",
+          "range": "0.001-0.100",
+          "default": "0.050"
+        }
+      ],
+      "behaviour": [
+        "A higher value leaves more grain; a lower value gives finer detail and takes longer.",
+        "Larger value, noisier image."
+      ],
+      "sources": [
+        115014899148,
+        115015559027,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.output.animation",
+      "area": "render",
+      "name": "Animation output",
+      "name_es": "Salida de animación",
+      "ref": "Animation",
+      "kind": "mode",
+      "summary": "Renders a recorded animation frame by frame as images or as a video, over all of it or over the play range.",
+      "summary_es": "Renderiza una animación grabada fotograma a fotograma como imágenes o como vídeo, completa o solo el rango de reproducción.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Animation",
+      "params": [
+        {
+          "name": "Region",
+          "type": "enum",
+          "range": "Entire Region | Play Region",
+          "note": "Entire Region is the whole recording; Play Region is the range the user set."
+        },
+        {
+          "name": "Save Video",
+          "type": "bool",
+          "note": "Write the rendered frames as a video file."
+        },
+        {
+          "name": "FPS",
+          "type": "number",
+          "note": "Frame rate of the video."
+        }
+      ],
+      "behaviour": [
+        "Total time is roughly the time of one still multiplied by the number of frames, so one test image should be rendered first."
+      ],
+      "sources": [
+        115014785207,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.output.background",
+      "area": "render",
+      "name": "Render background",
+      "name_es": "Fondo del render",
+      "ref": "Background",
+      "kind": "property",
+      "summary": "What appears behind the garment: a flat colour, an image, or nothing (transparent).",
+      "summary_es": "Lo que aparece detrás de la prenda: un color plano, una imagen o nada (transparente).",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Background",
+      "params": [
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Texture",
+          "type": "file",
+          "note": "Background image, fitted to the frame automatically."
+        },
+        {
+          "name": "Transparency",
+          "type": "bool",
+          "note": "Makes the background transparent."
+        }
+      ],
+      "behaviour": [
+        "Transparency also works when saving a turntable as GIF.",
+        "A plain background renders fastest."
+      ],
+      "sources": [
+        115014785207,
+        115015715568,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.output.colorways",
+      "area": "render",
+      "name": "Colorways to render",
+      "name_es": "Variantes de color a renderizar",
+      "ref": "Colorways",
+      "kind": "property",
+      "summary": "Renders every colorway or a chosen subset.",
+      "summary_es": "Renderiza todas las variantes de color o una selección.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Image ▶ Colorways",
+      "params": [
+        {
+          "name": "Colorways",
+          "type": "choice-list",
+          "note": "All, or the ones picked with the Select Colorway button."
+        }
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.file-format",
+      "area": "render",
+      "name": "Image file format",
+      "name_es": "Formato del archivo de imagen",
+      "ref": "Save ▶ File Format",
+      "kind": "format",
+      "summary": "Format of rendered stills.",
+      "summary_es": "Formato de las imágenes fijas renderizadas.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "File Format",
+          "type": "enum",
+          "range": "JPG | PNG"
+        }
+      ],
+      "behaviour": [
+        "PNG is lossless and recommended for quality.",
+        "Turntables can additionally be saved as GIF."
+      ],
+      "sources": [
+        115014785207,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.output.file-name",
+      "area": "render",
+      "name": "Output file name",
+      "name_es": "Nombre del archivo de salida",
+      "ref": "Save ▶ File Name",
+      "kind": "property",
+      "summary": "Names the output after the project file or with a name the user types.",
+      "summary_es": "Nombra la salida como el archivo de proyecto o con un nombre que escriba el usuario.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "File Name",
+          "type": "enum",
+          "range": "Project Name | Costume Name",
+          "note": "Project Name reuses the project file name; the other option is a free name."
+        }
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.file-path",
+      "area": "render",
+      "name": "Output folder",
+      "name_es": "Carpeta de salida",
+      "ref": "Save ▶ File Path",
+      "kind": "property",
+      "summary": "Folder in which final renders are written.",
+      "summary_es": "Carpeta en la que se guardan los renders finales.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "File Path",
+          "type": "file"
+        }
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.grading-sizes",
+      "area": "render",
+      "name": "Grading sizes to render",
+      "name_es": "Tallas a renderizar",
+      "ref": "Grading Sizes",
+      "kind": "property",
+      "summary": "Renders every graded size or a chosen subset.",
+      "summary_es": "Renderiza todas las tallas graduadas o una selección.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Image ▶ Grading Sizes",
+      "params": [
+        {
+          "name": "Grading Sizes",
+          "type": "choice-list",
+          "note": "All, or the ones picked with the Select Grading button."
+        }
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.image",
+      "area": "render",
+      "name": "Single image output",
+      "name_es": "Salida de imagen única",
+      "ref": "Image",
+      "kind": "mode",
+      "summary": "Renders the garment as one still per chosen view, colorway and grading size.",
+      "summary_es": "Renderiza la prenda como una imagen fija por cada vista, combinación de colores y talla de escalado seleccionadas.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Image",
+      "params": [
+        {
+          "name": "View Point",
+          "type": "enum",
+          "range": "Current View | Custom View",
+          "note": "Current View renders what the 3D window shows; Custom View renders a saved custom view."
+        },
+        {
+          "name": "Render All Colorways",
+          "type": "bool",
+          "note": "Renders every colorway of the Colorway mode (4.1.0)."
+        }
+      ],
+      "sources": [
+        115014785207,
+        115015715568
+      ]
+    },
+    {
+      "key": "render.output.image-size",
+      "area": "render",
+      "name": "Render image size",
+      "name_es": "Tamaño de la imagen de render",
+      "ref": "Image Size",
+      "kind": "property",
+      "summary": "Dimensions and resolution of the final image, from a preset or typed in.",
+      "summary_es": "Dimensiones y resolución de la imagen final, a partir de un preajuste o introducidas a mano.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Image Size",
+      "params": [
+        {
+          "name": "Image Size",
+          "type": "choice-list",
+          "note": "Presets, or Custom to type any values."
+        },
+        {
+          "name": "Orientation",
+          "type": "enum",
+          "range": "Portrait | Landscape"
+        },
+        {
+          "name": "Width",
+          "type": "number"
+        },
+        {
+          "name": "Height",
+          "type": "number"
+        },
+        {
+          "name": "Maintain Ratio",
+          "type": "bool",
+          "note": "Keeps width and height in proportion."
+        },
+        {
+          "name": "Resolution (ppi)",
+          "type": "number"
+        },
+        {
+          "name": "Preset",
+          "type": "choice-list",
+          "note": "Provided sizes, plus Custom to type width and height."
+        }
+      ],
+      "behaviour": [
+        "Pixel presets such as 640 x 480 render faster than paper-size layouts.",
+        "Raising the ppi slows rendering.",
+        "The camera viewfinder of the animation editor takes its proportions from this size."
+      ],
+      "sources": [
+        115014785207,
+        115015715568,
+        19539245207193,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.output.panoramic-colorways",
+      "area": "render",
+      "name": "Contact sheet of colorways",
+      "name_es": "Hoja de contactos de variantes de color",
+      "ref": "Panoramic Colorways",
+      "kind": "property",
+      "summary": "For a chosen custom view, saves one combined image with all rendered colorways side by side, in addition to the separate images.",
+      "summary_es": "Para una vista personalizada elegida, guarda una imagen combinada con todas las combinaciones de colores renderizadas una al lado de otra, además de las imágenes por separado.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "Panoramic Colorways",
+          "type": "bool"
+        },
+        {
+          "name": "Custom View",
+          "type": "choice-list",
+          "note": "The view used for the combined colorway image."
+        }
+      ],
+      "behaviour": [
+        "Needs more than one colorway, Viewpoint set to Custom View and Colorways set to All or Custom."
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.panoramic-views",
+      "area": "render",
+      "name": "Contact sheet of custom views",
+      "name_es": "Hoja de contactos de vistas personalizadas",
+      "ref": "Panoramic Custom Views",
+      "kind": "property",
+      "summary": "Besides the separate files, saves one combined image that lines up the renders of several custom views.",
+      "summary_es": "Además de los archivos por separado, guarda una imagen combinada que alinea los renders de varias vistas personalizadas.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "Panoramic Custom Views",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Needs Viewpoint set to Custom View and Colorways set to All or Custom."
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.properties",
+      "area": "render",
+      "name": "Image and video output properties",
+      "name_es": "Propiedades de salida de imagen y vídeo",
+      "ref": "Image/ Video Properties",
+      "kind": "panel",
+      "summary": "Property Editor page that defines what the final render produces: output type, image size, background and how files are saved.",
+      "summary_es": "Página del Editor de propiedades que define lo que produce el render final: tipo de salida, tamaño de imagen, fondo y cómo se guardan los archivos.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties",
+      "params": [
+        {
+          "name": "Open / Save",
+          "type": "file",
+          "note": "Buttons at the top of the Property Editor store and reload these settings."
+        },
+        {
+          "name": "Image/Video",
+          "type": "enum",
+          "range": "Image | Turntable Images | Turntable Video",
+          "note": "Medium of the final output."
+        }
+      ],
+      "behaviour": [
+        "Sections: Image/Video options, Image Size, Background, Save.",
+        "The sheet has the groups Image/Video, Image Size, Color Correction, Background and Save.",
+        "These settings are applied in full only by the final render, not by the interactive preview.",
+        "The whole sheet can be stored to a file and loaded into other projects."
+      ],
+      "sources": [
+        115014785207,
+        115015715568
+      ]
+    },
+    {
+      "key": "render.output.show-in-folder",
+      "area": "render",
+      "name": "Open the output folder",
+      "name_es": "Abrir la carpeta de salida",
+      "ref": "Show in Saved Folder",
+      "kind": "action",
+      "summary": "Opens the output folder in the system file browser to look at the saved images.",
+      "summary_es": "Abre la carpeta de salida en el explorador de archivos del sistema para ver las imágenes guardadas.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save ▶ File Path",
+      "behaviour": [
+        "The folder opened is the File Path set in the Image/Video Properties."
+      ],
+      "sources": [
+        115014785207,
+        115015632267
+      ]
+    },
+    {
+      "key": "render.output.turntable",
+      "area": "render",
+      "name": "Turntable output",
+      "name_es": "Salida de plato giratorio",
+      "ref": "Turntable Images",
+      "kind": "mode",
+      "summary": "Renders a series of stills taken around the garment through 360 degrees, optionally assembled into a video.",
+      "summary_es": "Renderiza una serie de imágenes fijas tomadas alrededor de la prenda en 360 grados, que opcionalmente se montan en un vídeo.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Turntable Images",
+      "params": [
+        {
+          "name": "Image Count",
+          "type": "int",
+          "note": "More images means more viewpoints around the garment."
+        },
+        {
+          "name": "Start Frame",
+          "type": "int",
+          "note": "First frame to render."
+        },
+        {
+          "name": "End Frame",
+          "type": "int",
+          "note": "Last frame to render."
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Counterclockwise | Clockwise"
+        },
+        {
+          "name": "Save Video",
+          "type": "bool",
+          "note": "Also write the sequence as a video file."
+        },
+        {
+          "name": "Total Duration",
+          "type": "number",
+          "note": "Length of the whole video."
+        },
+        {
+          "name": "Frame Duration",
+          "type": "number",
+          "note": "Time each frame is shown."
+        },
+        {
+          "name": "Render All Colorways",
+          "type": "bool",
+          "note": "Renders every colorway of the Colorway mode (4.1.0)."
+        }
+      ],
+      "behaviour": [
+        "A turntable can be saved as GIF, and a transparent background is allowed for that type."
+      ],
+      "sources": [
+        115014785207,
+        115015715568
+      ]
+    },
+    {
+      "key": "render.output.turntable-video",
+      "area": "render",
+      "name": "Render a turntable video",
+      "name_es": "Renderizar un vídeo en plato giratorio",
+      "ref": "Turntable Video",
+      "kind": "mode",
+      "summary": "Output type that renders frames around the garment and joins them into a video of a full 360 degree turn.",
+      "summary_es": "Tipo de salida que renderiza fotogramas alrededor de la prenda y los une en un vídeo de un giro completo de 360 grados.",
+      "where": "Render toolbar ▶ Image/Video Properties ▶ Property Editor ▶ Image/Video ▶ Turntable Video",
+      "params": [
+        {
+          "name": "Video Frame Count",
+          "type": "int",
+          "note": "Number of rendered frames joined into the video; more frames give a smoother rotation."
+        },
+        {
+          "name": "Duration",
+          "type": "number",
+          "note": "Total length of the video."
+        },
+        {
+          "name": "Video Frame Duration",
+          "type": "number",
+          "note": "Child field of Duration: time each frame stays on screen."
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "Counterclockwise | Clockwise",
+          "note": "Sense of rotation."
+        },
+        {
+          "name": "Video Codec",
+          "type": "choice-list",
+          "note": "Codec used to encode the video."
+        },
+        {
+          "name": "Render All Colorways",
+          "type": "bool",
+          "note": "Renders every colorway of the Colorway mode (4.1.0)."
+        }
+      ],
+      "sources": [
+        115015715568
+      ]
+    },
+    {
+      "key": "render.output.type",
+      "area": "render",
+      "name": "Output type",
+      "name_es": "Tipo de salida",
+      "ref": "Image/ Video",
+      "kind": "property",
+      "summary": "Chooses which kind of media the final render extracts.",
+      "summary_es": "Elige qué tipo de contenido multimedia extrae el render final.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor",
+      "params": [
+        {
+          "name": "Image/ Video",
+          "type": "enum",
+          "range": "Image | Turntable Images | Animation"
+        }
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.video-codec",
+      "area": "render",
+      "name": "Video codec",
+      "name_es": "Códec de vídeo",
+      "ref": "Video Codec",
+      "kind": "property",
+      "summary": "Codec used when the render is written as a video.",
+      "summary_es": "Códec utilizado cuando el render se guarda como vídeo.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "Video Codec",
+          "type": "choice-list"
+        }
+      ],
+      "behaviour": [
+        "MP4 and AVI on Windows and MOV on Mac are available without installing a codec."
+      ],
+      "sources": [
+        115014785207
+      ]
+    },
+    {
+      "key": "render.output.viewpoint",
+      "area": "render",
+      "name": "Render viewpoint",
+      "name_es": "Punto de vista del render",
+      "ref": "Viewpoint",
+      "kind": "property",
+      "summary": "Chooses whether the still is rendered from the current view or from stored custom views.",
+      "summary_es": "Elige si la imagen fija se renderiza desde la vista actual o desde las vistas personalizadas guardadas.",
+      "where": "Render window ▶ Render toolbar ▶ Image/ Video Properties ▶ Property Editor ▶ Image ▶ Viewpoint",
+      "params": [
+        {
+          "name": "Viewpoint",
+          "type": "enum",
+          "range": "Current View | Custom View"
+        }
+      ],
+      "behaviour": [
+        "Custom View is required for the panoramic save options.",
+        "Custom views can each carry their own focus distance."
+      ],
+      "sources": [
+        115014785207,
+        360010917874
+      ]
+    },
+    {
+      "key": "render.properties",
+      "area": "render",
+      "name": "Render properties",
+      "name_es": "Propiedades de render",
+      "ref": "Render Properties",
+      "kind": "panel",
+      "summary": "Property Editor page with the engine, stop conditions, quality, mesh optimisation and colour management of the renderer.",
+      "summary_es": "Página del Editor de propiedades con el motor, las condiciones de parada, la calidad, la optimización de malla y la gestión del color del renderizador.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties",
+      "params": [
+        {
+          "name": "Open / Save",
+          "type": "file",
+          "note": "Buttons at the top of the Property Editor store the settings in a file and load them back for reuse."
+        }
+      ],
+      "behaviour": [
+        "Groups: Render Engine, Finish Conditions, Quality, Mesh Optimization (Final Render Only), Color Management (Render Only).",
+        "These settings affect the final render output."
+      ],
+      "sources": [
+        115014899148,
+        115015559027
+      ]
+    },
+    {
+      "key": "render.purpose",
+      "area": "render",
+      "name": "Why rendering is a separate step",
+      "name_es": "Por qué el render es un paso aparte",
+      "ref": "Purpose of rendering",
+      "kind": "concept",
+      "summary": "The 3D window does not compute real-world light transport, so garments look less lifelike there. Rendering is the extra pass that simulates real lighting and reflection to reach a photographic result.",
+      "summary_es": "La ventana 3D no calcula el transporte de luz del mundo real, por lo que las prendas se ven menos realistas en ella. El render es la pasada adicional que simula la iluminación y el reflejo reales para lograr un resultado fotográfico.",
+      "where": "",
+      "sources": [
+        115013661727
+      ]
+    },
+    {
+      "key": "render.quality.light",
+      "area": "render",
+      "name": "Light quality",
+      "name_es": "Calidad de la luz",
+      "ref": "Quality ▶ Light",
+      "kind": "property",
+      "summary": "Sampling quality used for lighting.",
+      "summary_es": "Calidad de muestreo utilizada para la iluminación.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Quality",
+      "params": [
+        {
+          "name": "Light",
+          "type": "enum",
+          "range": "Low | Medium | High | Very High"
+        }
+      ],
+      "behaviour": [
+        "Higher levels render more slowly.",
+        "Raise the quality for white fur.",
+        "Raise it when the studio environment (walls, floor) carries textures, for more faithful reflections.",
+        "The tuning article starts from Medium."
+      ],
+      "sources": [
+        115014899148,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.quality.material",
+      "area": "render",
+      "name": "Material quality",
+      "name_es": "Calidad de los materiales",
+      "ref": "Quality ▶ Material",
+      "kind": "property",
+      "summary": "Sampling quality used for materials.",
+      "summary_es": "Calidad de muestreo utilizada para los materiales.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Quality",
+      "params": [
+        {
+          "name": "Material",
+          "type": "enum",
+          "range": "Low | Medium | High | Very High"
+        }
+      ],
+      "behaviour": [
+        "Higher levels render more slowly.",
+        "The tuning article starts from Medium."
+      ],
+      "sources": [
+        115014899148,
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.rectangle-light",
+      "area": "render",
+      "name": "Rectangle lights",
+      "name_es": "Luces rectangulares",
+      "ref": "Rectangle Light",
+      "kind": "property",
+      "summary": "Up to three extra area lights that can be added to the render, each with its own intensity, colour and size, and positioned with a gizmo.",
+      "summary_es": "Hasta tres luces de área adicionales que se pueden añadir al render, cada una con su propia intensidad, color y tamaño, y colocadas con un gizmo.",
+      "where": "Render toolbar ▶ Light Properties ▶ Property Editor ▶ Rectangle Light",
+      "params": [
+        {
+          "name": "Intensity",
+          "type": "number",
+          "note": "Strength of the light."
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Show",
+          "type": "bool",
+          "note": "Shows or hides the light object in the 3D window."
+        }
+      ],
+      "behaviour": [
+        "At most three lights.",
+        "Each light is placed in the scene with the gizmo.",
+        "A picture with a sense of volume needs a key light; rectangle lights are the way to add one.",
+        "When used together with the dome light, choose an HDRI without a key light.",
+        "The manual calls them point lights in the description although the group is named Rectangle Light and has width and height."
+      ],
+      "sources": [
+        115015558727
+      ]
+    },
+    {
+      "key": "render.render-all-colorways",
+      "area": "render",
+      "name": "Render every colorway",
+      "name_es": "Renderizar todas las variantes de color",
+      "ref": "Render All Colorways",
+      "kind": "property",
+      "summary": "Makes one final render run produce the output for each colorway defined in the Colorway mode instead of only the active one.",
+      "summary_es": "Hace que una sola ejecución del render final genere la salida de cada combinación de colores definida en el modo Colorway en lugar de solo la activa.",
+      "where": "Render toolbar ▶ Image/Video Properties ▶ Property Editor ▶ Image/Video",
+      "behaviour": [
+        "The option is offered for the three output types: Image, Turntable Images and Turntable Video."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115015715568
+      ]
+    },
+    {
+      "key": "render.save-image",
+      "area": "render",
+      "name": "Save preview image",
+      "name_es": "Guardar imagen de vista previa",
+      "ref": "Save Current Image",
+      "kind": "action",
+      "summary": "Saves the preview currently shown in the Render window to an image file through a Save Image File dialog.",
+      "summary_es": "Guarda la vista previa que se muestra en ese momento en la ventana Render en un archivo de imagen mediante un diálogo Save Image File.",
+      "where": "Render window ▶ Render toolbar ▶ Save Current Image",
+      "params": [
+        {
+          "name": "File name and folder",
+          "type": "file"
+        },
+        {
+          "name": "File",
+          "type": "file",
+          "note": "Name and folder chosen in the Save Image File window."
+        }
+      ],
+      "behaviour": [
+        "It saves the preview, not a full-quality final render.",
+        "A Save Image File window asks for the name and the folder before saving."
+      ],
+      "sources": [
+        115014785087,
+        115015632267
+      ]
+    },
+    {
+      "key": "render.save-location",
+      "area": "render",
+      "name": "Render file name and folder",
+      "name_es": "Nombre y carpeta de los archivos de render",
+      "ref": "Save (File Name / File Path)",
+      "kind": "property",
+      "summary": "Name given to the rendered files and folder where the final render writes them.",
+      "summary_es": "Nombre que se da a los archivos renderizados y carpeta donde el render final los escribe.",
+      "where": "Render toolbar ▶ Image/Video Properties ▶ Property Editor ▶ Save",
+      "params": [
+        {
+          "name": "File Name",
+          "type": "text"
+        },
+        {
+          "name": "File Path",
+          "type": "file",
+          "note": "Folder for the output."
+        }
+      ],
+      "behaviour": [
+        "The final render saves its result to this folder without asking.",
+        "Show in Saved Folder opens this folder."
+      ],
+      "sources": [
+        115015559167,
+        115015632267,
+        115015715568
+      ]
+    },
+    {
+      "key": "render.stop",
+      "area": "render",
+      "name": "Stop render",
+      "name_es": "Detener render",
+      "ref": "Stop Render",
+      "kind": "action",
+      "summary": "Halts the running render; it can be resumed with Interactive Render or finished with Final Render.",
+      "summary_es": "Detiene el render en curso; se puede reanudar con Interactive Render o terminar con Final Render.",
+      "where": "Render window ▶ Render toolbar ▶ Stop Render",
+      "behaviour": [
+        "Active by default when the render window is opened.",
+        "While stopped, changes made in the 3D window are not carried to the render window.",
+        "Interactive Render resumes live rendering."
+      ],
+      "sources": [
+        115014784747,
+        115015559167
+      ]
+    },
+    {
+      "key": "render.tuning-guide",
+      "area": "render",
+      "name": "Reducing noise and render time",
+      "name_es": "Reducir el ruido y el tiempo de render",
+      "ref": "Render Output Improvement (Graininess, Noise)",
+      "kind": "concept",
+      "summary": "Advice on a sensible starting configuration and on which scene and setting choices cost render time or leave grain.",
+      "summary_es": "Consejos sobre una configuración inicial sensata y sobre qué decisiones de escena y de ajustes consumen tiempo de render o dejan grano.",
+      "where": "",
+      "behaviour": [
+        "Before rendering, apply the Hi-Res Garment tool and simulate so the drape is final.",
+        "Suggested start: wanted image size, plain background (optionally with an image vignette), PNG output, lighting reset to Default (Studio Low Contrast) with ground shadow on, GPU engine on Windows, Noise Threshold 0.05, Max Render Time 20 min, Light and Material Quality Medium.",
+        "PNG is lossless and therefore gives better quality than JPEG.",
+        "Ground shadow is considered essential when a whole avatar is rendered.",
+        "Workflow: check with Interactive Render, stop it, run Final Render, note the duration, then adjust lights and render properties.",
+        "Hardware close to the recommended specification matters; the amount of RAM has the largest effect on speed.",
+        "Reflective materials (metal, sparkle, glossy fabric, buttons, zippers, snaps) lengthen rendering.",
+        "Glass or metal props, mirrors, a shiny ground plane or a detailed room add time; a plain background is faster and keeps attention on the garment.",
+        "Garment complexity adds time: visible inner layers, many buttons, zippers, graphics and prints, puckering, Realistic Seamline with the Fill tool.",
+        "Pixel-based size presets (such as 640 x 480) render faster than paper-size layouts; raising the ppi resolution slows rendering.",
+        "Fur renders better on the CPU engine but more slowly.",
+        "Lower Noise Threshold means more detail and longer renders; the renderer does the best it can within Max Render Time.",
+        "To estimate an animation render, time one still and multiply by the frame count: 5 min x 450 frames = 2250 min (37.5 h)."
+      ],
+      "sources": [
+        39003999460761
+      ]
+    },
+    {
+      "key": "render.window",
+      "area": "render",
+      "name": "Render window",
+      "name_es": "Ventana de render",
+      "ref": "Render",
+      "kind": "panel",
+      "summary": "Window that shows the rendered view of the scene and hosts the render toolbar.",
+      "summary_es": "Ventana que muestra la vista renderizada de la escena y aloja la barra de herramientas del render.",
+      "where": "Main Menu ▶ Render ▶ Render; Main Menu ▶ Display ▶ Window ▶ Render",
+      "behaviour": [
+        "The centre of an idle window shows a clickable prompt that starts the interactive render.",
+        "The picture in the window is a preview; the final render is the full-quality output with all render, light and image/video properties applied.",
+        "The toolbar holds Interactive Render, Stop Render, Final Render (Image/Video), Lock Camera, Render Properties, Light Properties, Camera Properties, Image/Video Properties, the light creation tools, Copy Current Image and Save Current Image.",
+        "Aimed at vivid, photorealistic pictures in which seamlines and puckering show clearly.",
+        "When the window opens, rendering is stopped: the Stop Render tool is the active one.",
+        "The picture in the window is a preview; the output settings, light settings and render settings are fully applied only in the final render.",
+        "The render toolbar holds Interactive Render, Stop Render, Final Render (Image/Video), Image/Video Properties, Light Properties, Render Properties, Copy Current Image, Save Current Image and Show in Saved Folder."
+      ],
+      "sources": [
+        115014784747,
+        115014785087,
+        115015558727,
+        115015559027,
+        115015559167,
+        115015632267,
+        115015715568
+      ]
+    },
+    {
+      "key": "render.working-color-space",
+      "area": "render",
+      "name": "Working colour space (OCIO)",
+      "name_es": "Espacio de color de trabajo (OCIO)",
+      "ref": "OpenColorIO ▶ Working Color Space",
+      "kind": "property",
+      "summary": "Colour space in which the render is computed under OpenColorIO; the matching display transform is chosen automatically.",
+      "summary_es": "Espacio de color en el que se calcula el render bajo OpenColorIO; la transformación de visualización correspondiente se elige automáticamente.",
+      "where": "Render window ▶ Render toolbar ▶ Render Properties ▶ Property Editor ▶ Color Management ▶ OpenColorIO",
+      "params": [
+        {
+          "name": "Working Color Space",
+          "type": "enum",
+          "range": "Linear Rec.709 (sRGB) | ACEScg"
+        }
+      ],
+      "behaviour": [
+        "Linear Rec.709 (sRGB) displays the image without tone mapping.",
+        "ACEScg uses the ACES 2.0 SDR view: highlights are compressed and colours outside sRGB are preserved."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014899148
+      ]
+    }
+  ]
+}

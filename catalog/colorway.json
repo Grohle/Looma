@@ -1,0 +1,423 @@
+{
+  "file": "colorway",
+  "entries": [
+    {
+      "key": "colorway.add",
+      "area": "colorway",
+      "name": "Add colorway",
+      "name_es": "Añadir variante de color",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Creates a new colorway from the selected one in which every item is a material-only variant: colour and texture may change, everything else stays shared.",
+      "summary_es": "Crea un colorway nuevo a partir del seleccionado en el que cada elemento es una variante solo de material: el color y la textura pueden cambiar, todo lo demás se mantiene compartido.",
+      "where": "Colorway Editor ▶ Add button (top right)",
+      "behaviour": [
+        "The new colorway starts as a copy of the colorway that is selected.",
+        "Each item (fabric, graphic, trim and so on) then carries one material per colorway, visible in the Object Browser.",
+        "Equivalent to choosing Materials for every item in Add as Custom Settings."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.add-custom",
+      "area": "colorway",
+      "name": "Add colorway with per-item settings",
+      "name_es": "Añadir variante con ajustes por elemento",
+      "ref": "Add as Custom Settings",
+      "kind": "action",
+      "summary": "Creates a new colorway through a dialog that lists every item of the selected colorway and lets the user choose, item by item, how far the new colorway may differ.",
+      "summary_es": "Crea un colorway nuevo mediante un diálogo que muestra todos los elementos del colorway seleccionado y permite al usuario elegir, elemento por elemento, hasta qué punto puede diferir el nuevo colorway.",
+      "where": "Colorway Editor ▶ Add as Custom Settings button (top right) ▶ Add Colorway window",
+      "params": [
+        {
+          "name": "Variation range per item",
+          "type": "enum",
+          "range": "Materials | All Properties | Link",
+          "note": "Materials: only colour, texture and other material properties may differ. All Properties: the item is copied as a new item that may differ in everything. Link: the same item is used unchanged and edits apply to both colorways."
+        }
+      ],
+      "behaviour": [
+        "Materials suits a case such as same fabric physics and same button shape, different colour.",
+        "All Properties suits a completely different fabric or a differently shaped button; the item is duplicated automatically.",
+        "Link suits items identical in every colorway, such as a shared fabric or a logo; changing a linked item changes it wherever it is linked.",
+        "All choices are made in one step when the colorway is added and can be revised later."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.assign-item",
+      "area": "colorway",
+      "name": "Assign item to colorways",
+      "name_es": "Asignar elemento a las variantes",
+      "ref": "Assign to Colorway",
+      "kind": "action",
+      "summary": "When an item is dragged from the Object Browser onto the 3D garment, a dialog asks whether it applies to the current colorway only or to all of them, and how.",
+      "summary_es": "Al arrastrar un elemento desde el Object Browser hasta la prenda 3D, un diálogo pregunta si se aplica solo al colorway actual o a todos ellos, y cómo.",
+      "where": "Object Browser ▶ drag an item onto the 3D garment ▶ Assign to Colorway window",
+      "params": [
+        {
+          "name": "Assignment",
+          "type": "enum",
+          "range": "current colorway only | all colorways, color chips linked | all colorways, color chips unlinked",
+          "note": "Linked chips change together (same item everywhere); unlinked chips make a separate item per colorway."
+        },
+        {
+          "name": "Ctrl while dragging",
+          "type": "modifier",
+          "note": "Shows the choice again even when a default has been stored."
+        }
+      ],
+      "behaviour": [
+        "The dialog appears by itself only the first time; the answer becomes the default.",
+        "Applies to fabrics, graphics, buttons, buttonholes, topstitching, puckering and accessories.",
+        "Current colorway only is for a variation wanted in just the selected colorway.",
+        "With linked chips, picking a chip selects the same fabric in every colorway.",
+        "With unlinked chips, every colorway gets its own, different fabric.",
+        "An item added to existing colorways arrives with identical properties; Unlink All Colorways is needed before it can be edited per colorway.",
+        "The three-way choice was added in build 7.3.240.46861 (22 February 2024)."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.delete",
+      "area": "colorway",
+      "name": "Delete colorway",
+      "name_es": "Eliminar variante de color",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a colorway from the garment.",
+      "summary_es": "Elimina un colorway de la prenda.",
+      "where": "Colorway Editor ▶ right-click a colorway ▶ Delete",
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.drop-on-thumbnail",
+      "area": "colorway",
+      "name": "Drop item on a colorway thumbnail",
+      "name_es": "Soltar elemento sobre una miniatura",
+      "ref": "Drag and drop onto the thumbnail in Colorway Editor",
+      "kind": "action",
+      "summary": "Dragging an item onto an item thumbnail in the editor replaces that item in that one colorway, leaving the others untouched.",
+      "summary_es": "Al arrastrar un elemento sobre la miniatura de un elemento en el editor, se sustituye ese elemento solo en ese colorway y los demás no se modifican.",
+      "where": "Colorway Editor ▶ item thumbnail",
+      "behaviour": [
+        "The dragged item may come from the Object Browser, from the Library, or be a file from the computer."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.edit-item",
+      "area": "colorway",
+      "name": "Edit an item of a colorway",
+      "name_es": "Editar un elemento de una variante",
+      "ref": "Edit ▶ Change Properties",
+      "kind": "action",
+      "summary": "Selecting an item's thumbnail in the editor, or the item in the Object Browser, opens its properties so the material of that colorway can be changed.",
+      "summary_es": "Al seleccionar la miniatura de un elemento en el editor, o el elemento en el Object Browser, se abren sus propiedades para poder cambiar el material de ese colorway.",
+      "where": "Colorway Editor ▶ click an item thumbnail ▶ Property Editor",
+      "behaviour": [
+        "Material properties are edited from the thumbnail selection.",
+        "Properties other than the material are edited by selecting the item itself in the Object Browser.",
+        "The side and back of a fabric, and trims, can be edited directly in the editor."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.edit-side-back-trims",
+      "area": "colorway",
+      "name": "Edit fabric side, back and trims in editor",
+      "name_es": "Editar canto, reverso y avíos en el editor",
+      "ref": "Colorway Editor: fabric side and back, trims",
+      "kind": "action",
+      "summary": "The side and the back face of a fabric, as well as trims, can be changed per colorway straight from the Colorway Editor, without leaving it.",
+      "summary_es": "El lateral y el revés de un tejido, así como los ribetes, se pueden cambiar por colorway directamente desde el Colorway Editor, sin salir de él.",
+      "where": "Colorway Editor",
+      "behaviour": [
+        "The manual marks this as an updated capability and shows it only by picture; no steps are given."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.editor",
+      "area": "colorway",
+      "name": "Colorway editor",
+      "name_es": "Editor de variantes de color",
+      "ref": "Colorway Editor",
+      "kind": "panel",
+      "summary": "The window that manages the colour variants of one garment: one row or card per colorway, with a thumbnail for every item (fabric, graphic, trim and so on) it uses.",
+      "summary_es": "La ventana que gestiona las variantes de color de una prenda: una fila o tarjeta por colorway, con una miniatura de cada elemento (tejido, gráfico, ribete, etc.) que utiliza.",
+      "where": "Main Menu ▶ Production ▶ Colorway",
+      "shortcut": "O",
+      "behaviour": [
+        "A single garment file holds any number of colorways.",
+        "Selecting an item thumbnail shows that item's properties in the Property Editor.",
+        "Closing the window does not hide the variants: they stay visible and editable in the Object Browser.",
+        "Since 7.3 an item can exist in as many versions as there are colorways; by default the Object Browser lists only the items of the selected colorway.",
+        "Because every colorway can own different items, refreshing the editor is slower than in versions before 7.3."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.file-compatibility",
+      "area": "colorway",
+      "name": "Colorway file compatibility",
+      "name_es": "Compatibilidad de archivos con variantes",
+      "ref": "Colorway compatibility with lower versions",
+      "kind": "concept",
+      "summary": "Projects with colorways saved in a newer version do not open correctly in older ones, where the colorway data can be lost.",
+      "summary_es": "Los proyectos con colorways guardados en una versión más reciente no se abren correctamente en las versiones anteriores, donde los datos de los colorways se pueden perder.",
+      "where": "Main Menu ▶ File ▶ Save As ▶ Project (with Other Files)",
+      "behaviour": [
+        "A project with colorways saved in 2024.1 may not behave properly in 2024.0 or 7.3.",
+        "The recommended workaround is to save a separate project through Save As ▶ Project (with Other Files).",
+        "The colorway format introduced in 7.3 is not readable by versions before it."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.hide-other-graphics",
+      "area": "colorway",
+      "name": "Hide other graphics of the same item",
+      "name_es": "Ocultar otros gráficos del mismo elemento",
+      "ref": "Hide Other Graphics",
+      "kind": "action",
+      "summary": "In one step, hides every graphic that shares its item with the selected graphic, leaving the selected one visible.",
+      "summary_es": "En un solo paso, oculta todos los gráficos que comparten elemento con el gráfico seleccionado y deja visible el seleccionado.",
+      "where": "Colorway Editor ▶ right-click a graphic thumbnail ▶ Hide Other Graphics",
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.item-variants",
+      "area": "colorway",
+      "name": "Colorway item variants",
+      "name_es": "Variantes de elementos por variante de color",
+      "ref": "Materials / All Properties / Link",
+      "kind": "concept",
+      "summary": "How an item relates to its counterparts in other colorways: sharing everything (linked), sharing everything but the material, or being an independent copy.",
+      "summary_es": "Cómo se relaciona un elemento con sus equivalentes en otros colorways: compartirlo todo (vinculado), compartirlo todo menos el material, o ser una copia independiente.",
+      "where": "",
+      "behaviour": [
+        "Before 7.3 colorways could only differ in texture and colour.",
+        "From 7.3 other properties can differ too, for example the type and size of a button, topstitching or the fabric itself.",
+        "Linked items are edited once and change in all the colorways that share them.",
+        "Items concerned: fabric, graphics, buttons, buttonholes, topstitching, puckering and accessories.",
+        "The Object Browser shows a colour chip per colorway for each item."
+      ],
+      "since": "7.3",
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.multiview-snapshot",
+      "area": "colorway",
+      "name": "Multiview snapshot of all colorways",
+      "name_es": "Captura multivista de todas las variantes de color",
+      "ref": "Colorway Multiview Snapshot (Save All Colorways)",
+      "kind": "action",
+      "summary": "Takes the 3D multiview snapshot of a garment or outfit once for every colorway in a single run.",
+      "summary_es": "Hace la captura multivista en 3D de una prenda o un conjunto una vez por cada colorway en una sola ejecución.",
+      "where": "Colorway Mode ▶ Main Menu ▶ File ▶ Snapshot ▶ 3D Window",
+      "params": [
+        {
+          "name": "Save All Colorways",
+          "type": "bool",
+          "note": "In the Options group of the Snapshot window."
+        }
+      ],
+      "behaviour": [
+        "The command is run from colorway mode.",
+        "A file dialog asks for the file name and folder before the Snapshot window opens.",
+        "With Save All Colorways ticked, Save writes the multiview snapshots of every colorway to the chosen folder."
+      ],
+      "sources": [
+        360000663007
+      ]
+    },
+    {
+      "key": "colorway.rename",
+      "area": "colorway",
+      "name": "Rename colorway",
+      "name_es": "Renombrar variante de color",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Changes the name of a colorway.",
+      "summary_es": "Cambia el nombre de un colorway.",
+      "where": "Colorway Editor ▶ right-click a colorway ▶ Rename",
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.select-same-color",
+      "area": "colorway",
+      "name": "Select all items with the same colour",
+      "name_es": "Seleccionar todo con el mismo color",
+      "ref": "Select All with Same Color",
+      "kind": "action",
+      "summary": "Selects every item in the colorway that uses the same colour as the clicked one.",
+      "summary_es": "Selecciona todos los elementos del colorway que usan el mismo color que el que se ha pulsado.",
+      "where": "Colorway Editor ▶ right-click an item thumbnail ▶ Select All with Same Color",
+      "behaviour": [
+        "The search is limited to the colorway of the clicked item."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.show-all-in-browser",
+      "area": "colorway",
+      "name": "Show all colorways in the browser",
+      "name_es": "Mostrar todas las variantes en el explorador",
+      "ref": "Show All Colorways (Object Browser)",
+      "kind": "setting",
+      "summary": "Toggles whether the Object Browser displays the variants of every colorway or only those of the current one.",
+      "summary_es": "Activa o desactiva que el Object Browser muestre las variantes de todos los colorways o solo las del actual.",
+      "where": "Object Browser ▶ Show All Colorways (top left)",
+      "behaviour": [
+        "By default only the items of the selected colorway are listed."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.snapshot",
+      "area": "colorway",
+      "name": "Save colorway image",
+      "name_es": "Guardar imagen de las variantes",
+      "ref": "Save Image (Snapshot)",
+      "kind": "action",
+      "summary": "Saves a picture of the colorways: either the 3D garment in every colorway, or the editor itself with all items per colorway.",
+      "summary_es": "Guarda una imagen de los colorways: o bien la prenda 3D en cada colorway, o bien el propio editor con todos los elementos de cada colorway.",
+      "where": "Colorway Editor ▶ Save Image button (top left)",
+      "params": [
+        {
+          "name": "Content",
+          "type": "enum",
+          "range": "3D garments for all colorways | Colorway Editor"
+        },
+        {
+          "name": "Image scale",
+          "type": "enum",
+          "range": "1x | 2x | 3x | 4x",
+          "note": "Only for the editor snapshot; a higher factor gives a larger, sharper file."
+        }
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.switch",
+      "area": "colorway",
+      "name": "Switch current colorway",
+      "name_es": "Cambiar de variante de color",
+      "ref": "Switch Colorway",
+      "kind": "action",
+      "summary": "Makes another colorway the current one by clicking its colour chip in the Object Browser.",
+      "summary_es": "Convierte otro colorway en el actual pulsando su muestra de color en el Object Browser.",
+      "where": "Object Browser ▶ color chips",
+      "behaviour": [
+        "Works without opening the Colorway Editor."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.unlink-all",
+      "area": "colorway",
+      "name": "Unlink item across colorways",
+      "name_es": "Desvincular elemento entre variantes",
+      "ref": "Unlink All Colorways",
+      "kind": "action",
+      "summary": "Breaks the link of a shared item so that each colorway gets its own copy, free to take a different material or entirely different properties.",
+      "summary_es": "Rompe el vínculo de un elemento compartido para que cada colorway tenga su propia copia, libre de adoptar otro material u otras propiedades totalmente distintas.",
+      "where": "Colorway Editor ▶ right-click an item thumbnail ▶ Unlink All Colorways; Object Browser ▶ right-click a color chip ▶ Unlink All Colorways",
+      "behaviour": [
+        "This is the remedy when an item added to existing colorways cannot be edited individually."
+      ],
+      "sources": [
+        25444923187097,
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.update",
+      "area": "colorway",
+      "name": "Refresh colorway thumbnails",
+      "name_es": "Actualizar las miniaturas de las variantes",
+      "ref": "Update",
+      "kind": "action",
+      "summary": "Re-captures the colorway previews from the current state and viewpoint of the 3D window.",
+      "summary_es": "Vuelve a capturar las vistas previas de los colorways a partir del estado y el punto de vista actuales de la ventana 3D.",
+      "where": "Colorway Editor ▶ Update button (top left)",
+      "behaviour": [
+        "Pressed after the garment has been edited and the 3D view adjusted, so the editor reflects the current state."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    },
+    {
+      "key": "colorway.viewer-mode",
+      "area": "colorway",
+      "name": "Colorway viewer mode",
+      "name_es": "Modo visor de variantes",
+      "ref": "Show Details / Viewer Mode",
+      "kind": "mode",
+      "summary": "A reduced layout of the editor that shows only the colorway thumbnails, without the item lists.",
+      "summary_es": "Una disposición reducida del editor que muestra solo las miniaturas de los colorways, sin las listas de elementos.",
+      "where": "Colorway Editor ▶ Show Details button (bottom right)",
+      "params": [
+        {
+          "name": "Thumbnail size",
+          "type": "number",
+          "note": "Scroll bar at the bottom left."
+        },
+        {
+          "name": "Arrangement",
+          "type": "enum",
+          "range": "single line | multiple lines",
+          "note": "Arrangement button."
+        }
+      ],
+      "behaviour": [
+        "The Show Details button toggles between the detailed layout and the thumbnails-only layout."
+      ],
+      "sources": [
+        32783140814105
+      ]
+    }
+  ]
+}

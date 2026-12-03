@@ -1,0 +1,341 @@
+/* What lies over the fitting room, and the windows of pictures and preferences. Greys only: the one
+   colour here is on the garment, and the swatches that say what its colours mean. */
+.room-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gizmo-ring,
+.gizmo-arrow,
+.tape,
+.nav-axis {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+}
+
+.gizmo-ring {
+  stroke: var(--ink-2);
+}
+
+.gizmo-arrow {
+  stroke-width: 2;
+}
+
+.gizmo-tip {
+  fill: var(--ink-0);
+  stroke: var(--bg-0);
+}
+
+.gizmo-name,
+.nav-name {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-0);
+  pointer-events: none;
+}
+
+.gizmo-grip {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+  cursor: grab;
+}
+
+.gizmo-grip:hover {
+  stroke: var(--overlay-line);
+}
+
+.gizmo-free {
+  fill: var(--overlay);
+  stroke: var(--ink-0);
+  pointer-events: all;
+  cursor: move;
+}
+
+.body-point {
+  fill: var(--overlay);
+  stroke: var(--ink-0);
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.body-point.ready:hover {
+  fill: var(--ink-0);
+}
+
+.tape.chosen {
+  stroke-width: 3;
+}
+
+.tape-mark {
+  fill: var(--ink-0);
+}
+
+.tape-end {
+  fill: var(--bg-0);
+  stroke: var(--ink-0);
+  stroke-width: 2;
+  pointer-events: all;
+  cursor: grab;
+}
+
+.tape-label rect {
+  fill: var(--bg-0);
+  stroke: var(--line);
+}
+
+.tape-label.chosen rect {
+  stroke: var(--ink-0);
+}
+
+.tape-label text {
+  font-family: var(--font);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink-0);
+}
+
+.navigator {
+  top: calc(var(--s5) + var(--s4));
+  right: var(--s2);
+  flex-wrap: nowrap;
+}
+
+.nav-cube {
+  width: 80px;
+  height: 80px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.nav-end {
+  fill: var(--bg-2);
+  stroke: var(--ink-3);
+  cursor: pointer;
+}
+
+.nav-end.main {
+  fill: var(--ink-0);
+  stroke: var(--ink-0);
+}
+
+.nav-name.main {
+  fill: var(--bg-0);
+}
+
+.nav-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.nav-button {
+  width: var(--control);
+  height: var(--control);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-0);
+}
+
+.nav-button:hover {
+  background: var(--soft);
+}
+
+.legend {
+  right: var(--s2);
+  bottom: var(--s2);
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  max-width: 220px;
+  padding: var(--s2);
+  font-size: var(--fs-aux);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.legend-step {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.legend-point {
+  padding-top: var(--s1);
+  border-top: 1px solid var(--overlay-line);
+}
+
+.room-card {
+  top: var(--s2);
+  right: var(--s2);
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: 304px;
+  max-height: calc(100% - 2 * var(--s2));
+  background: var(--bg-1);
+  z-index: 2;
+}
+
+.room-card > .help-head {
+  padding: var(--s1) var(--s2);
+}
+
+.card-body {
+  container: panel / inline-size;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.card-body .muted,
+.prefs-body .muted {
+  margin: 0;
+}
+
+.ov[hidden],
+.room-card[hidden] {
+  display: none;
+}
+
+/* A card takes the corner the axes and the title stand in; the scale moves beside it. */
+.app:not([data-card='']) .view-room .navigator,
+.app:not([data-card='']) .view-room .view-title {
+  display: none;
+}
+
+.app:not([data-card='']) .view-room .legend {
+  right: calc(304px + var(--s4));
+}
+
+.app:not([data-card='']) .view-room .ov-tl {
+  max-width: calc(100% - 304px - var(--s5));
+}
+
+.app[data-legend='1'] .view-room .hint,
+.app:not([data-card='']) .view-room .hint {
+  display: none;
+}
+
+.saved-view {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-label);
+}
+
+.map-steps {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--s1);
+}
+
+.map-steps .color {
+  width: 100%;
+}
+
+.btn[aria-pressed='true'] {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+}
+
+.measure-detail {
+  padding: var(--s1) 0 var(--s2) var(--s3);
+  border-left: 1.5px solid var(--line-strong);
+}
+
+.measure-body summary {
+  min-height: var(--control);
+  font-size: var(--fs-label);
+  cursor: pointer;
+}
+
+.picture-form,
+.prefs-body {
+  min-height: 0;
+  padding: 0 var(--s4);
+  overflow-y: auto;
+}
+
+.prefs .field,
+.picture-form .field {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
+}
+
+.window-foot {
+  padding: var(--s3) var(--s4);
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.keys-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.keys-row,
+.copy-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 32px;
+}
+
+/* A narrow or low fitting room: the card is a sheet at its foot. */
+@container view (max-width: 620px) {
+  .room-card {
+    top: auto;
+    right: var(--s2);
+    bottom: var(--s2);
+    left: var(--s2);
+    width: auto;
+    max-height: 55%;
+  }
+  .app:not([data-card='']) .view-room .ov-tl {
+    max-width: calc(100% - 2 * var(--s2));
+  }
+  .app:not([data-card='']) .view-room .legend {
+    display: none;
+  }
+}
+
+@container view (max-width: 580px) {
+  .view-room .view-title {
+    display: none;
+  }
+  .navigator {
+    top: calc(var(--control-lg) + var(--s5) + var(--s2));
+  }
+}
+
+@container view (max-width: 440px) {
+  .navigator {
+    display: none;
+  }
+}
+
+@container view (max-height: 420px) {
+  .navigator,
+  .legend {
+    display: none;
+  }
+}

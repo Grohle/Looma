@@ -1,0 +1,13 @@
+[package]
+name = "rt-cloth"
+description = "Repackshot's cloth simulator (phase S9), as it is, with the hook a sewn garment needs. std only."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+cc-core = { path = "../cc-core" }

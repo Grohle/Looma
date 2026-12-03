@@ -1,0 +1,313 @@
+{
+  "file": "pin",
+  "entries": [
+    {
+      "key": "pin.attach-to-avatar",
+      "area": "pin",
+      "name": "Attach or detach pin to avatar",
+      "name_es": "Unir o soltar el alfiler del avatar",
+      "ref": "Attach/ Detach",
+      "kind": "action",
+      "summary": "Fixes the pinned part of the garment to the avatar, or releases it again.",
+      "summary_es": "Fija al avatar la parte de la prenda anclada con alfileres o la vuelve a soltar.",
+      "where": "Right-click on a pin ▶ Attach / Detach",
+      "behaviour": [
+        "Common in simulation and when recording animation, to stop the garment from sliding off the avatar.",
+        "The manual spells the option Attatch."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.concept",
+      "area": "pin",
+      "name": "Pins",
+      "name_es": "Alfileres",
+      "ref": "Pin",
+      "kind": "concept",
+      "summary": "A pin fixes mesh vertices of the garment in space, much like freezing but for a chosen spot; pinned cloth can then be dragged or moved with the gizmo to pose it, for example to turn over a collar, lapel or cuff.",
+      "summary_es": "Un alfiler fija en el espacio vértices de la malla de la prenda, algo parecido a congelar pero en un punto concreto; después el tejido anclado se puede arrastrar o mover con el gizmo para darle la postura deseada, por ejemplo para girar un cuello, una solapa o un puño.",
+      "where": "",
+      "behaviour": [
+        "Pins sit on mesh vertices and can be created, selected and seen in both the 2D and the 3D window.",
+        "Pinned mesh can be moved in the 3D window by click and drag or with the gizmo.",
+        "A pin can additionally be attached to the avatar."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.delete",
+      "area": "pin",
+      "name": "Delete pins",
+      "name_es": "Eliminar alfileres",
+      "ref": "Delete (Pin)",
+      "kind": "action",
+      "summary": "Removes pins: only the selected one, all those on the selected pattern, or every pin.",
+      "summary_es": "Elimina alfileres: solo el seleccionado, todos los del patrón seleccionado o todos los alfileres.",
+      "where": "Right-click on a pin ▶ Delete",
+      "params": [
+        {
+          "name": "Scope",
+          "type": "enum",
+          "range": "Selected pin | Pins on the selected pattern | All pins",
+          "note": "The exact menu labels are not given."
+        }
+      ],
+      "behaviour": [
+        "With Select/Move, holding W and clicking a pin also deletes it."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.delete-all-pins",
+      "area": "pin",
+      "name": "Delete all pins",
+      "name_es": "Eliminar todos los alfileres",
+      "ref": "Pin ▶ Delete All Pins",
+      "kind": "action",
+      "summary": "Removes every pin placed on the 3D garment in one step.",
+      "summary_es": "Elimina de una vez todos los alfileres colocados en la prenda 3D.",
+      "where": "3D window ▶ Select/Move tool ▶ right-click on the garment ▶ Pin ▶ Delete All Pins",
+      "behaviour": [
+        "Affects all pins of the garment regardless of which pattern is selected."
+      ],
+      "sources": [
+        115012225827
+      ]
+    },
+    {
+      "key": "pin.delete-all-pins-on-selected",
+      "area": "pin",
+      "name": "Delete all pins on selected patterns",
+      "name_es": "Eliminar los alfileres de los patrones seleccionados",
+      "ref": "Pin ▶ Delete All Pins on Selected Patterns",
+      "kind": "action",
+      "summary": "Removes the pins of the selected pattern pieces only, leaving pins on other patterns in place.",
+      "summary_es": "Elimina solo los alfileres de las piezas de patrón seleccionadas y deja intactos los de los demás patrones.",
+      "where": "3D window ▶ Select/Move tool ▶ right-click on the garment ▶ Pin ▶ Delete All Pins on Selected Patterns",
+      "behaviour": [
+        "Works per pattern: only pins created on the selected patterns are removed."
+      ],
+      "sources": [
+        115012379608
+      ]
+    },
+    {
+      "key": "pin.duplicate-symmetric",
+      "area": "pin",
+      "name": "Duplicate pins to symmetric pattern",
+      "name_es": "Duplicar alfileres en el patrón simétrico",
+      "ref": "Duplicate to Symmetric Patterns",
+      "kind": "action",
+      "summary": "Copies the selected pins and their positions to the symmetric side or symmetric pattern in one step.",
+      "summary_es": "Copia de una vez los alfileres seleccionados y sus posiciones al lado simétrico o al patrón simétrico.",
+      "where": "Right-click on a pin ▶ Duplicate to Symmetric Patterns",
+      "behaviour": [
+        "It is a one-time copy: moving the original pins afterwards does not move the duplicates."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.move",
+      "area": "pin",
+      "name": "Move pinned mesh",
+      "name_es": "Mover la malla fijada",
+      "ref": "Move pinned mesh",
+      "kind": "action",
+      "summary": "Repositions the pinned part of the garment in the 3D window, dragging it directly or using the gizmo.",
+      "summary_es": "Cambia de sitio la parte de la prenda anclada con alfileres en la ventana 3D, arrastrándola directamente o con el gizmo.",
+      "where": "3D window ▶ select pin ▶ click and drag, or gizmo",
+      "behaviour": [
+        "Used to pose cloth by hand, for example to flip a collar, lapel or cuff over."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.pin-box",
+      "area": "pin",
+      "name": "Pin tool (box)",
+      "name_es": "Herramienta de alfiler (rectángulo)",
+      "ref": "Pin (Box)",
+      "kind": "tool",
+      "summary": "Creates pins on the vertices inside a dragged rectangle, or on a clicked vertex, segment, internal line or whole pattern.",
+      "summary_es": "Crea alfileres en los vértices que quedan dentro de un rectángulo arrastrado, o en un vértice, segmento, línea interna o patrón completo en el que se hace clic.",
+      "where": "3D Toolbar ▶ click and hold Select Mesh for more than 2 seconds ▶ Pin (Box)",
+      "params": [
+        {
+          "name": "Click on vertex",
+          "type": "modifier",
+          "note": "Pins one mesh vertex; a blue dot marks the vertex under the pointer."
+        },
+        {
+          "name": "Click and drag",
+          "type": "modifier",
+          "note": "Pins every vertex in the dragged area."
+        },
+        {
+          "name": "Double click on outline",
+          "type": "modifier",
+          "note": "Pins along that segment, in the 3D or the 2D window."
+        },
+        {
+          "name": "Double click on pattern",
+          "type": "modifier",
+          "note": "Pins the whole surface of the pattern, in the 3D or the 2D window."
+        },
+        {
+          "name": "Double click on internal line or shape",
+          "type": "modifier",
+          "note": "Pins along that internal line or shape."
+        },
+        {
+          "name": "Shift + Ctrl + drag (2D)",
+          "type": "modifier",
+          "note": "Adds more pinned area on the 2D pattern (Shift + Cmd on macOS)."
+        },
+        {
+          "name": "Ctrl + drag (2D)",
+          "type": "modifier",
+          "note": "Removes pins from pinned areas on the 2D pattern (Cmd on macOS)."
+        },
+        {
+          "name": "Shift + drag (2D)",
+          "type": "modifier",
+          "note": "Inverts: removes pins where there were some and adds them where there were none."
+        }
+      ],
+      "behaviour": [
+        "While the tool is active the mesh of every pattern is drawn in red.",
+        "When pinning a segment from the 2D window, pins continue onto the vertices of adjacent segments whose direction differs by less than 20°.",
+        "Existing pins can be selected with this tool in the 2D or the 3D window."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.pin-lasso",
+      "area": "pin",
+      "name": "Pin tool (lasso)",
+      "name_es": "Herramienta de alfiler (lazo)",
+      "ref": "Pin (Lasso)",
+      "kind": "tool",
+      "summary": "Creates pins on the vertices inside a freehand outline, or on a clicked vertex, segment, internal line or whole pattern.",
+      "summary_es": "Crea alfileres en los vértices que quedan dentro de un contorno dibujado a mano alzada, o en un vértice, segmento, línea interna o patrón completo en el que se hace clic.",
+      "where": "3D Toolbar ▶ click and hold Select Mesh for more than 2 seconds ▶ Pin (Lasso)",
+      "params": [
+        {
+          "name": "Click on vertex",
+          "type": "modifier",
+          "note": "Pins one mesh vertex; a blue dot marks the vertex under the pointer."
+        },
+        {
+          "name": "Click and drag",
+          "type": "modifier",
+          "note": "Pins every vertex in the dragged area."
+        },
+        {
+          "name": "Double click on outline",
+          "type": "modifier",
+          "note": "Pins along that segment, in the 3D or the 2D window."
+        },
+        {
+          "name": "Double click on pattern",
+          "type": "modifier",
+          "note": "Pins the whole surface of the pattern, in the 3D or the 2D window."
+        },
+        {
+          "name": "Double click on internal line or shape",
+          "type": "modifier",
+          "note": "Pins along that internal line or shape."
+        },
+        {
+          "name": "Shift + Ctrl + drag (2D)",
+          "type": "modifier",
+          "note": "Adds more pinned area on the 2D pattern (Shift + Cmd on macOS)."
+        },
+        {
+          "name": "Ctrl + drag (2D)",
+          "type": "modifier",
+          "note": "Removes pins from pinned areas on the 2D pattern (Cmd on macOS)."
+        },
+        {
+          "name": "Shift + drag (2D)",
+          "type": "modifier",
+          "note": "Inverts: removes pins where there were some and adds them where there were none."
+        }
+      ],
+      "behaviour": [
+        "While the tool is active the mesh of every pattern is drawn in red.",
+        "When pinning a segment from the 2D window, pins continue onto the vertices of adjacent segments whose direction differs by less than 20°.",
+        "Existing pins can be selected with this tool in the 2D or the 3D window."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.quick-pin",
+      "area": "pin",
+      "name": "Pin with W + click",
+      "name_es": "Fijar alfiler con W + clic",
+      "ref": "Pin (W + click with Select/Move)",
+      "kind": "action",
+      "summary": "With the Select/Move tool, clicking the garment while holding W drops a pin at that spot; doing the same on an existing pin removes it.",
+      "summary_es": "Con la herramienta Select/Move, si haces clic en la prenda mientras mantienes pulsada la W se coloca un alfiler en ese punto; si lo haces sobre un alfiler que ya existe, se elimina.",
+      "where": "3D Toolbar ▶ Select/Move ▶ hold W and click",
+      "shortcut": "W",
+      "behaviour": [
+        "W + click on an existing pin deletes it."
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.select",
+      "area": "pin",
+      "name": "Select pins",
+      "name_es": "Seleccionar alfileres",
+      "ref": "Select Pins",
+      "kind": "action",
+      "summary": "Picks existing pins in the 2D or 3D window, with a Pin tool or with Select/Move.",
+      "summary_es": "Selecciona los alfileres que ya existen en la ventana 2D o 3D, con la herramienta de alfileres o con Select/Move.",
+      "where": "Pin tool or 3D Toolbar ▶ Select/Move ▶ click a pin",
+      "params": [
+        {
+          "name": "Double click",
+          "type": "modifier",
+          "note": "Selects all pins placed on the same pattern at once."
+        }
+      ],
+      "sources": [
+        115000295707
+      ]
+    },
+    {
+      "key": "pin.show-pins",
+      "area": "pin",
+      "name": "Show or hide pins",
+      "name_es": "Mostrar u ocultar alfileres",
+      "ref": "Show Pins",
+      "kind": "mode",
+      "summary": "Display toggle for pins in the 2D and 3D windows.",
+      "summary_es": "Muestra u oculta los alfileres en las ventanas 2D y 3D.",
+      "where": "3D or 2D window ▶ hover Garment Display for more than 2 seconds ▶ Show Pins",
+      "behaviour": [
+        "Pins can also be hidden in Print Layout mode."
+      ],
+      "sources": [
+        115000295707
+      ]
+    }
+  ]
+}

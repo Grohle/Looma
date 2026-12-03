@@ -1,0 +1,199 @@
+{
+  "file": "bom",
+  "entries": [
+    {
+      "key": "bom.colorway",
+      "area": "bom",
+      "name": "Colourway shown in the bill of materials",
+      "name_es": "Variante de color de la lista de materiales",
+      "ref": "Colorway",
+      "kind": "property",
+      "summary": "Chooses which colourway's materials are listed and costed.",
+      "summary_es": "Elige qué combinación de colores se usa para listar y valorar los materiales.",
+      "where": "BOM Editor",
+      "params": [
+        {
+          "name": "Colorway",
+          "type": "choice-list"
+        }
+      ],
+      "sources": [
+        360045984074
+      ]
+    },
+    {
+      "key": "bom.editor",
+      "area": "bom",
+      "name": "Bill of materials editor",
+      "name_es": "Editor de lista de materiales",
+      "ref": "BOM Editor (Bill of Material)",
+      "kind": "panel",
+      "summary": "A window that lists the materials of one colourway (fabrics, buttons, buttonholes, topstitches and zippers) with quantities and estimates the cost from unit prices typed in.",
+      "summary_es": "Una ventana que enumera los materiales de una combinación de colores (tejidos, botones, ojales, pespuntes y cremalleras) con sus cantidades y estima el coste a partir de los precios unitarios introducidos.",
+      "where": "Top menu > Editor > BOM",
+      "behaviour": [
+        "The snap button article reaches the same window through Main Menu > Production > BOM.",
+        "The total cost of every colourway is shown at the top of the editor.",
+        "Cost is recomputed from the values entered."
+      ],
+      "sources": [
+        360045984074
+      ]
+    },
+    {
+      "key": "bom.elastic-band",
+      "area": "bom",
+      "name": "Elastic bands in the bill of materials",
+      "name_es": "Bandas elásticas en la lista de materiales",
+      "ref": "BOM Editor ▶ Elastic Band section",
+      "kind": "panel",
+      "summary": "Elastic band styles that are assigned to a pattern appear in their own section of the bill of materials.",
+      "summary_es": "Los estilos de elástico asignados a un patrón aparecen en su propia sección de la lista de materiales.",
+      "where": "Main Menu ▶ Production ▶ BOM",
+      "behaviour": [
+        "Quantity and cost are worked out automatically."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63925331465753
+      ]
+    },
+    {
+      "key": "bom.fabric-cost",
+      "area": "bom",
+      "name": "Fabric cost from the marker",
+      "name_es": "Coste de tejido según la marcada",
+      "ref": "Cost Per Garment / Total Cost",
+      "kind": "concept",
+      "summary": "Fabric lines show two cost columns, Cost Per Garment and Total Cost, both derived from the nesting made in Print Layout.",
+      "summary_es": "Las líneas de tejido muestran dos columnas de coste, Cost Per Garment y Total Cost, ambas derivadas del encaje realizado en Print Layout.",
+      "where": "BOM Editor",
+      "behaviour": [
+        "Fabric consumption is taken from the Print Layout, so the patterns should be laid out in Print Layout Mode before reading the fabric cost."
+      ],
+      "sources": [
+        360045984074
+      ]
+    },
+    {
+      "key": "bom.filler",
+      "area": "bom",
+      "name": "Fillers in the bill of materials",
+      "name_es": "Rellenos en la lista de materiales",
+      "ref": "BOM Editor ▶ Filler section",
+      "kind": "panel",
+      "summary": "Filler styles assigned to quilting areas appear in their own section of the bill of materials.",
+      "summary_es": "Los estilos de relleno asignados a las zonas de acolchado aparecen en su propia sección de la lista de materiales.",
+      "where": "Main Menu ▶ Production ▶ BOM",
+      "behaviour": [
+        "The quantity is computed automatically, in a way that depends on whether the filler is Down or Batting."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643924670105
+      ]
+    },
+    {
+      "key": "bom.graphic-group-row",
+      "area": "bom",
+      "name": "Graphic group row in the BOM",
+      "name_es": "Fila de grupo de gráficos en la lista de materiales",
+      "ref": "Group Cost and BOM",
+      "kind": "concept",
+      "summary": "In the bill of materials a graphic group appears as one row carrying the group total, which can be folded or unfolded.",
+      "summary_es": "En la lista de materiales, un grupo gráfico aparece como una sola fila con el total del grupo, que se puede plegar o desplegar.",
+      "where": "BOM",
+      "behaviour": [
+        "The group row shows the total of the group.",
+        "An arrow on the row collapses or expands it."
+      ],
+      "sources": [
+        64380516274969
+      ]
+    },
+    {
+      "key": "bom.hook-loop-section",
+      "area": "bom",
+      "name": "Hook and loop section of the BOM",
+      "name_es": "Sección de gancho y bucle en la lista de materiales",
+      "ref": "BOM ▶ Hook & Loop",
+      "kind": "concept",
+      "summary": "The bill of materials has its own Hook & Loop section with one row per hook style and one per loop style.",
+      "summary_es": "La lista de materiales tiene su propia sección Hook & Loop, con una fila por cada estilo de gancho y otra por cada estilo de bucle.",
+      "where": "BOM ▶ Hook & Loop section",
+      "behaviour": [
+        "Tape styles: the quantity is the summed length, in mm, of every placed tape of the style.",
+        "Shape styles: the quantity is a count, one per placed shape of the style.",
+        "Each BOM section keeps its own subtotal.",
+        "The summary at the top of the BOM shows the combined total of all sections."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "bom.item-cost",
+      "area": "bom",
+      "name": "Unit and cost of a material",
+      "name_es": "Unidad y coste de un material",
+      "ref": "Unit / cost per item",
+      "kind": "property",
+      "summary": "Each line is given a unit of measure and a cost per unit, from which the line cost is calculated.",
+      "summary_es": "A cada línea se le asigna una unidad de medida y un coste por unidad, a partir de los cuales se calcula el coste de la línea.",
+      "where": "BOM Editor; also the Property Editor of the component",
+      "params": [
+        {
+          "name": "Unit",
+          "type": "choice-list"
+        },
+        {
+          "name": "Cost",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The cost of any component can also be typed in its own Property Editor."
+      ],
+      "sources": [
+        360045984074
+      ]
+    },
+    {
+      "key": "bom.snap-button",
+      "area": "bom",
+      "name": "Snap buttons in the bill of materials",
+      "name_es": "Broches en la lista de materiales",
+      "ref": "BOM > Button section (Snap Button)",
+      "kind": "concept",
+      "summary": "The bill of materials lists snap styles in its Button section, pairing each stud with its socket as one unit.",
+      "summary_es": "La lista de materiales enumera los estilos de botón de presión en su sección Button, emparejando cada macho con su hembra como una sola unidad.",
+      "where": "Main Menu > Production > BOM",
+      "behaviour": [
+        "Pairs are separated from one another by a divider.",
+        "A pair is listed as soon as one of its two parts has been placed.",
+        "A socket whose style has no registered partner is listed alone.",
+        "Update, Colorway and Total Cost work as for other trims."
+      ],
+      "sources": [
+        63548546090265
+      ]
+    },
+    {
+      "key": "bom.update",
+      "area": "bom",
+      "name": "Refresh the bill of materials",
+      "name_es": "Actualizar la lista de materiales",
+      "ref": "Update",
+      "kind": "action",
+      "summary": "Re-reads the garment so the list reflects fabric and trim changes made since it was opened.",
+      "summary_es": "Vuelve a leer la prenda para que la lista refleje los cambios realizados en el tejido y los avíos desde que se abrió.",
+      "where": "BOM Editor > Update button (top right)",
+      "behaviour": [
+        "Update is meant to be pressed whenever fabrics or trims have been changed."
+      ],
+      "sources": [
+        360045984074
+      ]
+    }
+  ]
+}

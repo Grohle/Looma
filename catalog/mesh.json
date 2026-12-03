@@ -1,0 +1,713 @@
+{
+  "file": "mesh",
+  "entries": [
+    {
+      "key": "mesh.area-strength",
+      "area": "mesh",
+      "name": "Solidify or strengthen intensity",
+      "name_es": "Intensidad de solidificar o reforzar",
+      "ref": "Strength (Solidify/Strengthen)",
+      "kind": "property",
+      "summary": "Intensity of the Solidify or Strengthen effect applied to a mesh area.",
+      "summary_es": "Intensidad del efecto Solidify o Strengthen aplicado a un área de la malla.",
+      "where": "Select the mesh area ▶ Property Editor ▶ Solidify/Strengthen ▶ Strength",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.freeze-selected",
+      "area": "mesh",
+      "name": "Freeze selected mesh",
+      "name_es": "Congelar la malla seleccionada",
+      "ref": "Freeze (selected meshes)",
+      "kind": "action",
+      "summary": "Applies Freeze to the selected part of the mesh instead of to a whole pattern.",
+      "summary_es": "Aplica Freeze a la parte seleccionada de la malla en lugar de a un patrón completo.",
+      "where": "Select Mesh ▶ right-click on the selected meshes ▶ Freeze",
+      "behaviour": [
+        "The frozen area is shown in its own colour."
+      ],
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh",
+      "area": "mesh",
+      "name": "Hide garment faces (mask)",
+      "name_es": "Ocultar caras de la prenda (máscara)",
+      "ref": "Mask Mesh",
+      "kind": "tool",
+      "summary": "Hides chosen faces of the garment mesh and shows them again, by painting or dragging an area in the 3D window or in the 2D pattern window.",
+      "summary_es": "Oculta las caras elegidas de la malla de la prenda y las vuelve a mostrar, pintando o arrastrando un área en la ventana 3D o en la ventana 2D del patrón.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh",
+      "params": [
+        {
+          "name": "Alt + drag",
+          "type": "modifier",
+          "note": "Inverts Add and Subtract for that stroke only; started on empty space it is a view zoom instead."
+        },
+        {
+          "name": "[ and ]",
+          "type": "modifier",
+          "note": "Decrease and increase the brush size."
+        },
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "With the Mask Mesh window focused, closes it and returns to the previously used tool."
+        }
+      ],
+      "behaviour": [
+        "Selecting the tool opens the Mask Mesh window at the top right of the 3D window.",
+        "Painting with the left button marks the faces in translucent dark grey and hides them.",
+        "Masked faces vanish from the 3D window and are left out of exported files.",
+        "The mask is saved with the project.",
+        "Masking does not affect the simulation.",
+        "The window does not open in a project that has no patterns.",
+        "Selecting any other tool closes the window and ends masking.",
+        "When both faces of an area are hidden in Thick display, no side wall is drawn at the edge of the hole, so the garment looks hollow there.",
+        "Cannot run at the same time as EveryWear: opening either closes the other first."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.apply-to",
+      "area": "mesh",
+      "name": "Mask apply-to side",
+      "name_es": "Lado al que se aplica la máscara",
+      "ref": "Apply To",
+      "kind": "property",
+      "summary": "Whether a stroke changes only the side of the cloth that was hit or both its front and back.",
+      "summary_es": "Si un trazo cambia solo el lado del tejido sobre el que se ha pintado o también su parte delantera y trasera.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "params": [
+        {
+          "name": "Apply To",
+          "type": "enum",
+          "range": "Hit Side | Both Sides",
+          "default": "Both Sides"
+        }
+      ],
+      "behaviour": [
+        "Hit Side changes only the side painted or dragged on.",
+        "After hiding a front face with Hit Side, the back face behind it stays visible, which can look see-through from outside; that is the intended behaviour."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.clear-all",
+      "area": "mesh",
+      "name": "Clear all masks",
+      "name_es": "Borrar todas las máscaras",
+      "ref": "Clear All Masks",
+      "kind": "action",
+      "summary": "Shows every hidden face again.",
+      "summary_es": "Vuelve a mostrar todas las caras ocultas.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "behaviour": [
+        "Clears front and back of all patterns, whatever Apply To is set to.",
+        "A single Undo restores both sides."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.everywear",
+      "area": "mesh",
+      "name": "Mask mesh from EveryWear",
+      "name_es": "Máscara de malla desde EveryWear",
+      "ref": "Mask Mesh (from EveryWear)",
+      "kind": "panel",
+      "summary": "The same masking tool opened from inside the EveryWear window, with two extra buttons to reset its settings and to return to EveryWear.",
+      "summary_es": "La misma herramienta de enmascarado abierta desde dentro de la ventana EveryWear, con dos botones extra para restablecer sus ajustes y para volver a EveryWear.",
+      "where": "EveryWear ▶ Mask Mesh button",
+      "params": [
+        {
+          "name": "Reset",
+          "type": "choice-list",
+          "note": "Restores the defaults: Mode Add, default Size, Select Enclosed Region off, Apply To Both Sides."
+        },
+        {
+          "name": "Exit / Close (X)",
+          "type": "choice-list",
+          "note": "Closes the Mask Mesh window and shows the EveryWear window again."
+        },
+        {
+          "name": "Ctrl + `",
+          "type": "modifier",
+          "note": "Toggles 2D Side between Front and Back."
+        },
+        {
+          "name": "Ctrl + Tab",
+          "type": "modifier",
+          "note": "Toggles Mode between Add and Subtract."
+        }
+      ],
+      "behaviour": [
+        "The window is titled Mask Mesh, has a close button in its title bar and Reset and Exit buttons at the bottom.",
+        "Masking itself works exactly as when opened from the 3D tools.",
+        "Mask Mesh and EveryWear never run together; opening one first closes the other.",
+        "The manual lists the two shortcuts in this section only, without saying whether they also apply when the tool is opened from the 3D toolbar."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.mode",
+      "area": "mesh",
+      "name": "Mask mode",
+      "name_es": "Modo de la máscara",
+      "ref": "Mode",
+      "kind": "property",
+      "summary": "Whether strokes hide faces (Add) or bring hidden faces back (Subtract).",
+      "summary_es": "Si los trazos ocultan caras (Add) o vuelven a mostrar las caras ocultas (Subtract).",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "shortcut": "Ctrl+Tab",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Add | Subtract",
+          "default": "Add"
+        }
+      ],
+      "behaviour": [
+        "In Subtract, painting or dragging over a hidden part removes the dark grey mark and shows the faces again.",
+        "Holding Alt while dragging on the garment inverts the mode for that stroke; releasing Alt restores it.",
+        "Ctrl+Tab toggles between Add and Subtract (listed in the EveryWear section of the article)."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.select-enclosed-region",
+      "area": "mesh",
+      "name": "Mask enclosed region",
+      "name_es": "Enmascarar región cerrada",
+      "ref": "Select Enclosed Region",
+      "kind": "property",
+      "summary": "When on, a click hides or shows a whole closed region at once instead of only the faces under the pointer.",
+      "summary_es": "Cuando está activado, un clic oculta o muestra toda una región cerrada a la vez en lugar de solo las caras que hay bajo el puntero.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "params": [
+        {
+          "name": "Select Enclosed Region",
+          "type": "bool",
+          "default": "off"
+        }
+      ],
+      "behaviour": [
+        "A region is bounded by internal lines and by the edges of faces that are already hidden.",
+        "Applies with Brush, Box and Lasso alike.",
+        "Disables the Size control."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.side-2d",
+      "area": "mesh",
+      "name": "Mask side shown in 2D",
+      "name_es": "Lado de la máscara mostrado en 2D",
+      "ref": "2D Side",
+      "kind": "property",
+      "summary": "Which side of the patterns, front or back, the 2D pattern window displays and edits while masking.",
+      "summary_es": "Qué lado de los patrones, el delantero o la espalda, muestra y edita la ventana 2D del patrón mientras se enmascara.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "shortcut": "Ctrl+`",
+      "params": [
+        {
+          "name": "2D Side",
+          "type": "enum",
+          "range": "Front | Back",
+          "default": "Front"
+        }
+      ],
+      "behaviour": [
+        "Painting or dragging in the 2D window hides or shows faces on the selected side.",
+        "With Apply To set to Both Sides the opposite side changes as well.",
+        "Ctrl+` toggles between Front and Back (listed in the EveryWear section of the article)."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.size",
+      "area": "mesh",
+      "name": "Mask brush size",
+      "name_es": "Tamaño del pincel de máscara",
+      "ref": "Size",
+      "kind": "property",
+      "summary": "Size of the masking brush.",
+      "summary_es": "Tamaño del pincel de enmascarado.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "params": [
+        {
+          "name": "Size",
+          "type": "int",
+          "range": "1-500",
+          "default": "50"
+        }
+      ],
+      "behaviour": [
+        "The left and right bracket keys change it.",
+        "Only available when Type is Brush and Select Enclosed Region is off."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.type",
+      "area": "mesh",
+      "name": "Mask selection type",
+      "name_es": "Tipo de selección de la máscara",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "How the area to mask is indicated: painting with a brush, dragging a rectangle or dragging a freehand outline.",
+      "summary_es": "Cómo se indica el área que se va a enmascarar: pintando con un pincel, arrastrando un rectángulo o arrastrando un contorno a mano alzada.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Brush | Box | Lasso",
+          "default": "Brush"
+        }
+      ],
+      "behaviour": [
+        "Box and Lasso: the face edges are drawn while dragging and the faces inside the area are hidden on release.",
+        "All three work the same way in the 2D pattern window."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mask-mesh.window",
+      "area": "mesh",
+      "name": "Mask mesh window",
+      "name_es": "Ventana de máscara de malla",
+      "ref": "Mask Mesh (window)",
+      "kind": "panel",
+      "summary": "Floating window with the masking controls: Type, Mode, Size, Select Enclosed Region, Apply To, 2D Side and Clear All Masks.",
+      "summary_es": "Ventana flotante con los controles de enmascarado: Type, Mode, Size, Select Enclosed Region, Apply To, 2D Side y Clear All Masks.",
+      "where": "3D Tool ▶ Select Mesh / Pin group ▶ Mask Mesh ▶ Mask Mesh window",
+      "params": [
+        {
+          "name": "Fold button",
+          "type": "bool",
+          "note": "Collapses the window to its title bar and expands it again; settings are kept."
+        }
+      ],
+      "behaviour": [
+        "Appears at the top right of the 3D window.",
+        "Type, Mode, Size, Select Enclosed Region and Apply To are shared between Brush, Box and Lasso and survive a change of Type."
+      ],
+      "sources": [
+        63994554543257
+      ]
+    },
+    {
+      "key": "mesh.mesh-type",
+      "area": "mesh",
+      "name": "Pattern mesh type",
+      "name_es": "Tipo de malla del patrón",
+      "ref": "Mesh Type",
+      "kind": "property",
+      "summary": "Per-pattern choice between a triangular mesh and a quadrangular one for the synchronised 3D garment.",
+      "summary_es": "Elección, para cada patrón, entre una malla triangular y una cuadrangular para la prenda 3D sincronizada.",
+      "where": "Click the pattern in the 2D or 3D window ▶ Property Editor ▶ Mesh Type",
+      "params": [
+        {
+          "name": "Mesh Type",
+          "type": "enum",
+          "note": "The article names the quadrangular option as Quad (Optimized) and refers to the other as Triangular; it does not list every option."
+        }
+      ],
+      "behaviour": [
+        "Triangular is the recommended choice in every case except the special ones below.",
+        "Quadrangular is for details that must curve smoothly, such as a shirt collar or piping.",
+        "Speed differs between the two; the advice is to keep all patterns triangular while editing and switch only the patterns that need it to quadrangular at the end.",
+        "Applies to patterns that are synchronised into 3D."
+      ],
+      "sources": [
+        115002727468
+      ]
+    },
+    {
+      "key": "mesh.roll-up.horizontally",
+      "area": "mesh",
+      "name": "Roll up selected area horizontally",
+      "name_es": "Enrollar el área seleccionada en horizontal",
+      "ref": "Roll Up Horizontally",
+      "kind": "action",
+      "summary": "Marks the selected mesh area to be turned over horizontally on the next simulation.",
+      "summary_es": "Marca el área de malla seleccionada para que se voltee horizontalmente en la siguiente simulación.",
+      "where": "Select Mesh ▶ Selected Area Right-Click Pop-Up Menu ▶ Roll Up Horizontally",
+      "behaviour": [
+        "The area is chosen first with a Select Mesh tool.",
+        "Nothing moves until Simulate is activated; then the area flips over."
+      ],
+      "sources": [
+        115000305608
+      ]
+    },
+    {
+      "key": "mesh.roll-up.vertically",
+      "area": "mesh",
+      "name": "Roll up selected area vertically",
+      "name_es": "Enrollar el área seleccionada en vertical",
+      "ref": "Roll Up Vertically",
+      "kind": "action",
+      "summary": "Marks the selected mesh area to be turned over vertically on the next simulation.",
+      "summary_es": "Marca el área de malla seleccionada para que se voltee verticalmente en la siguiente simulación.",
+      "where": "Select Mesh ▶ Selected Area Right-Click Pop-Up Menu ▶ Roll Up Vertically",
+      "behaviour": [
+        "The area is chosen first with a Select Mesh tool.",
+        "Nothing moves until Simulate is activated; then the area flips over."
+      ],
+      "sources": [
+        115000305608
+      ]
+    },
+    {
+      "key": "mesh.select-mesh.box",
+      "area": "mesh",
+      "name": "Select mesh with a box",
+      "name_es": "Seleccionar malla con rectángulo",
+      "ref": "Select Mesh (Box)",
+      "kind": "tool",
+      "summary": "Selects part of the garment's mesh by dragging a rectangle.",
+      "summary_es": "Selecciona parte de la malla de la prenda arrastrando un rectángulo.",
+      "where": "Main Menu ▶ 3D Garment ▶ Select Mesh (Brush) / (Box) / (Lasso); 3D Toolbar ▶ click the tool for more than 2 seconds ▶ Select Mesh (Brush) / (Box) / (Lasso)",
+      "params": [
+        {
+          "name": "Shift + Ctrl + drag",
+          "type": "modifier",
+          "note": "Adds to the current selection."
+        },
+        {
+          "name": "Ctrl + drag",
+          "type": "modifier",
+          "note": "Removes from the current selection."
+        },
+        {
+          "name": "Double click on outline or internal line",
+          "type": "modifier",
+          "note": "Selects the mesh along that segment, in the 3D or the 2D window."
+        },
+        {
+          "name": "Shift+Ctrl",
+          "type": "modifier",
+          "note": "Held while dragging to add another area to the selection."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held while dragging to remove the enclosed area from the selection."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held while dragging to invert: selected becomes unselected and the reverse."
+        },
+        {
+          "name": "Double click on a pattern outline",
+          "type": "modifier",
+          "note": "Selects that segment (2D or 3D window)."
+        },
+        {
+          "name": "Double click inside a pattern",
+          "type": "modifier",
+          "note": "Selects the whole pattern (2D or 3D window)."
+        }
+      ],
+      "behaviour": [
+        "When the mesh along a segment is selected this way on the pattern, the vertices of adjacent segments are selected as well.",
+        "Right-click on the selection offers Subdivide, Freeze, Solidify and Strengthen, and the roll-up commands.",
+        "With the tool active, patterns show their mesh in yellow-green in both the 2D and the 3D window.",
+        "Dragging over a pattern draws a box; the mesh inside it is selected.",
+        "The selected area is highlighted in yellow-green.",
+        "Selection works in either window."
+      ],
+      "sources": [
+        115000305388,
+        115012227007
+      ]
+    },
+    {
+      "key": "mesh.select-mesh.brush",
+      "area": "mesh",
+      "name": "Select mesh with a brush",
+      "name_es": "Seleccionar malla con pincel",
+      "ref": "Select Mesh (Brush)",
+      "kind": "tool",
+      "summary": "Selects part of the garment's mesh by painting over it, so that an operation can be applied to just that area.",
+      "summary_es": "Selecciona parte de la malla de la prenda pintando sobre ella, para poder aplicar una operación solo a esa área.",
+      "where": "Main Menu ▶ 3D Garment ▶ Select Mesh (Brush) / (Box) / (Lasso); 3D Toolbar ▶ click the tool for more than 2 seconds ▶ Select Mesh (Brush) / (Box) / (Lasso)",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number",
+          "note": "Set in the Brush window at the top right."
+        },
+        {
+          "name": "Size",
+          "type": "number",
+          "note": "Set in the Brush window."
+        },
+        {
+          "name": "Focal",
+          "type": "number",
+          "note": "Set in the Brush window."
+        }
+      ],
+      "behaviour": [
+        "Click and drag over the garment to select.",
+        "A Brush window appears in the top-right corner with Strength, Size and Focal.",
+        "Right-click on the selection offers Subdivide, Freeze, Solidify and Strengthen, and the roll-up commands."
+      ],
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.select-mesh.lasso",
+      "area": "mesh",
+      "name": "Select mesh with a lasso",
+      "name_es": "Seleccionar malla con lazo",
+      "ref": "Select Mesh (Lasso)",
+      "kind": "tool",
+      "summary": "Selects part of the garment's mesh by dragging a freehand outline.",
+      "summary_es": "Selecciona parte de la malla de la prenda arrastrando un contorno a mano alzada.",
+      "where": "Main Menu ▶ 3D Garment ▶ Select Mesh (Brush) / (Box) / (Lasso); 3D Toolbar ▶ click the tool for more than 2 seconds ▶ Select Mesh (Brush) / (Box) / (Lasso)",
+      "params": [
+        {
+          "name": "Shift + Ctrl + drag",
+          "type": "modifier",
+          "note": "Adds to the current selection."
+        },
+        {
+          "name": "Ctrl + drag",
+          "type": "modifier",
+          "note": "Removes from the current selection."
+        },
+        {
+          "name": "Double click on outline or internal line",
+          "type": "modifier",
+          "note": "Selects the mesh along that segment, in the 3D or the 2D window."
+        },
+        {
+          "name": "Shift+Ctrl",
+          "type": "modifier",
+          "note": "Held while dragging to add another area to the selection."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held while dragging to remove the enclosed area from the selection."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Held while dragging to invert: selected becomes unselected and the reverse."
+        },
+        {
+          "name": "Double click on a pattern outline",
+          "type": "modifier",
+          "note": "Selects that segment (2D or 3D window)."
+        },
+        {
+          "name": "Double click inside a pattern",
+          "type": "modifier",
+          "note": "Selects the whole pattern (2D or 3D window)."
+        }
+      ],
+      "behaviour": [
+        "When the mesh along a segment is selected this way on the pattern, the vertices of adjacent segments are selected as well.",
+        "Right-click on the selection offers Subdivide, Freeze, Solidify and Strengthen, and the roll-up commands.",
+        "With the tool active, patterns show their mesh in yellow-green in both the 2D and the 3D window.",
+        "Dragging draws a freehand loop; the mesh inside it is selected.",
+        "The selected area is highlighted in yellow-green.",
+        "It shares all modifiers with the box variant."
+      ],
+      "sources": [
+        115000305388,
+        115012227027
+      ]
+    },
+    {
+      "key": "mesh.show-hide-color",
+      "area": "mesh",
+      "name": "Show or hide mesh-state colours",
+      "name_es": "Mostrar u ocultar colores de estado de malla",
+      "ref": "Show/ Hide Color",
+      "kind": "mode",
+      "summary": "Shows or hides, one by one, the colours that mark mesh areas with Subdivide, Freeze, Solidify or Strengthen applied.",
+      "summary_es": "Muestra u oculta, uno a uno, los colores que marcan las áreas de malla con Subdivide, Freeze, Solidify o Strengthen aplicados.",
+      "where": "Right-click an empty area of the 3D window ▶ Show/ Hide Color",
+      "behaviour": [
+        "Each kind of area has its own colour and its own toggle."
+      ],
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.show-mesh.2d",
+      "area": "mesh",
+      "name": "Show mesh on the 2D patterns",
+      "name_es": "Mostrar la malla en los patrones 2D",
+      "ref": "2D Pattern Rendering Style ▶ Mesh",
+      "kind": "mode",
+      "summary": "Draws the mesh of each pattern in the 2D pattern window.",
+      "summary_es": "Dibuja la malla de cada patrón en la ventana 2D del patrón.",
+      "where": "Main Menu ▶ Display ▶ 2D Pattern Rendering Style ▶ Mesh",
+      "behaviour": [
+        "The mesh layout depends on the pattern shapes, on internal lines and on the sewing state."
+      ],
+      "sources": [
+        115000293607
+      ]
+    },
+    {
+      "key": "mesh.show-mesh.3d",
+      "area": "mesh",
+      "name": "Show mesh on the 3D garment",
+      "name_es": "Mostrar la malla en la prenda 3D",
+      "ref": "3D Garment Rendering Style ▶ Mesh",
+      "kind": "mode",
+      "summary": "Draws the wireframe of the simulation mesh over the 3D garment.",
+      "summary_es": "Dibuja la estructura alámbrica de la malla de simulación sobre la prenda 3D.",
+      "where": "Main Menu ▶ Display ▶ 3D Garment Rendering Style ▶ Mesh; 3D Icon ▶ Garment Rendering Style ▶ Mesh",
+      "behaviour": [
+        "The mesh layout depends on the pattern shapes, on internal lines and on the sewing state."
+      ],
+      "sources": [
+        115000293607
+      ]
+    },
+    {
+      "key": "mesh.solidify",
+      "area": "mesh",
+      "name": "Solidify selected mesh",
+      "name_es": "Solidificar la malla seleccionada",
+      "ref": "Solidify",
+      "kind": "action",
+      "summary": "Applies the Solidify state to the selected part of the mesh, with an adjustable intensity.",
+      "summary_es": "Aplica el estado Solidify a la parte seleccionada de la malla, con una intensidad ajustable.",
+      "where": "Select Mesh ▶ right-click on the selected meshes ▶ Solidify",
+      "behaviour": [
+        "The solidified area is shown in its own colour and has a Strength property.",
+        "The manual does not explain how Solidify differs physically from Strengthen."
+      ],
+      "since": "6.1",
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.strengthen-selected",
+      "area": "mesh",
+      "name": "Strengthen selected mesh",
+      "name_es": "Reforzar la malla seleccionada",
+      "ref": "Strengthen (selected meshes)",
+      "kind": "action",
+      "summary": "Applies the Strengthen state to the selected part of the mesh only, with an adjustable intensity.",
+      "summary_es": "Aplica el estado Strengthen solo a la parte seleccionada de la malla, con una intensidad ajustable.",
+      "where": "Select Mesh ▶ right-click on the selected meshes ▶ Strengthen",
+      "behaviour": [
+        "The strengthened area is shown in its own colour and has a Strength property."
+      ],
+      "since": "7.1",
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.subdivide",
+      "area": "mesh",
+      "name": "Subdivide selected mesh",
+      "name_es": "Subdividir la malla seleccionada",
+      "ref": "Subdivide",
+      "kind": "action",
+      "summary": "Refines the mesh inside the selected area only.",
+      "summary_es": "Refina la malla solo dentro del área seleccionada.",
+      "where": "Select Mesh ▶ right-click on the selected meshes ▶ Subdivide",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Name of the subdivided mesh area, edited in the Property Editor."
+        }
+      ],
+      "behaviour": [
+        "The subdivided area becomes a named object with its own properties (Name, Level, Smooth) and is shown in its own colour.",
+        "Right-click the area again to change or remove what is applied to it."
+      ],
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.subdivide.level",
+      "area": "mesh",
+      "name": "Subdivision level",
+      "name_es": "Nivel de subdivisión",
+      "ref": "Level",
+      "kind": "property",
+      "summary": "How many times the mesh of a subdivided area is refined.",
+      "summary_es": "Cuántas veces se refina la malla de un área subdividida.",
+      "where": "Select the subdivided mesh area ▶ Property Editor ▶ Subdivide (Mesh)",
+      "params": [
+        {
+          "name": "Level",
+          "type": "int",
+          "note": "The higher the level, the smaller the mesh elements."
+        }
+      ],
+      "sources": [
+        115000305388
+      ]
+    },
+    {
+      "key": "mesh.subdivide.smooth",
+      "area": "mesh",
+      "name": "Smooth subdivision border",
+      "name_es": "Transición suave de la subdivisión",
+      "ref": "Smooth",
+      "kind": "property",
+      "summary": "Grades the mesh size progressively between the subdivided area and the ordinary mesh around it instead of changing abruptly.",
+      "summary_es": "Hace que el tamaño de la malla cambie progresivamente entre el área subdividida y la malla normal de alrededor en lugar de cambiar de golpe.",
+      "where": "Select the subdivided mesh area ▶ Property Editor ▶ Subdivide (Mesh)",
+      "params": [
+        {
+          "name": "Smooth",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115000305388
+      ]
+    }
+  ]
+}

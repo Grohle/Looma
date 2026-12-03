@@ -1,0 +1,1496 @@
+{
+  "file": "pattern",
+  "entries": [
+    {
+      "key": "pattern.create-ellipse-window",
+      "area": "pattern",
+      "name": "Create ellipse by values",
+      "name_es": "Crear elipse por valores",
+      "ref": "Create Ellipse window",
+      "kind": "panel",
+      "summary": "Dialog of the Ellipse tool for exact sizes: the shape is defined by width and height, by diameter or radius, or by circumference, and can be repeated in a row.",
+      "summary_es": "Cuadro de diálogo de la herramienta Ellipse para tamaños exactos: la forma se define por ancho y alto, por diámetro o radio, o por circunferencia, y se puede repetir en fila.",
+      "where": "Ellipse tool ▶ click on the 2D window",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Diameter",
+          "type": "length"
+        },
+        {
+          "name": "Radius",
+          "type": "length"
+        },
+        {
+          "name": "Circumference",
+          "type": "length",
+          "note": "Alternative way to size the shape."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Distance between replicated ellipses."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Direction along which the replicas are laid out."
+        },
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "How many ellipses are created."
+        }
+      ],
+      "behaviour": [
+        "The manual presents Width, Height, Diameter and Radius as one way of sizing the shape and Circumference as another.",
+        "Entering a Circumference sizes the shape from its perimeter.",
+        "Interval, Angle and Number of Shapes create several ellipses in one go."
+      ],
+      "sources": [
+        115012223787
+      ]
+    },
+    {
+      "key": "pattern.draft-ellipse",
+      "area": "pattern",
+      "name": "Draft ellipse",
+      "name_es": "Elipse de borrador",
+      "ref": "Draft Ellipse",
+      "kind": "tool",
+      "summary": "Draws a ellipse as an unfilled draft shape in the 2D window, either by dragging or by typing its size.",
+      "summary_es": "Dibuja una elipse como boceto sin relleno en la ventana 2D, arrastrando o escribiendo su tamaño.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Draft tools; 2D toolbar ▶ Draft tools",
+      "behaviour": [
+        "Click and drag draws the shape freely.",
+        "A single click without dragging opens a pop-up where the size is entered.",
+        "The shape is draft geometry: unfilled, owned by no pattern, and editable like a pattern line."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern.draft-polygon-line",
+      "area": "pattern",
+      "name": "Draft polygon or line",
+      "name_es": "Polígono o línea de borrador",
+      "ref": "Draft Polygon/Line",
+      "kind": "tool",
+      "summary": "Draws free construction geometry in the 2D window, point by point, as open lines or closed shapes that belong to no pattern. The result is a draft to be traced into a real pattern later.",
+      "summary_es": "Dibuja geometría de construcción libre en la ventana 2D, punto por punto, como líneas abiertas o formas cerradas que no pertenecen a ningún patrón. El resultado es un boceto que más tarde se puede calcar para convertirlo en un patrón real.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Draft tools; 2D toolbar ▶ Draft tools",
+      "params": [
+        {
+          "name": "Drag",
+          "type": "modifier",
+          "note": "Dragging while placing a point turns the segment into a Bézier curve."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Places a curve point instead of a corner point."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Draws the segment at the reference angle."
+        },
+        {
+          "name": "Right-click",
+          "type": "modifier",
+          "note": "Opens a pop-up where the exact length of the segment being drawn is typed."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Field of the right-click pop-up."
+        }
+      ],
+      "behaviour": [
+        "The first click in the 2D window starts the line; each further click adds a point.",
+        "While drawing, the current segment length and a pink alignment guide are displayed.",
+        "Drawing ends by clicking the last point a second time or by pressing Enter.",
+        "The result may be open or closed; both are accepted.",
+        "Esc discards the drawing in progress.",
+        "Delete or Backspace removes the most recent point and drawing continues.",
+        "Draft lines and points are black like a pattern outline, but the enclosed area is never filled.",
+        "Curve points of a draft are drawn in wine red and Bézier handles in blue.",
+        "Ends that do not touch are never joined automatically.",
+        "Tracing is the step that yields a closed pattern ready for simulation."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern.draft-rectangle",
+      "area": "pattern",
+      "name": "Draft rectangle",
+      "name_es": "Rectángulo de borrador",
+      "ref": "Draft Rectangle",
+      "kind": "tool",
+      "summary": "Draws a rectangle as an unfilled draft shape in the 2D window, either by dragging or by typing its size.",
+      "summary_es": "Dibuja un rectángulo como boceto sin relleno en la ventana 2D, arrastrando o escribiendo su tamaño.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Draft tools; 2D toolbar ▶ Draft tools",
+      "behaviour": [
+        "Click and drag draws the shape freely.",
+        "A single click without dragging opens a pop-up where the size is entered.",
+        "The shape is draft geometry: unfilled, owned by no pattern, and editable like a pattern line."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63643932597529
+      ]
+    },
+    {
+      "key": "pattern.ellipse",
+      "area": "pattern",
+      "name": "Ellipse pattern",
+      "name_es": "Patrón elíptico",
+      "ref": "Ellipse",
+      "kind": "tool",
+      "summary": "Creates an elliptical or circular pattern by dragging in the 2D window or by typing its dimensions.",
+      "summary_es": "Crea un patrón elíptico o circular arrastrando en la ventana 2D o escribiendo sus dimensiones.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Ellipse; 2D toolbar ▶ Ellipse",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains to a circle."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Grows the shape from its centre point (since 5.1.0)."
+        },
+        {
+          "name": "Diameter",
+          "type": "length",
+          "note": "Create Ellipse window."
+        },
+        {
+          "name": "Radius",
+          "type": "length",
+          "note": "Create Ellipse window (since 3.2.0)."
+        },
+        {
+          "name": "Circumference",
+          "type": "length",
+          "note": "Create Ellipse window (since 3.2.0)."
+        },
+        {
+          "name": "Link",
+          "type": "bool",
+          "note": "Keeps the width to height ratio."
+        }
+      ],
+      "behaviour": [
+        "A preview follows the drag; releasing the button creates the pattern.",
+        "Shift and Ctrl together give a circle grown from its centre (since 5.1.0).",
+        "A click without dragging opens the Create Ellipse window, which also holds the Replicate options.",
+        "Diameter, radius and circumference describe the same circle, so they are alternative inputs.",
+        "Dragging in the 2D window shows a preview; releasing the mouse creates the pattern.",
+        "A single click instead of a drag opens the Create Ellipse window.",
+        "The result is an ellipse or circle pattern."
+      ],
+      "sources": [
+        115000511108,
+        115012223787,
+        115012373687
+      ]
+    },
+    {
+      "key": "pattern.faq-create-from-scratch",
+      "area": "pattern",
+      "name": "Drafting patterns from scratch",
+      "name_es": "Trazar patrones desde cero",
+      "ref": "Can I create Patterns from scratch in CLO? / Can you make patterns in CLO?",
+      "kind": "concept",
+      "summary": "Patterns can be drafted entirely inside the application with its pattern creation and editing tools; ready-made patterns are an alternative starting point.",
+      "summary_es": "Los patrones se pueden crear por completo dentro de la aplicación con sus herramientas de creación y edición de patrones; los patrones ya hechos son un punto de partida alternativo.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "Three tutorial videos are pointed to: making a basic pattern block, drafting a bodice and sleeve by combining the editing tools, and the whole route from pattern to production.",
+        "The Create and Edit Pattern sections of the manual are the reference for the tools.",
+        "The vendor's CONNECT platform offers over 700 free patterns, in female and male versions, to customise instead of drafting.",
+        "EveryWear is mentioned as a related feature that adapts outfits to avatars and platforms such as games and metaverses: fitting, mesh optimisation, rigging, UV packing and texture baking."
+      ],
+      "sources": [
+        115013367148,
+        115013821808
+      ]
+    },
+    {
+      "key": "pattern.faq-use-in-manufacturing",
+      "area": "pattern",
+      "name": "Using patterns in manufacturing",
+      "name_es": "Uso de los patrones en fabricación",
+      "ref": "Can I use Patterns constructed in CLO in the manufacturing process?",
+      "kind": "concept",
+      "summary": "Patterns built in the application can go to manufacturing after slight modification.",
+      "summary_es": "Los patrones creados en la aplicación pueden pasar a fabricación tras una pequeña modificación.",
+      "where": "Help Center ▶ FAQ ▶ Garments & Patterns",
+      "behaviour": [
+        "The manual does not say which modifications are meant."
+      ],
+      "sources": [
+        115013661507
+      ]
+    },
+    {
+      "key": "pattern.grain-direction",
+      "area": "pattern",
+      "name": "Grain direction",
+      "name_es": "Dirección del hilo",
+      "ref": "Grain Direction",
+      "kind": "property",
+      "summary": "The angle at which the pattern lies on the fabric roll.",
+      "summary_es": "El ángulo con el que el patrón se coloca sobre el rollo de tejido.",
+      "where": "Property Editor, with a pattern selected using Transform Pattern or Edit Pattern",
+      "params": [
+        {
+          "name": "Grain Direction",
+          "type": "angle",
+          "note": "Typed, or stepped with the arrow keys while the field has focus."
+        }
+      ],
+      "behaviour": [
+        "Arrow-key stepping depends on Grain Orientation: 45 degree steps with One Way, 90 degree steps with Two Way or Four Way.",
+        "Any specific angle can also be typed."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37494551581593
+      ]
+    },
+    {
+      "key": "pattern.grain-link-all-colorways",
+      "area": "pattern",
+      "name": "Same grain in all colourways",
+      "name_es": "Mismo hilo en todas las variantes de color",
+      "ref": "Link All Colorways",
+      "kind": "property",
+      "summary": "When on, the grainline settings of the pattern are shared by every colourway of the project; when off, each colourway can have its own.",
+      "summary_es": "Si está activado, todos los ajustes de línea de hilo del patrón se comparten entre todas las combinaciones de colores del proyecto; si está desactivado, cada combinación de colores puede tener los suyos.",
+      "where": "Property Editor, with a pattern selected using Transform Pattern or Edit Pattern",
+      "params": [
+        {
+          "name": "Link All Colorways",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Unlinking is meant for colourways that use different fabrics."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37494551581593
+      ]
+    },
+    {
+      "key": "pattern.grain-orientation",
+      "area": "pattern",
+      "name": "Allowed grain orientations",
+      "name_es": "Orientaciones de hilo permitidas",
+      "ref": "Grain Orientation",
+      "kind": "property",
+      "summary": "States in how many orientations the pattern may be laid on the fabric roll, which matters for fabric consumption and for how the garment stretches.",
+      "summary_es": "Indica en cuántas orientaciones se puede colocar el patrón sobre el rollo de tejido, lo que influye en el consumo de tejido y en cómo se estira la prenda.",
+      "where": "Property Editor, with a pattern selected using Transform Pattern or Edit Pattern",
+      "params": [
+        {
+          "name": "Grain Orientation",
+          "type": "enum",
+          "range": "One Way | Two Way | Four Way"
+        }
+      ],
+      "behaviour": [
+        "One Way: only the orientation given by Grain Direction.",
+        "Two Way: the Grain Direction and the one 180 degrees from it (0 and 180, or 90 and 270).",
+        "Four Way: the Grain Direction and every orientation at multiples of 90 degrees from it (0, 90, 180, 270; or 45, 135, 225, 315)."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37494551581593
+      ]
+    },
+    {
+      "key": "pattern.grainline-lock",
+      "area": "pattern",
+      "name": "Lock grainline",
+      "name_es": "Bloquear el hilo",
+      "ref": "Grainline Lock",
+      "kind": "property",
+      "summary": "Freezes the grainline of the pattern so no other tool or mode can change it.",
+      "summary_es": "Bloquea la línea de hilo del patrón para que ninguna otra herramienta o modo pueda cambiarla.",
+      "where": "Property Editor, with a pattern selected using Transform Pattern or Edit Pattern",
+      "params": [
+        {
+          "name": "Grainline Lock",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The parts of the application most affected by this switch are the Print Layout mode and the Edit Texture tools."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37494551581593
+      ]
+    },
+    {
+      "key": "pattern.internal-ellipse",
+      "area": "pattern",
+      "name": "Internal ellipse",
+      "name_es": "Elipse interna",
+      "ref": "Internal Ellipse",
+      "kind": "tool",
+      "summary": "Creates an elliptical or circular internal shape inside a pattern by dragging or by typing its size and position.",
+      "summary_es": "Crea una forma interna elíptica o circular dentro de un patrón arrastrando o escribiendo su tamaño y posición.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Internal Ellipse; 2D toolbar ▶ Internal Ellipse",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains to a circle."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Grows from the centre point (since 5.1.0)."
+        },
+        {
+          "name": "Diameter",
+          "type": "length"
+        },
+        {
+          "name": "Radius",
+          "type": "length",
+          "note": "Since 3.2.0."
+        },
+        {
+          "name": "Circumference",
+          "type": "length",
+          "note": "Since 3.2.0."
+        },
+        {
+          "name": "Link",
+          "type": "bool",
+          "note": "Keeps the width to height ratio."
+        },
+        {
+          "name": "Position",
+          "type": "enum",
+          "range": "To Outline | To Center",
+          "note": "Since 2.5.0: whether the left, right, top and bottom distances from the pattern outline go to the edge of the circle or to its centre."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Replicate: gap between the copies."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Replicate: angle between the copies."
+        },
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "Replicate: how many ellipses are made."
+        },
+        {
+          "name": "Position reference",
+          "type": "enum",
+          "range": "Outline | Center",
+          "note": "Whether the offsets are measured to the ellipse's outline or to its centre."
+        },
+        {
+          "name": "Left / Right / Top / Bottom",
+          "type": "length",
+          "note": "Offsets from the left, right, top and bottom of the pattern outline."
+        }
+      ],
+      "behaviour": [
+        "Releasing the mouse after a drag inside a pattern creates the shape.",
+        "Shift and Ctrl together give a circle grown from its centre (since 5.1.0).",
+        "A single click inside a pattern opens the Create Ellipse window, which also holds the Replicate options.",
+        "Click and drag inside a pattern draws the ellipse directly.",
+        "A plain click inside a pattern opens the Create Ellipse window for exact values.",
+        "The size can be given in three equivalent ways: diameter, radius or circumference."
+      ],
+      "sources": [
+        115001249708,
+        115012373687,
+        360000767148
+      ]
+    },
+    {
+      "key": "pattern.internal-polygon-line",
+      "area": "pattern",
+      "name": "Internal polygon or line",
+      "name_es": "Polígono o línea interna",
+      "ref": "Internal Polygon/Line",
+      "kind": "tool",
+      "summary": "Draws a closed shape or an open line inside a pattern, point by point, with straight, curved or Bézier segments.",
+      "summary_es": "Dibuja una forma cerrada o una línea abierta dentro de un patrón, punto por punto, con segmentos rectos, curvos o Bézier.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Internal Polygon/Line; 2D toolbar ▶ Internal Polygon/Line",
+      "shortcut": "Delete (undo last point); Esc or Ctrl+Z (cancel the drawing)",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Creates curved segments."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains to straight or 45 degree diagonal lines."
+        },
+        {
+          "name": "Drag",
+          "type": "modifier",
+          "note": "Click and drag creates a Bézier curve with handles."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Create Internal Polygon/Line window: length of the next segment."
+        },
+        {
+          "name": "Mirror Creating",
+          "type": "bool",
+          "note": "Since 5.0.0: builds the shape symmetrically; the start point becomes the closing point."
+        },
+        {
+          "name": "Axis",
+          "type": "enum",
+          "range": "Local | X-Axis | Y-Axis",
+          "note": "Mirror axis: through the start point, or the X or Y axis."
+        },
+        {
+          "name": "Position Left",
+          "type": "length",
+          "note": "Distance from the pattern outline on the left."
+        },
+        {
+          "name": "Position Right",
+          "type": "length",
+          "note": "Distance from the pattern outline on the right."
+        },
+        {
+          "name": "Position Top",
+          "type": "length",
+          "note": "Distance from the pattern outline above."
+        },
+        {
+          "name": "Position Bottom",
+          "type": "length",
+          "note": "Distance from the pattern outline below."
+        },
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Adds a straight corner point inside the pattern."
+        },
+        {
+          "name": "Click on the start point",
+          "type": "modifier",
+          "note": "Closes the drawing into an internal shape."
+        },
+        {
+          "name": "Double click",
+          "type": "modifier",
+          "note": "Ends the drawing as an open internal line."
+        },
+        {
+          "name": "Ctrl+click",
+          "type": "modifier",
+          "note": "Adds a free curve point."
+        },
+        {
+          "name": "Click and drag",
+          "type": "modifier",
+          "note": "Adds a point with Bézier handles (the manual calls them AI Bezier handles)."
+        },
+        {
+          "name": "Right click after a click",
+          "type": "modifier",
+          "note": "Opens the Create Internal Polygon window."
+        },
+        {
+          "name": "Position",
+          "type": "length",
+          "note": "Field of the Create Internal Polygon window."
+        }
+      ],
+      "behaviour": [
+        "The first click must be inside a pattern and sets the start point.",
+        "Clicking the start point closes an internal polygon; double-clicking the last point ends an open internal line.",
+        "Right-clicking while drawing opens the window with Length, mirror and position fields.",
+        "Right-clicking inside a pattern before starting opens the window and creates an internal polygon from typed values (since 2.5.0).",
+        "Clicking a start point, dragging and then right-clicking creates an internal line from typed values (since 2.5.0).",
+        "With mirroring on, a typed Length applies to the mirrored segment too.",
+        "Esc or Ctrl+Z cancels the whole shape; Delete or Backspace removes the last point.",
+        "Points are placed inside an existing pattern.",
+        "Closing on the first point gives a shape; a double click gives a line.",
+        "Delete removes the last point placed while drawing.",
+        "Esc or Ctrl+Z abandons the whole drawing."
+      ],
+      "sources": [
+        115000481707,
+        115002752688,
+        115012226687
+      ]
+    },
+    {
+      "key": "pattern.internal-rectangle",
+      "area": "pattern",
+      "name": "Internal rectangle",
+      "name_es": "Rectángulo interno",
+      "ref": "Internal Rectangle",
+      "kind": "tool",
+      "summary": "Creates a rectangular internal shape inside a pattern by dragging or by typing its size and position.",
+      "summary_es": "Crea una forma interna rectangular dentro de un patrón arrastrando o escribiendo su tamaño y posición.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Create ▶ Internal Rectangle; 2D toolbar ▶ Internal Rectangle",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains to a square (since 5.1.0)."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Grows from the centre point (since 5.1.0)."
+        },
+        {
+          "name": "Width",
+          "type": "length"
+        },
+        {
+          "name": "Height",
+          "type": "length"
+        },
+        {
+          "name": "Link",
+          "type": "bool",
+          "note": "Keeps width and height in a fixed ratio."
+        },
+        {
+          "name": "Position",
+          "type": "enum",
+          "range": "Outline | Center",
+          "note": "Since 2.5.0: whether the left, right, top and bottom distances are measured to the edges of the rectangle or to its centre."
+        },
+        {
+          "name": "Left / Right / Top / Bottom",
+          "type": "length",
+          "note": "Distances from the pattern outline."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Replicate: gap between the copies."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Replicate: angle between the copies."
+        },
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "Replicate: how many rectangles are made."
+        },
+        {
+          "name": "Position reference",
+          "type": "enum",
+          "range": "Outline | Center",
+          "note": "Whether the offsets are measured to the rectangle's outline or to its centre."
+        }
+      ],
+      "behaviour": [
+        "Releasing the mouse after a drag inside a pattern creates the shape.",
+        "Shift and Ctrl together give a square grown from its centre.",
+        "A single click inside a pattern opens the Create Rectangle window, which also holds the Replicate options.",
+        "Click and drag inside a pattern draws the rectangle directly.",
+        "A plain click inside a pattern opens the Create Rectangle window for exact values."
+      ],
+      "sources": [
+        115000510888,
+        115012373687,
+        360000767068
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter",
+      "area": "pattern",
+      "name": "Parametric pattern drafter",
+      "name_es": "Generador paramétrico de patrones",
+      "ref": "Pattern Drafter",
+      "kind": "panel",
+      "summary": "A window that generates a complete set of patterns for a garment type from a table of body or garment measurements. The patterns stay parametric, so changing a measurement regenerates them.",
+      "summary_es": "Una ventana que genera un conjunto completo de patrones para un tipo de prenda a partir de una tabla de medidas del cuerpo o de la prenda. Los patrones siguen siendo paramétricos, así que al cambiar una medida se regeneran.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter",
+      "params": [
+        {
+          "name": "Pattern Type",
+          "type": "choice-list",
+          "note": "Garment template to draft. The manual names T-Shirt (Set-In, Raglan, Drop Shoulder) and Trousers without giving the full list."
+        }
+      ],
+      "behaviour": [
+        "The first step is choosing a pattern type.",
+        "If the project already contains a parametric pattern, opening the window asks whether to create a new one or edit the existing one.",
+        "Editing points or lines of a parametric pattern by hand breaks its link with the drafter; edits should go through the drafter or the Edit POM tool."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.ai",
+      "area": "pattern",
+      "name": "Draft a pattern from a sketch with AI",
+      "name_es": "Generar un patrón desde un boceto con IA",
+      "ref": "AI Pattern Drafter (Beta)",
+      "kind": "panel",
+      "summary": "Produces a garment image from a text prompt or an uploaded picture, estimates measurements from it and drafts the corresponding pattern.",
+      "summary_es": "Genera una imagen de una prenda a partir de una descripción escrita o de una imagen subida, estima las medidas a partir de ella y genera el patrón correspondiente.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter ▶ AI Pattern Drafter (Beta) button, top right",
+      "params": [
+        {
+          "name": "Garment type",
+          "type": "choice-list"
+        },
+        {
+          "name": "Text Prompt",
+          "type": "text",
+          "note": "Keyword lists work better than long sentences; brackets emphasise a term."
+        },
+        {
+          "name": "Keyword Suggestions",
+          "type": "bool",
+          "note": "Suggests keywords while typing."
+        },
+        {
+          "name": "Maintain Prompt",
+          "type": "bool",
+          "note": "Tries to keep the previous result when the prompt is changed; otherwise every generation starts afresh even with an identical prompt."
+        },
+        {
+          "name": "Random",
+          "type": "bool",
+          "note": "Button: fills in a random sample prompt."
+        },
+        {
+          "name": "Clear",
+          "type": "bool",
+          "note": "Button: empties the prompt."
+        },
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "Upload button for a garment or pattern picture."
+        },
+        {
+          "name": "Match to Avatar",
+          "type": "bool",
+          "note": "Requires an avatar opened beforehand; only the application's own avatars are supported."
+        }
+      ],
+      "behaviour": [
+        "Generate produces an image to choose from and can be repeated until the result is acceptable.",
+        "Earlier images are kept in a history on the right side of the window.",
+        "The pattern is drafted automatically at the avatar's size.",
+        "If Match to Avatar is disabled, the window has to be restarted.",
+        "Labelled Beta."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.create",
+      "area": "pattern",
+      "name": "Generate drafted pattern",
+      "name_es": "Generar el patrón",
+      "ref": "Create",
+      "kind": "action",
+      "summary": "Generates the parametric patterns from the current measurement table and derives points of measure from them.",
+      "summary_es": "Genera los patrones paramétricos a partir de la tabla de medidas actual y obtiene de ellos los puntos de medida.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter ▶ Create",
+      "behaviour": [
+        "Only measurements that have been defined become 2D POMs in the POM Object Browser.",
+        "The generated POMs can be selected only with the Edit POM tool, to read their length.",
+        "With size columns present, the patterns are created already graded."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.custom-distance",
+      "area": "pattern",
+      "name": "Add custom reference distance",
+      "name_es": "Añadir distancia de referencia propia",
+      "ref": "Add Custom Distance",
+      "kind": "action",
+      "summary": "Adds a user-defined distance to the dropdown of a measurement that is taken at a set distance from a landmark, for example 10 cm below the high point shoulder.",
+      "summary_es": "Añade una distancia definida por el usuario al desplegable de una medida que se toma a una distancia fija de un punto de referencia, por ejemplo 10 cm por debajo del punto alto del hombro.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter ▶ measurement dropdown ▶ Add Custom Distance",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "number"
+        },
+        {
+          "name": "Unit",
+          "type": "enum",
+          "range": "in | cm | mm"
+        }
+      ],
+      "behaviour": [
+        "The new distance is appended to the list and selected immediately.",
+        "It is stored in the unit chosen in this window, whatever unit User Settings uses."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.edit",
+      "area": "pattern",
+      "name": "Re-edit a drafted pattern",
+      "name_es": "Reeditar un patrón generado",
+      "ref": "Edit Pattern (Pattern Drafter) / Update / Create as New",
+      "kind": "action",
+      "summary": "Loads an existing parametric pattern back into the drafter so its measurements can be changed and the pattern regenerated in place or as a new copy.",
+      "summary_es": "Vuelve a cargar un patrón paramétrico existente en el generador de patrones para poder cambiar sus medidas y regenerar el patrón en el mismo sitio o como una copia nueva.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter",
+      "params": [
+        {
+          "name": "Update",
+          "type": "bool",
+          "note": "Button: applies the changed values to the existing parametric pattern."
+        },
+        {
+          "name": "Create as New",
+          "type": "bool",
+          "note": "Button: generates a separate parametric pattern instead."
+        }
+      ],
+      "behaviour": [
+        "After choosing to edit, the garment type of the existing pattern is detected automatically.",
+        "A drafted pattern keeps its original parameters, which is what makes re-editing possible."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.edit-pom",
+      "area": "pattern",
+      "name": "Edit drafted pattern through a POM",
+      "name_es": "Editar el patrón generado desde una medida",
+      "ref": "Edit POM on a parametric pattern",
+      "kind": "action",
+      "summary": "Typing a new length for a point of measure of a parametric pattern regenerates the pattern with that measurement.",
+      "summary_es": "Al escribir una nueva longitud para un punto de medida de un patrón paramétrico, el patrón se regenera con esa medida.",
+      "where": "2D toolbar ▶ Edit POM ▶ click a POM of the parametric pattern ▶ length field",
+      "behaviour": [
+        "The parametric relationships are kept, exactly as when the value is changed inside the drafter."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.grading",
+      "area": "pattern",
+      "name": "Add sizes to the drafter",
+      "name_es": "Añadir tallas al generador",
+      "ref": "Add Grading",
+      "kind": "action",
+      "summary": "Defines a size table in the drafter so every measurement gets one value per size and the pattern is created graded.",
+      "summary_es": "Define una tabla de tallas en el generador para que cada medida tenga un valor por talla y el patrón se cree escalado.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter ▶ Add Grading",
+      "params": [
+        {
+          "name": "Add",
+          "type": "bool",
+          "note": "Button: adds a size; with a size selected, the new one is inserted above it."
+        },
+        {
+          "name": "Size name",
+          "type": "text",
+          "note": "Double-click a size name to rename it."
+        }
+      ],
+      "behaviour": [
+        "A selected size is removed with the Delete key.",
+        "Confirming the table adds one column per size to the measurement table.",
+        "Each cell accepts either the full measurement of that size or the increment between sizes.",
+        "The resulting grading can later be adjusted with the Edit Grading tool."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.hemline",
+      "area": "pattern",
+      "name": "Hem shape of a drafted T-shirt",
+      "name_es": "Forma del bajo en la camiseta generada",
+      "ref": "Hemline",
+      "kind": "property",
+      "summary": "Chooses whether the body hem and the sleeve hem of a drafted T-shirt are straight, curved or S-curved, and shapes the curve.",
+      "summary_es": "Elige si el bajo del cuerpo y el bajo de la manga de una camiseta generada son rectos, curvos o en forma de S, y modela la curva.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter ▶ Shape section ▶ Hemline; Sleeve section",
+      "params": [
+        {
+          "name": "Hemline",
+          "type": "enum",
+          "range": "Straight Hem | Curved Hem | S-Curved Hem",
+          "default": "Straight Hem"
+        },
+        {
+          "name": "Straight Run",
+          "type": "number",
+          "note": "Slider: how much of the hem stays straight."
+        },
+        {
+          "name": "Curvature",
+          "type": "number",
+          "note": "Slider: how strongly the hem curves."
+        },
+        {
+          "name": "Side Height",
+          "type": "number",
+          "note": "Slider: hem height at the side seam."
+        },
+        {
+          "name": "Sleeve hem",
+          "type": "enum",
+          "range": "Straight Hem | Curved Hem | S-Curved Hem",
+          "default": "Straight Hem",
+          "note": "Dropdown in the Sleeve section."
+        }
+      ],
+      "behaviour": [
+        "Available only for the T-Shirt pattern type in its Set-In, Raglan and Drop Shoulder variants.",
+        "The sliders are reached with the button beside the Hemline dropdown and only apply to the curved and S-curved shapes.",
+        "A Preview button shows the result before Create is pressed."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.match-to-avatar",
+      "area": "pattern",
+      "name": "Match measurements to avatar",
+      "name_es": "Ajustar medidas al avatar",
+      "ref": "Match to Avatar Size",
+      "kind": "action",
+      "summary": "Fills the drafter measurements from the size of the avatar currently open.",
+      "summary_es": "Rellena las medidas del generador a partir de la talla del avatar abierto en ese momento.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter ▶ Match to Avatar Size",
+      "behaviour": [
+        "The avatar must be opened before using the button.",
+        "If the button is disabled, the drafter has to be restarted.",
+        "Works only with the application's own avatars."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.measurements",
+      "area": "pattern",
+      "name": "Drafter measurement table",
+      "name_es": "Tabla de medidas del generador",
+      "ref": "Measurements",
+      "kind": "property",
+      "summary": "The table of measurement values that drives the drafted pattern, with per-row options for how each measurement is taken.",
+      "summary_es": "La tabla de valores de medidas que controla el patrón generado, con opciones por fila para indicar cómo se toma cada medida.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter",
+      "params": [
+        {
+          "name": "Value",
+          "type": "length",
+          "note": "One per measurement; with grading, one column per size."
+        },
+        {
+          "name": "Total",
+          "type": "bool",
+          "note": "Offered on some rows: the value is the full front plus back circumference."
+        },
+        {
+          "name": "Base",
+          "type": "choice-list",
+          "note": "Offered on some rows: where the measurement is taken from."
+        },
+        {
+          "name": "Symmetry",
+          "type": "enum",
+          "range": "Symmetry | Half Symmetry",
+          "note": "Applied to the front and back patterns."
+        },
+        {
+          "name": "Show All Measurements",
+          "type": "bool",
+          "note": "Reveals the inactive measurements of each section."
+        }
+      ],
+      "behaviour": [
+        "Base examples given by the manual: Total Length from High Point Shoulder or from Center Front/Back; Across Front/Back at 4, 5 or 6 inches from High Point Shoulder; Across Waist at 4, 5 or 6 inches from Armhole; Across Bust/Chest and Bicep Width from armhole to armhole or 1 inch from Armhole.",
+        "Trousers have a Knee Width measurement; the inseam and outseam curves of front and back legs pass through it.",
+        "Double-clicking a measurement name renames it, and the new name is stored in the file."
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.pattern-drafter.set-measurement",
+      "area": "pattern",
+      "name": "Measurement list preset",
+      "name_es": "Lista de medidas del generador",
+      "ref": "Set Measurement",
+      "kind": "property",
+      "summary": "Chooses which measurements the drafter lists for the selected garment type.",
+      "summary_es": "Elige qué medidas muestra el generador para el tipo de prenda seleccionado.",
+      "where": "Main Menu ▶ 2D ▶ Pattern Drafter",
+      "params": [
+        {
+          "name": "Set Measurement",
+          "type": "enum",
+          "range": "General | Simple | Custom",
+          "note": "General lists the full set of usual points of measure for the style; Simple lists the few needed for basic edits; Custom is selected automatically once the list is personalised."
+        },
+        {
+          "name": "Setting",
+          "type": "choice-list",
+          "note": "Opens the complete measurement list with a checkbox per item to show or hide it; Exit applies the choice."
+        }
+      ],
+      "sources": [
+        45053653355545
+      ]
+    },
+    {
+      "key": "pattern.perpendicular-internal-line.from-line",
+      "area": "pattern",
+      "name": "Perpendicular internal line from a line",
+      "name_es": "Línea interna perpendicular desde una línea",
+      "ref": "Add Perpendicular Internal Line (from a line)",
+      "kind": "action",
+      "summary": "Adds an internal line starting from a position on a segment, at a set angle and length measured against the X axis, the Y axis or the local geometry.",
+      "summary_es": "Añade una línea interna que parte de una posición de un segmento, con un ángulo y una longitud definidos respecto al eje X, al eje Y o a la geometría local.",
+      "where": "2D Toolbar ▶ Edit Pattern ▶ right-click a line ▶ Add Perpendicular Internal Line",
+      "params": [
+        {
+          "name": "Reference",
+          "type": "enum",
+          "range": "X-Axis | Y-Axis | Local",
+          "note": "What Angle and Length are measured against: an axis of the 2D window or the selected segment."
+        },
+        {
+          "name": "Angle",
+          "type": "angle"
+        },
+        {
+          "name": "Length",
+          "type": "length"
+        },
+        {
+          "name": "Extend",
+          "type": "bool",
+          "note": "Runs the line on until it meets the pattern outline."
+        },
+        {
+          "name": "Reverse",
+          "type": "bool",
+          "note": "Draws the line the opposite way from the current direction."
+        },
+        {
+          "name": "Distance to Segment Edge",
+          "type": "length",
+          "note": "Set together with Angle and Length when the line starts from a segment."
+        }
+      ],
+      "behaviour": [
+        "The command opens the Add Perpendicular Internal Line window.",
+        "The line can be perpendicular to the chosen outline or point, or to the X or Y axis of the 2D window.",
+        "If Length is changed to a value different from the extended length, Extend switches itself off."
+      ],
+      "sources": [
+        360001059987
+      ]
+    },
+    {
+      "key": "pattern.perpendicular-internal-line.from-point",
+      "area": "pattern",
+      "name": "Perpendicular internal line from a point",
+      "name_es": "Línea interna perpendicular desde un punto",
+      "ref": "Add Perpendicular Internal Line (on a point)",
+      "kind": "action",
+      "summary": "Adds an internal line starting at a point of a pattern outline or internal line, at an angle measured against the X axis, the Y axis or the line the point lies on.",
+      "summary_es": "Añade una línea interna que empieza en un punto del contorno de un patrón o de una línea interna, con un ángulo medido respecto al eje X, al eje Y o a la línea en la que está el punto.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click ▶ Add Perpendicular Internal Line ▶ X-Axis / Y-Axis / Local",
+      "params": [
+        {
+          "name": "Reference",
+          "type": "enum",
+          "range": "X-Axis | Y-Axis | Local",
+          "note": "Submenu: the angle is measured from the 2D window X axis, its Y axis, or the selected segment."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "default": "90°"
+        },
+        {
+          "name": "Length",
+          "type": "length"
+        },
+        {
+          "name": "Extend",
+          "type": "bool",
+          "note": "Runs the line as far as the pattern outline."
+        },
+        {
+          "name": "Both",
+          "type": "bool",
+          "note": "Since 5.0.0: adds a line on both sides of the point."
+        },
+        {
+          "name": "Opposite Segment",
+          "type": "bool",
+          "note": "Local only: builds the line from the other side of the selected line."
+        },
+        {
+          "name": "Reverse",
+          "type": "bool",
+          "note": "Local only: flips the line to the other side."
+        },
+        {
+          "name": "Refer to Opposite Segment",
+          "type": "bool",
+          "note": "Local reference only: bases the line on the segment on the other side of the selected point."
+        }
+      ],
+      "behaviour": [
+        "The dialog differs with the chosen reference and with whether the point is on a pattern outline or on an internal line.",
+        "Opposite Segment and Reverse are not offered with X-Axis or Y-Axis.",
+        "Extend switches itself off when the typed Length differs from the extended length.",
+        "The command opens the Add Perpendicular Internal Line window.",
+        "The line can be perpendicular to the chosen outline or point, or to the X or Y axis of the 2D window."
+      ],
+      "sources": [
+        360000451747,
+        360001059987
+      ]
+    },
+    {
+      "key": "pattern.perpendicular-internal-line.from-segment",
+      "area": "pattern",
+      "name": "Perpendicular internal line from a segment",
+      "name_es": "Línea interna perpendicular desde un segmento",
+      "ref": "Add Perpendicular Internal Line (on a segment)",
+      "kind": "action",
+      "summary": "Adds an internal line that leaves a pattern outline or internal line at a chosen position along it, perpendicular by default.",
+      "summary_es": "Añade una línea interna que parte del contorno de un patrón o de una línea interna en una posición elegida a lo largo de ella, perpendicular por defecto.",
+      "where": "2D toolbar ▶ Edit Pattern ▶ right-click ▶ Add Perpendicular Internal Line",
+      "params": [
+        {
+          "name": "Angle",
+          "type": "angle",
+          "default": "90°"
+        },
+        {
+          "name": "Length",
+          "type": "length"
+        },
+        {
+          "name": "Distance to Segment Edge",
+          "type": "length",
+          "note": "Where along the segment the line starts; the preview moves as the value changes."
+        },
+        {
+          "name": "Extend",
+          "type": "bool",
+          "note": "Runs the line as far as the pattern outline."
+        },
+        {
+          "name": "Both",
+          "type": "bool",
+          "note": "Since 5.0.0: adds a line on both sides of the segment."
+        },
+        {
+          "name": "Reverse",
+          "type": "bool",
+          "note": "Flips the line to the other side."
+        }
+      ],
+      "behaviour": [
+        "A preview first appears at the middle of the selected segment.",
+        "Extend switches itself off when the typed Length differs from the extended length."
+      ],
+      "sources": [
+        360000451747
+      ]
+    },
+    {
+      "key": "pattern.polygon",
+      "area": "pattern",
+      "name": "Polygon pattern",
+      "name_es": "Patrón poligonal",
+      "ref": "Polygon",
+      "kind": "tool",
+      "summary": "Draws a pattern outline point by point in the 2D window, with straight, curved or Bézier segments, and closes it into a pattern.",
+      "summary_es": "Dibuja el contorno de un patrón punto por punto en la ventana 2D, con segmentos rectos, curvos o Bézier, y lo cierra para formar un patrón.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Polygon; 2D toolbar ▶ Polygon",
+      "shortcut": "Delete (undo last point); Esc or Ctrl+Z (cancel the drawing)",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Points placed while held are free curve points, giving curved edges."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Shows a guide that constrains the next point to horizontal, vertical or 45 degree diagonal from the previous one."
+        },
+        {
+          "name": "Drag",
+          "type": "modifier",
+          "note": "Click and drag creates a Bézier curve with blue handles; keep dragging to tune it."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Create Polygon window: length of the next segment."
+        },
+        {
+          "name": "Mirror Creation",
+          "type": "bool",
+          "note": "Create Polygon window (since 5.0.0): the outline is built symmetrically and the start point becomes the closing point."
+        },
+        {
+          "name": "Axis",
+          "type": "enum",
+          "range": "Local | X-Axis | Y-Axis",
+          "note": "Mirror axis: through the start point (Local), or the X or Y axis."
+        },
+        {
+          "name": "Click",
+          "type": "modifier",
+          "note": "Adds a straight corner point."
+        },
+        {
+          "name": "Ctrl+click",
+          "type": "modifier",
+          "note": "Adds a free curve point, so the outline bends through it."
+        },
+        {
+          "name": "Click and drag",
+          "type": "modifier",
+          "note": "Adds a point with Bézier handles (the manual calls them AI Bezier handles)."
+        },
+        {
+          "name": "Right click after a click",
+          "type": "modifier",
+          "note": "Opens the Create Polygon window."
+        }
+      ],
+      "behaviour": [
+        "The first click sets the start point; clicking the start point again closes the polygon.",
+        "Right-clicking while drawing opens the Create Polygon window.",
+        "With Mirror Creation on, a typed Length applies to the mirrored segment as well.",
+        "Delete removes points one at a time from the most recent; Backspace does the same according to the Bézier article.",
+        "Esc or Ctrl+Z cancels the whole shape.",
+        "After a Bézier segment, clicking the last point again allows a straight segment or a change of curve direction.",
+        "Bézier curves are an internal curve type: on DXF export they are converted to curves made of curve points.",
+        "The pattern is completed by clicking the start point again.",
+        "Delete removes the last point placed while drawing.",
+        "Esc or Ctrl+Z abandons the whole drawing."
+      ],
+      "sources": [
+        115000511208,
+        115002752688,
+        115012226887
+      ]
+    },
+    {
+      "key": "pattern.rectangle",
+      "area": "pattern",
+      "name": "Rectangle pattern",
+      "name_es": "Patrón rectangular",
+      "ref": "Rectangle",
+      "kind": "tool",
+      "summary": "Creates a rectangular pattern by dragging in the 2D window or by typing its width and height.",
+      "summary_es": "Crea un patrón rectangular arrastrando en la ventana 2D o escribiendo su ancho y alto.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Rectangle; 2D toolbar ▶ Rectangle",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Constrains to a square (since 5.1.0)."
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Grows the shape from its centre point (since 5.1.0)."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Create Rectangle window."
+        },
+        {
+          "name": "Height",
+          "type": "length",
+          "note": "Create Rectangle window."
+        },
+        {
+          "name": "Link",
+          "type": "bool",
+          "note": "Keeps the width to height ratio fixed while typing."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Replicate: gap between the copies."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Replicate: angle of the copies."
+        },
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "Replicate: how many rectangles are made."
+        }
+      ],
+      "behaviour": [
+        "Releasing the mouse button after a drag creates the pattern.",
+        "Shift and Ctrl together give a square grown from its centre.",
+        "A click without dragging opens the Create Rectangle window, which also holds the Replicate options.",
+        "Click and drag draws the rectangle directly.",
+        "A plain click on the 2D window opens the Create Rectangle window for exact values."
+      ],
+      "sources": [
+        115000511168,
+        115012373687,
+        360000728607
+      ]
+    },
+    {
+      "key": "pattern.replicate-on-create",
+      "area": "pattern",
+      "name": "Create several shapes at once",
+      "name_es": "Crear varias formas a la vez",
+      "ref": "Replicate (Number of Shapes / Interval / Angle)",
+      "kind": "action",
+      "summary": "When a rectangle or ellipse, pattern or internal, is created from its dialog, several copies can be produced in a row at a fixed spacing.",
+      "summary_es": "Cuando se crea un rectángulo o una elipse, tanto si es un patrón como una forma interna, desde su cuadro de diálogo, se pueden generar varias copias seguidas con un espaciado fijo.",
+      "where": "Create Rectangle / Create Ellipse window ▶ Replicate",
+      "params": [
+        {
+          "name": "Number of Shapes",
+          "type": "int",
+          "note": "How many shapes are created."
+        },
+        {
+          "name": "Interval",
+          "type": "length",
+          "note": "Distance between consecutive shapes."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Direction along which the copies are laid out."
+        }
+      ],
+      "behaviour": [
+        "Applies to four tools: Rectangle, Internal Rectangle, Ellipse and Internal Ellipse.",
+        "The fields appear in the dialog opened by a single click with one of those tools."
+      ],
+      "sources": [
+        115012373687
+      ]
+    },
+    {
+      "key": "pattern.seamless-blocking",
+      "area": "pattern",
+      "name": "Seamless blocking",
+      "name_es": "Bloques sin costura",
+      "ref": "Seamless Blocking",
+      "kind": "tool",
+      "summary": "Draws lines that partition a pattern into regions which can each carry a different fabric, without cutting the pattern into separate pieces.",
+      "summary_es": "Dibuja líneas que dividen un patrón en regiones que pueden llevar cada una un tejido distinto, sin cortar el patrón en piezas separadas.",
+      "where": "2D toolbar ▶ Internal Polygon tool group ▶ Seamless Blocking",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Points placed while held are curve points."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Shows 45 degree angle guides."
+        }
+      ],
+      "behaviour": [
+        "Creation starts with a single click on a pattern outline.",
+        "Each further single click inside the pattern adds a point; any number of points is allowed.",
+        "A double click ends the line, and it must end on a pattern outline or on another seamless block line.",
+        "Only closed regions can be made: a line that does not close off an area is not a valid result.",
+        "Backspace or Delete removes the last point placed.",
+        "Lines follow the symmetry rules of the pattern.",
+        "On a half-symmetric pattern, a line that crosses the half-symmetry line is not replicated on the other side."
+      ],
+      "since": "2025.1",
+      "sources": [
+        48549969594905
+      ]
+    },
+    {
+      "key": "pattern.seamless-blocking.fabric",
+      "area": "pattern",
+      "name": "Assign fabric to a block region",
+      "name_es": "Asignar tejido a una región de bloque",
+      "ref": "Set Fabric (Seamless Blocking)",
+      "kind": "action",
+      "summary": "Gives one region of a seamless-blocked pattern its own fabric by dropping a fabric onto it.",
+      "summary_es": "Asigna su propio tejido a una región de un patrón con bloques sin costuras soltando un tejido sobre ella.",
+      "where": "Object Browser ▶ drag a fabric onto the region in the 2D or 3D window",
+      "behaviour": [
+        "Drag and drop is the only way: the assign command of the Object Browser does not work on blocked patterns.",
+        "Fabric assignment to regions ignores pattern symmetry, so mirrored halves can differ.",
+        "Double-clicking a region with Transform Pattern selects it and shows its fabric in the Fabric section of the Property Editor.",
+        "Information, Bond/Skive, Geometry and Arrangement properties still apply to the pattern as a whole, not per region."
+      ],
+      "since": "2025.1",
+      "sources": [
+        48549969594905
+      ]
+    },
+    {
+      "key": "pattern.seamless-blocking.interactions",
+      "area": "pattern",
+      "name": "Seamless blocking and other features",
+      "name_es": "Bloques sin costura y otras funciones",
+      "ref": "Seamless Blocking notes",
+      "kind": "concept",
+      "summary": "How seamless block lines interact with graphics, stitches, the print layout and older file versions.",
+      "summary_es": "Cómo interactúan las líneas de bloque sin costuras con los gráficos, las costuras, la disposición de impresión y las versiones anteriores de los archivos.",
+      "where": "",
+      "behaviour": [
+        "Graphics are placed as if the block lines did not exist.",
+        "Topstitch and puckering can be applied to block lines exactly as to internal lines, with the same tools.",
+        "A pattern that uses seamless blocking is left out of the Print Layout window.",
+        "Opened in a version older than 2025.1, block lines appear as baselines.",
+        "Extend/Trim can target a seamless block line."
+      ],
+      "since": "2025.1",
+      "sources": [
+        115000393048,
+        48549969594905
+      ]
+    },
+    {
+      "key": "pattern.seamless-blocking.offset",
+      "area": "pattern",
+      "name": "Offset as seamless block line",
+      "name_es": "Desplazar como línea de bloque sin costura",
+      "ref": "Offset as Seamless Block Line",
+      "kind": "action",
+      "summary": "Creates one or more seamless block lines parallel to a pattern outline or to an existing block line.",
+      "summary_es": "Crea una o varias líneas de bloque sin costuras paralelas al contorno de un patrón o a una línea de bloque existente.",
+      "where": "Edit Pattern ▶ right-click on a pattern outline or seamless block line",
+      "params": [
+        {
+          "name": "Number of offsets",
+          "type": "int"
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Spacing applied to every offset."
+        },
+        {
+          "name": "Extend",
+          "type": "bool",
+          "default": "on",
+          "note": "Always selected and cannot be turned off, because regions must be closed."
+        }
+      ],
+      "since": "2025.1",
+      "sources": [
+        48549969594905
+      ]
+    },
+    {
+      "key": "pattern.spiral",
+      "area": "pattern",
+      "name": "Spiral pattern",
+      "name_es": "Patrón en espiral",
+      "ref": "Spiral",
+      "kind": "tool",
+      "summary": "Creates a spiral-shaped pattern from a few dimensions typed in a dialog.",
+      "summary_es": "Crea un patrón con forma de espiral a partir de unas pocas dimensiones escritas en un cuadro de diálogo.",
+      "where": "Main Menu ▶ 2D ▶ Create ▶ Spiral; 2D toolbar ▶ Spiral",
+      "params": [
+        {
+          "name": "Radius",
+          "type": "length",
+          "note": "Radius at which the spiral turns."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Length of the inner and of the outer edge of the spiral."
+        },
+        {
+          "name": "Side",
+          "type": "length",
+          "note": "Width of the strip on the inside and on the outside."
+        },
+        {
+          "name": "Offset",
+          "type": "length",
+          "note": "Spacing between turns, measured from the centre of one turn to the centre of the next."
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "range": "clockwise | counterclockwise"
+        }
+      ],
+      "behaviour": [
+        "Clicking in the 2D window with the tool active opens the Create Spiral window; OK creates the pattern."
+      ],
+      "since": "6.1",
+      "sources": [
+        900006402343
+      ]
+    }
+  ]
+}

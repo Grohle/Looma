@@ -1,0 +1,858 @@
+{
+  "file": "gluing",
+  "entries": [
+    {
+      "key": "gluing.concept",
+      "area": "gluing",
+      "name": "Glue between two patterns",
+      "name_es": "Adhesivo entre dos patrones",
+      "ref": "Gluing",
+      "kind": "concept",
+      "summary": "A glue object bonds a secondary pattern (pocket, label, reinforcement) to a base pattern over an area, so that in simulation the secondary piece follows the movement and deformation of the base.",
+      "summary_es": "Un objeto de pegamento une un patrón secundario (bolsillo, etiqueta, refuerzo) a un patrón base sobre un área, de modo que en la simulación la pieza secundaria sigue el movimiento y la deformación de la base.",
+      "where": "",
+      "behaviour": [
+        "The bond always involves two layered patterns: the base, and the secondary piece lying over or under it.",
+        "The glue area can be the whole secondary pattern, one of its internal shapes, or a hand-painted region.",
+        "The relationship is defined by how the two patterns overlap at the moment the glue is applied, in the 2D window or in the 3D window.",
+        "In 3D, undraped patterns only need the secondary positioned over the base; on a draped garment the secondary must already be draped over or under the base, touching it or very close.",
+        "After gluing in 2D, the secondary pattern may be moved off the base pattern in the 2D layout without losing the bond.",
+        "Each glue object has a name, a strength and a thickness."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.delete",
+      "area": "gluing",
+      "name": "Remove glue",
+      "name_es": "Quitar adhesivo",
+      "ref": "Delete (Glue)",
+      "kind": "action",
+      "summary": "Removes the glue from the selected pattern.",
+      "summary_es": "Elimina el pegamento del patrón seleccionado.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Delete",
+      "shortcut": "Del",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.edit-glue",
+      "area": "gluing",
+      "name": "Edit glued area",
+      "name_es": "Editar el área pegada",
+      "ref": "Edit Gluing (Edit Glue)",
+      "kind": "tool",
+      "summary": "Moves, scales or rotates the glued area of a pattern while keeping the bond intact.",
+      "summary_es": "Mueve, escala o gira el área pegada de un patrón sin romper la unión.",
+      "where": "2D and 3D windows; toolbar location not stated",
+      "behaviour": [
+        "2D: clicking the glued secondary pattern shows a bounding box with move, scale and rotate handles.",
+        "The glue area updates live in both the 2D and the 3D window while transforming.",
+        "Selecting a glued pattern shows the glue object's Name, Strength and Thickness in the Property Editor.",
+        "Right-click in 2D offers Delete, Rotate and Flip; right-click in 3D offers Superimpose Over and Superimpose Under."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.flip.horizontally",
+      "area": "gluing",
+      "name": "Flip glue horizontally",
+      "name_es": "Voltear adhesivo horizontalmente",
+      "ref": "Flip ▶ Horizontally",
+      "kind": "action",
+      "summary": "Mirrors the glue area left to right.",
+      "summary_es": "Refleja el área de pegamento de izquierda a derecha.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Flip ▶ Horizontally",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.flip.vertically",
+      "area": "gluing",
+      "name": "Flip glue vertically",
+      "name_es": "Voltear adhesivo verticalmente",
+      "ref": "Flip ▶ Vertically",
+      "kind": "action",
+      "summary": "Mirrors the glue area top to bottom.",
+      "summary_es": "Refleja el área de pegamento de arriba abajo.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Flip ▶ Vertically",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.glue-brush",
+      "area": "gluing",
+      "name": "Paint glue by hand",
+      "name_es": "Pintar adhesivo a mano",
+      "ref": "Glue Brush",
+      "kind": "tool",
+      "summary": "Paints the glue area freehand on a pattern that is layered with another one.",
+      "summary_es": "Pinta el área de pegamento a mano alzada sobre un patrón que está superpuesto a otro.",
+      "where": "2D and 3D windows; toolbar location not stated",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Over | Under",
+          "note": "Over puts glue on the underside of the secondary piece to bond with the pattern beneath; Under puts glue on the top surface of the base piece to bond with the pattern above."
+        },
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Add | Subtract",
+          "note": "Add paints new glue; Subtract erases part of existing glue by painting over the orange area."
+        },
+        {
+          "name": "Size",
+          "type": "number",
+          "note": "Width of the stroke."
+        }
+      ],
+      "behaviour": [
+        "Needs two patterns in a layered relation: overlapping in 2D, or positioned or draped one over the other in 3D.",
+        "Click and drag to paint; the glued area is shown as an orange highlight.",
+        "In simulation the secondary pattern follows the movement and deformation of the painted area of the base."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.glue-fill",
+      "area": "gluing",
+      "name": "Glue a whole shape",
+      "name_es": "Pegar una forma completa",
+      "ref": "Glue Fill",
+      "kind": "tool",
+      "summary": "Applies glue to an entire pattern or to one of its internal shapes with one click, finding the boundary automatically.",
+      "summary_es": "Aplica pegamento a un patrón entero o a una de sus formas internas con un solo clic, detectando el contorno automáticamente.",
+      "where": "2D and 3D windows; toolbar location not stated",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Add | Subtract",
+          "note": "Add glues the whole pattern shape or its internal shape; Subtract removes all glue from the pattern."
+        }
+      ],
+      "behaviour": [
+        "2D: put the secondary pattern on top of the base so they overlap exactly where the bond is wanted, then click the secondary pattern or one of its internal shapes.",
+        "The overlap at that moment sets the bonding relation between the two layers.",
+        "3D: click the secondary pattern; glue is applied on the contact area between the layers.",
+        "Subtract removes the glue from the pattern completely, not partially."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop",
+      "area": "gluing",
+      "name": "Hook and loop fasteners",
+      "name_es": "Cierres de gancho y bucle",
+      "ref": "Hook & Loop",
+      "kind": "concept",
+      "summary": "Touch-fastener pieces (the kind sold as VELCRO brand fasteners) drawn in the 2D window as tapes or shapes, paired hook to loop, and pulled together by the simulation.",
+      "summary_es": "Piezas de cierre de contacto (del tipo que se vende como VELCRO) dibujadas en la ventana 2D como cintas o formas, emparejadas gancho con bucle y atraídas entre sí por la simulación.",
+      "where": "2D Toolbar ▶ Glue tool group; Object Browser ▶ Fastener tab ▶ Hook & Loop",
+      "behaviour": [
+        "Every piece has a side: Hook or Loop.",
+        "Every style has a style type: Tape (a strip of fixed width whose length is set per piece) or Shape (a fixed-size piece placed as one unit).",
+        "The default shape is a circle.",
+        "A Hook can only be fastened to a Loop.",
+        "Pieces are created, fastened and edited in the 2D window.",
+        "Three tools serve the feature: Create Hook / Create Loop, Fasten Hook & Loop and Edit Hook & Loop.",
+        "The manual calls placed pieces Hook & Loop patterns; fabrics cannot be dropped onto them.",
+        "Fastened areas attach when the simulation runs."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.create",
+      "area": "gluing",
+      "name": "Create hook or loop piece",
+      "name_es": "Crear pieza de gancho o de bucle",
+      "ref": "Create Hook / Create Loop",
+      "kind": "tool",
+      "summary": "Places a hook-side or loop-side piece in the 2D window, either a tape drawn to length or a shape dropped at a point, using the active style of that side.",
+      "summary_es": "Coloca una pieza del lado gancho o del lado bucle en la ventana 2D, ya sea una cinta dibujada a la longitud deseada o una forma colocada en un punto, usando el estilo activo de ese lado.",
+      "where": "2D Toolbar ▶ Glue tool group ▶ Create Hook / Create Loop (long-press to switch)",
+      "params": [
+        {
+          "name": "Side",
+          "type": "enum",
+          "range": "Create Hook | Create Loop",
+          "note": "Chosen from the flyout opened by a long press on the tool button."
+        },
+        {
+          "name": "Length (mm)",
+          "type": "length",
+          "note": "Add Hook & Loop dialog, tapes only."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Add Hook & Loop dialog, tapes only."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Shown read-only in the dialog; taken from the style."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "While dragging a tape, snaps its direction to 45° steps; the drag then only sets the length."
+        }
+      ],
+      "behaviour": [
+        "The tool button shows the Hook or the Loop icon, whichever side is currently chosen; hovering shows the name of that side.",
+        "A long press opens a flyout with Create Hook and Create Loop.",
+        "The piece uses the style that is active for that side in the Object Browser.",
+        "Default Hook and Loop styles exist out of the box.",
+        "Tape, click and drag: the tape is drawn immediately; length and angle follow the pointer.",
+        "Tape, plain left click: opens the Add Hook & Loop dialog for Length (mm) and Angle.",
+        "Shape style: a click anywhere in the 2D window places the shape at that point with no dialog.",
+        "The size of a shape belongs to the style, not to the placed piece."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.edit",
+      "area": "gluing",
+      "name": "Edit hook and loop",
+      "name_es": "Editar gancho y bucle",
+      "ref": "Edit Hook & Loop",
+      "kind": "tool",
+      "summary": "Changes the length of a placed tape and reshapes fastened areas.",
+      "summary_es": "Cambia la longitud de una cinta colocada y remodela las áreas de sujeción.",
+      "where": "2D Toolbar ▶ Glue tool group ▶ Edit Hook & Loop",
+      "behaviour": [
+        "Tape: dragging the handle at its end changes the length.",
+        "Shape: neither dimension is edited on the piece; width and length come from the style, selected in the Object Browser.",
+        "A tape's width is a style property and is identical for every piece of that style, like tape off a roll.",
+        "Clicking a highlighted fastened area turns on shape-edit mode for it.",
+        "Dragging the width or height handle of a fastened area resizes the Hook side and the Loop side together; they cannot be resized independently.",
+        "With a fastened area selected, the Property Editor shows Activate and Strength (%).",
+        "Right-clicking a fastened area offers Delete, Rotate, Revert to Original Size and Flip."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fasten",
+      "area": "gluing",
+      "name": "Fasten hook to loop",
+      "name_es": "Unir gancho con bucle",
+      "ref": "Fasten Hook & Loop",
+      "kind": "tool",
+      "summary": "Pairs an area of one tape with a tape of the opposite side so that the simulation sticks them together.",
+      "summary_es": "Empareja un área de una cinta con una cinta del lado opuesto para que la simulación las una.",
+      "where": "2D Toolbar ▶ Glue tool group ▶ Fasten Hook & Loop",
+      "params": [
+        {
+          "name": "Esc",
+          "type": "modifier",
+          "note": "Cancels during the drag or after the first area has been picked."
+        }
+      ],
+      "behaviour": [
+        "Whole area: click one tape to take all of it, then click the tape of the opposite side.",
+        "Partial area: click and drag on one tape to mark a region, then click the opposite side; a matching fastened area is created there.",
+        "Clicking a piece of the same side (Hook on Hook, Loop on Loop) is refused with an error message.",
+        "The fastened area takes the smaller of the two free areas: if the second tape has less room, the first area shrinks to match.",
+        "If a tape is already covered from end to end, a message reports that there is no space.",
+        "The areas only attach once the simulation is run."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fastened-activate",
+      "area": "gluing",
+      "name": "Fastened area active",
+      "name_es": "Zona unida activa",
+      "ref": "Activate",
+      "kind": "property",
+      "summary": "Switches the pulling force of a fastened hook and loop area on or off in the simulation.",
+      "summary_es": "Activa o desactiva en la simulación la fuerza de tracción de un área de gancho y bucle sujeta.",
+      "where": "Property Editor (fastened area selected with Edit Hook & Loop) ▶ Activate",
+      "params": [
+        {
+          "name": "Activate",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "On: the simulation automatically draws the two fastened pieces together.",
+        "Off: the simulation stops pulling them; pieces separated by hand stay apart until it is switched on again."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fastened-delete",
+      "area": "gluing",
+      "name": "Delete fastened area",
+      "name_es": "Eliminar zona unida",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a fastened area between a hook and a loop piece.",
+      "summary_es": "Elimina un área sujeta entre una pieza de gancho y una de bucle.",
+      "where": "Edit Hook & Loop tool ▶ right-click a fastened area ▶ Delete",
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fastened-flip",
+      "area": "gluing",
+      "name": "Flip fastened area",
+      "name_es": "Voltear zona unida",
+      "ref": "Flip",
+      "kind": "action",
+      "summary": "Flips a fastened area.",
+      "summary_es": "Voltea un área sujeta.",
+      "where": "Edit Hook & Loop tool ▶ right-click a fastened area ▶ Flip",
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fastened-revert-size",
+      "area": "gluing",
+      "name": "Revert fastened area size",
+      "name_es": "Restaurar tamaño de la zona unida",
+      "ref": "Revert to Original Size",
+      "kind": "action",
+      "summary": "Puts the pair of fastened areas back to the state they had when first created.",
+      "summary_es": "Devuelve el par de áreas sujetas al estado que tenían al crearse.",
+      "where": "Edit Hook & Loop tool ▶ right-click a fastened area ▶ Revert to Original Size",
+      "behaviour": [
+        "Acts on both halves of the pair."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fastened-rotate",
+      "area": "gluing",
+      "name": "Rotate fastened area",
+      "name_es": "Girar zona unida",
+      "ref": "Rotate",
+      "kind": "action",
+      "summary": "Rotates a fastened area.",
+      "summary_es": "Gira un área sujeta.",
+      "where": "Edit Hook & Loop tool ▶ right-click a fastened area ▶ Rotate",
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.fastened-strength",
+      "area": "gluing",
+      "name": "Fastened area strength",
+      "name_es": "Fuerza de la zona unida",
+      "ref": "Strength (%)",
+      "kind": "property",
+      "summary": "How strongly a fastened hook and loop area holds, as a percentage.",
+      "summary_es": "Con qué fuerza sujeta un área de gancho y bucle sujeta, en porcentaje.",
+      "where": "Property Editor (fastened area selected with Edit Hook & Loop) ▶ Strength (%)",
+      "params": [
+        {
+          "name": "Strength (%)",
+          "type": "percent"
+        }
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.library-presets",
+      "area": "gluing",
+      "name": "Hook and loop library presets",
+      "name_es": "Ajustes predefinidos de gancho y bucle",
+      "ref": "Library ▶ Trim ▶ Hook & Loop",
+      "kind": "asset",
+      "summary": "Ready-made hook and loop tape presets shipped in the library, which become styles when dragged into the Object Browser.",
+      "summary_es": "Ajustes predefinidos de cinta de gancho y bucle incluidos en la biblioteca, que se convierten en estilos al arrastrarlos al Object Browser.",
+      "where": "Library ▶ Trim ▶ Hook & Loop",
+      "behaviour": [
+        "The folder holds two Tape presets.",
+        "A preset is dragged onto the matching Hook or Loop tab of the Object Browser and is added there as a new style."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.place-from-browser",
+      "area": "gluing",
+      "name": "Place hook or loop from a style",
+      "name_es": "Colocar gancho o bucle desde un estilo",
+      "ref": "Place from the Object Browser",
+      "kind": "action",
+      "summary": "Dragging a hook or loop style from the Object Browser into the 2D window adds its tape or shape in a single step.",
+      "summary_es": "Arrastrar un estilo de gancho o de bucle desde el Object Browser a la ventana 2D añade su cinta o forma en un solo paso.",
+      "where": "Object Browser ▶ Fastener tab ▶ Hook & Loop ▶ drag a style onto the 2D Window",
+      "behaviour": [
+        "Fabrics cannot be dropped onto hook and loop pieces."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.register-shape",
+      "area": "gluing",
+      "name": "Register a hook and loop shape",
+      "name_es": "Registrar una forma de gancho y bucle",
+      "ref": "Register a Shape (Shape Source +)",
+      "kind": "action",
+      "summary": "Saves an outline drawn in the 2D window as a new shape that Shape styles can use instead of the default round one.",
+      "summary_es": "Guarda un contorno dibujado en la ventana 2D como una forma nueva que los estilos de forma pueden usar en lugar de la redonda por defecto.",
+      "where": "Property Editor (Shape style selected) ▶ + button next to Shape Source, then click the outline in the 2D Window",
+      "behaviour": [
+        "A Shape style starts with a default round shape of 2 × 2 in.",
+        "The outline is drawn beforehand with the 2D drawing tools as a Rectangle, Ellipse or Polygon.",
+        "After pressing +, clicking the drawn outline stores it as a new shape.",
+        "Each registration adds a shape; an earlier one is never replaced.",
+        "Registered shapes stay in the Shape Source list and are available to every Shape style."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-add",
+      "area": "gluing",
+      "name": "Add hook or loop style",
+      "name_es": "Añadir estilo de gancho o de bucle",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Creates a new style in the current Hook or Loop tab.",
+      "summary_es": "Crea un estilo nuevo en la pestaña Hook o Loop actual.",
+      "where": "Object Browser ▶ Fastener tab ▶ Hook & Loop ▶ Hook tab / Loop tab ▶ Add",
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-aspect-lock",
+      "area": "gluing",
+      "name": "Hook and loop aspect-ratio lock",
+      "name_es": "Bloqueo de proporción de gancho y bucle",
+      "ref": "Aspect-ratio lock",
+      "kind": "property",
+      "summary": "Ties Length and Width of a Shape style so that editing one rescales the other proportionally.",
+      "summary_es": "Vincula la longitud y la anchura de un estilo de forma para que al editar una se reescale la otra proporcionalmente.",
+      "where": "Property Editor (hook or loop style selected)",
+      "params": [
+        {
+          "name": "Aspect-ratio lock",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Available only when the style type is Shape."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-bonding",
+      "area": "gluing",
+      "name": "Hook and loop bonding",
+      "name_es": "Adherencia de gancho y bucle",
+      "ref": "Bonding",
+      "kind": "property",
+      "summary": "How firmly fastened hook and loop pieces of the style hold together in the simulation.",
+      "summary_es": "Con qué firmeza se sujetan entre sí en la simulación las piezas de gancho y bucle del estilo.",
+      "where": "Property Editor (hook or loop style selected) ▶ Bonding",
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-copy",
+      "area": "gluing",
+      "name": "Duplicate hook or loop style",
+      "name_es": "Duplicar estilo de gancho o de bucle",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Makes a duplicate of the selected style.",
+      "summary_es": "Hace una copia del estilo seleccionado.",
+      "where": "Object Browser ▶ Fastener tab ▶ Hook & Loop ▶ Hook tab / Loop tab ▶ Copy",
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-length",
+      "area": "gluing",
+      "name": "Hook and loop shape length",
+      "name_es": "Longitud de la forma de gancho y bucle",
+      "ref": "Length (mm)",
+      "kind": "property",
+      "summary": "Length of the shape of a Shape style.",
+      "summary_es": "Longitud de la forma de un estilo de forma.",
+      "where": "Property Editor (hook or loop style selected) ▶ Length (mm)",
+      "params": [
+        {
+          "name": "Length (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Available only when the style type is Shape; a tape's length is set on each placed piece."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-shape",
+      "area": "gluing",
+      "name": "Hook and loop shape choice",
+      "name_es": "Elección de forma de gancho y bucle",
+      "ref": "Shape",
+      "kind": "property",
+      "summary": "Picks which outline a Shape style uses, from the list of registered shapes.",
+      "summary_es": "Elige qué contorno usa un estilo de forma, de la lista de formas registradas.",
+      "where": "Property Editor (hook or loop style selected) ▶ Shape",
+      "params": [
+        {
+          "name": "Shape",
+          "type": "choice-list",
+          "note": "The Shape Source list: the default round shape plus every registered shape."
+        }
+      ],
+      "behaviour": [
+        "Available only when the style type is Shape.",
+        "Choosing another shape immediately updates every shape already placed with the style."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-strands",
+      "area": "gluing",
+      "name": "Hook or loop strand appearance",
+      "name_es": "Aspecto de las hebras de gancho o bucle",
+      "ref": "Loops / Hooks",
+      "kind": "property",
+      "summary": "Controls the look of the tiny strands on the hook or the loop side of a style.",
+      "summary_es": "Controla el aspecto de las hebras diminutas del lado gancho o del lado bucle de un estilo.",
+      "where": "Property Editor (hook or loop style selected) ▶ Loops / Hooks",
+      "params": [
+        {
+          "name": "Height",
+          "type": "number"
+        },
+        {
+          "name": "Thickness",
+          "type": "number"
+        },
+        {
+          "name": "Density",
+          "type": "number"
+        },
+        {
+          "name": "Variation",
+          "type": "number"
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        },
+        {
+          "name": "Glossiness",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The group is named Loops on a loop style and Hooks on a hook style.",
+        "Strands can be exported to USD but are left out of OBJ exports."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-type",
+      "area": "gluing",
+      "name": "Hook and loop style type",
+      "name_es": "Tipo de estilo de gancho y bucle",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Whether a style produces tapes or shapes.",
+      "summary_es": "Determina si un estilo genera cintas o formas.",
+      "where": "Property Editor (hook or loop style selected) ▶ Type",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Tape | Shape"
+        }
+      ],
+      "behaviour": [
+        "The type of an existing style can be switched.",
+        "Tape: fixed width, length set per piece.",
+        "Shape: fixed-size piece placed as one unit."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.style-width",
+      "area": "gluing",
+      "name": "Hook and loop style width",
+      "name_es": "Anchura del estilo de gancho y bucle",
+      "ref": "Width (mm)",
+      "kind": "property",
+      "summary": "Width of the hook or loop pieces of a style.",
+      "summary_es": "Anchura de las piezas de gancho o de bucle de un estilo.",
+      "where": "Property Editor (hook or loop style selected) ▶ Width (mm)",
+      "params": [
+        {
+          "name": "Width (mm)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Shared by every piece of the style; changing it updates all pieces already placed.",
+        "Shown read-only as Width in the Add Hook & Loop dialog."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.hook-loop.styles",
+      "area": "gluing",
+      "name": "Hook and loop style lists",
+      "name_es": "Listas de estilos de gancho y bucle",
+      "ref": "Manage Hook & Loop Styles",
+      "kind": "panel",
+      "summary": "The Object Browser keeps hook styles and loop styles in two separate tabs, where they are selected, added and duplicated.",
+      "summary_es": "El Object Browser guarda los estilos de gancho y los de bucle en dos pestañas separadas, donde se seleccionan, se añaden y se duplican.",
+      "where": "Object Browser ▶ Fastener tab ▶ Hook & Loop ▶ Hook tab / Loop tab",
+      "behaviour": [
+        "Selecting a style shows its properties in the Property Editor.",
+        "The selected style of a side is the one the create tool uses.",
+        "Changing the Width or the Shape of a style updates every tape or shape already placed with it."
+      ],
+      "sources": [
+        63549897901593
+      ]
+    },
+    {
+      "key": "gluing.name",
+      "area": "gluing",
+      "name": "Glue name",
+      "name_es": "Nombre del adhesivo",
+      "ref": "Name (Glue)",
+      "kind": "property",
+      "summary": "Identifier of the glue object, assigned automatically and editable.",
+      "summary_es": "Identificador del objeto de pegamento, asignado automáticamente y editable.",
+      "where": "Edit Glue ▶ select a glued pattern ▶ Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Auto-assigned in the form Glue_001."
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.rotate.ccw-45",
+      "area": "gluing",
+      "name": "Rotate glue 45° counterclockwise",
+      "name_es": "Girar adhesivo 45° en sentido antihorario",
+      "ref": "Rotate ▶ Counterclockwise (45°)",
+      "kind": "action",
+      "summary": "Turns the glue area 45° counterclockwise.",
+      "summary_es": "Gira el área de pegamento 45° en sentido antihorario.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Rotate ▶ Counterclockwise (45°)",
+      "shortcut": "Ctrl+Left",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.rotate.ccw-90",
+      "area": "gluing",
+      "name": "Rotate glue 90° counterclockwise",
+      "name_es": "Girar adhesivo 90° en sentido antihorario",
+      "ref": "Rotate ▶ Counterclockwise (90°)",
+      "kind": "action",
+      "summary": "Turns the glue area 90° counterclockwise.",
+      "summary_es": "Gira el área de pegamento 90° en sentido antihorario.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Rotate ▶ Counterclockwise (90°)",
+      "shortcut": "Ctrl+Up",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.rotate.cw-45",
+      "area": "gluing",
+      "name": "Rotate glue 45° clockwise",
+      "name_es": "Girar adhesivo 45° en sentido horario",
+      "ref": "Rotate ▶ Clockwise (45°)",
+      "kind": "action",
+      "summary": "Turns the glue area 45° clockwise.",
+      "summary_es": "Gira el área de pegamento 45° en sentido horario.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Rotate ▶ Clockwise (45°)",
+      "shortcut": "Ctrl+Right",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.rotate.cw-90",
+      "area": "gluing",
+      "name": "Rotate glue 90° clockwise",
+      "name_es": "Girar adhesivo 90° en sentido horario",
+      "ref": "Rotate ▶ Clockwise (90°)",
+      "kind": "action",
+      "summary": "Turns the glue area 90° clockwise.",
+      "summary_es": "Gira el área de pegamento 90° en sentido horario.",
+      "where": "Edit Glue ▶ right-click a selected glued pattern in the 2D window ▶ Rotate ▶ Clockwise (90°)",
+      "shortcut": "Ctrl+Down",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.sticker",
+      "area": "gluing",
+      "name": "Stick a pattern onto another",
+      "name_es": "Pegar un patrón sobre otro como pegatina",
+      "ref": "Sticker",
+      "kind": "tool",
+      "summary": "Picks up a secondary pattern and sticks it on a base pattern at the clicked spot, using a transparent preview to aim.",
+      "summary_es": "Toma un patrón secundario y lo pega sobre un patrón base en el punto donde se hace clic, con una vista previa transparente para apuntar.",
+      "where": "2D window; toolbar location not stated",
+      "behaviour": [
+        "Click the secondary pattern (a pocket, a label) to pick it up.",
+        "A ghost outline of that pattern follows the pointer.",
+        "Click on the base pattern where the piece should go; it is glued there.",
+        "The result shows at once in the 3D window, with the piece conforming to the target area.",
+        "The tool is used in the 2D window."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.strength",
+      "area": "gluing",
+      "name": "Glue strength",
+      "name_es": "Fuerza del adhesivo",
+      "ref": "Strength (Glue)",
+      "kind": "property",
+      "summary": "How strongly the glued area holds the two patterns together.",
+      "summary_es": "Con qué fuerza el área pegada mantiene unidos los dos patrones.",
+      "where": "Edit Glue ▶ select a glued pattern ▶ Property Editor",
+      "params": [
+        {
+          "name": "Strength",
+          "type": "number",
+          "default": "1.000"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.superimpose.over",
+      "area": "gluing",
+      "name": "Superimpose over glued pair",
+      "name_es": "Superponer encima del par pegado",
+      "ref": "Superimpose Over (Glue)",
+      "kind": "action",
+      "summary": "Places the selected pattern on top of the glued pair of patterns, following its surface.",
+      "summary_es": "Coloca el patrón seleccionado encima del par de patrones pegados, siguiendo su superficie.",
+      "where": "3D window ▶ right-click on a primary glued pattern ▶ Superimpose Over",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.superimpose.under",
+      "area": "gluing",
+      "name": "Superimpose under glued pair",
+      "name_es": "Superponer debajo del par pegado",
+      "ref": "Superimpose Under (Glue)",
+      "kind": "action",
+      "summary": "Places the selected pattern beneath the glued pair of patterns.",
+      "summary_es": "Coloca el patrón seleccionado debajo del par de patrones pegados.",
+      "where": "3D window ▶ right-click on a primary glued pattern ▶ Superimpose Under",
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    },
+    {
+      "key": "gluing.thickness",
+      "area": "gluing",
+      "name": "Glue thickness",
+      "name_es": "Grosor del adhesivo",
+      "ref": "Thickness (mm) (Glue)",
+      "kind": "property",
+      "summary": "Physical thickness offset given to the glued layer, in millimetres.",
+      "summary_es": "Desplazamiento de grosor físico que se da a la capa pegada, en milímetros.",
+      "where": "Edit Glue ▶ select a glued pattern ▶ Property Editor",
+      "params": [
+        {
+          "name": "Thickness (mm)",
+          "type": "length",
+          "default": "0.0 mm"
+        }
+      ],
+      "since": "2026.0",
+      "sources": [
+        55248331101593
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1665 @@
+{
+  "file": "display",
+  "entries": [
+    {
+      "key": "display.avatar-mesh",
+      "area": "display",
+      "name": "Avatar style: mesh",
+      "name_es": "Estilo de avatar: malla",
+      "ref": "Mesh",
+      "kind": "mode",
+      "summary": "Draws the avatar as its mesh structure.",
+      "summary_es": "Dibuja el avatar con su estructura de malla.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ last icon (hover)",
+      "sources": [
+        115012379808
+      ]
+    },
+    {
+      "key": "display.avatar-monochrome-surface",
+      "area": "display",
+      "name": "Avatar style: monochrome surface",
+      "name_es": "Estilo de avatar: superficie monocroma",
+      "ref": "Monochrome Surface",
+      "kind": "mode",
+      "summary": "Draws the avatar in black and white.",
+      "summary_es": "Dibuja el avatar en blanco y negro.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ last icon (hover)",
+      "sources": [
+        115012379808
+      ]
+    },
+    {
+      "key": "display.avatar-rendering-style",
+      "area": "display",
+      "name": "Avatar rendering style",
+      "name_es": "Estilo de visualización del avatar",
+      "ref": "Avatar Rendering Style",
+      "kind": "mode",
+      "summary": "Chooses how avatars are drawn in the 3D viewport: with skin textures, as a wireframe mesh or in black and white.",
+      "summary_es": "Elige cómo se dibujan los avatares en la vista 3D: con texturas de piel, como malla alámbrica o en blanco y negro.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ last icon (hover)",
+      "params": [
+        {
+          "name": "Style",
+          "type": "enum",
+          "range": "Textured Surface | Mesh | Monochrome Surface",
+          "default": "Textured Surface"
+        }
+      ],
+      "behaviour": [
+        "The options appear when the pointer hovers the last icon of the vertical toggle menu of the 3D window.",
+        "Textured Surface is what a newly loaded avatar uses."
+      ],
+      "sources": [
+        115012379808
+      ]
+    },
+    {
+      "key": "display.avatar-textured-surface",
+      "area": "display",
+      "name": "Avatar style: textured surface",
+      "name_es": "Estilo de avatar: superficie con textura",
+      "ref": "Textured Surface",
+      "kind": "mode",
+      "summary": "Draws the avatar with its skin texture.",
+      "summary_es": "Dibuja el avatar con su textura de piel.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ last icon (hover)",
+      "behaviour": [
+        "Applied by default whenever an avatar is loaded."
+      ],
+      "sources": [
+        115012379808
+      ]
+    },
+    {
+      "key": "display.camera.default",
+      "area": "display",
+      "name": "Default camera",
+      "name_es": "Cámara predeterminada",
+      "ref": "Default Camera",
+      "kind": "concept",
+      "summary": "Every scene must contain a camera flagged as Default; it cannot be deleted.",
+      "summary_es": "Toda escena debe contener una cámara marcada como Default; no se puede eliminar.",
+      "where": "Scene Graph",
+      "behaviour": [
+        "When New Project is run on a scene lacking a Default-flagged camera, one is created."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59791251909785
+      ]
+    },
+    {
+      "key": "display.camera.delete",
+      "area": "display",
+      "name": "Delete camera",
+      "name_es": "Eliminar cámara",
+      "ref": "Delete (camera)",
+      "kind": "action",
+      "summary": "Removes a camera object from the scene.",
+      "summary_es": "Elimina un objeto de cámara de la escena.",
+      "where": "Scene Graph ▶ right-click a camera ▶ Delete",
+      "behaviour": [
+        "Deletion is immediate, with no confirmation step described.",
+        "Delete is disabled for the Default Camera."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59791251909785
+      ]
+    },
+    {
+      "key": "display.camera.export",
+      "area": "display",
+      "name": "Export cameras",
+      "name_es": "Exportar cámaras",
+      "ref": "Export ▶ Object ▶ Include Camera",
+      "kind": "format",
+      "summary": "Writes the scene's camera objects into an exported FBX or glTF 2.0 file so the views survive in other software.",
+      "summary_es": "Incluye los objetos de cámara de la escena en un archivo FBX o glTF 2.0 exportado para que las vistas se conserven en otros programas.",
+      "where": "File ▶ Export ▶ FBX or glTF 2.0 (glTF/GLB) ▶ Export dialog ▶ Object ▶ Include Camera",
+      "params": [
+        {
+          "name": "Include Camera",
+          "type": "bool",
+          "note": "In the Object section of the Export dialog."
+        }
+      ],
+      "behaviour": [
+        "The option is described for the Export FBX dialog; glTF 2.0 is named as supported as well."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59791251909785
+      ]
+    },
+    {
+      "key": "display.camera.import",
+      "area": "display",
+      "name": "Import cameras",
+      "name_es": "Importar cámaras",
+      "ref": "Import ▶ Object ▶ Cameras",
+      "kind": "format",
+      "summary": "Brings the camera objects contained in an FBX or glTF 2.0 file into the scene along with the rest of the file.",
+      "summary_es": "Importa a la escena los objetos de cámara contenidos en un archivo FBX o glTF 2.0 junto con el resto del archivo.",
+      "where": "File ▶ Import ▶ FBX or glTF 2.0 (glTF or GLB) ▶ Import dialog ▶ Object ▶ Cameras",
+      "params": [
+        {
+          "name": "Cameras",
+          "type": "bool",
+          "note": "In the Object section of the Import dialog."
+        }
+      ],
+      "behaviour": [
+        "Supported containers: FBX and glTF 2.0 (both .gltf and .glb).",
+        "Imported cameras become scene objects listed in the Scene Graph."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59791251909785
+      ]
+    },
+    {
+      "key": "display.camera.set-main",
+      "area": "display",
+      "name": "Set main camera",
+      "name_es": "Establecer la cámara principal",
+      "ref": "Set as Main Camera",
+      "kind": "action",
+      "summary": "Marks one camera of the scene as the Main Camera, the active camera for viewing the scene and for workflows that need one representative view.",
+      "summary_es": "Marca una cámara de la escena como Main Camera, la cámara activa para ver la escena y para los flujos de trabajo que necesitan una vista representativa.",
+      "where": "Scene Graph ▶ right-click a camera ▶ Set as Main Camera",
+      "behaviour": [
+        "There is one Main Camera at a time.",
+        "The Scene Graph shows which camera currently holds the status."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59791251909785
+      ]
+    },
+    {
+      "key": "display.cross-section",
+      "area": "display",
+      "name": "Cross-section view",
+      "name_es": "Vista de sección transversal",
+      "ref": "Cross Section View",
+      "kind": "mode",
+      "summary": "A 3D view mode that slices garment and avatar with a movable plane and hides everything on one side of it, exposing the inside.",
+      "summary_es": "Un modo de vista 3D que secciona la prenda y el avatar con un plano móvil y oculta todo lo que queda a un lado de él, dejando ver el interior.",
+      "where": "3D Window toolbar ▶ Cross Section View (next to Quality Render and Schematic Render)",
+      "behaviour": [
+        "Turning it on shows a semi-transparent rectangular frame carrying a grid, which marks where the cut is.",
+        "The cut extends across the whole garment, not just the part inside the frame.",
+        "The frame has a fixed size and is a guide only; it is never part of the output.",
+        "The two faces of the frame are coloured differently to show which side is removed.",
+        "The frame position is remembered: switching the mode on again puts the frame where it last was.",
+        "Clicking the same button again leaves the mode and restores the normal display; frame and cut exist only inside this mode.",
+        "The cut is also visible in V-Ray renders and in snapshots, with the hidden side staying hidden."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.affect-lights",
+      "area": "display",
+      "name": "Section affects lights in render",
+      "name_es": "La sección afecta a las luces del render",
+      "ref": "Render ▶ Affect Lights (Render Only)",
+      "kind": "property",
+      "summary": "Makes the cut influence the lighting of the rendered image, not just visibility.",
+      "summary_es": "Hace que el corte influya en la iluminación de la imagen renderizada, no solo en la visibilidad.",
+      "where": "3D Window ▶ Cross Section View ▶ select the frame ▶ Property Editor ▶ Render",
+      "params": [
+        {
+          "name": "Affect Lights (Render Only)",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Applies to V-Ray renders only."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.camera-rays-only",
+      "area": "display",
+      "name": "Section for camera rays only",
+      "name_es": "Sección solo para rayos de cámara",
+      "ref": "Render ▶ Camera Rays Only (Render Only)",
+      "kind": "property",
+      "summary": "In the render, sections only the camera's own view of the scene.",
+      "summary_es": "En el render, secciona únicamente lo que ve la propia cámara.",
+      "where": "3D Window ▶ Cross Section View ▶ select the frame ▶ Property Editor ▶ Render",
+      "params": [
+        {
+          "name": "Camera Rays Only (Render Only)",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Applies to V-Ray renders only."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.cap",
+      "area": "display",
+      "name": "Section cut-surface fill",
+      "name_es": "Relleno de la superficie de corte",
+      "ref": "Cap ▶ Type",
+      "kind": "property",
+      "summary": "Chooses whether the surface exposed by the cut is left open or closed with a flat fill so that cut objects look solid.",
+      "summary_es": "Elige si la superficie que deja al descubierto el corte se deja abierta o se cierra con un relleno plano para que los objetos cortados parezcan sólidos.",
+      "where": "3D Window ▶ Cross Section View ▶ select the frame ▶ Property Editor ▶ Cap",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "None | Material Color | Custom Color"
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Enabled only when Type is Custom Color."
+        }
+      ],
+      "behaviour": [
+        "None leaves the cut hollow.",
+        "Material Color fills each cut with the colour of the material that was cut.",
+        "Custom Color fills every cut with one chosen colour.",
+        "A cap is only generated for closed volumes: the avatar, and garments displayed with thickness.",
+        "Zero-thickness garments get no cap when cut."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.frame",
+      "area": "display",
+      "name": "Move and rotate the section frame",
+      "name_es": "Mover y girar el marco de sección",
+      "ref": "Cross-Section Frame (gizmo)",
+      "kind": "tool",
+      "summary": "Positions the cutting plane interactively: clicking the frame selects it and shows a gizmo whose handles move or rotate it.",
+      "summary_es": "Coloca el plano de corte de forma interactiva: al hacer clic en el marco, este se selecciona y muestra un gizmo cuyos tiradores permiten moverlo o girarlo.",
+      "where": "3D Window ▶ Cross Section View ▶ click the frame",
+      "behaviour": [
+        "The frame can also be dragged directly to move it, without using a handle.",
+        "The frame's placement determines the hidden portion of the garment."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.position",
+      "area": "display",
+      "name": "Section frame position",
+      "name_es": "Posición del marco de sección",
+      "ref": "Cross-Section Frame ▶ Position (mm) X / Y / Z",
+      "kind": "property",
+      "summary": "The location of the cutting frame as three coordinates.",
+      "summary_es": "La posición del marco de corte expresada en tres coordenadas.",
+      "where": "3D Window ▶ Cross Section View ▶ select the frame ▶ Property Editor ▶ Cross-Section Frame ▶ Position",
+      "params": [
+        {
+          "name": "X",
+          "type": "length"
+        },
+        {
+          "name": "Y",
+          "type": "length"
+        },
+        {
+          "name": "Z",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "Values are in millimetres.",
+        "Together with the rotation they let a section be communicated and reproduced exactly."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.rotation",
+      "area": "display",
+      "name": "Section frame rotation",
+      "name_es": "Giro del marco de sección",
+      "ref": "Cross-Section Frame ▶ Rotation (°) X / Y / Z",
+      "kind": "property",
+      "summary": "The orientation of the cutting frame as three angles.",
+      "summary_es": "La orientación del marco de corte expresada en tres ángulos.",
+      "where": "3D Window ▶ Cross Section View ▶ select the frame ▶ Property Editor ▶ Cross-Section Frame ▶ Rotation",
+      "params": [
+        {
+          "name": "X",
+          "type": "angle"
+        },
+        {
+          "name": "Y",
+          "type": "angle"
+        },
+        {
+          "name": "Z",
+          "type": "angle"
+        }
+      ],
+      "behaviour": [
+        "Values are in degrees.",
+        "With all rotations at 0 the frame lies flat and the part above it is removed."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.cross-section.show-frame",
+      "area": "display",
+      "name": "Show or hide the section frame",
+      "name_es": "Mostrar u ocultar el marco de sección",
+      "ref": "Cross-Section Frame ▶ Show",
+      "kind": "property",
+      "summary": "Toggles the visibility of the frame while the cut itself stays in place.",
+      "summary_es": "Muestra u oculta el marco mientras el corte se mantiene en su sitio.",
+      "where": "3D Window ▶ Cross Section View ▶ select the frame ▶ Property Editor ▶ Cross-Section Frame ▶ Show",
+      "shortcut": "Shift+G",
+      "params": [
+        {
+          "name": "Show",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "A click in the 3D window away from the frame hides it too.",
+        "Clicking the cut edge of the garment brings it back.",
+        "With the frame hidden only the sectioned garment is seen."
+      ],
+      "sources": [
+        63717294149785
+      ]
+    },
+    {
+      "key": "display.custom-view",
+      "area": "display",
+      "name": "Custom views",
+      "name_es": "Vistas personalizadas",
+      "ref": "Custom View",
+      "kind": "panel",
+      "summary": "A window listing stored viewpoints of the 3D window, each of which can be recalled with one click.",
+      "summary_es": "Una ventana con la lista de vistas guardadas de la ventana 3D, cada una recuperable con un clic.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View",
+      "behaviour": [
+        "A stored view holds the camera and, depending on the load mode, the 3D display state as well.",
+        "The arrow icon collapses or expands the window.",
+        "The window is moved by dragging it.",
+        "Right-clicking an entry offers Delete, Rename and Overwrite; right-clicking the window offers Delete All Custom View."
+      ],
+      "sources": [
+        115004420828,
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.add",
+      "area": "display",
+      "name": "Add current viewpoint",
+      "name_es": "Añadir el punto de vista actual",
+      "ref": "Add Current Viewpoint",
+      "kind": "action",
+      "summary": "Stores the present 3D camera as a new entry in the custom view list.",
+      "summary_es": "Guarda la cámara 3D actual como una nueva entrada en la lista de vistas personalizadas.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ Add Current Viewpoint",
+      "behaviour": [
+        "The Load Mode chosen at this moment decides what the new entry restores.",
+        "Rotate the 3D window to the wanted view first; the new view is appended to the list."
+      ],
+      "sources": [
+        115004420828,
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.apply",
+      "area": "display",
+      "name": "Switch to a custom view",
+      "name_es": "Cambiar a una vista personalizada",
+      "ref": "Custom View (click)",
+      "kind": "action",
+      "summary": "Clicking an entry of the list moves the 3D window to that stored view at once.",
+      "summary_es": "Al hacer clic en una entrada de la lista, la ventana 3D pasa inmediatamente a esa vista guardada.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ click a view",
+      "sources": [
+        115004420828,
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.delete",
+      "area": "display",
+      "name": "Delete custom view",
+      "name_es": "Eliminar vista personalizada",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a stored view from the list.",
+      "summary_es": "Elimina una vista guardada de la lista.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ right-click a view",
+      "sources": [
+        115004420828,
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.delete-all",
+      "area": "display",
+      "name": "Delete all custom views",
+      "name_es": "Eliminar todas las vistas personalizadas",
+      "ref": "Delete All Custom View",
+      "kind": "action",
+      "summary": "Clears the whole list of stored views in one step.",
+      "summary_es": "Vacía toda la lista de vistas guardadas de una vez.",
+      "where": "Custom View window (Main Menu ▶ Display ▶ View Point ▶ Custom View, or right-click the 3D Window ▶ Custom View) ▶ right-click the window ▶ Delete All Custom View",
+      "since": "4.1.0",
+      "sources": [
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.file",
+      "area": "display",
+      "name": "Custom view file (ZCMR)",
+      "name_es": "Archivo de vistas personalizadas (ZCMR)",
+      "ref": "Save / Open (ZCMR)",
+      "kind": "format",
+      "summary": "Saves the list of custom views to a ZCMR file and loads it back, so views can be reused across projects.",
+      "summary_es": "Guarda la lista de vistas personalizadas en un archivo ZCMR y la vuelve a cargar, para poder reutilizar las vistas entre proyectos.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ Save / Open",
+      "sources": [
+        115004420828
+      ]
+    },
+    {
+      "key": "display.custom-view.load-mode",
+      "area": "display",
+      "name": "Custom view load mode",
+      "name_es": "Modo de carga de la vista personalizada",
+      "ref": "Load Mode",
+      "kind": "property",
+      "summary": "Decides whether recalling a view only moves the camera or also restores the display settings saved with it.",
+      "summary_es": "Decide si al recuperar una vista solo se mueve la cámara o también se restauran los ajustes de visualización guardados con ella.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ Load Mode",
+      "params": [
+        {
+          "name": "Load Mode",
+          "type": "enum",
+          "range": "View Only | View with Display Settings"
+        }
+      ],
+      "behaviour": [
+        "View Only: the camera moves and the window keeps its current display states.",
+        "View with Display Settings: camera position and the saved 3D display states are both applied.",
+        "The manual says the mode is selected when adding the current viewpoint."
+      ],
+      "sources": [
+        115004420828
+      ]
+    },
+    {
+      "key": "display.custom-view.open",
+      "area": "display",
+      "name": "Open custom view",
+      "name_es": "Abrir vista personalizada",
+      "ref": "Open icon (Custom View)",
+      "kind": "action",
+      "summary": "Opens a previously saved custom view.",
+      "summary_es": "Abre una vista personalizada guardada anteriormente.",
+      "where": "Custom View window (Main Menu ▶ Display ▶ View Point ▶ Custom View, or right-click the 3D Window ▶ Custom View) ▶ Open icon at the top",
+      "sources": [
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.overwrite",
+      "area": "display",
+      "name": "Overwrite custom view",
+      "name_es": "Sobrescribir vista personalizada",
+      "ref": "Overwrite",
+      "kind": "action",
+      "summary": "Replaces a stored view with the current view of the 3D window.",
+      "summary_es": "Sustituye una vista guardada por la vista actual de la ventana 3D.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ right-click a view",
+      "behaviour": [
+        "Set the 3D view as wanted before choosing the command."
+      ],
+      "since": "4.1.0",
+      "sources": [
+        115004420828,
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.rename",
+      "area": "display",
+      "name": "Rename custom view",
+      "name_es": "Renombrar vista personalizada",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Changes the name of a stored view.",
+      "summary_es": "Cambia el nombre de una vista guardada.",
+      "where": "3D Window ▶ right-click the background ▶ Custom View ▶ right-click a view",
+      "behaviour": [
+        "The name field becomes editable; Enter confirms.",
+        "Clicking a view and then clicking it again also makes the name editable."
+      ],
+      "sources": [
+        115004420828,
+        360000510788
+      ]
+    },
+    {
+      "key": "display.custom-view.save",
+      "area": "display",
+      "name": "Save custom view",
+      "name_es": "Guardar vista personalizada",
+      "ref": "Save icon (Custom View)",
+      "kind": "action",
+      "summary": "Saves the selected custom view.",
+      "summary_es": "Guarda la vista personalizada seleccionada.",
+      "where": "Custom View window (Main Menu ▶ Display ▶ View Point ▶ Custom View, or right-click the 3D Window ▶ Custom View) ▶ Save icon at the top",
+      "sources": [
+        360000510788
+      ]
+    },
+    {
+      "key": "display.fit-map",
+      "area": "display",
+      "name": "Fit map",
+      "name_es": "Mapa de ajuste",
+      "ref": "Fit Map",
+      "kind": "mode",
+      "summary": "Marks the areas where the garment is tight on the body, in three severity classes.",
+      "summary_es": "Marca las zonas donde la prenda aprieta en el cuerpo, en tres niveles de gravedad.",
+      "where": "3D Window ▶ hover the 7th display icon ▶ Fit Map",
+      "params": [
+        {
+          "name": "Class",
+          "type": "enum",
+          "range": "Can't Wear | Very Tight | Tight"
+        }
+      ],
+      "behaviour": [
+        "Can't Wear is red: the area cannot be worn.",
+        "Very Tight is orange.",
+        "Tight is yellow: slightly tight."
+      ],
+      "sources": [
+        360000436368
+      ]
+    },
+    {
+      "key": "display.fit-maps",
+      "area": "display",
+      "name": "Garment fit maps",
+      "name_es": "Mapas de ajuste de la prenda",
+      "ref": "Garment Fit Maps",
+      "kind": "concept",
+      "summary": "Four colour-coded overlays drawn on the 3D garment for judging fit: stress, strain, fit and pressure.",
+      "summary_es": "Cuatro capas superpuestas codificadas por color que se dibujan sobre la prenda 3D para evaluar el ajuste: tensión, deformación, ajuste y presión.",
+      "where": "3D Window ▶ hover the 7th display icon",
+      "behaviour": [
+        "Hovering the icon reveals the four map icons; clicking one draws that map on the garment."
+      ],
+      "sources": [
+        360000436368
+      ]
+    },
+    {
+      "key": "display.focus-on-selection",
+      "area": "display",
+      "name": "Orbit around the selected object",
+      "name_es": "Orbitar alrededor del objeto seleccionado",
+      "ref": "Change Focus for Camera",
+      "kind": "action",
+      "summary": "Makes the selected object the centre of rotation of the view.",
+      "summary_es": "Hace que el objeto seleccionado sea el centro de rotación de la vista.",
+      "where": "3D Window: select an object, then right-click while controlling the view",
+      "behaviour": [
+        "The camera focus changes automatically according to what is selected.",
+        "The view then rotates around the selected object."
+      ],
+      "sources": [
+        360001066028
+      ]
+    },
+    {
+      "key": "display.focus-zoom",
+      "area": "display",
+      "name": "Focus zoom on selection",
+      "name_es": "Zoom de enfoque en la selección",
+      "ref": "Focus Zoom",
+      "kind": "action",
+      "summary": "Frames the selected pattern or object in the 3D viewport and makes it the reference point around which the camera is then controlled.",
+      "summary_es": "Encuadra el patrón u objeto seleccionado en la vista 3D y lo convierte en el punto de referencia alrededor del cual se controla después la cámara.",
+      "where": "3D window ▶ Select/Move tool ▶ right-click on a Pattern or object ▶ Focus Zoom",
+      "shortcut": "F",
+      "behaviour": [
+        "Works on a pattern or on another object selected with the Select/Move tool.",
+        "The view zooms automatically to the selection.",
+        "After the command, 3D navigation is controlled relative to the selected pattern rather than the previous reference point.",
+        "The F key runs it on the current selection without opening the menu."
+      ],
+      "sources": [
+        115012380448
+      ]
+    },
+    {
+      "key": "display.garment-mesh",
+      "area": "display",
+      "name": "Garment style: mesh",
+      "name_es": "Estilo de prenda: malla",
+      "ref": "Mesh",
+      "kind": "mode",
+      "summary": "Draws the garment as its simulation mesh so the mesh structure of every pattern piece is visible.",
+      "summary_es": "Dibuja la prenda como su malla de simulación para que se vea la estructura de malla de cada pieza del patrón.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.garment-monochrome-surface",
+      "area": "display",
+      "name": "Garment style: monochrome surface",
+      "name_es": "Estilo de prenda: superficie monocroma",
+      "ref": "Monochrome Surface",
+      "kind": "mode",
+      "summary": "Draws the garment in black and white, without fabric colours.",
+      "summary_es": "Dibuja la prenda en blanco y negro, sin los colores del tejido.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "behaviour": [
+        "Fabric thickness is not drawn in this style."
+      ],
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.garment-random-color-surface",
+      "area": "display",
+      "name": "Garment style: random colour per pattern",
+      "name_es": "Estilo de prenda: color aleatorio por patrón",
+      "ref": "Random Color Surface",
+      "kind": "mode",
+      "summary": "Gives every pattern piece a random flat colour so individual pieces can be told apart on the 3D garment.",
+      "summary_es": "Asigna un color plano aleatorio a cada pieza del patrón para poder distinguir unas piezas de otras en la prenda 3D.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "behaviour": [
+        "Colours are assigned per pattern piece, not per fabric."
+      ],
+      "since": "5.0.0",
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.garment-rendering-style",
+      "area": "display",
+      "name": "Garment rendering style",
+      "name_es": "Estilo de visualización de la prenda",
+      "ref": "Garment Rendering Style",
+      "kind": "mode",
+      "summary": "Chooses how the 3D garment is drawn in the viewport: textured, textured with thickness, see-through, black and white, wireframe mesh or one random colour per pattern piece.",
+      "summary_es": "Elige cómo se dibuja la prenda 3D en la vista: con textura, con textura y grosor, transparente, en blanco y negro, como malla alámbrica o con un color aleatorio por pieza del patrón.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "params": [
+        {
+          "name": "Style",
+          "type": "enum",
+          "range": "Textured Surface | Thick Textured Surface | Transparent Surface | Monochrome Surface | Mesh | Random Color Surface"
+        }
+      ],
+      "behaviour": [
+        "The styles are offered as icons in a flyout that opens when the pointer hovers the third icon of the vertical toggle menu of the 3D window.",
+        "The same flyout also holds the Fit Map icon, which colours the garment by tightness instead of by material.",
+        "The manual does not state which style is the default."
+      ],
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.garment-textured-surface",
+      "area": "display",
+      "name": "Garment style: textured surface",
+      "name_es": "Estilo de prenda: superficie con textura",
+      "ref": "Textured Surface",
+      "kind": "mode",
+      "summary": "Draws the garment with its fabric textures as a thin shell: the face side keeps its real colour and the back side is darkened so the two sides of the cloth can be told apart.",
+      "summary_es": "Dibuja la prenda con sus texturas de tejido como una capa fina: el derecho conserva su color real y el revés se oscurece para poder distinguir los dos lados de la tela.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "behaviour": [
+        "Only the front (face) side shows the original colour; the reverse side is rendered darker.",
+        "Fabric thickness is not drawn in this style."
+      ],
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.garment-thick-textured-surface",
+      "area": "display",
+      "name": "Garment style: thick textured surface",
+      "name_es": "Estilo de prenda: superficie con grosor",
+      "ref": "Thick Textured Surface",
+      "kind": "mode",
+      "summary": "Draws the garment with its fabric textures and with the thickness of the cloth made visible.",
+      "summary_es": "Dibuja la prenda con sus texturas de tejido y con el grosor de la tela visible.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "behaviour": [
+        "Both the face and the back of the cloth are shown in their original colour (no darkening of the reverse).",
+        "The garment thickness is drawn."
+      ],
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.garment-transparent-surface",
+      "area": "display",
+      "name": "Garment style: transparent surface",
+      "name_es": "Estilo de prenda: superficie transparente",
+      "ref": "Transparent Surface",
+      "kind": "mode",
+      "summary": "Draws the whole garment semi-transparent so what lies beneath it can be seen.",
+      "summary_es": "Dibuja toda la prenda semitransparente para que se vea lo que hay debajo.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ third icon (hover)",
+      "behaviour": [
+        "The garment becomes translucent, not fully invisible."
+      ],
+      "sources": [
+        115012380508
+      ]
+    },
+    {
+      "key": "display.hide-3d-pattern",
+      "area": "display",
+      "name": "Hide a pattern in the 3D view",
+      "name_es": "Ocultar un patrón en la vista 3D",
+      "ref": "Hide 3D Pattern",
+      "kind": "action",
+      "summary": "Hides the selected patterns from the 3D window.",
+      "summary_es": "Oculta los patrones seleccionados en la ventana 3D.",
+      "where": "3D window: right click on patterns with the Select/Move tool ▶ Hide 3D Pattern",
+      "behaviour": [
+        "A hidden pattern can be neither selected nor moved in the 3D window."
+      ],
+      "sources": [
+        115012380548
+      ]
+    },
+    {
+      "key": "display.hide-all-3d-patterns",
+      "area": "display",
+      "name": "Hide all patterns in the 3D view",
+      "name_es": "Ocultar todos los patrones en la vista 3D",
+      "ref": "Hide All 3D Patterns",
+      "kind": "action",
+      "summary": "Hides every pattern from the 3D window.",
+      "summary_es": "Oculta todos los patrones de la ventana 3D.",
+      "where": "3D window: right click (on empty space or on a pattern with the Select/Move tool) ▶ Hide All 3D Patterns",
+      "sources": [
+        115012226627,
+        115012380548
+      ]
+    },
+    {
+      "key": "display.hide-avatar",
+      "area": "display",
+      "name": "Hide an avatar from its menu",
+      "name_es": "Ocultar un avatar desde su menú",
+      "ref": "Hide Avatar",
+      "kind": "action",
+      "summary": "Hides the right-clicked avatar from the 3D window.",
+      "summary_es": "Oculta el avatar sobre el que se ha hecho clic derecho en la ventana 3D.",
+      "where": "3D window: right click on the avatar with the Select/Move tool ▶ Hide Avatar",
+      "behaviour": [
+        "Acts on the avatar that was clicked; the Show Avatar display icon controls avatar visibility as a whole."
+      ],
+      "sources": [
+        115012380568
+      ]
+    },
+    {
+      "key": "display.isolate-selection",
+      "area": "display",
+      "name": "Isolate selection",
+      "name_es": "Aislar la selección",
+      "ref": "Isolate Selection",
+      "kind": "mode",
+      "summary": "Temporarily shows only the selected elements in the 3D window and hides everything else, until it is switched off.",
+      "summary_es": "Muestra temporalmente solo los elementos seleccionados en la ventana 3D y oculta todo lo demás, hasta que se desactiva.",
+      "where": "",
+      "shortcut": "Shift+I",
+      "behaviour": [
+        "The same button or shortcut exits the mode and restores the previous display state.",
+        "The set of visible elements is frozen at activation; later selection changes do not update it.",
+        "Activating it with nothing selected leaves the 3D window empty.",
+        "To isolate something else the user exits, reselects and activates again.",
+        "It is display-only: Show/Hide properties of objects are untouched and rendered images are not affected."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55295755069593
+      ]
+    },
+    {
+      "key": "display.pressure-map",
+      "area": "display",
+      "name": "Pressure map",
+      "name_es": "Mapa de presión",
+      "ref": "Pressure Map",
+      "kind": "mode",
+      "summary": "Colours the garment by the pressure it exerts on the avatar.",
+      "summary_es": "Colorea la prenda según la presión que ejerce sobre el avatar.",
+      "where": "3D Window ▶ hover the 7th display icon ▶ Pressure Map",
+      "behaviour": [
+        "The manual gives no scale for this map."
+      ],
+      "sources": [
+        360000436368
+      ]
+    },
+    {
+      "key": "display.schematic-render",
+      "area": "display",
+      "name": "Schematic render",
+      "name_es": "Render esquemático",
+      "ref": "Schematic Render",
+      "kind": "mode",
+      "summary": "Displays the 3D garment as a flat technical line drawing, suitable for tech packs.",
+      "summary_es": "Muestra la prenda 3D como un dibujo técnico de líneas plano, adecuado para fichas técnicas.",
+      "where": "3D Window ▶ Schematic Render",
+      "params": [
+        {
+          "name": "Line Thickness",
+          "type": "number",
+          "note": "Per line kind: silhouette line, seam line, internal line and topstitch line can each be shown or hidden and given a thickness."
+        },
+        {
+          "name": "Line Color",
+          "type": "color"
+        },
+        {
+          "name": "Garment Color",
+          "type": "color"
+        },
+        {
+          "name": "Brightness",
+          "type": "number",
+          "note": "Brightness of the garment fill."
+        }
+      ],
+      "behaviour": [
+        "The silhouette line covers the outline against the background and the lines of wrinkled areas inside the garment.",
+        "Topstitches can be given drawing-specific dimensions.",
+        "2D pattern measurements can be overlaid.",
+        "Each line can be restricted to the near or far side of the garment."
+      ],
+      "sources": [
+        115000411227
+      ]
+    },
+    {
+      "key": "display.schematic-render.line-face",
+      "area": "display",
+      "name": "Schematic line side",
+      "name_es": "Cara de las líneas esquemáticas",
+      "ref": "Show Schematic Line ▶ Face",
+      "kind": "property",
+      "summary": "Chooses on which side of the garment a given line is drawn in the schematic render.",
+      "summary_es": "Elige en qué lado de la prenda se dibuja una línea determinada en el render esquemático.",
+      "where": "Select a line ▶ Property Editor ▶ Show Schematic Line ▶ Face",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "Front | Back | Both",
+          "default": "Both"
+        }
+      ],
+      "behaviour": [
+        "Front suppresses far-side lines that would otherwise be visible through the garment.",
+        "Back draws only the far side.",
+        "Both draws everything."
+      ],
+      "sources": [
+        115000411227
+      ]
+    },
+    {
+      "key": "display.schematic-render.measurements",
+      "area": "display",
+      "name": "2D measurements in schematic render",
+      "name_es": "Medidas 2D en el render esquemático",
+      "ref": "2D Measurements (Schematic Render)",
+      "kind": "property",
+      "summary": "Overlays the measurements of the 2D patterns on the garment in the 3D window while the schematic render is on.",
+      "summary_es": "Superpone las medidas de los patrones 2D sobre la prenda en la ventana 3D mientras el render esquemático está activado.",
+      "where": "3D Window ▶ Schematic Render ▶ 2D Measurements",
+      "params": [
+        {
+          "name": "2D Measurements",
+          "type": "bool"
+        },
+        {
+          "name": "Color Chip",
+          "type": "color",
+          "note": "Colour of measurement lines and text."
+        },
+        {
+          "name": "Text Size (%)",
+          "type": "percent",
+          "note": "Scales measurement text and lines."
+        }
+      ],
+      "sources": [
+        115000411227
+      ]
+    },
+    {
+      "key": "display.schematic-render.topstitch",
+      "area": "display",
+      "name": "Topstitch scale in schematic render",
+      "name_es": "Escala del pespunte en el render esquemático",
+      "ref": "Local Schematic Scale",
+      "kind": "property",
+      "summary": "Gives a topstitch a set of dimensions used specifically for the schematic drawing, to reach a wanted look there.",
+      "summary_es": "Asigna a un pespunte un conjunto de dimensiones usadas específicamente para el dibujo esquemático, para conseguir en él el aspecto deseado.",
+      "where": "Object Browser ▶ Topstitch tab ▶ click a topstitch ▶ Property Editor ▶ Local Schematic Scale",
+      "params": [
+        {
+          "name": "Local Schematic Scale",
+          "type": "bool",
+          "note": "Reveals the parameters below."
+        },
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Length of each thread."
+        },
+        {
+          "name": "Spacing",
+          "type": "length",
+          "note": "Gap between threads."
+        },
+        {
+          "name": "Offset",
+          "type": "length",
+          "note": "How far the stitch sits from the edge of its line."
+        },
+        {
+          "name": "Thickness",
+          "type": "length",
+          "note": "Drawn thickness of the thread."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Width of the stitch; matters mostly for class 500 and 600 stitches."
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Distance between stitch lines."
+        }
+      ],
+      "behaviour": [
+        "The parameters only appear once the check box is on."
+      ],
+      "sources": [
+        115000411227
+      ]
+    },
+    {
+      "key": "display.show-2d-puckerings",
+      "area": "display",
+      "name": "Show puckering in the 2D window",
+      "name_es": "Mostrar los fruncidos en la ventana 2D",
+      "ref": "Show 2D Puckerings",
+      "kind": "mode",
+      "summary": "Toggles the puckering lines in the 2D window, so they can be seen even when no puckering tool is active.",
+      "summary_es": "Activa o desactiva las líneas de fruncido en la ventana 2D, para que se puedan ver aunque no haya ninguna herramienta de fruncido activa.",
+      "where": "2D toolbar ▶ Show 2D Puckerings; Main Menu ▶ Display ▶ Materials ▶ Show 2D Puckerings",
+      "sources": [
+        115012227087
+      ]
+    },
+    {
+      "key": "display.show-2d-sewing",
+      "area": "display",
+      "name": "Show sewing lines in the 2D window",
+      "name_es": "Mostrar las costuras en la ventana 2D",
+      "ref": "Show 2D Sewing",
+      "kind": "mode",
+      "summary": "Toggles the sewing lines in the 2D window, so they can be seen even when no sewing tool is active.",
+      "summary_es": "Activa o desactiva las líneas de costura en la ventana 2D, para que se puedan ver aunque no haya ninguna herramienta de costura activa.",
+      "where": "2D toolbar ▶ Show 2D Sewing; Main Menu ▶ Display ▶ Show 2D Sewing",
+      "sources": [
+        115012381308
+      ]
+    },
+    {
+      "key": "display.show-2d-textures",
+      "area": "display",
+      "name": "Show textures in the 2D window",
+      "name_es": "Mostrar las texturas en la ventana 2D",
+      "ref": "Show 2D Textures",
+      "kind": "mode",
+      "summary": "Toggles the fabric textures drawn inside patterns in the 2D window.",
+      "summary_es": "Activa o desactiva las texturas de tejido dibujadas dentro de los patrones en la ventana 2D.",
+      "where": "2D toolbar ▶ Show 2D Textures; Main Menu ▶ Materials ▶ Show 2D Textures",
+      "behaviour": [
+        "Textures are visible until the tool is used; using it hides all of them, using it again brings them back.",
+        "Only the 2D window is affected; the 3D view keeps its textures."
+      ],
+      "sources": [
+        115012227107
+      ]
+    },
+    {
+      "key": "display.show-2d-topstitches",
+      "area": "display",
+      "name": "Show 2D topstitches",
+      "name_es": "Mostrar pespuntes en 2D",
+      "ref": "Show 2D Topstitches",
+      "kind": "mode",
+      "summary": "Toggles whether topstitches are drawn on the patterns in the 2D window.",
+      "summary_es": "Activa o desactiva el dibujo de los pespuntes sobre los patrones en la ventana 2D.",
+      "where": "2D Toolbar ▶ Show 2D Topstitches; Main Menu ▶ Display ▶ Materials ▶ Show 2D Topstitches",
+      "behaviour": [
+        "One click hides the topstitches from the 2D patterns; clicking again shows them."
+      ],
+      "sources": [
+        360000740288
+      ]
+    },
+    {
+      "key": "display.show-3d-lines",
+      "area": "display",
+      "name": "Show 3D lines on the avatar",
+      "name_es": "Mostrar las líneas 3D del avatar",
+      "ref": "Show 3D Lines",
+      "kind": "mode",
+      "summary": "Toggles the lines drawn on the avatar in 3D.",
+      "summary_es": "Activa o desactiva las líneas dibujadas sobre el avatar en 3D.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ second icon ▶ Show 3D Lines",
+      "sources": [
+        115012381328
+      ]
+    },
+    {
+      "key": "display.show-3d-pen-avatar",
+      "area": "display",
+      "name": "Show avatar pen lines",
+      "name_es": "Mostrar las líneas dibujadas en el avatar",
+      "ref": "Show 3D Pen (Avatar)",
+      "kind": "mode",
+      "summary": "Shows or hides all lines and shapes drawn on the avatar.",
+      "summary_es": "Muestra u oculta todas las líneas y formas dibujadas sobre el avatar.",
+      "where": "3D Window ▶ Avatar Display ▶ Show 3D Pen (Avatar)",
+      "params": [
+        {
+          "name": "Show 3D Pen (Avatar)",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Hiding the avatar hides its lines and shapes as well."
+      ],
+      "sources": [
+        115008890587
+      ]
+    },
+    {
+      "key": "display.show-all-3d-patterns",
+      "area": "display",
+      "name": "Show all patterns in the 3D view",
+      "name_es": "Mostrar todos los patrones en la vista 3D",
+      "ref": "Show All 3D Patterns",
+      "kind": "action",
+      "summary": "Makes every hidden pattern visible again in the 3D window.",
+      "summary_es": "Vuelve a hacer visibles en la ventana 3D todos los patrones ocultos.",
+      "where": "3D window: right click ▶ Show All 3D Patterns",
+      "sources": [
+        115012226627
+      ]
+    },
+    {
+      "key": "display.show-annotations",
+      "area": "display",
+      "name": "Show annotations and symbols",
+      "name_es": "Mostrar anotaciones y símbolos",
+      "ref": "Show Annotations",
+      "kind": "mode",
+      "summary": "One switch that shows or hides both pattern annotations and pattern symbols in the 2D window.",
+      "summary_es": "Un único interruptor que muestra u oculta tanto las anotaciones como los símbolos de los patrones en la ventana 2D.",
+      "where": "2D Window ▶ vertical toggle menu ▶ hover over the Information Display icon ▶ Show Annotations",
+      "behaviour": [
+        "Annotations and symbols share the same visibility switch.",
+        "Whenever the pattern annotation tool or the pattern symbol tool is in use, both are made visible automatically."
+      ],
+      "sources": [
+        360000488287
+      ]
+    },
+    {
+      "key": "display.show-arrangement-points",
+      "area": "display",
+      "name": "Show arrangement points",
+      "name_es": "Mostrar los puntos de colocación",
+      "ref": "Show Arrangement Point",
+      "kind": "mode",
+      "summary": "Toggles the arrangement points drawn around the avatar, used to place patterns on the body.",
+      "summary_es": "Activa o desactiva los puntos de colocación dibujados alrededor del avatar, que se usan para colocar los patrones sobre el cuerpo.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ second icon ▶ Show Arrangement Point",
+      "sources": [
+        115012381328
+      ]
+    },
+    {
+      "key": "display.show-avatar",
+      "area": "display",
+      "name": "Show or hide the avatar",
+      "name_es": "Mostrar u ocultar el avatar",
+      "ref": "Show Avatar",
+      "kind": "mode",
+      "summary": "Toggles the visibility of avatars in the 3D window.",
+      "summary_es": "Activa o desactiva la visibilidad de los avatares en la ventana 3D.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ second icon ▶ Show Avatar",
+      "behaviour": [
+        "The avatar group of display icons opens when the pointer is over the second icon of the vertical menu."
+      ],
+      "sources": [
+        115012381328
+      ]
+    },
+    {
+      "key": "display.show-avatar-measurements",
+      "area": "display",
+      "name": "Show avatar measurements",
+      "name_es": "Mostrar las medidas del avatar",
+      "ref": "Show Avatar Measurements",
+      "kind": "mode",
+      "summary": "Toggles the measurements that were taken on the avatar.",
+      "summary_es": "Activa o desactiva las medidas tomadas sobre el avatar.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ second icon ▶ Show Avatar Measurements",
+      "sources": [
+        115012381328
+      ]
+    },
+    {
+      "key": "display.show-avatar-tape",
+      "area": "display",
+      "name": "Show avatar tapes",
+      "name_es": "Mostrar las cintas del avatar",
+      "ref": "Show Avatar Tape",
+      "kind": "mode",
+      "summary": "Toggles the tapes attached to the avatar.",
+      "summary_es": "Activa o desactiva las cintas colocadas en el avatar.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ second icon ▶ Show Avatar Tape",
+      "sources": [
+        115012381328
+      ]
+    },
+    {
+      "key": "display.show-bond-skive",
+      "area": "display",
+      "name": "Show bonded and skived areas",
+      "name_es": "Mostrar zonas termofijadas y rebajadas",
+      "ref": "Show Bond/Skive",
+      "kind": "mode",
+      "summary": "Shows or hides the highlight of bonded or skived areas in the 3D window.",
+      "summary_es": "Muestra u oculta el resaltado de las zonas encoladas o rebajadas en la ventana 3D.",
+      "where": "Main Menu ▶ Display ▶ 3D Trims ▶ Show Bond/Skive; 3D Window ▶ 3D Trims Display icon ▶ Show Bond/Skive",
+      "params": [
+        {
+          "name": "Show Bond/Skive",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The manual lists the same two paths for version 4.2 and earlier and for 5.0 and later, the later one naming the icon as part of the 3D window."
+      ],
+      "since": "2.3.0",
+      "sources": [
+        115000574567
+      ]
+    },
+    {
+      "key": "display.show-bounding-volumes",
+      "area": "display",
+      "name": "Show bounding volumes",
+      "name_es": "Mostrar los volúmenes envolventes",
+      "ref": "Show Bounding Volumes",
+      "kind": "mode",
+      "summary": "Toggles the bounding volumes drawn on the avatar.",
+      "summary_es": "Activa o desactiva los volúmenes delimitadores dibujados sobre el avatar.",
+      "where": "3D window ▶ Vertical View Toggle Menu ▶ second icon ▶ Show Bounding Volumes",
+      "sources": [
+        115012381328
+      ]
+    },
+    {
+      "key": "display.show-edge-paint",
+      "area": "display",
+      "name": "Show edge paint",
+      "name_es": "Mostrar pintura de cantos",
+      "ref": "Show/Hide Edge Paint",
+      "kind": "mode",
+      "summary": "Switches the visibility of applied edge paint in the 3D window.",
+      "summary_es": "Cambia la visibilidad de la pintura de bordes aplicada en la ventana 3D.",
+      "where": "3D Window",
+      "behaviour": [
+        "The manual shows the toggle only as a picture and does not name its menu."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63630978288793
+      ]
+    },
+    {
+      "key": "display.show-layer-colors",
+      "area": "display",
+      "name": "Show layer colours",
+      "name_es": "Mostrar colores de capa",
+      "ref": "Show/Hide Colors ▶ Layer",
+      "kind": "mode",
+      "summary": "Shows or hides the colour that marks patterns having a layer value.",
+      "summary_es": "Muestra u oculta el color que marca los patrones que tienen un valor de capa.",
+      "where": "3D Window ▶ right-click the background ▶ Show/Hide Colors ▶ Layer",
+      "since": "7.3",
+      "sources": [
+        115000294487
+      ]
+    },
+    {
+      "key": "display.show-navigator",
+      "area": "display",
+      "name": "Show the view navigator",
+      "name_es": "Mostrar el navegador de vista",
+      "ref": "Show Navigator",
+      "kind": "mode",
+      "summary": "Shows or hides the navigator widget together with its two buttons.",
+      "summary_es": "Muestra u oculta el widget del navegador junto con sus dos botones.",
+      "where": "3D Window ▶ Environment Display panel ▶ Show Navigator",
+      "params": [
+        {
+          "name": "Show Navigator",
+          "type": "bool",
+          "default": "on"
+        }
+      ],
+      "behaviour": [
+        "The Environment Display panel opens by hovering its icon in the 3D window.",
+        "The state is saved in the project.",
+        "Cannot be switched on while 3D Pencil (Avatar) is active."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63995888338073
+      ]
+    },
+    {
+      "key": "display.show-nurbs-curves",
+      "area": "display",
+      "name": "Show NURBS curves",
+      "name_es": "Mostrar curvas NURBS",
+      "ref": "Show NURBS Curves",
+      "kind": "mode",
+      "summary": "Shows or hides the NURBS curves that came with an avatar-type file.",
+      "summary_es": "Muestra u oculta las curvas NURBS que vienen con un archivo de tipo avatar.",
+      "where": "3D Window ▶ Avatar Display ▶ Show NURBS Curves",
+      "params": [
+        {
+          "name": "Show NURBS Curves",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "After conversion the curve and the new 3D pen line coincide, so turn this off to see the pen line."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55526434159129
+      ]
+    },
+    {
+      "key": "display.show-reference-line",
+      "area": "display",
+      "name": "Show reference line",
+      "name_es": "Mostrar la línea de referencia",
+      "ref": "Show Reference Line",
+      "kind": "mode",
+      "summary": "Shows or hides the reference line, a ghost of a pattern's original outline that is kept while the pattern is edited.",
+      "summary_es": "Muestra u oculta la línea de referencia, una silueta fantasma del contorno original del patrón que se mantiene mientras se edita este.",
+      "where": "2D window: right click ▶ Show Reference Line",
+      "behaviour": [
+        "On by default.",
+        "Moving a point with the Edit Pattern tool leaves the original shape visible as the reference line.",
+        "A pattern that has no reference line shows nothing even with the option on.",
+        "Choosing the menu item again hides the lines."
+      ],
+      "sources": [
+        115012227187
+      ]
+    },
+    {
+      "key": "display.show-uv-guide",
+      "area": "display",
+      "name": "Show UV guide",
+      "name_es": "Mostrar la guía UV",
+      "ref": "Show UV Guide",
+      "kind": "mode",
+      "summary": "Draws in the 2D window the frame of the UV area, so the layout can be checked before exporting the garment.",
+      "summary_es": "Dibuja en la ventana 2D el marco del área UV, para poder comprobar la distribución antes de exportar la prenda.",
+      "where": "2D toolbar ▶ Show UV Guide; Main Menu ▶ Display ▶ 2D Pattern ▶ Show UV Guide",
+      "behaviour": [
+        "When on, a box marking the UV area is shown over the 2D pattern layout."
+      ],
+      "sources": [
+        115012227207
+      ]
+    },
+    {
+      "key": "display.strain-map",
+      "area": "display",
+      "name": "Strain map",
+      "name_es": "Mapa de deformación",
+      "ref": "Strain Map",
+      "kind": "mode",
+      "summary": "Colours the garment by how much the fabric is stretched by external force, as a percentage of its rest size.",
+      "summary_es": "Colorea la prenda según cuánto se estira el tejido por una fuerza externa, como porcentaje de su tamaño en reposo.",
+      "where": "3D Window ▶ hover the 7th display icon ▶ Strain Map",
+      "params": [
+        {
+          "name": "Scale",
+          "type": "percent",
+          "range": "100-120%",
+          "note": "Blue is 100% (no stretch), red is 120%."
+        }
+      ],
+      "behaviour": [
+        "The legend uses eight colours.",
+        "Values between two legend steps are drawn as a gradient of the two neighbouring colours."
+      ],
+      "sources": [
+        360000436368
+      ]
+    },
+    {
+      "key": "display.stress-map",
+      "area": "display",
+      "name": "Stress map",
+      "name_es": "Mapa de tensión",
+      "ref": "Stress Map",
+      "kind": "mode",
+      "summary": "Colours the garment by the force per unit area acting along the fabric grain and deforming it.",
+      "summary_es": "Colorea la prenda según la fuerza por unidad de superficie que actúa a lo largo del hilo del tejido y lo deforma.",
+      "where": "3D Window ▶ hover the 7th display icon ▶ Stress Map",
+      "params": [
+        {
+          "name": "Scale",
+          "type": "number",
+          "range": "0.00-100 kPa",
+          "note": "Blue is no distortion, red the strongest stress."
+        }
+      ],
+      "behaviour": [
+        "The legend uses eight colours and shows numeric values.",
+        "Values between two legend steps are drawn as a gradient of the two neighbouring colours."
+      ],
+      "sources": [
+        360000436368
+      ]
+    },
+    {
+      "key": "display.style-lines",
+      "area": "display",
+      "name": "Show style lines",
+      "name_es": "Mostrar líneas de estilo",
+      "ref": "Show Style Lines",
+      "kind": "mode",
+      "summary": "Draws emphasised lines on the 3D garment for its style lines, silhouette, internal and external lines and fold lines.",
+      "summary_es": "Dibuja líneas resaltadas sobre la prenda 3D para sus líneas de estilo, silueta, líneas internas y externas y líneas de pliegue.",
+      "where": "Main Menu ▶ Display ▶ 3D Garment ▶ Show Style Lines; 3D Window ▶ 3D Garment Display icon ▶ Show Style Lines (5.0 or later)",
+      "shortcut": "Alt+0",
+      "params": [
+        {
+          "name": "Thickness",
+          "type": "number",
+          "note": "Line thickness."
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "Line colour."
+        },
+        {
+          "name": "Show Silhouette",
+          "type": "bool",
+          "note": "Outline where the garment meets the background, plus folds and wrinkles (since 2.5.0)."
+        }
+      ],
+      "behaviour": [
+        "Switching it on opens the Style Line window with the three settings.",
+        "Changes in the window are applied to the 3D garment directly."
+      ],
+      "sources": [
+        115000410827
+      ]
+    },
+    {
+      "key": "display.style-lines.per-object",
+      "area": "display",
+      "name": "Style lines per object",
+      "name_es": "Líneas de estilo por objeto",
+      "ref": "Style Lines / Show Style Lines (Property Editor)",
+      "kind": "property",
+      "summary": "A per-object switch that excludes a given internal shape, internal line, pattern or segment from the style-line display.",
+      "summary_es": "Un interruptor por objeto que excluye una forma interna, línea interna, patrón o segmento determinado de la visualización de líneas de estilo.",
+      "where": "Property Editor ▶ Style Lines (internal shapes and lines); Property Editor ▶ Select a Segment ▶ Show Style Lines (pattern or segment)",
+      "params": [
+        {
+          "name": "Show Style Lines",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Hiding individual internal shapes and lines is available since 2.4.0.",
+        "Toggling by pattern or by segment is available since 5.0.0."
+      ],
+      "sources": [
+        115000410827
+      ]
+    },
+    {
+      "key": "display.view-default",
+      "area": "display",
+      "name": "Return to the default view",
+      "name_es": "Volver a la vista predeterminada",
+      "ref": "Default View",
+      "kind": "action",
+      "summary": "Puts the 3D camera back to the values it has when the program starts.",
+      "summary_es": "Vuelve a poner la cámara 3D en los valores que tiene al iniciar el programa.",
+      "where": "3D Window ▶ 3D View Navigator ▶ upper button",
+      "behaviour": [
+        "Resets camera values such as field of view, distance and position.",
+        "Pressed while in orthographic projection, it also goes back to perspective.",
+        "Camera lock, exposure and render settings are left as they are."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63995888338073
+      ]
+    },
+    {
+      "key": "display.view-navigator",
+      "area": "display",
+      "name": "3D view navigator",
+      "name_es": "Navegador de vista 3D",
+      "ref": "3D View Navigator",
+      "kind": "panel",
+      "summary": "An axis widget in the top-right corner of the 3D window that shows which way the camera is looking and lets the user re-aim it; two buttons beside it reset the view and switch the projection.",
+      "summary_es": "Un widget de ejes en la esquina superior derecha de la ventana 3D que indica hacia dónde mira la cámara y permite reorientarla; dos botones junto a él restablecen la vista y cambian la proyección.",
+      "where": "3D Window ▶ top right",
+      "behaviour": [
+        "By default each axis is labelled on its positive end.",
+        "When a negative axis points almost straight at the camera, that end gets a label such as -X.",
+        "Hovering one of the two buttons shows a tooltip naming the mode a click would switch to.",
+        "The widget is hidden for as long as the 3D Pencil (Avatar) tool is in use."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63995888338073
+      ]
+    },
+    {
+      "key": "display.view-navigator-orbit",
+      "area": "display",
+      "name": "Orbit by dragging the navigator",
+      "name_es": "Orbitar arrastrando el navegador",
+      "ref": "3D View Navigator ▶ drag",
+      "kind": "tool",
+      "summary": "Dragging inside the navigator widget orbits the camera in the drag direction, and the widget's axes turn with it.",
+      "summary_es": "Arrastrar dentro del widget del navegador orbita la cámara en la dirección del arrastre, y los ejes del widget giran con ella.",
+      "where": "3D Window ▶ 3D View Navigator",
+      "behaviour": [
+        "Releasing the button outside the widget applies just the orbit; the view does not jump to an axis."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63995888338073
+      ]
+    },
+    {
+      "key": "display.view-navigator-snap",
+      "area": "display",
+      "name": "Snap view to an axis",
+      "name_es": "Ajustar la vista a un eje",
+      "ref": "3D View Navigator ▶ X / Y / Z axis disc",
+      "kind": "action",
+      "summary": "Clicking an axis disc of the navigator turns the camera to look along that axis.",
+      "summary_es": "Al hacer clic en un disco de eje del navegador, la cámara gira para mirar a lo largo de ese eje.",
+      "where": "3D Window ▶ 3D View Navigator",
+      "params": [
+        {
+          "name": "Axis",
+          "type": "enum",
+          "range": "X | Y | Z"
+        }
+      ],
+      "behaviour": [
+        "Zoom level and the point being looked at are preserved.",
+        "The Y disc gives a view from above with the X and Z axes aligned to the screen's horizontal and vertical."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63995888338073
+      ]
+    },
+    {
+      "key": "display.view-projection",
+      "area": "display",
+      "name": "Perspective or orthographic projection",
+      "name_es": "Proyección en perspectiva u ortográfica",
+      "ref": "Perspective / Orthographic",
+      "kind": "mode",
+      "summary": "Toggles the 3D window between perspective and orthographic projection.",
+      "summary_es": "Alterna la ventana 3D entre proyección en perspectiva y ortográfica.",
+      "where": "3D Window ▶ 3D View Navigator ▶ lower button",
+      "params": [
+        {
+          "name": "Projection",
+          "type": "enum",
+          "range": "Perspective | Orthographic"
+        }
+      ],
+      "behaviour": [
+        "The apparent size of the subject is kept across the switch.",
+        "The button icon reflects the current mode.",
+        "The mouse wheel still zooms in orthographic projection."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63995888338073
+      ]
+    },
+    {
+      "key": "display.zoom-extents-all-2d",
+      "area": "display",
+      "name": "Zoom to all patterns (2D)",
+      "name_es": "Encuadrar todos los patrones (2D)",
+      "ref": "Zoom Extents All",
+      "kind": "action",
+      "summary": "Fits the 2D view so that every pattern is visible.",
+      "summary_es": "Ajusta la vista 2D para que todos los patrones sean visibles.",
+      "where": "2D Window ▶ right-click ▶ Zoom Extents All",
+      "behaviour": [
+        "With no patterns in the window, the view is reset to the centre of the 2D grid.",
+        "The zoom is adjusted automatically to show all patterns.",
+        "The manual states that the view of the 3D window is otherwise not changed, which suggests only the scale is touched, not the viewing direction."
+      ],
+      "sources": [
+        115012227427,
+        115013408308
+      ]
+    },
+    {
+      "key": "display.zoom-extents-all.2d",
+      "area": "display",
+      "name": "Zoom to fit in the 2D window",
+      "name_es": "Ajustar zoom en la ventana 2D",
+      "ref": "Zoom Extents All (2D)",
+      "kind": "action",
+      "summary": "Frames all patterns in the 2D window.",
+      "summary_es": "Encuadra todos los patrones en la ventana 2D.",
+      "where": "2D Window ▶ right-click ▶ Zoom Extents All",
+      "behaviour": [
+        "With patterns present, the view is adjusted so that all patterns are visible.",
+        "With no patterns, the view goes to the centre of the 2D grid."
+      ],
+      "sources": [
+        115015835188
+      ]
+    },
+    {
+      "key": "display.zoom-extents-all.3d",
+      "area": "display",
+      "name": "Zoom to fit in the 3D window",
+      "name_es": "Ajustar zoom en la ventana 3D",
+      "ref": "Zoom Extents All (3D)",
+      "kind": "action",
+      "summary": "Frames everything in the 3D window without changing the viewing direction.",
+      "summary_es": "Encuadra todo en la ventana 3D sin cambiar la dirección de visión.",
+      "where": "3D Window ▶ right-click ▶ Zoom Extents All",
+      "behaviour": [
+        "With patterns present, the view is adjusted so that all patterns are visible while the current viewing angle is kept.",
+        "With no patterns, the view goes to the centre of the 3D grid."
+      ],
+      "sources": [
+        115015835188
+      ]
+    }
+  ]
+}

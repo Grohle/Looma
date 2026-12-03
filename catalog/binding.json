@@ -1,0 +1,534 @@
+{
+  "file": "binding",
+  "entries": [
+    {
+      "key": "binding.activate-deactivate",
+      "area": "binding",
+      "name": "Activate or deactivate binding",
+      "name_es": "Activar o desactivar ribete",
+      "ref": "Deactivate / Activate",
+      "kind": "action",
+      "summary": "Switches the selected binding between its active and inactive states.",
+      "summary_es": "Activa o desactiva el ribete seleccionado.",
+      "where": "Select Binding > right-click a binding",
+      "sources": [
+        360000628128,
+        360001065908
+      ]
+    },
+    {
+      "key": "binding.additional-thickness-collision",
+      "area": "binding",
+      "name": "Binding collision thickness",
+      "name_es": "Grosor de colisión del ribete",
+      "ref": "Add'l Thickness - Collision (mm)",
+      "kind": "property",
+      "summary": "Extra collision thickness set individually for each binding.",
+      "summary_es": "Grosor de colisión adicional definido individualmente para cada ribete.",
+      "where": "Property Editor (binding selected with Select Binding or Select/Move) ▶ Add'l Thickness - Collision (mm)",
+      "params": [
+        {
+          "name": "Add'l Thickness - Collision (mm)",
+          "type": "length"
+        }
+      ],
+      "since": "5.0.0",
+      "sources": [
+        360001055767
+      ]
+    },
+    {
+      "key": "binding.create",
+      "area": "binding",
+      "name": "Create binding",
+      "name_es": "Crear ribete",
+      "ref": "Binding",
+      "kind": "tool",
+      "summary": "Wraps a strip of fabric round a pattern edge: click where it starts and double-click where it ends, on the garment or on the flat pattern.",
+      "summary_es": "Envuelve el borde de un patrón con una tira de tejido: haz clic donde empieza y doble clic donde termina, sobre la prenda o sobre el patrón plano.",
+      "where": "Main Menu > Materials > Binding > Binding; 3D Toolbar > Binding",
+      "behaviour": [
+        "With the tool active, the pattern outlines and internal lines that can take a binding are drawn dashed.",
+        "On creation the binding's properties appear in the Property Editor.",
+        "The strip of the binding appears as a pattern of its own in Print Layout Mode (since 7.1).",
+        "While the tool is active, outlines that can take a binding are drawn dashed.",
+        "A click starts the selection along the outline and a double-click ends it.",
+        "The binding is created along the chosen stretch and its properties open in the Property Editor."
+      ],
+      "since": "7.1 (binding pattern in Print Layout Mode)",
+      "sources": [
+        360000628008,
+        360001060648
+      ]
+    },
+    {
+      "key": "binding.delete",
+      "area": "binding",
+      "name": "Delete binding",
+      "name_es": "Eliminar ribete",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected binding.",
+      "summary_es": "Elimina el ribete seleccionado.",
+      "where": "Select Binding > right-click a binding",
+      "sources": [
+        360000628128,
+        360001065908
+      ]
+    },
+    {
+      "key": "binding.flip-normal",
+      "area": "binding",
+      "name": "Flip binding face",
+      "name_es": "Invertir cara del ribete",
+      "ref": "Flip Normal",
+      "kind": "action",
+      "summary": "Turns the binding so that its other face shows.",
+      "summary_es": "Gira el ribete para que se vea su otra cara.",
+      "where": "Select Binding > right-click a binding",
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.freeze-unfreeze",
+      "area": "binding",
+      "name": "Freeze or unfreeze binding",
+      "name_es": "Congelar o descongelar ribete",
+      "ref": "Freeze / Unfreeze",
+      "kind": "action",
+      "summary": "Switches the selected binding between frozen and unfrozen.",
+      "summary_es": "Congela o descongela el ribete seleccionado.",
+      "where": "Select Binding > right-click a binding",
+      "sources": [
+        360000628128,
+        360001065908
+      ]
+    },
+    {
+      "key": "binding.length-percent",
+      "area": "binding",
+      "name": "Binding length (percent)",
+      "name_es": "Longitud del ribete (porcentaje)",
+      "ref": "Length (%)",
+      "kind": "property",
+      "summary": "Length of the binding strip expressed as a percentage.",
+      "summary_es": "Longitud de la tira del ribete expresada en porcentaje.",
+      "where": "Property Editor (binding selected with Select Binding or Select/Move) ▶ Length (%)",
+      "params": [
+        {
+          "name": "Length (%)",
+          "type": "percent",
+          "range": "50-200 %"
+        }
+      ],
+      "since": "5.0.0",
+      "sources": [
+        360001055767
+      ]
+    },
+    {
+      "key": "binding.length-value",
+      "area": "binding",
+      "name": "Binding length (absolute)",
+      "name_es": "Longitud del ribete (valor absoluto)",
+      "ref": "Length (in)",
+      "kind": "property",
+      "summary": "Length of the binding strip entered as an absolute measure.",
+      "summary_es": "Longitud de la tira del ribete introducida como medida absoluta.",
+      "where": "Property Editor (binding selected with Select Binding or Select/Move) ▶ Length",
+      "params": [
+        {
+          "name": "Length",
+          "type": "length",
+          "note": "Uses the application's default length unit; the manual shows it as Length (in)."
+        }
+      ],
+      "since": "5.0.0",
+      "sources": [
+        360001055767
+      ]
+    },
+    {
+      "key": "binding.particle-distance",
+      "area": "binding",
+      "name": "Binding particle distance",
+      "name_es": "Distancia de partículas del ribete",
+      "ref": "Particle Distance (mm)",
+      "kind": "property",
+      "summary": "Particle distance of the selected binding strip.",
+      "summary_es": "Distancia entre partículas de la tira del ribete seleccionada.",
+      "where": "Property Editor (binding selected with Select Binding or Select/Move) ▶ Particle Distance (mm)",
+      "params": [
+        {
+          "name": "Particle Distance (mm)",
+          "type": "length",
+          "range": "1-20 mm"
+        }
+      ],
+      "sources": [
+        360001055767,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.prop.collision-thickness",
+      "area": "binding",
+      "name": "Binding collision thickness",
+      "name_es": "Grosor de colisión del ribete",
+      "ref": "Add'l Thickness - Collision",
+      "kind": "property",
+      "summary": "Sets the extra collision thickness of the binding strip.",
+      "summary_es": "Establece el grosor de colisión adicional de la tira del ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Add'l Thickness - Collision",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.extend",
+      "area": "binding",
+      "name": "Extend binding past its segment",
+      "name_es": "Extender el ribete más allá de su tramo",
+      "ref": "Extend",
+      "kind": "property",
+      "summary": "For a binding made on part of a line, sets whether it is prolonged beyond its start and end.",
+      "summary_es": "Para un ribete creado sobre parte de una línea, establece si se prolonga más allá de su inicio y su final.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "behaviour": [
+        "Extension is not possible where the two segments meeting at the binding's start or end form an angle of more than 180 degrees."
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.fabric",
+      "area": "binding",
+      "name": "Binding fabric",
+      "name_es": "Tejido del ribete",
+      "ref": "Fabric",
+      "kind": "property",
+      "summary": "Assigns one of the document's fabrics to the binding.",
+      "summary_es": "Asigna al ribete uno de los tejidos del documento.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Fabric",
+          "type": "choice-list",
+          "note": "Lists the fabric styles of the Fabric tab of the Object Browser."
+        }
+      ],
+      "sources": [
+        360000628128,
+        360001055767,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.prop.grain-direction",
+      "area": "binding",
+      "name": "Binding grain direction",
+      "name_es": "Dirección del hilo del ribete",
+      "ref": "Grain Direction",
+      "kind": "property",
+      "summary": "Sets how the strip is cut relative to the fabric grain.",
+      "summary_es": "Establece cómo se corta la tira respecto a la dirección del hilo del tejido.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Grain Direction",
+          "type": "enum",
+          "range": "Bias | Warp | Custom"
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Typed by hand to set the grain direction."
+        }
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.length",
+      "area": "binding",
+      "name": "Binding strip length",
+      "name_es": "Longitud de la tira del ribete",
+      "ref": "Dimension > Length",
+      "kind": "property",
+      "summary": "Sets the length of the binding strip, either as a percentage or as an absolute value.",
+      "summary_es": "Establece la longitud de la tira del ribete, en porcentaje o en valor absoluto.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Length (%)",
+          "type": "percent",
+          "range": "50-200 %"
+        },
+        {
+          "name": "Length (value)",
+          "type": "length",
+          "note": "The same setting typed as an absolute length."
+        }
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.line-length",
+      "area": "binding",
+      "name": "Binding line length (read only)",
+      "name_es": "Longitud de línea del ribete (solo lectura)",
+      "ref": "Line Length",
+      "kind": "property",
+      "summary": "Displays the length of the line the binding covers.",
+      "summary_es": "Muestra la longitud de la línea que cubre el ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "behaviour": [
+        "Read only in the Property Editor."
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.name",
+      "area": "binding",
+      "name": "Binding name",
+      "name_es": "Nombre del ribete",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "Renames a binding.",
+      "summary_es": "Cambia el nombre de un ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.particle-distance",
+      "area": "binding",
+      "name": "Binding particle distance",
+      "name_es": "Distancia de partículas del ribete",
+      "ref": "Particle Distance",
+      "kind": "property",
+      "summary": "Sets the mesh resolution of the binding strip.",
+      "summary_es": "Establece la resolución de la malla de la tira del ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length",
+          "range": "4-20 mm"
+        }
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.prop.sewing-line-type",
+      "area": "binding",
+      "name": "Binding sewing line type",
+      "name_es": "Tipo de línea de costura del ribete",
+      "ref": "Sewing Line Type",
+      "kind": "property",
+      "summary": "Sets the kind of seam that attaches the binding.",
+      "summary_es": "Establece el tipo de costura con el que se une el ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "behaviour": [
+        "The manual does not list the available types here."
+      ],
+      "sources": [
+        360000628128,
+        360001055767,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.prop.topstitch",
+      "area": "binding",
+      "name": "Topstitch on a binding",
+      "name_es": "Pespunte sobre el ribete",
+      "ref": "Topstitch",
+      "kind": "property",
+      "summary": "Adds a topstitch to the binding, chosen among the document's topstitch styles.",
+      "summary_es": "Añade un pespunte al ribete, elegido entre los estilos de pespunte del documento.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Topstitch",
+          "type": "choice-list",
+          "note": "Lists the styles of the Topstitch tab of the Object Browser."
+        }
+      ],
+      "since": "4.2.0",
+      "sources": [
+        360000628128,
+        360001055767,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.prop.type",
+      "area": "binding",
+      "name": "Binding position type",
+      "name_es": "Tipo de posición del ribete",
+      "ref": "Type",
+      "kind": "property",
+      "summary": "Chooses on which side of the pattern edge the binding strip lies.",
+      "summary_es": "Elige en qué lado del borde del patrón queda la tira del ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "range": "Under | Over | Both"
+        }
+      ],
+      "behaviour": [
+        "Under puts the strip beneath the pattern, for bindings on the inside.",
+        "Over puts it on top of the pattern.",
+        "Both wraps it to both sides (since 7.0).",
+        "Under represents a binding on the inside, below the pattern.",
+        "Over lays the binding over the pattern."
+      ],
+      "since": "7.0 (Both)",
+      "sources": [
+        360000628128,
+        360001055767,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.prop.width",
+      "area": "binding",
+      "name": "Binding width",
+      "name_es": "Ancho del ribete",
+      "ref": "Dimension > Width",
+      "kind": "property",
+      "summary": "Sets the visible width of the binding strip.",
+      "summary_es": "Establece el ancho visible de la tira del ribete.",
+      "where": "Select Binding (or Select/Move) > select a binding > Property Editor",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length",
+          "range": "1-50 mm"
+        }
+      ],
+      "sources": [
+        360000628128
+      ]
+    },
+    {
+      "key": "binding.properties",
+      "area": "binding",
+      "name": "Binding name and line length",
+      "name_es": "Nombre y longitud de línea del ribete",
+      "ref": "Binding Properties (Name, Line Length)",
+      "kind": "property",
+      "summary": "Identification fields of a binding: an editable name and a read-only length of the line it runs along.",
+      "summary_es": "Campos de identificación de un ribete: un nombre editable y la longitud de solo lectura de la línea por la que discurre.",
+      "where": "Property Editor (binding selected with Select Binding or Select/Move)",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Line Length",
+          "type": "length",
+          "note": "Display only; it cannot be changed in the Property Editor."
+        }
+      ],
+      "sources": [
+        360001055767,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.reset-arrangement",
+      "area": "binding",
+      "name": "Reset binding arrangement",
+      "name_es": "Restablecer colocación del ribete",
+      "ref": "Reset Arrangement",
+      "kind": "action",
+      "summary": "Puts the binding back in its initial position.",
+      "summary_es": "Devuelve el ribete a su posición inicial.",
+      "where": "Select Binding > right-click a binding",
+      "behaviour": [
+        "Recommended when the binding makes the simulation unstable."
+      ],
+      "sources": [
+        360000628128,
+        360001065908
+      ]
+    },
+    {
+      "key": "binding.select",
+      "area": "binding",
+      "name": "Select binding",
+      "name_es": "Seleccionar ribete",
+      "ref": "Select Binding",
+      "kind": "tool",
+      "summary": "Selects a binding to edit its properties; while active, the line segments that carry bindings are displayed.",
+      "summary_es": "Selecciona un ribete para editar sus propiedades; mientras está activo, se muestran los segmentos de línea que llevan ribetes.",
+      "where": "Main Menu > Materials > Binding > Select Binding; 3D Toolbar > Select Binding",
+      "behaviour": [
+        "Bindings can also be selected with the general Select/Move tool of the 3D toolbar.",
+        "A right click on a binding opens its pop-up menu.",
+        "While the tool is active the 3D garment turns translucent and segments carrying a binding are shown in grey.",
+        "A binding can equally be selected with the Select/Move tool of the 3D toolbar.",
+        "The Property Editor then shows Name, Type, Line Length, Width, Length, Particle Distance, Add'l Thickness - Collision, Fabric, Topstitch and Sewing Line Type.",
+        "Right-clicking a binding offers Delete, Reset Arrangement, Deactivate/Activate and Freeze/Unfreeze."
+      ],
+      "sources": [
+        360000628128,
+        360001055767,
+        360001065908,
+        360007912913
+      ]
+    },
+    {
+      "key": "binding.width",
+      "area": "binding",
+      "name": "Binding width",
+      "name_es": "Anchura del ribete",
+      "ref": "Width (mm)",
+      "kind": "property",
+      "summary": "Width of the selected binding strip.",
+      "summary_es": "Ancho de la tira del ribete seleccionada.",
+      "where": "Property Editor (binding selected with Select Binding or Select/Move) ▶ Width (mm)",
+      "params": [
+        {
+          "name": "Width (mm)",
+          "type": "length",
+          "note": "The two manual pages give different ranges: 1-50 mm on one, 1-30 mm on the other."
+        }
+      ],
+      "behaviour": [
+        "One reference page states an allowed range of 1 to 50 mm and lists the field under a Dimension group; the other states 1 to 30 mm."
+      ],
+      "sources": [
+        360001055767,
+        360007912913
+      ]
+    }
+  ]
+}

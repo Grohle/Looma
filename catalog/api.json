@@ -1,0 +1,879 @@
+{
+  "file": "api",
+  "entries": [
+    {
+      "key": "api.plugin.delete",
+      "area": "api",
+      "name": "Delete registered plug-in",
+      "name_es": "Eliminar plug-in registrado",
+      "ref": "CLO API ▶ Delete",
+      "kind": "action",
+      "summary": "Removes one plug-in from the registered list.",
+      "summary_es": "Elimina un complemento de la lista de registrados.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ CLO API ▶ Delete button next to the plug-in",
+      "sources": [
+        360013317193
+      ]
+    },
+    {
+      "key": "api.plugin.delete-all",
+      "area": "api",
+      "name": "Delete all registered plug-ins",
+      "name_es": "Eliminar todos los plug-ins registrados",
+      "ref": "CLO API ▶ Delete (all)",
+      "kind": "action",
+      "summary": "Removes every registered plug-in in one step.",
+      "summary_es": "Elimina todos los complementos registrados de una vez.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ CLO API ▶ Delete button above the plug-in list",
+      "sources": [
+        360013317193
+      ]
+    },
+    {
+      "key": "api.plugin.edit",
+      "area": "api",
+      "name": "Edit registered plug-in",
+      "name_es": "Editar plug-in registrado",
+      "ref": "CLO API ▶ Edit",
+      "kind": "action",
+      "summary": "Reopens the Register Plug-in window for a plug-in so its name and menu position can be changed.",
+      "summary_es": "Vuelve a abrir la ventana Register Plug-in de un complemento para poder cambiar su nombre y su posición en el menú.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ CLO API ▶ Edit button next to the plug-in",
+      "sources": [
+        360013317193
+      ]
+    },
+    {
+      "key": "api.plugin.menu",
+      "area": "api",
+      "name": "Plug-in menu",
+      "name_es": "Menú de plug-ins",
+      "ref": "Settings ▶ Plug-in",
+      "kind": "panel",
+      "summary": "Menu where every registered plug-in is also listed, besides the position chosen at registration.",
+      "summary_es": "Menú en el que también aparece cada complemento registrado, además de en la posición elegida al registrarlo.",
+      "where": "Main Menu ▶ Settings ▶ Plug-in",
+      "sources": [
+        360013316493
+      ]
+    },
+    {
+      "key": "api.plugin.register",
+      "area": "api",
+      "name": "Register plug-in",
+      "name_es": "Registrar plug-in",
+      "ref": "CLO API ▶ Add (Register Plug-In)",
+      "kind": "action",
+      "summary": "Adds a compiled plug-in to the application and decides under which menu its command appears.",
+      "summary_es": "Añade un complemento compilado a la aplicación y decide en qué menú aparece su comando.",
+      "where": "Main Menu ▶ Settings ▶ User Settings ▶ CLO API ▶ Add button (top-right)",
+      "params": [
+        {
+          "name": "Plug-in file",
+          "type": "file",
+          "note": "A .dll or .dylib chosen in the file dialog."
+        },
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Name of the plug-in."
+        },
+        {
+          "name": "Position",
+          "type": "choice-list",
+          "note": "Cascading lists: a main menu, then its child menus level by level; the plug-in is placed relative to the menu selected."
+        }
+      ],
+      "behaviour": [
+        "A typical use is a custom command that gathers the bill-of-materials data of a garment.",
+        "OK completes the registration.",
+        "The plug-in API is available to Enterprise customers only; others are asked to contact the vendor to test it."
+      ],
+      "platform": "enterprise-only",
+      "sources": [
+        360013316493,
+        360013317193
+      ]
+    },
+    {
+      "key": "api.python-editor",
+      "area": "api",
+      "name": "Python editor",
+      "name_es": "Editor de Python",
+      "ref": "Python Editor",
+      "kind": "panel",
+      "summary": "Docked panel for keeping a list of Python scripts, editing them in tabs and running them against the scripting API, with the output shown in a console.",
+      "summary_es": "Panel acoplado para mantener una lista de scripts de Python, editarlos en pestañas y ejecutarlos contra la API de scripting, con la salida mostrada en una consola.",
+      "where": "Main Menu ▶ Edit ▶ Python Script",
+      "behaviour": [
+        "It opens docked in the main window; the script list is empty the first time.",
+        "The script list, the groups and the open tabs are stored and restored when the application starts again.",
+        "Layout: a toolbar, a Scripts side panel with a search field, a tab strip, a code area with its Source row (Save, magnifier, minimap button), a console and a status line.",
+        "The editor's keys work only while the focus is inside it; on macOS Cmd replaces Ctrl.",
+        "Code for it can be produced with the product's AI chat or written from the API reference.",
+        "The earlier editor was a pop-up with a source panel, a run button, an error area at the bottom and save and open-file buttons."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014409267,
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.change-dots",
+      "area": "api",
+      "name": "Unsaved and outside-change markers",
+      "name_es": "Marcadores de cambios sin guardar y externos",
+      "ref": "Blue dot / Red dot",
+      "kind": "concept",
+      "summary": "Two coloured dots on list rows and tab titles tell whether a script has unsaved edits (blue) or its file was changed by another program (red).",
+      "summary_es": "Dos puntos de color en las filas de la lista y en los títulos de las pestañas indican si un script tiene cambios sin guardar (azul) o si otro programa ha modificado su archivo (rojo).",
+      "where": "Python Editor ▶ Scripts panel and tab strip",
+      "behaviour": [
+        "Editing code puts a blue dot beside the tab name; saving removes it.",
+        "The red dot appears when the file of a script that is open as a tab is saved from another editor.",
+        "A tab without unsaved edits reloads the newest content of the file automatically.",
+        "The red dot clears when the tab is opened again, by switching to another tab and back or by clicking the script in the list.",
+        "When both states apply, only the red dot is shown.",
+        "Saving a red-dot tab writes the editor's content and discards the outside change without asking."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.clear-console",
+      "area": "api",
+      "name": "Clear console",
+      "name_es": "Limpiar la consola",
+      "ref": "Clear",
+      "kind": "action",
+      "summary": "Empties the console of the Python editor.",
+      "summary_es": "Vacía la consola del editor de Python.",
+      "where": "Python Editor ▶ console ▶ Clear",
+      "shortcut": "Ctrl+L",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.close-tab",
+      "area": "api",
+      "name": "Close script tab",
+      "name_es": "Cerrar pestaña de script",
+      "ref": "× (close tab)",
+      "kind": "action",
+      "summary": "Closes the tab being viewed, asking what to do with unsaved edits.",
+      "summary_es": "Cierra la pestaña que se está viendo y pregunta qué hacer con los cambios sin guardar.",
+      "where": "Python Editor ▶ tab strip ▶ × button",
+      "shortcut": "Ctrl+W",
+      "params": [
+        {
+          "name": "Unsaved edits",
+          "type": "enum",
+          "range": "Save | Don't Save | Cancel"
+        }
+      ],
+      "behaviour": [
+        "A tab without unsaved edits closes at once.",
+        "Otherwise a window asks \"Save the changes to <name>?\".",
+        "Choosing Don't Save reverts a file-backed script to what was last loaded or saved.",
+        "After Don't Save, a draft without a file keeps what was written, in the list."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.console",
+      "area": "api",
+      "name": "Script console",
+      "name_es": "Consola de scripts",
+      "ref": "Console",
+      "kind": "panel",
+      "summary": "Output area of the Python editor where the result of each run, including errors, is printed.",
+      "summary_es": "Zona de salida del editor de Python donde se imprime el resultado de cada ejecución, incluidos los errores.",
+      "where": "Python Editor",
+      "since": "2026.2",
+      "sources": [
+        115014409267,
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.drop-files",
+      "area": "api",
+      "name": "Register scripts by drag and drop",
+      "name_es": "Registrar scripts arrastrando y soltando",
+      "ref": "Drag a .py file onto the list",
+      "kind": "action",
+      "summary": "Dragging .py files from the file manager onto the script list registers them.",
+      "summary_es": "Arrastrar archivos .py desde el gestor de archivos hasta la lista de scripts los registra.",
+      "where": "Python Editor ▶ Scripts panel",
+      "behaviour": [
+        "A dropped file opens as the preview tab.",
+        "Dropping several files registers every one of them, but the preview tab shows just the last.",
+        "The 2 MB limit and the .py requirement apply here too."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.duplicate",
+      "area": "api",
+      "name": "Duplicate script",
+      "name_es": "Duplicar script",
+      "ref": "Duplicate",
+      "kind": "action",
+      "summary": "Creates a copy of each selected script.",
+      "summary_es": "Crea una copia de cada script seleccionado.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Duplicate",
+      "shortcut": "Ctrl+D",
+      "behaviour": [
+        "The copy is named <source name>_copy, opens, and is unsaved.",
+        "With no row selected, the shortcut duplicates the tab being viewed."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.find",
+      "area": "api",
+      "name": "Find in script",
+      "name_es": "Buscar en el script",
+      "ref": "Find",
+      "kind": "action",
+      "summary": "Searches the script for a text; the find panel sits in the upper right corner of the code area.",
+      "summary_es": "Busca un texto en el script; el panel de búsqueda está en la esquina superior derecha del área de código.",
+      "where": "Python Editor ▶ Source row ▶ magnifier",
+      "shortcut": "Ctrl+F",
+      "params": [
+        {
+          "name": "Find",
+          "type": "text"
+        },
+        {
+          "name": "Match Case",
+          "type": "bool"
+        },
+        {
+          "name": "Match Whole Word",
+          "type": "bool"
+        },
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Moves to the next match."
+        },
+        {
+          "name": "Shift+Enter",
+          "type": "modifier",
+          "note": "Moves to the previous match."
+        }
+      ],
+      "behaviour": [
+        "The number of matches is displayed while typing.",
+        "Regular expressions are not supported.",
+        "The search text is remembered per tab and is not restored after a restart."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.minimap",
+      "area": "api",
+      "name": "Code minimap",
+      "name_es": "Minimapa del código",
+      "ref": "Minimap button",
+      "kind": "action",
+      "summary": "Shows or hides a miniature overview of the script beside the code.",
+      "summary_es": "Muestra u oculta una vista en miniatura del script junto al código.",
+      "where": "Python Editor ▶ Source row ▶ Minimap button",
+      "behaviour": [
+        "The button is hidden for scripts short enough to fit without scrolling."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.move-to-group",
+      "area": "api",
+      "name": "Move script to group",
+      "name_es": "Mover script a un grupo",
+      "ref": "Move to Group",
+      "kind": "action",
+      "summary": "Moves the selected scripts into an existing group, into No Group or into a group created on the spot.",
+      "summary_es": "Mueve los scripts seleccionados a un grupo existente, a No Group o a un grupo creado en el momento.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Move to Group",
+      "params": [
+        {
+          "name": "Target",
+          "type": "choice-list",
+          "note": "The submenu lists every group, No Group and New Group…."
+        }
+      ],
+      "behaviour": [
+        "A script moved this way leaves the Pinned section.",
+        "Dragging a script onto a group header puts it at the end of that group and expands the group."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.new-group",
+      "area": "api",
+      "name": "New script group",
+      "name_es": "Nuevo grupo de scripts",
+      "ref": "New Group…",
+      "kind": "action",
+      "summary": "Creates a group and moves the script into it.",
+      "summary_es": "Crea un grupo y mueve el script dentro de él.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Move to Group ▶ New Group…",
+      "params": [
+        {
+          "name": "Group Name",
+          "type": "text",
+          "range": "up to 80 characters"
+        }
+      ],
+      "behaviour": [
+        "A name that already exists, a name with control characters, and the names Pinned and No Group are rejected.",
+        "Groups cannot be nested."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.new-script",
+      "area": "api",
+      "name": "New script",
+      "name_es": "Nuevo script",
+      "ref": "New",
+      "kind": "action",
+      "summary": "Starts a blank script in a permanent tab of its own.",
+      "summary_es": "Crea un script en blanco en su propia pestaña permanente.",
+      "where": "Python Editor ▶ toolbar ▶ New; or the + button on the tab strip",
+      "shortcut": "Ctrl+N",
+      "behaviour": [
+        "The new script is named Untitled-N.",
+        "It is a draft with no file until it is saved for the first time, when the Save Python Script window asks for a name and location."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.new-script-in-group",
+      "area": "api",
+      "name": "New script in group",
+      "name_es": "Nuevo script en el grupo",
+      "ref": "New Script",
+      "kind": "action",
+      "summary": "Creates a new script directly inside a group.",
+      "summary_es": "Crea un script nuevo directamente dentro de un grupo.",
+      "where": "Python Editor ▶ Scripts panel ▶ right-click a group header ▶ New Script",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.open-in-editor",
+      "area": "api",
+      "name": "Open script in editor",
+      "name_es": "Abrir script en el editor",
+      "ref": "Open in editor",
+      "kind": "action",
+      "summary": "Promotes the script to a permanent tab and puts the cursor in its code.",
+      "summary_es": "Convierte el script en una pestaña permanente y coloca el cursor en su código.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Open in editor",
+      "behaviour": [
+        "Shown only when exactly one script is selected."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.open-script",
+      "area": "api",
+      "name": "Open script files",
+      "name_es": "Abrir archivos de script",
+      "ref": "Open",
+      "kind": "action",
+      "summary": "Registers one or more .py files in the script list and shows their code.",
+      "summary_es": "Registra uno o varios archivos .py en la lista de scripts y muestra su código.",
+      "where": "Python Editor ▶ toolbar ▶ Open",
+      "shortcut": "Ctrl+O",
+      "params": [
+        {
+          "name": "Files",
+          "type": "file",
+          "note": "Several files can be selected at once in the Open Python Script window."
+        }
+      ],
+      "behaviour": [
+        "No message is shown for files that get ignored: anything without the .py extension and anything above 2 MB.",
+        "Each accepted file gets its own row in the list of scripts and its code is shown for editing."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014409267,
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.pin",
+      "area": "api",
+      "name": "Pin script to top",
+      "name_es": "Fijar script arriba",
+      "ref": "Pin to Top",
+      "kind": "action",
+      "summary": "Moves the selected scripts into the Pinned section at the top of the list.",
+      "summary_es": "Mueve los scripts seleccionados a la sección Pinned, en la parte superior de la lista.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Pin to Top",
+      "behaviour": [
+        "With several rows selected it applies to all of them.",
+        "Dragging a script onto the Pinned header does the same.",
+        "Rows show no pin icon; a script is pinned if it sits in the Pinned section."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.remove-from-list",
+      "area": "api",
+      "name": "Remove script from list",
+      "name_es": "Quitar script de la lista",
+      "ref": "Remove from List",
+      "kind": "action",
+      "summary": "Unregisters the selected scripts; their files stay where they are.",
+      "summary_es": "Quita de la lista los scripts seleccionados; sus archivos se quedan donde están.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Remove from List",
+      "shortcut": "Delete",
+      "behaviour": [
+        "The .py file on disk is not deleted.",
+        "If an unsaved script is among the selection, one confirmation is asked."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.remove-group",
+      "area": "api",
+      "name": "Remove script group",
+      "name_es": "Eliminar grupo de scripts",
+      "ref": "Remove Group",
+      "kind": "action",
+      "summary": "Deletes a group while keeping its scripts.",
+      "summary_es": "Elimina un grupo, pero conserva sus scripts.",
+      "where": "Python Editor ▶ Scripts panel ▶ right-click a group header ▶ Remove Group",
+      "behaviour": [
+        "No confirmation is asked.",
+        "The scripts of the group move to No Group.",
+        "The status line reads \"Group removed. Scripts retained.\""
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.rename",
+      "area": "api",
+      "name": "Rename script",
+      "name_es": "Renombrar script",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Edits the name of a script row, which renames its file.",
+      "summary_es": "Edita el nombre de una fila de script, lo que cambia el nombre de su archivo.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Rename",
+      "shortcut": "F2",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "range": "255 characters or fewer, ending in .py"
+        }
+      ],
+      "behaviour": [
+        "For a script with a file, the file on disk is renamed; the name shown in the list cannot be changed alone.",
+        "Enter confirms, and the status line reads \"Renamed to <file name>\".",
+        "The characters < > : \" / \\ | ? * are not allowed.",
+        "Duplicate names within one folder are rejected.",
+        "Shown only when exactly one script is selected."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.rename-group",
+      "area": "api",
+      "name": "Rename script group",
+      "name_es": "Renombrar grupo de scripts",
+      "ref": "Rename Group",
+      "kind": "action",
+      "summary": "Turns the group name into an input field so it can be changed.",
+      "summary_es": "Convierte el nombre del grupo en un campo de texto para poder cambiarlo.",
+      "where": "Python Editor ▶ Scripts panel ▶ right-click a group header ▶ Rename Group",
+      "shortcut": "F2",
+      "behaviour": [
+        "The same naming rules as for a new group apply."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.reorder-groups",
+      "area": "api",
+      "name": "Reorder script groups",
+      "name_es": "Reordenar grupos de scripts",
+      "ref": "Drag a group header",
+      "kind": "action",
+      "summary": "Groups are reordered by dragging one group's header to a new place among the others.",
+      "summary_es": "Los grupos se reordenan arrastrando la cabecera de un grupo a un nuevo lugar entre los demás.",
+      "where": "Python Editor ▶ Scripts panel",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.replace",
+      "area": "api",
+      "name": "Replace in script",
+      "name_es": "Reemplazar en el script",
+      "ref": "Replace / Replace All",
+      "kind": "action",
+      "summary": "Replaces the current match, or every match at once, with another text.",
+      "summary_es": "Sustituye la coincidencia actual, o todas a la vez, por otro texto.",
+      "where": "Python Editor ▶ Find panel ▶ Show Replace",
+      "params": [
+        {
+          "name": "Replace",
+          "type": "text"
+        },
+        {
+          "name": "Scope",
+          "type": "enum",
+          "range": "Replace | Replace All"
+        }
+      ],
+      "behaviour": [
+        "The Show Replace button reveals the Replace field and the two buttons.",
+        "Replace All changes every match in one step, and a single Ctrl+Z undoes all of them.",
+        "The replacement text is remembered per tab and is not restored after a restart."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.run-script",
+      "area": "api",
+      "name": "Run script",
+      "name_es": "Ejecutar script",
+      "ref": "Run Script",
+      "kind": "action",
+      "summary": "Executes the script of the tab being viewed and prints the result in the console.",
+      "summary_es": "Ejecuta el script de la pestaña que se está viendo e imprime el resultado en la consola.",
+      "where": "Python Editor ▶ toolbar ▶ Run Script",
+      "shortcut": "Ctrl+Return",
+      "behaviour": [
+        "Unavailable while there is no open tab or the tab has no code.",
+        "It runs the tab in view, not the row selected in the list.",
+        "If the code has a problem, the error is shown in the output area."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014409267,
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.save",
+      "area": "api",
+      "name": "Save script",
+      "name_es": "Guardar script",
+      "ref": "Save",
+      "kind": "action",
+      "summary": "Writes the tab being viewed to its .py file.",
+      "summary_es": "Guarda la pestaña que se está viendo en su archivo .py.",
+      "where": "Python Editor ▶ Source row ▶ Save; also in the script menu",
+      "shortcut": "Ctrl+S",
+      "behaviour": [
+        "Its target is the visible tab; the row highlighted in the list plays no part.",
+        "A successful save clears the blue dot, and the status line reports \"Saved <path>\".",
+        "A draft without a file opens the Save Python Script window to choose name and location.",
+        "On failure the status line reads \"Could not save <path>\", the blue dot stays and the edited text remains in the editor.",
+        "Saving a tab that carries a red dot overwrites the file with the editor's content; the outside change is lost and no dialog asks which side to keep.",
+        "In the script menu, Save is shown only when exactly one script is selected."
+      ],
+      "since": "2026.2",
+      "sources": [
+        115014409267,
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.save-all",
+      "area": "api",
+      "name": "Save all scripts",
+      "name_es": "Guardar todos los scripts",
+      "ref": "Ctrl + Shift + S",
+      "kind": "action",
+      "summary": "Saves, one after another, every script that has unsaved edits or no file yet.",
+      "summary_es": "Guarda, uno tras otro, todos los scripts que tengan cambios sin guardar o que aún no tengan archivo.",
+      "where": "Python Editor (keyboard only)",
+      "shortcut": "Ctrl+Shift+S",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.save-as",
+      "area": "api",
+      "name": "Save script as",
+      "name_es": "Guardar script como",
+      "ref": "Save As",
+      "kind": "action",
+      "summary": "Saves the script under another name and location.",
+      "summary_es": "Guarda el script con otro nombre y en otra ubicación.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Save As",
+      "behaviour": [
+        "Shown only when exactly one script is selected."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.scripts-list",
+      "area": "api",
+      "name": "Scripts list",
+      "name_es": "Lista de scripts",
+      "ref": "Scripts panel",
+      "kind": "panel",
+      "summary": "Side panel that lists the registered scripts in collapsible sections: Pinned, one per group, and No Group.",
+      "summary_es": "Panel lateral que lista los scripts registrados en secciones plegables: Pinned, una por grupo, y No Group.",
+      "where": "Python Editor ▶ Scripts panel",
+      "params": [
+        {
+          "name": "Ctrl+click",
+          "type": "modifier",
+          "note": "Adds single rows to the selection."
+        },
+        {
+          "name": "Shift+click",
+          "type": "modifier",
+          "note": "Selects a range of rows."
+        }
+      ],
+      "behaviour": [
+        "Clicking a section header collapses or expands that section.",
+        "Clicking a row selects it and opens it as the preview tab.",
+        "A double-click on a row, or Enter, promotes it to a permanent tab and puts the cursor in the code.",
+        "Right-clicking a row, or clicking its ⋯ button, opens the script menu.",
+        "Rows carry a blue dot for unsaved edits and a red dot for changes made outside."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.search-scripts",
+      "area": "api",
+      "name": "Filter scripts list",
+      "name_es": "Filtrar la lista de scripts",
+      "ref": "Search field",
+      "kind": "action",
+      "summary": "Narrows the script list to the rows whose script name or group name matches the typed text.",
+      "summary_es": "Reduce la lista de scripts a las filas cuyo nombre de script o de grupo coincida con el texto escrito.",
+      "where": "Python Editor ▶ Scripts panel ▶ search field",
+      "params": [
+        {
+          "name": "Search text",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Collapsed groups expand while a search is active."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.show-in-explorer",
+      "area": "api",
+      "name": "Show script in file manager",
+      "name_es": "Mostrar script en el gestor de archivos",
+      "ref": "Show in Explorer",
+      "kind": "action",
+      "summary": "Opens the folder that contains the script's file in the operating system's file manager.",
+      "summary_es": "Abre la carpeta que contiene el archivo del script en el gestor de archivos del sistema operativo.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Show in Explorer",
+      "behaviour": [
+        "Disabled for a draft that has no file."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.side-bar",
+      "area": "api",
+      "name": "Show or hide scripts panel",
+      "name_es": "Mostrar u ocultar el panel de scripts",
+      "ref": "Side Bar",
+      "kind": "action",
+      "summary": "Toggles the Scripts side panel of the Python editor.",
+      "summary_es": "Muestra u oculta el panel lateral Scripts del editor de Python.",
+      "where": "Python Editor ▶ toolbar ▶ Side Bar",
+      "shortcut": "Ctrl+B",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.switch-tab",
+      "area": "api",
+      "name": "Switch script tab",
+      "name_es": "Cambiar de pestaña de script",
+      "ref": "Ctrl + Tab / Ctrl + Shift + Tab",
+      "kind": "action",
+      "summary": "Moves to the next or the previous tab.",
+      "summary_es": "Pasa a la pestaña siguiente o a la anterior.",
+      "where": "Python Editor (keyboard only)",
+      "shortcut": "Ctrl+Tab / Ctrl+Shift+Tab",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.tabs",
+      "area": "api",
+      "name": "Preview and permanent tabs",
+      "name_es": "Pestañas de vista previa y permanentes",
+      "ref": "Tabs",
+      "kind": "concept",
+      "summary": "Scripts open in tabs of two kinds: a single reusable preview tab, shown in italics, and permanent tabs that stay open.",
+      "summary_es": "Los scripts se abren en pestañas de dos tipos: una única pestaña de vista previa reutilizable, mostrada en cursiva, y pestañas permanentes que se quedan abiertas.",
+      "where": "Python Editor ▶ tab strip",
+      "behaviour": [
+        "Clicking a script in the list opens it in the preview tab; clicking another script reuses that same tab.",
+        "There is never more than one preview tab.",
+        "Double-clicking the tab, or editing its code, makes it permanent.",
+        "Dragging a tab onto another tab changes the tab order.",
+        "Search and replacement texts are kept per tab."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.text-size",
+      "area": "api",
+      "name": "Code text size",
+      "name_es": "Tamaño del texto del código",
+      "ref": "Ctrl + + / Ctrl + - / Ctrl + 0",
+      "kind": "action",
+      "summary": "Enlarges, shrinks or resets the size of the text in the code area.",
+      "summary_es": "Aumenta, reduce o restablece el tamaño del texto del área de código.",
+      "where": "Python Editor (keyboard only)",
+      "shortcut": "Ctrl++ / Ctrl+- / Ctrl+0",
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.python-editor.unpin",
+      "area": "api",
+      "name": "Unpin script",
+      "name_es": "Desfijar script",
+      "ref": "Unpin from Top",
+      "kind": "action",
+      "summary": "Takes the selected scripts out of the Pinned section.",
+      "summary_es": "Saca los scripts seleccionados de la sección Pinned.",
+      "where": "Python Editor ▶ Scripts panel ▶ script menu ▶ Unpin from Top",
+      "behaviour": [
+        "The script goes back to the group it came from.",
+        "A pin is also lost when the script is sent to a group through Move to Group or dragged into any group section, No Group included."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63991705184153
+      ]
+    },
+    {
+      "key": "api.sdk",
+      "area": "api",
+      "name": "Plug-in SDK",
+      "name_es": "SDK de plug-ins",
+      "ref": "CLO API/SDK",
+      "kind": "concept",
+      "summary": "Downloadable package and guide for building custom features as native plug-ins; each release of the application has its own matching SDK version.",
+      "summary_es": "Paquete y guía descargables para crear funciones personalizadas como complementos nativos; cada versión de la aplicación tiene su propia versión correspondiente del SDK.",
+      "where": "",
+      "behaviour": [
+        "A plug-in must be built with the SDK that corresponds to the application version it will run in.",
+        "Separate packages exist for Windows and macOS; plug-ins are .dll files on Windows and .dylib files on macOS.",
+        "Application 5.1.x maps to SDK 2.3 (5.1.290 to 5.1.330), 2.5 (5.1.436) and 2.6 (5.1.474).",
+        "Application 5.2.x maps to SDK 2.7 (5.2.142), 2.8 (5.2.260 to 5.2.334) and 2.9 (5.2.356 to 5.2.382).",
+        "Application 6.0.x maps to SDK 3.0 (6.0.328), 3.0.1 (6.0.460 to 6.0.560) and 3.0.2 (6.0.594).",
+        "Application 6.1.x maps to SDK 3.1.0 (6.1.186), 3.1.1 (6.1.250), 3.1.2 (6.1.346), 3.1.3 (6.1.394, withdrawn) and 3.1.4 (6.1.414, 6.1.422).",
+        "Application 6.2.x maps to SDK 3.2.0 (6.2.234), 3.2.1 (6.2.330) and 3.2.2 (6.2.468).",
+        "Application 7.0.x maps to SDK 4.0.0 to 4.0.4 (7.0.242, 7.0.296, 7.0.358, 7.0.516, 7.0.528).",
+        "Application 7.1.x maps to SDK 4.1.0 to 4.1.4 (7.1.194, 7.1.274, 7.1.306, 7.1.318, 7.1.334).",
+        "Application 7.2.x maps to SDK 4.2.0 (7.2.44), 4.2.1 (7.2.94) and 4.2.2 (7.2.116).",
+        "Application 7.3.x maps to SDK 4.3.0 to 4.3.5 (7.3.108, 7.3.134, 7.3.160, 7.3.214, 7.3.240, 7.3.248).",
+        "Application 2024.0.200 maps to SDK 5.0.0; 2024.1.x to 6.0.0 through 6.0.4; 2024.2.x to 7.0.0 and 7.0.1.",
+        "Application 2025.0.x maps to SDK 8.0.0 through 8.0.3; 2025.1.188 to 9.0.0, the newest row of the table.",
+        "From SDK 4.2.0 (application 7.2.44) a plug-in project has to be built with CMake, and the API documentation moved to a developer web site.",
+        "The first 4.2.0 package did not build on macOS and was reissued.",
+        "SDK 3.1.3 was withdrawn; 3.1.2 was to be used until 3.1.4 came out.",
+        "A Windows plug-in built with SDK 2.2 still loads in 5.1.290, but needs a rebuild with 2.3 to use the newer calls; on macOS the rebuild is mandatory.",
+        "SDK 2.5 added Unicode-related calls, but the application was not fully Unicode-capable when saving, loading or exporting files, so those calls may misbehave.",
+        "The table gives no SDK row for versions after 2025.1."
+      ],
+      "sources": [
+        360017616633
+      ]
+    }
+  ]
+}

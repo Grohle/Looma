@@ -1,0 +1,2669 @@
+{
+  "file": "config",
+  "entries": [
+    {
+      "key": "config.display2d.lock-baselines",
+      "area": "config",
+      "name": "Lock all baselines",
+      "name_es": "Bloquear todas las líneas base",
+      "ref": "Lock All Baselines",
+      "kind": "action",
+      "summary": "Locks or unlocks every baseline.",
+      "summary_es": "Bloquea o desbloquea todas las líneas base.",
+      "where": "2D window ▶ vertical toggle icons ▶ Pattern Lock",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.lock-guidelines",
+      "area": "config",
+      "name": "Lock all guidelines",
+      "name_es": "Bloquear todas las líneas guía",
+      "ref": "Lock All Guidelines",
+      "kind": "action",
+      "summary": "Locks or unlocks every guideline so none can be selected.",
+      "summary_es": "Bloquea o desbloquea todas las líneas guía para que no se pueda seleccionar ninguna.",
+      "where": "2D window ▶ vertical toggle icons ▶ Pattern Lock",
+      "behaviour": [
+        "Guidelines locked this way are released with Unlock All Guidelines from the right-click menu on empty 2D space."
+      ],
+      "sources": [
+        360010960074,
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.lock-internal-lines",
+      "area": "config",
+      "name": "Lock all internal lines",
+      "name_es": "Bloquear todas las líneas internas",
+      "ref": "Lock All Internal Lines",
+      "kind": "action",
+      "summary": "Locks or unlocks every internal line.",
+      "summary_es": "Bloquea o desbloquea todas las líneas internas.",
+      "where": "2D window ▶ vertical toggle icons ▶ Pattern Lock",
+      "behaviour": [
+        "In the Display Setting article the descriptions (and icon names) of the internal-line and baseline locks are swapped, and the baseline item is labelled 'Unlock All Baselines'; the toggle-icon article is consistent and is followed here."
+      ],
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.lock-outlines",
+      "area": "config",
+      "name": "Lock all pattern outlines",
+      "name_es": "Bloquear todos los contornos de patrón",
+      "ref": "Lock All Pattern Outlines",
+      "kind": "action",
+      "summary": "Locks or unlocks every pattern outline against editing.",
+      "summary_es": "Bloquea o desbloquea todos los contornos de patrón para impedir su edición.",
+      "where": "2D window ▶ vertical toggle icons ▶ Pattern Lock",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-2d-measurements",
+      "area": "config",
+      "name": "Show 2D measurements",
+      "name_es": "Mostrar medidas 2D",
+      "ref": "Show 2D Measurements",
+      "kind": "action",
+      "summary": "Shows or hides 2D measurements in the 2D window.",
+      "summary_es": "Muestra u oculta las medidas 2D en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-3d-pen",
+      "area": "config",
+      "name": "Show 3D pen lines (2D)",
+      "name_es": "Mostrar trazos de lápiz 3D (2D)",
+      "ref": "Show 3D Pen",
+      "kind": "action",
+      "summary": "Shows or hides, in the 2D window, the lines drawn with the 3D pen.",
+      "summary_es": "Muestra u oculta, en la ventana 2D, las líneas dibujadas con el lápiz 3D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-angle",
+      "area": "config",
+      "name": "Show angles",
+      "name_es": "Mostrar ángulos",
+      "ref": "Show Angle",
+      "kind": "action",
+      "summary": "Shows or hides angle labels in the 2D window.",
+      "summary_es": "Muestra u oculta las etiquetas de ángulo en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information",
+      "since": "2024.0",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-annotations",
+      "area": "config",
+      "name": "Show annotations",
+      "name_es": "Mostrar anotaciones",
+      "ref": "Show Annotations",
+      "kind": "action",
+      "summary": "Shows or hides annotations in the 2D window.",
+      "summary_es": "Muestra u oculta las anotaciones en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-baselines",
+      "area": "config",
+      "name": "Show baselines (2D)",
+      "name_es": "Mostrar líneas base (2D)",
+      "ref": "Show Baselines",
+      "kind": "action",
+      "summary": "Shows or hides baselines in the 2D window.",
+      "summary_es": "Muestra u oculta las líneas base en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-fit-maps",
+      "area": "config",
+      "name": "Show fit maps in 2D",
+      "name_es": "Mostrar mapas de ajuste en 2D",
+      "ref": "Show Fit Maps",
+      "kind": "action",
+      "summary": "Shows or hides fit-map colouring on the flat patterns in the 2D window.",
+      "summary_es": "Muestra u oculta el coloreado del mapa de ajuste en los patrones planos de la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ Fit Maps Option",
+      "since": "2026.2",
+      "sources": [
+        360011148874
+      ]
+    },
+    {
+      "key": "config.display2d.show-grading",
+      "area": "config",
+      "name": "Show grading",
+      "name_es": "Mostrar escalado",
+      "ref": "Show Grading",
+      "kind": "action",
+      "summary": "Shows or hides the graded sizes in the 2D window.",
+      "summary_es": "Muestra u oculta las tallas escaladas en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-grading-random-color",
+      "area": "config",
+      "name": "Show grading in random colours",
+      "name_es": "Mostrar escalado en colores aleatorios",
+      "ref": "Show Grading Random Color",
+      "kind": "action",
+      "summary": "Shows or hides a distinct colour for each graded size.",
+      "summary_es": "Muestra u oculta un color distinto para cada talla escalada.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-grading-size",
+      "area": "config",
+      "name": "Show grading size labels",
+      "name_es": "Mostrar etiquetas de talla del escalado",
+      "ref": "Show Grading Size",
+      "kind": "action",
+      "summary": "Shows or hides the size label of each graded outline.",
+      "summary_es": "Muestra u oculta la etiqueta de talla de cada contorno escalado.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-grainline",
+      "area": "config",
+      "name": "Show grain lines",
+      "name_es": "Mostrar hilos de la tela",
+      "ref": "Show Grainline",
+      "kind": "action",
+      "summary": "Shows or hides grain lines in the 2D window.",
+      "summary_es": "Muestra u oculta las líneas de hilo en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-guideline",
+      "area": "config",
+      "name": "Show guidelines",
+      "name_es": "Mostrar líneas guía",
+      "ref": "Show Guideline",
+      "kind": "action",
+      "summary": "Shows or hides guidelines in the 2D window.",
+      "summary_es": "Muestra u oculta las líneas guía en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information ▶ Show Guideline; Main Menu ▶ Display ▶ Environment ▶ Show Guideline",
+      "sources": [
+        360011059493,
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-line-length",
+      "area": "config",
+      "name": "Show line lengths",
+      "name_es": "Mostrar longitudes de línea",
+      "ref": "Show Line Length",
+      "kind": "action",
+      "summary": "Shows or hides the length label of lines in the 2D window.",
+      "summary_es": "Muestra u oculta la etiqueta de longitud de las líneas en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-link-lines",
+      "area": "config",
+      "name": "Show link lines",
+      "name_es": "Mostrar líneas de vínculo",
+      "ref": "Show Link Lines",
+      "kind": "action",
+      "summary": "Shows or hides link lines in the 2D window.",
+      "summary_es": "Muestra u oculta las líneas de enlace en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-pattern-name",
+      "area": "config",
+      "name": "Show pattern names",
+      "name_es": "Mostrar nombres de patrón",
+      "ref": "Show Pattern Name",
+      "kind": "action",
+      "summary": "Shows or hides pattern names in the 2D window.",
+      "summary_es": "Muestra u oculta los nombres de patrón en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-puckerings",
+      "area": "config",
+      "name": "Show puckering (2D)",
+      "name_es": "Mostrar fruncido de costura (2D)",
+      "ref": "Show Puckerings",
+      "kind": "action",
+      "summary": "Shows or hides seam puckering in the 2D window.",
+      "summary_es": "Muestra u oculta el fruncido de las costuras en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ Sewing",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-reference-line",
+      "area": "config",
+      "name": "Show reference lines",
+      "name_es": "Mostrar líneas de referencia",
+      "ref": "Show Reference Line",
+      "kind": "action",
+      "summary": "Shows or hides reference lines in the 2D window.",
+      "summary_es": "Muestra u oculta las líneas de referencia en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-ruler",
+      "area": "config",
+      "name": "Show rulers",
+      "name_es": "Mostrar reglas",
+      "ref": "Show Ruler",
+      "kind": "action",
+      "summary": "Shows or hides the horizontal and vertical rulers of the 2D window.",
+      "summary_es": "Muestra u oculta las reglas horizontal y vertical de la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Information ▶ Show Ruler; Main Menu ▶ Display ▶ Environment ▶ Show Ruler",
+      "behaviour": [
+        "The rulers are the source for dragging out guidelines and carry their own unit and origin."
+      ],
+      "sources": [
+        360010960074,
+        360011058753,
+        360011059573,
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-seam-allowance",
+      "area": "config",
+      "name": "Show seam allowances",
+      "name_es": "Mostrar márgenes de costura",
+      "ref": "Show Seam Allowance",
+      "kind": "action",
+      "summary": "Shows or hides seam allowances in the 2D window.",
+      "summary_es": "Muestra u oculta los márgenes de costura en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-sewing",
+      "area": "config",
+      "name": "Show sewing lines (2D)",
+      "name_es": "Mostrar líneas de costura (2D)",
+      "ref": "Show Sewing",
+      "kind": "action",
+      "summary": "Shows or hides sewing lines in the 2D window.",
+      "summary_es": "Muestra u oculta las líneas de costura en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ Sewing",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-simulation-shrinkage",
+      "area": "config",
+      "name": "Show simulation shrinkage",
+      "name_es": "Mostrar encogimiento de simulación",
+      "ref": "Show Simulation Shrinkage",
+      "kind": "action",
+      "summary": "Shows or hides the outline of each pattern as it is after simulation shrinkage has been applied.",
+      "summary_es": "Muestra u oculta el contorno de cada patrón tal como queda una vez aplicado el encogimiento de la simulación.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-symmetric-lines",
+      "area": "config",
+      "name": "Show symmetry and instance lines",
+      "name_es": "Mostrar líneas de simetría e instancia",
+      "ref": "Show Symmetric/Instance Lines",
+      "kind": "action",
+      "summary": "Shows or hides the link lines of symmetric and instanced patterns.",
+      "summary_es": "Muestra u oculta las líneas de enlace de los patrones simétricos e instanciados.",
+      "where": "2D window ▶ vertical toggle icons ▶ 2D Pattern",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.show-topstitches",
+      "area": "config",
+      "name": "Show topstitches (2D)",
+      "name_es": "Mostrar pespuntes (2D)",
+      "ref": "Show Topstitches",
+      "kind": "action",
+      "summary": "Shows or hides topstitches in the 2D window.",
+      "summary_es": "Muestra u oculta los pespuntes en la ventana 2D.",
+      "where": "2D window ▶ vertical toggle icons ▶ Sewing",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-back-texture",
+      "area": "config",
+      "name": "Back texture surface (2D)",
+      "name_es": "Superficie con textura del reverso (2D)",
+      "ref": "Back Texture Surface",
+      "kind": "mode",
+      "summary": "Fills patterns with the texture assigned to their back face.",
+      "summary_es": "Rellena los patrones con la textura asignada a su cara trasera.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-mesh",
+      "area": "config",
+      "name": "Pattern mesh (2D)",
+      "name_es": "Malla del patrón (2D)",
+      "ref": "Show Mesh",
+      "kind": "mode",
+      "summary": "Draws patterns as their simulation mesh.",
+      "summary_es": "Dibuja los patrones como su malla de simulación.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-monochrome",
+      "area": "config",
+      "name": "Monochrome surface (2D)",
+      "name_es": "Superficie monocroma (2D)",
+      "ref": "Monochrome Surface",
+      "kind": "mode",
+      "summary": "Fills patterns in black or white, without texture.",
+      "summary_es": "Rellena los patrones en blanco o negro, sin textura.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-random-color",
+      "area": "config",
+      "name": "Random colour per pattern (2D)",
+      "name_es": "Color aleatorio por patrón (2D)",
+      "ref": "Random Color Surface",
+      "kind": "mode",
+      "summary": "Fills every pattern with a different random colour so pieces are easy to tell apart.",
+      "summary_es": "Rellena cada patrón con un color aleatorio distinto para distinguir fácilmente las piezas.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-texture",
+      "area": "config",
+      "name": "Front texture surface (2D)",
+      "name_es": "Superficie con textura frontal (2D)",
+      "ref": "Texture Surface (Front Texture Surface)",
+      "kind": "mode",
+      "summary": "Fills patterns with the texture of their front face.",
+      "summary_es": "Rellena los patrones con la textura de su cara frontal.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-translucent",
+      "area": "config",
+      "name": "Translucent surface (2D)",
+      "name_es": "Superficie translúcida (2D)",
+      "ref": "Translucent Surface",
+      "kind": "mode",
+      "summary": "Draws pattern textures partly see-through.",
+      "summary_es": "Dibuja las texturas de los patrones con transparencia parcial.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display2d.style-transparent",
+      "area": "config",
+      "name": "Transparent surface (2D)",
+      "name_es": "Superficie transparente (2D)",
+      "ref": "Transparent Surface",
+      "kind": "mode",
+      "summary": "Draws patterns with no fill at all.",
+      "summary_es": "Dibuja los patrones sin ningún relleno.",
+      "where": "2D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        360011148874
+      ]
+    },
+    {
+      "key": "config.display3d.avatar-monochrome",
+      "area": "config",
+      "name": "Avatar monochrome surface",
+      "name_es": "Avatar con superficie monocroma",
+      "ref": "Monochrome Surface (Avatar)",
+      "kind": "mode",
+      "summary": "Draws avatars in a single colour without maps.",
+      "summary_es": "Dibuja los avatares de un solo color y sin mapas.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar Rendering Style",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.avatar-textured",
+      "area": "config",
+      "name": "Avatar textured surface",
+      "name_es": "Avatar con superficie texturizada",
+      "ref": "Textured Surface (Avatar)",
+      "kind": "mode",
+      "summary": "Draws avatars with their texture maps.",
+      "summary_es": "Dibuja los avatares con sus mapas de textura.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar Rendering Style",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.avatar-translucent",
+      "area": "config",
+      "name": "Avatar translucent surface",
+      "name_es": "Avatar con superficie translúcida",
+      "ref": "Translucent Surface (Avatar)",
+      "kind": "mode",
+      "summary": "Draws avatars partly see-through.",
+      "summary_es": "Dibuja los avatares con transparencia parcial.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar Rendering Style",
+      "sources": [
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.avatar-wireframe",
+      "area": "config",
+      "name": "Avatar wireframe",
+      "name_es": "Malla del avatar",
+      "ref": "Show Wireframe (Avatar) / Mesh",
+      "kind": "mode",
+      "summary": "Overlays the avatar's mesh structure while keeping the chosen avatar rendering style.",
+      "summary_es": "Superpone la estructura de malla del avatar conservando el estilo de representación elegido para el avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar Rendering Option",
+      "behaviour": [
+        "The older toggle-icon article lists it as a rendering style named Mesh; the newer Display Setting article lists it as an option that combines with any style."
+      ],
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.fast-obj-topstitch",
+      "area": "config",
+      "name": "Fast OBJ topstitch drawing",
+      "name_es": "Dibujo rápido de pespuntes OBJ",
+      "ref": "Fast OBJ Topstitch Rendering",
+      "kind": "action",
+      "summary": "Speeds up the drawing of 3D-object topstitches in the 3D view by rendering the repeated stitch as one shared shape (GPU instancing).",
+      "summary_es": "Acelera el dibujo de los pespuntes de objetos 3D en la vista 3D al representar la puntada repetida como una única forma compartida (instanciación en GPU).",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment Rendering Option",
+      "since": "2026.2",
+      "sources": [
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.fit-map",
+      "area": "config",
+      "name": "Fit map",
+      "name_es": "Mapa de ajuste",
+      "ref": "Fit Map",
+      "kind": "mode",
+      "summary": "Colours the garment by how tight it is on the body.",
+      "summary_es": "Colorea la prenda según lo ajustada que quede al cuerpo.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Fit Maps",
+      "shortcut": "Alt+8",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.garment-wireframe",
+      "area": "config",
+      "name": "Garment wireframe",
+      "name_es": "Malla de la prenda",
+      "ref": "Show Wireframe (Mesh)",
+      "kind": "mode",
+      "summary": "Shows the simulation mesh of fabrics and buttons.",
+      "summary_es": "Muestra la malla de simulación de tejidos y botones.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment Rendering Option",
+      "shortcut": "Alt+9",
+      "behaviour": [
+        "Listed as the rendering style 'Mesh' in the Display Setting article and as the option 'Show Wireframe' in the toggle-icon article."
+      ],
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.pressure-map",
+      "area": "config",
+      "name": "Pressure map",
+      "name_es": "Mapa de presión",
+      "ref": "Show Pressure Map (Pressure Map)",
+      "kind": "mode",
+      "summary": "Shows, with colours and numbers, the pressure the garment exerts on the avatar.",
+      "summary_es": "Muestra, con colores y números, la presión que ejerce la prenda sobre el avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Fit Maps",
+      "since": "7.3",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.quality-render",
+      "area": "config",
+      "name": "Quality render in the 3D view",
+      "name_es": "Render de calidad en la vista 3D",
+      "ref": "Quality Render (3D Window)",
+      "kind": "mode",
+      "summary": "Switches the real-time 3D view between the normal (Default) drawing mode and a higher-quality one.",
+      "summary_es": "Cambia la vista 3D en tiempo real entre el modo de dibujo normal (Default) y uno de mayor calidad.",
+      "where": "3D window ▶ Quality Render toggle icon; Main Menu ▶ Render ▶ Quality Render (3D Window)",
+      "behaviour": [
+        "Slower than the regular mode, so it is meant to be switched on and off as needed.",
+        "Toggling it also shows the Render Properties (3D Window) page in the Property Editor.",
+        "Transparent-object rendering keeps a separate on/off value for each of the two modes."
+      ],
+      "since": "5.2",
+      "sources": [
+        115000390088,
+        115001025968,
+        29838353719321,
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.display3d.random-fur-strand-color",
+      "area": "config",
+      "name": "Random fur strand colour",
+      "name_es": "Color aleatorio de hebras de pelo",
+      "ref": "Random Fur Strand Color",
+      "kind": "action",
+      "summary": "Colours individual fur strands at random.",
+      "summary_es": "Colorea al azar las hebras de pelo individuales.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment Rendering Option",
+      "sources": [
+        115001025968
+      ]
+    },
+    {
+      "key": "config.display3d.schematic-render",
+      "area": "config",
+      "name": "Schematic render",
+      "name_es": "Render esquemático",
+      "ref": "Schematic Render",
+      "kind": "mode",
+      "summary": "Draws the 3D garment as a flat technical illustration suited to tech-pack images.",
+      "summary_es": "Dibuja la prenda 3D como una ilustración técnica plana, adecuada para imágenes de ficha técnica.",
+      "where": "3D window ▶ vertical toggle icons ▶ Render",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-2d-measurements",
+      "area": "config",
+      "name": "Show 2D measurements on the garment",
+      "name_es": "Mostrar medidas 2D sobre la prenda",
+      "ref": "Show 2D Measurements",
+      "kind": "action",
+      "summary": "Shows or hides, on the 3D garment, the measurement lines created in 2D with the point-of-measure tool.",
+      "summary_es": "Muestra u oculta, en la prenda 3D, las líneas de medida creadas en 2D con la herramienta de puntos de medida.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-3d-pen-avatar",
+      "area": "config",
+      "name": "Show 3D pen lines on avatars",
+      "name_es": "Mostrar trazos de lápiz 3D en avatares",
+      "ref": "Show 3D Pen (Avatar)",
+      "kind": "action",
+      "summary": "Shows or hides the 3D lines drawn on the avatar.",
+      "summary_es": "Muestra u oculta las líneas 3D dibujadas en el avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-3d-pen-garment",
+      "area": "config",
+      "name": "Show 3D pen lines on garments",
+      "name_es": "Mostrar trazos de lápiz 3D en prendas",
+      "ref": "Show 3D Pen (Garment)",
+      "kind": "action",
+      "summary": "Shows or hides the lines drawn on the garment with the 3D pen.",
+      "summary_es": "Muestra u oculta las líneas dibujadas en la prenda con el lápiz 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-3d-shadow",
+      "area": "config",
+      "name": "Show 3D shadow",
+      "name_es": "Mostrar sombra 3D",
+      "ref": "Show 3D Shadow",
+      "kind": "action",
+      "summary": "Shows or hides the shadows cast in the 3D view.",
+      "summary_es": "Muestra u oculta las sombras proyectadas en la vista 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Environment ▶ Show 3D Shadow; Main Menu ▶ Display ▶ Environment ▶ Show 3D Shadow",
+      "behaviour": [
+        "The toolbar icon exists from 5.1; the menu path is older.",
+        "In the separate viewer application the same toggle is at Main Menu ▶ Display ▶ Environment ▶ Show 3D Shadow."
+      ],
+      "since": "5.1",
+      "sources": [
+        115001025968,
+        115005764467,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-archived-pattern",
+      "area": "config",
+      "name": "Show archived patterns",
+      "name_es": "Mostrar patrones archivados",
+      "ref": "Show Archived Pattern",
+      "kind": "action",
+      "summary": "Shows or hides pattern pieces that have been archived.",
+      "summary_es": "Muestra u oculta las piezas de patrón que se han archivado.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "behaviour": [
+        "The toggle-icon article prints Shift+C beside this item as well, the same key it gives for Show Garment; the shortcut is therefore left unrecorded."
+      ],
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-arrangement-points",
+      "area": "config",
+      "name": "Show arrangement points",
+      "name_es": "Mostrar puntos de colocación",
+      "ref": "Show Arrangement Points",
+      "kind": "action",
+      "summary": "Shows or hides the arrangement points around the avatar.",
+      "summary_es": "Muestra u oculta los puntos de disposición alrededor del avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "shortcut": "Shift+F",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-avatar",
+      "area": "config",
+      "name": "Show avatars",
+      "name_es": "Mostrar avatares",
+      "ref": "Show Avatar",
+      "kind": "action",
+      "summary": "Shows or hides avatars.",
+      "summary_es": "Muestra u oculta los avatares.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "shortcut": "Shift+A",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-avatar-joints",
+      "area": "config",
+      "name": "Show avatar joints",
+      "name_es": "Mostrar articulaciones del avatar",
+      "ref": "Show Avatar Joints (X-ray Joints)",
+      "kind": "action",
+      "summary": "Shows or hides the see-through skeleton joints used for posing.",
+      "summary_es": "Muestra u oculta las articulaciones translúcidas del esqueleto que se usan para cambiar la pose.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "shortcut": "Shift+X",
+      "behaviour": [
+        "One article calls them X-ray joints, the other IK joints.",
+        "Avatar gizmos appear only while this is on, or for avatars loaded from OBJ files."
+      ],
+      "sources": [
+        115001025968,
+        115002802728,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-avatar-measures",
+      "area": "config",
+      "name": "Show avatar measurements",
+      "name_es": "Mostrar medidas del avatar",
+      "ref": "Show Avatar Measures",
+      "kind": "action",
+      "summary": "Shows or hides measurements taken on the avatar.",
+      "summary_es": "Muestra u oculta las medidas tomadas en el avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-baselines",
+      "area": "config",
+      "name": "Show baselines (3D)",
+      "name_es": "Mostrar líneas base (3D)",
+      "ref": "Show Baselines",
+      "kind": "action",
+      "summary": "Shows or hides baselines on the 3D garment.",
+      "summary_es": "Muestra u oculta las líneas base de la prenda 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-bond-skive",
+      "area": "config",
+      "name": "Show bonding and skiving",
+      "name_es": "Mostrar termosellado y rebajado",
+      "ref": "Show Bond/Skive",
+      "kind": "action",
+      "summary": "Shows or hides the bond/skive areas that were applied in the 2D window.",
+      "summary_es": "Muestra u oculta las zonas de pegado/rebajado que se aplicaron en la ventana 2D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Trim",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-bounding-volumes",
+      "area": "config",
+      "name": "Show bounding volumes",
+      "name_es": "Mostrar volúmenes envolventes",
+      "ref": "Show Bounding Volumes",
+      "kind": "action",
+      "summary": "Shows or hides the avatar's bounding volumes.",
+      "summary_es": "Muestra u oculta los volúmenes envolventes del avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-button",
+      "area": "config",
+      "name": "Show buttons and buttonholes",
+      "name_es": "Mostrar botones y ojales",
+      "ref": "Show Button",
+      "kind": "action",
+      "summary": "Shows or hides buttons and buttonholes.",
+      "summary_es": "Muestra u oculta los botones y los ojales.",
+      "where": "3D window ▶ vertical toggle icons ▶ Trim",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-camera",
+      "area": "config",
+      "name": "Show imported cameras",
+      "name_es": "Mostrar cámaras importadas",
+      "ref": "Show Camera",
+      "kind": "action",
+      "summary": "Displays cameras that came in with an FBX import as objects in the 3D view.",
+      "summary_es": "Muestra como objetos en la vista 3D las cámaras que llegaron con una importación FBX.",
+      "where": "Main Menu ▶ Display ▶ Environment ▶ Show Camera",
+      "sources": [
+        115000468448
+      ]
+    },
+    {
+      "key": "config.display3d.show-fitting-suit",
+      "area": "config",
+      "name": "Show avatar fitting suit",
+      "name_es": "Mostrar traje de ajuste del avatar",
+      "ref": "Show Avatar Fitting Suit",
+      "kind": "action",
+      "summary": "Shows or hides the fitting suit created for the avatar.",
+      "summary_es": "Muestra u oculta el traje de prueba creado para el avatar.",
+      "where": "3D window ▶ vertical toggle icons ▶ Avatar",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-frame-rate",
+      "area": "config",
+      "name": "Show simulation speed",
+      "name_es": "Mostrar velocidad de simulación",
+      "ref": "Show Frame Rate",
+      "kind": "action",
+      "summary": "Displays the simulation speed in frames per second, with scene counts, in a corner of the 3D view.",
+      "summary_es": "Muestra la velocidad de simulación en fotogramas por segundo, junto con las cifras de la escena, en una esquina de la vista 3D.",
+      "where": "Main Menu ▶ Display ▶ Environment ▶ Show Frame Rate",
+      "behaviour": [
+        "Drawn in the lower-left corner of the 3D view.",
+        "While simulating it lists the speed and the number of patterns, trims and sewing lines (the counts since 6.2); the performance article's example also shows the vertex count.",
+        "The vendor's guideline is 25 to 30 FPS when simulating the default garment that loads at start-up.",
+        "One article gives the path under Main Menu ▶ Display, the performance article under Settings ▶ Display ▶ Environment."
+      ],
+      "sources": [
+        115000446367,
+        23390057463577
+      ]
+    },
+    {
+      "key": "config.display3d.show-fur-strand",
+      "area": "config",
+      "name": "Show fur strands",
+      "name_es": "Mostrar hebras de pelo",
+      "ref": "Show Fur Strand",
+      "kind": "action",
+      "summary": "Shows or hides scene components whose material type is Fur Strand.",
+      "summary_es": "Muestra u oculta los componentes de la escena cuyo tipo de material es Fur Strand.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment Rendering Option",
+      "sources": [
+        115001025968
+      ]
+    },
+    {
+      "key": "config.display3d.show-garment",
+      "area": "config",
+      "name": "Show garments",
+      "name_es": "Mostrar prendas",
+      "ref": "Show Garment",
+      "kind": "action",
+      "summary": "Shows or hides the garments in the 3D view.",
+      "summary_es": "Muestra u oculta las prendas en la vista 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "shortcut": "Shift+C",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-garment-measurements",
+      "area": "config",
+      "name": "Show garment measurements",
+      "name_es": "Mostrar medidas de la prenda",
+      "ref": "Show Garment Measurements",
+      "kind": "action",
+      "summary": "Shows or hides measurements taken on the 3D garment.",
+      "summary_es": "Muestra u oculta las medidas tomadas en la prenda 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-graphics",
+      "area": "config",
+      "name": "Show graphics (3D)",
+      "name_es": "Mostrar gráficos (3D)",
+      "ref": "Show Graphics",
+      "kind": "action",
+      "summary": "Shows or hides graphics placed on the garment.",
+      "summary_es": "Muestra u oculta los gráficos colocados en la prenda.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968
+      ]
+    },
+    {
+      "key": "config.display3d.show-grid",
+      "area": "config",
+      "name": "Show composition grid",
+      "name_es": "Mostrar cuadrícula de composición",
+      "ref": "Show Grid",
+      "kind": "action",
+      "summary": "Overlays a 3 by 3 grid on the 3D view.",
+      "summary_es": "Superpone una cuadrícula de 3 por 3 a la vista 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Environment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-ground-grid",
+      "area": "config",
+      "name": "Show ground grid",
+      "name_es": "Mostrar cuadrícula del suelo",
+      "ref": "Show Ground Grid",
+      "kind": "action",
+      "summary": "Shows a grid on the floor of the 3D view.",
+      "summary_es": "Muestra una cuadrícula en el suelo de la vista 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Environment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-internal-lines",
+      "area": "config",
+      "name": "Show internal lines (3D)",
+      "name_es": "Mostrar líneas internas (3D)",
+      "ref": "Show Internal Lines",
+      "kind": "action",
+      "summary": "Shows or hides internal lines on the 3D garment.",
+      "summary_es": "Muestra u oculta las líneas internas de la prenda 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-knitwear",
+      "area": "config",
+      "name": "Show knitwear",
+      "name_es": "Mostrar punto",
+      "ref": "Show Knitwear",
+      "kind": "action",
+      "summary": "Shows or hides scene components whose material type is Knitwear.",
+      "summary_es": "Muestra u oculta los componentes de la escena cuyo tipo de material es Knitwear.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment Rendering Option",
+      "since": "2024.0",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-light-3d",
+      "area": "config",
+      "name": "Show 3D light controller",
+      "name_es": "Mostrar controlador de luz 3D",
+      "ref": "Show Light (3D)",
+      "kind": "action",
+      "summary": "Shows the controller for the lights of the 3D view.",
+      "summary_es": "Muestra el controlador de las luces de la vista 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Environment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-light-render",
+      "area": "config",
+      "name": "Show render lights",
+      "name_es": "Mostrar luces de render",
+      "ref": "Show Light (Render)",
+      "kind": "action",
+      "summary": "Makes the render-only light objects visible in the 3D view.",
+      "summary_es": "Hace visibles en la vista 3D los objetos de luz que solo se usan para el render.",
+      "where": "3D window ▶ vertical toggle icons ▶ Environment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-pins",
+      "area": "config",
+      "name": "Show pins",
+      "name_es": "Mostrar alfileres",
+      "ref": "Show Pins",
+      "kind": "action",
+      "summary": "Shows or hides pins.",
+      "summary_es": "Muestra u oculta los alfileres.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-pipings",
+      "area": "config",
+      "name": "Show pipings",
+      "name_es": "Mostrar vivos",
+      "ref": "Show All Pipings",
+      "kind": "action",
+      "summary": "Shows or hides all piping.",
+      "summary_es": "Muestra u oculta todos los ribetes.",
+      "where": "3D window ▶ vertical toggle icons ▶ Trim",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-puckering",
+      "area": "config",
+      "name": "Show puckering (3D)",
+      "name_es": "Mostrar fruncido de costura (3D)",
+      "ref": "Show Puckering",
+      "kind": "action",
+      "summary": "Shows or hides seam puckering on the 3D garment.",
+      "summary_es": "Muestra u oculta el arrugado de las costuras en la prenda 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Trim",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-seamlines",
+      "area": "config",
+      "name": "Show 3D seam lines",
+      "name_es": "Mostrar líneas de costura 3D",
+      "ref": "Show Seamlines (Show 3D Seamlines)",
+      "kind": "action",
+      "summary": "Shows or hides seam lines on the 3D garment.",
+      "summary_es": "Muestra u oculta las líneas de costura de la prenda 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "shortcut": "Shift+S",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-threads",
+      "area": "config",
+      "name": "Show sewing threads",
+      "name_es": "Mostrar hilos de costura",
+      "ref": "Show Threads",
+      "kind": "action",
+      "summary": "Shows or hides the connector lines that join sewn edges from pattern to pattern.",
+      "summary_es": "Muestra u oculta las líneas conectoras que unen los bordes cosidos de un patrón a otro.",
+      "where": "3D window ▶ vertical toggle icons ▶ 3D Garment",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-trims",
+      "area": "config",
+      "name": "Show trims",
+      "name_es": "Mostrar fornituras",
+      "ref": "Show All Trims",
+      "kind": "action",
+      "summary": "Shows or hides every trim in the scene.",
+      "summary_es": "Muestra u oculta todos los adornos de la escena.",
+      "where": "3D window ▶ vertical toggle icons ▶ Trim",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-wind-controller",
+      "area": "config",
+      "name": "Show wind controllers",
+      "name_es": "Mostrar controladores de viento",
+      "ref": "Show Wind Controller",
+      "kind": "action",
+      "summary": "Shows wind controllers in the 3D view.",
+      "summary_es": "Muestra los controladores de viento en la vista 3D.",
+      "where": "3D window ▶ vertical toggle icons ▶ Environment ▶ Show Wind Controller; Main Menu ▶ Display ▶ Environment ▶ Show Wind Controller",
+      "sources": [
+        115001025968,
+        115004873268,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.show-window-size",
+      "area": "config",
+      "name": "Show 3D window pixel size",
+      "name_es": "Mostrar tamaño en píxeles de la ventana 3D",
+      "ref": "Show 3D Garment Window Size",
+      "kind": "action",
+      "summary": "Displays the width and height of the 3D window in pixels.",
+      "summary_es": "Muestra la anchura y la altura de la ventana 3D en píxeles.",
+      "where": "Main Menu ▶ Display ▶ Environment ▶ Show 3D Garment Window Size",
+      "shortcut": "F9",
+      "behaviour": [
+        "The values appear at the right-hand side and at the bottom of the window.",
+        "Running the command again turns the display off."
+      ],
+      "sources": [
+        115000470248
+      ]
+    },
+    {
+      "key": "config.display3d.strain-map",
+      "area": "config",
+      "name": "Strain map",
+      "name_es": "Mapa de deformación",
+      "ref": "Strain Map",
+      "kind": "mode",
+      "summary": "Colours the garment by how much the fabric is stretched by external forces, as a percentage.",
+      "summary_es": "Colorea la prenda según cuánto se estira el tejido por las fuerzas externas, en porcentaje.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Fit Maps",
+      "shortcut": "Alt+7",
+      "behaviour": [
+        "The scale starts at 100% for zero strain.",
+        "Looks only at how far the pattern pieces are distorted in size, not at the fabric's physical properties."
+      ],
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.stress-map",
+      "area": "config",
+      "name": "Stress map",
+      "name_es": "Mapa de tensión",
+      "ref": "Stress Map",
+      "kind": "mode",
+      "summary": "Colours the garment by the force per unit area acting along the fabric grain, with numeric values in kPa.",
+      "summary_es": "Colorea la prenda según la fuerza por unidad de área que actúa a lo largo del hilo del tejido, con valores numéricos en kPa.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Fit Maps",
+      "shortcut": "Alt+6",
+      "behaviour": [
+        "Takes both the pattern dimensions and the physical properties of the assigned fabric into account."
+      ],
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.style-monochrome",
+      "area": "config",
+      "name": "Monochrome surface",
+      "name_es": "Superficie monocroma",
+      "ref": "Monochrome Surface",
+      "kind": "mode",
+      "summary": "Draws fabrics without their texture maps.",
+      "summary_es": "Dibuja los tejidos sin sus mapas de textura.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "shortcut": "Alt+4",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.style-random-color",
+      "area": "config",
+      "name": "Random colour per pattern (3D)",
+      "name_es": "Color aleatorio por patrón (3D)",
+      "ref": "Random Color Surface",
+      "kind": "mode",
+      "summary": "Gives every pattern piece a different random colour so pieces are easy to tell apart.",
+      "summary_es": "Asigna a cada pieza del patrón un color aleatorio distinto para que las piezas se distingan fácilmente.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "shortcut": "Alt+W",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.style-textured",
+      "area": "config",
+      "name": "Textured surface",
+      "name_es": "Superficie texturizada",
+      "ref": "Textured Surface",
+      "kind": "mode",
+      "summary": "Draws fabrics with their textures but without thickness.",
+      "summary_es": "Dibuja los tejidos con sus texturas pero sin grosor.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "shortcut": "Alt+2",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.style-thick-monochrome",
+      "area": "config",
+      "name": "Thick monochrome surface",
+      "name_es": "Superficie monocroma con grosor",
+      "ref": "Thick Monochrome Surface",
+      "kind": "mode",
+      "summary": "Draws fabrics without their texture maps but with thickness.",
+      "summary_es": "Dibuja los tejidos sin sus mapas de textura pero con grosor.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "shortcut": "Alt+3",
+      "sources": [
+        115001025968
+      ]
+    },
+    {
+      "key": "config.display3d.style-thick-textured",
+      "area": "config",
+      "name": "Thick textured surface",
+      "name_es": "Superficie texturizada con grosor",
+      "ref": "Thick Textured Surface",
+      "kind": "mode",
+      "summary": "Draws fabrics with their textures and with thickness.",
+      "summary_es": "Dibuja los tejidos con sus texturas y con grosor.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "shortcut": "Alt+1",
+      "behaviour": [
+        "Thickness shown is the fabric's own thickness plus any additional render thickness set on pattern pieces."
+      ],
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.style-thick-textured-back",
+      "area": "config",
+      "name": "Thick textured surface, back side",
+      "name_es": "Superficie texturizada con grosor, reverso",
+      "ref": "Thick Textured Surface (Back)",
+      "kind": "mode",
+      "summary": "Draws the texture, graphics and topstitches assigned to the back face of the garment instead of the front.",
+      "summary_es": "Dibuja la textura, los gráficos y los pespuntes asignados a la cara posterior de la prenda en lugar de a la frontal.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.display3d.style-translucent",
+      "area": "config",
+      "name": "Translucent surface",
+      "name_es": "Superficie translúcida",
+      "ref": "Translucent Surface",
+      "kind": "mode",
+      "summary": "Draws every fabric partly see-through.",
+      "summary_es": "Dibuja cada tejido parcialmente transparente.",
+      "where": "3D window ▶ vertical toggle icons ▶ Garment Rendering Style",
+      "shortcut": "Alt+5",
+      "sources": [
+        115001025968,
+        29838353719321
+      ]
+    },
+    {
+      "key": "config.help-menu",
+      "area": "config",
+      "name": "Help menu",
+      "name_es": "Menú Ayuda",
+      "ref": "Help",
+      "kind": "action",
+      "summary": "Menu entries that open the online help centre: manuals, lessons, FAQ and community.",
+      "summary_es": "Entradas de menú que abren el centro de ayuda en línea: manuales, lecciones, FAQ y comunidad.",
+      "where": "Main Menu ▶ Help",
+      "since": "5.0.0",
+      "sources": [
+        115000409987
+      ]
+    },
+    {
+      "key": "config.history",
+      "area": "config",
+      "name": "History window",
+      "name_es": "Ventana de historial",
+      "ref": "History Window",
+      "kind": "panel",
+      "summary": "Lists the steps of the work session so the user can step back to an earlier point, and keeps saved 3D states for review and comparison.",
+      "summary_es": "Enumera los pasos de la sesión de trabajo para que el usuario pueda volver a un punto anterior, y guarda estados 3D para revisarlos y compararlos.",
+      "where": "History Window",
+      "sources": [
+        115002568427
+      ]
+    },
+    {
+      "key": "config.history.delete-3d-state",
+      "area": "config",
+      "name": "Delete a 3D state",
+      "name_es": "Eliminar un estado 3D",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a saved 3D state from the list.",
+      "summary_es": "Elimina un estado 3D guardado de la lista.",
+      "where": "History Window ▶ right-click a 3D State ▶ Delete",
+      "sources": [
+        115002568427
+      ]
+    },
+    {
+      "key": "config.history.load-3d-state",
+      "area": "config",
+      "name": "Restore a saved 3D state",
+      "name_es": "Restaurar un estado 3D guardado",
+      "ref": "3D State",
+      "kind": "action",
+      "summary": "Returns the 3D garment to a previously saved state.",
+      "summary_es": "Devuelve la prenda 3D a un estado guardado anteriormente.",
+      "where": "History Window ▶ 3D State ▶ double-click a state",
+      "behaviour": [
+        "A confirmation warns that loading a 3D state deletes the current history; the garment is reverted only after OK.",
+        "The manual says states are saved for review and comparison but does not describe the save command in this article."
+      ],
+      "sources": [
+        115002568427
+      ]
+    },
+    {
+      "key": "config.history.rename-3d-state",
+      "area": "config",
+      "name": "Rename a 3D state",
+      "name_es": "Renombrar un estado 3D",
+      "ref": "Rename",
+      "kind": "action",
+      "summary": "Makes the name of a saved 3D state editable in place.",
+      "summary_es": "Permite editar en el sitio el nombre de un estado 3D guardado.",
+      "where": "History Window ▶ right-click a 3D State ▶ Rename",
+      "sources": [
+        115002568427
+      ]
+    },
+    {
+      "key": "config.library",
+      "area": "config",
+      "name": "Asset library window",
+      "name_es": "Ventana de biblioteca de recursos",
+      "ref": "New Library (Beta)",
+      "kind": "panel",
+      "summary": "A floating or dockable browser for garments, avatars, fabrics, trims and scenes, covering built-in assets, community assets, cloud content and the user's own folders.",
+      "summary_es": "Un navegador flotante o acoplable para prendas, avatares, tejidos, adornos y escenas, que abarca los recursos integrados, los recursos de la comunidad, el contenido en la nube y las carpetas propias del usuario.",
+      "where": "CLO Library button at the top right of the main window",
+      "shortcut": "Y",
+      "behaviour": [
+        "The Y key opens and closes the window.",
+        "It can be opened only when needed, leaving the 2D and 3D windows more room the rest of the time.",
+        "Offered as a beta alongside the earlier Library window; general availability is announced as later.",
+        "Double-clicking an asset, or dragging it into the application, opens it at once."
+      ],
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library-classic",
+      "area": "config",
+      "name": "Classic library window",
+      "name_es": "Ventana de biblioteca clásica",
+      "ref": "Library Window",
+      "kind": "panel",
+      "summary": "The original file browser panel: registered folders are shown as a tree and their files open by double-click or by dragging into the 3D window.",
+      "summary_es": "El panel original del explorador de archivos: las carpetas registradas se muestran como un árbol y sus archivos se abren con doble clic o arrastrándolos a la ventana 3D.",
+      "where": "Library Window",
+      "behaviour": [
+        "Hovering over a project or garment thumbnail previews its front, back and side views.",
+        "Sub-folders of a registered folder are shown as a tree."
+      ],
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.add-folder",
+      "area": "config",
+      "name": "Add folder to library",
+      "name_es": "Añadir carpeta a la biblioteca",
+      "ref": "Add Folder",
+      "kind": "action",
+      "summary": "Registers a frequently used folder so its files are reachable from the library.",
+      "summary_es": "Registra una carpeta de uso frecuente para poder acceder a sus archivos desde la biblioteca.",
+      "where": "Library Window ▶ Add Folder",
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.download",
+      "area": "config",
+      "name": "Download default library files",
+      "name_es": "Descargar archivos predeterminados",
+      "ref": "Download",
+      "kind": "action",
+      "summary": "Fetches newly published default files, either all at once or selectively.",
+      "summary_es": "Descarga los archivos predeterminados publicados recientemente, todos a la vez o de forma selectiva.",
+      "where": "Library Window ▶ Download",
+      "behaviour": [
+        "Folders that contain new files are marked with an 'N' sign and can be downloaded individually."
+      ],
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.folder-thumbnail",
+      "area": "config",
+      "name": "Custom folder thumbnail",
+      "name_es": "Miniatura de carpeta personalizada",
+      "ref": "CLOicon_FolderName",
+      "kind": "setting",
+      "summary": "A folder shows a custom picture in the library when an image named after the folder with a fixed prefix is placed inside it.",
+      "summary_es": "Una carpeta muestra una imagen personalizada en la biblioteca cuando se coloca dentro una imagen con un prefijo fijo seguido del nombre de la carpeta.",
+      "where": "File system: the folder registered in the library",
+      "behaviour": [
+        "The image must be named with the prefix followed by the folder name, e.g. CLOicon_Avatar for a folder called Avatar."
+      ],
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.refresh",
+      "area": "config",
+      "name": "Refresh library",
+      "name_es": "Actualizar biblioteca",
+      "ref": "Refresh",
+      "kind": "action",
+      "summary": "Re-reads the registered folders so that added or deleted folders and files show up.",
+      "summary_es": "Vuelve a leer las carpetas registradas para que aparezcan las carpetas y los archivos añadidos o eliminados.",
+      "where": "Library Window ▶ Refresh",
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.reset",
+      "area": "config",
+      "name": "Reset library folders",
+      "name_es": "Restablecer carpetas de la biblioteca",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Clears the folders registered in the library back to the default set.",
+      "summary_es": "Restablece al conjunto predeterminado las carpetas registradas en la biblioteca.",
+      "where": "Library Window ▶ Reset",
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.search",
+      "area": "config",
+      "name": "Search the library",
+      "name_es": "Buscar en la biblioteca",
+      "ref": "Search",
+      "kind": "action",
+      "summary": "Finds files by name inside the library.",
+      "summary_es": "Busca archivos por nombre dentro de la biblioteca.",
+      "where": "Library Window ▶ Search",
+      "params": [
+        {
+          "name": "Search text",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library-classic.view-mode",
+      "area": "config",
+      "name": "Library list or icon view",
+      "name_es": "Vista de lista o iconos",
+      "ref": "List / Icon",
+      "kind": "mode",
+      "summary": "Switches the library between a list and a thumbnail grid.",
+      "summary_es": "Alterna la biblioteca entre una lista y una cuadrícula de miniaturas.",
+      "where": "Library Window ▶ List / Icon",
+      "params": [
+        {
+          "name": "View",
+          "type": "enum",
+          "range": "List | Icon"
+        }
+      ],
+      "sources": [
+        115000527827
+      ]
+    },
+    {
+      "key": "config.library.categories",
+      "area": "config",
+      "name": "Library asset categories",
+      "name_es": "Categorías de recursos de la biblioteca",
+      "ref": "Garment, Avatar, Fabric, Trim, Scene",
+      "kind": "asset",
+      "summary": "Library content is sorted into five categories, each offering the vendor's default assets and community assets from the marketplace.",
+      "summary_es": "El contenido de la biblioteca se ordena en cinco categorías, y cada una ofrece los recursos predeterminados del fabricante y los recursos de la comunidad del marketplace.",
+      "where": "Library window ▶ category list",
+      "params": [
+        {
+          "name": "Category",
+          "type": "enum",
+          "range": "Garment | Avatar | Fabric | Trim | Scene"
+        }
+      ],
+      "behaviour": [
+        "Only free community items are listed for direct use.",
+        "Items the user has already obtained are found under a separate purchases tab."
+      ],
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library.cloud-account",
+      "area": "config",
+      "name": "Cloud tab of the library",
+      "name_es": "Pestaña de nube de la biblioteca",
+      "ref": "CLO-SET tab",
+      "kind": "panel",
+      "summary": "Links a cloud account to the library so its content can be browsed and opened from inside the application.",
+      "summary_es": "Vincula una cuenta en la nube a la biblioteca para poder explorar y abrir su contenido desde la propia aplicación.",
+      "where": "Library window ▶ CLO-SET tab ▶ Sign In",
+      "behaviour": [
+        "Double-clicking a cloud item opens it.",
+        "The Profile button changes, switches or removes the linked account."
+      ],
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library.custom",
+      "area": "config",
+      "name": "Custom library",
+      "name_es": "Biblioteca personalizada",
+      "ref": "Create New Library",
+      "kind": "action",
+      "summary": "Creates a user library tab and fills it with folders from the computer, for keeping one's own assets at hand.",
+      "summary_es": "Crea una pestaña de biblioteca de usuario y la llena con carpetas del ordenador para tener los recursos propios a mano.",
+      "where": "Library window ▶ Create New Library (+) button at the top ▶ Add Folder",
+      "behaviour": [
+        "A custom library tab is renamed by right-clicking it and choosing Rename, or by double-clicking the tab and typing."
+      ],
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library.default-assets",
+      "area": "config",
+      "name": "Built-in asset set",
+      "name_es": "Conjunto de recursos incluidos",
+      "ref": "CLO Library default assets",
+      "kind": "asset",
+      "summary": "The content shipped with the product: male, female and child avatars, basic T-shirt patterns, accessories such as shoes and hair, emulated fabrics, trims and hardware such as zipper pullers and rings.",
+      "summary_es": "El contenido incluido con el producto: avatares masculino, femenino e infantil, patrones básicos de camiseta, accesorios como zapatos y pelo, tejidos emulados, adornos y herrajes como tiradores de cremallera y anillas.",
+      "where": "Library window; CONNECT tab for marketplace content",
+      "behaviour": [
+        "More assets (patterns, fabrics, accessories including hangers and racks, avatars, motions, poses, background scenes) come from the marketplace, free or paid, and can be searched from the library's CONNECT tab.",
+        "Downloaded marketplace assets are usable directly in a project."
+      ],
+      "sources": [
+        115015461808,
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library.dock",
+      "area": "config",
+      "name": "Dock or float the library",
+      "name_es": "Acoplar o flotar la biblioteca",
+      "ref": "Dock / Float",
+      "kind": "action",
+      "summary": "Attaches the library window to the workspace or releases it as a free-floating window.",
+      "summary_es": "Acopla la ventana de la biblioteca al espacio de trabajo o la libera como ventana flotante.",
+      "where": "Library window ▶ Dock / Float button at the top right",
+      "behaviour": [
+        "Docking places it on the left side by default, or at the position where it was last docked.",
+        "While docked it can be dragged to any other place in the workspace."
+      ],
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library.preview",
+      "area": "config",
+      "name": "Large asset preview",
+      "name_es": "Vista previa ampliada del recurso",
+      "ref": "Show Preview",
+      "kind": "action",
+      "summary": "Shows the selected library file as a larger thumbnail.",
+      "summary_es": "Muestra el archivo seleccionado de la biblioteca como una miniatura más grande.",
+      "where": "Library window ▶ Show Preview button",
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.library.transfer-favorites",
+      "area": "config",
+      "name": "Import favourites from the old library",
+      "name_es": "Importar favoritos de la biblioteca antigua",
+      "ref": "Transfer Previous Favorites",
+      "kind": "action",
+      "summary": "Brings the folders that were registered as favourites in the earlier Library window into the new library.",
+      "summary_es": "Traslada a la nueva biblioteca las carpetas que estaban registradas como favoritas en la antigua ventana Library.",
+      "where": "Library window ▶ Create New Library ▶ Transfer Previous Favorites",
+      "sources": [
+        38939105493785
+      ]
+    },
+    {
+      "key": "config.main-menu",
+      "area": "config",
+      "name": "Main menu",
+      "name_es": "Menú principal",
+      "ref": "Main Menu",
+      "kind": "panel",
+      "summary": "The menu bar at the top left of the application that lists the commands of every function area.",
+      "summary_es": "La barra de menús de la esquina superior izquierda de la aplicación, que enumera los comandos de cada área de funciones.",
+      "where": "Top left of the main window",
+      "sources": [
+        115000409987
+      ]
+    },
+    {
+      "key": "config.mode.emulator",
+      "area": "config",
+      "name": "Fabric emulator workspace",
+      "name_es": "Espacio de trabajo del emulador",
+      "ref": "Emulator",
+      "kind": "mode",
+      "summary": "A workspace for entering the measured values of fabrics tested with the vendor's fabric kit so they become simulation properties.",
+      "summary_es": "Un espacio de trabajo para introducir los valores medidos de los tejidos probados con el kit de tejidos del fabricante y convertirlos en propiedades de simulación.",
+      "where": "Mode dropdown at the upper right of the main window",
+      "behaviour": [
+        "The manual ties it to the older fabric testing kit (CLO Fabric Kit), the predecessor of the current kit."
+      ],
+      "sources": [
+        115000297567
+      ]
+    },
+    {
+      "key": "config.mode.print-layout",
+      "area": "config",
+      "name": "Print layout workspace",
+      "name_es": "Espacio de trabajo de marcada",
+      "ref": "Print Layout",
+      "kind": "mode",
+      "summary": "A workspace for placing patterns by hand on printed fabric to match artwork placement, working out fabric consumption and producing printable layouts.",
+      "summary_es": "Un espacio de trabajo para colocar los patrones a mano sobre el tejido estampado y hacer coincidir la colocación del estampado, calcular el consumo de tejido y generar composiciones imprimibles.",
+      "where": "Mode dropdown at the upper right of the main window",
+      "sources": [
+        115000297567
+      ]
+    },
+    {
+      "key": "config.mode.simulation",
+      "area": "config",
+      "name": "Simulation workspace",
+      "name_es": "Espacio de trabajo de simulación",
+      "ref": "Simulation",
+      "kind": "mode",
+      "summary": "The main workspace: patterns are drafted and edited in the 2D window while the 3D window drapes the garment, poses the avatar and hosts the other 3D tasks.",
+      "summary_es": "El espacio de trabajo principal: los patrones se dibujan y se editan en la ventana 2D, mientras que la ventana 3D viste la prenda, posa al avatar y alberga las demás tareas 3D.",
+      "where": "Mode dropdown at the upper right of the main window",
+      "sources": [
+        115000297567
+      ]
+    },
+    {
+      "key": "config.object-browser",
+      "area": "config",
+      "name": "Object browser",
+      "name_es": "Explorador de objetos",
+      "ref": "Object Browser",
+      "kind": "panel",
+      "summary": "A tabbed panel listing everything the scene uses in the 2D and 3D windows (scene tree, fabrics, graphics, fasteners, trims, soft trims, topstitches, puckerings, edge paints, fillers) with access to grading and points of measure.",
+      "summary_es": "Un panel con pestañas que enumera todo lo que la escena utiliza en las ventanas 2D y 3D (árbol de escena, tejidos, gráficos, cierres, adornos, adornos suaves, pespuntes, fruncidos, pinturas de borde y rellenos), con acceso al escalado y a los puntos de medida.",
+      "where": "Object Browser",
+      "behaviour": [
+        "Selecting an item here shows its properties in the Property Editor."
+      ],
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.edge-paint",
+      "area": "config",
+      "name": "Edge paint tab",
+      "name_es": "Pestaña Pintura de canto",
+      "ref": "Edge Paint",
+      "kind": "panel",
+      "summary": "Lists every edge-paint style the scene uses or holds; entries can be selected, added, copied and assigned.",
+      "summary_es": "Enumera todos los estilos de pintura de borde que la escena utiliza o contiene; las entradas se pueden seleccionar, añadir, copiar y asignar.",
+      "where": "Object Browser ▶ Edge Paint tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.fabric",
+      "area": "config",
+      "name": "Fabric tab",
+      "name_es": "Pestaña Tejido",
+      "ref": "Fabric",
+      "kind": "panel",
+      "summary": "Lists every fabric the scene uses or holds; entries can be selected, added, copied, assigned and reset.",
+      "summary_es": "Enumera todos los tejidos que la escena utiliza o contiene; las entradas se pueden seleccionar, añadir, copiar, asignar y restablecer.",
+      "where": "Object Browser ▶ Fabric tab",
+      "behaviour": [
+        "Fabrics can be reordered by dragging (since 4.1.0)."
+      ],
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.fastener",
+      "area": "config",
+      "name": "Fastener tab",
+      "name_es": "Pestaña Cierres",
+      "ref": "Fastener",
+      "kind": "panel",
+      "summary": "All fasteners in the scene in one tab: buttons, buttonholes, zippers, snap buttons and hook-and-loop, with select, add, copy and assign.",
+      "summary_es": "Todos los cierres de la escena en una sola pestaña: botones, ojales, cremalleras, botones de presión y velcro, con opciones de seleccionar, añadir, copiar y asignar.",
+      "where": "Object Browser ▶ Fastener tab",
+      "behaviour": [
+        "Replaces the separate Button, Buttonhole and Zipper tabs of earlier versions.",
+        "In the button section a Head | Hole switch in the section header flips between button heads and buttonholes.",
+        "In the hook-and-loop section a Hook | Loop switch in the header flips between the two sides.",
+        "Type chips at the top filter the list."
+      ],
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.filler",
+      "area": "config",
+      "name": "Filler tab",
+      "name_es": "Pestaña Rellenos",
+      "ref": "Filler",
+      "kind": "panel",
+      "summary": "Lists the scene's filler styles, of the kinds down and batting; entries can be selected, added, copied and assigned to quilting areas.",
+      "summary_es": "Enumera los estilos de relleno de la escena, de los tipos plumón y guata; las entradas se pueden seleccionar, añadir, copiar y asignar a zonas acolchadas.",
+      "where": "Object Browser ▶ Filler tab",
+      "behaviour": [
+        "Type chips at the top filter the list."
+      ],
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.grading",
+      "area": "config",
+      "name": "Grading tab",
+      "name_es": "Pestaña Escalado",
+      "ref": "Grading",
+      "kind": "panel",
+      "summary": "Where grade rules for the scene's garments are created, edited and assigned.",
+      "summary_es": "Donde se crean, se editan y se asignan las reglas de escalado de las prendas de la escena.",
+      "where": "Object Browser ▶ Grading tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.graphic",
+      "area": "config",
+      "name": "Graphic tab",
+      "name_es": "Pestaña Gráfico",
+      "ref": "Graphic",
+      "kind": "panel",
+      "summary": "Lists every graphic the scene uses or holds; entries can be selected, added, copied and assigned.",
+      "summary_es": "Enumera todos los gráficos que la escena utiliza o contiene; las entradas se pueden seleccionar, añadir, copiar y asignar.",
+      "where": "Object Browser ▶ Graphic tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.pom",
+      "area": "config",
+      "name": "Points of measure tab",
+      "name_es": "Pestaña Puntos de medida",
+      "ref": "POM",
+      "kind": "panel",
+      "summary": "Lists the scene's points of measure, which can be renamed and deleted here.",
+      "summary_es": "Enumera los puntos de medida de la escena, que aquí se pueden renombrar y eliminar.",
+      "where": "Object Browser ▶ POM tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.puckering",
+      "area": "config",
+      "name": "Puckering tab",
+      "name_es": "Pestaña Fruncido de costura",
+      "ref": "Puckering",
+      "kind": "panel",
+      "summary": "Lists every puckering style the scene uses or holds; entries can be selected, added, copied and assigned.",
+      "summary_es": "Enumera todos los estilos de fruncido que la escena usa o contiene; las entradas se pueden seleccionar, añadir, copiar y asignar.",
+      "where": "Object Browser ▶ Puckering tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.scene",
+      "area": "config",
+      "name": "Scene tab",
+      "name_es": "Pestaña Escena",
+      "ref": "Scene",
+      "kind": "panel",
+      "summary": "A tree of every component in the 2D and 3D windows, the quickest way to find or select one.",
+      "summary_es": "Un árbol con todos los componentes de las ventanas 2D y 3D, la forma más rápida de encontrar o seleccionar uno.",
+      "where": "Object Browser ▶ Scene tab",
+      "behaviour": [
+        "Items are listed in order of creation.",
+        "The Up and Down arrow keys move to the previous or next item, and the 2D window, the 3D window and the Property Editor follow the selection."
+      ],
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.soft-trim",
+      "area": "config",
+      "name": "Soft trim tab",
+      "name_es": "Pestaña Fornituras blandas",
+      "ref": "Soft Trim",
+      "kind": "panel",
+      "summary": "Lists the scene's soft trims, which are elastic-band styles; entries can be selected, added, copied and assigned.",
+      "summary_es": "Enumera los ribetes suaves de la escena, que son estilos de banda elástica; las entradas se pueden seleccionar, añadir, copiar y asignar.",
+      "where": "Object Browser ▶ Soft Trim tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.topstitch",
+      "area": "config",
+      "name": "Topstitch tab",
+      "name_es": "Pestaña Pespunte",
+      "ref": "Topstitch",
+      "kind": "panel",
+      "summary": "Lists every topstitch style the scene uses or holds; entries can be selected, added, copied and assigned.",
+      "summary_es": "Enumera todos los estilos de pespunte que la escena usa o contiene; las entradas se pueden seleccionar, añadir, copiar y asignar.",
+      "where": "Object Browser ▶ Topstitch tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.trim",
+      "area": "config",
+      "name": "Trim tab",
+      "name_es": "Pestaña Fornituras",
+      "ref": "Trim",
+      "kind": "panel",
+      "summary": "Lists the trims present in the scene; entries can be selected, added and copied.",
+      "summary_es": "Enumera los ribetes presentes en la escena; las entradas se pueden seleccionar, añadir y copiar.",
+      "where": "Object Browser ▶ Trim tab",
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.object-browser.type-chips",
+      "area": "config",
+      "name": "Type filter chips",
+      "name_es": "Chips de filtro por tipo",
+      "ref": "Sub-menu chips",
+      "kind": "action",
+      "summary": "Tabs that hold several kinds of item show chips at the top that restrict the list to chosen kinds.",
+      "summary_es": "Las pestañas que contienen varios tipos de elemento muestran chips en la parte superior que limitan la lista a los tipos elegidos.",
+      "where": "Object Browser ▶ Fastener or Filler tab ▶ chips at the top",
+      "params": [
+        {
+          "name": "Click a chip",
+          "type": "modifier",
+          "note": "Show only that type."
+        },
+        {
+          "name": "Shift+click a chip",
+          "type": "modifier",
+          "note": "Add or remove a type from the filter."
+        },
+        {
+          "name": "All",
+          "type": "modifier",
+          "note": "Show every type."
+        }
+      ],
+      "behaviour": [
+        "Styles are presented in one collapsible section per type."
+      ],
+      "sources": [
+        115000374247
+      ]
+    },
+    {
+      "key": "config.popup-menus",
+      "area": "config",
+      "name": "Right-click pop-up menus",
+      "name_es": "Menús emergentes de clic derecho",
+      "ref": "Pop-up Menu",
+      "kind": "panel",
+      "summary": "Context menus opened with the right mouse button in the 3D and 2D windows for fast access to commands that fit what is under the pointer.",
+      "summary_es": "Menús contextuales que se abren con el botón derecho del ratón en las ventanas 3D y 2D para acceder rápidamente a los comandos que corresponden a lo que hay bajo el puntero.",
+      "where": "Right-click in the 3D Garment Window or the 2D Pattern Window",
+      "behaviour": [
+        "3D window variants: environment menu (empty space), avatar menu and garment menu.",
+        "2D window variants: pattern-edit menu plus menus for a pattern, a line or point, and a seam line."
+      ],
+      "sources": [
+        115000409987
+      ]
+    },
+    {
+      "key": "config.property-editor",
+      "area": "config",
+      "name": "Property editor",
+      "name_es": "Editor de propiedades",
+      "ref": "Property Editor",
+      "kind": "panel",
+      "summary": "The inspector that shows and edits the properties of whatever is selected.",
+      "summary_es": "El inspector que muestra y edita las propiedades de lo que esté seleccionado.",
+      "where": "Property Editor",
+      "behaviour": [
+        "Its content follows the selection: pattern, internal shape, sewing line, stitch, sewing style, fabric (when picked in the fabric list), button, buttonhole, or avatar (its pattern-related properties).",
+        "Scene-wide pages are opened on request: simulation properties and wind properties from the 3D window's right-click menu, 2D window properties from the 2D window's right-click menu."
+      ],
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.property-editor.calculator",
+      "area": "config",
+      "name": "Calculator on numeric fields",
+      "name_es": "Calculadora en campos numéricos",
+      "ref": "Calculator",
+      "kind": "action",
+      "summary": "A small calculator opened from any numeric field; its result is written straight into the field.",
+      "summary_es": "Una pequeña calculadora que se abre desde cualquier campo numérico; su resultado se escribe directamente en el campo.",
+      "where": "Property Editor ▶ right-click a numeric field ▶ Calculator",
+      "since": "4.2.0",
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.property-editor.item-number",
+      "area": "config",
+      "name": "Item number field",
+      "name_es": "Campo de número de artículo",
+      "ref": "Item No.",
+      "kind": "property",
+      "summary": "A free field in every item's properties for recording its item number.",
+      "summary_es": "Un campo libre en las propiedades de cada elemento para anotar su número de elemento.",
+      "where": "Property Editor ▶ Item No.",
+      "params": [
+        {
+          "name": "Item No.",
+          "type": "text"
+        }
+      ],
+      "since": "5.2",
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.property-editor.simulation",
+      "area": "config",
+      "name": "Simulation properties page",
+      "name_es": "Página de propiedades de simulación",
+      "ref": "Simulation Property",
+      "kind": "panel",
+      "summary": "Shows the scene's simulation properties in the inspector, where they can be edited, saved to a file and loaded.",
+      "summary_es": "Muestra las propiedades de simulación de la escena en el inspector, donde se pueden editar, guardar en un archivo y cargar.",
+      "where": "Right-click pop-up menu on the 3D window ▶ Simulation Properties",
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.property-editor.unit-converter",
+      "area": "config",
+      "name": "Unit converter on numeric fields",
+      "name_es": "Conversor de unidades en campos numéricos",
+      "ref": "Convert",
+      "kind": "action",
+      "summary": "Turns the field calculator into a unit converter: type a number, pick source and target units, press = and apply the result with OK.",
+      "summary_es": "Convierte la calculadora del campo en un conversor de unidades: escribe un número, elige las unidades de origen y de destino, pulsa = y aplica el resultado con OK.",
+      "where": "Property Editor ▶ right-click a numeric field ▶ Calculator ▶ Convert",
+      "behaviour": [
+        "If the unit converted to differs from the unit the program is set to, the number is applied as a value in the program's unit, not in the converted unit."
+      ],
+      "since": "4.2.0",
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.property-editor.wind",
+      "area": "config",
+      "name": "Wind properties page",
+      "name_es": "Página de propiedades del viento",
+      "ref": "Wind Property",
+      "kind": "panel",
+      "summary": "Shows the wind properties in the inspector.",
+      "summary_es": "Muestra las propiedades del viento en el inspector.",
+      "where": "Right-click pop-up menu on the 3D window ▶ Wind Property",
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.property-editor.window-2d",
+      "area": "config",
+      "name": "2D window properties page",
+      "name_es": "Página de propiedades de la ventana 2D",
+      "ref": "2D Pattern Window Property",
+      "kind": "panel",
+      "summary": "Shows the properties of the 2D window (grid and related settings) in the inspector.",
+      "summary_es": "Muestra las propiedades de la ventana 2D (la rejilla y los ajustes relacionados) en el inspector.",
+      "where": "Right-click pop-up menu on the 2D window ▶ 2D Pattern Window Property",
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.render-properties-3d",
+      "area": "config",
+      "name": "3D view render properties",
+      "name_es": "Propiedades de render de la vista 3D",
+      "ref": "Render Properties (3D Window)",
+      "kind": "panel",
+      "summary": "The inspector page that controls how the real-time 3D view is drawn: transparency handling, background, floor grid and the viewport lights.",
+      "summary_es": "La página del inspector que controla cómo se dibuja la vista 3D en tiempo real: gestión de la transparencia, fondo, rejilla del suelo y las luces del visor.",
+      "where": "Property Editor, opened by the Quality Render toggle at the top of the 3D window; right-click the 3D window ▶ Render Properties (3D Window); Object Browser ▶ Scene ▶ Environment ▶ Render Properties (3D Window); Main Menu ▶ Render ▶ Render Properties (3D Window)",
+      "behaviour": [
+        "The values travel inside the project file, which keeps the garment's appearance identical between the desktop application and the online viewer (CLO-SET).",
+        "They affect the 3D window only; the offline V-Ray renderer has its own properties.",
+        "Clicking the Quality Render toggle both switches the render mode between Default and Quality and brings these properties into the Property Editor."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.render-properties-3d.arrow-key-step",
+      "area": "config",
+      "name": "3D arrow-key step",
+      "name_es": "Paso de las flechas en 3D",
+      "ref": "3D Arrow Key Movement",
+      "kind": "property",
+      "summary": "The distance a selected object travels in the 3D view for each press of an arrow key.",
+      "summary_es": "La distancia que recorre un objeto seleccionado en la vista 3D cada vez que se pulsa una tecla de flecha.",
+      "where": "Property Editor ▶ Render Properties (3D Window) ▶ 3D Grid ▶ 3D Arrow Key Movement",
+      "params": [
+        {
+          "name": "3D Arrow Key Movement",
+          "type": "length"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.render-properties-3d.background",
+      "area": "config",
+      "name": "3D view background",
+      "name_es": "Fondo de la vista 3D",
+      "ref": "Background",
+      "kind": "property",
+      "summary": "Sets what is drawn behind the scene in the 3D view: a flat colour, a picture or a texture.",
+      "summary_es": "Define lo que se dibuja detrás de la escena en la vista 3D: un color plano, una imagen o una textura.",
+      "where": "Property Editor ▶ Render Properties (3D Window) ▶ Background",
+      "params": [
+        {
+          "name": "Type",
+          "type": "enum",
+          "note": "Colour, picture or texture background; the manual does not list the exact option labels."
+        },
+        {
+          "name": "Image",
+          "type": "file",
+          "note": "Image used as the background."
+        },
+        {
+          "name": "Constrain Proportions",
+          "type": "bool",
+          "note": "Keeps the aspect ratio of the background image."
+        },
+        {
+          "name": "Color",
+          "type": "color"
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.render-properties-3d.file",
+      "area": "config",
+      "name": "3D render properties file",
+      "name_es": "Archivo de propiedades de render 3D",
+      "ref": ".3rp",
+      "kind": "format",
+      "summary": "Saves the 3D view render properties as a preset file and applies a saved one.",
+      "summary_es": "Guarda las propiedades de render de la vista 3D como un archivo de preajuste y aplica uno ya guardado.",
+      "where": "Property Editor ▶ Save / Open icons at the top; File ▶ Open; drag into the 3D window; Library window",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": ".3rp"
+        }
+      ],
+      "behaviour": [
+        "A .3rp file can be applied in four ways: the Open icon of the Property Editor, File ▶ Open, a drop onto the 3D view, or a pick in the library."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.render-properties-3d.grid",
+      "area": "config",
+      "name": "3D floor grid",
+      "name_es": "Cuadrícula del suelo 3D",
+      "ref": "3D Grid",
+      "kind": "property",
+      "summary": "Toggles the floor grid of the 3D view and sets the brightness of its lines and axes.",
+      "summary_es": "Activa o desactiva la rejilla del suelo de la vista 3D y ajusta el brillo de sus líneas y ejes.",
+      "where": "Property Editor ▶ Render Properties (3D Window) ▶ 3D Grid",
+      "params": [
+        {
+          "name": "Show 3D Grid",
+          "type": "bool"
+        },
+        {
+          "name": "3D Grid Brightness",
+          "type": "number",
+          "note": "Brightness of the axes and of the grid lines."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.render-properties-3d.light",
+      "area": "config",
+      "name": "3D view lights",
+      "name_es": "Luces de la vista 3D",
+      "ref": "3D Light",
+      "kind": "property",
+      "summary": "The lights of the real-time 3D view: an environment light and a directional light, each with its own controls.",
+      "summary_es": "Las luces de la vista 3D en tiempo real: una luz de entorno y una luz direccional, cada una con sus propios controles.",
+      "where": "Property Editor ▶ Render Properties (3D Window) ▶ 3D Light",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Light Type",
+          "type": "enum",
+          "range": "Environment Light | Directional Light"
+        },
+        {
+          "name": "Intensity / Angle",
+          "type": "number",
+          "note": "For the environment light."
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "note": "For the directional light."
+        }
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.render-properties-3d.transparency",
+      "area": "config",
+      "name": "Transparent object rendering",
+      "name_es": "Render de objetos transparentes",
+      "ref": "Transparent Object Rendering",
+      "kind": "property",
+      "summary": "Chooses whether overlapping see-through surfaces (sheer fabric, hair, transparent trims) are sorted correctly in the 3D view, separately for the Default and the Quality render mode.",
+      "summary_es": "Elige si las superficies translúcidas que se solapan (tejido vaporoso, pelo, ribetes transparentes) se ordenan correctamente en la vista 3D, por separado para los modos de render Default y Quality.",
+      "where": "Property Editor ▶ Render Properties (3D Window) ▶ Transparent Object Rendering",
+      "params": [
+        {
+          "name": "Default Render",
+          "type": "bool",
+          "range": "On | Off",
+          "note": "State used while the view is in Default Render mode."
+        },
+        {
+          "name": "Quality Render",
+          "type": "bool",
+          "range": "On | Off",
+          "note": "State used while the view is in Quality Render mode."
+        }
+      ],
+      "behaviour": [
+        "On gives accurate transparency and costs extra GPU memory.",
+        "Off draws transparent layers without sorting them: the quickest choice, with no additional GPU memory.",
+        "Because the two modes keep separate values, the Quality Render toggle doubles as a quick switch, e.g. unsorted (Off) in Default while simulating and sorted (On) in Quality when inspecting the result.",
+        "How many overlapping layers are kept in the right order is a separate user setting: Settings ▶ User Settings ▶ Graphic Options ▶ Transparent Object Rendering ▶ Quality."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63916614153497
+      ]
+    },
+    {
+      "key": "config.select-same-property",
+      "area": "config",
+      "name": "Select all with the same property",
+      "name_es": "Seleccionar todo con la misma propiedad",
+      "ref": "Select All with Same Property",
+      "kind": "action",
+      "summary": "Selects every pattern that shares one property value with the pattern that was right-clicked.",
+      "summary_es": "Selecciona todos los patrones que comparten el valor de una propiedad con el patrón en el que se hizo clic con el botón derecho.",
+      "where": "Right-click pop-up menu on 2D patterns ▶ Select All with Same Property ▶ Particle Distance / Layer / Fabric",
+      "params": [
+        {
+          "name": "Property",
+          "type": "enum",
+          "range": "Particle Distance | Layer | Fabric"
+        }
+      ],
+      "sources": [
+        115004877468
+      ]
+    },
+    {
+      "key": "config.view2d.smart-panning",
+      "area": "config",
+      "name": "Automatic panning while drawing",
+      "name_es": "Desplazamiento automático al dibujar",
+      "ref": "Smart Panning",
+      "kind": "mode",
+      "summary": "While certain creation and editing tools are active, the 2D window scrolls by itself to follow the pointer when it nears the edge.",
+      "summary_es": "Mientras están activas ciertas herramientas de creación y edición, la ventana 2D se desplaza sola para seguir el puntero cuando este se acerca al borde.",
+      "where": "Active automatically with the applicable tools (Main Menu or 3D/2D Toolbar); on/off in User Settings ▶ View Control ▶ Smart Panning",
+      "behaviour": [
+        "Applies to the tools that create patterns and internal shapes, create or edit sewing lines, and create or edit topstitches."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115002673588,
+        115004270628
+      ]
+    },
+    {
+      "key": "config.view2d.zoom-extents-all",
+      "area": "config",
+      "name": "Fit all patterns in the 2D view",
+      "name_es": "Encajar todos los patrones en la vista 2D",
+      "ref": "Zoom Extents All",
+      "kind": "action",
+      "summary": "Zooms the 2D window in or out until every pattern is visible.",
+      "summary_es": "Acerca o aleja la ventana 2D hasta que todos los patrones sean visibles.",
+      "where": "Right-click pop-up menu on the 2D window ▶ Zoom Extents All",
+      "sources": [
+        115004270628
+      ]
+    },
+    {
+      "key": "config.view2d.zoom-to-selected",
+      "area": "config",
+      "name": "Focus 2D view on selection",
+      "name_es": "Centrar la vista 2D en la selección",
+      "ref": "Zoom to Selected (Focus Zoom)",
+      "kind": "action",
+      "summary": "Scales the 2D window to the selected pattern and makes that pattern the reference for further view control.",
+      "summary_es": "Escala la ventana 2D al patrón seleccionado y convierte ese patrón en la referencia para el resto de controles de la vista.",
+      "where": "Display ▶ Viewpoint ▶ Focus Zoom; right-click pop-up menu on a pattern ▶ Zoom to Selected",
+      "shortcut": "F",
+      "behaviour": [
+        "The pattern is selected with Transform Pattern or Edit Pattern before the command or the F key is used."
+      ],
+      "sources": [
+        115004270628
+      ]
+    },
+    {
+      "key": "config.view3d.back",
+      "area": "config",
+      "name": "Back view",
+      "name_es": "Vista posterior",
+      "ref": "Back",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the back viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista trasera.",
+      "where": "Right-click on the 3D window ▶ Back",
+      "shortcut": "8",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.bottom",
+      "area": "config",
+      "name": "Bottom view",
+      "name_es": "Vista inferior",
+      "ref": "Bottom",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the bottom viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista inferior.",
+      "where": "Right-click on the 3D window ▶ Bottom",
+      "shortcut": "0",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes.",
+        "The manual prints this menu item as 'Button'; it is the view from below."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.front",
+      "area": "config",
+      "name": "Front view",
+      "name_es": "Vista frontal",
+      "ref": "Front",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the front viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista frontal.",
+      "where": "Right-click on the 3D window ▶ Front",
+      "shortcut": "2",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.left",
+      "area": "config",
+      "name": "Left view",
+      "name_es": "Vista izquierda",
+      "ref": "Left",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the left viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista izquierda.",
+      "where": "Right-click on the 3D window ▶ Left",
+      "shortcut": "6",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.right",
+      "area": "config",
+      "name": "Right view",
+      "name_es": "Vista derecha",
+      "ref": "Right",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the right viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista derecha.",
+      "where": "Right-click on the 3D window ▶ Right",
+      "shortcut": "4",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.three-quarter-left",
+      "area": "config",
+      "name": "Three-quarter left view",
+      "name_es": "Vista tres cuartos izquierda",
+      "ref": "3/4 Left",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the 3/4 left viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista de 3/4 izquierda.",
+      "where": "Right-click on the 3D window ▶ 3/4 Left",
+      "shortcut": "3",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.three-quarter-right",
+      "area": "config",
+      "name": "Three-quarter right view",
+      "name_es": "Vista tres cuartos derecha",
+      "ref": "3/4 Right",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the 3/4 right viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista de 3/4 derecha.",
+      "where": "Right-click on the 3D window ▶ 3/4 Right",
+      "shortcut": "1",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.top",
+      "area": "config",
+      "name": "Top view",
+      "name_es": "Vista superior",
+      "ref": "Top",
+      "kind": "action",
+      "summary": "Jumps the 3D camera to the top viewpoint.",
+      "summary_es": "Sitúa la cámara 3D en la vista superior.",
+      "where": "Right-click on the 3D window ▶ Top",
+      "shortcut": "5",
+      "behaviour": [
+        "The direction is taken relative to the avatar: if the avatar is turned on screen, the camera angle follows the avatar rather than the world axes."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.zoom-in",
+      "area": "config",
+      "name": "Zoom in (3D, keyboard)",
+      "name_es": "Acercar (3D, teclado)",
+      "ref": "Zoom In",
+      "kind": "action",
+      "summary": "Zooms the 3D view in for as long as the key is held.",
+      "summary_es": "Acerca la vista 3D mientras se mantenga pulsada la tecla.",
+      "where": "3D window, keyboard",
+      "shortcut": "+",
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.zoom-out",
+      "area": "config",
+      "name": "Zoom out (3D, keyboard)",
+      "name_es": "Alejar (3D, teclado)",
+      "ref": "Zoom Out",
+      "kind": "action",
+      "summary": "Zooms the 3D view out for as long as the key is held.",
+      "summary_es": "Aleja la vista 3D mientras se mantenga pulsada la tecla.",
+      "where": "3D window, keyboard",
+      "shortcut": "-",
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.view3d.zoom-to-selected",
+      "area": "config",
+      "name": "Focus 3D view on selection",
+      "name_es": "Centrar la vista 3D en la selección",
+      "ref": "Zoom to Selected",
+      "kind": "action",
+      "summary": "Frames the selected pattern or item at a fixed scale in the middle of the 3D view and makes it the pivot for further zooming and rotating.",
+      "summary_es": "Centra el patrón o elemento seleccionado a una escala fija en el centro de la vista 3D y lo convierte en el pivote para seguir haciendo zoom y rotando.",
+      "where": "Main Menu ▶ Display ▶ Viewpoint ▶ Zoom Extends All (as printed in the manual)",
+      "shortcut": "F",
+      "behaviour": [
+        "A pattern or item must be selected in the 3D window first."
+      ],
+      "sources": [
+        115000446087
+      ]
+    },
+    {
+      "key": "config.window-2d",
+      "area": "config",
+      "name": "2D window",
+      "name_es": "Ventana 2D",
+      "ref": "2D Window (2D Pattern Window)",
+      "kind": "panel",
+      "summary": "The flat drafting area where patterns are drawn, seam lines are set and fabric textures are positioned.",
+      "summary_es": "La zona plana de dibujo donde se dibujan los patrones, se definen las líneas de costura y se colocan las texturas del tejido.",
+      "where": "Main Menu ▶ Display ▶ Windows ▶ 2D Window (show / hide)",
+      "sources": [
+        115000374127
+      ]
+    },
+    {
+      "key": "config.window-3d",
+      "area": "config",
+      "name": "3D window",
+      "name_es": "Ventana 3D",
+      "ref": "3D Window (3D Garment Window)",
+      "kind": "panel",
+      "summary": "The 3D viewport in which garments are simulated on the avatar and avatars are moved to make animations.",
+      "summary_es": "El visor 3D en el que se simulan las prendas sobre el avatar y se mueven los avatares para crear animaciones.",
+      "where": "Main Menu ▶ Display ▶ Windows ▶ 3D Garment Window (show / hide)",
+      "sources": [
+        115000390088
+      ]
+    },
+    {
+      "key": "config.window-layout",
+      "area": "config",
+      "name": "Window layout buttons",
+      "name_es": "Botones de disposición de ventanas",
+      "ref": "Window Layout",
+      "kind": "action",
+      "summary": "Buttons that switch between preset arrangements of the 3D and 2D windows.",
+      "summary_es": "Botones que alternan entre distribuciones predefinidas de las ventanas 3D y 2D.",
+      "where": "Lower right-hand corner of the screen",
+      "since": "2.3.0",
+      "sources": [
+        115000428988
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[package]
+name = "cc-wasm"
+description = "The Looma engine as a WebAssembly module with a plain C interface, for the interface."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cc-core = { path = "../cc-core" }
+cc-engine = { path = "../cc-engine" }
+
+[lints]
+workspace = true

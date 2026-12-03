@@ -1,0 +1,24 @@
+{
+  "app": "looma",
+  "abi": 1,
+  "id": "example-pocket",
+  "name": { "en": "Pocket", "es": "Bolsillo" },
+  "version": "1.0.0",
+  "publisher": "Looma examples",
+  "licence": { "label": { "en": "PolyForm Noncommercial 1.0.0", "es": "PolyForm Noncommercial 1.0.0" }, "file": "LICENCE.txt" },
+  "summary": { "en": "Adds a rectangular pocket piece, cut from the fabric of the piece it is for.", "es": "Añade una pieza de bolsillo rectangular, cortada del tejido de la pieza a la que va." },
+  "entry": "plugin.js",
+  "permissions": ["garment.read", "garment.edit"],
+  "actions": [
+    {
+      "id": "add",
+      "title": { "en": "Add pocket", "es": "Añadir bolsillo" },
+      "about": { "en": "Adds a pocket of the given size.", "es": "Añade un bolsillo del tamaño dado." },
+      "params": [
+        { "name": "width", "kind": "length", "required": true, "about": { "en": "Width in mm.", "es": "Ancho en mm." } },
+        { "name": "height", "kind": "length", "required": true, "about": { "en": "Height in mm.", "es": "Alto en mm." } },
+        { "name": "pattern", "kind": "id", "required": false, "about": { "en": "The piece it is for: the pocket takes its fabric and starts in front of it.", "es": "La pieza a la que va: el bolsillo toma su tejido y empieza delante de ella." } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# One exact toolchain for everybody and every check: a newer compiler brings new lints, and the
+# checks must not start failing without a change to the code.
+[toolchain]
+channel = "1.94.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown", "x86_64-pc-windows-gnu", "x86_64-unknown-linux-musl"]

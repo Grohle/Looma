@@ -1,0 +1,635 @@
+{
+  "file": "review",
+  "entries": [
+    {
+      "key": "review.2d.lock-camera",
+      "area": "review",
+      "name": "Independent pan and zoom per size",
+      "name_es": "Desplazamiento y zoom independientes por talla",
+      "ref": "Lock Camera",
+      "kind": "mode",
+      "summary": "Toggle that unlinks zoom and pan between the size windows so each one can be navigated on its own.",
+      "summary_es": "Alternador que desvincula el zoom y el desplazamiento entre las ventanas de talla para que cada una se pueda recorrer por separado.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Lock Camera",
+      "behaviour": [
+        "Without it the windows zoom and pan together."
+      ],
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.rendering-style",
+      "area": "review",
+      "name": "Garment display style in 2D review",
+      "name_es": "Estilo de visualización en la revisión 2D",
+      "ref": "Garment Rendering Style",
+      "kind": "property",
+      "summary": "Drop-down that changes how the pattern pieces are drawn in the 2D grading review.",
+      "summary_es": "Desplegable que cambia cómo se dibujan las piezas del patrón en la revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Garment Rendering Style",
+      "params": [
+        {
+          "name": "Style",
+          "type": "enum",
+          "range": "Front Texture Surface | Monochrome Surface | Translucent Surface | Transparent Surface | Show Mesh | Back Texture Surface | Random Color Surface",
+          "default": "Front Texture Surface"
+        }
+      ],
+      "behaviour": [
+        "Front Texture Surface: the face side of the fabric with its texture.",
+        "Monochrome Surface: one flat colour.",
+        "Translucent Surface: partly see-through.",
+        "Transparent Surface: fully see-through.",
+        "Show Mesh: the mesh of the garment.",
+        "Back Texture Surface: the reverse side with its texture; graphics set to Front only are hidden.",
+        "Random Color Surface: a different colour per pattern piece.",
+        "The style used last is restored the next time the window is opened."
+      ],
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.show-2d-measurements",
+      "area": "review",
+      "name": "Show 2D measurements",
+      "name_es": "Mostrar medidas 2D",
+      "ref": "Show 2D Measurements",
+      "kind": "mode",
+      "summary": "Toggle that shows or hides 2D measurements in the 2D grading review windows.",
+      "summary_es": "Alternador que muestra u oculta las medidas 2D en las ventanas de revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Information Display",
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.show-annotation",
+      "area": "review",
+      "name": "Show annotations",
+      "name_es": "Mostrar anotaciones",
+      "ref": "Show Annotation",
+      "kind": "mode",
+      "summary": "Toggle that shows or hides annotations in the 2D grading review windows.",
+      "summary_es": "Alternador que muestra u oculta las anotaciones en las ventanas de revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Information Display",
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.show-grainline",
+      "area": "review",
+      "name": "Show grain lines",
+      "name_es": "Mostrar líneas de hilo",
+      "ref": "Show Grainline",
+      "kind": "mode",
+      "summary": "Toggle that shows or hides grain lines in the 2D grading review windows.",
+      "summary_es": "Alternador que muestra u oculta las líneas de hilo en las ventanas de revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Information Display",
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.show-graphic-dimension",
+      "area": "review",
+      "name": "Show graphic dimensions",
+      "name_es": "Mostrar dimensiones de gráficos",
+      "ref": "Show Graphic Dimension",
+      "kind": "mode",
+      "summary": "Toggle that shows or hides the dimensions of graphics in the 2D grading review windows.",
+      "summary_es": "Alternador que muestra u oculta las dimensiones de los gráficos en las ventanas de revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Information Display",
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.show-line-length",
+      "area": "review",
+      "name": "Show line lengths",
+      "name_es": "Mostrar longitudes de línea",
+      "ref": "Show Line Length",
+      "kind": "mode",
+      "summary": "Toggle that shows or hides line lengths in the 2D grading review windows.",
+      "summary_es": "Alternador que muestra u oculta la longitud de las líneas en las ventanas de revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Information Display",
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.2d.show-pattern-names",
+      "area": "review",
+      "name": "Show pattern names",
+      "name_es": "Mostrar nombres de patrón",
+      "ref": "Show Pattern Names",
+      "kind": "mode",
+      "summary": "Toggle that shows or hides pattern names in the 2D grading review windows.",
+      "summary_es": "Alternador que muestra u oculta los nombres de los patrones en las ventanas de revisión de escalado 2D.",
+      "where": "Grading Review(2D) window ▶ toolbar ▶ Information Display",
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.comment",
+      "area": "review",
+      "name": "Add comment on the garment",
+      "name_es": "Añadir comentario sobre la prenda",
+      "ref": "Comment",
+      "kind": "tool",
+      "summary": "Pins a written comment to the place clicked on the 3D garment.",
+      "summary_es": "Fija un comentario escrito en el punto en el que se hace clic sobre la prenda 3D.",
+      "where": "Comment Mode ▶ Main Menu ▶ Comment",
+      "behaviour": [
+        "Clicking the garment opens an active comment box to type in.",
+        "OK finishes the comment."
+      ],
+      "sources": [
+        360000718547
+      ]
+    },
+    {
+      "key": "review.comment-mode",
+      "area": "review",
+      "name": "Comment mode",
+      "name_es": "Modo de comentarios",
+      "ref": "Comment Mode",
+      "kind": "mode",
+      "summary": "A review workspace in which notes are pinned to the 3D garment and lines are sketched to request changes.",
+      "summary_es": "Espacio de trabajo de revisión en el que las notas se fijan a la prenda 3D y se trazan líneas para pedir cambios.",
+      "where": "Comment Mode",
+      "behaviour": [
+        "Its own main menu offers Comment, Poly Pen and Edit.",
+        "The manual announces that Comment mode will be dropped in the next version and directs users to the Annotation function of CLO-SET instead."
+      ],
+      "sources": [
+        360000718547,
+        360000731368,
+        360000731528
+      ]
+    },
+    {
+      "key": "review.comment.delete",
+      "area": "review",
+      "name": "Delete comment",
+      "name_es": "Eliminar comentario",
+      "ref": "Delete Comment",
+      "kind": "action",
+      "summary": "Removes a comment through the x button that appears on it.",
+      "summary_es": "Elimina un comentario mediante el botón x que aparece sobre él.",
+      "where": "Comment Mode ▶ Main Menu ▶ Edit ▶ hover over the comment ▶ x button",
+      "behaviour": [
+        "The x button shows at the top right corner of the comment while the pointer is over it."
+      ],
+      "sources": [
+        360000731528
+      ]
+    },
+    {
+      "key": "review.edit",
+      "area": "review",
+      "name": "Edit comments and lines",
+      "name_es": "Editar comentarios y líneas",
+      "ref": "Edit (Comment Mode)",
+      "kind": "tool",
+      "summary": "Reopens comments for editing, deletes them, and selects and moves lines drawn in comment mode.",
+      "summary_es": "Vuelve a abrir los comentarios para editarlos, los elimina y selecciona y mueve las líneas dibujadas en el modo de comentarios.",
+      "where": "Comment Mode ▶ Main Menu ▶ Edit",
+      "behaviour": [
+        "Hovering over a comment and clicking it puts it in edit mode; OK confirms.",
+        "Lines drawn in comment mode are edited by clicking and dragging."
+      ],
+      "sources": [
+        360000731528
+      ]
+    },
+    {
+      "key": "review.full-screen",
+      "area": "review",
+      "name": "Full-screen review",
+      "name_es": "Revisión a pantalla completa",
+      "ref": "Full Screen",
+      "kind": "mode",
+      "summary": "Shows the review across the whole monitor, keeping the chosen layout and adapting it to the monitor resolution.",
+      "summary_es": "Muestra la revisión en todo el monitor, manteniendo la disposición elegida y adaptándola a la resolución del monitor.",
+      "where": "Grading Review window ▶ toolbar ▶ Full Screen",
+      "shortcut": "Esc (exit)",
+      "sources": [
+        360033711913,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.grading-review",
+      "area": "review",
+      "name": "Grading review (3D)",
+      "name_es": "Revisión de tallas (3D)",
+      "ref": "Grading Review",
+      "kind": "mode",
+      "summary": "Shows every graded size of the garment, each on its own avatar, at the same time so fit can be compared across sizes.",
+      "summary_es": "Muestra a la vez todas las tallas escaladas de la prenda, cada una en su propio avatar, para poder comparar el ajuste entre tallas.",
+      "where": "Main Menu ▶ Production ▶ Grading Review",
+      "behaviour": [
+        "It is built from the simulated result stored for each size, so each size has to be simulated beforehand.",
+        "One 3D window is shown per grading size.",
+        "The view can be moved, zoomed and rotated.",
+        "Icons at the top set how the garment and the avatar are displayed.",
+        "The 3D state stored for a size can only be inspected in this mode."
+      ],
+      "sources": [
+        360055936213,
+        360056451954
+      ]
+    },
+    {
+      "key": "review.grading-review-2d",
+      "area": "review",
+      "name": "Grading review (2D)",
+      "name_es": "Revisión de tallas (2D)",
+      "ref": "Grading Review(2D)",
+      "kind": "panel",
+      "summary": "Shows the patterns of every size side by side in a split 2D window to compare grading, graphic placement and dimensions.",
+      "summary_es": "Muestra los patrones de todas las tallas uno al lado del otro en una ventana 2D dividida para comparar el escalado, la colocación de los gráficos y las dimensiones.",
+      "where": "Main Menu ▶ Production ▶ Grading Review(2D)",
+      "behaviour": [
+        "One 2D window per size.",
+        "Has its own toolbar: window size fields, Layout, Reset Layout, Full Screen, Save, Lock Camera, information toggles and Garment Rendering Style."
+      ],
+      "since": "2026.0",
+      "sources": [
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.hide-size",
+      "area": "review",
+      "name": "Hide a grading size",
+      "name_es": "Ocultar una talla",
+      "ref": "Hide Grading Size",
+      "kind": "action",
+      "summary": "Removes the window of one size from the review.",
+      "summary_es": "Quita de la revisión la ventana de una talla.",
+      "where": "Grading Review / Grading Review(2D) ▶ right-click a size window ▶ Hide Grading Size",
+      "sources": [
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.layout.horizontal",
+      "area": "review",
+      "name": "Horizontal layout",
+      "name_es": "Disposición horizontal",
+      "ref": "Layout ▶ Horizontal",
+      "kind": "mode",
+      "summary": "Places the per-size windows in a single horizontal row.",
+      "summary_es": "Coloca las ventanas de cada talla en una sola fila horizontal.",
+      "where": "Grading Review window ▶ toolbar ▶ Layout",
+      "behaviour": [
+        "The Screen Layout article describes the row as horizontal or centred."
+      ],
+      "sources": [
+        360033711913,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.layout.panoramic",
+      "area": "review",
+      "name": "Panoramic layout",
+      "name_es": "Disposición panorámica",
+      "ref": "Layout ▶ Panoramic",
+      "kind": "mode",
+      "summary": "Puts all grading sizes together in one 3D window so they can be compared at a glance.",
+      "summary_es": "Reúne todas las tallas de escalado en una sola ventana 3D para poder compararlas de un vistazo.",
+      "where": "Grading Review window ▶ toolbar ▶ Layout",
+      "params": [
+        {
+          "name": "Rotation",
+          "type": "angle",
+          "note": "Turns each size about the X axis, as the manual words it."
+        },
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Spacing between the sizes."
+        }
+      ],
+      "behaviour": [
+        "Offered in the 3D Grading Review only; the 2D review lists Wrap, Horizontal and Vertical."
+      ],
+      "sources": [
+        360055936213
+      ]
+    },
+    {
+      "key": "review.layout.reset",
+      "area": "review",
+      "name": "Reset review layout",
+      "name_es": "Restablecer la disposición",
+      "ref": "Reset Layout",
+      "kind": "action",
+      "summary": "Returns window sizes and layout to their initial state.",
+      "summary_es": "Devuelve el tamaño de las ventanas y la disposición a su estado inicial.",
+      "where": "Grading Review window ▶ toolbar ▶ Reset Layout",
+      "sources": [
+        360033711913,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.layout.vertical",
+      "area": "review",
+      "name": "Vertical layout",
+      "name_es": "Disposición vertical",
+      "ref": "Layout ▶ Vertical",
+      "kind": "mode",
+      "summary": "Stacks the per-size windows in a single vertical column.",
+      "summary_es": "Apila las ventanas de cada talla en una sola columna vertical.",
+      "where": "Grading Review window ▶ toolbar ▶ Layout",
+      "behaviour": [
+        "The Screen Layout article describes the column as vertical or centred."
+      ],
+      "sources": [
+        360033711913,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.layout.window-size",
+      "area": "review",
+      "name": "Size of each review window",
+      "name_es": "Tamaño de cada ventana de revisión",
+      "ref": "Size editing fields (Width / Height)",
+      "kind": "property",
+      "summary": "Width and height typed in the toolbar set the size of every per-size window.",
+      "summary_es": "La anchura y la altura introducidas en la barra de herramientas fijan el tamaño de todas las ventanas de talla.",
+      "where": "Grading Review window ▶ toolbar ▶ size editing fields",
+      "params": [
+        {
+          "name": "Width",
+          "type": "number"
+        },
+        {
+          "name": "Height",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "Applies to the 3D windows of Grading Review and to the 2D windows of Grading Review(2D)."
+      ],
+      "sources": [
+        360033711913,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.layout.wrap",
+      "area": "review",
+      "name": "Wrap layout",
+      "name_es": "Disposición en filas ajustadas",
+      "ref": "Layout ▶ Wrap",
+      "kind": "mode",
+      "summary": "Places the per-size windows in rows that break according to the width of the review window.",
+      "summary_es": "Coloca las ventanas de cada talla en filas que se reparten según la anchura de la ventana de revisión.",
+      "where": "Grading Review window ▶ toolbar ▶ Layout",
+      "behaviour": [
+        "This is the default layout."
+      ],
+      "sources": [
+        360033711913,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.legacy-size-states",
+      "area": "review",
+      "name": "Review data from 6.1 is not reusable",
+      "name_es": "Los datos de revisión de 6.1 no son reutilizables",
+      "ref": "Review Mode: 3D status info from 6.1 in 6.2",
+      "kind": "concept",
+      "summary": "The per-size 3D state information saved for review in 6.1 or earlier cannot be used from 6.2 on; each size has to be simulated again.",
+      "summary_es": "La información del estado 3D por talla guardada para la revisión en 6.1 o anterior no se puede usar a partir de 6.2; hay que simular de nuevo cada talla.",
+      "where": "Review mode",
+      "behaviour": [
+        "From 6.2 the simulation result of each size is applied to review mode directly, which is why the older stored states are incompatible."
+      ],
+      "since": "6.2",
+      "sources": [
+        4410746141337
+      ]
+    },
+    {
+      "key": "review.pair-avatar.activate-size",
+      "area": "review",
+      "name": "Make a size the working size",
+      "name_es": "Convertir una talla en la talla de trabajo",
+      "ref": "Pair Avatar size checkbox",
+      "kind": "action",
+      "summary": "Ticking the box to the right of a size turns that size into the base, ready to be simulated on its avatar.",
+      "summary_es": "Al marcar la casilla a la derecha de una talla, esa talla pasa a ser la base, lista para simularse en su avatar.",
+      "where": "Object Browser ▶ Grading ▶ Pair Avatar",
+      "behaviour": [
+        "After ticking, Simulation dresses the avatar in the garment of that size.",
+        "The Grading Review article says the simulated result of the ticked size is stored automatically.",
+        "If the pattern mesh changes afterwards, for instance after a pattern correction, the size must be simulated again.",
+        "From 2026.2 the drape of the other sizes is preserved as far as possible when a pattern is edited, so a short simulation is normally enough."
+      ],
+      "sources": [
+        360055936213,
+        360056451954
+      ]
+    },
+    {
+      "key": "review.pair-avatar.assign",
+      "area": "review",
+      "name": "Assign an avatar to a size",
+      "name_es": "Asignar un avatar a una talla",
+      "ref": "Pair Avatar (avatar per size)",
+      "kind": "property",
+      "summary": "Each grading size can be given its own avatar in place of the common one.",
+      "summary_es": "Se puede asignar a cada talla de escalado su propio avatar en lugar del común.",
+      "where": "Object Browser ▶ Grading ▶ Pair Avatar",
+      "params": [
+        {
+          "name": "Avatar",
+          "type": "choice-list",
+          "note": "One per grading size."
+        }
+      ],
+      "sources": [
+        360055936213,
+        360056451954
+      ]
+    },
+    {
+      "key": "review.pair-avatar.update",
+      "area": "review",
+      "name": "Refresh the size and avatar list",
+      "name_es": "Actualizar la lista de tallas y avatares",
+      "ref": "Pair Avatar ▶ Update",
+      "kind": "action",
+      "summary": "Rebuilds the Pair Avatar list from the current grading so that it has one row per size.",
+      "summary_es": "Reconstruye la lista de Pair Avatar a partir del escalado actual para que tenga una fila por talla.",
+      "where": "Object Browser ▶ Grading ▶ Pair Avatar ▶ Update",
+      "behaviour": [
+        "Run it after the grading has been created or edited.",
+        "The list then matches the list of the size tab.",
+        "The avatar currently in the 3D window is assigned to every size to begin with.",
+        "With two or more size groups, the groups are combined around the base size."
+      ],
+      "sources": [
+        360055936213,
+        360056451954
+      ]
+    },
+    {
+      "key": "review.poly-pen",
+      "area": "review",
+      "name": "Poly pen",
+      "name_es": "Lápiz poligonal",
+      "ref": "Poly Pen",
+      "kind": "tool",
+      "summary": "Sketches segments, polygons and curves in comment mode to point out design changes or garment information.",
+      "summary_es": "Traza segmentos, polígonos y curvas en el modo de comentarios para señalar cambios de diseño o información de la prenda.",
+      "where": "Comment Mode ▶ Main Menu ▶ Poly Pen",
+      "params": [
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Held while clicking the next point, adds a curve point."
+        }
+      ],
+      "behaviour": [
+        "Segment: click and drag from the start point, double-click to finish.",
+        "Polygon: click the start point, click further points to shape it, double-click the start point to close.",
+        "Curve: after starting a segment, Ctrl-click the next points; double-click to finish."
+      ],
+      "sources": [
+        360000731368
+      ]
+    },
+    {
+      "key": "review.pressure-map",
+      "area": "review",
+      "name": "Pressure map in grading review",
+      "name_es": "Mapa de presión en la revisión de tallas",
+      "ref": "Fit Maps ▶ Pressure Map",
+      "kind": "mode",
+      "summary": "Shows or hides the garment pressure map in every size window of the grading review.",
+      "summary_es": "Muestra u oculta el mapa de presión de la prenda en cada ventana de talla de la revisión de escalado.",
+      "where": "Grading Review window ▶ Fit Maps (press and hold) ▶ Pressure Map",
+      "behaviour": [
+        "The Fit Maps button must be held for more than 2 seconds to reveal the Pressure Map choice.",
+        "The sizes have to be simulated again before the map shows a result.",
+        "Marked as new in the manual, without a version number."
+      ],
+      "sources": [
+        360055936213
+      ]
+    },
+    {
+      "key": "review.resimulate",
+      "area": "review",
+      "name": "Re-simulate one size",
+      "name_es": "Volver a simular una talla",
+      "ref": "Simulation (per size)",
+      "kind": "action",
+      "summary": "Simulation button at the top left of each size window, for sizes whose stored drape is out of date.",
+      "summary_es": "Botón de simulación en la esquina superior izquierda de cada ventana de talla, para las tallas cuya caída guardada está desactualizada.",
+      "where": "Grading Review window ▶ top left of each size",
+      "sources": [
+        360055936213
+      ]
+    },
+    {
+      "key": "review.save-3d-state",
+      "area": "review",
+      "name": "Save the 3D state of a size",
+      "name_es": "Guardar el estado 3D de una talla",
+      "ref": "Save 3D State",
+      "kind": "action",
+      "summary": "Stores the simulated drape of the current size so that Grading Review can show it for that size.",
+      "summary_es": "Guarda la caída simulada de la talla actual para que Grading Review pueda mostrarla en esa talla.",
+      "where": "Object Browser ▶ Grading ▶ Pair Avatar ▶ Save 3D State (right of the size)",
+      "behaviour": [
+        "Repeat tick, simulate, save for every size.",
+        "On entering Grading Review each window shows the stored state of its size.",
+        "A stored state is visible only in Grading Review mode."
+      ],
+      "sources": [
+        360056451954
+      ]
+    },
+    {
+      "key": "review.save-image",
+      "area": "review",
+      "name": "Save review snapshot",
+      "name_es": "Guardar captura de la revisión",
+      "ref": "Save / Save Snapshot",
+      "kind": "action",
+      "summary": "Saves what the review screen shows as an image file, after asking for format, folder, name and two snapshot options.",
+      "summary_es": "Guarda lo que muestra la pantalla de revisión como archivo de imagen, tras pedir el formato, la carpeta, el nombre y dos opciones de captura.",
+      "where": "Grading Review window ▶ toolbar ▶ Save",
+      "params": [
+        {
+          "name": "File format",
+          "type": "enum",
+          "range": "PNG | JPG | PDF"
+        },
+        {
+          "name": "Transparent Background",
+          "type": "bool",
+          "note": "Each window is written with a transparent background."
+        },
+        {
+          "name": "Save Separate images",
+          "type": "bool",
+          "note": "Each window is written to a file of its own."
+        }
+      ],
+      "behaviour": [
+        "First a Save window takes format, path and name; then a Snapshot window offers the two options.",
+        "The output matches what is on the review screen.",
+        "Available in both the 3D and the 2D grading review."
+      ],
+      "sources": [
+        360033178854,
+        360055936213,
+        58043228154393
+      ]
+    },
+    {
+      "key": "review.show-all-sizes",
+      "area": "review",
+      "name": "Show all grading sizes",
+      "name_es": "Mostrar todas las tallas",
+      "ref": "Show All Grading Sizes",
+      "kind": "action",
+      "summary": "Brings back every size that was hidden.",
+      "summary_es": "Vuelve a mostrar todas las tallas que se habían ocultado.",
+      "where": "Grading Review(2D) ▶ right-click any window ▶ Show All Grading Sizes",
+      "sources": [
+        58043228154393
+      ]
+    }
+  ]
+}

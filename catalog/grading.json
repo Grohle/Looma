@@ -1,0 +1,1227 @@
+{
+  "file": "grading",
+  "entries": [
+    {
+      "key": "grading.assign-new-rule",
+      "area": "grading",
+      "name": "Assign a new size group to a pattern",
+      "name_es": "Asignar un grupo de tallas nuevo a un patrón",
+      "ref": "Assign To New Rule",
+      "kind": "action",
+      "summary": "Creates a size group and applies it to the selected pattern in one step.",
+      "summary_es": "Crea un grupo de tallas y lo aplica al patrón seleccionado en un solo paso.",
+      "where": "Object Browser ▶ Grading tab ▶ Assign To New Rule (top right)",
+      "behaviour": [
+        "The pattern is selected first with the Transform Pattern tool.",
+        "Grading information survives cutting the pattern (from 4.2.0)."
+      ],
+      "sources": [
+        360000742948
+      ]
+    },
+    {
+      "key": "grading.auto-fitting",
+      "area": "grading",
+      "name": "Auto fitting to the avatar",
+      "name_es": "Ajuste automático al avatar",
+      "ref": "Auto Fitting",
+      "kind": "action",
+      "summary": "Resizes the patterns of a draped garment automatically so they fit the current size of the avatar.",
+      "summary_es": "Redimensiona automáticamente los patrones de una prenda drapeada para que se ajusten a la talla actual del avatar.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Auto Fitting; 2D Toolbar ▶ Auto Fitting",
+      "params": [
+        {
+          "name": "Maintain Pattern Curvature(%)",
+          "type": "percent",
+          "note": "Higher keeps curve shapes closer to the original while resizing; lower lets both curvature and size change."
+        },
+        {
+          "name": "Maintain Graphic Size",
+          "type": "bool",
+          "note": "On: graphics keep their size. Off: graphics scale with the pattern size change."
+        }
+      ],
+      "behaviour": [
+        "Works with the product's own avatars and with custom avatars that have a Fitting Suit applied.",
+        "Was called Auto Grading in version 7.2 and below.",
+        "Preparation: change the avatar size and drape the garment on it before running the command.",
+        "A Particle Distance of 20 mm is recommended for the best result.",
+        "The command opens the Auto Fitting window; on OK the garment is refitted and draped on the avatar."
+      ],
+      "sources": [
+        360034333053
+      ]
+    },
+    {
+      "key": "grading.browser.tab",
+      "area": "grading",
+      "name": "Grading tab",
+      "name_es": "Pestaña de escalado",
+      "ref": "Object Browser ▶ Grading tab",
+      "kind": "panel",
+      "summary": "Lists the size groups of the garment and the sizes in each, and is where sizes are added, assigned to patterns and paired with avatars.",
+      "summary_es": "Enumera los grupos de tallas de la prenda y las tallas de cada uno, y es donde se añaden tallas, se asignan a patrones y se emparejan con avatares.",
+      "where": "Object Browser ▶ Grading tab",
+      "behaviour": [
+        "Each size group holds an ordered list of sizes, one of which is the base size.",
+        "Each size has a checkbox, ticked to choose the size on which grading values are edited.",
+        "A Pair tab inside it links size combinations to avatars.",
+        "Buttons next to a size group: Add Size, Open Grade Rule, Assign to Selected Pattern."
+      ],
+      "sources": [
+        115015578947,
+        115015798567,
+        360055935233
+      ]
+    },
+    {
+      "key": "grading.distance",
+      "area": "grading",
+      "name": "Grading distance from base size",
+      "name_es": "Distancia de escalado desde la talla base",
+      "ref": "Distance",
+      "kind": "property",
+      "summary": "Grading rule of the selected outline or point expressed, for each size, as its shift away from the base size.",
+      "summary_es": "Regla de escalado del contorno o punto seleccionado expresada, para cada talla, como su desplazamiento respecto a la talla base.",
+      "where": "Property Editor (outline or point selected with Grading) ▶ Distance",
+      "params": [
+        {
+          "name": "Size",
+          "type": "choice-list",
+          "note": "Every size of the applied size group is listed."
+        },
+        {
+          "name": "X-Axis",
+          "type": "length",
+          "note": "Shift of that size along X."
+        },
+        {
+          "name": "Y-Axis",
+          "type": "length",
+          "note": "Shift of that size along Y."
+        }
+      ],
+      "sources": [
+        360000752507
+      ]
+    },
+    {
+      "key": "grading.edit",
+      "area": "grading",
+      "name": "Edit grading tool",
+      "name_es": "Herramienta de edición de escalado",
+      "ref": "Grading",
+      "kind": "tool",
+      "summary": "Selects an outline or point of a graded pattern so that its grading rule can be edited in the Property Editor.",
+      "summary_es": "Selecciona un contorno o un punto de un patrón escalado para poder editar su regla de escalado en el Property Editor.",
+      "where": "2D Toolbar ▶ Grading; Main Menu ▶ 2D Pattern ▶ Grading",
+      "behaviour": [
+        "Clicking a pattern outline or point shows its grading properties.",
+        "If the clicked outline or point has no grading applied, an error says that no graded size is available to edit.",
+        "The same tool is used to select a graphic for graphic grading."
+      ],
+      "sources": [
+        360000752507
+      ]
+    },
+    {
+      "key": "grading.edit.arrow-key-movement",
+      "area": "grading",
+      "name": "Arrow key step for grading",
+      "name_es": "Paso de las flechas del teclado al escalar",
+      "ref": "Arrow Key Movement",
+      "kind": "property",
+      "summary": "Distance the selection moves for each arrow key press while grading.",
+      "summary_es": "Distancia que se mueve la selección con cada pulsación de tecla de flecha durante el escalado.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading",
+      "params": [
+        {
+          "name": "Arrow Key Movement",
+          "type": "length"
+        },
+        {
+          "name": "Ctrl",
+          "type": "modifier",
+          "note": "Toggles the direction of movement: default X/Y axes, line extension direction, perpendicular direction."
+        }
+      ],
+      "behaviour": [
+        "For a rotated graphic, Ctrl with the arrow keys grades along the direction of the graphic's bounding box."
+      ],
+      "sources": [
+        115015798567,
+        360000752507
+      ]
+    },
+    {
+      "key": "grading.edit.display-length",
+      "area": "grading",
+      "name": "Graded line lengths display",
+      "name_es": "Visualización de longitudes de línea por talla",
+      "ref": "Display Grading Length",
+      "kind": "mode",
+      "summary": "When line lengths are displayed and a pattern or line is selected, shows that line's length in every size, or its difference from the current size.",
+      "summary_es": "Cuando se muestran las longitudes de línea y hay un patrón o una línea seleccionados, muestra la longitud de esa línea en cada talla, o su diferencia respecto a la talla actual.",
+      "where": "2D window, with line length display on",
+      "shortcut": "Ctrl+Shift+Z",
+      "behaviour": [
+        "Line length display itself is toggled with Shift+Z.",
+        "Default content: the length of the line in each size.",
+        "Ctrl+Shift+Z switches to Difference from Current Size; pressing it again switches back."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.distance",
+      "area": "grading",
+      "name": "Grading distance per size",
+      "name_es": "Distancia de escalado por talla",
+      "ref": "Distance ▶ Distance",
+      "kind": "property",
+      "summary": "For every size, the X and Y displacement of the selected point or segment from its position in the base size.",
+      "summary_es": "Para cada talla, el desplazamiento en X e Y del punto o segmento seleccionado desde su posición en la talla base.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading ▶ Distance",
+      "params": [
+        {
+          "name": "Distance (X, Y per size)",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "One row per size, with an X and a Y value.",
+        "The graded pattern shows the X and Y distances of each size in the 2D window by default; the Show icon hides them.",
+        "The base size reads 0 and is not editable."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.field-arithmetic",
+      "area": "grading",
+      "name": "Arithmetic in grading fields",
+      "name_es": "Operaciones aritméticas en campos de escalado",
+      "ref": "Calculation in input fields",
+      "kind": "concept",
+      "summary": "Numeric fields of the grading table evaluate simple expressions, so ease or adjustments can be typed as sums.",
+      "summary_es": "Los campos numéricos de la tabla de escalado evalúan expresiones sencillas, así que la holgura o los ajustes se pueden escribir como sumas.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading",
+      "behaviour": [
+        "Examples given: 10+2, 20*1.5, 25-3, 1/4.",
+        "With several cells selected, an operator-led entry such as *2 or +5 is applied relative to each cell's own value."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.graphic-size",
+      "area": "grading",
+      "name": "Graphic size per grading size",
+      "name_es": "Tamaño del gráfico por talla",
+      "ref": "Size",
+      "kind": "property",
+      "summary": "Size of a graphic in each graded size.",
+      "summary_es": "Tamaño de un gráfico en cada talla escalada.",
+      "where": "Property Editor, with a graphic selected by Edit Grading",
+      "params": [
+        {
+          "name": "Size (per size)",
+          "type": "length",
+          "note": "The unit can be switched to a ratio in percent."
+        }
+      ],
+      "sources": [
+        115015798567,
+        360000882928
+      ]
+    },
+    {
+      "key": "grading.edit.lock-aspect-ratio",
+      "area": "grading",
+      "name": "Lock graphic aspect ratio in grading",
+      "name_es": "Bloquear proporción del gráfico al escalar",
+      "ref": "Lock Aspect Ratio (Graphic Only)",
+      "kind": "property",
+      "summary": "Grades a graphic proportionally in X and Y.",
+      "summary_es": "Escala un gráfico de forma proporcional en X e Y.",
+      "where": "Property Editor, with a graphic selected by Edit Grading",
+      "params": [
+        {
+          "name": "Lock Aspect Ratio",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Kept in sync with the Lock Aspect Ratio property of the graphic itself: changing either changes both."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.maintain-relation",
+      "area": "grading",
+      "name": "Maintain grading relation",
+      "name_es": "Mantener la relación de escalado",
+      "ref": "Maintain Grading Relation",
+      "kind": "property",
+      "summary": "Keeps the gaps between sizes when the distance of one size is changed.",
+      "summary_es": "Mantiene las diferencias entre tallas cuando se cambia la distancia de una talla.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading",
+      "params": [
+        {
+          "name": "Maintain Grading Relation",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "On: all sizes after the edited one move by the same amount, so the steps between them are preserved.",
+        "Off: only the edited size moves."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.multi-cell",
+      "area": "grading",
+      "name": "Edit several grading cells at once",
+      "name_es": "Editar varias celdas de escalado a la vez",
+      "ref": "Irregular Grading",
+      "kind": "action",
+      "summary": "Selects many fields of the grading table and writes one value, or one relative operation, into all of them.",
+      "summary_es": "Selecciona varios campos de la tabla de escalado y escribe un mismo valor, o una misma operación relativa, en todos ellos.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading ▶ grading table",
+      "params": [
+        {
+          "name": "Shift+click",
+          "type": "modifier",
+          "note": "Selects every cell between the first clicked cell and this one."
+        },
+        {
+          "name": "Ctrl+click (Cmd on Mac)",
+          "type": "modifier",
+          "note": "Adds or picks individual, non-adjacent cells."
+        },
+        {
+          "name": "Drag",
+          "type": "modifier",
+          "note": "Selects a continuous run of cells."
+        },
+        {
+          "name": "Shift or Ctrl + double-click",
+          "type": "modifier",
+          "note": "On the last selected cell: opens the input box for the whole selection."
+        }
+      ],
+      "behaviour": [
+        "Type the value in the active cell and press Enter; it is written to every selected field at once.",
+        "Applies to any editable numeric field in the per-size rows of the grading table.",
+        "Operators such as *2 or +5 perform the calculation on each selected field's own value.",
+        "Makes uniform changes across sizes or across axes in one step."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.offset",
+      "area": "grading",
+      "name": "Grading offset between sizes",
+      "name_es": "Incremento de escalado entre tallas",
+      "ref": "Distance ▶ Offset",
+      "kind": "property",
+      "summary": "The step between each size and the next, as an alternative way to enter grading.",
+      "summary_es": "El paso entre una talla y la siguiente, como forma alternativa de introducir el escalado.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading ▶ Distance",
+      "params": [
+        {
+          "name": "Offset (per size)",
+          "type": "length",
+          "note": "Difference from the neighbouring size."
+        },
+        {
+          "name": "All",
+          "type": "length",
+          "note": "Writing it applies the same offset between all sizes."
+        }
+      ],
+      "behaviour": [
+        "Changing All makes the step between every pair of consecutive sizes equal to that value."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.tool",
+      "area": "grading",
+      "name": "Edit grading tool",
+      "name_es": "Herramienta de edición de escalado",
+      "ref": "Edit Grading",
+      "kind": "tool",
+      "summary": "Selects pattern outlines, points, notches, graphics and trims to set how far each graded size is displaced from the base size.",
+      "summary_es": "Selecciona contornos de patrón, puntos, muescas, gráficos y avíos para establecer cuánto se desplaza cada talla escalada respecto a la talla base.",
+      "where": "2D Toolbar ▶ Edit Grading (also labelled Grading; Main Menu ▶ 2D Pattern ▶ Grading)",
+      "params": [
+        {
+          "name": "Arrow keys",
+          "type": "modifier",
+          "note": "Nudge the selection for the reference size by the Arrow Key Movement step."
+        },
+        {
+          "name": "Ctrl (with arrow keys)",
+          "type": "modifier",
+          "note": "Cycles the grading direction between the X/Y axes, the direction of the line's extension and the perpendicular direction."
+        },
+        {
+          "name": "Shift+click",
+          "type": "modifier",
+          "note": "Adds notches or points to the selection."
+        },
+        {
+          "name": "Drag on the background",
+          "type": "modifier",
+          "note": "Box-selects several notches."
+        }
+      ],
+      "behaviour": [
+        "Click a pattern outline or point, then type values in the Property Editor; dragging the selection or pressing arrow keys works too.",
+        "The tool button is a group: holding it offers Edit Curve Grading, Edit Grading (Each) and Edit Curve Grading (Each).",
+        "Values are stored per size as a displacement from the same point or segment of the base size.",
+        "The grading table in the Property Editor can be undocked to float.",
+        "Input fields accept simple arithmetic.",
+        "A segment point and a graphic point that overlap can still be picked individually."
+      ],
+      "sources": [
+        115015798567,
+        360000882928,
+        37515624884761
+      ]
+    },
+    {
+      "key": "grading.edit.tool-curve",
+      "area": "grading",
+      "name": "Edit curve grading tool",
+      "name_es": "Herramienta de escalado de curvas",
+      "ref": "Edit Curve Grading",
+      "kind": "tool",
+      "summary": "Variant of the grading editor reached by holding the Edit Grading button; the manual lists it without describing how it differs.",
+      "summary_es": "Variante del editor de escalado a la que se accede manteniendo pulsado el botón Edit Grading; el manual la enumera sin describir en qué se diferencia.",
+      "where": "2D Toolbar ▶ Edit Grading (click and hold) ▶ Edit Curve Grading",
+      "behaviour": [
+        "Named in the manual only as an alternative in the Edit Grading tool group; behaviour to be confirmed from another source."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.tool-curve-each",
+      "area": "grading",
+      "name": "Edit curve grading (each) tool",
+      "name_es": "Herramienta de escalado de curvas (individual)",
+      "ref": "Edit Curve Grading (Each)",
+      "kind": "tool",
+      "summary": "Variant of the grading editor reached by holding the Edit Grading button; the manual lists it without describing how it differs.",
+      "summary_es": "Variante del editor de escalado a la que se accede manteniendo pulsado el botón Edit Grading; el manual la enumera sin describir en qué se diferencia.",
+      "where": "2D Toolbar ▶ Edit Grading (click and hold) ▶ Edit Curve Grading (Each)",
+      "behaviour": [
+        "Named in the manual only as an alternative in the Edit Grading tool group; behaviour to be confirmed from another source."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.tool-each",
+      "area": "grading",
+      "name": "Edit grading (each) tool",
+      "name_es": "Herramienta de escalado (individual)",
+      "ref": "Edit Grading (Each)",
+      "kind": "tool",
+      "summary": "Variant of the grading editor reached by holding the Edit Grading button; the manual lists it without describing how it differs.",
+      "summary_es": "Variante del editor de escalado a la que se accede manteniendo pulsado el botón Edit Grading; el manual la enumera sin describir en qué se diferencia.",
+      "where": "2D Toolbar ▶ Edit Grading (click and hold) ▶ Edit Grading (Each)",
+      "behaviour": [
+        "Named in the manual only as an alternative in the Edit Grading tool group; behaviour to be confirmed from another source."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.edit.undock-table",
+      "area": "grading",
+      "name": "Float the grading table",
+      "name_es": "Desacoplar la tabla de escalado",
+      "ref": "Undock",
+      "kind": "action",
+      "summary": "Detaches the grading table from the Property Editor into a floating window, making size differences easier to compare.",
+      "summary_es": "Separa la tabla de escalado del Property Editor en una ventana flotante, lo que facilita comparar las diferencias entre tallas.",
+      "where": "Property Editor, with a pattern outline or point selected by Edit Grading ▶ Undock button",
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.flip.horizontally",
+      "area": "grading",
+      "name": "Flip grading horizontally",
+      "name_es": "Voltear escalado horizontalmente",
+      "ref": "Flip Horizontally",
+      "kind": "action",
+      "summary": "Mirrors the grading applied to the selected segment horizontally.",
+      "summary_es": "Refleja horizontalmente el escalado aplicado al segmento seleccionado.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Flip Horizontally",
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.flip.vertically",
+      "area": "grading",
+      "name": "Flip grading vertically",
+      "name_es": "Voltear escalado verticalmente",
+      "ref": "Flip Vertically",
+      "kind": "action",
+      "summary": "Mirrors the grading applied to the selected segment vertically.",
+      "summary_es": "Refleja verticalmente el escalado aplicado al segmento seleccionado.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Flip Vertically",
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.graphic.edit",
+      "area": "grading",
+      "name": "Grade a graphic",
+      "name_es": "Escalar un gráfico",
+      "ref": "Graphic Grading",
+      "kind": "action",
+      "summary": "Sets the placement and size of a graphic on a pattern for each graded size.",
+      "summary_es": "Establece la posición y el tamaño de un gráfico en un patrón para cada talla escalada.",
+      "where": "2D Toolbar ▶ Grading; Main Menu ▶ 2D Pattern ▶ Grading",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "length",
+          "note": "Edited with the fields or with the arrow keys."
+        },
+        {
+          "name": "Offset",
+          "type": "length",
+          "note": "Edited with the fields or with the arrow keys."
+        }
+      ],
+      "behaviour": [
+        "Order of work: add the graphic to the pattern, add or apply grading sizes, select the graphic with the grading tool, then use arrow keys or type placement or size in the Property Editor.",
+        "For a rotated graphic, holding Ctrl while using the arrow keys grades along the direction of the graphic's bounding box.",
+        "When a segment point and a graphic point overlap, the wanted one can still be selected.",
+        "Prerequisites: a graphic already on a pattern and at least one grading size created.",
+        "The rule changes only where the graphic is placed on each size, never its size."
+      ],
+      "sources": [
+        360000882928,
+        360001078268
+      ]
+    },
+    {
+      "key": "grading.graphic.group-sizes",
+      "area": "grading",
+      "name": "Group graphic sizes",
+      "name_es": "Agrupar tallas del gráfico",
+      "ref": "Group",
+      "kind": "action",
+      "summary": "Joins adjacent sizes of a graphic that share dimensions and grading values so their values are edited together.",
+      "summary_es": "Une tallas adyacentes de un gráfico que comparten dimensiones y valores de escalado para editarlas juntas.",
+      "where": "Property Editor ▶ Distance/Size field ▶ drag-select sizes ▶ right-click ▶ Group",
+      "behaviour": [
+        "Only adjacent sizes with identical dimensions and grading values are meant to be grouped.",
+        "After grouping, an edit to the group's grading value applies to all its sizes."
+      ],
+      "sources": [
+        360000882928
+      ]
+    },
+    {
+      "key": "grading.notch.distance-chart",
+      "area": "grading",
+      "name": "Notch distance chart",
+      "name_es": "Tabla de distancias del piquete",
+      "ref": "Distance Chart",
+      "kind": "property",
+      "summary": "Table with one row per size where the distance a notch moves in that size is typed.",
+      "summary_es": "Tabla con una fila por talla en la que se introduce la distancia que se mueve una muesca en esa talla.",
+      "where": "Property Editor, with a notch selected by Edit Grading",
+      "params": [
+        {
+          "name": "Distance (per size)",
+          "type": "length",
+          "note": "Positive or negative; a negative value reverses the direction of movement."
+        }
+      ],
+      "behaviour": [
+        "Available only when Grading Distance is Fixed Start Point.",
+        "Shows all size sets.",
+        "The notch moves along the pattern outline by the entered distance.",
+        "The selected base size is shown as 0 and cannot be changed."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.notch.edit",
+      "area": "grading",
+      "name": "Edit notch grading",
+      "name_es": "Editar el escalado de piquetes",
+      "ref": "Edit Notch Grading",
+      "kind": "action",
+      "summary": "Selects notches with the grading editor to set how they move along their line in each size.",
+      "summary_es": "Selecciona muescas con el editor de escalado para establecer cómo se mueven a lo largo de su línea en cada talla.",
+      "where": "2D Toolbar ▶ Edit Grading ▶ click a notch",
+      "behaviour": [
+        "Several notches are selected with Shift+click or by dragging a box on the background.",
+        "Changes to the notch distance are applied at once to the 2D patterns and to the 3D garment.",
+        "A notch lying on a pattern point (segment point or curve point) is linked to that point by default: clicking it selects the point, the Property Editor shows the point's X/Y grading and the notch follows the point in every size.",
+        "To grade such a notch on its own, select it with the Notch tool and clear Link to Point.",
+        "The grading mode (Ratio, Fixed, Fixed Start Point) is the notch's Grading Distance property."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.notch.reverse-direction",
+      "area": "grading",
+      "name": "Reverse notch grading direction",
+      "name_es": "Invertir la dirección de escalado del piquete",
+      "ref": "Reverse Direction",
+      "kind": "property",
+      "summary": "Keeps or reverses the direction in which a graded notch travels along its line.",
+      "summary_es": "Mantiene o invierte la dirección en la que se desplaza una muesca escalada a lo largo de su línea.",
+      "where": "Property Editor, with a notch selected by Edit Grading",
+      "params": [
+        {
+          "name": "Reverse Direction",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Available only when Grading Distance is Fixed Start Point."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.notch.sewing-sync",
+      "area": "grading",
+      "name": "Notch and sewing sync across sizes",
+      "name_es": "Sincronía de piquetes y costuras entre tallas",
+      "ref": "Sewing line / graded notch sync",
+      "kind": "concept",
+      "summary": "Sewing lines and graded notches are kept consistent in every size set, and a notch that ends up too close to a seam end is flagged.",
+      "summary_es": "Las líneas de costura y las muescas escaladas se mantienen coherentes en cada conjunto de tallas, y se avisa cuando una muesca queda demasiado cerca del extremo de una costura.",
+      "where": "2D window, while using Edit Grading",
+      "behaviour": [
+        "Synchronisation across all size sets is automatic, to keep the fit of the garment accurate.",
+        "If a notch synced with a sewing line lands less than 1 mm from the end of that sewing line in some graded size, it is highlighted.",
+        "The highlight is cleared by pressing ESC or selecting another tool."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.offset",
+      "area": "grading",
+      "name": "Grading offset between sizes",
+      "name_es": "Desfase de escalado entre tallas",
+      "ref": "Offset",
+      "kind": "property",
+      "summary": "The same grading rule expressed as the step between one size and the next.",
+      "summary_es": "La misma regla de escalado expresada como el paso de una talla a la siguiente.",
+      "where": "Property Editor (outline or point selected with Grading) ▶ Offset",
+      "params": [
+        {
+          "name": "Size",
+          "type": "choice-list",
+          "note": "Every size of the applied size group is listed."
+        },
+        {
+          "name": "X-Axis",
+          "type": "length",
+          "note": "Shift of that size along X."
+        },
+        {
+          "name": "Y-Axis",
+          "type": "length",
+          "note": "Shift of that size along Y."
+        },
+        {
+          "name": "All",
+          "type": "length",
+          "note": "Sets every Offset value in one go (from 4.1.0)."
+        }
+      ],
+      "sources": [
+        360000752507
+      ]
+    },
+    {
+      "key": "grading.pair.add-avatar",
+      "area": "grading",
+      "name": "Add avatar to a size",
+      "name_es": "Añadir avatar a una talla",
+      "ref": "Pair tab ▶ avatar icon",
+      "kind": "action",
+      "summary": "Attaches an avatar file or an avatar size file to one size combination.",
+      "summary_es": "Asocia un archivo de avatar o un archivo de talla de avatar a una combinación de tallas.",
+      "where": "Object Browser ▶ Grading tab ▶ Pair tab ▶ avatar icon at the right of a size combination",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "An avatar or an avatar size file."
+        }
+      ],
+      "behaviour": [
+        "The avatar in the 3D window is replaced by the added avatar, or the added size file is applied to it."
+      ],
+      "sources": [
+        360055935233
+      ]
+    },
+    {
+      "key": "grading.pair.change-size",
+      "area": "grading",
+      "name": "Change the sizes of a pair",
+      "name_es": "Cambiar las tallas de un emparejamiento",
+      "ref": "Pair tab ▶ size dropdown",
+      "kind": "action",
+      "summary": "Picks a different size of a size group for a row of the pairing table.",
+      "summary_es": "Elige otra talla de un grupo de tallas para una fila de la tabla de emparejamiento.",
+      "where": "Object Browser ▶ Grading tab ▶ Pair tab ▶ size dropdown",
+      "behaviour": [
+        "Size groups with different numbers of sizes can be paired, for example 5 top sizes against 3 bottom sizes."
+      ],
+      "since": "2026.2",
+      "sources": [
+        360055935233
+      ]
+    },
+    {
+      "key": "grading.pair.delete-avatar",
+      "area": "grading",
+      "name": "Remove avatar from a size",
+      "name_es": "Quitar avatar de una talla",
+      "ref": "Pair tab ▶ trash icon",
+      "kind": "action",
+      "summary": "Deletes the avatar paired with a size combination.",
+      "summary_es": "Elimina el avatar emparejado con una combinación de tallas.",
+      "where": "Object Browser ▶ Grading tab ▶ Pair tab ▶ trash icon next to the avatar name",
+      "sources": [
+        360055935233
+      ]
+    },
+    {
+      "key": "grading.pair.tab",
+      "area": "grading",
+      "name": "Pair sizes with avatars",
+      "name_es": "Emparejar tallas con avatares",
+      "ref": "Pair tab",
+      "kind": "panel",
+      "summary": "A table of size combinations in which each combination can be given its own avatar or avatar size.",
+      "summary_es": "Una tabla de combinaciones de tallas en la que cada combinación puede tener su propio avatar o su propia talla de avatar.",
+      "where": "Object Browser ▶ Grading tab ▶ Pair tab",
+      "behaviour": [
+        "Each size group is a column, named after the group, with a size dropdown per row.",
+        "By default the avatar in the 3D window applies to all sizes.",
+        "If an avatar is added for a row other than the base size, the avatar currently in the 3D window is kept; switching to Base loads avatar and garment together."
+      ],
+      "sources": [
+        360055935233
+      ]
+    },
+    {
+      "key": "grading.paste-value",
+      "area": "grading",
+      "name": "Copy and paste grading values",
+      "name_es": "Copiar y pegar valores de escalado",
+      "ref": "Copy/Paste grading value",
+      "kind": "action",
+      "summary": "A grading value copied from one point can be pasted onto other points.",
+      "summary_es": "Un valor de escalado copiado de un punto se puede pegar en otros puntos.",
+      "where": "",
+      "behaviour": [
+        "The target point must already belong to a grading size group.",
+        "Values copied from several points cannot be pasted together in one operation.",
+        "A single copied value can be pasted onto several points at once.",
+        "Ctrl+Z and Ctrl+Y undo and redo the copy and paste."
+      ],
+      "sources": [
+        360000742668
+      ]
+    },
+    {
+      "key": "grading.point.convert-grade",
+      "area": "grading",
+      "name": "Convert to grade or non-grade point",
+      "name_es": "Convertir en punto de escalado o sin escalado",
+      "ref": "Convert to Grade/Non-Grade Point",
+      "kind": "action",
+      "summary": "Marks a segment or curve point as one that carries its own grading rule, or returns it to a point that only follows its neighbours.",
+      "summary_es": "Marca un punto de segmento o de curva como un punto con su propia regla de escalado, o lo convierte de nuevo en un punto que solo sigue a sus vecinos.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Convert to Grade/Non-Grade Point",
+      "behaviour": [
+        "Only points defined as grade points follow a grading rule of their own.",
+        "All other points, including non-grade points, move proportionally to the movement of the grade points.",
+        "Grade points are drawn with a green halo; non-grade points look like ordinary points.",
+        "Applies to both segment points and curve points."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.rule.open",
+      "area": "grading",
+      "name": "Open grade rule file",
+      "name_es": "Abrir archivo de reglas de escalado",
+      "ref": "Open Grade Rule",
+      "kind": "format",
+      "summary": "Loads a RUL grade-rule file that corresponds to the pattern into the size group.",
+      "summary_es": "Carga en el grupo de tallas un archivo RUL de regla de escalado correspondiente al patrón.",
+      "where": "Object Browser ▶ Grading tab ▶ Open Grade Rule button on the right of the Size Group",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "RUL file."
+        }
+      ],
+      "sources": [
+        115015578947
+      ]
+    },
+    {
+      "key": "grading.show-all",
+      "area": "grading",
+      "name": "Show or hide all grading",
+      "name_es": "Mostrar u ocultar todo el escalado",
+      "ref": "Show Grading",
+      "kind": "mode",
+      "summary": "Toggles the display of all grading on the 2D patterns.",
+      "summary_es": "Muestra u oculta todo el escalado en los patrones 2D.",
+      "where": "2D Toolbar ▶ Show Grading; Main Menu ▶ Show ▶ 2D Pattern ▶ Show Grading",
+      "behaviour": [
+        "One click removes all grading from the 2D window; a second click brings it back."
+      ],
+      "sources": [
+        360000728487,
+        360000742668
+      ]
+    },
+    {
+      "key": "grading.show-size-group",
+      "area": "grading",
+      "name": "Show or hide a size group",
+      "name_es": "Mostrar u ocultar un grupo de tallas",
+      "ref": "Show (Size Group)",
+      "kind": "property",
+      "summary": "Visibility switch of one size group in the 2D window.",
+      "summary_es": "Interruptor de visibilidad de un grupo de tallas en la ventana 2D.",
+      "where": "Object Browser ▶ Grading tab ▶ select a size group ▶ Property Editor ▶ Show",
+      "params": [
+        {
+          "name": "Show",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Off hides the selected size group; on shows it again."
+      ],
+      "sources": [
+        360000728487
+      ]
+    },
+    {
+      "key": "grading.size-group.add",
+      "area": "grading",
+      "name": "Add size group",
+      "name_es": "Añadir grupo de tallas",
+      "ref": "Grading tab ▶ Add button",
+      "kind": "action",
+      "summary": "Creates a new size group in the Grading tab.",
+      "summary_es": "Crea un nuevo grupo de tallas en la pestaña Grading.",
+      "where": "Object Browser ▶ Grading tab ▶ Add button",
+      "behaviour": [
+        "A size group is the container of the graded sizes that are later assigned to patterns."
+      ],
+      "sources": [
+        115015578947
+      ]
+    },
+    {
+      "key": "grading.size-group.assign",
+      "area": "grading",
+      "name": "Assign size group to selected patterns",
+      "name_es": "Asignar grupo de tallas a los patrones seleccionados",
+      "ref": "Assign to Selected Pattern",
+      "kind": "action",
+      "summary": "Applies a size group to the 2D patterns currently selected, so they acquire its graded sizes.",
+      "summary_es": "Aplica un grupo de tallas a los patrones 2D seleccionados para que adopten sus tallas escaladas.",
+      "where": "Object Browser ▶ Grading tab ▶ Assign to Selected Pattern button next to the Size Group",
+      "behaviour": [
+        "The patterns are selected first with Transform Pattern or Edit Pattern.",
+        "The pattern is selected first with the Transform Pattern tool.",
+        "When a size group is selected, the grading assigned with it is highlighted in pink.",
+        "Grading information survives cutting the pattern (from 4.2.0)."
+      ],
+      "sources": [
+        115015578947,
+        360000742948
+      ]
+    },
+    {
+      "key": "grading.size-group.assign-new",
+      "area": "grading",
+      "name": "Assign patterns to a new grading rule",
+      "name_es": "Asignar patrones a una nueva regla de escalado",
+      "ref": "Grading tab ▶ Assign button",
+      "kind": "action",
+      "summary": "Assigns the selected patterns to a newly created grading rule instead of an existing size group.",
+      "summary_es": "Asigna los patrones seleccionados a una regla de escalado recién creada en lugar de a un grupo de tallas existente.",
+      "where": "Object Browser ▶ Grading tab ▶ Assign button",
+      "behaviour": [
+        "The manual mentions this button in one line and does not detail what the new rule contains."
+      ],
+      "sources": [
+        115015578947
+      ]
+    },
+    {
+      "key": "grading.size-group.create",
+      "area": "grading",
+      "name": "Create size group",
+      "name_es": "Crear grupo de tallas",
+      "ref": "Grading tab ▶ +Add",
+      "kind": "action",
+      "summary": "Adds a new size group, the container of the sizes a pattern is graded into.",
+      "summary_es": "Añade un grupo de tallas nuevo, el contenedor de las tallas a las que se escala un patrón.",
+      "where": "Object Browser ▶ Grading tab ▶ + (Add)",
+      "behaviour": [
+        "A new size group starts with one size, which is the base size.",
+        "Clicking a size group or a size shows its properties in the Property Editor for editing."
+      ],
+      "sources": [
+        360000742668
+      ]
+    },
+    {
+      "key": "grading.size-group.delete",
+      "area": "grading",
+      "name": "Delete size group",
+      "name_es": "Eliminar grupo de tallas",
+      "ref": "Delete (Size Group)",
+      "kind": "action",
+      "summary": "Removes a size group together with every size in it.",
+      "summary_es": "Elimina un grupo de tallas junto con todas las tallas que contiene.",
+      "where": "Object Browser ▶ Grading tab ▶ Delete icon to the right of the size group",
+      "behaviour": [
+        "All sizes under the group are deleted with it."
+      ],
+      "sources": [
+        360000742668
+      ]
+    },
+    {
+      "key": "grading.size-group.name",
+      "area": "grading",
+      "name": "Size group and size names",
+      "name_es": "Nombres de grupo de tallas y de talla",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "Names of a size group and of each size in it.",
+      "summary_es": "Nombres de un grupo de tallas y de cada una de las tallas que lo forman.",
+      "where": "Property Editor, with a Size Group selected in the Grading tab",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115015578947
+      ]
+    },
+    {
+      "key": "grading.size-group.show",
+      "area": "grading",
+      "name": "Show graded outlines",
+      "name_es": "Mostrar contornos escalados",
+      "ref": "Show",
+      "kind": "property",
+      "summary": "Shows or hides the graded segments of a size group or size on the 2D patterns.",
+      "summary_es": "Muestra u oculta los segmentos escalados de un grupo de tallas o de una talla en los patrones 2D.",
+      "where": "Property Editor, with a Size Group selected in the Grading tab",
+      "params": [
+        {
+          "name": "Show",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115015578947
+      ]
+    },
+    {
+      "key": "grading.size-group.unassign",
+      "area": "grading",
+      "name": "Remove grading from a pattern",
+      "name_es": "Quitar el escalado de un patrón",
+      "ref": "Unassign Size Group",
+      "kind": "action",
+      "summary": "Removes the grading applied to the selected pattern.",
+      "summary_es": "Quita el escalado aplicado al patrón seleccionado.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Unassign Size Group",
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.size.add",
+      "area": "grading",
+      "name": "Add size",
+      "name_es": "Añadir talla",
+      "ref": "Add Size",
+      "kind": "action",
+      "summary": "Appends a new, larger size to a size group.",
+      "summary_es": "Añade una talla nueva más grande al final de un grupo de tallas.",
+      "where": "Object Browser ▶ Grading tab ▶ Add Size button next to the Size Group",
+      "behaviour": [
+        "The new size is added after the existing ones, so this button is the way to add bigger sizes.",
+        "Smaller or in-between sizes are added with Insert 1 Size Above.",
+        "The new size is named with a number appended at the end, counting up in order of creation."
+      ],
+      "sources": [
+        115015578947,
+        360000742668
+      ]
+    },
+    {
+      "key": "grading.size.base",
+      "area": "grading",
+      "name": "Base size",
+      "name_es": "Talla base",
+      "ref": "Base Size (check box)",
+      "kind": "property",
+      "summary": "Marks which size of a size group is the base that the other sizes are graded from.",
+      "summary_es": "Marca qué talla de un grupo de tallas es la base a partir de la cual se escalan las demás.",
+      "where": "Object Browser ▶ Grading tab ▶ check box in front of a size",
+      "params": [
+        {
+          "name": "Base Size",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "The first size of a new size group is the base size.",
+        "Distance values in the grading properties are measured from the base size."
+      ],
+      "sources": [
+        360000742668,
+        360000752507
+      ]
+    },
+    {
+      "key": "grading.size.delete",
+      "area": "grading",
+      "name": "Delete size",
+      "name_es": "Eliminar talla",
+      "ref": "Delete (Size)",
+      "kind": "action",
+      "summary": "Removes one size from its size group.",
+      "summary_es": "Elimina una talla de su grupo de tallas.",
+      "where": "Object Browser ▶ Grading tab ▶ Delete icon to the right of the size",
+      "sources": [
+        360000742668
+      ]
+    },
+    {
+      "key": "grading.size.insert-above",
+      "area": "grading",
+      "name": "Insert size above",
+      "name_es": "Insertar talla encima",
+      "ref": "Insert 1 Size Above",
+      "kind": "action",
+      "summary": "Inserts one new size immediately above the size that was right-clicked, for smaller or intermediate sizes.",
+      "summary_es": "Inserta una talla nueva justo encima de la talla en la que se ha hecho clic con el botón derecho, para tallas más pequeñas o intermedias.",
+      "where": "Object Browser ▶ Grading tab ▶ right-click on a size ▶ Insert 1 Size Above",
+      "behaviour": [
+        "Sizes can be inserted at any position of a size group, not only at the end."
+      ],
+      "sources": [
+        115015578947
+      ]
+    },
+    {
+      "key": "grading.size.set-reference",
+      "area": "grading",
+      "name": "Choose the size to edit from",
+      "name_es": "Elegir la talla de referencia para editar",
+      "ref": "Size checkbox (Grading tab)",
+      "kind": "action",
+      "summary": "Ticking the box beside a size chooses the size the grading edit is based on.",
+      "summary_es": "Al marcar la casilla situada junto a una talla se elige la talla en la que se basa la edición del escalado.",
+      "where": "Object Browser ▶ Grading tab ▶ checkbox next to a Size",
+      "behaviour": [
+        "Done before entering values with Edit Grading.",
+        "The manual's wording is ambiguous: the ticked size may be the one being edited or the one used as reference.",
+        "The base size itself shows 0 in grading tables and cannot be edited."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.stack.pattern",
+      "area": "grading",
+      "name": "Stack sizes on a pattern side or centre",
+      "name_es": "Apilar tallas sobre un lado o el centro del patrón",
+      "ref": "Stack (Pattern)",
+      "kind": "action",
+      "summary": "Lays every graded size over the base pattern, aligned to one of its sides or to its centre, to judge how the grade lines flow.",
+      "summary_es": "Superpone todas las tallas escaladas sobre el patrón base, alineadas a uno de sus lados o a su centro, para ver cómo fluyen las líneas de escalado.",
+      "where": "Edit Grading ▶ right-click on a pattern ▶ Stack",
+      "behaviour": [
+        "The Stack submenu changes with what is right-clicked: pattern, point or segment.",
+        "Stacking is a display alignment of the nested sizes; it is for checking the grading.",
+        "Internal lines and graphics can also be used to align."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.stack.point",
+      "area": "grading",
+      "name": "Stack sizes on a point",
+      "name_es": "Apilar tallas sobre un punto",
+      "ref": "Stack (Point) ▶ X / Y / X & Y",
+      "kind": "action",
+      "summary": "Makes all graded sizes coincide at the selected point in X, in Y or in both.",
+      "summary_es": "Hace coincidir todas las tallas escaladas en el punto seleccionado en X, en Y o en ambos.",
+      "where": "Edit Grading ▶ right-click on a point ▶ Stack ▶ X / Y / X & Y",
+      "params": [
+        {
+          "name": "Axis",
+          "type": "enum",
+          "range": "X | Y | X & Y"
+        }
+      ],
+      "behaviour": [
+        "If three or more points are selected, only the point that was right-clicked is used."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.stack.segment",
+      "area": "grading",
+      "name": "Stack sizes on a segment",
+      "name_es": "Apilar tallas sobre un segmento",
+      "ref": "Stack (Segment) ▶ X & Y",
+      "kind": "action",
+      "summary": "Aligns all graded sizes to the line between two selected points, or to a selected straight line.",
+      "summary_es": "Alinea todas las tallas escaladas con la línea entre dos puntos seleccionados, o con una línea recta seleccionada.",
+      "where": "Edit Grading ▶ select two points (Shift+click) or a straight line ▶ right-click ▶ Stack",
+      "params": [
+        {
+          "name": "Axis",
+          "type": "enum",
+          "range": "X | Y | X & Y",
+          "note": "X & Y stacks on the line; X and Y anchor on the endpoint of the line."
+        }
+      ],
+      "behaviour": [
+        "The two points are selected with Shift+click; alternatively a straight line is selected."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.trim.edit",
+      "area": "grading",
+      "name": "Grade a trim's placement",
+      "name_es": "Escalar la posición de un adorno",
+      "ref": "Trim Grading",
+      "kind": "action",
+      "summary": "Applies grading rules to a trim attached to a pattern so its position changes with size.",
+      "summary_es": "Aplica reglas de escalado a un adorno asociado a un patrón para que su posición cambie con la talla.",
+      "where": "2D Toolbar ▶ Edit Grading ▶ click a trim in the 2D window",
+      "behaviour": [
+        "Order of work: put the trim on the pattern, create or apply grading sizes, select the trim with the grading tool, then use arrow keys or the options.",
+        "Trim grading changes only where the trim sits, never its size.",
+        "The base size cannot be edited."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37515624884761
+      ]
+    },
+    {
+      "key": "grading.value.copy",
+      "area": "grading",
+      "name": "Copy grading values",
+      "name_es": "Copiar valores de escalado",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Copies the grading values of the selected point.",
+      "summary_es": "Copia los valores de escalado del punto seleccionado.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Copy",
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.value.mirror-paste",
+      "area": "grading",
+      "name": "Mirror-paste grading values",
+      "name_es": "Pegar valores de escalado en espejo",
+      "ref": "Mirror Paste",
+      "kind": "action",
+      "summary": "Pastes copied grading values mirrored, or restricted to one axis.",
+      "summary_es": "Pega los valores de escalado copiados en espejo, o restringidos a un solo eje.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Mirror Paste",
+      "behaviour": [
+        "The manual describes Paste / Mirror Paste together: values can be pasted unchanged or only for the X axis or only for the Y axis.",
+        "The exact submenu items are not listed."
+      ],
+      "sources": [
+        115015798567
+      ]
+    },
+    {
+      "key": "grading.value.paste",
+      "area": "grading",
+      "name": "Paste grading values",
+      "name_es": "Pegar valores de escalado",
+      "ref": "Paste",
+      "kind": "action",
+      "summary": "Applies copied grading values to the selected point exactly as copied.",
+      "summary_es": "Aplica los valores de escalado copiados al punto seleccionado tal y como se copiaron.",
+      "where": "Edit Grading ▶ right-click on a pattern outline or point ▶ Paste",
+      "sources": [
+        115015798567
+      ]
+    }
+  ]
+}

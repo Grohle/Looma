@@ -1,0 +1,653 @@
+{
+  "file": "uv",
+  "entries": [
+    {
+      "key": "uv.auto-packing",
+      "area": "uv",
+      "name": "Automatic UV packing",
+      "name_es": "Empaquetado automático de UV",
+      "ref": "Auto UV Packing",
+      "kind": "tool",
+      "summary": "Arranges the UV islands automatically inside a tile, with controllable spacing and precision.",
+      "summary_es": "Organiza las islas UV automáticamente dentro de un tile, con espaciado y precisión controlables.",
+      "where": "UV Editor ▶ Auto UV Packing",
+      "params": [
+        {
+          "name": "Padding",
+          "type": "number",
+          "range": "0.001-0.999",
+          "note": "Spacing between islands, expressed relative to the size of one UV tile."
+        },
+        {
+          "name": "Fidelity",
+          "type": "int",
+          "range": "1-5",
+          "note": "Higher follows the true island outlines more closely and takes longer."
+        },
+        {
+          "name": "Fix Scale Ratio",
+          "type": "bool",
+          "note": "Keeps the relative sizes of the islands."
+        },
+        {
+          "name": "Advanced Placement",
+          "type": "bool",
+          "note": "A more thorough solver that leaves less empty space; slower as the pattern count grows."
+        },
+        {
+          "name": "UV Area",
+          "type": "enum",
+          "range": "0-1 | Selected Tile",
+          "default": "0-1",
+          "note": "Selected Tile takes UV coordinates typed by the user."
+        }
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.bake-textures",
+      "area": "uv",
+      "name": "Bake textures",
+      "name_es": "Hornear texturas",
+      "ref": "Bake Textures",
+      "kind": "action",
+      "summary": "Renders the garment's materials into image files laid out according to the UVs, one per chosen texture type.",
+      "summary_es": "Renderiza los materiales de la prenda en archivos de imagen distribuidos según las UV, uno por cada tipo de textura elegido.",
+      "where": "UV Editor ▶ Bake Textures",
+      "params": [
+        {
+          "name": "Saving Path",
+          "type": "file",
+          "note": "Destination and file format."
+        },
+        {
+          "name": "Format",
+          "type": "enum",
+          "range": "PNG | JPEG | PDF"
+        },
+        {
+          "name": "Size (Pixels)",
+          "type": "int",
+          "note": "Side length; the image is always square."
+        },
+        {
+          "name": "UV Area",
+          "type": "enum",
+          "range": "0-1 | Selected Tile | All Tiles",
+          "default": "0-1",
+          "note": "Selected Tile saves the single tile whose UV coordinates are entered."
+        },
+        {
+          "name": "Fill Texture Seams",
+          "type": "int",
+          "note": "Pixels by which the texture is extended beyond the seamline."
+        },
+        {
+          "name": "Infinite Seams",
+          "type": "bool",
+          "note": "Extends the fill to all the area outside the patterns."
+        },
+        {
+          "name": "Texture Type",
+          "type": "choice-list",
+          "note": "Which maps to bake."
+        }
+      ],
+      "behaviour": [
+        "Files are written when Save is clicked.",
+        "Bakeable maps named by the manual: normal, roughness, metalness and alpha."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.colorway-sync",
+      "area": "uv",
+      "name": "UVs shared across colorways",
+      "name_es": "UV compartidos entre variantes de color",
+      "ref": "Colorway-synced UV editing",
+      "kind": "concept",
+      "summary": "UV edits are made once and kept identical in every colorway; all colorways can be viewed together and the UVs they have in common selected as a group.",
+      "summary_es": "Las ediciones de UV se hacen una sola vez y se mantienen idénticas en todas las variantes de color; todas las variantes pueden verse juntas y seleccionar como grupo las UV que tienen en común.",
+      "where": "UV Editor",
+      "behaviour": [
+        "Patterns and trims common to all colorways have a single UV placement.",
+        "Buttons, zippers and trims whose style differs per colorway are not common and move independently in each colorway.",
+        "Fit All UV to 0-1, Reset UV to 2D Arrangement and Zoom Extents All act on the current colorway only.",
+        "The suggested order is to place the common UVs first and arrange the remaining ones around them."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.display",
+      "area": "uv",
+      "name": "UV display options",
+      "name_es": "Opciones de visualización de UV",
+      "ref": "UV Display",
+      "kind": "panel",
+      "summary": "A fly-out of icons in the UV Editor that chooses whose UVs are drawn (target) and which kinds of object (element).",
+      "summary_es": "Un desplegable de iconos en el UV Editor que elige de quién se dibujan las UV (target) y qué tipos de objeto (element).",
+      "where": "UV Editor ▶ UV Display icon",
+      "behaviour": [
+        "Target options: Show All Objects, Show Selected Objects, Show All Colorways.",
+        "Element options: Show Garment, Show Avatar."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.display.all-colorways",
+      "area": "uv",
+      "name": "Show UVs of all colorways",
+      "name_es": "Mostrar los UV de todas las variantes",
+      "ref": "Show All Colorways",
+      "kind": "setting",
+      "summary": "Draws every colorway's UVs together in one UV space: the active colorway at full strength, the rest faded but at their real positions.",
+      "summary_es": "Dibuja juntas las UV de todas las variantes de color en un mismo espacio UV: la variante activa a plena intensidad y el resto atenuadas, pero en sus posiciones reales.",
+      "where": "UV Editor ▶ UV Display ▶ UV Display Target",
+      "params": [
+        {
+          "name": "Show All Colorways",
+          "type": "bool",
+          "default": "off"
+        }
+      ],
+      "behaviour": [
+        "Combines with either Show All Objects or Show Selected Objects.",
+        "Not remembered: it is off again after the application restarts.",
+        "Disabled when the style has a single colorway.",
+        "Faded colorways are reference only; they cannot be selected or edited.",
+        "The overlap highlight depends on it."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.display.all-objects",
+      "area": "uv",
+      "name": "Show UVs of all objects",
+      "name_es": "Mostrar los UV de todos los objetos",
+      "ref": "Show All Objects",
+      "kind": "setting",
+      "summary": "Draws the UVs of every garment and avatar in the scene.",
+      "summary_es": "Dibuja las UV de todas las prendas y avatares de la escena.",
+      "where": "UV Editor ▶ UV Display ▶ UV Display Target",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.display.avatar",
+      "area": "uv",
+      "name": "Show avatar UVs",
+      "name_es": "Mostrar los UV del avatar",
+      "ref": "Show Avatar",
+      "kind": "setting",
+      "summary": "Toggles drawing of avatar UVs.",
+      "summary_es": "Activa o desactiva el dibujo de las UV del avatar.",
+      "where": "UV Editor ▶ UV Display ▶ UV Display Element",
+      "behaviour": [
+        "Not adjustable while Show Selected Objects is active."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.display.garment",
+      "area": "uv",
+      "name": "Show garment UVs",
+      "name_es": "Mostrar los UV de la prenda",
+      "ref": "Show Garment",
+      "kind": "setting",
+      "summary": "Toggles drawing of garment UVs.",
+      "summary_es": "Activa o desactiva el dibujo de las UV de la prenda.",
+      "where": "UV Editor ▶ UV Display ▶ UV Display Element",
+      "behaviour": [
+        "Not adjustable while Show Selected Objects is active."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.display.selected-objects",
+      "area": "uv",
+      "name": "Show UVs of selected objects",
+      "name_es": "Mostrar los UV de los objetos seleccionados",
+      "ref": "Show Selected Objects",
+      "kind": "setting",
+      "summary": "Draws only the UVs of the garments and avatars that are selected.",
+      "summary_es": "Dibuja solo las UV de las prendas y avatares que están seleccionados.",
+      "where": "UV Editor ▶ UV Display ▶ UV Display Target",
+      "behaviour": [
+        "While it is active the element switches (Show Garment, Show Avatar) cannot be changed."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.edit-uv",
+      "area": "uv",
+      "name": "Edit UV",
+      "name_es": "Editar UV",
+      "ref": "Edit UV",
+      "kind": "tool",
+      "summary": "Edits the UV layout of the garment from the 2D window: the UV area and how the patterns are placed inside it.",
+      "summary_es": "Edita la disposición UV de la prenda desde la ventana 2D: el área UV y cómo se colocan los patrones dentro de ella.",
+      "where": "2D toolbar ▶ Edit UV; Main Menu ▶ Material ▶ Edit UV",
+      "params": [
+        {
+          "name": "UV area mode",
+          "type": "enum",
+          "range": "Automatic | Manual",
+          "default": "Automatic"
+        }
+      ],
+      "behaviour": [
+        "While the tool is active a marquee box around all patterns of the 2D window shows the UV area.",
+        "The placement of the patterns in the 2D window is what the UV layout is built from.",
+        "An icon at the top right of the box switches from Automatic to Manual."
+      ],
+      "sources": [
+        115012380208
+      ]
+    },
+    {
+      "key": "uv.edit-uv-automatic",
+      "area": "uv",
+      "name": "UV area: automatic",
+      "name_es": "Área UV: automática",
+      "ref": "Edit UV ▶ Automatic",
+      "kind": "mode",
+      "summary": "The UV area is computed by the program as the box that encloses every pattern in the 2D window.",
+      "summary_es": "El programa calcula el área UV como la caja que engloba todos los patrones en la ventana 2D.",
+      "where": "Edit UV tool (default state)",
+      "behaviour": [
+        "Default mode of the Edit UV tool.",
+        "The box follows the patterns: it always surrounds all of them."
+      ],
+      "sources": [
+        115012380208
+      ]
+    },
+    {
+      "key": "uv.edit-uv-manual",
+      "area": "uv",
+      "name": "UV area: manual",
+      "name_es": "Área UV: manual",
+      "ref": "Edit UV ▶ Manual",
+      "kind": "mode",
+      "summary": "The user sets the UV area by hand, resizing its box and arranging the patterns inside it.",
+      "summary_es": "El usuario define el área UV a mano, redimensionando su caja y colocando los patrones dentro de ella.",
+      "where": "Edit UV tool ▶ icon at the top right of the marquee box",
+      "behaviour": [
+        "Entered by clicking the icon at the top right of the UV marquee box.",
+        "The box turns light blue when it can be edited; dragging it resizes the UV area.",
+        "Patterns are selected and moved to change their arrangement inside the UV area."
+      ],
+      "sources": [
+        115012380208
+      ]
+    },
+    {
+      "key": "uv.editor",
+      "area": "uv",
+      "name": "UV editor",
+      "name_es": "Editor de UV",
+      "ref": "UV Editor",
+      "kind": "panel",
+      "summary": "A window that shows and edits the UV layout of patterns, buttons, zippers and other trims, as the basis for baking texture maps.",
+      "summary_es": "Una ventana que muestra y edita la disposición UV de patrones, botones, cremalleras y otros adornos, como base para el bake de mapas de textura.",
+      "where": "Main Menu ▶ Materials/UV ▶ UV Editor",
+      "behaviour": [
+        "The horizontal coordinate is U and the vertical one is V.",
+        "The layout is used to bake normal, roughness, metalness and alpha maps, among others.",
+        "Tools in the window: Move UV, Auto UV Packing, Bake Textures, UV Snapshot and UV Display.",
+        "The UV space is divided into unit tiles; the default tile is 0-1 and further tiles are addressed by UV coordinates."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.fit-all",
+      "area": "uv",
+      "name": "Fit all UVs into the 0-1 tile",
+      "name_es": "Ajustar todos los UV al cuadro 0-1",
+      "ref": "Arrange with UV (0-1) ▶ Fit All UV to 0-1",
+      "kind": "action",
+      "summary": "Scales and places the whole UV layout so that it fits inside the 0-1 tile, optionally keeping a margin from the tile border.",
+      "summary_es": "Escala y coloca toda la disposición UV para que quepa dentro del tile 0-1, con la opción de mantener un margen respecto al borde del tile.",
+      "where": "UV Editor ▶ right-click the background ▶ Arrange with UV (0-1)",
+      "params": [
+        {
+          "name": "Length (Absolute)",
+          "type": "length",
+          "note": "Margin from the outline given as a real distance."
+        },
+        {
+          "name": "UV Coordinate (Relative)",
+          "type": "number",
+          "range": "0-1",
+          "note": "Margin from the outline given in UV units."
+        }
+      ],
+      "behaviour": [
+        "Acts on the current colorway only.",
+        "The manual lists the two margin inputs under this command without saying whether they are alternatives; they read as two ways of giving the same offset."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.map-preview",
+      "area": "uv",
+      "name": "Switch previewed map",
+      "name_es": "Cambiar el mapa mostrado",
+      "ref": "Map icon",
+      "kind": "action",
+      "summary": "Chooses which PBR map is shown behind the UV layout.",
+      "summary_es": "Elige qué mapa PBR se muestra detrás de la disposición UV.",
+      "where": "UV Editor ▶ Map icon (top left)",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.move",
+      "area": "uv",
+      "name": "Move UV tool",
+      "name_es": "Herramienta de mover UV",
+      "ref": "Move UV",
+      "kind": "tool",
+      "summary": "Shifts the UV islands of the selected patterns or trims, by dragging or in fixed steps.",
+      "summary_es": "Desplaza las islas UV de los patrones o adornos seleccionados, arrastrando o en pasos fijos.",
+      "where": "UV Editor ▶ Move UV",
+      "params": [
+        {
+          "name": "Distance",
+          "type": "number",
+          "note": "Step size in UV units; 1 equals the side length of one UV tile."
+        },
+        {
+          "name": "Arrow buttons / arrow keys",
+          "type": "modifier",
+          "note": "Move the selection by the set distance in that direction."
+        }
+      ],
+      "behaviour": [
+        "Clicking a pattern and dragging moves its UVs freely.",
+        "A step of 1 moves the selection exactly one tile.",
+        "A move is applied to every colorway that shares the moved UVs."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.overlap-highlight",
+      "area": "uv",
+      "name": "UV overlap highlight",
+      "name_es": "Resaltado de solapamiento de UV",
+      "ref": "Overlap Highlight",
+      "kind": "concept",
+      "summary": "While UVs are being moved, any that overlap are outlined in red until the overlap is gone.",
+      "summary_es": "Mientras se mueven las UV, las que se solapan se marcan con un contorno rojo hasta que el solapamiento desaparece.",
+      "where": "UV Editor ▶ Move UV",
+      "behaviour": [
+        "Overlaps are detected both between colorways and inside the active colorway.",
+        "The outline disappears as soon as the overlap is resolved.",
+        "The highlight is drawn only while Show All Colorways is on."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.reset-to-2d",
+      "area": "uv",
+      "name": "Reset UVs to the 2D arrangement",
+      "name_es": "Restablecer UV a la disposición 2D",
+      "ref": "Reset UV to 2D Arrangement",
+      "kind": "action",
+      "summary": "Discards the edited layout and places every UV island again as the patterns are arranged in the 2D window.",
+      "summary_es": "Descarta la disposición editada y vuelve a colocar cada isla UV tal como están ordenados los patrones en la ventana 2D.",
+      "where": "UV Editor ▶ right-click the background ▶ Reset UV to 2D Arrangement",
+      "behaviour": [
+        "Acts on the current colorway only."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.select-all-patterns",
+      "area": "uv",
+      "name": "Select all pattern UVs",
+      "name_es": "Seleccionar los UV de todos los patrones",
+      "ref": "Select All Patterns",
+      "kind": "action",
+      "summary": "Selects the UVs of every pattern in the active colorway.",
+      "summary_es": "Selecciona las UV de todos los patrones de la variante de color activa.",
+      "where": "UV Editor ▶ right-click ▶ Select All Patterns",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.select-all-sewn",
+      "area": "uv",
+      "name": "Select UVs of sewn patterns",
+      "name_es": "Seleccionar UV de patrones cosidos",
+      "ref": "Select ▶ Select All Sewn",
+      "kind": "action",
+      "summary": "Selects all patterns that are sewn to the pattern first selected.",
+      "summary_es": "Selecciona todos los patrones cosidos al patrón seleccionado primero.",
+      "where": "UV Editor ▶ right-click a pattern ▶ Select ▶ Select All Sewn",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.select-common",
+      "area": "uv",
+      "name": "Select UVs common to all colorways",
+      "name_es": "Seleccionar UV comunes a todas las variantes",
+      "ref": "Select Common UV Across Colorways",
+      "kind": "action",
+      "summary": "Selects every pattern and trim whose UVs are shared by all colorways.",
+      "summary_es": "Selecciona todos los patrones y adornos cuyas UV comparten todas las variantes de color.",
+      "where": "UV Editor ▶ right-click ▶ Select Common UV Across Colorways",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.select-same-property",
+      "area": "uv",
+      "name": "Select UVs with the same property",
+      "name_es": "Seleccionar UV con las mismas propiedades",
+      "ref": "Select ▶ All with Same Property",
+      "kind": "action",
+      "summary": "Selects every pattern that has the same particle distance, layer and fabric as the clicked one.",
+      "summary_es": "Selecciona todos los patrones que tienen la misma distancia de partículas, capa y tejido que el seleccionado.",
+      "where": "UV Editor ▶ right-click a pattern ▶ Select ▶ All with Same Property",
+      "behaviour": [
+        "All three attributes must match."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.select-trims.all",
+      "area": "uv",
+      "name": "Select all trim UVs",
+      "name_es": "Seleccionar los UV de todos los avíos",
+      "ref": "Select Trims ▶ All",
+      "kind": "action",
+      "summary": "Selects the UVs of every trim in the active colorway.",
+      "summary_es": "Selecciona las UV de todos los adornos de la variante de color activa.",
+      "where": "UV Editor ▶ right-click ▶ Select Trims ▶ All",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.select-trims.common",
+      "area": "uv",
+      "name": "Select trim UVs common to all colorways",
+      "name_es": "Seleccionar UV de avíos comunes",
+      "ref": "Select Trims ▶ Common Across Colorways",
+      "kind": "action",
+      "summary": "Selects only the trims whose UVs are shared by every colorway.",
+      "summary_es": "Selecciona solo los adornos cuyas UV comparten todas las variantes de color.",
+      "where": "UV Editor ▶ right-click ▶ Select Trims ▶ Common Across Colorways",
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.snapshot",
+      "area": "uv",
+      "name": "UV snapshot",
+      "name_es": "Instantánea de UV",
+      "ref": "UV Snapshot",
+      "kind": "action",
+      "summary": "Saves an image of the UV wireframe.",
+      "summary_es": "Guarda una imagen del wireframe UV.",
+      "where": "UV Editor ▶ UV Snapshot",
+      "params": [
+        {
+          "name": "Saving Path",
+          "type": "file"
+        },
+        {
+          "name": "Size (Pixels)",
+          "type": "int",
+          "note": "Side length; the image is always square."
+        },
+        {
+          "name": "Anti-alias Lines",
+          "type": "bool",
+          "note": "Smooths the wire segments."
+        },
+        {
+          "name": "Edge Color",
+          "type": "color",
+          "note": "Colour of the wire segments."
+        },
+        {
+          "name": "UV Area",
+          "type": "enum",
+          "range": "0-1 | Selected Tile | All Tiles",
+          "default": "0-1",
+          "note": "Selected Tile saves the single tile whose UV coordinates are entered."
+        }
+      ],
+      "behaviour": [
+        "The file is written when Save is clicked."
+      ],
+      "sources": [
+        360053418574
+      ]
+    },
+    {
+      "key": "uv.unified-map",
+      "area": "uv",
+      "name": "Unified texture mapping",
+      "name_es": "Mapeado unificado de textura",
+      "ref": "Unified Map",
+      "kind": "property",
+      "summary": "An alternative to repeating a texture over each pattern: the fabric image is laid out over the UV space instead, for garments where pattern construction dictates where the print must fall.",
+      "summary_es": "Una alternativa a repetir una textura en cada patrón: en su lugar, la imagen del tejido se distribuye sobre el espacio UV, para prendas en las que la construcción del patrón determina dónde debe caer el estampado.",
+      "where": "Object Browser ▶ Fabric tab ▶ button at the right of the fabric item ▶ Texture Repeat / Unified Map; Fabric Property Editor ▶ Material ▶ Texture Mapping",
+      "params": [
+        {
+          "name": "Texture Mapping",
+          "type": "enum",
+          "range": "Texture Repeat | Unified Map"
+        }
+      ],
+      "behaviour": [
+        "Chosen per fabric.",
+        "Once a fabric uses the unified map, the Edit Texture tool rotates only the grainline of a pattern, no longer the texture.",
+        "The image placement is governed by the Repeat U and Repeat V settings.",
+        "The manual describes the mode in very few words; the exact mapping rule is not spelled out."
+      ],
+      "since": "6.1",
+      "sources": [
+        900006333783
+      ]
+    },
+    {
+      "key": "uv.unified-map.repeat-u",
+      "area": "uv",
+      "name": "Unified map repeat U",
+      "name_es": "Repetición U del mapa unificado",
+      "ref": "Repeat U",
+      "kind": "property",
+      "summary": "Sets the horizontal extent, within the 0 to 1 UV range, over which the unified-map image is laid out.",
+      "summary_es": "Define la extensión horizontal, dentro del rango UV de 0 a 1, sobre la que se distribuye la imagen del mapa unificado.",
+      "where": "Fabric Property Editor ▶ Material ▶ Texture Mapping ▶ Unified Map ▶ Repeat U",
+      "params": [
+        {
+          "name": "Repeat U",
+          "type": "number",
+          "range": "0-1"
+        }
+      ],
+      "sources": [
+        900006333783
+      ]
+    },
+    {
+      "key": "uv.unified-map.repeat-v",
+      "area": "uv",
+      "name": "Unified map repeat V",
+      "name_es": "Repetición V del mapa unificado",
+      "ref": "Repeat V",
+      "kind": "property",
+      "summary": "Sets the vertical extent, within the 0 to 1 UV range, over which the unified-map image is laid out.",
+      "summary_es": "Define la extensión vertical, dentro del rango UV de 0 a 1, sobre la que se distribuye la imagen del mapa unificado.",
+      "where": "Fabric Property Editor ▶ Material ▶ Texture Mapping ▶ Unified Map ▶ Repeat V",
+      "params": [
+        {
+          "name": "Repeat V",
+          "type": "number",
+          "range": "0-1"
+        }
+      ],
+      "sources": [
+        900006333783
+      ]
+    },
+    {
+      "key": "uv.zoom-extents-all",
+      "area": "uv",
+      "name": "Zoom to all UVs",
+      "name_es": "Encuadrar todos los UV",
+      "ref": "Zoom Extents All (UV Editor)",
+      "kind": "action",
+      "summary": "View command of the UV Editor named by the manual without further description; the name indicates it frames the whole UV layout.",
+      "summary_es": "Comando de vista del UV Editor que el manual menciona sin más descripción; el nombre indica que encuadra toda la disposición UV.",
+      "where": "UV Editor",
+      "behaviour": [
+        "Acts on the current colorway only."
+      ],
+      "sources": [
+        360053418574
+      ]
+    }
+  ]
+}

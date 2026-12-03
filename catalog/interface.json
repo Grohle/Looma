@@ -1,0 +1,492 @@
+{
+  "file": "interface",
+  "entries": [
+    {
+      "key": "interface.context-menu",
+      "area": "interface",
+      "name": "Tabbed context menu with search",
+      "name_es": "Menú contextual con pestañas y búsqueda",
+      "ref": "Context Menu",
+      "kind": "panel",
+      "summary": "The right-click menu of objects with many commands is organised into category tabs and has a search field, so a command can be found without scanning one long list.",
+      "summary_es": "El menú del clic derecho de los objetos con muchos comandos está organizado en pestañas por categorías y tiene un campo de búsqueda, de modo que un comando se puede encontrar sin tener que recorrer una lista larga.",
+      "where": "Right-click on a 2D Pattern, 3D Pattern, Internal Line or Shape",
+      "params": [
+        {
+          "name": "Category tab",
+          "type": "choice-list",
+          "note": "The All tab lists every available command, like the menu of earlier versions; the other tabs group related commands."
+        },
+        {
+          "name": "Search",
+          "type": "text",
+          "note": "Matching menu items are listed live while typing."
+        },
+        {
+          "name": "Tab / Left / Right arrow / mouse wheel",
+          "type": "modifier",
+          "note": "Switch between category tabs."
+        }
+      ],
+      "since": "2026.1",
+      "sources": [
+        59707474725401
+      ]
+    },
+    {
+      "key": "interface.global-search",
+      "area": "interface",
+      "name": "Feature search",
+      "name_es": "Búsqueda de funciones",
+      "ref": "Global Search",
+      "kind": "action",
+      "summary": "A search field in the top menu that finds a feature by name and activates it straight from the result list.",
+      "summary_es": "Un campo de búsqueda en el menú superior que encuentra una función por su nombre y la activa directamente desde la lista de resultados.",
+      "where": "Top menu ▶ Search icon",
+      "params": [
+        {
+          "name": "Feature name",
+          "type": "text",
+          "note": "Results update live while typing."
+        }
+      ],
+      "behaviour": [
+        "Clicking a result activates that feature immediately.",
+        "The X button or the Esc key clears the search text and closes the search.",
+        "The Shortcuts list can also be reached by searching for 'Shortcuts' here."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59707454675865
+      ]
+    },
+    {
+      "key": "interface.language-fonts",
+      "area": "interface",
+      "name": "Missing fonts for the chosen language",
+      "name_es": "Fuentes ausentes para el idioma elegido",
+      "ref": "The fonts in my language settings do not appear properly",
+      "kind": "concept",
+      "summary": "Interface text can be displayed wrongly when the computer lacks a font that matches the application's font for the selected language.",
+      "summary_es": "El texto de la interfaz puede mostrarse mal cuando el ordenador no tiene una fuente que coincida con la fuente de la aplicación para el idioma seleccionado.",
+      "where": "",
+      "behaviour": [
+        "For Korean, the support article supplies a font file to download and run.",
+        "For other languages the user is asked to contact support."
+      ],
+      "sources": [
+        115012666487
+      ]
+    },
+    {
+      "key": "interface.macos-title-bar-buttons",
+      "area": "interface",
+      "name": "Title-bar buttons on macOS",
+      "name_es": "Botones en la barra de título en macOS",
+      "ref": "AI Studio, Library and Mode buttons (macOS)",
+      "kind": "concept",
+      "summary": "On macOS the AI Studio, Library and Mode buttons live in the system title bar beside the window buttons instead of inside the application's own top bar.",
+      "summary_es": "En macOS, los botones AI Studio, Library y Mode están en la barra de título del sistema, junto a los botones de la ventana, en lugar de dentro de la barra superior de la propia aplicación.",
+      "where": "System title bar (macOS)",
+      "behaviour": [
+        "In full-screen mode the buttons appear at the top of the screen."
+      ],
+      "platform": "macOS",
+      "sources": [
+        360001547128
+      ]
+    },
+    {
+      "key": "interface.mode-switcher",
+      "area": "interface",
+      "name": "Workspace mode switcher",
+      "name_es": "Selector de modo de trabajo",
+      "ref": "Mode drop-down",
+      "kind": "panel",
+      "summary": "A drop-down at the top right of the main window that switches the whole workspace between modes.",
+      "summary_es": "Un desplegable en la parte superior derecha de la ventana principal que cambia todo el espacio de trabajo entre modos.",
+      "where": "Top-right corner of the main window",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Simulation | Print Layout | Emulator"
+        }
+      ],
+      "behaviour": [
+        "Earlier versions had more modes here; they are now reached from the main menu.",
+        "Three modes are described as remaining in the drop-down.",
+        "The emulator manual says that from 2026.2 the emulator is opened from the Fabric menu instead."
+      ],
+      "sources": [
+        115012666427
+      ]
+    },
+    {
+      "key": "interface.mode.print-layout",
+      "area": "interface",
+      "name": "Print layout mode",
+      "name_es": "Modo de disposición de estampado",
+      "ref": "Print Layout Mode",
+      "kind": "mode",
+      "summary": "A mode for arranging patterns by hand on the printed fabric so texture placement matches the 3D garment, and for calculating fabric consumption.",
+      "summary_es": "Un modo para colocar los patrones a mano sobre el tejido impreso de forma que la posición de la textura coincida con la prenda 3D, y para calcular el consumo de tejido.",
+      "where": "Mode drop-down (top right) ▶ Print Layout",
+      "sources": [
+        115012666427
+      ]
+    },
+    {
+      "key": "interface.mode.simulation",
+      "area": "interface",
+      "name": "Simulation mode",
+      "name_es": "Modo de simulación",
+      "ref": "Simulation Mode",
+      "kind": "mode",
+      "summary": "The main working mode: patterns are drawn and edited in the 2D window while the garment, the avatar and its poses are worked on in the 3D window.",
+      "summary_es": "El modo de trabajo principal: los patrones se dibujan y se editan en la ventana 2D mientras que la prenda, el avatar y sus poses se trabajan en la ventana 3D.",
+      "where": "Mode drop-down (top right) ▶ Simulation",
+      "sources": [
+        115012666427
+      ]
+    },
+    {
+      "key": "interface.repeat-last-action",
+      "area": "interface",
+      "name": "Repeat last action",
+      "name_es": "Repetir la última acción",
+      "ref": "Repeat Last Action",
+      "kind": "action",
+      "summary": "Runs the most recently used one-shot command again on whatever is selected now, so the same operation can be applied to several targets without reopening a menu.",
+      "summary_es": "Vuelve a ejecutar el último comando de un solo uso sobre lo que esté seleccionado ahora, de modo que la misma operación se puede aplicar a varios elementos sin volver a abrir un menú.",
+      "where": "Main Menu ▶ Edit ▶ Repeat Last Action",
+      "shortcut": "Shift+R",
+      "behaviour": [
+        "A command becomes the remembered one after it is run once, whether it was started from a toolbar, the menu bar or a right-click menu; the route makes no difference.",
+        "Only one command is remembered at a time; running another rememberable command replaces it.",
+        "Remembered: one-shot commands that are not toggles (Paste is the manual's example).",
+        "Not remembered, and leaving the stored command untouched: toggles that carry a check mark, tool or mode switches, camera and view changes, opening and saving files, settings, help, and Undo/Redo.",
+        "If the stored command is not applicable in the current situation the shortcut does nothing.",
+        "In the Edit menu the item sits below Undo and Redo and reads 'Repeat: <command name>'; it is disabled while nothing is remembered.",
+        "The shortcut is editable in User Settings ▶ Shortcuts, where the function is always listed as Repeat Last Action even when nothing is remembered; Reset on the item restores Shift+R.",
+        "If Shift+R was already bound to another function, that binding is kept and Repeat Last Action starts with no shortcut until the user assigns one.",
+        "The manual states the single-slot behaviour is the same in the sister product (Marvelous Designer)."
+      ],
+      "since": "2026.2",
+      "sources": [
+        63999079868313
+      ]
+    },
+    {
+      "key": "interface.tool-group-cycle",
+      "area": "interface",
+      "name": "Cycle tools within a group",
+      "name_es": "Recorrer las herramientas de un grupo",
+      "ref": "Tab / Shift + Tab / Shift + Esc",
+      "kind": "action",
+      "summary": "Keyboard switching between the tools that share one toolbar group while working.",
+      "summary_es": "Cambio con el teclado entre las herramientas que comparten un mismo grupo de la barra de herramientas mientras se trabaja.",
+      "where": "Keyboard, while a grouped tool is active",
+      "shortcut": "Tab",
+      "params": [
+        {
+          "name": "Tab",
+          "type": "modifier",
+          "note": "Next tool in the group."
+        },
+        {
+          "name": "Shift+Tab",
+          "type": "modifier",
+          "note": "Previous tool in the group."
+        },
+        {
+          "name": "Shift+Esc",
+          "type": "modifier",
+          "note": "First tool of the group."
+        }
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-group-tools",
+      "area": "interface",
+      "name": "Tool group editor",
+      "name_es": "Editor de grupos de herramientas",
+      "ref": "Group Tools",
+      "kind": "panel",
+      "summary": "A window for arranging the tools of a toolbar into groups: reorder tools inside a group, move them between groups, split one out as a new group or hide it.",
+      "summary_es": "Una ventana para organizar las herramientas de una barra de herramientas en grupos: reordenar las herramientas dentro de un grupo, moverlas entre grupos, separar una como grupo nuevo u ocultarla.",
+      "where": "Right-click on a toolbar ▶ Group Tools",
+      "params": [
+        {
+          "name": "Toolbar",
+          "type": "enum",
+          "range": "2D | 3D | Print Layout | UV Editor | Render",
+          "note": "Chosen at the upper-right corner of the window."
+        },
+        {
+          "name": "Preset",
+          "type": "enum",
+          "range": "Integrated | Basic | Designer | Pattern Maker | Custom",
+          "note": "At the very top of the window."
+        }
+      ],
+      "behaviour": [
+        "The window shows the current groups and order exactly as they appear on the chosen toolbar.",
+        "Dragging a tool inside its group changes the order; the tool at the top of a group is the one shown on the toolbar by default.",
+        "Dragging a tool onto another group moves it there.",
+        "Dragging a tool into the empty space between groups detaches it into a new group of its own.",
+        "Changes reach the toolbar only when OK is clicked.",
+        "Customising applies to the 2D, 3D, Print Layout, UV Editor and Render toolbars."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-hide-tool",
+      "area": "interface",
+      "name": "Hide a tool from the toolbar",
+      "name_es": "Ocultar una herramienta de la barra",
+      "ref": "Hide",
+      "kind": "action",
+      "summary": "Removes an unused tool from the toolbar display without deleting it from the group configuration.",
+      "summary_es": "Quita una herramienta que no se usa de la barra de herramientas sin eliminarla de la configuración del grupo.",
+      "where": "Group Tools window ▶ Hide (eye-off) button next to each tool",
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-preset",
+      "area": "interface",
+      "name": "Toolbar preset",
+      "name_es": "Preajuste de barra de herramientas",
+      "ref": "Preset",
+      "kind": "setting",
+      "summary": "Chooses a ready-made arrangement of tool groups for the toolbars, or a user-saved one.",
+      "summary_es": "Elige una disposición ya preparada de grupos de herramientas para las barras de herramientas, o una guardada por el usuario.",
+      "where": "Group Tools window ▶ Preset; or right-click on a toolbar ▶ Preset ▶ submenu",
+      "params": [
+        {
+          "name": "Preset",
+          "type": "enum",
+          "range": "Integrated | Basic | Designer | Pattern Maker | Custom"
+        }
+      ],
+      "behaviour": [
+        "Four presets ship with the product: Integrated, Basic, Designer and Pattern Maker.",
+        "As soon as the layout is edited by hand the Preset field switches to Custom.",
+        "The gear button to the right of the field saves the custom layout as a named preset, which then appears in the Preset list.",
+        "The right-click submenu applies a preset directly without opening the Group Tools window."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-preset-delete",
+      "area": "interface",
+      "name": "Delete current toolbar preset",
+      "name_es": "Eliminar el preajuste actual",
+      "ref": "Delete Current Preset",
+      "kind": "action",
+      "summary": "Removes the user-made toolbar preset that is currently selected.",
+      "summary_es": "Elimina el preajuste de barra de herramientas creado por el usuario que está seleccionado en ese momento.",
+      "where": "Group Tools window ▶ gear button menu ▶ Delete Current Preset",
+      "behaviour": [
+        "Offered only while a custom preset is selected."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-rearrange",
+      "area": "interface",
+      "name": "Rearrange toolbar tools",
+      "name_es": "Reordenar herramientas de la barra",
+      "ref": "Rearrange Tools",
+      "kind": "mode",
+      "summary": "Puts the toolbar into an edit state in which tools can be dragged to a new position directly on the toolbar.",
+      "summary_es": "Pone la barra de herramientas en modo edición, en el que las herramientas se pueden arrastrar a una nueva posición directamente en la barra.",
+      "where": "Right-click on a toolbar ▶ Rearrange Tools",
+      "behaviour": [
+        "Tools cannot be moved between the 3D toolbar and the 2D toolbar."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-reset",
+      "area": "interface",
+      "name": "Reset toolbar to default",
+      "name_es": "Restablecer la barra de herramientas",
+      "ref": "Reset to Default",
+      "kind": "action",
+      "summary": "Returns the toolbar to the factory arrangement of tools and groups.",
+      "summary_es": "Devuelve la barra de herramientas a la disposición de fábrica de herramientas y grupos.",
+      "where": "Right-click on a toolbar ▶ Reset to Default",
+      "behaviour": [
+        "Not undoable."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-toolset-file",
+      "area": "interface",
+      "name": "Tool set file",
+      "name_es": "Archivo de conjunto de herramientas",
+      "ref": "Tool Set (JSON)",
+      "kind": "format",
+      "summary": "Saves the toolbar group configuration to a JSON file and loads it back, for backup or for sharing a layout.",
+      "summary_es": "Guarda la configuración de grupos de la barra de herramientas en un archivo JSON y la vuelve a cargar, para hacer una copia de seguridad o para compartir una disposición.",
+      "where": "Group Tools window ▶ gear button next to Preset; or Main Menu ▶ Save As / Open ▶ Tool Set",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "note": "JSON"
+        }
+      ],
+      "behaviour": [
+        "Saving to a file is the recommended safeguard before resetting the toolbar, because the reset cannot be undone."
+      ],
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.toolbar-ungroup",
+      "area": "interface",
+      "name": "Ungroup a tool group",
+      "name_es": "Desagrupar un grupo de herramientas",
+      "ref": "Ungroup",
+      "kind": "action",
+      "summary": "Breaks a grouped toolbar button back into separate tools with one click.",
+      "summary_es": "Vuelve a separar en herramientas individuales un botón agrupado de la barra de herramientas con un solo clic.",
+      "where": "Right-click a grouped tool on the toolbar ▶ Ungroup",
+      "since": "2026.1",
+      "sources": [
+        59637467539225
+      ]
+    },
+    {
+      "key": "interface.view-control.pan",
+      "area": "interface",
+      "name": "Pan the view",
+      "name_es": "Desplazar la vista",
+      "ref": "[View Control] Move",
+      "kind": "action",
+      "summary": "Slides the view sideways without changing zoom or angle.",
+      "summary_es": "Desplaza la vista lateralmente sin cambiar el zoom ni el ángulo.",
+      "where": "2D and 3D windows",
+      "params": [
+        {
+          "name": "Mouse wheel button + drag",
+          "type": "modifier",
+          "note": "Default gesture."
+        },
+        {
+          "name": "Alt + left drag",
+          "type": "modifier",
+          "note": "Substitute when using a Mac Magic Mouse, which has no wheel button."
+        }
+      ],
+      "sources": [
+        115000468748
+      ]
+    },
+    {
+      "key": "interface.view-control.rotate",
+      "area": "interface",
+      "name": "Orbit the 3D view",
+      "name_es": "Girar la vista 3D",
+      "ref": "[View Control] Rotate",
+      "kind": "action",
+      "summary": "Turns the camera of the 3D window around the scene.",
+      "summary_es": "Gira la cámara de la ventana 3D alrededor de la escena.",
+      "where": "3D window",
+      "params": [
+        {
+          "name": "Right mouse button + drag",
+          "type": "modifier"
+        }
+      ],
+      "sources": [
+        115000468748
+      ]
+    },
+    {
+      "key": "interface.view-control.scheme",
+      "area": "interface",
+      "name": "View navigation scheme",
+      "name_es": "Esquema de navegación de la vista",
+      "ref": "View Control (Default / Maya / 3ds Max)",
+      "kind": "setting",
+      "summary": "Choice of mouse navigation convention: the product's own, or the ones of Maya or 3ds Max, for people used to those programs.",
+      "summary_es": "Elección del esquema de navegación con el ratón: el propio del producto, o los de Maya o 3ds Max, para quienes están acostumbrados a esos programas.",
+      "where": "",
+      "params": [
+        {
+          "name": "Scheme",
+          "type": "enum",
+          "range": "Default | Maya | 3ds Max"
+        }
+      ],
+      "behaviour": [
+        "The article states that the alternatives exist and that the interface can be adapted, but not where the setting is found."
+      ],
+      "sources": [
+        115000468748
+      ]
+    },
+    {
+      "key": "interface.view-control.zoom",
+      "area": "interface",
+      "name": "Zoom the view",
+      "name_es": "Ampliar o reducir la vista",
+      "ref": "[View Control] Zoom In/Out",
+      "kind": "action",
+      "summary": "Brings the view closer or moves it away.",
+      "summary_es": "Acerca o aleja la vista.",
+      "where": "2D and 3D windows",
+      "params": [
+        {
+          "name": "Mouse wheel",
+          "type": "modifier",
+          "note": "Scrolling down zooms in, scrolling up zooms out."
+        },
+        {
+          "name": "Alt + left drag",
+          "type": "modifier",
+          "note": "Dragging down zooms in, dragging up zooms out."
+        },
+        {
+          "name": "+ / - keys",
+          "type": "modifier",
+          "note": "Plus zooms in, minus zooms out (2.4.0)."
+        }
+      ],
+      "behaviour": [
+        "The manual assigns Alt + left drag both to zoom and, for the Magic Mouse, to panning; it does not say how the two are told apart."
+      ],
+      "sources": [
+        115000468748
+      ]
+    }
+  ]
+}

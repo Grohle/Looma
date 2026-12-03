@@ -1,0 +1,684 @@
+{
+  "file": "pom",
+  "entries": [
+    {
+      "key": "pom.browser.add-folder",
+      "area": "pom",
+      "name": "Add POM folder",
+      "name_es": "Añadir carpeta de puntos de medida",
+      "ref": "Add Folder",
+      "kind": "action",
+      "summary": "Creates a folder in the POM list.",
+      "summary_es": "Crea una carpeta en la lista de POM.",
+      "where": "Object Browser ▶ POM tab ▶ Add Folder button at the top",
+      "behaviour": [
+        "The new folder's name is editable straight away; clicking elsewhere or pressing Enter confirms it.",
+        "Later, double-clicking the folder name renames it.",
+        "The arrow on a folder collapses the POMs inside it."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.add-in-folder",
+      "area": "pom",
+      "name": "Add POM inside a folder",
+      "name_es": "Añadir punto de medida dentro de una carpeta",
+      "ref": "Add (in folder)",
+      "kind": "action",
+      "summary": "Adds a new point of measure inside the chosen folder.",
+      "summary_es": "Añade un nuevo punto de medida dentro de la carpeta elegida.",
+      "where": "Object Browser ▶ POM tab ▶ Add button on a folder",
+      "since": "2024.2",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.column-width",
+      "area": "pom",
+      "name": "Resize POM list columns",
+      "name_es": "Redimensionar columnas de la lista de medidas",
+      "ref": "Adjust Column Width",
+      "kind": "action",
+      "summary": "Dragging the border between two column headers changes the column width.",
+      "summary_es": "Al arrastrar el borde entre dos encabezados de columna se cambia el ancho de la columna.",
+      "where": "Object Browser ▶ POM tab ▶ column headers",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.delete",
+      "area": "pom",
+      "name": "Delete POM or folder",
+      "name_es": "Eliminar punto de medida o carpeta",
+      "ref": "Delete (POM tab)",
+      "kind": "action",
+      "summary": "Deletes a point of measure from the list, or a whole folder.",
+      "summary_es": "Elimina un punto de medida de la lista, o una carpeta entera.",
+      "where": "Object Browser ▶ POM tab ▶ Delete button",
+      "behaviour": [
+        "Deleting a folder that still contains active POMs asks whether to delete those POMs or move them to the default folder."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.move",
+      "area": "pom",
+      "name": "Move POMs between folders",
+      "name_es": "Mover puntos de medida entre carpetas",
+      "ref": "Drag and drop (POM tab)",
+      "kind": "action",
+      "summary": "Drags points of measure from one folder of the list to another.",
+      "summary_es": "Arrastra puntos de medida de una carpeta de la lista a otra.",
+      "where": "Object Browser ▶ POM tab",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Selects several POMs so they are moved together."
+        }
+      ],
+      "since": "2024.2",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.reset-column-width",
+      "area": "pom",
+      "name": "Reset POM list column widths",
+      "name_es": "Restablecer anchos de columna de la lista",
+      "ref": "Reset Column Width",
+      "kind": "action",
+      "summary": "Restores all columns of the POM list to their default widths.",
+      "summary_es": "Devuelve todas las columnas de la lista de POM a su ancho predeterminado.",
+      "where": "Object Browser ▶ POM tab ▶ right-click on the header ▶ Reset Column Width",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.size-visibility",
+      "area": "pom",
+      "name": "Show or hide graded sizes of POMs",
+      "name_es": "Mostrar u ocultar tallas en los puntos de medida",
+      "ref": "View Graded Sizes",
+      "kind": "action",
+      "summary": "Clicking a size in the POM list hides its values; clicking again brings them back.",
+      "summary_es": "Al hacer clic en una talla de la lista de POM se ocultan sus valores; al volver a hacer clic, vuelven a aparecer.",
+      "where": "Object Browser ▶ POM tab ▶ click a size",
+      "behaviour": [
+        "Graded sizes appear in the POM list automatically once grading is applied to the pattern.",
+        "Meant to keep the list readable when many sizes exist."
+      ],
+      "since": "2024.2",
+      "sources": [
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.browser.tab",
+      "area": "pom",
+      "name": "Points of measure list",
+      "name_es": "Lista de puntos de medida",
+      "ref": "Object Browser ▶ POM tab",
+      "kind": "panel",
+      "summary": "Lists every point of measure of the garment with its length, organised in folders, with the graded sizes shown when grading exists.",
+      "summary_es": "Muestra todos los puntos de medida de la prenda con su longitud, organizados en carpetas, con las tallas escaladas cuando existe escalado.",
+      "where": "Object Browser ▶ POM tab",
+      "behaviour": [
+        "Every POM created in the 2D window is added to this list.",
+        "POMs can be grouped in user folders, for instance by pattern piece or by kind of measurement.",
+        "When the pattern a POM was made on has grading, its length is listed for each graded size.",
+        "A measurement that spans two pattern pieces appears as a single entry."
+      ],
+      "since": "2024.2",
+      "sources": [
+        360025716774,
+        37542686165529
+      ]
+    },
+    {
+      "key": "pom.calculator",
+      "area": "pom",
+      "name": "Measurement calculator",
+      "name_es": "Calculadora de medidas",
+      "ref": "Calculator",
+      "kind": "panel",
+      "summary": "A calculator that takes point-of-measure values as operands, so measurements can be added, subtracted or otherwise combined arithmetically.",
+      "summary_es": "Una calculadora que toma los valores de los puntos de medida como operandos, de modo que las medidas se pueden sumar, restar o combinar aritméticamente de otras formas.",
+      "where": "Object Browser ▶ POM tab ▶ Calculator icon at the top",
+      "params": [
+        {
+          "name": "Expression",
+          "type": "text",
+          "note": "Numbers, POM values, arithmetic operators and parentheses."
+        }
+      ],
+      "behaviour": [
+        "Works as an ordinary calculator with standard operator precedence; parentheses are needed to add before dividing.",
+        "Operands can be typed numbers or POM values brought in from the POM list.",
+        "The equals button, or Enter on the keyboard, evaluates the expression.",
+        "The C key clears the whole calculation; the manual says Backspace clears the whole calculation as well."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator-notepad",
+      "area": "pom",
+      "name": "Calculation notepad",
+      "name_es": "Bloc de cálculos",
+      "ref": "Calculator Notepad",
+      "kind": "panel",
+      "summary": "A list of saved measurement calculations. Each entry shows which points of measure it was built from and its result.",
+      "summary_es": "Una lista de cálculos de medidas guardados. Cada entrada muestra con qué puntos de medida se ha construido y su resultado.",
+      "where": "Main Menu ▶ 2D ▶ Calculator Notepad",
+      "behaviour": [
+        "Entries arrive from the Apply button of the calculator.",
+        "Each entry displays the POMs it was computed from."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator-notepad.add-to-pom-list",
+      "area": "pom",
+      "name": "Add calculation to the POM list",
+      "name_es": "Añadir el cálculo a la lista de medidas",
+      "ref": "POM icon",
+      "kind": "action",
+      "summary": "Publishes a notepad calculation as a new item of the POM list in the Object Browser.",
+      "summary_es": "Publica un cálculo del Calculator Notepad como un nuevo elemento de la lista de POM en el Object Browser.",
+      "where": "Calculator Notepad ▶ POM icon",
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator-notepad.folder",
+      "area": "pom",
+      "name": "Group calculations in folders",
+      "name_es": "Agrupar cálculos en carpetas",
+      "ref": "Add folder",
+      "kind": "action",
+      "summary": "Creates a folder in the Calculator Notepad so calculations can be organised in groups.",
+      "summary_es": "Crea una carpeta en el Calculator Notepad para poder organizar los cálculos en grupos.",
+      "where": "Calculator Notepad ▶ folder icon at the top",
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator-notepad.graded-sizes",
+      "area": "pom",
+      "name": "Show calculation per graded size",
+      "name_es": "Mostrar el cálculo por talla",
+      "ref": "Grading icon / arrow button",
+      "kind": "action",
+      "summary": "Expands or collapses the size run of a calculation, showing its result for every graded size.",
+      "summary_es": "Despliega o pliega la escala de tallas de un cálculo y muestra su resultado para cada talla escalada.",
+      "where": "Calculator Notepad ▶ arrow button and grading icon",
+      "behaviour": [
+        "Only meaningful when the source POMs carry grading.",
+        "The same control hides the size run again."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator-notepad.update",
+      "area": "pom",
+      "name": "Refresh calculated measurements",
+      "name_es": "Actualizar medidas calculadas",
+      "ref": "Update",
+      "kind": "action",
+      "summary": "Recomputes the calculations after their source points of measure have been edited.",
+      "summary_es": "Recalcula los cálculos cuando se han editado sus puntos de medida de origen.",
+      "where": "Calculator Notepad ▶ Update",
+      "behaviour": [
+        "Calculated values do not follow edits of the source POM automatically.",
+        "Update refreshes both the notepad entry and the calculated POM shown in the Object Browser."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator.apply",
+      "area": "pom",
+      "name": "Save calculation to the notepad",
+      "name_es": "Guardar el cálculo en el bloc",
+      "ref": "Apply",
+      "kind": "action",
+      "summary": "Stores the evaluated calculation as an entry of the Calculator Notepad.",
+      "summary_es": "Guarda el cálculo evaluado como una entrada del Calculator Notepad.",
+      "where": "Calculator ▶ Apply",
+      "behaviour": [
+        "Applying also opens the Calculator Notepad."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.calculator.insert-pom",
+      "area": "pom",
+      "name": "Send a measurement to the calculator",
+      "name_es": "Enviar una medida a la calculadora",
+      "ref": "Calculator icon next to a POM",
+      "kind": "action",
+      "summary": "Inserts the length of a point of measure into the calculator expression.",
+      "summary_es": "Inserta la longitud de un punto de medida en la expresión de la calculadora.",
+      "where": "Object Browser ▶ POM tab ▶ Calculator icon beside each POM",
+      "behaviour": [
+        "Each POM row has its own icon; clicking further icons adds further POMs to the same expression.",
+        "The calculator must be open first."
+      ],
+      "since": "2026.0",
+      "sources": [
+        55749271136665
+      ]
+    },
+    {
+      "key": "pom.create.add-point",
+      "area": "pom",
+      "name": "Add point to a measure",
+      "name_es": "Añadir punto a una medida",
+      "ref": "Add Point (POM)",
+      "kind": "mode",
+      "summary": "Clicking on an existing point-to-point POM line inserts a point there and splits the line into two segments.",
+      "summary_es": "Al hacer clic en una línea de POM de punto a punto existente se inserta un punto ahí y se divide la línea en dos segmentos.",
+      "where": "Point of Measure tool ▶ mode sub-menu at the top-right corner of the 2D window ▶ Add Point",
+      "behaviour": [
+        "Only for POMs made in Point to Point mode, curved spans included.",
+        "Not supported for POMs made in Along Pattern/Internal Line mode, for X/Y distances, or on the dotted sections between patterns.",
+        "The mode picks POM lines only, so pattern lines are never affected.",
+        "Where POMs overlap, the point goes to the one on top, i.e. the one created later.",
+        "Selectable only from the sub-menu; the P key does not reach it."
+      ],
+      "sources": [
+        360025716774
+      ]
+    },
+    {
+      "key": "pom.create.along-line",
+      "area": "pom",
+      "name": "Measure along a line mode",
+      "name_es": "Modo de medida a lo largo de una línea",
+      "ref": "Along (Along Pattern/Internal Line)",
+      "kind": "mode",
+      "summary": "Creates a ruler that follows a pattern outline or an internal line.",
+      "summary_es": "Crea una regla que sigue el contorno de un patrón o una línea interior.",
+      "where": "Point of Measure tool ▶ mode sub-menu at the top-right corner of the 2D window ▶ Along",
+      "behaviour": [
+        "The outline or internal line under the pointer is highlighted on hover; a click on it starts the ruler.",
+        "Double-click the end point or press Enter to finish.",
+        "A measurement can run across two pattern pieces: the link between them, which lies outside any pattern, is drawn dotted and its length is not counted.",
+        "Such a two-piece measurement is one entry in the POM tab."
+      ],
+      "sources": [
+        360025716774
+      ]
+    },
+    {
+      "key": "pom.create.enter-distance",
+      "area": "pom",
+      "name": "Start a measure at an entered distance",
+      "name_es": "Iniciar una medida a una distancia indicada",
+      "ref": "Select ▶ Enter a Distance",
+      "kind": "action",
+      "summary": "Dialog opened by right-clicking a point or line in Select mode, to place the start of a measurement at exact offsets.",
+      "summary_es": "Diálogo que se abre al hacer clic con el botón derecho en un punto o una línea en el modo Select, para colocar el inicio de una medida en desplazamientos exactos.",
+      "where": "Point of Measure tool ▶ mode sub-menu at the top-right corner of the 2D window ▶ Select ▶ right-click on a point or line",
+      "params": [
+        {
+          "name": "Offset from Line",
+          "type": "length",
+          "note": "Distance along the outline; offered when a line, not a point, is right-clicked."
+        },
+        {
+          "name": "X / Y offset",
+          "type": "length",
+          "note": "Offset from a point; may fall off the outline."
+        },
+        {
+          "name": "Axis",
+          "type": "enum",
+          "range": "Screen | Pattern",
+          "note": "Differ only when the pattern is rotated; disabled when both give the same result."
+        }
+      ],
+      "behaviour": [
+        "To measure a distance along the outline, right-click the line and use Offset from Line.",
+        "An X/Y offset taken from a point is not constrained to the outline."
+      ],
+      "sources": [
+        360025716774
+      ]
+    },
+    {
+      "key": "pom.create.point-to-point",
+      "area": "pom",
+      "name": "Point-to-point measure mode",
+      "name_es": "Modo de medida de punto a punto",
+      "ref": "Point (Point to Point)",
+      "kind": "mode",
+      "summary": "Creates a ruler through a chain of clicked positions.",
+      "summary_es": "Crea una regla a través de una cadena de posiciones marcadas con clics.",
+      "where": "Point of Measure tool ▶ mode sub-menu at the top-right corner of the 2D window ▶ Point",
+      "behaviour": [
+        "Click the start, then each position the ruler must pass through.",
+        "Double-click the end point or press Enter to finish.",
+        "The result may include curved spans.",
+        "Only POMs made in this mode can later receive extra points with Add Point."
+      ],
+      "sources": [
+        360025716774
+      ]
+    },
+    {
+      "key": "pom.create.tool",
+      "area": "pom",
+      "name": "Point of measure tool",
+      "name_es": "Herramienta de punto de medida",
+      "ref": "Point of Measure",
+      "kind": "tool",
+      "summary": "Draws persistent rulers on 2D patterns, internal shapes and graphics; each becomes a named measurement in the POM list.",
+      "summary_es": "Dibuja reglas permanentes en patrones 2D, formas interiores y gráficos; cada una se convierte en una medida con nombre en la lista de POM.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Pattern Measure ▶ Point of Measure; 2D Toolbar ▶ Point of Measure",
+      "shortcut": "P",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "Point | Along | Select | Add Point",
+          "note": "Chosen in the sub-menu at the top-right of the 2D window."
+        },
+        {
+          "name": "P",
+          "type": "modifier",
+          "note": "Cycles through the three creation modes Point, Along and Select."
+        },
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "While creating: shows vertical, horizontal and 45° guidelines based on the clicked point."
+        },
+        {
+          "name": "Right-click",
+          "type": "modifier",
+          "note": "While creating: opens entry of Distance Moved."
+        },
+        {
+          "name": "Backspace / Esc / Ctrl+Z",
+          "type": "modifier",
+          "note": "Cancels the POM being created (Cmd+Z on Mac)."
+        },
+        {
+          "name": "Enter",
+          "type": "modifier",
+          "note": "Completes the ruler, same as double-clicking the end point."
+        }
+      ],
+      "behaviour": [
+        "Add Point edits existing POMs, so it is set apart from the creation modes by a divider and is reachable only from the sub-menu, not with P.",
+        "A finished POM is added to Object Browser ▶ POM tab.",
+        "After creation the Property Editor of the POM offers 3D Length.",
+        "If the pattern has grading, the POM's length is listed per size in the POM tab."
+      ],
+      "sources": [
+        360025716774
+      ]
+    },
+    {
+      "key": "pom.create.trace",
+      "area": "pom",
+      "name": "Trace segments as a measure",
+      "name_es": "Trazar segmentos como medida",
+      "ref": "Select ▶ Trace as Point of Measure",
+      "kind": "action",
+      "summary": "Turns one or more selected line segments into a point of measure whose value is their total length.",
+      "summary_es": "Convierte uno o varios segmentos de línea seleccionados en un punto de medida cuyo valor es su longitud total.",
+      "where": "Point of Measure tool ▶ mode sub-menu at the top-right corner of the 2D window ▶ Select, then Enter or right-click ▶ Trace as Point of Measure",
+      "shortcut": "Enter",
+      "params": [
+        {
+          "name": "Shift",
+          "type": "modifier",
+          "note": "Selects the symmetric segments as well."
+        }
+      ],
+      "behaviour": [
+        "Segments are picked with left clicks.",
+        "With several segments selected, the measurement is the sum of all their lengths.",
+        "The POM is added to the POM tab."
+      ],
+      "sources": [
+        360025716774
+      ]
+    },
+    {
+      "key": "pom.edit.delete",
+      "area": "pom",
+      "name": "Delete point of measure",
+      "name_es": "Eliminar punto de medida",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected POM.",
+      "summary_es": "Elimina el POM seleccionado.",
+      "where": "Edit Point of Measure ▶ right-click on a POM ▶ Delete",
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.edit.include-in-length",
+      "area": "pom",
+      "name": "Include or exclude from total length",
+      "name_es": "Incluir o excluir de la longitud total",
+      "ref": "Include in Length / Exclude from Length",
+      "kind": "action",
+      "summary": "Decides whether the selected POM counts towards the total measurement.",
+      "summary_es": "Decide si el POM seleccionado cuenta para la medida total.",
+      "where": "Edit Point of Measure ▶ right-click on a POM ▶ Include in Length / Exclude from Length",
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.edit.measure-as-line",
+      "area": "pom",
+      "name": "Measure as along the line",
+      "name_es": "Medir a lo largo de la línea",
+      "ref": "Measure As ▶ Pattern/Internal Line",
+      "kind": "action",
+      "summary": "Converts the POM to a measurement that follows the pattern outline or internal line.",
+      "summary_es": "Convierte el POM en una medida que sigue el contorno del patrón o la línea interior.",
+      "where": "Edit Point of Measure ▶ right-click on a POM ▶ Measure As ▶ Pattern/Internal Line",
+      "behaviour": [
+        "Curved segments are included in the measured length.",
+        "Can be applied whatever the current state of the POM."
+      ],
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.edit.measure-as-point",
+      "area": "pom",
+      "name": "Measure as point to point",
+      "name_es": "Medir de punto a punto",
+      "ref": "Measure As ▶ Point to Point",
+      "kind": "action",
+      "summary": "Converts the POM to a straight measurement between its two points.",
+      "summary_es": "Convierte el POM en una medida recta entre sus dos puntos.",
+      "where": "Edit Point of Measure ▶ right-click on a POM ▶ Measure As ▶ Point to Point",
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.edit.measure-as-xy",
+      "area": "pom",
+      "name": "Measure as X/Y distance",
+      "name_es": "Medir como distancia X/Y",
+      "ref": "Measure As ▶ X/Y Dist Type",
+      "kind": "action",
+      "summary": "Shows the measurement as its horizontal and vertical components relative to the selected outline.",
+      "summary_es": "Muestra la medida como sus componentes horizontal y vertical respecto al contorno seleccionado.",
+      "where": "Edit Point of Measure ▶ right-click on a POM ▶ Measure As ▶ X/Y Dist Type",
+      "behaviour": [
+        "X/Y distances cannot receive extra points with Add Point."
+      ],
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.edit.swap-base-point",
+      "area": "pom",
+      "name": "Swap base point of a measure",
+      "name_es": "Intercambiar el punto base de una medida",
+      "ref": "Swap Base Point",
+      "kind": "action",
+      "summary": "Reverses the direction of a POM that runs along a pattern outline or internal line.",
+      "summary_es": "Invierte la dirección de un POM que discurre por el contorno de un patrón o por una línea interior.",
+      "where": "Edit Point of Measure ▶ right-click on a POM ▶ Swap Base Point",
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.edit.tool",
+      "area": "pom",
+      "name": "Edit point of measure tool",
+      "name_es": "Herramienta de edición de puntos de medida",
+      "ref": "Edit Point of Measure",
+      "kind": "tool",
+      "summary": "Selects points or whole segments of existing POMs to move them, and gives access to their right-click options.",
+      "summary_es": "Selecciona puntos o segmentos enteros de POM existentes para moverlos y da acceso a sus opciones del botón derecho.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Point of Measure ▶ Edit Point of Measure; 2D Toolbar ▶ Edit Point of Measure",
+      "params": [
+        {
+          "name": "D",
+          "type": "modifier",
+          "note": "While dragging segment or curve points of a curved POM: moves only the selected points."
+        }
+      ],
+      "behaviour": [
+        "Click a point or a whole segment of a POM to select it, then drag it to the new place.",
+        "If several POM points overlap under the pointer, a pop-up menu lets the user choose.",
+        "For a POM spanning two patterns (a group POM) the link between the patterns is kept when it is moved.",
+        "A POM also moves by itself when the pattern outlines or internal lines it intersects are moved."
+      ],
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.measure2d.to-center",
+      "area": "pom",
+      "name": "Show distances from centre to outline",
+      "name_es": "Mostrar distancias del centro al contorno",
+      "ref": "2D Measurements ▶ To Center",
+      "kind": "property",
+      "summary": "Displays the distances from the centre of the selected internal item to the left, right, top and bottom of the pattern outline.",
+      "summary_es": "Muestra las distancias desde el centro del elemento interior seleccionado hasta la izquierda, la derecha, arriba y abajo del contorno del patrón.",
+      "where": "Property Editor ▶ 2D Measurements, with the item selected by Transform Pattern ▶ To Center",
+      "params": [
+        {
+          "name": "To Center",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Available for internal shapes and darts, for internal lines or segments of internal shapes, and for internal points or internal curve points.",
+        "The measurements shown follow whichever boxes are ticked."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000471708
+      ]
+    },
+    {
+      "key": "pom.measure2d.to-outline",
+      "area": "pom",
+      "name": "Show distances from shape edges to outline",
+      "name_es": "Mostrar distancias de los bordes al contorno",
+      "ref": "2D Measurements ▶ To Outline",
+      "kind": "property",
+      "summary": "Displays the distances from the left, right, top and bottom of a selected internal shape or dart to the pattern outline.",
+      "summary_es": "Muestra las distancias desde la izquierda, la derecha, arriba y abajo de una forma interior o pinza seleccionada hasta el contorno del patrón.",
+      "where": "Property Editor ▶ 2D Measurements, with the item selected by Transform Pattern ▶ To Outline",
+      "params": [
+        {
+          "name": "To Outline",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Listed for internal shapes and darts.",
+        "For internal lines and internal points the article's location names only To Center, while its steps mention both options."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000471708
+      ]
+    },
+    {
+      "key": "pom.property.follow-3d-mesh",
+      "area": "pom",
+      "name": "Measure follows the 3D mesh",
+      "name_es": "La medida sigue la malla 3D",
+      "ref": "Follow 3D Mesh",
+      "kind": "property",
+      "summary": "Makes the measurement line cling to the surface of the pattern instead of cutting straight across.",
+      "summary_es": "Hace que la línea de medida se adhiera a la superficie del patrón en lugar de cortarlo en línea recta.",
+      "where": "Property Editor, with a POM selected",
+      "params": [
+        {
+          "name": "Follow 3D Mesh",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        360025716814
+      ]
+    },
+    {
+      "key": "pom.property.length-3d",
+      "area": "pom",
+      "name": "3D length of a measure",
+      "name_es": "Longitud 3D de una medida",
+      "ref": "3D Length",
+      "kind": "property",
+      "summary": "Reports the length of a point of measure as measured on the 3D garment.",
+      "summary_es": "Indica la longitud de un punto de medida tal como se mide en la prenda en 3D.",
+      "where": "Property Editor, with a POM selected",
+      "behaviour": [
+        "The manual only tells the user to check it after creating a POM; no further detail is given."
+      ],
+      "sources": [
+        360025716774
+      ]
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+{
+  "file": "puckering",
+  "entries": [
+    {
+      "key": "puckering.assign-new",
+      "area": "puckering",
+      "name": "Give selection a new puckering style",
+      "name_es": "Asignar un estilo de fruncido nuevo",
+      "ref": "Assign to New Puckering",
+      "kind": "action",
+      "summary": "Creates a new puckering style and applies it to the selected line in one step.",
+      "summary_es": "Crea un nuevo estilo de fruncido y lo aplica a la línea seleccionada en un solo paso.",
+      "where": "Edit Puckering tool > right-click a puckering > Assign to New Puckering",
+      "behaviour": [
+        "The new item appears in the Object Browser and is applied to the selected puckering."
+      ],
+      "sources": [
+        115000617208,
+        115012226327,
+        115012563967
+      ]
+    },
+    {
+      "key": "puckering.delete",
+      "area": "puckering",
+      "name": "Delete puckering",
+      "name_es": "Eliminar fruncido",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected puckering.",
+      "summary_es": "Elimina el fruncido seleccionado.",
+      "where": "Edit Puckering tool > right-click a puckering > Delete",
+      "shortcut": "Delete",
+      "sources": [
+        115000617208,
+        115002328688,
+        115012226327
+      ]
+    },
+    {
+      "key": "puckering.edit",
+      "area": "puckering",
+      "name": "Edit puckering",
+      "name_es": "Editar fruncido de costura",
+      "ref": "Edit Puckering",
+      "kind": "tool",
+      "summary": "Selects a puckering and lets it be slid along its line or resized by dragging either of its two end points.",
+      "summary_es": "Selecciona un fruncido y permite deslizarlo a lo largo de su línea o cambiar su tamaño arrastrando cualquiera de sus dos puntos extremos.",
+      "where": "Main Menu > Materials > Puckering > Edit Puckering; 2D Toolbar > Edit Puckering",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Per-puckering name, viewed and edited in the Property Editor."
+        }
+      ],
+      "behaviour": [
+        "Dragging the puckering itself moves it; dragging an end point changes its length.",
+        "Selecting one shows its individual properties in the Property Editor.",
+        "A right click opens its pop-up menu.",
+        "Clicking a puckering selects it; the selected one is drawn bold.",
+        "Dragging either end of a puckering shortens or extends it.",
+        "Dragging the puckering itself moves it; releasing the mouse confirms the new place.",
+        "With the tool active, the Property Editor shows the properties of the selected puckering instance: Name, Puckering Property, Extend Start/End and Puckering Placement.",
+        "Each placed puckering is edited individually and refers to a puckering item chosen through Puckering Property.",
+        "The manual places the tool on the 2D toolbar and speaks of editing in the 2D window, but describes selecting by clicking the puckering on the 3D garment."
+      ],
+      "sources": [
+        115000617208,
+        115002326868,
+        115012226327
+      ]
+    },
+    {
+      "key": "puckering.extend-start-end",
+      "area": "puckering",
+      "name": "Extend puckering to the outline",
+      "name_es": "Extender fruncido hasta el contorno",
+      "ref": "Extend Start / Extend End",
+      "kind": "property",
+      "summary": "Continues a puckering up to the pattern outline at its start or its end.",
+      "summary_es": "Prolonga un fruncido hasta el contorno del patrón por su inicio o por su final.",
+      "where": "Edit Puckering tool ▶ select a Puckering ▶ Property Editor ▶ Extend Start / Extend End",
+      "params": [
+        {
+          "name": "Extend Start",
+          "type": "bool"
+        },
+        {
+          "name": "Extend End",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Meant for a puckering whose end does not reach the pattern outline: switching the option on closes the gap."
+      ],
+      "sources": [
+        115012226327
+      ]
+    },
+    {
+      "key": "puckering.format.ptp",
+      "area": "puckering",
+      "name": "Puckering style file (.ptp)",
+      "name_es": "Archivo de estilo de fruncido (.ptp)",
+      "ref": "*.ptp",
+      "kind": "format",
+      "summary": "The file format of a saved puckering style, holding all its properties.",
+      "summary_es": "El formato de archivo de un estilo de fruncido guardado, que contiene todas sus propiedades.",
+      "where": "Puckering Property Editor > Open / Save",
+      "sources": [
+        115002328968,
+        115013068088
+      ]
+    },
+    {
+      "key": "puckering.free",
+      "area": "puckering",
+      "name": "Pucker between two free points",
+      "name_es": "Fruncido de costura libre",
+      "ref": "Free Puckering",
+      "kind": "tool",
+      "summary": "Adds puckering along part of a pattern outline or internal line, between a start and an end point clicked anywhere on it.",
+      "summary_es": "Añade fruncido a lo largo de una parte del contorno del patrón o de una línea interna, entre un punto inicial y otro final que se marcan con un clic en cualquier punto de la línea.",
+      "where": "Main Menu > Materials > Puckering > Free Puckering; 2D Toolbar > Free Puckering",
+      "params": [
+        {
+          "name": "Drag a box in the 2D window",
+          "type": "modifier",
+          "note": "Creates puckering on all the pattern outlines enclosed at once."
+        }
+      ],
+      "behaviour": [
+        "The result is checked on the 3D garment."
+      ],
+      "since": "5.1.0",
+      "sources": [
+        360025447893
+      ]
+    },
+    {
+      "key": "puckering.item.density",
+      "area": "puckering",
+      "name": "Puckering density",
+      "name_es": "Densidad del fruncido",
+      "ref": "Density (Puckering)",
+      "kind": "property",
+      "summary": "How closely spaced the puckering wrinkles are.",
+      "summary_es": "Indica lo juntas que quedan las arrugas del fruncido.",
+      "where": "Object Browser: select the puckering item, then Property Editor ▶ Density",
+      "params": [
+        {
+          "name": "Density",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.item.face",
+      "area": "puckering",
+      "name": "Puckering fabric side",
+      "name_es": "Cara de la tela del fruncido",
+      "ref": "Face (Puckering)",
+      "kind": "property",
+      "summary": "Side of the fabric on which the puckering is visible on the 3D garment.",
+      "summary_es": "Cara del tejido en la que se ve el fruncido en la prenda 3D.",
+      "where": "Object Browser: select the puckering item, then Property Editor ▶ Face",
+      "params": [
+        {
+          "name": "Face",
+          "type": "enum",
+          "range": "Front | Back | Both"
+        }
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.item.intensity",
+      "area": "puckering",
+      "name": "Puckering intensity",
+      "name_es": "Intensidad del fruncido",
+      "ref": "Intensity (Puckering)",
+      "kind": "property",
+      "summary": "How pronounced the puckering wrinkles look.",
+      "summary_es": "Indica lo marcadas que se ven las arrugas del fruncido.",
+      "where": "Object Browser: select the puckering item, then Property Editor ▶ Intensity",
+      "params": [
+        {
+          "name": "Intensity",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.item.name",
+      "area": "puckering",
+      "name": "Puckering item name",
+      "name_es": "Nombre del fruncido",
+      "ref": "Rename (Puckering)",
+      "kind": "property",
+      "summary": "Name of the puckering item.",
+      "summary_es": "Nombre del elemento de fruncido.",
+      "where": "Object Browser: select the puckering item, then Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "Puckering items are listed in the Object Browser; a segment's puckering points to one of them."
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.item.preset",
+      "area": "puckering",
+      "name": "Puckering preset",
+      "name_es": "Preajuste de fruncido",
+      "ref": "Puckering Preset",
+      "kind": "property",
+      "summary": "Picks one of the ready-made puckering looks.",
+      "summary_es": "Elige uno de los aspectos de fruncido ya preparados.",
+      "where": "Object Browser: select the puckering item, then Property Editor ▶ Puckering Preset",
+      "params": [
+        {
+          "name": "Puckering Preset",
+          "type": "choice-list",
+          "note": "Five presets are supplied."
+        }
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.item.texture",
+      "area": "puckering",
+      "name": "Puckering normal map",
+      "name_es": "Mapa de normales del fruncido",
+      "ref": "Texture (Puckering)",
+      "kind": "property",
+      "summary": "Normal map image that produces the wrinkle relief of the puckering.",
+      "summary_es": "Imagen de mapa de normales que genera el relieve de arrugas del fruncido.",
+      "where": "Object Browser: select the puckering item, then Property Editor ▶ Texture",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file",
+          "note": "Normal map image."
+        }
+      ],
+      "behaviour": [
+        "The relief of the puckering comes from a normal map image; this field replaces that image."
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.item.width",
+      "area": "puckering",
+      "name": "Puckering width",
+      "name_es": "Anchura del fruncido",
+      "ref": "Width (Puckering)",
+      "kind": "property",
+      "summary": "Width of the band beside the line over which the puckering is drawn.",
+      "summary_es": "Ancho de la banda junto a la línea sobre la que se dibuja el fruncido.",
+      "where": "Object Browser: select the puckering item, then Property Editor ▶ Width",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115012381008
+      ]
+    },
+    {
+      "key": "puckering.placement",
+      "area": "puckering",
+      "name": "Puckering placement side",
+      "name_es": "Lado de colocación del fruncido",
+      "ref": "Puckering Placement",
+      "kind": "property",
+      "summary": "Sets on which side of the seam line the puckering is shown.",
+      "summary_es": "Indica en qué lado de la línea de costura se muestra el fruncido.",
+      "where": "Edit Puckering tool ▶ select a Puckering ▶ Property Editor ▶ Puckering Placement",
+      "params": [
+        {
+          "name": "Puckering Placement",
+          "type": "choice-list",
+          "note": "One side, the other side, or both sides of the seam line."
+        }
+      ],
+      "behaviour": [
+        "Applies to seamline puckering only."
+      ],
+      "sources": [
+        115012226327
+      ]
+    },
+    {
+      "key": "puckering.prop.extend",
+      "area": "puckering",
+      "name": "Extend puckering ends to the outline",
+      "name_es": "Extender extremos del fruncido al contorno",
+      "ref": "Extend",
+      "kind": "property",
+      "summary": "Carries the start or the end of a puckering out to the 2D pattern outline.",
+      "summary_es": "Lleva el inicio o el final de un fruncido hasta el contorno del patrón en 2D.",
+      "where": "Property Editor of a puckering selected with Edit Puckering",
+      "params": [
+        {
+          "name": "Extend (start)",
+          "type": "bool"
+        },
+        {
+          "name": "Extend (end)",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115000617208
+      ]
+    },
+    {
+      "key": "puckering.prop.name",
+      "area": "puckering",
+      "name": "Puckering name",
+      "name_es": "Nombre del fruncido",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "Renames one placed puckering.",
+      "summary_es": "Cambia el nombre de un fruncido ya colocado.",
+      "where": "Property Editor of a puckering selected with Edit Puckering",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115000617208
+      ]
+    },
+    {
+      "key": "puckering.prop.offset",
+      "area": "puckering",
+      "name": "Puckering offset from the outline",
+      "name_es": "Distancia del fruncido al contorno",
+      "ref": "Offset > Offset",
+      "kind": "property",
+      "summary": "Sets the distance between the puckering band and the pattern outline.",
+      "summary_es": "Fija la distancia entre la banda de fruncido y el contorno del patrón.",
+      "where": "Property Editor of a puckering selected with Edit Puckering",
+      "params": [
+        {
+          "name": "Offset",
+          "type": "length"
+        },
+        {
+          "name": "Include Puckering Width in Offset",
+          "type": "bool",
+          "note": "Whether the band's own width counts as part of the offset."
+        }
+      ],
+      "sources": [
+        115000617208
+      ]
+    },
+    {
+      "key": "puckering.prop.placement",
+      "area": "puckering",
+      "name": "Puckering on one or both sides",
+      "name_es": "Fruncido en uno o ambos lados",
+      "ref": "Placement > Both Sides",
+      "kind": "property",
+      "summary": "Decides whether the pucker effect appears on both sides of the line or on one only.",
+      "summary_es": "Decide si el efecto de fruncido aparece en los dos lados de la línea o solo en uno.",
+      "where": "Property Editor of a puckering selected with Edit Puckering",
+      "params": [
+        {
+          "name": "Both Sides",
+          "type": "bool"
+        }
+      ],
+      "sources": [
+        115000617208,
+        115002227607
+      ]
+    },
+    {
+      "key": "puckering.prop.style",
+      "area": "puckering",
+      "name": "Style of a placed puckering",
+      "name_es": "Estilo de un fruncido colocado",
+      "ref": "Puckering Property",
+      "kind": "property",
+      "summary": "Chooses which puckering style the selected segment uses.",
+      "summary_es": "Elige el estilo de fruncido que usa el segmento seleccionado.",
+      "where": "Property Editor of a puckering selected with Edit Puckering",
+      "params": [
+        {
+          "name": "Puckering Property",
+          "type": "choice-list",
+          "note": "Lists the same puckering items as the Object Browser."
+        }
+      ],
+      "sources": [
+        115000617208,
+        115012226327,
+        115012563967
+      ]
+    },
+    {
+      "key": "puckering.prop.z-offset",
+      "area": "puckering",
+      "name": "Puckering Z offset",
+      "name_es": "Desplazamiento Z del fruncido",
+      "ref": "Offset > Z-Offset",
+      "kind": "property",
+      "summary": "Sets how far the puckering sits from the pattern surface along its normal.",
+      "summary_es": "Fija a qué distancia queda el fruncido de la superficie del patrón a lo largo de su normal.",
+      "where": "Property Editor of a puckering selected with Edit Puckering",
+      "params": [
+        {
+          "name": "Z-Offset",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000617208
+      ]
+    },
+    {
+      "key": "puckering.remove-linked-editing",
+      "area": "puckering",
+      "name": "Break symmetric link of a puckering",
+      "name_es": "Quitar edición vinculada del fruncido",
+      "ref": "Remove Linked Editing",
+      "kind": "action",
+      "summary": "Stops a puckering and its counterpart on the symmetric pattern from being edited together.",
+      "summary_es": "Deja de editar a la vez un fruncido y su correspondiente en el patrón simétrico.",
+      "where": "Edit Puckering tool > right-click a puckering",
+      "since": "7.3",
+      "sources": [
+        115000617208
+      ]
+    },
+    {
+      "key": "puckering.seamline",
+      "area": "puckering",
+      "name": "Pucker along a seam line",
+      "name_es": "Fruncido sobre línea de costura",
+      "ref": "Seam Line Puckering",
+      "kind": "tool",
+      "summary": "Adds puckering to a sewn seam by clicking its seam line.",
+      "summary_es": "Añade fruncido a una costura cosida haciendo clic en su línea de costura.",
+      "where": "Main Menu > Materials > Puckering > Seam Line Puckering; 2D Toolbar > Seam Line Puckering",
+      "params": [
+        {
+          "name": "Drag a box in the 2D window",
+          "type": "modifier",
+          "note": "Applies puckering to all seam lines enclosed (since 3.2.0)."
+        }
+      ],
+      "behaviour": [
+        "Activating the tool displays all active seam lines.",
+        "Whether the effect shows on one side of the seam or on both is set afterwards in the Property Editor (the tool article calls it Puckering Style Direction; the property table calls it Placement > Both Sides)."
+      ],
+      "since": "3.2.0 (box selection)",
+      "sources": [
+        115002227607
+      ]
+    },
+    {
+      "key": "puckering.seamline-puckering",
+      "area": "puckering",
+      "name": "Seamline puckering tool",
+      "name_es": "Herramienta de fruncido por costura",
+      "ref": "Seamline Puckering",
+      "kind": "tool",
+      "summary": "Adds a puckering effect to a sewn seam with one click.",
+      "summary_es": "Añade un efecto de fruncido a una costura cosida con un solo clic.",
+      "where": "2D toolbar ▶ Seamline Puckering; Main Menu ▶ Material ▶ Puckering ▶ Seamline Puckering",
+      "behaviour": [
+        "The seamline under the pointer is highlighted before the click.",
+        "The puckering is applied to both sides of the seam."
+      ],
+      "sources": [
+        115012381028
+      ]
+    },
+    {
+      "key": "puckering.segment",
+      "area": "puckering",
+      "name": "Pucker a whole segment",
+      "name_es": "Fruncido de costura en un segmento",
+      "ref": "Segment Puckering",
+      "kind": "tool",
+      "summary": "Adds the wrinkled look of a tight seam along an entire segment of a pattern outline or internal line with one click.",
+      "summary_es": "Añade el aspecto arrugado de una costura tensa a lo largo de todo un segmento del contorno del patrón o de una línea interna con un solo clic.",
+      "where": "Main Menu > Materials > Puckering > Segment Puckering; 2D Toolbar > Segment Puckering",
+      "params": [
+        {
+          "name": "Drag a box in the 2D window",
+          "type": "modifier",
+          "note": "Applies puckering to every segment enclosed (since 3.2.0)."
+        }
+      ],
+      "behaviour": [
+        "The effect is visible on the garment in the 3D window.",
+        "New puckering uses Default_Puckering unless another style is chosen.",
+        "The segment under the pointer is highlighted before the click.",
+        "The puckering is applied to that one segment."
+      ],
+      "since": "3.2.0 (box selection)",
+      "sources": [
+        115002227447,
+        115002227847,
+        115012226927
+      ]
+    },
+    {
+      "key": "puckering.select-same-property",
+      "area": "puckering",
+      "name": "Select puckerings with same properties",
+      "name_es": "Seleccionar fruncidos con iguales propiedades",
+      "ref": "Select All with Same property",
+      "kind": "action",
+      "summary": "Extends the selection to every puckering whose properties match the one right-clicked.",
+      "summary_es": "Amplía la selección a todos los fruncidos cuyas propiedades coincidan con el que se ha clicado con el botón derecho.",
+      "where": "Edit Puckering tool > right-click a puckering",
+      "sources": [
+        115000617208,
+        115012226327
+      ]
+    },
+    {
+      "key": "puckering.show",
+      "area": "puckering",
+      "name": "Show or hide puckering",
+      "name_es": "Mostrar u ocultar fruncidos",
+      "ref": "Show Puckering",
+      "kind": "mode",
+      "summary": "A display toggle that hides all puckering on the 3D garment and shows it again on the next use.",
+      "summary_es": "Un conmutador de visualización que oculta todo el fruncido en la prenda 3D y vuelve a mostrarlo la próxima vez que se usa.",
+      "where": "3D Window > Garment Show/Hide icon (mouse-over) > Show Puckering",
+      "sources": [
+        115002329088
+      ]
+    },
+    {
+      "key": "puckering.style-list",
+      "area": "puckering",
+      "name": "Puckering style list",
+      "name_es": "Lista de estilos de fruncido",
+      "ref": "Puckering List Window (Object Browser > Puckering Tab)",
+      "kind": "panel",
+      "summary": "The list of puckering styles of the document, where styles are created, duplicated, applied and edited.",
+      "summary_es": "La lista de estilos de fruncido del documento, donde se crean, duplican, aplican y editan los estilos.",
+      "where": "Object Browser > Puckering Tab",
+      "behaviour": [
+        "Default_Puckering is used when nothing else is set.",
+        "Default_Puckering cannot be deleted.",
+        "Edits to Default_Puckering last only until the program is restarted.",
+        "Clicking a style shows its properties in the Property Editor."
+      ],
+      "sources": [
+        115000575407,
+        115002227847
+      ]
+    },
+    {
+      "key": "puckering.style.add",
+      "area": "puckering",
+      "name": "Add puckering style",
+      "name_es": "Añadir estilo de fruncido",
+      "ref": "Add",
+      "kind": "action",
+      "summary": "Creates a new puckering style with the same properties as Default_Puckering.",
+      "summary_es": "Crea un nuevo estilo de fruncido con las mismas propiedades que Default_Puckering.",
+      "where": "Object Browser > Puckering Tab > Add",
+      "behaviour": [
+        "A saved .ptp file dragged from its folder or from a file browser onto the Puckering tab also becomes a new style."
+      ],
+      "sources": [
+        115002328968
+      ]
+    },
+    {
+      "key": "puckering.style.assign",
+      "area": "puckering",
+      "name": "Assign style to selected puckering",
+      "name_es": "Asignar estilo al fruncido seleccionado",
+      "ref": "Apply Puckering Style",
+      "kind": "action",
+      "summary": "Applies the style highlighted in the list to the line whose puckering is selected.",
+      "summary_es": "Aplica el estilo resaltado en la lista a la línea cuyo fruncido está seleccionado.",
+      "where": "Object Browser > Puckering Tab",
+      "behaviour": [
+        "The manual's location path ends in an icon that the text dump does not name."
+      ],
+      "sources": [
+        115012563967
+      ]
+    },
+    {
+      "key": "puckering.style.copy",
+      "area": "puckering",
+      "name": "Duplicate puckering style",
+      "name_es": "Duplicar estilo de fruncido",
+      "ref": "Copy",
+      "kind": "action",
+      "summary": "Makes a copy of the selected puckering style.",
+      "summary_es": "Hace una copia del estilo de fruncido seleccionado.",
+      "where": "Object Browser > Puckering Tab > Copy button (top right)",
+      "sources": [
+        115002227667
+      ]
+    },
+    {
+      "key": "puckering.style.delete",
+      "area": "puckering",
+      "name": "Delete puckering style",
+      "name_es": "Eliminar estilo de fruncido",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes a puckering style through the delete icon at the right of its row.",
+      "summary_es": "Elimina un estilo de fruncido con el icono de eliminar situado a la derecha de su fila.",
+      "where": "Object Browser > Puckering Tab > Delete icon",
+      "behaviour": [
+        "A style can be deleted only while it is not in use."
+      ],
+      "sources": [
+        115002227707
+      ]
+    },
+    {
+      "key": "puckering.style.density",
+      "area": "puckering",
+      "name": "Puckering density",
+      "name_es": "Densidad del fruncido",
+      "ref": "Specification > Density (%)",
+      "kind": "property",
+      "summary": "Sets the density of the normal-map wrinkles.",
+      "summary_es": "Fija la densidad de las arrugas del mapa de normales.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Specification",
+      "params": [
+        {
+          "name": "Density (%)",
+          "type": "percent"
+        }
+      ],
+      "sources": [
+        115000575407
+      ]
+    },
+    {
+      "key": "puckering.style.material",
+      "area": "puckering",
+      "name": "Puckering material preset",
+      "name_es": "Preajuste de material del fruncido",
+      "ref": "Material",
+      "kind": "property",
+      "summary": "Picks the fabric character the pucker imitates from five ready-made presets.",
+      "summary_es": "Elige entre cinco preajustes el carácter del tejido que imita el fruncido.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Material",
+      "params": [
+        {
+          "name": "Material",
+          "type": "enum",
+          "range": "Cotton | Denim | Leather | Nylon | Polyester"
+        }
+      ],
+      "sources": [
+        115000575407
+      ]
+    },
+    {
+      "key": "puckering.style.name",
+      "area": "puckering",
+      "name": "Puckering style name",
+      "name_es": "Nombre del estilo de fruncido",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "Names a puckering style.",
+      "summary_es": "Da nombre a un estilo de fruncido.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        115000575407
+      ]
+    },
+    {
+      "key": "puckering.style.normal-map",
+      "area": "puckering",
+      "name": "Puckering normal map",
+      "name_es": "Mapa de normales del fruncido",
+      "ref": "Normal Map",
+      "kind": "property",
+      "summary": "The wrinkle relief itself is a normal map; importing another one changes the shape of the puckers.",
+      "summary_es": "El relieve de las arrugas es en sí un mapa de normales; al importar otro cambia la forma de los fruncidos.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Material > Normal Map",
+      "params": [
+        {
+          "name": "Normal Map",
+          "type": "file"
+        },
+        {
+          "name": "Opacity (%)",
+          "type": "percent",
+          "note": "How strongly the normal map shows."
+        }
+      ],
+      "sources": [
+        115000575407
+      ]
+    },
+    {
+      "key": "puckering.style.open",
+      "area": "puckering",
+      "name": "Load puckering style from file",
+      "name_es": "Cargar estilo de fruncido desde archivo",
+      "ref": "Open",
+      "kind": "action",
+      "summary": "Loads a saved puckering file into the selected style, replacing all of its properties.",
+      "summary_es": "Carga un archivo de fruncido guardado en el estilo seleccionado y sustituye todas sus propiedades.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Open",
+      "sources": [
+        115013068088
+      ]
+    },
+    {
+      "key": "puckering.style.reset",
+      "area": "puckering",
+      "name": "Reset puckering style",
+      "name_es": "Restablecer estilo de fruncido",
+      "ref": "Reset",
+      "kind": "action",
+      "summary": "Returns a puckering style to the property values of the default puckering.",
+      "summary_es": "Devuelve un estilo de fruncido a los valores de propiedad del fruncido predeterminado.",
+      "where": "Object Browser > Puckering Tab > right-click a style > Reset",
+      "sources": [
+        115000575407
+      ]
+    },
+    {
+      "key": "puckering.style.save",
+      "area": "puckering",
+      "name": "Save puckering style to file",
+      "name_es": "Guardar estilo de fruncido en archivo",
+      "ref": "Save",
+      "kind": "action",
+      "summary": "Writes the selected puckering style with all its properties to a file for reuse in other garments and projects.",
+      "summary_es": "Guarda el estilo de fruncido seleccionado con todas sus propiedades en un archivo para reutilizarlo en otras prendas y proyectos.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Save",
+      "behaviour": [
+        "The user chooses the folder and the name; the result is a .ptp file."
+      ],
+      "sources": [
+        115013068088
+      ]
+    },
+    {
+      "key": "puckering.style.texture",
+      "area": "puckering",
+      "name": "Puckering texture",
+      "name_es": "Textura del fruncido",
+      "ref": "Texture",
+      "kind": "property",
+      "summary": "Applies an image to the puckering band, with controls for how its colour and shading combine with the fabric.",
+      "summary_es": "Aplica una imagen a la banda de fruncido, con controles para decidir cómo se combinan su color y su sombreado con el tejido.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Material > Texture",
+      "params": [
+        {
+          "name": "Texture",
+          "type": "file"
+        },
+        {
+          "name": "Desaturation",
+          "type": "bool",
+          "note": "Keeps the detail of the image while letting its colour be changed."
+        },
+        {
+          "name": "Shadow Intensity",
+          "type": "number",
+          "note": "Strength of the shading in the texture."
+        },
+        {
+          "name": "Shadow Brightness",
+          "type": "number",
+          "note": "Brightness of that shading, leaving the image's pattern and detail intact."
+        }
+      ],
+      "since": "5.1.0",
+      "sources": [
+        115000575407
+      ]
+    },
+    {
+      "key": "puckering.style.width",
+      "area": "puckering",
+      "name": "Puckering width",
+      "name_es": "Ancho del fruncido",
+      "ref": "Specification > Width (mm)",
+      "kind": "property",
+      "summary": "Sets the width of the normal-map band, that is, how wide the puckered strip is.",
+      "summary_es": "Fija el ancho de la banda del mapa de normales, es decir, lo ancha que es la franja fruncida.",
+      "where": "Object Browser > Puckering Tab > select a style > Property Editor > Specification",
+      "params": [
+        {
+          "name": "Width (mm)",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000575407
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "source": "https://github.com/makehumancommunity/makehuman",
+  "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "licence": "CC0 1.0 Universal (the MakeHuman assets; see LICENSE.ASSETS.md in the source repository)",
+  "files": [
+    "makehuman/data/3dobjs/base.obj",
+    "makehuman/data/targets/macrodetails/*-young*.target",
+    "makehuman/data/targets/measure/*.target",
+    "makehuman/data/targets/breast/breast-dist-incr.target",
+    "makehuman/data/targets/breast/breast-dist-decr.target",
+    "makehuman/data/targets/breast/breast-trans-up.target",
+    "makehuman/data/targets/breast/breast-trans-down.target",
+    "makehuman/data/targets/breast/breast-point-incr.target",
+    "makehuman/data/targets/breast/breast-point-decr.target",
+    "makehuman/data/targets/buttocks/buttocks-volume-incr.target",
+    "makehuman/data/targets/buttocks/buttocks-volume-decr.target",
+    "makehuman/data/targets/pelvis/bulge-incr.target",
+    "makehuman/data/targets/pelvis/bulge-decr.target",
+    "makehuman/data/targets/stomach/stomach-pregnant-incr.target",
+    "makehuman/data/targets/stomach/stomach-pregnant-decr.target",
+    "makehuman/data/rigs/default.mhskel",
+    "makehuman/data/rigs/default_weights.mhw"
+  ],
+  "packed_by": "tools/makehuman-import.py",
+  "vertices": 13524,
+  "quads": 13518,
+  "targets": [
+    {
+      "name": "female",
+      "vertices": 13524
+    },
+    {
+      "name": "female-heavy",
+      "vertices": 3355
+    },
+    {
+      "name": "female-light",
+      "vertices": 4051
+    },
+    {
+      "name": "male",
+      "vertices": 13524
+    },
+    {
+      "name": "male-heavy",
+      "vertices": 3707
+    },
+    {
+      "name": "male-light",
+      "vertices": 3627
+    },
+    {
+      "name": "ankle-circ-decr",
+      "vertices": 496
+    },
+    {
+      "name": "ankle-circ-incr",
+      "vertices": 496
+    },
+    {
+      "name": "bust-circ-decr",
+      "vertices": 1170
+    },
+    {
+      "name": "bust-circ-incr",
+      "vertices": 1169
+    },
+    {
+      "name": "calf-circ-decr",
+      "vertices": 400
+    },
+    {
+      "name": "calf-circ-incr",
+      "vertices": 400
+    },
+    {
+      "name": "frontchest-dist-decr",
+      "vertices": 586
+    },
+    {
+      "name": "frontchest-dist-incr",
+      "vertices": 502
+    },
+    {
+      "name": "hips-circ-decr",
+      "vertices": 692
+    },
+    {
+      "name": "hips-circ-incr",
+      "vertices": 707
+    },
+    {
+      "name": "knee-circ-decr",
+      "vertices": 528
+    },
+    {
+      "name": "knee-circ-incr",
+      "vertices": 534
+    },
+    {
+      "name": "lowerarm-length-decr",
+      "vertices": 3660
+    },
+    {
+      "name": "lowerarm-length-incr",
+      "vertices": 3568
+    },
+    {
+      "name": "lowerleg-height-decr",
+      "vertices": 2602
+    },
+    {
+      "name": "lowerleg-height-incr",
+      "vertices": 2554
+    },
+    {
+      "name": "napetowaist-dist-decr",
+      "vertices": 10124
+    },
+    {
+      "name": "napetowaist-dist-incr",
+      "vertices": 10128
+    },
+    {
+      "name": "neck-circ-decr",
+      "vertices": 358
+    },
+    {
+      "name": "neck-circ-incr",
+      "vertices": 636
+    },
+    {
+      "name": "neck-height-decr",
+      "vertices": 4494
+    },
+    {
+      "name": "neck-height-incr",
+      "vertices": 4494
+    },
+    {
+      "name": "shoulder-dist-decr",
+      "vertices": 4690
+    },
+    {
+      "name": "shoulder-dist-incr",
+      "vertices": 4516
+    },
+    {
+      "name": "thigh-circ-decr",
+      "vertices": 512
+    },
+    {
+      "name": "thigh-circ-incr",
+      "vertices": 520
+    },
+    {
+      "name": "underbust-circ-decr",
+      "vertices": 1067
+    },
+    {
+      "name": "underbust-circ-incr",
+      "vertices": 1107
+    },
+    {
+      "name": "upperarm-circ-decr",
+      "vertices": 522
+    },
+    {
+      "name": "upperarm-circ-incr",
+      "vertices": 522
+    },
+    {
+      "name": "upperarm-length-decr",
+      "vertices": 4140
+    },
+    {
+      "name": "upperarm-length-incr",
+      "vertices": 4146
+    },
+    {
+      "name": "upperleg-height-decr",
+      "vertices": 3309
+    },
+    {
+      "name": "upperleg-height-incr",
+      "vertices": 3162
+    },
+    {
+      "name": "waist-circ-decr",
+      "vertices": 818
+    },
+    {
+      "name": "waist-circ-incr",
+      "vertices": 818
+    },
+    {
+      "name": "waisttohip-dist-decr",
+      "vertices": 10264
+    },
+    {
+      "name": "waisttohip-dist-incr",
+      "vertices": 10066
+    },
+    {
+      "name": "wrist-circ-decr",
+      "vertices": 444
+    },
+    {
+      "name": "wrist-circ-incr",
+      "vertices": 446
+    }
+  ],
+  "rig": {
+    "file": "human-rig.bin",
+    "bones": [
+      "root",
+      "pelvis.L",
+      "pelvis.R",
+      "spine05",
+      "spine04",
+      "upperleg01.L",
+      "upperleg01.R",
+      "spine03",
+      "upperleg02.L",
+      "upperleg02.R",
+      "lowerleg01.L",
+      "lowerleg01.R",
+      "spine02",
+      "lowerleg02.L",
+      "lowerleg02.R",
+      "spine01",
+      "clavicle.L",
+      "clavicle.R",
+      "foot.L",
+      "foot.R",
+      "neck01",
+      "neck02",
+      "shoulder01.L",
+      "shoulder01.R",
+      "toes.L",
+      "toes.R",
+      "neck03",
+      "upperarm01.L",
+      "upperarm01.R",
+      "head",
+      "upperarm02.L",
+      "upperarm02.R",
+      "lowerarm01.L",
+      "lowerarm01.R",
+      "lowerarm02.L",
+      "lowerarm02.R",
+      "hand.L",
+      "hand.R",
+      "finger1-1.L",
+      "finger1-1.R",
+      "finger2-1.L",
+      "finger2-1.R",
+      "finger3-1.L",
+      "finger3-1.R",
+      "finger4-1.L",
+      "finger4-1.R",
+      "finger5-1.L",
+      "finger5-1.R",
+      "finger1-2.L",
+      "finger1-2.R",
+      "finger2-2.L",
+      "finger2-2.R",
+      "finger3-2.L",
+      "finger3-2.R",
+      "finger4-2.L",
+      "finger4-2.R",
+      "finger5-2.L",
+      "finger5-2.R",
+      "finger1-3.L",
+      "finger1-3.R",
+      "finger2-3.L",
+      "finger2-3.R",
+      "finger3-3.L",
+      "finger3-3.R",
+      "finger4-3.L",
+      "finger4-3.R",
+      "finger5-3.L",
+      "finger5-3.R"
+    ],
+    "targets": [
+      {
+        "name": "breast-dist-incr",
+        "vertices": 290
+      },
+      {
+        "name": "breast-dist-decr",
+        "vertices": 294
+      },
+      {
+        "name": "breast-height-incr",
+        "vertices": 579
+      },
+      {
+        "name": "breast-height-decr",
+        "vertices": 583
+      },
+      {
+        "name": "breast-point-incr",
+        "vertices": 200
+      },
+      {
+        "name": "breast-point-decr",
+        "vertices": 278
+      },
+      {
+        "name": "buttocks-incr",
+        "vertices": 491
+      },
+      {
+        "name": "buttocks-decr",
+        "vertices": 197
+      },
+      {
+        "name": "bulge-incr",
+        "vertices": 57
+      },
+      {
+        "name": "bulge-decr",
+        "vertices": 12
+      },
+      {
+        "name": "belly-incr",
+        "vertices": 346
+      },
+      {
+        "name": "belly-decr",
+        "vertices": 140
+      }
+    ]
+  }
+}

@@ -1,0 +1,764 @@
+{
+  "file": "arrangement2d",
+  "entries": [
+    {
+      "key": "arrangement2d.add-point.intersection",
+      "area": "arrangement2d",
+      "name": "Add points at all crossings",
+      "name_es": "Añadir puntos en todos los cruces",
+      "ref": "Add Point ▶ to Intersection",
+      "kind": "action",
+      "summary": "Inserts a segment point on the selected lines wherever any other line crosses them.",
+      "summary_es": "Inserta un punto de segmento en las líneas seleccionadas allí donde las cruce cualquier otra línea.",
+      "where": "Edit Pattern ▶ select the crossed segment ▶ right-click ▶ Add Point ▶ to Intersection",
+      "behaviour": [
+        "The selected segment is highlighted in yellow before the command is chosen.",
+        "Points are added at every crossing along the selected lines, including crossings with lines that are not selected.",
+        "Points are added only on the selected lines; to get a point on both crossing lines, Shift-select both before right-clicking."
+      ],
+      "sources": [
+        115004423828
+      ]
+    },
+    {
+      "key": "arrangement2d.add-point.intersection-selected",
+      "area": "arrangement2d",
+      "name": "Add points where selected lines cross",
+      "name_es": "Añadir puntos donde se cruzan las líneas seleccionadas",
+      "ref": "Add Point ▶ to Intersection (Selected)",
+      "kind": "action",
+      "summary": "Inserts segment points only at the places where the selected lines cross one another.",
+      "summary_es": "Inserta puntos de segmento solo en los lugares donde las líneas seleccionadas se cruzan entre sí.",
+      "where": "Edit Pattern ▶ select the segments ▶ right-click ▶ Add Point ▶ to Intersection (Selected)",
+      "behaviour": [
+        "Crossings with unselected lines are ignored.",
+        "Points are still added only on selected lines, so both crossing lines have to be in the selection.",
+        "Newer variant of to Intersection, which keeps its previous behaviour."
+      ],
+      "sources": [
+        115004423828
+      ]
+    },
+    {
+      "key": "arrangement2d.align.bottom",
+      "area": "arrangement2d",
+      "name": "Align bottom",
+      "name_es": "Alinear abajo",
+      "ref": "Align ▶ Bottom",
+      "kind": "action",
+      "summary": "Lines up the bottom edges of the selected patterns or internal shapes with those of the item that was right-clicked.",
+      "summary_es": "Alinea los bordes inferiores de los patrones o formas internas seleccionados con los del elemento sobre el que se hizo clic derecho.",
+      "where": "Transform Pattern ▶ select two or more items ▶ right-click on one ▶ Align ▶ Bottom",
+      "behaviour": [
+        "Needs at least two patterns and/or internal shapes selected.",
+        "The right-clicked item is the reference the others are aligned to.",
+        "With Edit Pattern the same commands align pattern outlines or internal lines, but moving a segment this way can deform the pattern or shape it belongs to."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306628
+      ]
+    },
+    {
+      "key": "arrangement2d.align.center",
+      "area": "arrangement2d",
+      "name": "Align center",
+      "name_es": "Alinear al centro",
+      "ref": "Align ▶ Center",
+      "kind": "action",
+      "summary": "Lines up the horizontal centres of the selected patterns or internal shapes with those of the item that was right-clicked.",
+      "summary_es": "Alinea los centros horizontales de los patrones o formas internas seleccionados con los del elemento sobre el que se hizo clic derecho.",
+      "where": "Transform Pattern ▶ select two or more items ▶ right-click on one ▶ Align ▶ Center",
+      "behaviour": [
+        "Needs at least two patterns and/or internal shapes selected.",
+        "The right-clicked item is the reference the others are aligned to.",
+        "With Edit Pattern the same commands align pattern outlines or internal lines, but moving a segment this way can deform the pattern or shape it belongs to."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306628
+      ]
+    },
+    {
+      "key": "arrangement2d.align.left",
+      "area": "arrangement2d",
+      "name": "Align left",
+      "name_es": "Alinear a la izquierda",
+      "ref": "Align ▶ Left",
+      "kind": "action",
+      "summary": "Lines up the left edges of the selected patterns or internal shapes with those of the item that was right-clicked.",
+      "summary_es": "Alinea los bordes izquierdos de los patrones o formas internas seleccionados con los del elemento sobre el que se hizo clic derecho.",
+      "where": "Transform Pattern ▶ select two or more items ▶ right-click on one ▶ Align ▶ Left",
+      "behaviour": [
+        "Needs at least two patterns and/or internal shapes selected.",
+        "The right-clicked item is the reference the others are aligned to.",
+        "With Edit Pattern the same commands align pattern outlines or internal lines, but moving a segment this way can deform the pattern or shape it belongs to."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306628
+      ]
+    },
+    {
+      "key": "arrangement2d.align.middle",
+      "area": "arrangement2d",
+      "name": "Align middle",
+      "name_es": "Alinear al medio",
+      "ref": "Align ▶ Middle",
+      "kind": "action",
+      "summary": "Lines up the vertical centres of the selected patterns or internal shapes with those of the item that was right-clicked.",
+      "summary_es": "Alinea los centros verticales de los patrones o formas internas seleccionados con los del elemento sobre el que se hizo clic derecho.",
+      "where": "Transform Pattern ▶ select two or more items ▶ right-click on one ▶ Align ▶ Middle",
+      "behaviour": [
+        "Needs at least two patterns and/or internal shapes selected.",
+        "The right-clicked item is the reference the others are aligned to.",
+        "With Edit Pattern the same commands align pattern outlines or internal lines, but moving a segment this way can deform the pattern or shape it belongs to."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306628
+      ]
+    },
+    {
+      "key": "arrangement2d.align.right",
+      "area": "arrangement2d",
+      "name": "Align right",
+      "name_es": "Alinear a la derecha",
+      "ref": "Align ▶ Right",
+      "kind": "action",
+      "summary": "Lines up the right edges of the selected patterns or internal shapes with those of the item that was right-clicked.",
+      "summary_es": "Alinea los bordes derechos de los patrones o formas internas seleccionados con los del elemento sobre el que se hizo clic derecho.",
+      "where": "Transform Pattern ▶ select two or more items ▶ right-click on one ▶ Align ▶ Right",
+      "behaviour": [
+        "Needs at least two patterns and/or internal shapes selected.",
+        "The right-clicked item is the reference the others are aligned to.",
+        "With Edit Pattern the same commands align pattern outlines or internal lines, but moving a segment this way can deform the pattern or shape it belongs to."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306628
+      ]
+    },
+    {
+      "key": "arrangement2d.align.top",
+      "area": "arrangement2d",
+      "name": "Align top",
+      "name_es": "Alinear arriba",
+      "ref": "Align ▶ Top",
+      "kind": "action",
+      "summary": "Lines up the top edges of the selected patterns or internal shapes with those of the item that was right-clicked.",
+      "summary_es": "Alinea los bordes superiores de los patrones o formas internas seleccionados con los del elemento sobre el que se hizo clic derecho.",
+      "where": "Transform Pattern ▶ select two or more items ▶ right-click on one ▶ Align ▶ Top",
+      "behaviour": [
+        "Needs at least two patterns and/or internal shapes selected.",
+        "The right-clicked item is the reference the others are aligned to.",
+        "With Edit Pattern the same commands align pattern outlines or internal lines, but moving a segment this way can deform the pattern or shape it belongs to."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000306628
+      ]
+    },
+    {
+      "key": "arrangement2d.distribute.horizontally",
+      "area": "arrangement2d",
+      "name": "Distribute horizontally",
+      "name_es": "Distribuir horizontalmente",
+      "ref": "Distribute ▶ Horizontally",
+      "kind": "action",
+      "summary": "Spaces the selected patterns, internal lines or internal shapes horizontally at a gap typed by the user.",
+      "summary_es": "Reparte horizontalmente los patrones, líneas internas o formas internas seleccionados con una separación introducida por el usuario.",
+      "where": "Transform Pattern or Edit Pattern ▶ select two or more items ▶ right-click ▶ Distribute ▶ Horizontally",
+      "params": [
+        {
+          "name": "Spacing",
+          "type": "length",
+          "note": "Gap between consecutive items, entered in the Distribute window."
+        }
+      ],
+      "behaviour": [
+        "Needs at least two items selected.",
+        "Opens the Distribute window; the items are repositioned on OK."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000295167
+      ]
+    },
+    {
+      "key": "arrangement2d.distribute.vertically",
+      "area": "arrangement2d",
+      "name": "Distribute vertically",
+      "name_es": "Distribuir verticalmente",
+      "ref": "Distribute ▶ Vertically",
+      "kind": "action",
+      "summary": "Spaces the selected patterns, internal lines or internal shapes vertically at a gap typed by the user.",
+      "summary_es": "Reparte verticalmente los patrones, líneas internas o formas internas seleccionados con una separación introducida por el usuario.",
+      "where": "Transform Pattern or Edit Pattern ▶ select two or more items ▶ right-click ▶ Distribute ▶ Vertically",
+      "params": [
+        {
+          "name": "Spacing",
+          "type": "length",
+          "note": "Gap between consecutive items, entered in the Distribute window."
+        }
+      ],
+      "behaviour": [
+        "Needs at least two items selected.",
+        "Opens the Distribute window; the items are repositioned on OK."
+      ],
+      "since": "2.5.0",
+      "sources": [
+        115000295167
+      ]
+    },
+    {
+      "key": "arrangement2d.flip.horizontally",
+      "area": "arrangement2d",
+      "name": "Flip horizontally",
+      "name_es": "Voltear horizontalmente",
+      "ref": "Flip ▶ Horizontally",
+      "kind": "action",
+      "summary": "Mirrors the selected patterns or internal shapes left to right in the 2D window.",
+      "summary_es": "Refleja de izquierda a derecha los patrones o formas internas seleccionados en la ventana 2D.",
+      "where": "Right-click menu on a pattern ▶ Flip ▶ Horizontally; Main Menu ▶ Edit ▶ Context Menu ▶ 2D Pattern ▶ Flip ▶ Horizontally",
+      "behaviour": [
+        "Needs Transform Pattern or Edit Pattern to be the active tool and something selected.",
+        "Acts on whole patterns and on internal shapes.",
+        "The main-menu route (Edit ▶ Context Menu) dates from version 2.5.0."
+      ],
+      "sources": [
+        115000295507,
+        115012378368
+      ]
+    },
+    {
+      "key": "arrangement2d.flip.vertically",
+      "area": "arrangement2d",
+      "name": "Flip vertically",
+      "name_es": "Voltear verticalmente",
+      "ref": "Flip ▶ Vertically",
+      "kind": "action",
+      "summary": "Mirrors the selected patterns or internal shapes top to bottom in the 2D window.",
+      "summary_es": "Refleja de arriba abajo los patrones o formas internas seleccionados en la ventana 2D.",
+      "where": "Right-click menu on a pattern ▶ Flip ▶ Vertically; Main Menu ▶ Edit ▶ Context Menu ▶ 2D Pattern ▶ Flip ▶ Vertically",
+      "behaviour": [
+        "Needs Transform Pattern or Edit Pattern to be the active tool and something selected.",
+        "Acts on whole patterns and on internal shapes.",
+        "The main-menu route (Edit ▶ Context Menu) dates from version 2.5.0."
+      ],
+      "sources": [
+        115000295507,
+        115012378388
+      ]
+    },
+    {
+      "key": "arrangement2d.match-up.measurement",
+      "area": "arrangement2d",
+      "name": "Match segment lengths",
+      "name_es": "Igualar longitudes de segmentos",
+      "ref": "Match Up ▶ Match Measurement",
+      "kind": "action",
+      "summary": "Changes the length of one of two selected segments so that both measure the same.",
+      "summary_es": "Cambia la longitud de uno de los dos segmentos seleccionados para que ambos midan lo mismo.",
+      "where": "Edit Pattern ▶ select two segments ▶ right-click on a point ▶ Match Up ▶ Match Measurement",
+      "params": [
+        {
+          "name": "Match to",
+          "type": "enum",
+          "note": "Which of the two segments is the reference whose length is kept."
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "note": "Towards which end the edited segment grows or shrinks."
+        },
+        {
+          "name": "Measurement",
+          "type": "length",
+          "note": "Shows the length the segment will be matched to."
+        }
+      ],
+      "behaviour": [
+        "Opens a dialog; the edit is applied on OK.",
+        "The menu is reached by right-clicking a point, unlike the align variants, which are reached from a segment."
+      ],
+      "since": "7.3",
+      "sources": [
+        115000564088
+      ]
+    },
+    {
+      "key": "arrangement2d.match-up.to-center",
+      "area": "arrangement2d",
+      "name": "Match up segments at the center",
+      "name_es": "Casar segmentos por el centro",
+      "ref": "Match Up ▶ To Center",
+      "kind": "action",
+      "summary": "Moves one pattern against another so that two selected outline segments lie together with their midpoints coinciding.",
+      "summary_es": "Mueve un patrón contra otro para que dos segmentos de contorno seleccionados queden juntos con sus puntos medios coincidiendo.",
+      "where": "Edit Pattern ▶ select two segments ▶ right-click on a segment ▶ Match Up ▶ To Center",
+      "behaviour": [
+        "Two segments are selected first, one on each of the two patterns to match.",
+        "The segment that is right-clicked is the reference: the other pattern is aligned to it.",
+        "Three variants exist: To Start, To Center, To End.",
+        "Edit Pattern is the tool with shortcut Z."
+      ],
+      "sources": [
+        115000564088
+      ]
+    },
+    {
+      "key": "arrangement2d.match-up.to-end",
+      "area": "arrangement2d",
+      "name": "Match up segments at the end",
+      "name_es": "Casar segmentos por el final",
+      "ref": "Match Up ▶ To End",
+      "kind": "action",
+      "summary": "Moves one pattern against another so that two selected outline segments lie together with their end points coinciding.",
+      "summary_es": "Mueve un patrón contra otro para que dos segmentos de contorno seleccionados queden juntos con sus puntos finales coincidiendo.",
+      "where": "Edit Pattern ▶ select two segments ▶ right-click on a segment ▶ Match Up ▶ To End",
+      "behaviour": [
+        "Two segments are selected first, one on each of the two patterns to match.",
+        "The segment that is right-clicked is the reference: the other pattern is aligned to it.",
+        "Three variants exist: To Start, To Center, To End.",
+        "Edit Pattern is the tool with shortcut Z."
+      ],
+      "sources": [
+        115000564088
+      ]
+    },
+    {
+      "key": "arrangement2d.match-up.to-start",
+      "area": "arrangement2d",
+      "name": "Match up segments at the start",
+      "name_es": "Casar segmentos por el inicio",
+      "ref": "Match Up ▶ To Start",
+      "kind": "action",
+      "summary": "Moves one pattern against another so that two selected outline segments lie together with their start points coinciding.",
+      "summary_es": "Mueve un patrón contra otro para que dos segmentos de contorno seleccionados queden juntos con sus puntos iniciales coincidiendo.",
+      "where": "Edit Pattern ▶ select two segments ▶ right-click on a segment ▶ Match Up ▶ To Start",
+      "behaviour": [
+        "Two segments are selected first, one on each of the two patterns to match.",
+        "The segment that is right-clicked is the reference: the other pattern is aligned to it.",
+        "Three variants exist: To Start, To Center, To End.",
+        "Edit Pattern is the tool with shortcut Z."
+      ],
+      "sources": [
+        115000564088
+      ]
+    },
+    {
+      "key": "arrangement2d.order.bring-forward",
+      "area": "arrangement2d",
+      "name": "Bring forward",
+      "name_es": "Traer adelante",
+      "ref": "Order ▶ Bring Forward",
+      "kind": "action",
+      "summary": "Moves the selected pattern, internal line or internal shape one step up in the 2D drawing order.",
+      "summary_es": "Sube un paso en el orden de dibujo 2D el patrón, la línea interna o la forma interna seleccionados.",
+      "where": "Transform Pattern or Edit Pattern ▶ right-click on the item ▶ Order ▶ Bring Forward",
+      "behaviour": [
+        "By default the most recently created pattern is drawn in front of the others."
+      ],
+      "sources": [
+        115000294907
+      ]
+    },
+    {
+      "key": "arrangement2d.order.bring-to-front",
+      "area": "arrangement2d",
+      "name": "Bring to front",
+      "name_es": "Traer al frente",
+      "ref": "Order ▶ Bring to Front",
+      "kind": "action",
+      "summary": "Moves the selected pattern, internal line or internal shape above everything else in the 2D drawing order.",
+      "summary_es": "Pone por encima de todo en el orden de dibujo 2D el patrón, la línea interna o la forma interna seleccionados.",
+      "where": "Transform Pattern or Edit Pattern ▶ right-click on the item ▶ Order ▶ Bring to Front",
+      "behaviour": [
+        "By default the most recently created pattern is drawn in front of the others."
+      ],
+      "sources": [
+        115000294907
+      ]
+    },
+    {
+      "key": "arrangement2d.order.send-backward",
+      "area": "arrangement2d",
+      "name": "Send backward",
+      "name_es": "Enviar atrás",
+      "ref": "Order ▶ Send Backward",
+      "kind": "action",
+      "summary": "Moves the selected pattern, internal line or internal shape one step down in the 2D drawing order.",
+      "summary_es": "Baja un paso en el orden de dibujo 2D el patrón, la línea interna o la forma interna seleccionados.",
+      "where": "Transform Pattern or Edit Pattern ▶ right-click on the item ▶ Order ▶ Send Backward",
+      "behaviour": [
+        "By default the most recently created pattern is drawn in front of the others."
+      ],
+      "sources": [
+        115000294907
+      ]
+    },
+    {
+      "key": "arrangement2d.order.send-to-back",
+      "area": "arrangement2d",
+      "name": "Send to back",
+      "name_es": "Enviar al fondo",
+      "ref": "Order ▶ Send to Back",
+      "kind": "action",
+      "summary": "Moves the selected pattern, internal line or internal shape below everything else in the 2D drawing order.",
+      "summary_es": "Pone por debajo de todo en el orden de dibujo 2D el patrón, la línea interna o la forma interna seleccionados.",
+      "where": "Transform Pattern or Edit Pattern ▶ right-click on the item ▶ Order ▶ Send to Back",
+      "behaviour": [
+        "By default the most recently created pattern is drawn in front of the others."
+      ],
+      "sources": [
+        115000294907
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.clockwise-45",
+      "area": "arrangement2d",
+      "name": "Rotate 45° clockwise",
+      "name_es": "Girar 45° en sentido horario",
+      "ref": "Clockwise (45º)",
+      "kind": "action",
+      "summary": "Turns the selected pattern, internal shape or internal line by a fixed 45 degrees clockwise.",
+      "summary_es": "Gira 45 grados en sentido horario el patrón, la forma interna o la línea interna seleccionados.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ Clockwise (45º)",
+      "behaviour": [
+        "One of four fixed-step commands: 45 or 90 degrees, clockwise or counterclockwise."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.clockwise-90",
+      "area": "arrangement2d",
+      "name": "Rotate 90° clockwise",
+      "name_es": "Girar 90° en sentido horario",
+      "ref": "Clockwise (90º)",
+      "kind": "action",
+      "summary": "Turns the selected pattern, internal shape or internal line by a fixed 90 degrees clockwise.",
+      "summary_es": "Gira 90 grados en sentido horario el patrón, la forma interna o la línea interna seleccionados.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ Clockwise (90º)",
+      "behaviour": [
+        "One of four fixed-step commands: 45 or 90 degrees, clockwise or counterclockwise."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.counterclockwise-45",
+      "area": "arrangement2d",
+      "name": "Rotate 45° counterclockwise",
+      "name_es": "Girar 45° en sentido antihorario",
+      "ref": "Counterclockwise (45º)",
+      "kind": "action",
+      "summary": "Turns the selected pattern, internal shape or internal line by a fixed 45 degrees counterclockwise.",
+      "summary_es": "Gira 45 grados en sentido antihorario el patrón, la forma interna o la línea interna seleccionados.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ Counterclockwise (45º)",
+      "behaviour": [
+        "One of four fixed-step commands: 45 or 90 degrees, clockwise or counterclockwise."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.counterclockwise-90",
+      "area": "arrangement2d",
+      "name": "Rotate 90° counterclockwise",
+      "name_es": "Girar 90° en sentido antihorario",
+      "ref": "Counterclockwise (90º)",
+      "kind": "action",
+      "summary": "Turns the selected pattern, internal shape or internal line by a fixed 90 degrees counterclockwise.",
+      "summary_es": "Gira 90 grados en sentido antihorario el patrón, la forma interna o la línea interna seleccionados.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ Counterclockwise (90º)",
+      "behaviour": [
+        "One of four fixed-step commands: 45 or 90 degrees, clockwise or counterclockwise."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.free",
+      "area": "arrangement2d",
+      "name": "Rotate by dragging the handle",
+      "name_es": "Girar arrastrando el tirador",
+      "ref": "Rotate",
+      "kind": "action",
+      "summary": "Turns the selected pattern, internal shape, internal line or baseline freely by dragging the rotate handle of its selection box.",
+      "summary_es": "Gira libremente el patrón, la forma interna, la línea interna o la línea de referencia seleccionados arrastrando el tirador de rotación de su caja de selección.",
+      "where": "Transform Pattern or Edit Pattern (2D Toolbar; Main Menu ▶ 2D ▶ Edit)",
+      "params": [
+        {
+          "name": "Right-click while dragging",
+          "type": "modifier",
+          "note": "Opens the Rotate window for numeric entry (from version 3.2.0)."
+        },
+        {
+          "name": "Angle",
+          "type": "angle",
+          "note": "Typed in the Rotate window and applied with OK."
+        }
+      ],
+      "behaviour": [
+        "Selecting an item shows a marquee box around it with a rotate point on top.",
+        "Dragging that point rotates the item towards the pointer.",
+        "Right-clicking while dragging a pattern, internal shape or line, or baseline opens the Rotate window; the item then turns by the typed angle.",
+        "Works on patterns, internal shapes, internal lines and baselines."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.parallel-to",
+      "area": "arrangement2d",
+      "name": "Rotate parallel to another line",
+      "name_es": "Girar en paralelo a otra línea",
+      "ref": "Parallel to...",
+      "kind": "action",
+      "summary": "Rotates the selected item so that one of its lines becomes parallel to a reference line picked anywhere in the 2D window.",
+      "summary_es": "Rota el elemento seleccionado para que una de sus líneas quede paralela a una línea de referencia tomada en cualquier punto de la ventana 2D.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ Parallel to..., then two clicks",
+      "behaviour": [
+        "First click picks the reference line, which may belong to any pattern, internal line or internal shape; it turns red.",
+        "Second click picks the line of the item being rotated that must end up parallel to the reference.",
+        "Only the originally selected item moves; the reference stays put."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.to-x-axis",
+      "area": "arrangement2d",
+      "name": "Rotate a line onto the X axis",
+      "name_es": "Girar una línea hasta el eje X",
+      "ref": "X-Axis",
+      "kind": "action",
+      "summary": "Rotates the selected item so that a line picked on it becomes parallel to the X axis.",
+      "summary_es": "Rota el elemento seleccionado para que una línea tomada sobre él quede paralela al eje X.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ X-Axis, then click a line",
+      "behaviour": [
+        "Two steps: choose the command, then click the line of the pattern that should lie along the axis.",
+        "The whole selected pattern, internal shape or line turns with that line as reference."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.rotate.to-y-axis",
+      "area": "arrangement2d",
+      "name": "Rotate a line onto the Y axis",
+      "name_es": "Girar una línea hasta el eje Y",
+      "ref": "Y-Axis",
+      "kind": "action",
+      "summary": "Rotates the selected item so that a line picked on it becomes parallel to the Y axis.",
+      "summary_es": "Rota el elemento seleccionado para que una línea tomada sobre él quede paralela al eje Y.",
+      "where": "Right-click menu on the selection, with Transform Pattern or Edit Pattern ▶ Y-Axis, then click a line",
+      "behaviour": [
+        "Two steps: choose the command, then click the line of the pattern that should lie along the axis.",
+        "The whole selected pattern, internal shape or line turns with that line as reference."
+      ],
+      "sources": [
+        115000392228
+      ]
+    },
+    {
+      "key": "arrangement2d.set-sublayer.delete",
+      "area": "arrangement2d",
+      "name": "Delete a sublayer relation",
+      "name_es": "Eliminar una relación de subcapa",
+      "ref": "Delete Sublayer",
+      "kind": "action",
+      "summary": "Removes the ordering relation between two patterns.",
+      "summary_es": "Elimina la relación de orden entre dos patrones.",
+      "where": "2D window with the Set Sublayer tool: click the arrow, then press Delete",
+      "shortcut": "Delete",
+      "behaviour": [
+        "The arrow turns yellow when selected."
+      ],
+      "sources": [
+        115012381488
+      ]
+    },
+    {
+      "key": "arrangement2d.set-sublayer.toggle-order",
+      "area": "arrangement2d",
+      "name": "Flip a sublayer relation",
+      "name_es": "Invertir una relación de subcapa",
+      "ref": "Sublayer plus/minus sign",
+      "kind": "action",
+      "summary": "Clicking the sign on a sublayer arrow swaps which of the two patterns is on top.",
+      "summary_es": "Al hacer clic en el signo de una flecha de subcapa, se intercambia cuál de los dos patrones queda encima.",
+      "where": "2D window with the Set Sublayer tool: click the sign on the arrow",
+      "params": [
+        {
+          "name": "Sign",
+          "type": "enum",
+          "range": "+ | -",
+          "note": "Plus: the pattern selected second goes above the one selected first. Minus: it goes below."
+        }
+      ],
+      "behaviour": [
+        "A new relation starts with the plus sign."
+      ],
+      "sources": [
+        115012381488
+      ]
+    },
+    {
+      "key": "arrangement2d.sublayer.set",
+      "area": "arrangement2d",
+      "name": "Set sublayer between two patterns",
+      "name_es": "Definir subcapa entre dos patrones",
+      "ref": "Set Sublayer",
+      "kind": "tool",
+      "summary": "Declares which of two patterns lies on top of the other, to keep multi-layer garments stable in simulation.",
+      "summary_es": "Declara cuál de dos patrones queda encima del otro, para mantener estables en la simulación las prendas de varias capas.",
+      "where": "2D Toolbar ▶ Set Sublayer",
+      "params": [
+        {
+          "name": "First click",
+          "type": "modifier",
+          "note": "Picks the first pattern, which turns red; a red arrow then follows the pointer."
+        },
+        {
+          "name": "Second click",
+          "type": "modifier",
+          "note": "Picks the other pattern and creates the relation."
+        }
+      ],
+      "behaviour": [
+        "While the tool is active only pattern outlines are drawn in the 2D window.",
+        "First click: the pattern that goes on top; its outline turns red and a red arrow follows the pointer.",
+        "Second click: the pattern that goes underneath; a black arrow now joins the two patterns.",
+        "A plus sign at the middle of the arrow shows the order of the pair.",
+        "Meant for garments with several layers, such as windbreakers and utility jackets.",
+        "The relation is pairwise: each arrow orders exactly two patterns.",
+        "While the tool is active, pattern textures are hidden in the 2D window.",
+        "Each relation is drawn as an arrow between the two patterns with a plus or minus sign on it.",
+        "The relation takes effect when the simulation is run in the 3D window.",
+        "The article contradicts itself about the default: one passage says the first pattern clicked ends up above the second, another says the plus sign (the initial state) means the second pattern is placed above the first."
+      ],
+      "sources": [
+        115012381488,
+        115013802288
+      ]
+    },
+    {
+      "key": "arrangement2d.sublayer.swap",
+      "area": "arrangement2d",
+      "name": "Reverse a sublayer relation",
+      "name_es": "Invertir una relación de subcapa",
+      "ref": "Set Sublayer (plus/minus sign)",
+      "kind": "action",
+      "summary": "Swaps which pattern of a sublayer pair is on top by clicking the sign on its arrow.",
+      "summary_es": "Intercambia cuál de los patrones de un par de subcapa queda encima haciendo clic en el signo de su flecha.",
+      "where": "2D Toolbar ▶ Set Sublayer ▶ click the plus sign on an arrow",
+      "behaviour": [
+        "The plus sign becomes a minus sign and the order of the two patterns is inverted."
+      ],
+      "sources": [
+        115013802288
+      ]
+    },
+    {
+      "key": "arrangement2d.walk.add-notch",
+      "area": "arrangement2d",
+      "name": "Add notch while walking",
+      "name_es": "Añadir piquete durante el recorrido",
+      "ref": "Walk Pattern ▶ add notch to Walked / Stationary Pattern",
+      "kind": "action",
+      "summary": "Option offered while walking that adds a notch to the walked pattern or to the stationary one.",
+      "summary_es": "Opción que se ofrece durante el recorrido y que añade una muesca al patrón recorrido o al que está fijo.",
+      "where": "Walk Pattern ▶ right-click during the comparison",
+      "params": [
+        {
+          "name": "Target",
+          "type": "enum",
+          "range": "Walked Pattern | Stationary Pattern"
+        }
+      ],
+      "behaviour": [
+        "The manual only names this option; where exactly the notch lands is not described."
+      ],
+      "since": "6.1",
+      "sources": [
+        360025535073
+      ]
+    },
+    {
+      "key": "arrangement2d.walk.flip-horizontal",
+      "area": "arrangement2d",
+      "name": "Flip walked pattern horizontally",
+      "name_es": "Voltear horizontalmente el patrón recorrido",
+      "ref": "Walk Pattern ▶ Flip Horizontally",
+      "kind": "action",
+      "summary": "Option offered while walking that mirrors the walked preview horizontally.",
+      "summary_es": "Opción que se ofrece durante el recorrido y que refleja horizontalmente la vista previa del recorrido.",
+      "where": "Walk Pattern ▶ right-click during the comparison",
+      "behaviour": [
+        "The manual only names this option; its exact result is not described."
+      ],
+      "since": "6.1",
+      "sources": [
+        360025535073
+      ]
+    },
+    {
+      "key": "arrangement2d.walk.move-to-intersection",
+      "area": "arrangement2d",
+      "name": "Move walked pattern to intersection",
+      "name_es": "Mover el patrón recorrido a la intersección",
+      "ref": "Move Walked Pattern to Intersection",
+      "kind": "action",
+      "summary": "Option offered while walking that relocates the walked pattern to the intersection reached.",
+      "summary_es": "Opción que se ofrece durante el recorrido y que recoloca el patrón recorrido en la intersección alcanzada.",
+      "where": "Walk Pattern ▶ right-click during the comparison",
+      "behaviour": [
+        "The manual only names this option; its exact result is not described."
+      ],
+      "since": "6.1",
+      "sources": [
+        360025535073
+      ]
+    },
+    {
+      "key": "arrangement2d.walk.tool",
+      "area": "arrangement2d",
+      "name": "Walk pattern tool",
+      "name_es": "Herramienta para recorrer patrones",
+      "ref": "Walk Pattern",
+      "kind": "tool",
+      "summary": "Temporarily lays one pattern's edge against another's and slides it along, showing the walked length live, to compare seam lengths.",
+      "summary_es": "Apoya temporalmente el borde de un patrón contra el de otro y lo desliza a lo largo, mostrando la longitud recorrida en vivo, para comparar longitudes de costura.",
+      "where": "Main Menu ▶ 2D Pattern ▶ Walk Pattern; 2D Toolbar ▶ Walk Pattern",
+      "shortcut": "Enter",
+      "params": [
+        {
+          "name": "Right-click while walking",
+          "type": "modifier",
+          "note": "Opens the options: add notch to Walked or Stationary Pattern, Move Walked Pattern to Intersection, Flip Horizontally (from version 6.1)."
+        }
+      ],
+      "behaviour": [
+        "Step 1: click a point or a place on the outline of the pattern to walk; an arrow stretches from it to the pointer.",
+        "Step 2: click a point or outline place on the pattern to compare with; a preview of the first pattern jumps next to that position.",
+        "Step 3: move the pointer along the outline; the preview travels along it and the length covered is shown at the middle of a yellow guideline.",
+        "Enter ends the walk.",
+        "The alignment is temporary and shown as a preview of the walked pattern.",
+        "The walked pattern is the one picked first; the stationary pattern is the one picked second."
+      ],
+      "sources": [
+        360025535073
+      ]
+    }
+  ]
+}

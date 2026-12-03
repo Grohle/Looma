@@ -1,0 +1,656 @@
+{
+  "file": "trim",
+  "entries": [
+    {
+      "key": "trim.add",
+      "area": "trim",
+      "name": "Add a trim from a 3D model or trim file",
+      "name_es": "Añadir fornitura desde modelo 3D o archivo",
+      "ref": "Add (Open/Add)",
+      "kind": "action",
+      "summary": "The Add button of the Trim tab imports an OBJ model as a new trim style, or opens a saved trim file.",
+      "summary_es": "El botón Add de la pestaña Trim importa un modelo OBJ como nuevo estilo de complemento o abre un archivo de complemento guardado.",
+      "where": "Object Browser > Trim tab > Add",
+      "params": [
+        {
+          "name": "File",
+          "type": "file",
+          "range": ".obj | .trm"
+        }
+      ],
+      "behaviour": [
+        "The style is then dragged from the Object Browser into the 3D window to create an instance."
+      ],
+      "sources": [
+        115013822088,
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.convert-pattern",
+      "area": "trim",
+      "name": "Convert pattern pieces into a trim",
+      "name_es": "Convertir piezas de patrón en fornitura",
+      "ref": "Convert to Trim",
+      "kind": "action",
+      "summary": "Turns trims that were built from cloth patterns into rigid OBJ-type trims.",
+      "summary_es": "Convierte los complementos creados a partir de patrones de tela en complementos rígidos de tipo OBJ.",
+      "where": "3D Toolbar > Select/Move > right-click the pattern pieces > Convert to Trim",
+      "behaviour": [
+        "The pieces are selected and right-clicked with the Select/Move tool."
+      ],
+      "sources": [
+        115013661827,
+        5961322479769
+      ]
+    },
+    {
+      "key": "trim.copy-paste",
+      "area": "trim",
+      "name": "Copy and paste trims",
+      "name_es": "Copiar y pegar fornituras",
+      "ref": "Copy / Paste",
+      "kind": "action",
+      "summary": "Copies the selected trims and pastes duplicates.",
+      "summary_es": "Copia los complementos seleccionados y pega duplicados.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.custom-sources",
+      "area": "trim",
+      "name": "Where custom trims come from",
+      "name_es": "Origen de las fornituras a medida",
+      "ref": "Create / import your own trims and hardware",
+      "kind": "concept",
+      "summary": "Custom hardware is normally modelled in an external 3D program, imported as OBJ, and attached with the Glue tool so that it simulates with the garment.",
+      "summary_es": "Los herrajes personalizados normalmente se modelan en un programa 3D externo, se importan como OBJ y se pegan con la herramienta Glue para que se simulen junto con la prenda.",
+      "where": "",
+      "behaviour": [
+        "Maya is the example of external tool given; outsourcing to a modelling company is the suggested alternative.",
+        "Experienced users can also build a trim from patterns inside the program and export it as OBJ."
+      ],
+      "sources": [
+        115013661827,
+        115013822088
+      ]
+    },
+    {
+      "key": "trim.delete",
+      "area": "trim",
+      "name": "Delete trims",
+      "name_es": "Eliminar fornituras",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Deletes the selected trims.",
+      "summary_es": "Elimina los complementos seleccionados.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.direct-positioning",
+      "area": "trim",
+      "name": "Position a trim on a pattern surface",
+      "name_es": "Situar fornitura sobre la superficie del patrón",
+      "ref": "Direct Positioning",
+      "kind": "action",
+      "summary": "Places the selected trim on the garment at a clicked spot of a pattern, without gluing it.",
+      "summary_es": "Coloca el complemento seleccionado sobre la prenda en un punto del patrón en el que se haga clic, sin pegarlo.",
+      "where": "Select/Move > select a trim > Direct Positioning button beside the gizmo",
+      "behaviour": [
+        "After pressing the button, hover over a pattern and click the destination.",
+        "The trim is only arranged there; it is not attached."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.duplicate-symmetric",
+      "area": "trim",
+      "name": "Duplicate trim to symmetric pattern",
+      "name_es": "Duplicar fornitura en el patrón simétrico",
+      "ref": "Duplicate to Symmetry Pattern",
+      "kind": "action",
+      "summary": "Copies the selected trims onto the symmetric pattern.",
+      "summary_es": "Copia los complementos seleccionados en el patrón simétrico.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.format.trm",
+      "area": "trim",
+      "name": "Trim file (.trm)",
+      "name_es": "Archivo de fornitura (.trm)",
+      "ref": "Trim (TRM) file",
+      "kind": "format",
+      "summary": "The program's own file format for a trim style, opened through the Add button of the Trim tab.",
+      "summary_es": "El formato de archivo propio del programa para un estilo de complemento, que se abre con el botón Add de la pestaña Trim.",
+      "where": "Object Browser > Trim tab > Add",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.glue",
+      "area": "trim",
+      "name": "Glue a trim to the garment at one point",
+      "name_es": "Pegar fornitura a la prenda en un punto",
+      "ref": "Glue",
+      "kind": "action",
+      "summary": "Attaches the selected trim to the garment at one clicked location, so that it follows the cloth.",
+      "summary_es": "Pega el complemento seleccionado a la prenda en un punto en el que se haga clic, de modo que se mueva con la tela.",
+      "where": "Select/Move > select a trim > Glue button beside the gizmo",
+      "behaviour": [
+        "Press Glue, click the destination, then run the simulation.",
+        "A glued trim is not itself simulated: trim simulation applies to unglued trims only.",
+        "Unglue in the right-click menu detaches it again."
+      ],
+      "sources": [
+        115013822088,
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.group",
+      "area": "trim",
+      "name": "Group or ungroup trims",
+      "name_es": "Agrupar o desagrupar fornituras",
+      "ref": "Group/Ungroup",
+      "kind": "action",
+      "summary": "Joins several trims into a group that is moved, scaled and simulated as one unit, or dissolves such a group.",
+      "summary_es": "Une varios complementos en un grupo que se mueve, se escala y se simula como una sola unidad, o disuelve dicho grupo.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.hide-show",
+      "area": "trim",
+      "name": "Hide trim or show all trims",
+      "name_es": "Ocultar fornitura o mostrar todas",
+      "ref": "Hide Trim / Show All Trims",
+      "kind": "action",
+      "summary": "Hides trims, or shows all hidden trims again.",
+      "summary_es": "Oculta complementos o vuelve a mostrar todos los complementos ocultos.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.library",
+      "area": "trim",
+      "name": "Built-in trim and hardware library",
+      "name_es": "Biblioteca de fornituras y herrajes",
+      "ref": "CLO Library (trims and hardware)",
+      "kind": "asset",
+      "summary": "The program ships a library of ready-made trims: buckles, buttons, buttonholes, rings, zippers and more.",
+      "summary_es": "El programa incluye una biblioteca de complementos ya preparados: hebillas, botones, ojales, anillas, cremalleras y más.",
+      "where": "Library window",
+      "behaviour": [
+        "Further trims are sold on the vendor's online marketplace (CLO-SET CONNECT).",
+        "The vendor does not make custom trims on request; the FAQ says such a service is planned."
+      ],
+      "sources": [
+        115013661787,
+        115013822028
+      ]
+    },
+    {
+      "key": "trim.mirror-paste",
+      "area": "trim",
+      "name": "Mirror-paste a trim",
+      "name_es": "Pegar fornitura en espejo",
+      "ref": "Mirror Paste",
+      "kind": "action",
+      "summary": "Pastes a mirrored copy of a trim, either as an instance of the same style or as a new style of its own.",
+      "summary_es": "Pega una copia reflejada de un complemento, ya sea como instancia del mismo estilo o como un estilo nuevo e independiente.",
+      "where": "Right-click a trim in the 3D window",
+      "params": [
+        {
+          "name": "Mode",
+          "type": "enum",
+          "range": "New Style | Linked Style",
+          "note": "New Style creates a style in the Object Browser automatically; Linked Style reuses the original's style."
+        }
+      ],
+      "behaviour": [
+        "Linked Style suits the case where left and right use the same purchased item.",
+        "New Style suits items that really differ left and right, such as a moulded buckle with handed shapes; they then count as two items."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.obj-scale-gizmo",
+      "area": "trim",
+      "name": "Scale an OBJ trim with the gizmo",
+      "name_es": "Escalar un adorno OBJ con el gizmo",
+      "ref": "Scale OBJ Trims (Scale Gizmo)",
+      "kind": "tool",
+      "summary": "Resizes a 3D object that was loaded as a trim by dragging handles drawn on it: one handle per local axis and a square that scales all three axes together.",
+      "summary_es": "Cambia de tamaño un objeto 3D cargado como complemento arrastrando los tiradores dibujados sobre él: un tirador por eje local y un cuadrado que escala los tres ejes a la vez.",
+      "where": "3D window: Scale button shown at the top right corner of the selected OBJ trim",
+      "params": [
+        {
+          "name": "X axis handle",
+          "type": "modifier",
+          "note": "Dragging it stretches the trim along its own x axis only."
+        },
+        {
+          "name": "Y axis handle",
+          "type": "modifier",
+          "note": "Dragging it stretches the trim along its own y axis only."
+        },
+        {
+          "name": "Z axis handle",
+          "type": "modifier",
+          "note": "Dragging it stretches the trim along its own z axis only."
+        },
+        {
+          "name": "Square handle",
+          "type": "modifier",
+          "note": "Dragging it scales the three axes together, keeping the proportions of the trim."
+        }
+      ],
+      "behaviour": [
+        "Only works on an OBJ file that has been loaded as a trim.",
+        "The Scale button appears over the trim once the trim is selected; pressing it shows the scale gizmo.",
+        "The gizmo is made of three axes and one square.",
+        "Pressing the Scale button a second time ends the transformation and hides the gizmo.",
+        "The same sizes can be typed in the Property Editor under Scale (Local)."
+      ],
+      "sources": [
+        115015735787
+      ]
+    },
+    {
+      "key": "trim.obj-scale-local",
+      "area": "trim",
+      "name": "OBJ trim local scale",
+      "name_es": "Escala local del adorno OBJ",
+      "ref": "Scale (Local)",
+      "kind": "property",
+      "summary": "Numeric scale of an OBJ trim along each of its own axes, with an option to keep the three values in proportion.",
+      "summary_es": "Escala numérica de un complemento OBJ a lo largo de cada uno de sus propios ejes, con la opción de mantener los tres valores en proporción.",
+      "where": "Property Editor of the selected OBJ trim ▶ Scale (Local)",
+      "params": [
+        {
+          "name": "X",
+          "type": "number",
+          "note": "Scale along the trim's x axis."
+        },
+        {
+          "name": "Y",
+          "type": "number",
+          "note": "Scale along the trim's y axis."
+        },
+        {
+          "name": "Z",
+          "type": "number",
+          "note": "Scale along the trim's z axis."
+        },
+        {
+          "name": "Lock Aspect Ratio",
+          "type": "bool",
+          "note": "When on, changing one value changes the others so the trim keeps its proportions."
+        }
+      ],
+      "behaviour": [
+        "The properties are shown when the OBJ trim is selected.",
+        "Typed values give the same result as dragging the scale gizmo."
+      ],
+      "sources": [
+        115015735787
+      ]
+    },
+    {
+      "key": "trim.place.drag-drop",
+      "area": "trim",
+      "name": "Place a trim by drag and drop",
+      "name_es": "Colocar fornitura arrastrando",
+      "ref": "Drag and Drop the Trim Style to the 3D window",
+      "kind": "action",
+      "summary": "Dragging a trim style from the Object Browser into the 3D window creates an instance of it in the scene.",
+      "summary_es": "Al arrastrar un estilo de complemento desde el Object Browser a la ventana 3D se crea una instancia de él en la escena.",
+      "where": "Object Browser > Trim tab > drag a style to the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.prop.collision",
+      "area": "trim",
+      "name": "Trim collision switch",
+      "name_es": "Colisión de la fornitura",
+      "ref": "Collision",
+      "kind": "property",
+      "summary": "Turns collision on or off for a trim that is not glued.",
+      "summary_es": "Activa o desactiva la colisión de un complemento que no está pegado.",
+      "where": "Select/Move > click a trim in the 3D window > Property Editor",
+      "params": [
+        {
+          "name": "Collision",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Has an effect only on detached (unglued) trims."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.prop.collision-thickness",
+      "area": "trim",
+      "name": "Trim collision thickness",
+      "name_es": "Grosor de colisión de la fornitura",
+      "ref": "Collision Thickness",
+      "kind": "property",
+      "summary": "Sets the clearance kept between the trim and the garment in simulation.",
+      "summary_es": "Establece la separación que se mantiene entre el complemento y la prenda durante la simulación.",
+      "where": "Select/Move > click a trim in the 3D window > Property Editor",
+      "params": [
+        {
+          "name": "Collision Thickness",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "A larger value keeps the trim further from the cloth."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.prop.part-name",
+      "area": "trim",
+      "name": "Names of trim parts",
+      "name_es": "Nombres de las partes de la fornitura",
+      "ref": "Name",
+      "kind": "property",
+      "summary": "When the model of a trim consists of two or more meshes, each part can be given its own name.",
+      "summary_es": "Cuando el modelo de un complemento consta de dos o más mallas, se puede dar un nombre propio a cada parte.",
+      "where": "Select/Move > click a trim in the 3D window > Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.scale-gizmo",
+      "area": "trim",
+      "name": "Scale a trim with the gizmo",
+      "name_es": "Escalar fornitura con el manipulador",
+      "ref": "Scale (Scale Gizmo)",
+      "kind": "tool",
+      "summary": "The Scale button beside the gizmo swaps the move/rotate gizmo for a scale gizmo whose handles stretch the trim directly in the 3D window.",
+      "summary_es": "El botón Scale situado junto al gizmo sustituye el gizmo de mover/rotar por un gizmo de escala cuyos tiradores estiran el complemento directamente en la ventana 3D.",
+      "where": "Select a trim > Scale button beside the gizmo",
+      "behaviour": [
+        "Red handle scales along X, yellow-green along Y, blue along Z.",
+        "The yellow square in the centre scales all three axes together, keeping proportions.",
+        "Pressing the Scale button again returns to the move and rotate gizmo."
+      ],
+      "sources": [
+        115013370468,
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.select",
+      "area": "trim",
+      "name": "Select trims",
+      "name_es": "Seleccionar fornituras",
+      "ref": "Selection",
+      "kind": "action",
+      "summary": "Ways of selecting trims alone or together with patterns.",
+      "summary_es": "Formas de seleccionar solo complementos o complementos junto con patrones.",
+      "where": "3D window with Select/Move; Object Browser > Trim tab",
+      "params": [
+        {
+          "name": "Shift + click (3D window)",
+          "type": "modifier",
+          "note": "Adds trims to the selection."
+        },
+        {
+          "name": "Shift or Ctrl/Cmd + click (Object Browser)",
+          "type": "modifier",
+          "note": "Selects several trim styles, and with them all their instances."
+        }
+      ],
+      "behaviour": [
+        "One trim: click it in the 3D window with Select/Move.",
+        "All instances of a trim loaded more than once: select its style in the Object Browser.",
+        "Every trim in the scene: Select All Trims in the right-click menu.",
+        "Trims together with patterns: select the trim styles in the Object Browser, then Shift-add patterns with the Transform Pattern tool in the 2D window."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.select-all",
+      "area": "trim",
+      "name": "Select all trims",
+      "name_es": "Seleccionar todas las fornituras",
+      "ref": "Select All Trims",
+      "kind": "action",
+      "summary": "Selects every trim in the 3D window.",
+      "summary_es": "Selecciona todos los complementos de la ventana 3D.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.simulation",
+      "area": "trim",
+      "name": "Trim simulation states",
+      "name_es": "Estados de simulación de la fornitura",
+      "ref": "Simulation (Activate / Freeze / Deactivate)",
+      "kind": "concept",
+      "summary": "An unglued trim can be simulated together with the garment, moving and colliding with the cloth. Its state decides how much of that applies.",
+      "summary_es": "Un complemento sin pegar se puede simular junto con la prenda, moviéndose y colisionando con la tela. Su estado determina en qué medida se aplica esto.",
+      "where": "Right-click a trim in the 3D window > Freeze / Deactivate",
+      "behaviour": [
+        "Only unglued trims are simulated.",
+        "Unglued trims start in the Activate state, with both simulation and collision.",
+        "Freeze keeps collision but stops the trim from moving.",
+        "Deactivate switches off both collision and simulation.",
+        "Usage: arrange the trim where it should be on the 3D garment, then start the simulation.",
+        "The style's Weight feeds the simulation."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.status-color",
+      "area": "trim",
+      "name": "Trim simulation status colours",
+      "name_es": "Colores de estado de simulación",
+      "ref": "Show/Hide All Trim Status Color",
+      "kind": "mode",
+      "summary": "Shows or hides the colour tint that marks each trim's simulation state.",
+      "summary_es": "Muestra u oculta el tinte de color que marca el estado de simulación de cada complemento.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.style-list",
+      "area": "trim",
+      "name": "Trim style list",
+      "name_es": "Lista de estilos de fornitura",
+      "ref": "Trim tab (Object Browser)",
+      "kind": "panel",
+      "summary": "Free-standing 3D hardware (buckles, rings and the like) is managed by style: the list holds the trim styles of the document, and each object in the scene is an instance of one of them.",
+      "summary_es": "Los herrajes 3D independientes (hebillas, anillas y similares) se gestionan por estilo: la lista contiene los estilos de complemento del documento y cada objeto de la escena es una instancia de uno de ellos.",
+      "where": "Object Browser > Trim tab",
+      "behaviour": [
+        "Selecting a style in the list highlights all its instances in the 3D window.",
+        "Shift, or Ctrl on Windows and Cmd on macOS, selects several styles in the list.",
+        "Clicking a style shows the style properties in the Property Editor."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.style.info",
+      "area": "trim",
+      "name": "Trim style information",
+      "name_es": "Información del estilo de fornitura",
+      "ref": "Information",
+      "kind": "property",
+      "summary": "Descriptive data of a trim style.",
+      "summary_es": "Datos descriptivos de un estilo de complemento.",
+      "where": "Object Browser > Trim tab > click a trim style > Property Editor",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.style.material",
+      "area": "trim",
+      "name": "Trim material",
+      "name_es": "Material de la fornitura",
+      "ref": "Material",
+      "kind": "property",
+      "summary": "Sets the material of the trim style; selecting one instance in the 3D window allows a material to be set for just part of it.",
+      "summary_es": "Establece el material del estilo de complemento; si se selecciona una instancia en la ventana 3D, se puede asignar un material solo a una parte de ella.",
+      "where": "Object Browser > Trim tab > click a trim style > Property Editor; Select/Move > click a trim in the 3D window > Property Editor",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.style.scale",
+      "area": "trim",
+      "name": "Trim scale",
+      "name_es": "Escala de la fornitura",
+      "ref": "Specification > Scale",
+      "kind": "property",
+      "summary": "Scales a trim along X, Y and Z, by typed values, optionally keeping its proportions.",
+      "summary_es": "Escala un complemento en X, Y y Z mediante valores introducidos, con la opción de mantener sus proporciones.",
+      "where": "Object Browser > Trim tab > click a trim style > Property Editor; or select the trim with Select/Move",
+      "params": [
+        {
+          "name": "X-Axis",
+          "type": "number"
+        },
+        {
+          "name": "Y-Axis",
+          "type": "number"
+        },
+        {
+          "name": "Z-Axis",
+          "type": "number"
+        },
+        {
+          "name": "Lock Aspect Ratio",
+          "type": "bool",
+          "note": "Keeps the X:Y:Z ratio while one value is changed. The older article labels it Maintain Ratio."
+        }
+      ],
+      "sources": [
+        115013370468,
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.style.weight",
+      "area": "trim",
+      "name": "Trim weight",
+      "name_es": "Peso de la fornitura",
+      "ref": "Specification > Weight",
+      "kind": "property",
+      "summary": "Sets the weight of the trim, which the simulation takes into account.",
+      "summary_es": "Establece el peso del complemento, que la simulación tiene en cuenta.",
+      "where": "Object Browser > Trim tab > click a trim style > Property Editor",
+      "params": [
+        {
+          "name": "Weight",
+          "type": "number"
+        }
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.tack",
+      "area": "trim",
+      "name": "Tack a trim at several points",
+      "name_es": "Fijar fornitura por varios puntos",
+      "ref": "Tack (Multiple Points)",
+      "kind": "action",
+      "summary": "Uses the Tack tool of the 3D toolbar to tie points of a trim to points on the garment, possibly on different patterns, so the trim hangs from several anchors.",
+      "summary_es": "Usa la herramienta Tack de la barra de herramientas 3D para atar puntos de un complemento a puntos de la prenda, posiblemente en patrones distintos, de modo que el complemento cuelgue de varios anclajes.",
+      "where": "3D Toolbar > Tack",
+      "behaviour": [
+        "Click a point on the trim, then the point on the garment; repeat for each further anchor, then simulate.",
+        "Tack cannot be used on deactivated trims."
+      ],
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.unglue",
+      "area": "trim",
+      "name": "Unglue a trim",
+      "name_es": "Despegar fornitura",
+      "ref": "Unglue",
+      "kind": "action",
+      "summary": "Detaches a glued trim from its pattern.",
+      "summary_es": "Despega un complemento pegado de su patrón.",
+      "where": "Right-click a trim in the 3D window",
+      "sources": [
+        13261774963737
+      ]
+    },
+    {
+      "key": "trim.weight",
+      "area": "trim",
+      "name": "OBJ trim weight",
+      "name_es": "Peso de la fornitura OBJ",
+      "ref": "Weight (Trim)",
+      "kind": "property",
+      "summary": "Mass given to an OBJ loaded as a trim so that the simulated garment hangs under its load.",
+      "summary_es": "Masa que se asigna a un OBJ cargado como complemento para que la prenda simulada cuelgue bajo su peso.",
+      "where": "2D Toolbar ▶ Transform Pattern / Edit Pattern (Main Menu ▶ 2D Pattern ▶ Edit) ▶ select the OBJ trim ▶ Property Editor ▶ Weight",
+      "params": [
+        {
+          "name": "Weight",
+          "type": "number"
+        }
+      ],
+      "behaviour": [
+        "The trim is selected with the Transform Pattern or Edit Pattern tool.",
+        "The value takes effect in the simulation, so simulate after entering it."
+      ],
+      "sources": [
+        360001731368
+      ]
+    }
+  ]
+}

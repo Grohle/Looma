@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Looma mark: a dress form on its stand, on the studio floor, with two stitches down the
+     centre front. The same drawing as docs/media/logo.svg (a 256 by 256 square), scaled by 0.26
+     about its own centre so that its farthest corner, the end of the floor line, stays inside
+     the circle of radius 33 that every launcher shape keeps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.26"
+        android:scaleY="0.26"
+        android:translateX="20.72"
+        android:translateY="21.76">
+        <path
+            android:pathData="M108,40 H148 C148,58 184,54 184,82 C184,106 159,112 159,132 C159,149 179,154 181,174 H75 C77,154 97,149 97,132 C97,112 72,106 72,82 C72,54 108,58 108,40 Z M128,174 V208 M44,208 H212 M128,80 V90 M128,118 V128"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="14" />
+    </group>
+</vector>

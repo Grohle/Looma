@@ -1,0 +1,314 @@
+{
+  "file": "cloud",
+  "entries": [
+    {
+      "key": "cloud.account.add",
+      "area": "cloud",
+      "name": "Link cloud account",
+      "name_es": "Vincular cuenta en la nube",
+      "ref": "CLO-SET Account ▶ Add Account",
+      "kind": "action",
+      "summary": "Links an account of the companion web service to the application through the service's sign-in page.",
+      "summary_es": "Vincula una cuenta del servicio web complementario a la aplicación mediante la página de inicio de sesión del servicio.",
+      "where": "Library ▶ CLO-SET Tab ▶ CLO-SET Account button (top-right) ▶ Add Account",
+      "behaviour": [
+        "The Account window lists linked accounts; Add Account opens the sign-in page in the browser.",
+        "After signing in and returning to the application, the account appears in the Account window.",
+        "Accounts are added in the same way as on the marketplace tab."
+      ],
+      "platform": "online-only",
+      "sources": [
+        4409433510937
+      ]
+    },
+    {
+      "key": "cloud.download-file",
+      "area": "cloud",
+      "name": "Load file from the cloud",
+      "name_es": "Cargar archivo desde la nube",
+      "ref": "Download File",
+      "kind": "action",
+      "summary": "Browses the linked cloud content and loads a file into the application.",
+      "summary_es": "Explora el contenido en la nube vinculado y carga un archivo en la aplicación.",
+      "where": "Library ▶ CLO-SET Tab",
+      "behaviour": [
+        "Clicking an item shows the folders and files inside it.",
+        "Double-clicking a file loads it."
+      ],
+      "platform": "online-only",
+      "sources": [
+        4409433510937
+      ]
+    },
+    {
+      "key": "cloud.library-tab",
+      "area": "cloud",
+      "name": "Cloud content tab of the library",
+      "name_es": "Pestaña de contenido en la nube de la biblioteca",
+      "ref": "CLO-SET Tab",
+      "kind": "panel",
+      "summary": "Library tab that shows the digital content the user keeps on the companion web service, so it can be found and loaded without leaving the application.",
+      "summary_es": "Pestaña de biblioteca que muestra el contenido digital que el usuario guarda en el servicio web complementario, para poder encontrarlo y cargarlo sin salir de la aplicación.",
+      "where": "Library ▶ CLO-SET Tab",
+      "behaviour": [
+        "After an account is linked, the groups the user has joined and the folders marked as favourites on the service are listed.",
+        "The service's own help covers favourites (company library, workroom, content) and the company library."
+      ],
+      "platform": "online-only",
+      "sources": [
+        4409433510937
+      ]
+    },
+    {
+      "key": "cloud.marketplace",
+      "area": "cloud",
+      "name": "Marketplace tab of the library",
+      "name_es": "Pestaña de tienda de la biblioteca",
+      "ref": "CLO-SET CONNECT",
+      "kind": "panel",
+      "summary": "Library tab that shows the items for sale on the companion marketplace and the items the user has bought.",
+      "summary_es": "Pestaña de biblioteca que muestra los artículos en venta en el marketplace complementario y los artículos que ha comprado el usuario.",
+      "where": "Library ▶ CLO-SET CONNECT",
+      "behaviour": [
+        "Its top-level category appears in the folder list of the Library."
+      ],
+      "platform": "online-only",
+      "sources": [
+        900005601826
+      ]
+    },
+    {
+      "key": "cloud.marketplace.browse",
+      "area": "cloud",
+      "name": "Browse and buy marketplace items",
+      "name_es": "Explorar y comprar artículos de la tienda",
+      "ref": "Check Item and Purchase",
+      "kind": "action",
+      "summary": "Lists the items on sale in a marketplace folder and leads to the web page where one is bought.",
+      "summary_es": "Muestra los artículos en venta en una carpeta del marketplace y lleva a la página web donde se compra uno.",
+      "where": "Library ▶ CLO-SET CONNECT",
+      "behaviour": [
+        "Opening a folder shows its sales items.",
+        "Clicking an item opens its detail page; the purchase itself is completed on the marketplace web site."
+      ],
+      "platform": "online-only",
+      "sources": [
+        900005601826
+      ]
+    },
+    {
+      "key": "cloud.marketplace.link-account",
+      "area": "cloud",
+      "name": "Link marketplace account",
+      "name_es": "Vincular cuenta de la tienda",
+      "ref": "CLO-SET CONNECT Account Link",
+      "kind": "action",
+      "summary": "Shows the marketplace accounts linked to the application and adds further ones.",
+      "summary_es": "Muestra las cuentas del marketplace vinculadas a la aplicación y permite añadir otras.",
+      "where": "Library ▶ CLO-SET CONNECT ▶ Account (top-right) ▶ Add Account",
+      "behaviour": [
+        "By default the marketplace account that corresponds to the application account is already linked.",
+        "To link another account, the user first logs out on the marketplace page, then chooses Account ▶ Add Account, which opens the marketplace login page.",
+        "After logging in with the other account, it is listed in the Account window."
+      ],
+      "platform": "online-only",
+      "sources": [
+        900005601826
+      ]
+    },
+    {
+      "key": "cloud.marketplace.my-items",
+      "area": "cloud",
+      "name": "Download purchased items",
+      "name_es": "Descargar artículos comprados",
+      "ref": "Check Purchase Item (My items)",
+      "kind": "action",
+      "summary": "Shows the purchased items of each linked account and downloads the one clicked.",
+      "summary_es": "Muestra los artículos comprados de cada cuenta vinculada y descarga el que se pulse.",
+      "where": "Library ▶ CLO-SET CONNECT ▶ My items",
+      "behaviour": [
+        "The My items folder holds one folder per linked account name.",
+        "Clicking a purchased item activates and downloads it.",
+        "On Windows the download goes to Documents ▶ CLO ▶ Assets ▶ My Items in the user's folder."
+      ],
+      "platform": "online-only",
+      "sources": [
+        900005601826
+      ]
+    },
+    {
+      "key": "cloud.omniverse.add-server",
+      "area": "cloud",
+      "name": "Add Omniverse server",
+      "name_es": "Añadir servidor de Omniverse",
+      "ref": "Add Server",
+      "kind": "action",
+      "summary": "Registers an Omniverse Nucleus server by its address.",
+      "summary_es": "Registra un servidor Omniverse Nucleus por su dirección.",
+      "where": "Omniverse Connect window ▶ Omniverse icon ▶ Add Server",
+      "params": [
+        {
+          "name": "Server address",
+          "type": "text"
+        }
+      ],
+      "since": "2025.0",
+      "platform": "online-only",
+      "sources": [
+        45594187423769
+      ]
+    },
+    {
+      "key": "cloud.omniverse.connector",
+      "area": "cloud",
+      "name": "Omniverse connector window",
+      "name_es": "Ventana del conector de Omniverse",
+      "ref": "Omniverse Connect",
+      "kind": "panel",
+      "summary": "Window that links the application to an NVIDIA Omniverse Nucleus server so USD data can be exchanged live with other tools.",
+      "summary_es": "Ventana que vincula la aplicación a un servidor NVIDIA Omniverse Nucleus para intercambiar datos USD en directo con otras herramientas.",
+      "where": "Main Menu ▶ Settings ▶ Display ▶ Window ▶ Omniverse Connect",
+      "behaviour": [
+        "Prerequisites on the user's side: an NVIDIA account, the Omniverse Launcher installed and an Omniverse server set up.",
+        "The Omniverse icon of the window carries the server and session commands and shows a Live mark while in a session.",
+        "A list of session participants is shown during a session.",
+        "A sample USD file made with the reference product is offered for trying the workflow."
+      ],
+      "since": "2025.0",
+      "platform": "online-only",
+      "sources": [
+        45594187423769
+      ]
+    },
+    {
+      "key": "cloud.omniverse.join-session",
+      "area": "cloud",
+      "name": "Join Omniverse live session",
+      "name_es": "Unirse a una sesión en vivo de Omniverse",
+      "ref": "Join Session",
+      "kind": "action",
+      "summary": "Joins a live session that was created in Omniverse USD Composer for a USD file open on both sides.",
+      "summary_es": "Se une a una sesión en directo creada en Omniverse USD Composer para un archivo USD abierto en ambos lados.",
+      "where": "Omniverse Connect window ▶ Omniverse icon ▶ Join Session",
+      "behaviour": [
+        "The same USD file has to be imported here and opened in Omniverse USD Composer (Content tab).",
+        "The session itself is created in Omniverse USD Composer with its LIVE icon; its creator joins automatically.",
+        "On joining, the session's layer is added to the USD Layer window with the Live type, named like the other application's live session layer, and becomes the authoring layer."
+      ],
+      "since": "2025.0",
+      "platform": "online-only",
+      "sources": [
+        45594187423769
+      ]
+    },
+    {
+      "key": "cloud.omniverse.leave-session",
+      "area": "cloud",
+      "name": "Leave Omniverse live session",
+      "name_es": "Salir de la sesión en vivo de Omniverse",
+      "ref": "Leave Session",
+      "kind": "action",
+      "summary": "Ends the user's participation in the current live session.",
+      "summary_es": "Finaliza la participación del usuario en la sesión en directo actual.",
+      "where": "Omniverse Connect window ▶ Omniverse icon ▶ Leave Session",
+      "behaviour": [
+        "The Omniverse icon loses its Live mark and the participant list empties.",
+        "The session can equally be left from the Live icon of Omniverse USD Composer, which turns its Live status off."
+      ],
+      "since": "2025.0",
+      "platform": "online-only",
+      "sources": [
+        45594187423769
+      ]
+    },
+    {
+      "key": "cloud.open-previous-version",
+      "area": "cloud",
+      "name": "Open earlier version of a cloud file",
+      "name_es": "Abrir versión anterior de un archivo en la nube",
+      "ref": "Open / Add previous versions",
+      "kind": "action",
+      "summary": "Opens or adds an earlier version of a file stored on the companion web service.",
+      "summary_es": "Abre o añade una versión anterior de un archivo guardado en el servicio web complementario.",
+      "where": "Library ▶ CLO-SET Tab ▶ right-click a file thumbnail",
+      "params": [
+        {
+          "name": "Load",
+          "type": "enum",
+          "range": "Open | Add"
+        }
+      ],
+      "since": "2024.1",
+      "platform": "online-only",
+      "sources": [
+        4409433510937
+      ]
+    },
+    {
+      "key": "cloud.render",
+      "area": "cloud",
+      "name": "Render through the cloud service",
+      "name_es": "Renderizar mediante el servicio en la nube",
+      "ref": "Render via CLOSET",
+      "kind": "action",
+      "summary": "Hands the garment to the companion web service for rendering, so the result does not depend on the user's hardware.",
+      "summary_es": "Envía la prenda al servicio web complementario para renderizarla, de modo que el resultado no dependa del hardware del usuario.",
+      "where": "Main Menu ▶ Render ▶ Render via CLOSET; Display ▶ Window ▶ Render via CLOSET; Share ▶ Render via CLOSET; File ▶ Share ▶ Render via CLOSET",
+      "behaviour": [
+        "The command navigates to the web service.",
+        "Choosing the command takes the user to CLO-SET.",
+        "The manual lists three menu paths for the same command."
+      ],
+      "since": "4.2.0",
+      "platform": "online-only",
+      "sources": [
+        360001546468,
+        360007764594
+      ]
+    },
+    {
+      "key": "cloud.tech-pack",
+      "area": "cloud",
+      "name": "Tech pack through the cloud service",
+      "name_es": "Ficha técnica mediante el servicio en la nube",
+      "ref": "Tech Pack via CLOSET",
+      "kind": "action",
+      "summary": "Sends the user to the companion web service, where the 3D garment is uploaded and a tech pack is extracted.",
+      "summary_es": "Lleva al usuario al servicio web complementario, donde se sube la prenda 3D y se extrae un tech pack.",
+      "where": "Main Menu ▶ File ▶ Share via CLOSET ▶ Tech Pack via CLOSET; Main Menu ▶ Share via CLOSET icon ▶ Tech Pack via CLOSET",
+      "behaviour": [
+        "The command only redirects; uploading and extraction are done on the web service."
+      ],
+      "platform": "online-only",
+      "sources": [
+        360013304233
+      ]
+    },
+    {
+      "key": "cloud.upload",
+      "area": "cloud",
+      "name": "Upload to the cloud service",
+      "name_es": "Subir al servicio en la nube",
+      "ref": "Upload to CLO-SET",
+      "kind": "action",
+      "summary": "Opens the upload page of the companion web service to share 3D files with other people.",
+      "summary_es": "Abre la página de subida del servicio web complementario para compartir archivos 3D con otras personas.",
+      "where": "Main Menu ▶ CLO-SET ▶ Upload to CLO-SET ▶ Project / Garment / Avatar",
+      "params": [
+        {
+          "name": "Content",
+          "type": "enum",
+          "range": "Project | Garment | Avatar"
+        }
+      ],
+      "behaviour": [
+        "A project has to exist first.",
+        "Users on network online authentication who are not registered with the service are taken to its sign-up page."
+      ],
+      "platform": "online-only",
+      "sources": [
+        115008906788
+      ]
+    }
+  ]
+}

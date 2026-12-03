@@ -1,0 +1,450 @@
+{
+  "file": "piping",
+  "entries": [
+    {
+      "key": "piping.activate-deactivate",
+      "area": "piping",
+      "name": "Activate or deactivate piping",
+      "name_es": "Activar o desactivar vivo",
+      "ref": "Deactivate/Activate",
+      "kind": "action",
+      "summary": "Switches the selected piping between its active and inactive states.",
+      "summary_es": "Alterna el vivo seleccionado entre su estado activo e inactivo.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "sources": [
+        115000615548
+      ]
+    },
+    {
+      "key": "piping.create",
+      "area": "piping",
+      "name": "Create piping",
+      "name_es": "Crear vivo",
+      "ref": "Piping",
+      "kind": "tool",
+      "summary": "Builds a corded trim along garment edges and seam lines: click where it starts, extend along the edge, double-click where it ends.",
+      "summary_es": "Crea un vivo a lo largo de los bordes de la prenda y de las líneas de costura: haz clic donde empieza, extiéndelo por el borde y haz doble clic donde termina.",
+      "where": "Main Menu > Materials > Piping > Piping; 3D Toolbar > Piping",
+      "params": [
+        {
+          "name": "Click and drag",
+          "type": "modifier",
+          "note": "Starts the piping on a dashed line and extends it along the line."
+        },
+        {
+          "name": "Double click",
+          "type": "modifier",
+          "note": "Ends the piping."
+        }
+      ],
+      "behaviour": [
+        "With the tool active, dashed lines mark every edge where piping can be placed.",
+        "Works on the 3D garment and, since 5.2, on the 2D pattern.",
+        "To run piping round the whole outline of one pattern: click a first point on the outline, a second point, then the first point again.",
+        "While the tool is active, the outlines and internal lines that can take piping are drawn dashed.",
+        "The piping is laid along the dashed line between the start and the double click."
+      ],
+      "since": "5.2 (creation in the 2D window)",
+      "sources": [
+        115000573647,
+        115012226867
+      ]
+    },
+    {
+      "key": "piping.deactivate",
+      "area": "piping",
+      "name": "Deactivate or activate piping",
+      "name_es": "Desactivar o activar vivo",
+      "ref": "Deactivate / Activate (Piping)",
+      "kind": "action",
+      "summary": "Switches the selected piping off, or back on.",
+      "summary_es": "Desactiva el vivo seleccionado o lo vuelve a activar.",
+      "where": "3D window ▶ Edit Piping or Select/Move tool ▶ right-click on a Piping ▶ Deactivate / Activate",
+      "behaviour": [
+        "The menu item toggles: on a deactivated piping it reads Activate."
+      ],
+      "sources": [
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.delete",
+      "area": "piping",
+      "name": "Delete piping",
+      "name_es": "Eliminar vivo",
+      "ref": "Delete",
+      "kind": "action",
+      "summary": "Removes the selected piping.",
+      "summary_es": "Elimina el vivo seleccionado.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "shortcut": "Delete",
+      "sources": [
+        115000615548,
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.edit",
+      "area": "piping",
+      "name": "Edit piping length",
+      "name_es": "Editar longitud del vivo",
+      "ref": "Edit Piping",
+      "kind": "tool",
+      "summary": "Shows an editable line over every piping; dragging either end of that line makes the piping longer or shorter.",
+      "summary_es": "Muestra una línea editable sobre cada vivo; si arrastras uno de los extremos de esa línea, el vivo se alarga o se acorta.",
+      "where": "Main Menu > Materials > Piping > Edit Piping; 3D Toolbar > Edit Piping",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text",
+          "note": "Viewed and edited in the Property Editor."
+        },
+        {
+          "name": "Line Length",
+          "type": "length",
+          "note": "Read-only: length of the selected piping."
+        },
+        {
+          "name": "Width",
+          "type": "length",
+          "note": "Shown in the Property Editor; the manual's description of it repeats the Line Length text."
+        }
+      ],
+      "behaviour": [
+        "While the tool is active, hidden piping is shown temporarily in semi-transparent form.",
+        "Selecting a piping shows its properties; a right click opens its pop-up menu.",
+        "Clicking a piping on the 3D garment selects it; the selection is highlighted in yellow.",
+        "Dragging either end of the piping shortens or extends it.",
+        "The properties of a piping also appear when it is clicked with the Select/Move tool.",
+        "Properties shown: Name, Line Length, Width, Particle Distance, Hide and Fabric.",
+        "Hidden pipings are drawn translucent while this tool is active, so they can still be picked."
+      ],
+      "sources": [
+        115000573827,
+        115000615548,
+        115000615688,
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.fabric",
+      "area": "piping",
+      "name": "Piping fabric",
+      "name_es": "Tejido del vivo",
+      "ref": "Fabric (Piping)",
+      "kind": "property",
+      "summary": "Chooses the fabric the selected piping is made of.",
+      "summary_es": "Elige el tejido del que está hecho el vivo seleccionado.",
+      "where": "3D window ▶ click a Piping (Edit Piping or Select/Move tool) ▶ Property Editor ▶ Fabric",
+      "params": [
+        {
+          "name": "Fabric",
+          "type": "choice-list",
+          "note": "The fabrics of the Object Browser."
+        }
+      ],
+      "sources": [
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.freeze",
+      "area": "piping",
+      "name": "Freeze or unfreeze piping",
+      "name_es": "Congelar o descongelar vivo",
+      "ref": "Freeze / Unfreeze (Piping)",
+      "kind": "action",
+      "summary": "Keeps the selected piping out of the simulation, or releases it again.",
+      "summary_es": "Mantiene el vivo seleccionado fuera de la simulación o lo vuelve a liberar.",
+      "where": "3D window ▶ Edit Piping or Select/Move tool ▶ right-click on a Piping ▶ Freeze / Unfreeze",
+      "behaviour": [
+        "A frozen piping is excluded from simulation.",
+        "The menu item toggles: on a frozen piping it reads Unfreeze."
+      ],
+      "sources": [
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.freeze-unfreeze",
+      "area": "piping",
+      "name": "Freeze or unfreeze piping",
+      "name_es": "Congelar o descongelar vivo",
+      "ref": "Freeze/Unfreeze",
+      "kind": "action",
+      "summary": "Switches the selected piping between frozen and unfrozen.",
+      "summary_es": "Alterna el vivo seleccionado entre congelado y descongelado.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "sources": [
+        115000615548
+      ]
+    },
+    {
+      "key": "piping.hide",
+      "area": "piping",
+      "name": "Hide or show piping",
+      "name_es": "Ocultar o mostrar vivo",
+      "ref": "Hide / Show (Piping)",
+      "kind": "property",
+      "summary": "Hides the selected piping in the 3D window, or shows it again.",
+      "summary_es": "Oculta el vivo seleccionado en la ventana 3D o lo vuelve a mostrar.",
+      "where": "3D window ▶ click a Piping (Edit Piping or Select/Move tool) ▶ Property Editor ▶ Hide; 3D window ▶ Edit Piping or Select/Move tool ▶ right-click on a Piping ▶ Hide / Show",
+      "params": [
+        {
+          "name": "Hide",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Available both as a checkbox in the Property Editor and as an item of the right-click menu.",
+        "A hidden piping is drawn translucent while the Edit Piping tool is active and disappears completely when any other 3D tool is active.",
+        "To bring one back, pick it with the Edit Piping tool and right-click: the menu item then reads Show."
+      ],
+      "sources": [
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.particle-distance",
+      "area": "piping",
+      "name": "Piping particle distance",
+      "name_es": "Distancia entre partículas del vivo",
+      "ref": "Particle Distance (Piping)",
+      "kind": "property",
+      "summary": "Particle distance used for the mesh of the selected piping.",
+      "summary_es": "Distancia entre partículas usada para la malla del vivo seleccionado.",
+      "where": "3D window ▶ click a Piping (Edit Piping or Select/Move tool) ▶ Property Editor ▶ Particle Distance",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length",
+          "default": "1.5 mm"
+        }
+      ],
+      "behaviour": [
+        "Default is 1.5 mm.",
+        "The narrower the piping, the smaller the particle distance should be."
+      ],
+      "sources": [
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.prop.fabric",
+      "area": "piping",
+      "name": "Piping fabric",
+      "name_es": "Tejido del vivo",
+      "ref": "Fabric",
+      "kind": "property",
+      "summary": "Assigns a fabric to the selected piping.",
+      "summary_es": "Asigna un tejido al vivo seleccionado.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > select a piping > Property Editor",
+      "behaviour": [
+        "The placement of the fabric's texture on the piping is adjusted with the Edit Texture tool."
+      ],
+      "sources": [
+        115000573827
+      ]
+    },
+    {
+      "key": "piping.prop.finishing",
+      "area": "piping",
+      "name": "Closed piping ends",
+      "name_es": "Extremos cerrados del vivo",
+      "ref": "Finishing",
+      "kind": "property",
+      "summary": "Sets whether the two ends of the piping tube are capped.",
+      "summary_es": "Establece si los dos extremos del tubo del vivo quedan cerrados.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > select a piping > Property Editor",
+      "since": "7.3",
+      "sources": [
+        115000573827
+      ]
+    },
+    {
+      "key": "piping.prop.hide",
+      "area": "piping",
+      "name": "Hide a piping",
+      "name_es": "Ocultar un vivo",
+      "ref": "Hide",
+      "kind": "property",
+      "summary": "Shows or hides the selected piping.",
+      "summary_es": "Muestra u oculta el vivo seleccionado.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > select a piping > Property Editor",
+      "params": [
+        {
+          "name": "Hide",
+          "type": "bool"
+        }
+      ],
+      "behaviour": [
+        "Hide is also offered in the piping's right-click menu."
+      ],
+      "sources": [
+        115000573827,
+        115000615548
+      ]
+    },
+    {
+      "key": "piping.prop.info",
+      "area": "piping",
+      "name": "Piping information",
+      "name_es": "Información del vivo",
+      "ref": "Information",
+      "kind": "property",
+      "summary": "Identification of one piping: name and item number, with its length shown for reference.",
+      "summary_es": "Identificación de un vivo: nombre y número de artículo, con su longitud mostrada como referencia.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > select a piping > Property Editor",
+      "params": [
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Item No.",
+          "type": "text"
+        }
+      ],
+      "behaviour": [
+        "The length is displayed, not edited here."
+      ],
+      "sources": [
+        115000573827
+      ]
+    },
+    {
+      "key": "piping.prop.particle-distance",
+      "area": "piping",
+      "name": "Piping particle distance",
+      "name_es": "Distancia de partículas del vivo",
+      "ref": "Dimension > Particle Distance",
+      "kind": "property",
+      "summary": "Sets the mesh resolution of the selected piping.",
+      "summary_es": "Establece la resolución de malla del vivo seleccionado.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > select a piping > Property Editor",
+      "params": [
+        {
+          "name": "Particle Distance",
+          "type": "length"
+        }
+      ],
+      "sources": [
+        115000573827
+      ]
+    },
+    {
+      "key": "piping.prop.width",
+      "area": "piping",
+      "name": "Piping width",
+      "name_es": "Ancho del vivo",
+      "ref": "Dimension > Width",
+      "kind": "property",
+      "summary": "Sets the width of the selected piping.",
+      "summary_es": "Establece la anchura del vivo seleccionado.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > select a piping > Property Editor",
+      "params": [
+        {
+          "name": "Width",
+          "type": "length"
+        }
+      ],
+      "behaviour": [
+        "The Dimension group also displays the line length of the piping."
+      ],
+      "sources": [
+        115000573827
+      ]
+    },
+    {
+      "key": "piping.quadrangulate",
+      "area": "piping",
+      "name": "Convert piping mesh to quads",
+      "name_es": "Convertir malla del vivo en cuadriláteros",
+      "ref": "Quadranglate",
+      "kind": "action",
+      "summary": "Rebuilds the mesh of the selected piping from four-sided faces.",
+      "summary_es": "Reconstruye la malla del vivo seleccionado a partir de caras de cuatro lados.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "sources": [
+        115000615548,
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.refresh",
+      "area": "piping",
+      "name": "Re-drape piping",
+      "name_es": "Volver a colocar el vivo",
+      "ref": "Refresh Piping",
+      "kind": "action",
+      "summary": "Rebuilds the selected piping on its edge, draping it afresh.",
+      "summary_es": "Reconstruye el vivo seleccionado en su borde y lo vuelve a drapear.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "sources": [
+        115000615548
+      ]
+    },
+    {
+      "key": "piping.refresh-all-piping",
+      "area": "piping",
+      "name": "Refresh all piping",
+      "name_es": "Regenerar todos los vivos",
+      "ref": "Refresh All Piping",
+      "kind": "action",
+      "summary": "Drapes every piping of the garment again from scratch.",
+      "summary_es": "Vuelve a drapear desde cero todos los vivos de la prenda.",
+      "where": "3D window ▶ Edit Piping or Select/Move tool ▶ right-click on a Piping ▶ Refresh All Piping",
+      "behaviour": [
+        "Used to repair pipings that became distorted while the garment was being simulated."
+      ],
+      "sources": [
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.show",
+      "area": "piping",
+      "name": "Show or hide all piping",
+      "name_es": "Mostrar u ocultar todos los vivos",
+      "ref": "Show Piping",
+      "kind": "mode",
+      "summary": "A display toggle that hides all piping on the 3D garment and shows it again on the next use.",
+      "summary_es": "Un conmutador de visualización que oculta todos los vivos de la prenda 3D y los vuelve a mostrar la próxima vez que se use.",
+      "where": "3D Window > Garment Show/Hide icon (mouse-over) > Show Piping",
+      "sources": [
+        115000573907
+      ]
+    },
+    {
+      "key": "piping.show-all",
+      "area": "piping",
+      "name": "Show all hidden piping",
+      "name_es": "Mostrar todos los vivos ocultos",
+      "ref": "Show All Piping",
+      "kind": "action",
+      "summary": "Brings back every piping hidden individually.",
+      "summary_es": "Vuelve a mostrar todos los vivos ocultos individualmente.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "sources": [
+        115000615548,
+        115012227147,
+        115012380128
+      ]
+    },
+    {
+      "key": "piping.triangulate",
+      "area": "piping",
+      "name": "Convert piping mesh to triangles",
+      "name_es": "Convertir malla del vivo en triángulos",
+      "ref": "Triangulate",
+      "kind": "action",
+      "summary": "Rebuilds the mesh of the selected piping from triangles.",
+      "summary_es": "Reconstruye la malla del vivo seleccionado a partir de triángulos.",
+      "where": "3D Toolbar > Select/Move or Edit Piping > right-click a piping",
+      "sources": [
+        115000615548,
+        115012380128
+      ]
+    }
+  ]
+}

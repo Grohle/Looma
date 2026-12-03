@@ -1,0 +1,170 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---------------------------------------------------------------------------------------------
+// The version: -PloomaVersion (packaging/package.sh passes it), else read from the one
+// place that states it, engine/Cargo.toml. versionCode = major*10000 + minor*100 + patch.
+
+def versionFromCargo = {
+    def manifest = new File(rootDir, '../../engine/Cargo.toml')
+    if (!manifest.isFile()) {
+        return null
+    }
+    def inside = false
+    for (line in manifest.readLines('UTF-8')) {
+        def text = line.trim()
+        if (text.startsWith('[')) {
+            inside = text.startsWith('[workspace.package]')
+        } else if (inside) {
+            def found = text =~ /^version\s*=\s*"([^"]+)"/
+            if (found.find()) {
+                return found.group(1)
+            }
+        }
+    }
+    return null
+}
+
+def appVersion = (project.findProperty('loomaVersion') ?: versionFromCargo())?.toString()
+if (appVersion == null) {
+    throw new GradleException('Looma: no version. Pass -PloomaVersion=X.Y.Z.')
+}
+def versionParts = appVersion =~ /^(\d+)\.(\d+)\.(\d+)$/
+if (!versionParts.matches()) {
+    throw new GradleException("Looma: the version '${appVersion}' is not X.Y.Z.")
+}
+def versionMajor = versionParts.group(1).toInteger()
+def versionMinor = versionParts.group(2).toInteger()
+def versionPatch = versionParts.group(3).toInteger()
+if (versionMinor > 99 || versionPatch > 99) {
+    throw new GradleException("Looma: the version ${appVersion} has a minor or patch number over 99.")
+}
+def appVersionCode = versionMajor * 10000 + versionMinor * 100 + versionPatch
+if (appVersionCode < 1) {
+    throw new GradleException("Looma: the version ${appVersion} gives the versionCode 0.")
+}
+
+// ---------------------------------------------------------------------------------------------
+// The repository whose releases the app follows, from the one file that names it; the desktop
+// shell reads the same file. Updater.java finds it as BuildConfig.UPDATE_FEED.
+
+def updateFeed = new File(rootDir, '../update-feed.txt').getText('UTF-8').trim()
+if (!(updateFeed ==~ /[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/)) {
+    throw new GradleException("Looma: packaging/update-feed.txt is not 'owner/name'.")
+}
+
+// ---------------------------------------------------------------------------------------------
+// The interface: a folder holding web/ (a copy of ui/dist), packed as the APK's assets.
+
+def assetsDir = file((project.findProperty('loomaAssets') ?: "${rootDir}/build-assets").toString())
+
+// ---------------------------------------------------------------------------------------------
+// Signing. A release is signed with the release key, given by four environment variables, or
+// it is not built at all. There is deliberately no fallback to the debug key: Android only
+// updates an app with a package signed by the same key, so one release signed with a debug
+// key would leave everyone who installed it unable to update.
+
+def signingVariables = [
+    'LOOMA_ANDROID_KEYSTORE',
+    'LOOMA_ANDROID_KEYSTORE_PASSWORD',
+    'LOOMA_ANDROID_KEY_ALIAS',
+    'LOOMA_ANDROID_KEY_PASSWORD',
+]
+def missingSigning = signingVariables.findAll { !System.getenv(it) }
+
+android {
+    namespace 'app.looma'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'app.looma'
+        // Android 10: files go to Downloads through MediaStore with no storage permission.
+        minSdk 29
+        targetSdk 35
+        versionCode appVersionCode
+        versionName appVersion
+        buildConfigField 'String', 'UPDATE_FEED', "\"${updateFeed}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = [assetsDir]
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (missingSigning.isEmpty()) {
+                storeFile file(System.getenv('LOOMA_ANDROID_KEYSTORE'))
+                storeType 'pkcs12'
+                storePassword System.getenv('LOOMA_ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('LOOMA_ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('LOOMA_ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            // No note about the git checkout the APK was built from (META-INF).
+            vcsInfo {
+                include = false
+            }
+        }
+        debug {
+            // A debug build is another app (app.looma.debug): it can sit next to the
+            // released one and can never be taken for it, or replace it.
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    // The engine is read as it is, and the images are compressed already.
+    androidResources {
+        noCompress += ['wasm', 'png']
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // The APK carries no description of build dependencies (a block only Google can read).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+// Checked when Gradle knows which tasks will run, so that `gradle tasks` or a debug build
+// needs no key, and a release build without one stops before it does any work.
+gradle.taskGraph.whenReady { graph ->
+    def releases = graph.allTasks.any { task ->
+        task.project == project && task.name ==~ /(assemble|bundle|package|validateSigning)Release/
+    }
+    if (!releases) {
+        return
+    }
+    if (!missingSigning.isEmpty()) {
+        throw new GradleException(
+            "Looma: a release build is signed with the release key, and these environment " +
+            "variables are not set: ${missingSigning.join(', ')}. There is no fallback to the " +
+            "debug key. See packaging/README.md (\"The Android signing key\").")
+    }
+    def keystore = file(System.getenv('LOOMA_ANDROID_KEYSTORE'))
+    if (!keystore.isFile()) {
+        throw new GradleException("Looma: LOOMA_ANDROID_KEYSTORE names ${keystore}, which is not a file.")
+    }
+    if (!new File(assetsDir, 'web/index.html').isFile() || !new File(assetsDir, 'web/engine/looma.wasm').isFile()) {
+        throw new GradleException(
+            "Looma: ${assetsDir}/web has no index.html or no engine/looma.wasm. " +
+            "Copy ui/dist there (packaging/package.sh does), or pass -PloomaAssets=<folder>.")
+    }
+}

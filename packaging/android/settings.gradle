@@ -1,0 +1,30 @@
+// The Looma Android app: one activity with a WebView that shows the interface carried
+// in the APK's assets. Built by packaging/package.sh; see packaging/README.md.
+//
+// Pinned tools. There is no Gradle wrapper in the repository (a wrapper needs a binary jar):
+// packaging/android/toolchain.sh installs the pinned Gradle, JDK and Android SDK instead.
+//
+//   Gradle                 8.11.1   packaging/android/toolchain.sh
+//   Android Gradle Plugin  8.9.1    build.gradle
+//
+// The Android Gradle Plugin 8.9 asks for Gradle 8.11.1 or later and JDK 17, and supports
+// compile SDK 35 with build tools 35.0.0.
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    // The app itself depends on nothing; these serve the build tools (aapt2, lint).
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'looma-android'
+include ':app'
