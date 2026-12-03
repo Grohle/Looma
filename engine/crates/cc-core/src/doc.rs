@@ -32,6 +32,8 @@ pub struct Document {
     pub trims: crate::trims::Trims,
     pub production: crate::production::Production,
     pub more: crate::more::More,
+    /// Pictures, graphics and how the designs of the fabrics lie. See `artwork`.
+    pub artwork: crate::artwork::Artwork,
     pub avatar: Avatar,
     pub sim: SimSettings,
     /// The next identifier `new_id` hands out.
@@ -532,6 +534,15 @@ pub struct Fabric {
     /// 0 slides freely over the body, 1 grips it.
     pub friction: f32,
     pub look: Look,
+    /// What the back and the cut edge look like, when it is not like the face.
+    pub sides: [Option<Side>; 2],
+    pub info: FabricInfo,
+    /// Its folder in the list of fabrics.
+    pub folder: Option<Id>,
+    /// Resistance to bending on the bias; none is what the two directions of the threads give.
+    pub bend_bias: Option<f32>,
+    /// How much of its own movement the cloth loses to friction between its threads, 0 to 100.
+    pub damping: f32,
     /// Measured behaviour, when the fabric comes from a table of measured ones. Repackshot's
     /// simulator uses it as it is; changing a resistance by hand drops it.
     pub measured: Option<Measured>,
@@ -589,6 +600,28 @@ pub struct Look {
     pub fuzz: f32,
     /// 0 is a mirror, 1 is chalk.
     pub roughness: f32,
+    /// What it is made of and its pictures. See `material`.
+    pub material: crate::material::Material,
+}
+
+/// A side of a fabric that does not look like its face.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Side {
+    pub color: [f32; 3],
+    /// Its colour follows the face's.
+    pub same_color: bool,
+    pub look: Look,
+}
+
+/// What is written about a fabric.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct FabricInfo {
+    /// The maker's number for it.
+    pub item: String,
+    /// What it is made of, what it is for.
+    pub classification: String,
+    pub supplier: String,
+    pub owner: String,
 }
 
 impl Default for Look {
@@ -600,6 +633,7 @@ impl Default for Look {
             depth: 0.35,
             fuzz: 0.35,
             roughness: 0.75,
+            material: Default::default(),
         }
     }
 }
@@ -633,7 +667,29 @@ impl Fabric {
             bend_warp: 20.0,
             friction: 0.4,
             look: Look::default(),
+            sides: [None; 2],
+            info: FabricInfo::default(),
+            folder: None,
+            bend_bias: None,
+            damping: 0.0,
             measured: None,
+        }
+    }
+
+    /// Every look it has: of its face, and of the sides that have their own.
+    pub fn looks(&self) -> impl Iterator<Item = &Look> {
+        std::iter::once(&self.look).chain(self.sides.iter().flatten().map(|s| &s.look))
+    }
+
+    pub fn looks_mut(&mut self) -> impl Iterator<Item = &mut Look> {
+        std::iter::once(&mut self.look).chain(self.sides.iter_mut().flatten().map(|s| &mut s.look))
+    }
+
+    /// The colour and the look of a side: 0 is the face, 1 the back, 2 the cut edge.
+    pub fn side(&self, side: usize) -> ([f32; 3], &Look) {
+        match side.checked_sub(1).and_then(|k| self.sides.get(k)).and_then(Option::as_ref) {
+            Some(s) => (if s.same_color { self.color } else { s.color }, &s.look),
+            None => (self.color, &self.look),
         }
     }
 }
@@ -851,6 +907,7 @@ impl Document {
             trims: Default::default(),
             production: Default::default(),
             more: Default::default(),
+            artwork: Default::default(),
             avatar: Avatar::preset(Body::Female),
             sim: SimSettings::default(),
             next_id: 1,
@@ -935,10 +992,12 @@ impl Document {
             point.id = new;
         }
         let next = &mut self.next_id;
-        self.trims.copy_piece(original, p.id, &renamed, &mut || {
+        let mut fresh = || {
             *next += 1;
             *next - 1
-        });
+        };
+        self.trims.copy_piece(original, p.id, &renamed, &mut fresh);
+        self.artwork.copy_piece(original, p.id, &mut fresh);
         let now = |old: Id| renamed.iter().find(|(o, _)| *o == old).map_or(old, |(_, n)| *n);
         p.inner.iter_mut().for_each(|l| l.id = self.new_id());
         for n in &mut p.cutting.notches {
@@ -1021,6 +1080,11 @@ impl Document {
         }
         self.props.iter_mut().filter_map(|p| p.attach.as_mut()).for_each(|a| place(&mut a.pattern, a.at));
         self.props.iter_mut().flat_map(|p| &mut p.ware.ties).for_each(|t| place(&mut t.pattern, t.on));
+        let next = &mut self.next_id;
+        self.artwork.hand_over(from, to, &there, &mut || {
+            *next += 1;
+            *next - 1
+        });
         self.production.hand_over(from, to, edges, there);
     }
 
@@ -1059,6 +1123,7 @@ impl Document {
     pub fn settle_trims(&mut self) {
         self.trims.settle(&self.patterns, &self.fabrics);
         self.settle_wares();
+        self.artwork.settle(&self.patterns, &self.fabrics);
     }
 }
 

@@ -17,7 +17,6 @@
 mod archive;
 mod feed;
 mod fetch;
-mod inflate;
 mod relaunch;
 mod sha256;
 mod swap;

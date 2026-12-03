@@ -1,5 +1,5 @@
-//! Inflate: the decoder of DEFLATE (RFC 1951), for the two packages an update can be, a `.zip` and
-//! a `.tar.gz`. Ported from Repackshot (`engine/crates/rt-app/src/ai/inflate.rs`, same owner and
+//! Inflate: the decoder of DEFLATE (RFC 1951), for PNG pictures and for the two packages an update can
+//! be, a `.zip` and a `.tar.gz`. Ported from Repackshot (`engine/crates/rt-app/src/ai/inflate.rs`, same owner and
 //! licence), without its zlib wrapper.
 //!
 //! The whole compressed input is in memory and the output grows in a `Vec`, which is also the

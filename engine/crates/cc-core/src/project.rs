@@ -5,9 +5,9 @@
 //! a newer version is refused rather than half understood.
 
 use crate::doc::{
-    limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, Id, Inner, Look, Measured,
-    Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, SimSettings, Solver, Stage,
-    Tack, TackEnd, Taper, Twin, Unit, Weave,
+    limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, FabricInfo, Id, Inner, Look,
+    Measured, Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings,
+    Solver, Stage, Tack, TackEnd, Taper, Twin, Unit, Weave,
 };
 use crate::figure::{Figure, Pose};
 use crate::json::Json;
@@ -176,8 +176,55 @@ pub fn seam_json(s: &Seam) -> Json {
         .with("flip", s.flip.into())
 }
 
+/// How a fabric looks, besides its colour.
+pub fn look_json(o: Json, l: &Look) -> Json {
+    let mut o = o
+        .with("weave", Json::str(l.weave.key()))
+        .with("weftColor", Json::str(color_to_hex(l.weft_color)))
+        .with("threads", l.threads_per_cm.into())
+        .with("depth", l.depth.into())
+        .with("fuzz", l.fuzz.into())
+        .with("roughness", l.roughness.into());
+    let material = l.material.to_json();
+    if material != Json::obj() {
+        o.set("material", material);
+    }
+    o
+}
+
+/// The sides that do not look like the face: `back` and `edge`.
+pub(crate) fn sides_json(mut o: Json, sides: &[Option<Side>; 2]) -> Json {
+    for (key, side) in SIDES.iter().zip(sides) {
+        if let Some(s) = side {
+            let own = Json::obj()
+                .with("color", Json::str(color_to_hex(s.color)))
+                .with("sameColor", s.same_color.into());
+            o.set(key, look_json(own, &s.look));
+        }
+    }
+    o
+}
+
+const SIDES: [&str; 2] = ["back", "edge"];
+
+pub(crate) fn read_sides(o: &Obj<'_>, images: &[Id]) -> Result<[Option<Side>; 2], ProjectError> {
+    let mut out = [None; 2];
+    for (key, to) in SIDES.iter().zip(&mut out) {
+        if o.json.get(key).is_some_and(|s| !s.is_null()) {
+            let s = o.child(key)?;
+            let color = s.json.get("color").and_then(Json::as_str).and_then(color_from_hex);
+            *to = Some(Side {
+                color: color.ok_or_else(|| damaged(&s.at("color"), "is not a colour like #a1b2c3"))?,
+                same_color: s.flag_or("sameColor", false)?,
+                look: read_look(&s, images)?,
+            });
+        }
+    }
+    Ok(out)
+}
+
 pub fn fabric_json(f: &Fabric) -> Json {
-    Json::obj()
+    let mut o = Json::obj()
         .with("id", f.id.into())
         .with("name", Json::str(&f.name))
         .with("color", Json::str(color_to_hex(f.color)))
@@ -188,23 +235,36 @@ pub fn fabric_json(f: &Fabric) -> Json {
         .with("shear", f.shear.into())
         .with("bendWeft", f.bend_weft.into())
         .with("bendWarp", f.bend_warp.into())
-        .with("friction", f.friction.into())
-        .with("weave", Json::str(f.look.weave.key()))
-        .with("weftColor", Json::str(color_to_hex(f.look.weft_color)))
-        .with("threads", f.look.threads_per_cm.into())
-        .with("depth", f.look.depth.into())
-        .with("fuzz", f.look.fuzz.into())
-        .with("roughness", f.look.roughness.into())
-        .with(
-            "measured",
-            f.measured.map_or(Json::Null, |m| {
-                Json::obj()
-                    .with("stretch", m.stretch.into())
-                    .with("shear", m.shear.into())
-                    .with("bend", m.bend.into())
-                    .with("damping", m.damping.into())
-            }),
-        )
+        .with("friction", f.friction.into());
+    for (key, text) in [
+        ("item", &f.info.item),
+        ("classification", &f.info.classification),
+        ("supplier", &f.info.supplier),
+        ("owner", &f.info.owner),
+    ] {
+        if !text.is_empty() {
+            o.set(key, Json::str(text));
+        }
+    }
+    if let Some(folder) = f.folder {
+        o.set("folder", folder.into());
+    }
+    if let Some(bias) = f.bend_bias {
+        o.set("bendBias", bias.into());
+    }
+    if f.damping > 0.0 {
+        o.set("damping", f.damping.into());
+    }
+    sides_json(look_json(o, &f.look), &f.sides).with(
+        "measured",
+        f.measured.map_or(Json::Null, |m| {
+            Json::obj()
+                .with("stretch", m.stretch.into())
+                .with("shear", m.shear.into())
+                .with("bend", m.bend.into())
+                .with("damping", m.damping.into())
+        }),
+    )
 }
 
 fn pin_json(p: &Pin) -> Json {
@@ -402,6 +462,7 @@ pub fn document_json(doc: &Document) -> Json {
         .with("trims", doc.trims.to_json())
         .with("production", doc.production.to_json())
         .with("more", doc.more.to_json())
+        .with("artwork", doc.artwork.to_json(false))
 }
 
 /// The document as it is stored: like `document_json`, with the shapes of props and of an
@@ -415,6 +476,7 @@ fn stored_json(doc: &Document) -> Json {
     }
     json.set("avatar", avatar);
     json.set("more", doc.more.stored_json());
+    json.set("artwork", doc.artwork.to_json(true));
     json
 }
 
@@ -655,9 +717,20 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
     let unit = Unit::from_key(unit_key).ok_or_else(|| damaged("garment.unit", "is not mm, cm or in"))?;
 
     let mut ids: Vec<Id> = Vec::new();
+    let mut artwork = match g.json.get("artwork") {
+        Some(a) => crate::artwork::Artwork::read_images(a, &mut ids)?,
+        None => Default::default(),
+    };
+    let images: Vec<Id> = artwork.images.iter().map(|i| i.id).collect();
     let mut fabrics = Vec::new();
     for (i, f) in g.list("fabrics", 10_000)?.iter().enumerate() {
-        let fabric = read_fabric(&Obj::new(f, format!("garment.fabrics[{i}]"))?)?;
+        let fabric = read_fabric(&Obj::new(f, format!("garment.fabrics[{i}]"))?, &images)?;
+        if fabric.folder.is_some_and(|id| !artwork.folders.iter().any(|x| x.id == id)) {
+            return Err(damaged(
+                &format!("garment.fabrics[{i}].folder"),
+                "names a folder that does not exist",
+            ));
+        }
         ids.push(fabric.id);
         fabrics.push(fabric);
     }
@@ -873,8 +946,13 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
             .map_err(|e| ProjectError::Damaged(format!("garment.{e}")))?,
         None => Default::default(),
     };
+    if let Some(a) = g.json.get("artwork") {
+        artwork.read(a, &patterns, &fabrics, &mut ids)?;
+    }
     let production = match g.json.get("production") {
-        Some(p) => crate::production::Production::read(p, &mut ids, &patterns, &fabrics, &props, &trims)?,
+        Some(p) => {
+            crate::production::Production::read(p, &mut ids, &patterns, &fabrics, &props, &trims, &artwork)?
+        }
         None => Default::default(),
     };
 
@@ -918,14 +996,46 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         trims,
         production,
         more,
+        artwork,
         avatar,
         sim,
         next_id,
     })
 }
 
-fn read_fabric(o: &Obj<'_>) -> Result<Fabric, ProjectError> {
+/// Reads what `look_json` wrote.
+pub(crate) fn read_look(o: &Obj<'_>, images: &[Id]) -> Result<Look, ProjectError> {
+    let base = Look::default();
+    let word = |key: &str| o.json.get(key).and_then(Json::as_str);
+    Ok(Look {
+        // A weave of a later version is drawn as the plainest one.
+        weave: word("weave").and_then(Weave::from_key).unwrap_or(Weave::Plain),
+        // A project from before fabrics had a look has one colour: both threads take it.
+        weft_color: word("weftColor")
+            .or(word("color"))
+            .and_then(color_from_hex)
+            .ok_or_else(|| damaged(&o.at("weftColor"), "is not a colour like #a1b2c3"))?,
+        threads_per_cm: o.num_or("threads", limits::THREADS.0, limits::THREADS.1, base.threads_per_cm)?,
+        depth: o.num_or("depth", 0.0, 1.0, base.depth)?,
+        fuzz: o.num_or("fuzz", 0.0, 1.0, base.fuzz)?,
+        roughness: o.num_or("roughness", 0.0, 1.0, base.roughness)?,
+        material: crate::material::Material::read(o.json.get("material"), o.at("material"), images)?,
+    })
+}
+
+/// Reads a fabric; `images` are the pictures it may name.
+pub(crate) fn read_fabric(o: &Obj<'_>, images: &[Id]) -> Result<Fabric, ProjectError> {
     let base = Fabric::new(0, "");
+    let words = |key: &str, most: usize| -> String {
+        o.json
+            .get(key)
+            .and_then(Json::as_str)
+            .unwrap_or("")
+            .chars()
+            .filter(|c| !c.is_control())
+            .take(most)
+            .collect()
+    };
     let color_text = o.req("color")?.as_str().unwrap_or("");
     let color =
         color_from_hex(color_text).ok_or_else(|| damaged(&o.at("color"), "is not a colour like #a1b2c3"))?;
@@ -946,31 +1056,20 @@ fn read_fabric(o: &Obj<'_>) -> Result<Fabric, ProjectError> {
         bend_weft: o.num_or("bendWeft", 0.0, 100.0, base.bend_weft)?,
         bend_warp: o.num_or("bendWarp", 0.0, 100.0, base.bend_warp)?,
         friction: o.num_or("friction", 0.0, 1.0, base.friction)?,
-        look: Look {
-            // A weave of a later version is drawn as the plainest one.
-            weave: o
-                .json
-                .get("weave")
-                .and_then(Json::as_str)
-                .and_then(Weave::from_key)
-                .unwrap_or(Weave::Plain),
-            // A project from before fabrics had a look has one colour: both threads take it.
-            weft_color: o
-                .json
-                .get("weftColor")
-                .and_then(Json::as_str)
-                .and_then(color_from_hex)
-                .unwrap_or(color),
-            threads_per_cm: o.num_or(
-                "threads",
-                limits::THREADS.0,
-                limits::THREADS.1,
-                base.look.threads_per_cm,
-            )?,
-            depth: o.num_or("depth", 0.0, 1.0, base.look.depth)?,
-            fuzz: o.num_or("fuzz", 0.0, 1.0, base.look.fuzz)?,
-            roughness: o.num_or("roughness", 0.0, 1.0, base.look.roughness)?,
+        look: read_look(o, images)?,
+        sides: read_sides(o, images)?,
+        info: FabricInfo {
+            item: words("item", 120),
+            classification: words("classification", 500),
+            supplier: words("supplier", 200),
+            owner: words("owner", 200),
         },
+        folder: o.json.get("folder").and_then(Json::as_u32),
+        bend_bias: match o.json.get("bendBias") {
+            None | Some(Json::Null) => None,
+            Some(_) => Some(o.num("bendBias", 0.0, 100.0)?),
+        },
+        damping: o.num_or("damping", 0.0, 100.0, 0.0)?,
         measured: match o.json.get("measured") {
             None | Some(Json::Null) => None,
             Some(m) => {

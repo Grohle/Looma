@@ -2,13 +2,17 @@
 //!
 //! Nothing here touches the operating system: the same code runs natively and as WebAssembly.
 
+pub mod artwork;
 pub mod base64;
 pub mod doc;
 pub mod figure;
 pub mod gather;
 pub mod geom;
 pub mod grade;
+pub mod image;
+pub mod inflate;
 pub mod json;
+pub mod material;
 pub mod math;
 pub mod meshio;
 pub mod more;

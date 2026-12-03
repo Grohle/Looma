@@ -783,6 +783,7 @@ impl Session {
                     pin.at = if horizontal { v2(-pin.at.x, pin.at.y) } else { v2(pin.at.x, -pin.at.y) };
                 }
                 self.doc.trims.mirror(id, horizontal, &renamed);
+                self.doc.artwork.mirror(id, horizontal);
                 ok()
             }
             "pattern.scale" => {
@@ -802,6 +803,7 @@ impl Session {
                     pin.at = v2(pin.at.x * fx, pin.at.y * fy);
                 }
                 self.doc.trims.scale(id, fx, fy);
+                self.doc.artwork.scale(id, fx, fy);
                 self.check_pattern(id)?;
                 ok()
             }
@@ -1026,6 +1028,7 @@ impl Session {
                     depth: depth.unwrap_or(f.look.depth),
                     fuzz: fuzz.unwrap_or(f.look.fuzz),
                     roughness: roughness.unwrap_or(f.look.roughness),
+                    ..f.look
                 };
                 // A fabric stops being the measured one as soon as it is made to behave otherwise.
                 if [sw, sp, sh, bw, bp].iter().any(Option::is_some) {
@@ -1447,6 +1450,7 @@ impl Session {
             let renamed = mirror_pattern(&mut copy, true);
             self.doc.production.mirrored(copy.id, true, &renamed);
             self.doc.trims.mirror(copy.id, true, &renamed);
+            self.doc.artwork.mirror(copy.id, true);
             copy.placement.origin.x = -copy.placement.origin.x;
             copy.placement.yaw = -copy.placement.yaw;
             copy.placement.roll = -copy.placement.roll;

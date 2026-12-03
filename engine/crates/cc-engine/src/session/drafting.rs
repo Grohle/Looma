@@ -698,6 +698,8 @@ impl Session {
             &place,
             (turn + (q.rotation - p.rotation).to_radians()).to_degrees(),
         );
+        let turned = (turn + (q.rotation - p.rotation).to_radians()).to_degrees();
+        self.doc.artwork.join(q.id, p.id, &place, turned);
         self.doc.patterns.retain(|x| x.id != q.id);
         self.doc.twins.retain(|t| t.other(p.id).is_none());
         self.check_pattern(p.id)?;

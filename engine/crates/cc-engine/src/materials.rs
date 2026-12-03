@@ -7,6 +7,7 @@
 
 use cc_core::doc::{limits, Fabric, Look, Measured, Weave};
 use cc_core::json::Json;
+use cc_core::material::Kind;
 use cc_sim::repackshot::resistances;
 use std::sync::OnceLock;
 
@@ -218,6 +219,7 @@ fn from_repackshot(key: &str) -> Option<Material> {
                 depth: num(m, "weaveDepth")?,
                 fuzz: num(m, "fuzz")?,
                 roughness: num(m, "roughness")?,
+                material: surface(key),
             };
         }
         // A fabric of the measured table has no look there: a plain cloth, or a smooth sheet.
@@ -230,6 +232,7 @@ fn from_repackshot(key: &str) -> Option<Material> {
                 depth: 0.0,
                 fuzz: 0.0,
                 roughness: 0.6,
+                material: surface(key),
             };
         }
         None => {}
@@ -253,6 +256,25 @@ fn from_repackshot(key: &str) -> Option<Material> {
         _ => "textile",
     };
     Some(Material { names, group, fabric })
+}
+
+/// How a material of this name answers the light.
+fn surface(key: &str) -> cc_core::material::Material {
+    let key = key.to_ascii_lowercase();
+    let has = |words: &[&str]| words.iter().any(|w| key.contains(w));
+    let kind = if has(&["leather"]) {
+        Kind::Leather
+    } else if has(&["satin", "silk"]) {
+        Kind::Satin
+    } else if has(&["velvet", "suede"]) {
+        Kind::Velvet
+    } else if has(&["latex", "rubber", "silicone"]) {
+        Kind::Shiny
+    } else {
+        Kind::Matte
+    };
+    let (colors, amounts) = kind.usual();
+    cc_core::material::Material { kind, colors, amounts, ..Default::default() }
 }
 
 /// The material of a key.
@@ -280,7 +302,7 @@ pub fn find(key: &str) -> Option<Material> {
     } else {
         fabric.color.map(|c| (c * 0.92 * 255.0).round() / 255.0)
     };
-    fabric.look = Look { weave, weft_color, threads_per_cm, depth, fuzz, roughness };
+    fabric.look = Look { weave, weft_color, threads_per_cm, depth, fuzz, roughness, material: surface(key) };
     let group = match key {
         "elastic" | "latex" => "rubber",
         "leather" => "leather",
@@ -297,6 +319,9 @@ pub fn apply(fabric: &mut Fabric, material: &Material, look: bool) {
         name: std::mem::take(&mut fabric.name),
         color: if look { from.color } else { fabric.color },
         look: if look { from.look } else { fabric.look },
+        sides: if look { [None; 2] } else { fabric.sides },
+        info: std::mem::take(&mut fabric.info),
+        folder: fabric.folder,
         ..from.clone()
     };
 }

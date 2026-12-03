@@ -9,7 +9,7 @@
 //! in another way, are refused, and so is the whole archive with them.
 
 use super::feed::Kind;
-use super::inflate::inflate_into;
+use cc_core::inflate::inflate_into;
 use std::collections::BTreeSet;
 use std::io::{self, Write};
 use std::path::Path;

@@ -25,6 +25,7 @@ pub mod script;
 pub mod session;
 pub mod sheet;
 pub mod sizes;
+pub mod textures;
 pub mod trims;
 
 pub use cc_core::json::Json;

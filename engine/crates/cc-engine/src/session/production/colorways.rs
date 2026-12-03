@@ -37,6 +37,7 @@ impl Session {
             item: f.id,
             color: f.color,
             look: Some(f.look),
+            sides: f.sides,
             more: [None; 2],
         });
         fabrics
@@ -44,13 +45,22 @@ impl Session {
                 item: p.id,
                 color: p.color,
                 look: None,
+                sides: [None; 2],
                 more: [None; 2],
             }))
             .chain(self.doc.trims.style_items().into_iter().map(|s| ItemLook {
                 item: s.item,
                 color: s.color,
                 look: None,
+                sides: [None; 2],
                 more: s.more,
+            }))
+            .chain(self.doc.artwork.styles.iter().map(|s| ItemLook {
+                item: s.id,
+                color: s.color,
+                look: None,
+                sides: [None; 2],
+                more: [None; 2],
             }))
             .collect()
     }
@@ -64,13 +74,16 @@ impl Session {
     }
 
     /// Gives the fabrics, the objects and the trims these looks.
-    fn dress(&mut self, looks: &[ItemLook]) {
+    pub(in crate::session) fn dress(&mut self, looks: &[ItemLook]) {
         for l in looks {
             if let Some(f) = self.doc.fabric_mut(l.item) {
                 f.color = l.color;
                 f.look = l.look.unwrap_or(f.look);
+                f.sides = l.sides;
             } else if let Some(p) = self.doc.prop_mut(l.item) {
                 p.color = l.color;
+            } else if let Some(s) = self.doc.artwork.styles.iter_mut().find(|s| s.id == l.item) {
+                s.color = l.color;
             } else {
                 self.doc.trims.paint(l.item, l.color, l.more);
             }
@@ -174,6 +187,7 @@ impl Session {
             depth: depth.unwrap_or(k.depth),
             fuzz: fuzz.unwrap_or(k.fuzz),
             roughness: roughness.unwrap_or(k.roughness),
+            ..k
         });
         // The one worn is what the garment shows, and a linked item is the same in all of them.
         let (look, id) = (*look, chosen.id);

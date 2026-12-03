@@ -4,7 +4,7 @@
 //! versions of a piece aside): `settle` runs after every edit and drops what hangs from something
 //! that is gone, so nothing here can point nowhere.
 
-use crate::doc::{limits, Body, Document, Fabric, Id, Look, Pattern, Prop, Weave};
+use crate::doc::{limits, Body, Document, Fabric, Id, Look, Pattern, Prop, Side};
 use crate::json::Json;
 use crate::math::{v2, Vec2};
 use crate::project::{
@@ -114,6 +114,8 @@ pub struct ItemLook {
     pub item: Id,
     pub color: [f32; 3],
     pub look: Option<Look>,
+    /// The sides of a fabric that have a look of their own.
+    pub sides: [Option<Side>; 2],
     /// The other colours of a trim. See `trims::StyleItem`.
     pub more: [Option<[f32; 3]>; 2],
 }
@@ -638,18 +640,33 @@ impl Document {
         let live: Vec<ItemLook> = doc
             .fabrics
             .iter()
-            .map(|f| ItemLook { item: f.id, color: f.color, look: Some(f.look), more: [None; 2] })
+            .map(|f| ItemLook {
+                item: f.id,
+                color: f.color,
+                look: Some(f.look),
+                sides: f.sides,
+                more: [None; 2],
+            })
             .chain(doc.props.iter().map(|o| ItemLook {
                 item: o.id,
                 color: o.color,
                 look: None,
+                sides: [None; 2],
                 more: [None; 2],
             }))
             .chain(doc.trims.style_items().into_iter().map(|s| ItemLook {
                 item: s.item,
                 color: s.color,
                 look: None,
+                sides: [None; 2],
                 more: s.more,
+            }))
+            .chain(doc.artwork.styles.iter().map(|s| ItemLook {
+                item: s.id,
+                color: s.color,
+                look: None,
+                sides: [None; 2],
+                more: [None; 2],
             }))
             .collect();
         if p.colorways.is_empty() {
@@ -762,12 +779,7 @@ fn pairs_json<T: Copy>(list: &[(Id, T)], value: impl Fn(T) -> Json) -> Json {
 fn look_json(l: &ItemLook) -> Json {
     let mut o = Json::obj().with("item", l.item.into()).with("color", Json::str(color_to_hex(l.color)));
     if let Some(k) = l.look {
-        o.set("weave", Json::str(k.weave.key()));
-        o.set("weftColor", Json::str(color_to_hex(k.weft_color)));
-        o.set("threads", k.threads_per_cm.into());
-        o.set("depth", k.depth.into());
-        o.set("fuzz", k.fuzz.into());
-        o.set("roughness", k.roughness.into());
+        o = crate::project::sides_json(crate::project::look_json(o, &k), &l.sides);
     }
     if l.more != [None; 2] {
         let color = |c: Option<[f32; 3]>| c.map_or(Json::Null, |c| Json::str(color_to_hex(c)));
@@ -1015,6 +1027,7 @@ impl Production {
         fabrics: &[Fabric],
         props: &[Prop],
         trims: &crate::trims::Trims,
+        artwork: &crate::artwork::Artwork,
     ) -> Result<Production, ProjectError> {
         let root = Obj::new(json, "garment.production")?;
         let mut out = Production::default();
@@ -1039,7 +1052,9 @@ impl Production {
         let words = |o: &Obj<'_>, key: &str, max: usize| -> String {
             o.json.get(key).and_then(Json::as_str).unwrap_or("").chars().take(max).collect()
         };
-        let styles: Vec<Id> = trims.style_items().iter().map(|s| s.item).collect();
+        let images: Vec<Id> = artwork.images.iter().map(|i| i.id).collect();
+        let styles: Vec<Id> =
+            trims.style_items().iter().map(|s| s.item).chain(artwork.styles.iter().map(|s| s.id)).collect();
         // ---- colourways
         for o in items("colorways", MAX_COLORWAYS)? {
             let mut looks: Vec<ItemLook> = Vec::new();
@@ -1059,14 +1074,7 @@ impl Production {
                 };
                 let look = match fabric {
                     None => None,
-                    Some(_) => Some(Look {
-                        weave: Weave::from_key(&words(&l, "weave", 20)).unwrap_or(Weave::Plain),
-                        weft_color: color("weftColor")?,
-                        threads_per_cm: l.num("threads", limits::THREADS.0, limits::THREADS.1)?,
-                        depth: l.num("depth", 0.0, 1.0)?,
-                        fuzz: l.num("fuzz", 0.0, 1.0)?,
-                        roughness: l.num("roughness", 0.0, 1.0)?,
-                    }),
+                    Some(_) => Some(crate::project::read_look(&l, &images)?),
                 };
                 let other =
                     |k: usize| match l.json.get("more").and_then(Json::as_array).and_then(|m| m.get(k)) {
@@ -1078,7 +1086,8 @@ impl Production {
                         }
                     };
                 let more = [other(0)?, other(1)?];
-                looks.push(ItemLook { item, color: color("color")?, look, more });
+                let sides = if look.is_some() { crate::project::read_sides(&l, &images)? } else { [None; 2] };
+                looks.push(ItemLook { item, color: color("color")?, look, sides, more });
             }
             let id = o.id("id")?;
             ids.push(id);
