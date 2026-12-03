@@ -8,6 +8,7 @@ import { button } from '../controls';
 import { h, icon, setChildren } from '../dom';
 import { CommandError, type CommandSpec, type ParamSpec } from '../engine';
 import { t } from '../strings';
+import { keepsOptions, presetRow } from './commands';
 
 /** Lower case without accents, so "patron" finds "patrón". */
 export function fold(text: string): string {
@@ -78,6 +79,8 @@ function commandForm(app: App, spec: CommandSpec, close: () => void, runWith?: (
   const output = h('pre', { class: 'form-output', hidden: true });
   const error = h('p', { class: 'warn', hidden: true });
   const readers: (() => [string, unknown] | null)[] = [];
+  /** How each control is given a value, for options kept under a name. */
+  const setters = new Map<string, (v: unknown) => void>();
   const rows = spec.params.map((p) => {
     let control: HTMLElement;
     const start = initial(app, p);
@@ -92,39 +95,54 @@ function commandForm(app: App, spec: CommandSpec, close: () => void, runWith?: (
               : g.patterns.map((x) => [String(x.id), x.name]);
       const el = h('select', { class: 'select' }, h('option', { value: '' }, p.required ? '' : '–'), options.map(([value, label]) => h('option', { value, selected: value === start }, label)));
       control = el;
+      setters.set(p.name, (v) => (el.value = String(v)));
       readers.push(() => (el.value === '' ? null : [p.name, p.kind === 'id' ? Number(el.value) : el.value]));
     } else if (p.kind === 'bool') {
       const el = h('input', { type: 'checkbox' });
       control = el;
+      setters.set(p.name, (v) => (el.checked = v === true));
       readers.push(() => [p.name, el.checked]);
     } else if (p.kind === 'ids') {
       const picked = app.ui.selection?.kind === 'pattern' ? [app.ui.selection.id, ...app.ui.also] : [];
       const el = h('input', { class: 'text-input', type: 'text', placeholder: '12, 34', value: p.name.startsWith('patterns') ? picked.join(', ') : '' });
       control = el;
+      setters.set(p.name, (v) => (el.value = Array.isArray(v) ? v.join(', ') : ''));
       readers.push(() => (el.value.trim() === '' ? null : [p.name, el.value.split(/[\s,]+/).filter(Boolean).map(Number)]));
     } else if (p.kind === 'points') {
       const el = h('textarea', { class: 'text-input', rows: 2, placeholder: '[[0,0],[300,0],[300,400]]' });
       control = el;
+      setters.set(p.name, (v) => (el.value = JSON.stringify(v)));
       readers.push(() => (el.value.trim() === '' ? null : [p.name, JSON.parse(el.value)]));
     } else if (p.kind === 'text' || p.kind === 'color') {
       const el = h('input', { class: 'text-input', type: 'text', placeholder: p.kind === 'color' ? '#a1b2c3' : '' });
       control = el;
+      setters.set(p.name, (v) => (el.value = String(v)));
       readers.push(() => (el.value === '' ? null : [p.name, el.value]));
     } else {
       const el = h('input', { class: 'text-input num', type: 'number', step: 'any', value: start });
+      setters.set(p.name, (v) => (el.value = String(v)));
       control = h('span', { class: 'num-wrap' }, el, p.kind === 'length' ? h('span', { class: 'unit' }, 'mm') : p.kind === 'angle' ? h('span', { class: 'unit' }, '°') : null);
       readers.push(() => (el.value === '' ? null : [p.name, Number(el.value)]));
     }
     return h('label', { class: 'field field-wide' }, h('span', { class: 'field-label' }, `${p.name}${p.required ? ' *' : ''}`), control, h('span', { class: 'field-hint' }, app.label(p.about)));
   });
+  const collect = () => {
+    const args: Record<string, unknown> = {};
+    for (const read of readers) {
+      const pair = read();
+      if (pair) args[pair[0]] = pair[1];
+    }
+    return args;
+  };
+  const presets = keepsOptions(spec)
+    ? presetRow(app, spec, collect, (args) => {
+        for (const [name, set] of setters) set(args[name] ?? '');
+      })
+    : null;
   const run = () => {
     error.hidden = true;
     try {
-      const args: Record<string, unknown> = {};
-      for (const read of readers) {
-        const pair = read();
-        if (pair) args[pair[0]] = pair[1];
-      }
+      const args = collect();
       if (runWith) {
         submit.disabled = true;
         runWith(args).then(close, (e: unknown) => {
@@ -169,6 +187,7 @@ function commandForm(app: App, spec: CommandSpec, close: () => void, runWith?: (
           run();
         },
       },
+      presets,
       rows,
       error,
       output,

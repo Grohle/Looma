@@ -6,6 +6,8 @@ import type { PatternData } from './engine';
 import { dist, type P } from './nodes';
 import { gradedChoice, nest, pomTable, production } from './production';
 import { t } from './strings';
+import type { TableShown } from './desk';
+import { pieceColor } from './table-look';
 import { fromTable, insidePolygon, nearestOnPolyline, toTable } from './view2d';
 
 /** What these tools need of the table. */
@@ -15,6 +17,7 @@ export interface Table {
   paper: string;
   toScreen(q: P): P;
   draw(): void;
+  look: { shows(what: TableShown): boolean };
 }
 
 interface Place {
@@ -87,8 +90,9 @@ export class TableTools {
     ctx.font = '400 11px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    if (production(app).graded?.length) this.drawSizes(ctx, path);
-    if (app.ui.tool === 'measure' || app.ui.bench === 'measures') this.drawTapes(ctx, path);
+    // Each can be hidden from how the table is shown (table-look.ts).
+    if (production(app).graded?.length && table.look.shows('sizes')) this.drawSizes(ctx, path);
+    if ((app.ui.tool === 'measure' || app.ui.bench === 'measures') && table.look.shows('measures')) this.drawTapes(ctx, path);
     ctx.restore();
   }
 
@@ -99,10 +103,11 @@ export class TableTools {
       const p = this.pattern(g.pattern);
       const group = production(app).sizeGroups?.find((x) => x.id === g.group);
       if (!p || !group) continue;
-      for (const s of g.sizes) {
+      for (const [k, s] of g.sizes.entries()) {
         if (!s.shown || s.base) continue;
         const edited = s.size === group.edited;
         path(pairs(s.outline).map((q) => toTable(p, q)), true);
+        ctx.strokeStyle = table.look.shows('size_colors') ? pieceColor(k + 1) : table.ink;
         ctx.globalAlpha = edited ? 1 : 0.6;
         ctx.lineWidth = edited ? 1.75 : 1;
         ctx.setLineDash(edited ? [] : [6, 3]);
@@ -117,8 +122,9 @@ export class TableTools {
       const own = pairs(base.corners);
       const spread = own.map((c, i) => Math.max(...corners.map((list) => dist(list[i]!, c))));
       const at = spread.indexOf(Math.max(...spread));
+      ctx.strokeStyle = table.ink;
       if (app.ui.tool === 'grade' || app.ui.bench === 'sizes') {
-        for (const s of g.sizes) {
+        for (const s of table.look.shows('size_names') ? g.sizes : []) {
           if (!s.shown) continue;
           const [x, y] = table.toScreen(toTable(p, pairs(s.corners)[at]!));
           ctx.fillText(s.name, x, y - 9);

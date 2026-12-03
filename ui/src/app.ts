@@ -339,15 +339,24 @@ export class App {
       const opened = await this.host.openProject();
       if (!opened) return;
       this.setUi({ draping: false, selection: null, sewFrom: null });
-      if (this.run('project.load', { text: opened.text })) this.file = opened.target;
+      if (this.run('project.load', { text: opened.text })) {
+        this.file = opened.target;
+        this.opened();
+      }
     } catch (error) {
       this.say(error instanceof Error ? error.message : String(error), true);
     }
   }
 
   loadText(text: string, target: FileTarget): void {
-    if (this.run('project.load', { text })) this.file = target;
+    if (this.run('project.load', { text })) {
+      this.file = target;
+      this.opened();
+    }
   }
+
+  /** Called when a garment has been opened from a file: what it asks to show is shown. */
+  opened: () => void = () => undefined;
 
   async save(saveAs = false): Promise<void> {
     try {

@@ -1,5 +1,6 @@
 // The inspector: edits whatever is selected, and the garment itself when nothing is.
 
+import { simulationFiles, tableSection } from './files';
 import { mannequinParts } from './mannequin';
 import { type App, points } from '../app';
 import { button, field, numberField, section, segmented, select, slider, textField, toggle, iconButton } from '../controls';
@@ -294,7 +295,9 @@ function garment(app: App): HTMLElement[] {
         numberField(sim.collisionGap, { min: 0.5, max: 20, step: 0.5, digits: 1, unit: 'mm' }, (collision_gap) => app.run('sim.settings', { collision_gap })),
         t('sim.gapHint'),
       ),
+      simulationFiles(app),
     ),
+    tableSection(app),
     doctorSection(app),
   ];
 }

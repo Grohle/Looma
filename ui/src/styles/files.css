@@ -1,0 +1,524 @@
+/* What goes round the garment: its sheet, history and states, the settings kept between garments, blocks
+   and their library, scripts, the menu of what is under the pointer and the calculator. Greys only. */
+
+.files-window,
+.scripts-window {
+  width: min(760px, 100%);
+  container: files / inline-size;
+}
+
+.scripts-window {
+  width: min(980px, 100%);
+}
+
+.files-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-height: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+.files-body .row,
+.scripts .row {
+  flex-wrap: wrap;
+}
+
+.files-body .field {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+}
+
+/* ---- the sheet ---- */
+
+.sheet-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 180px) minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: var(--s2);
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
+
+.sheet-row .grip {
+  cursor: grab;
+  color: var(--ink-3);
+  user-select: none;
+  padding-top: var(--s1);
+}
+
+.sheet-text {
+  white-space: pre-wrap;
+  color: var(--ink-1);
+  min-width: 0;
+}
+
+textarea.sheet-text {
+  width: 100%;
+  resize: vertical;
+}
+
+/* ---- history and states ---- */
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.history-step {
+  width: 100%;
+  text-align: left;
+  padding: var(--s1) var(--s2);
+  background: none;
+  border: 0;
+  color: var(--ink-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.history-step:hover {
+  background: var(--hover);
+}
+
+.history-step.current {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  font-weight: 600;
+}
+
+.history-step.undone {
+  color: var(--ink-3);
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s2);
+}
+
+.state-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
+
+.state-card img,
+.state-blank {
+  width: 90px;
+  height: 120px;
+  align-self: center;
+  background: var(--bg-2);
+  border-radius: var(--radius);
+}
+
+/* ---- the tool bar ---- */
+
+.bar-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin: 0;
+  padding-left: var(--s5);
+}
+
+.bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.bar-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 0 var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
+
+.tool-group {
+  position: relative;
+  display: inline-flex;
+}
+
+.tool-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.tool-more:hover {
+  color: var(--ink-0);
+}
+
+/* ---- the table's properties ---- */
+
+.look-switches summary {
+  cursor: pointer;
+  color: var(--ink-1);
+  padding: var(--s1) 0;
+}
+
+/* ---- the corners of the fitting room ---- */
+
+.room-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.room-thirds {
+  position: absolute;
+  inset: 0;
+}
+
+.room-thirds span {
+  position: absolute;
+  background: var(--overlay-line);
+}
+
+.room-thirds span:nth-child(1),
+.room-thirds span:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.room-thirds span:nth-child(1) {
+  left: 33.333%;
+}
+
+.room-thirds span:nth-child(2) {
+  left: 66.667%;
+}
+
+.room-thirds span:nth-child(3),
+.room-thirds span:nth-child(4) {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.room-thirds span:nth-child(3) {
+  top: 33.333%;
+}
+
+.room-thirds span:nth-child(4) {
+  top: 66.667%;
+}
+
+.room-size,
+.room-speed {
+  position: absolute;
+  right: var(--s2);
+  font-size: var(--fs-aux);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+  background: var(--overlay);
+  padding: 0 var(--s1);
+  border-radius: var(--radius);
+}
+
+.room-size {
+  bottom: var(--s5);
+}
+
+.room-speed {
+  bottom: calc(var(--s5) + 22px);
+}
+
+/* ---- blocks and their library ---- */
+
+.box-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+}
+
+.box-tag {
+  width: 140px;
+}
+
+.lib-tree {
+  list-style: none;
+  margin: 0;
+  padding-left: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.files-body > .lib-tree {
+  padding-left: 0;
+}
+
+.lib-item.hidden > .row {
+  opacity: 0.5;
+}
+
+.lib-name {
+  width: 160px;
+}
+
+.lib-thumb {
+  width: 30px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+
+.lib-blank {
+  display: inline-block;
+}
+
+.lib-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding-left: var(--s4);
+}
+
+.lib-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.lib-block.hidden {
+  opacity: 0.5;
+}
+
+/* ---- scripts ---- */
+
+.scripts {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  gap: var(--s3);
+  min-height: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+@container files (max-width: 620px) {
+  .files-body .field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scripts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sheet-row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .sheet-row .sheet-text {
+    grid-column: 2 / 3;
+  }
+}
+
+.script-side,
+.script-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.script-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.script-group-name {
+  width: 120px;
+}
+
+.script-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  text-align: left;
+  padding: var(--s1) var(--s2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.script-entry:hover {
+  background: var(--hover);
+}
+
+.script-entry.active {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+}
+
+.script-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  border-bottom: 1px solid var(--line);
+}
+
+.script-tab {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--bg-1);
+}
+
+.script-tab.active {
+  background: var(--bg-3);
+}
+
+.script-tab-name {
+  background: none;
+  border: 0;
+  color: var(--ink-0);
+  font: inherit;
+  padding: var(--s1) var(--s2);
+  cursor: pointer;
+}
+
+.script-text {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 12px;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.script-console {
+  margin: 0;
+  min-height: 80px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: var(--s2);
+  background: var(--bg-2);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  color: var(--ink-1);
+}
+
+/* ---- the menu of what is under the pointer, and the calculator ---- */
+
+.context-menu {
+  width: min(360px, calc(100vw - 16px));
+  max-height: min(480px, calc(100vh - 16px));
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.context-menu .palette-top {
+  padding: 0 var(--s2);
+}
+
+.ctx-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  padding: var(--s1) var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.ctx-tab {
+  padding: 0 var(--s2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-aux);
+  cursor: pointer;
+}
+
+.ctx-tab.active {
+  border-color: var(--line-strong);
+  color: var(--ink-0);
+}
+
+.ctx-list {
+  overflow-y: auto;
+  padding: var(--s1);
+}
+
+.ctx-id {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: min(300px, calc(100vw - 16px));
+  padding: var(--s3);
+}
+
+.calc-result {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-0);
+  font-weight: 600;
+}
+
+.calc-hint {
+  font-size: var(--fs-aux);
+}
+
+.preset-row {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.preset-row .text-input {
+  width: 160px;
+}

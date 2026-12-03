@@ -8,6 +8,7 @@ import type { FigureData } from './mannequin';
 import type { TrimLine, TrimRange, TrimsData } from './trims';
 import type { LookData, Preferences } from './seeing';
 import type { ProductionData } from './production';
+import type { DeskData, MoreData, TableLook } from './desk';
 
 export interface Label {
   en: string;
@@ -220,6 +221,8 @@ export interface GarmentData {
   simulation: SimData;
   trims: TrimsData;
   production?: ProductionData;
+  /** The sheet, the states, the guidelines and the blocks (desk.ts). */
+  more: MoreData;
 }
 
 export interface ClothInfo {
@@ -274,6 +277,9 @@ export interface EngineState {
   /** How the fitting room is shown, and what the person prefers. */
   view: LookData;
   preferences: Preferences;
+  /** How the table is shown, and what is kept between garments (desk.ts). */
+  table: TableLook;
+  desk: DeskData;
 }
 
 export interface ParamSpec {
@@ -325,7 +331,7 @@ export interface ClothRun {
 
 /** Lines drawn in the room besides the surfaces: pairs of points. */
 export interface LineRange {
-  kind: 'seams' | 'lines' | 'section' | 'volumes';
+  kind: 'seams' | 'lines' | 'section' | 'volumes' | 'threads' | 'baselines';
   first: number;
   points: number;
 }

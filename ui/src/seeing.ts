@@ -5,7 +5,7 @@ import type { Label } from './engine';
 
 export type Vec3 = [number, number, number];
 
-export const SHOWN = ['mannequin', 'garment', 'objects', 'pins', 'seams', 'lines', 'grid', 'points', 'volumes', 'measures', 'lengths', 'legend', 'navigator'] as const;
+export const SHOWN = ['mannequin', 'garment', 'objects', 'pins', 'seams', 'lines', 'grid', 'points', 'volumes', 'measures', 'lengths', 'legend', 'navigator', 'threads', 'baselines', 'thirds', 'size', 'speed'] as const;
 export type Shown = (typeof SHOWN)[number];
 
 export interface CameraData {

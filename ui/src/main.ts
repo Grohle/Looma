@@ -13,6 +13,7 @@ import './styles/seeing.css';
 import './styles/production.css';
 import './styles/mannequin.css';
 import './styles/nest.css';
+import './styles/files.css';
 import './styles/responsive.css';
 
 import { App, type Layout, type Theme, TOOLS } from './app';
@@ -38,6 +39,12 @@ import { type Lang, setLang, t } from './strings';
 import { cancelTrim, deleteTrims, setTrim } from './trims';
 import { trimGrab } from './trims3d';
 import { View2d } from './view2d';
+import { numberHelp } from './controls';
+import { restoreDesk, startingGarment } from './desk';
+import { aroundMenu } from './panels/around';
+import { dropInBox } from './panels/blocks';
+import { listenForMenu, openCalculator, setCalculator } from './panels/commands';
+import { openSheet, roomMarks } from './panels/files';
 import { type Hold, hexToRgb, type Ray, View3d } from './view3d';
 
 const root = document.getElementById('app') as HTMLElement;
@@ -63,6 +70,13 @@ async function boot(): Promise<void> {
   const app = new App(engine, host);
   engine.execute('session.preferences', { theme: app.ui.theme });
   restorePreferences(app);
+  const startLayout = await restoreDesk(app);
+  if (startLayout) app.ui.layout = startLayout;
+  setCalculator(app);
+  numberHelp.open = openCalculator;
+  app.opened = () => {
+    if (app.state.garment.more?.showSheet) openSheet(app);
+  };
   app.refresh();
   app.ui.theme = app.state.preferences.theme;
   if (queryLang === 'es' || queryLang === 'en') app.ui.lang = queryLang as Lang;
@@ -79,6 +93,9 @@ async function boot(): Promise<void> {
   const tableCanvas = h('canvas', { class: 'view-canvas', tabindex: 0, 'aria-label': t('layout.table') });
   const roomCanvas = h('canvas', { class: 'view-canvas', tabindex: 0, 'aria-label': t('layout.room') });
   const view2d = new View2d(tableCanvas, app);
+  view2d.onDropped = (pattern) => dropInBox(app, pattern);
+  listenForMenu(app, tableCanvas);
+  listenForMenu(app, roomCanvas);
   let view3d: View3d | null = null;
   let roomNote: HTMLElement | null = null;
   let joints: JointsLayer | null = null;
@@ -342,7 +359,7 @@ async function boot(): Promise<void> {
 
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
-  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, joints?.node ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
@@ -381,6 +398,7 @@ async function boot(): Promise<void> {
       { title: 'Español', about: '', group: '', run: () => app.setUi({ lang: 'es' }) },
       { title: t('theme.dark'), about: '', group: '', run: () => app.setUi({ theme: 'dark' }) },
       { title: t('theme.light'), about: '', group: '', run: () => app.setUi({ theme: 'light' }) },
+      ...aroundMenu(app).map((x) => ({ title: x.label, about: '', group: t('files.menu'), run: x.run })),
       ...plugins.items(),
     ]),
   );
@@ -524,6 +542,11 @@ async function boot(): Promise<void> {
     { id: 'ui.left', title: 'room.side', keys: ['3'], run: () => view3d?.look('left') },
     { id: 'ui.right', title: 'room.right', keys: ['4'], run: () => view3d?.look('right') },
     { id: 'ui.three-quarter', title: 'room.threeQuarter', keys: ['5'], run: () => view3d?.look('three-quarter') },
+    { id: 'ui.top', title: 'room.top', keys: ['7'], run: () => app.run('view.from', { side: 'top' }) },
+    { id: 'ui.bottom', title: 'room.bottom', keys: ['8'], run: () => app.run('view.from', { side: 'bottom' }) },
+    // Held down, the key repeats: the camera keeps coming nearer, or going away.
+    { id: 'ui.zoom-in', title: 'room.zoomIn', keys: [']'], run: () => app.run('view.zoom', { by: 1.08 }) },
+    { id: 'ui.zoom-out', title: 'room.zoomOut', keys: ['['], run: () => app.run('view.zoom', { by: 1 / 1.08 }) },
     { id: 'ui.pictures', title: 'picture.open', keys: [], run: () => openPictures(app) },
     { id: 'ui.preferences', title: 'prefs.open', keys: ['ctrl+,'], always: true, run: () => openPreferences(app, functions, autosave) },
     ...TOOL_BAR.flatMap((x) => (x ? [{ id: `ui.tool-${x.tool}`, title: `tool.${x.tool}` as const, keys: [x.key.toLowerCase()], run: () => layoutFor(x.tool) }] : [])),
@@ -610,6 +633,10 @@ async function boot(): Promise<void> {
   const startup = await host.startupProject();
   if (startup) app.loadText(startup.text, startup.target);
   const block = params.get('block');
+  // The garment chosen to start with; or, when new garments are to start with something, a new one.
+  const starting = startup || block ? null : startingGarment(app);
+  if (starting && app.run('project.load', { text: starting })) app.opened();
+  else if (!startup && !block && app.state.desk && (app.state.desk.defaults.simulation || app.state.desk.defaults.sheet || app.state.desk.defaults.fabric)) app.run('project.new', {}, true);
   if (!startup && block) app.run('block.add', { block });
   // For pictures: which fabric the garment is cut from and which simulator drapes it.
   const preset = params.get('material');

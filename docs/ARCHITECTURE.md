@@ -210,6 +210,19 @@ mesh's edges, then pulled straight. A measure names its place on a pattern or on
 read again each time. Points of measure (`production`) are another thing: they are the garment's
 own, per size, with what they should be.
 
+### Round the garment (`cc-core::more`, `gather`, `cc-engine::script`, `session/{files,desk,table,modular,library,scripts}`)
+
+What a project carries besides the garment itself is `More`: the sheet that describes it, its
+earlier states (whole project texts, each read and checked only when it is opened), the guidelines
+of the table, and the structure of a garment made of blocks (boxes, joined sides, edges tied to
+sides, and the seams that come of them). `gather` takes part of a garment out as a garment of its
+own and puts one garment into another, giving every identifier a new number. What a person keeps
+from one garment to the next (how the table is shown, the tool bar, kept options, default files,
+scripts, the library of blocks) is the session's `Desk`: the engine checks it, and the interface
+stores the text `desk.save` gives and hands it back. A script is the commands of the registry one
+to a line, read by `script`; it reaches nothing else, is bounded in steps, and runs as one change
+that is undone whole, or leaves nothing when it fails.
+
 ### The interface (`ui/`)
 
 `engine.ts` wraps the WebAssembly module (which imports nothing). `app.ts`

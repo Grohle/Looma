@@ -74,7 +74,10 @@ export function textField(value: string, onCommit: (value: string) => void, plac
   return el;
 }
 
-/** A number typed in, committed when the field is left or Enter is pressed. */
+/** What opens from a number field with = (the calculator of panels/commands.ts). */
+export const numberHelp: { open: ((input: HTMLInputElement, unit: string | undefined) => void) | null } = { open: null };
+
+/** A number typed in, committed when the field is left or Enter is pressed. = opens the calculator. */
 export function numberField(value: number, options: { min: number; max: number; step?: number; digits?: number; unit?: string }, onCommit: (value: number) => void): HTMLElement {
   const digits = options.digits ?? 0;
   const input = h('input', {
@@ -95,6 +98,10 @@ export function numberField(value: number, options: { min: number; max: number; 
     },
     onkeydown: (e: KeyboardEvent) => {
       if (e.key === 'Enter') input.blur();
+      if (e.key === '=' && numberHelp.open) {
+        e.preventDefault();
+        numberHelp.open(input, options.unit);
+      }
     },
   });
   return h('span', { class: 'num-wrap' }, input, options.unit ? h('span', { class: 'unit' }, options.unit) : null);

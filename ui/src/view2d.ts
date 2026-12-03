@@ -10,6 +10,7 @@ import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, 
 import { t } from './strings';
 import { TrimTable } from './trims2d';
 import { TableTools } from './table-tools';
+import { pieceFill, TableLookLayer } from './table-look';
 
 /** Where the pointer is over, on the table. */
 export type Hit =
@@ -108,6 +109,8 @@ function midpoint(line: P[]): P {
 export class View2d {
   /** The tools and the drawing of production. */
   readonly more: TableTools;
+  /** How the table is shown: style, grid, rulers, guidelines and the rest (table-look.ts). */
+  readonly look: TableLookLayer;
   /** Pixels per millimetre, and the table point at the canvas centre. */
   scale = 0.5;
   centre: P = [0, 0];
@@ -142,6 +145,8 @@ export class View2d {
   private fitted = false;
   ink = '#ffffff';
   paper = '#161616';
+  /** Told when a piece dragged on the table is let go (a garment of blocks puts it in the box it lands in). */
+  onDropped: (pattern: number) => void = () => undefined;
   readonly trims: TrimTable;
   // What the trims are drawn and picked with.
   readonly toTable = toTable;
@@ -158,6 +163,7 @@ export class View2d {
     if (!ctx) throw new Error('the 2D canvas is not available');
     this.ctx = ctx;
     this.more = new TableTools(app, this);
+    this.look = new TableLookLayer(app, this);
     this.listen();
     new ResizeObserver(() => {
       if (!this.fitted) this.fit();
@@ -376,7 +382,9 @@ export class View2d {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.fillStyle = this.paper;
     ctx.fillRect(0, 0, w, h);
-    this.drawGrid(w, h);
+    this.look.follow();
+    if (!this.look.grid(ctx, w, h)) this.drawGrid(w, h);
+    const shows = (what: Parameters<TableLookLayer['shows']>[0]) => this.look.shows(what);
 
     const { garment } = this.app.state;
     const ui = this.app.ui;
@@ -395,14 +403,17 @@ export class View2d {
       const selected = ui.also.includes(p.id) || (sel?.kind === 'pattern' && sel.id === p.id) || (sel !== null && 'pattern' in sel && sel.pattern === p.id);
       const fabric = garment.fabrics.find((f) => f.id === p.fabric);
       path(this.outline(p), true);
-      ctx.globalAlpha = p.cutting?.locked ? 0.2 : 0.5;
-      ctx.fillStyle = fabric?.color ?? '#cccccc';
-      ctx.fill();
-      ctx.globalAlpha = 1;
+      const fill = pieceFill(this.app.state.table, p, fabric?.color, this.ink);
+      if (fill) {
+        ctx.globalAlpha = fill.alpha;
+        ctx.fillStyle = fill.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
       ctx.strokeStyle = this.ink;
       ctx.lineWidth = selected ? 2 : 1;
       // The twin of the selected piece, which follows it, is outlined too.
-      if (!selected && garment.twins.some((x) => [x.a, x.b].includes(p.id) && [x.a, x.b].includes(this.active() ?? -1))) {
+      if (!selected && shows('linked') && garment.twins.some((x) => [x.a, x.b].includes(p.id) && [x.a, x.b].includes(this.active() ?? -1))) {
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 3]);
       }
@@ -421,14 +432,14 @@ export class View2d {
       const [cx, cy, room] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0 - 16];
       let name = p.name;
       while (name.length > 3 && ctx.measureText(name).width > room) name = `${name.replace(/…$/, '').slice(0, -1).trimEnd()}…`;
-      if (ctx.measureText(name).width <= room) ctx.fillText(name, cx, cy);
+      if (shows('names') && ctx.measureText(name).width <= room) ctx.fillText(name, cx, cy);
     }
 
     // Seams: both edges drawn heavier, each carrying the seam's number, so a pair is found by eye.
     // Their numbers would crowd a small piece, so they show only while seams are what is being
     // looked at: the sewing tool in hand, the seams list open, or a seam selected.
     const numbered = ui.tool === 'sew' || ui.tab === 'seams' || sel?.kind === 'seam';
-    garment.seams.forEach((seam, index) => this.drawSeam(seam, index + 1, sel?.kind === 'seam' && sel.id === seam.id, numbered, path));
+    if (shows('sewing') && !shows('seam_rows')) garment.seams.forEach((seam, index) => this.drawSeam(seam, index + 1, sel?.kind === 'seam' && sel.id === seam.id, numbered, path));
 
     this.trims.draw(ctx, path);
     const drawing = ui.tool === 'direct' || ui.tool === 'pen' || ui.tool === 'add' || ui.tool === 'remove' || ui.tool === 'convert' || ui.tool === 'bend';
@@ -552,6 +563,17 @@ export class View2d {
     }
     this.more.draw(ctx, path);
     if (this.path.length > 0) this.drawPath(path);
+    this.look.draw(ctx, path);
+  }
+
+  /** Shows a box of the table in the middle of the view, with a margin. */
+  frameBox(lo: P, hi: P): void {
+    const [w, h] = [this.canvas.clientWidth, this.canvas.clientHeight];
+    if (w < 10 || h < 10) return;
+    this.fitted = true;
+    this.scale = Math.max(0.02, Math.min(4, Math.min((w - 96) / Math.max(hi[0] - lo[0], 1), (h - 96) / Math.max(hi[1] - lo[1], 1))));
+    this.centre = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2];
+    this.draw();
   }
 
   /** The piece being drawn: what is there, and the next stretch following the pointer. */
@@ -605,7 +627,7 @@ export class View2d {
     const { ctx } = this;
     const sel = this.app.ui.selection;
     for (const { inner: l, lines } of this.paths(p)) {
-      if (!l || lines.length === 0) continue;
+      if (!l || lines.length === 0 || !this.look.shows(l.guide ? 'baselines' : 'lines')) continue;
       const line = [...lines.flatMap((e) => e.slice(0, -1)), lines.at(-1)!.at(-1)!];
       path(line, l.closed);
       if (l.hole) {
@@ -632,13 +654,13 @@ export class View2d {
     ctx.fillStyle = this.ink;
     ctx.lineWidth = 1;
     const cut = pairs(this.app.state.shapes.find((x) => x.pattern === p.id)?.cut ?? []);
-    if (cut.length > 0) {
+    if (cut.length > 0 && this.look.shows('allowances')) {
       path(cut.map((q) => toTable(p, q)), true);
       ctx.globalAlpha = 0.5;
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    if (cutting.grain !== 0) {
+    if (cutting.grain !== 0 && this.look.shows('grain')) {
       const a = (cutting.grain * Math.PI) / 180;
       const d: P = [-Math.sin(a) * 50, Math.cos(a) * 50];
       path([toTable(p, [-d[0], -d[1]]), toTable(p, d)]);
@@ -655,12 +677,13 @@ export class View2d {
       const near = partOf(line, [Math.max(0, Math.min(n.at, 0.99)), 1]);
       const along = Math.atan2(near[1]![1] - near[0]![1], near[1]![0] - near[0]![0]) - Math.PI / 2 + (n.angle * Math.PI) / 180;
       const at = (out: number, side: number): P => [here[0] + Math.cos(along) * out - Math.sin(along) * side, here[1] + Math.sin(along) * out + Math.cos(along) * side];
-      const half = n.length / 2;
+      const long = this.look.notchLength(n.length);
+      const half = long / 2;
       const marks: Record<typeof n.shape, P[][]> = {
-        slit: [[at(0, 0), at(-n.length, 0)]],
-        wedge: [[at(0, -half), at(-n.length, 0), at(0, half)]],
-        tee: [[at(0, 0), at(-n.length, 0)], [at(-n.length, -half), at(-n.length, half)]],
-        box: [[at(0, -half), at(-n.length, -half), at(-n.length, half), at(0, half)]],
+        slit: [[at(0, 0), at(-long, 0)]],
+        wedge: [[at(0, -half), at(-long, 0), at(0, half)]],
+        tee: [[at(0, 0), at(-long, 0)], [at(-long, -half), at(-long, half)]],
+        box: [[at(0, -half), at(-long, -half), at(-long, half), at(0, half)]],
       };
       ctx.lineWidth = 1.5;
       for (const mark of marks[n.shape]) {
@@ -668,7 +691,7 @@ export class View2d {
         ctx.stroke();
       }
     }
-    for (const n of cutting.notes) {
+    for (const n of this.look.shows('notes') ? cutting.notes : []) {
       const [x, y] = this.toScreen(toTable(p, n.at));
       ctx.save();
       ctx.translate(x, y);
@@ -860,13 +883,17 @@ export class View2d {
         this.drag = { kind: 'pan', x, y };
         return;
       }
-      this.down(this.toWorld(x, y), e);
+      if (this.look.down(x, y, e)) return;
+      const drafting = ['pen', 'rectangle', 'ellipse'].includes(this.app.ui.tool);
+      this.down(drafting ? this.look.snap(this.toWorld(x, y)) : this.toWorld(x, y), e);
     });
     canvas.addEventListener('pointermove', (e) => {
       const [x, y] = at(e);
       const previous = this.pointers.get(e.pointerId);
       if (previous) this.pointers.set(e.pointerId, [x, y]);
-      this.pointerTable = this.toWorld(x, y);
+      // Drafting and moving go to the grid when that is asked for; finding what is under the pointer does not.
+      const placing = this.drag ? ['pattern', 'nodes', 'box', 'pen'].includes(this.drag.kind) : this.path.length > 0;
+      this.pointerTable = placing ? this.look.snap(this.toWorld(x, y)) : this.toWorld(x, y);
       this.shift = e.shiftKey;
       this.alt = e.altKey;
       if (this.pointers.size >= 2 && previous) {
@@ -880,12 +907,15 @@ export class View2d {
         this.draw();
         return;
       }
+      if (!this.drag && this.look.move(x, y)) return;
+      if (this.drag && this.drag.kind !== 'pan') this.look.pan(x, y);
       this.move(this.pointerTable, x, y);
     });
     const up = (e: PointerEvent) => {
       this.pointers.delete(e.pointerId);
       this.pinch = 0;
-      if (this.pointers.size === 0) this.up();
+      const [x, y] = at(e);
+      if (this.pointers.size === 0 && !this.look.up(x, y)) this.up();
     };
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('pointercancel', up);
@@ -1298,6 +1328,7 @@ export class View2d {
     const drag = this.drag;
     this.drag = null;
     if (!drag && this.app.ui.tool === 'trim') return this.trims.up();
+    if (drag?.kind === 'pattern' && drag.moved) this.onDropped(drag.id);
     if (drag?.kind === 'box') {
       const [w, h] = [Math.abs(drag.to[0] - drag.from[0]), Math.abs(drag.to[1] - drag.from[1])];
       const on = this.pathOn === null ? undefined : this.pattern(this.pathOn);

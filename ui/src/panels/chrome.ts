@@ -1,6 +1,8 @@
 // The frame around the two views: header, the garment's contents on the left, the bar with the
 // one button that matters at the bottom, the tools floating over each view.
 
+import { aroundMenu } from './around';
+import { toolBar } from './files';
 import type { App, Layout, Tab, Tool } from '../app';
 import { button, iconButton, segmented } from '../controls';
 import { h, icon, type IconName, setChildren } from '../dom';
@@ -114,6 +116,9 @@ export function header(app: App, view3d: () => View3d | null, openPlugins: () =>
         },
       },
       { label: t('picture.open'), icon: 'layers', run: () => openPictures(app) },
+      'line',
+      { heading: t('files.menu') },
+      ...aroundMenu(app),
       'line',
       { heading: t('bench.title') },
       ...BENCHES.map((bench) => ({ label: t(`bench.${bench}`), run: () => app.setUi({ bench }) })),
@@ -419,7 +424,23 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
     bar.setAttribute('aria-label', t('table.tools'));
     setChildren(
       bar,
-      TOOL_BAR.map((x) => (x ? iconButton(x.icon, t(`tool.${x.tool}`), () => app.setUi({ tool: x.tool, sewFrom: null, ...(x.tool === 'trim' ? { tab: 'trims' } : {}) }), { pressed: tool === x.tool, kbd: x.key, size: 20 }) : h('span', { class: 'ov-gap' }))),
+      // As the person arranged it (panels/files.ts): a group of tools is one button with the rest behind it.
+      toolBar(
+        app,
+        (shown, more) => {
+          const pick = (x: Tool) => app.setUi({ tool: x, sewFrom: null, ...(x === 'trim' ? { tab: 'trims' } : {}) });
+          const of = (x: Tool) => TOOL_BAR.find((b) => b?.tool === x)!;
+          const b = iconButton(of(shown).icon, t(`tool.${shown}`), () => pick(shown), { pressed: tool === shown, kbd: of(shown).key, size: 20 });
+          if (more.length === 0) return b;
+          const caret: HTMLButtonElement = h('button', { class: 'tool-more', type: 'button', title: t('bar.more'), 'aria-label': t('bar.more'), onclick: () => menu(caret, more.map((x) => ({ label: t(`tool.${x}`), icon: of(x).icon, kbd: of(x).key, run: () => pick(x) }))) }, icon('caret', 8));
+          b.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            caret.click();
+          });
+          return h('span', { class: 'tool-group' }, b, caret);
+        },
+        () => h('span', { class: 'ov-gap' }),
+      ),
       h('span', { class: 'ov-gap' }),
       iconButton('inside', t('table.inside'), () => app.setUi({ inside: !app.ui.inside }), { pressed: app.ui.inside, kbd: 'I', size: 20 }),
       iconButton('grid', t('table.fit'), () => view.fit(), { kbd: 'F', size: 20 }),
