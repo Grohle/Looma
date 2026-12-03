@@ -22,6 +22,9 @@ const LAYER_REACH: f32 = 0.03;
 const MAX_MARGIN: f32 = 0.045;
 /// Friction of cloth on cloth.
 const FRICTION: f32 = 0.35;
+/// Cloth that begins a step already too close, or on its wrong side, is moved out no faster than this,
+/// metres per second, and leaves with no speed of its own: it is put right, not shot out.
+const EASE_SPEED: f32 = 1.0;
 
 /// What does not change while the cloth keeps its mesh.
 #[derive(Clone, Debug, Default)]
@@ -219,8 +222,17 @@ impl Contacts {
     }
 
     /// Pushes apart the pairs that are too close or have passed each other. `prev` is where the
-    /// step began.
-    pub fn solve(&self, pos: &mut [Vec3], prev: &[Vec3], inv_mass: &[f32], triangles: &[[u32; 3]]) {
+    /// step, of `dt` seconds, began. `eased` gets how far each point was moved for having begun it
+    /// badly, which is not motion: whoever takes the speed from the positions leaves it out.
+    pub fn solve(
+        &self,
+        pos: &mut [Vec3],
+        prev: &[Vec3],
+        eased: &mut [Vec3],
+        inv_mass: &[f32],
+        triangles: &[[u32; 3]],
+        dt: f32,
+    ) {
         for &(p, t) in &self.pairs {
             let p = p as usize;
             let tri = triangles[t as usize].map(|i| i as usize);
@@ -236,6 +248,8 @@ impl Contacts {
             let gap = self.half[p] + self.half[tri[0]];
             let height = d.dot(n);
             let (lp, lt) = (self.layer[p], self.layer[tri[0]]);
+            let [pa, pb, pc] = tri.map(|i| prev[i]);
+            let before = (prev[p] - pa).dot((pb - pa).cross(pc - pa).normalized());
             let side = if lp != lt {
                 if height.abs() > LAYER_REACH {
                     continue;
@@ -245,14 +259,10 @@ impl Contacts {
                 } else {
                     -1.0
                 }
+            } else if before >= 0.0 {
+                1.0
             } else {
-                let [pa, pb, pc] = tri.map(|i| prev[i]);
-                let before = (prev[p] - pa).dot((pb - pa).cross(pc - pa));
-                if before >= 0.0 {
-                    1.0
-                } else {
-                    -1.0
-                }
+                -1.0
             };
             let depth = gap - side * height;
             if depth <= 0.0 {
@@ -272,8 +282,11 @@ impl Contacts {
             if sum <= 0.0 {
                 continue;
             }
-            // A layer far on its wrong side is drawn through gently, not shot out.
-            let push = n * (side * depth.min(gap + 0.002) / sum);
+            // What of it was so when the step began, and what the step brought.
+            let old = (gap - side * before).clamp(0.0, depth);
+            let ease = old.min(EASE_SPEED * dt);
+            let out = n * (side * ease / sum);
+            let push = out + n * (side * (depth - old) / sum);
             // Friction: the two slide past each other less than they would.
             let moved =
                 (x - prev[p]) - (0..3).fold(Vec3::ZERO, |m, k| m + (pos[tri[k]] - prev[tri[k]]) * share[k]);
@@ -282,8 +295,11 @@ impl Contacts {
             let hold = if length > 1e-9 { (FRICTION * depth.min(gap) / length).min(1.0) } else { 0.0 };
             let total = push - slide * (hold / sum);
             pos[p] += total * wp;
+            eased[p] += out * wp;
             for k in 0..3 {
-                pos[tri[k]] -= total * (share[k] * inv_mass[tri[k]]);
+                let w = share[k] * inv_mass[tri[k]];
+                pos[tri[k]] -= total * w;
+                eased[tri[k]] -= out * w;
             }
         }
     }

@@ -36,6 +36,17 @@ fn out(p: Vec3) -> RtVec3 {
     RtVec3::new(p.x * 1000.0, -p.z * 1000.0, p.y * 1000.0)
 }
 
+/// Gives the simulator's positions what the garment moved them. Only the difference is turned from one
+/// unit to the other: rounding every point at every substep would push them all the same way.
+fn write(pos: &[Vec3], x: &mut [RtVec3]) {
+    for (p, q) in pos.iter().zip(x.iter_mut()) {
+        let moved = *p - back(*q);
+        if moved != Vec3::ZERO {
+            *q += out(moved);
+        }
+    }
+}
+
 fn back(p: RtVec3) -> Vec3 {
     v3(p.x * 0.001, p.z * 0.001, -p.y * 0.001)
 }
@@ -91,6 +102,10 @@ pub(crate) struct World<'a> {
 /// The garment as Repackshot's simulator holds it.
 pub(crate) struct Sheet {
     cloth: Cloth,
+    /// Cloth against cloth is Looma's `contact`, not the simulator's own. Its own keeps the corners of
+    /// the mesh half a side apart, as balls: pieces worn one on the other lie much closer than that
+    /// and would be thrown off each other.
+    close: bool,
 }
 
 impl Sheet {
@@ -102,6 +117,7 @@ impl Sheet {
             RtVec3::new(-grain.sin(), grain.cos(), 0.0)
         };
         let mut piece_of = Vec::with_capacity(pos.len());
+        let close = doc.sim.self_collision && parts.contacts.layered();
         let pieces = parts
             .pieces
             .iter()
@@ -131,14 +147,15 @@ impl Sheet {
                         friction: fabric.friction,
                         // The warp runs along the pattern's y, unless the piece is cut at an angle.
                         warp: warp(piece.pattern),
-                        flags: if doc.sim.self_collision { FLAG_SELF_COLLISION } else { 0 },
+                        flags: if doc.sim.self_collision && !close { FLAG_SELF_COLLISION } else { 0 },
                         ..ClothParams::default()
                     },
                 }
             })
             .collect();
         let spec = ClothSpec { pieces, ..ClothSpec::default() };
-        let sewn = if doc.sim.self_collision { parts.contacts.sewn_pairs(&piece_of) } else { Vec::new() };
+        let sewn =
+            if doc.sim.self_collision && !close { parts.contacts.sewn_pairs(&piece_of) } else { Vec::new() };
         let at: Vec<RtVec3> = pos.iter().map(|&p| out(p)).collect();
         let moving: Vec<RtVec3> = vel.iter().map(|&v| out(v)).collect();
         let mut cloth = Cloth::laid_out(&spec, &at, &moving, sewn);
@@ -147,7 +164,7 @@ impl Sheet {
                 cloth.set_inverse_mass(i, 0.0);
             }
         }
-        Sheet { cloth }
+        Sheet { cloth, close }
     }
 
     /// One frame of 1/60 s; leaves the result in `pos` and `vel`.
@@ -160,6 +177,8 @@ impl Sheet {
         vel: &mut [Vec3],
     ) {
         contacts.gather(pos, vel, world.triangles, FRAME, true);
+    pub fn frame(&mut self, world: &World<'_>, contacts: &mut Contacts, pos: &mut [Vec3], vel: &mut [Vec3]) {
+        contacts.gather(pos, vel, world.triangles, FRAME, !self.close);
         let mut garment = Garment {
             world,
             contacts,
@@ -168,6 +187,7 @@ impl Sheet {
             pos: vec![Vec3::ZERO; pos.len()],
             prev: vec![Vec3::ZERO; pos.len()],
             vel: vec![Vec3::ZERO; pos.len()],
+            eased: vec![Vec3::ZERO; pos.len()],
             touches: Vec::new(),
         };
         for _ in 0..STEPS {
@@ -190,6 +210,8 @@ struct Garment<'a> {
     pos: Vec<Vec3>,
     prev: Vec<Vec3>,
     vel: Vec<Vec3>,
+    /// How far each point was moved in this step without that being motion.
+    eased: Vec<Vec3>,
     touches: Vec<Touch>,
 }
 
@@ -225,9 +247,7 @@ impl Hook for Garment<'_> {
         held.pull_seams(&mut self.pos, w, h);
         self.objects.tie(&mut self.pos, w, h);
         held.pull_hand(&mut self.pos, w, 0.12);
-        for (p, q) in self.pos.iter().zip(x.iter_mut()) {
-            *q = out(*p);
-        }
+        write(&self.pos, x);
     }
 
     fn collide(&mut self, x: &mut [RtVec3], prev: &[RtVec3], w: &[f32], h: f32) {
@@ -238,6 +258,8 @@ impl Hook for Garment<'_> {
         self.contacts.solve(&mut self.pos, &self.prev, w, self.world.triangles);
         self.objects.touch(&mut self.pos, &self.prev, w);
         self.objects.stand(self.world.body);
+        self.eased.fill(Vec3::ZERO);
+        self.contacts.solve(&mut self.pos, &self.prev, &mut self.eased, w, self.world.triangles, h);
         self.world.held.touch(
             &mut self.pos,
             &self.prev,
@@ -248,14 +270,12 @@ impl Hook for Garment<'_> {
             MAX_SPEED * h,
             &mut self.touches,
         );
-        for (p, q) in self.pos.iter().zip(x.iter_mut()) {
-            *q = out(*p);
-        }
+        write(&self.pos, x);
     }
 
     fn velocities(&mut self, v: &mut [RtVec3], w: &[f32], h: f32) {
-        for (p, q) in self.vel.iter_mut().zip(v.iter()) {
-            *p = back(*q);
+        for ((p, q), e) in self.vel.iter_mut().zip(v.iter()).zip(&self.eased) {
+            *p = back(*q) - *e / h;
         }
         // What buttons and buckles weigh is a pull, not mass: this simulator holds badly together what
         // weighs many times the points round it.

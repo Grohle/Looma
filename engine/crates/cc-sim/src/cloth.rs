@@ -153,6 +153,9 @@ pub(crate) struct Held {
     pub pins: Vec<(u32, Vec3)>,
     /// Points tied with a thread, what each is tied to and how long the thread is, in metres.
     pub tacks: Vec<(u32, Tied, f32)>,
+    /// Which of them have come together: they hold whatever pulls on them, like a seam that is sewn.
+    /// The others are still being drawn in, no faster than a seam closes.
+    pub tied: Vec<bool>,
     /// The cloth held in a hand, if any: `(point, weight, offset from the hand)` for every point
     /// in the hand's grip, and where the hand is (metres).
     pub grip: Vec<(u32, f32, Vec3)>,
@@ -189,8 +192,20 @@ impl Held {
         }
     }
 
+    /// Notes which tacks have come together.
+    fn tie(&mut self, pos: &[Vec3]) {
+        self.tied.resize(self.tacks.len(), false);
+        for (tied, &(i, to, thread)) in self.tied.iter_mut().zip(&self.tacks) {
+            let end = match to {
+                Tied::Point(j) => pos[j as usize],
+                Tied::Place(p) => p,
+            };
+            *tied |= pos[i as usize].distance(end) - thread <= SEAM_HOLD;
+        }
+    }
+
     pub fn pull_seams(&self, pos: &mut [Vec3], inv_mass: &[f32], dt: f32) {
-        for &(i, to, thread) in &self.tacks {
+        for (k, &(i, to, thread)) in self.tacks.iter().enumerate() {
             let i = i as usize;
             let (end, w_end) = match to {
                 Tied::Point(j) => (pos[j as usize], inv_mass[j as usize]),
@@ -201,7 +216,8 @@ impl Held {
             if len <= thread || len < 1e-9 || w == 0.0 {
                 continue;
             }
-            let pull = d * ((len - thread).min(SEAM_SPEED * dt) / len);
+            let most = if self.tied.get(k) == Some(&true) { f32::INFINITY } else { SEAM_SPEED * dt };
+            let pull = d * ((len - thread).min(most) / len);
             pos[i] += pull * (inv_mass[i] / w);
             if let Tied::Point(j) = to {
                 pos[j as usize] -= pull * (w_end / w);
@@ -806,6 +822,7 @@ impl Cloth {
             let place = to(self.flat[i], self.pos[i] * 1000.0) * 0.001;
             (self.pos[i], self.prev[i], self.vel[i]) = (place, place, Vec3::ZERO);
         }
+        self.held.tied.clear();
         self.repackshot = None;
         self.held.sewing = self.seam_gap().1 > SEWN_GAP;
         true
@@ -869,6 +886,7 @@ impl Cloth {
         }
         self.held.easing = (self.held.easing - FRAME).max(0.0);
         self.held.skin = [doc.avatar.figure.skin.hold, doc.avatar.figure.skin.slide];
+        self.held.tie(&self.pos);
         self.frame_start.clone_from(&self.pos);
         match doc.sim.solver {
             Solver::Looma => {
@@ -941,6 +959,7 @@ impl Cloth {
         }
         self.objects.gather(&self.pos, &self.triangles);
         let mut touches: Vec<Touch> = Vec::new();
+        let mut eased = vec![Vec3::ZERO; self.pos.len()];
         for _ in 0..substeps {
             self.objects.advance(gravity, dt);
             for i in 0..self.pos.len() {
@@ -969,7 +988,13 @@ impl Cloth {
             // through it.
             self.held.pull_hand(&mut self.pos, &self.inv_mass, 0.5);
             if doc.sim.self_collision {
-                self.contacts.solve(&mut self.pos, &self.prev, &self.inv_mass, &self.triangles);
+                eased.fill(Vec3::ZERO);
+                let (prev, w) = (&self.prev, &self.inv_mass);
+                self.contacts.solve(&mut self.pos, prev, &mut eased, w, &self.triangles, dt);
+                // Put right is not moved: the step is as if it had begun there.
+                for (p, e) in self.prev.iter_mut().zip(&eased) {
+                    *p += *e;
+                }
             }
             self.objects.touch(&mut self.pos, &self.prev, &self.inv_mass);
             self.objects.stand(body);
@@ -1538,6 +1563,96 @@ mod tests {
                 p[r.clone()].iter().map(|q| q.y).sum::<f32>() / r.len() as f32
             };
             assert!(mean(1) > mean(0) + 0.8, "{solver:?}: outer at {} and inner at {}", mean(1), mean(0));
+        }
+    }
+
+    /// Two sheets of 300 and 200 mm without gravity, the second on layer 1 and `apart` mm in front of
+    /// the first. The fastest any point went (mm/s), after that many frames, and the cloth.
+    fn layers_that_touch(solver: Solver, apart: f32, frames: u32) -> (f32, Cloth) {
+        let mut doc = Document::new();
+        doc.sim.solver = solver;
+        doc.sim.gravity = 0.0;
+        add(&mut doc, "Inner", 300.0, 300.0, level(500.0));
+        add(&mut doc, "Outer", 200.0, 200.0, level(500.0 + apart));
+        doc.patterns[1].layer = 1;
+        let mut cloth = Cloth::build(&doc).unwrap();
+        let mut fastest = 0.0f32;
+        let mut was = cloth.positions_mm();
+        for _ in 0..frames {
+            cloth.step(&doc, None);
+            let now = cloth.positions_mm();
+            fastest = now.iter().zip(&was).map(|(p, q)| p.distance(*q) / FRAME).fold(fastest, f32::max);
+            was = now;
+        }
+        (fastest, cloth)
+    }
+
+    #[test]
+    fn layers_that_touch_are_put_right_not_thrown() {
+        for solver in [Solver::Looma, Solver::Repackshot] {
+            // Nearly touching, in the same place, and each on the other's wrong side.
+            for (apart, bound) in [(0.5, 120.0), (0.0, 150.0), (-2.0, 300.0), (-8.0, 700.0)] {
+                let (fastest, cloth) = layers_that_touch(solver, apart, 90);
+                let p = cloth.positions_mm();
+                assert!(fastest < bound, "{solver:?}, {apart} mm apart: {fastest} mm/s");
+                // Every point of the outer one that is over the inner is outside it.
+                let normals = cloth.normals();
+                let (inner, outer) = (&cloth.pieces[0], &cloth.pieces[1]);
+                for i in outer.first_point as usize..(outer.first_point + outer.point_count) as usize {
+                    let near = (inner.first_point as usize..inner.point_count as usize)
+                        .min_by(|&a, &b| p[a].distance(p[i]).total_cmp(&p[b].distance(p[i])))
+                        .unwrap();
+                    let off = (p[i] - p[near]).dot(normals[near]);
+                    assert!(off > -1.0, "{solver:?}, {apart} mm apart: a point {off} mm inside");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn cloth_that_nothing_pulls_stays_where_it_is() {
+        // Rounding from one unit to the other at every substep used to carry it off.
+        for solver in [Solver::Looma, Solver::Repackshot] {
+            let mut doc = Document::new();
+            doc.sim.solver = solver;
+            doc.sim.gravity = 0.0;
+            add(&mut doc, "Sheet", 200.0, 200.0, level(500.0));
+            let mut cloth = Cloth::build(&doc).unwrap();
+            let start = cloth.positions_mm();
+            (0..240).for_each(|_| cloth.step(&doc, None));
+            let off =
+                cloth.positions_mm().iter().zip(&start).map(|(p, q)| p.distance(*q)).fold(0.0, f32::max);
+            assert!(off < 1.0, "{solver:?}: it went {off} mm");
+        }
+    }
+
+    #[test]
+    fn a_pocket_hangs_from_its_tacks_on_either_side() {
+        for solver in [Solver::Looma, Solver::Repackshot] {
+            for (apart, spacing) in [(2.0, 18.0), (-4.0, 18.0), (2.0, 12.0), (-4.0, 12.0)] {
+                let mut doc = Document::new();
+                doc.sim.solver = solver;
+                doc.sim.particle_distance = spacing;
+                let at = |z: f32| Placement { origin: v3(0.0, 1000.0, z), ..Placement::default() };
+                let panel = add(&mut doc, "Panel", 240.0, 260.0, at(0.0));
+                let pocket = add(&mut doc, "Pocket", 150.0, 150.0, at(apart));
+                doc.patterns[1].layer = 1;
+                for x in [-120.0f32, -60.0, 0.0, 60.0, 120.0] {
+                    let id = doc.new_id();
+                    let (at, to) = (cc_core::math::v2(x, 130.0), v3(x, 1130.0, 0.0));
+                    doc.pins.push(cc_core::doc::Pin { id, pattern: panel, at, to });
+                }
+                for x in [-75.0f32, 0.0, 75.0] {
+                    let (id, at) = (doc.new_id(), cc_core::math::v2(x, 75.0));
+                    let to = TackEnd::Cloth { pattern: panel, at };
+                    doc.tacks.push(cc_core::doc::Tack { id, pattern: pocket, at, to, thread: 0.0 });
+                }
+                let mut cloth = Cloth::build(&doc).unwrap();
+                (0..75).for_each(|_| cloth.step(&doc, None));
+                let of = |id| cloth.point_at(id, cc_core::math::v2(0.0, 75.0)).unwrap();
+                let apart_now = of(pocket).distance(of(panel));
+                assert!(apart_now < 20.0, "{solver:?} {apart} {spacing}: {apart_now} mm from its tack");
+            }
         }
     }
 
