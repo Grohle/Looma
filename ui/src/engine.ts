@@ -419,7 +419,7 @@ export interface EngineState {
 
 export interface ParamSpec {
   name: string;
-  kind: 'length' | 'angle' | 'number' | 'integer' | 'bool' | 'text' | 'id' | 'choice' | 'points' | 'ids' | 'color';
+  kind: 'length' | 'angle' | 'number' | 'integer' | 'bool' | 'text' | 'id' | 'choice' | 'points' | 'places' | 'ids' | 'color';
   required: boolean;
   about: Label;
   options?: string[];

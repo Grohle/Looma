@@ -12,11 +12,13 @@ import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
 import { FILE_STRINGS } from './strings-files';
 import { WARE_STRINGS } from './strings-wares';
+import { DESIGN_STRINGS } from './strings-design';
 
 export type Lang = 'en' | 'es';
 
 const TABLE = {
   ...MANNEQUIN_STRINGS,
+  ...DESIGN_STRINGS,
   ...PLUGIN_STRINGS,
   ...SEWING_STRINGS,
   ...TRIM_STRINGS,

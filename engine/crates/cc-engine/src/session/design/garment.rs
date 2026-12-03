@@ -14,7 +14,7 @@ use cc_sim::tape::{Skin, Spot};
 
 /// What becomes of a line drawn on the cloth.
 pub const BECOMES: &[&str] = &["baseline", "inner", "cut", "cut-sew"];
-/// An end this near the outline (millimetres) is taken to be on it.
+/// An end this near the outline (millimetres) is taken to be on it, unless another reach is asked for.
 const ON_RIM: f32 = 7.0;
 /// How far a line drawn over the waves of the cloth may be from what it is drawn as.
 const LOOSE: f32 = 1.2;
@@ -214,6 +214,7 @@ impl Session {
         let curves = a.ids("curves", limits::MAX_POINTS)?;
         let closed = a.flag("closed")?.unwrap_or(false);
         let seen = a.flag("seen")?.unwrap_or(false);
+        let reach = a.number("reach", 0.0, 60.0)?.unwrap_or(ON_RIM);
         let n = places.len();
         if n < if closed { 3 } else { 2 } {
             return Err(CommandError::bad("a line takes two places at least, and a shape three"));
@@ -229,7 +230,7 @@ impl Session {
             .collect::<Result<_, _>>()?;
         let open_end = |k: usize| !closed && (k == 0 || k + 1 == n);
         let at: Vec<Vec2> = (0..n)
-            .map(|k| if open_end(k) { self.to_rim(on[k].0, on[k].1, ON_RIM) } else { on[k].1 })
+            .map(|k| if open_end(k) { self.to_rim(on[k].0, on[k].1, reach) } else { on[k].1 })
             .collect();
         let round = |k: usize| curves.contains(&(k as u32)) && !open_end(k);
         // From corner to corner; a shape without one begins at its first point.
@@ -657,18 +658,24 @@ impl Session {
                 .with("point", l.points[k].id.into())
                 .with("length", geom::polyline_length(&line).into())
         });
-        let points = l.points.iter().map(|p| {
+        let point = |id: Id, q: Vec2, curve: bool| {
             Json::obj()
-                .with("point", p.id.into())
-                .with("at", triple(lie.at(p.p).0))
-                .with("x", p.p.x.into())
-                .with("y", p.p.y.into())
-        });
+                .with("point", id.into())
+                .with("at", triple(lie.at(q).0))
+                .with("x", q.x.into())
+                .with("y", q.y.into())
+                .with("curve", curve.into())
+        };
+        // The corners, and the points an edge passes through without one, by the corner it starts at.
+        let mut points: Vec<Json> = l.points.iter().map(|p| point(p.id, p.p, false)).collect();
+        for p in l.points.iter().take(l.edge_count()).filter(|p| !p.bezier) {
+            points.extend(p.curve.iter().map(|&q| point(p.id, q, true)));
+        }
         Ok(Json::obj()
             .with("pattern", pattern.into())
             .with("length", geom::polyline_length(&l.polyline()).into())
             .with("edges", Json::Arr(edges.collect()))
-            .with("points", Json::Arr(points.collect())))
+            .with("points", Json::Arr(points)))
     }
 
     /// The baselines, where they lie on the cloth, as pairs of points.

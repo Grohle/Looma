@@ -502,6 +502,7 @@ export function roomOverlay(app: App, view: View3d): HTMLElement[] {
       cardButton(app, 'map', 'map', t('card.map')),
       cardButton(app, 'measures', 'tape', t('card.measures')),
       cardButton(app, 'arrange', 'arrange', t('card.arrange')),
+      cardButton(app, 'design', 'pen', t('card.design')),
     );
   };
   app.subscribe((change) => {

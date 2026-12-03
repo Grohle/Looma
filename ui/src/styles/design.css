@@ -1,0 +1,117 @@
+/* What designing in the fitting room draws over it, and its card. */
+
+.design-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.design-marks path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.design-marks .design-preview {
+  stroke: var(--ink-0);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.design-marks .design-stroke {
+  stroke: var(--ink-0);
+  stroke-width: 2;
+}
+
+.design-marks .design-guide {
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 3;
+  opacity: 0.8;
+}
+
+.design-marks .design-straight {
+  stroke: var(--ink-0);
+  stroke-width: 2.5;
+}
+
+.design-marks .design-centre {
+  stroke: var(--ink-0);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  opacity: 0.7;
+}
+
+.design-marks .design-picked {
+  stroke: var(--ink-0);
+  stroke-width: 3;
+}
+
+.design-marks .design-area {
+  stroke: var(--ink-0);
+  stroke-width: 3;
+  fill: var(--soft);
+}
+
+.design-marks .design-point {
+  fill: var(--bg-0);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+}
+
+.design-marks .design-point.curve {
+  fill: var(--ink-2);
+}
+
+.design-marks .design-point.picked,
+.design-marks .design-point.first {
+  fill: var(--ink-0);
+}
+
+.design-marks .design-length {
+  fill: var(--ink-0);
+  paint-order: stroke;
+  stroke: var(--viewport-bg);
+  stroke-width: 3px;
+  font-size: var(--fs-aux);
+}
+
+.design-hint {
+  font-size: var(--fs-label);
+}
+
+.design-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  max-height: 180px;
+  overflow: auto;
+}
+
+.design-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-width: 0;
+  padding: var(--s1) var(--s2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.design-row.picked {
+  border-color: var(--ink-0);
+}
+
+.design-row-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

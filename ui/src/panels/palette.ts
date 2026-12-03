@@ -108,8 +108,8 @@ function commandForm(app: App, spec: CommandSpec, close: () => void, runWith?: (
       control = el;
       setters.set(p.name, (v) => (el.value = Array.isArray(v) ? v.join(', ') : ''));
       readers.push(() => (el.value.trim() === '' ? null : [p.name, el.value.split(/[\s,]+/).filter(Boolean).map(Number)]));
-    } else if (p.kind === 'points') {
-      const el = h('textarea', { class: 'text-input', rows: 2, placeholder: '[[0,0],[300,0],[300,400]]' });
+    } else if (p.kind === 'points' || p.kind === 'places') {
+      const el = h('textarea', { class: 'text-input', rows: 2, placeholder: p.kind === 'points' ? '[[0,0],[300,0],[300,400]]' : '[[0,1200,150],[80,1150,140]]' });
       control = el;
       setters.set(p.name, (v) => (el.value = JSON.stringify(v)));
       readers.push(() => (el.value.trim() === '' ? null : [p.name, JSON.parse(el.value)]));

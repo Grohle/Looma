@@ -523,6 +523,6 @@ export function roomOverlayLayer(app: App, view: View3d, showCloth: () => void):
 }
 
 /** The button that opens one of the cards over the room. */
-export function cardButton(app: App, card: 'view' | 'map' | 'measures' | 'arrange', name: Parameters<typeof iconButton>[0], label: string): HTMLButtonElement {
+export function cardButton(app: App, card: 'view' | 'map' | 'measures' | 'arrange' | 'design', name: Parameters<typeof iconButton>[0], label: string): HTMLButtonElement {
   return iconButton(name, label, () => app.setUi({ roomCard: app.ui.roomCard === card ? null : card }), { pressed: app.ui.roomCard === card, size: 20 });
 }

@@ -57,7 +57,7 @@ export interface UiState {
    */
   roomTool: 'hand' | 'pin' | 'line' | 'ring' | 'height' | 'probe' | 'place' | 'note' | 'sketch';
   /** The card open over the fitting room. */
-  roomCard: 'view' | 'map' | 'measures' | 'arrange' | null;
+  roomCard: 'view' | 'map' | 'measures' | 'arrange' | 'design' | null;
   /** Which handle is out when moving and turning have one each. */
   gizmo: 'select' | 'move' | 'rotate';
   /** The chosen measure, and what the next one is taken on and how. */

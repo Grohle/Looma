@@ -232,6 +232,7 @@ export function checkArguments(action: PluginAction, args: Record<string, unknow
       color: (x: unknown) => typeof x === 'string' && /^#[0-9a-fA-F]{6}$/.test(x),
       choice: (x: unknown) => (p.options ?? []).includes(x as string),
       points: (x: unknown) => Array.isArray(x) && x.length <= 10_000 && x.every((q) => Array.isArray(q) && q.length === 2 && q.every(finite)),
+      places: (x: unknown) => Array.isArray(x) && x.length <= 10_000 && x.every((q) => Array.isArray(q) && q.length === 3 && q.every(finite)),
       ids: (x: unknown) => Array.isArray(x) && x.length <= 10_000 && x.every((id) => Number.isInteger(id) && (id as number) >= 0),
     }[p.kind](v);
     if (!fine) throw new Error(`the argument '${p.name}' is not a valid ${p.kind}`);

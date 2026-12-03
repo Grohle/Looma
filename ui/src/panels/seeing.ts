@@ -8,6 +8,7 @@ import type { Label } from '../engine';
 import { type LookData, type MeasureData, SHOWN, type Standing } from '../seeing';
 import { t } from '../strings';
 import type { View3d } from '../view3d';
+import { designCard } from './design';
 import { formatLength } from './inspector';
 
 type Options<T extends string> = { value: T; label: string }[];
@@ -334,7 +335,7 @@ export function roomCard(app: App, view: View3d): HTMLElement {
     root.setAttribute('aria-label', t(`card.${card}`));
     const top = body.scrollTop;
     const open = body.querySelector('details')?.open;
-    setChildren(body, card === 'view' ? displayCard(app, view) : card === 'map' ? mapCard(app) : card === 'measures' ? measuresCard(app) : arrangeCard(app));
+    setChildren(body, card === 'view' ? displayCard(app, view) : card === 'map' ? mapCard(app) : card === 'measures' ? measuresCard(app) : card === 'design' ? designCard(app) : arrangeCard(app));
     const details = body.querySelector('details');
     if (open && details) details.open = true;
     body.scrollTop = shown === card ? top : 0;

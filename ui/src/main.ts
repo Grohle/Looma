@@ -18,6 +18,7 @@ import './styles/nest.css';
 import './styles/files.css';
 import './styles/wares.css';
 import './styles/stage.css';
+import './styles/design.css';
 import './styles/responsive.css';
 
 import { App, type Layout, type Theme, TOOLS } from './app';
@@ -53,6 +54,7 @@ import { tieGrab, tintProps } from './wares';
 import { artGizmo, artGrab } from './art-tools';
 import { chosenGraphics, copyGraphics } from './artwork';
 import { copyFabric, pasteFabric } from './panels/fabrics';
+import { type DesignLayer, designLayer } from './design3d';
 import { View2d } from './view2d';
 import { numberHelp } from './controls';
 import { restoreDesk, startingGarment } from './desk';
@@ -117,6 +119,7 @@ async function boot(): Promise<void> {
   let sewing: SewingLayer | null = null;
   let overlay: RoomOverlay | null = null;
   let stage: StageRoom | null = null;
+  let designing: DesignLayer | null = null;
   try {
     view3d = new View3d(roomCanvas);
   } catch {
@@ -288,6 +291,8 @@ async function boot(): Promise<void> {
   const grab = (ray: Ray): Hold | null => {
     if (!view3d) return null;
     if (stage?.click(ray)) return { move: () => undefined, end: () => undefined };
+    const drawn = designing?.grab(ray);
+    if (drawn !== undefined) return drawn;
     const own = overlay?.grab(ray);
     if (own !== undefined) return own;
     if (app.state.garment.patterns.length === 0) return null;
@@ -371,6 +376,16 @@ async function boot(): Promise<void> {
     view.onHover = (ray) => {
       over.hover(ray);
       threads.hover(ray);
+    designing = designLayer(app, view, () => showCloth(true));
+    const [marks, drawn, lines] = [joints, view.onDraw, designing];
+    view.onDraw = () => {
+      drawn?.();
+      marks.draw();
+      lines.draw();
+    };
+    view.onHover = (ray) => {
+      over.hover(ray);
+      lines.hover(ray);
     };
     view.onCamera = () => {
       const c = view.cameraData;
@@ -417,6 +432,7 @@ async function boot(): Promise<void> {
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, view3d ? sewBar(app) : null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, joints?.node ?? null, designing?.node ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(

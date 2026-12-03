@@ -104,6 +104,17 @@ fn a_line_drawn_over_a_seam_is_a_line_of_each_piece() {
     let l = &piece(s.doc(), b).inner[1];
     assert!(l.closed && (geom::signed_area(&l.polyline()) - 2500.0).abs() < 30.0);
     fails(&mut s, "draw.on-garment", r#"{"places":[[50,950,600]]}"#);
+    // An end that stops short of the outline goes onto it when asked to reach that far.
+    let short = r#"{"places":[[-185,1100,600],[-120,1100,600]]"#;
+    let out = run(&mut s, "draw.on-garment", &format!("{short}}}"));
+    let first = |s: &Session, out: &Json| {
+        let id = ids(out, "lines")[0];
+        piece(s.doc(), a).inner.iter().find(|l| l.id == id).unwrap().points[0].p
+    };
+    near(first(&s, &out), v2(-85.0, 100.0));
+    let out = run(&mut s, "draw.on-garment", &format!(r#"{short},"reach":20}}"#));
+    near(first(&s, &out), v2(-100.0, 100.0));
+    fails(&mut s, "draw.on-garment", &format!(r#"{short},"reach":100}}"#));
     // Picked again on the cloth.
     let hit = run(&mut s, "draw.pick", r#"{"ox":-100,"oy":1008.3,"oz":2000,"dx":0,"dy":0,"dz":-1}"#);
     let first = piece(s.doc(), a).inner[0].id;
@@ -233,6 +244,21 @@ fn curve_points_are_put_on_any_edge() {
     assert_eq!(edge.curve.len(), 5);
     assert!(geom::distance_to_polyline(edge.curve[2], &before).0 < 0.01);
     fails(&mut s, "edge.add-curve-point", &format!(r#"{{"pattern":{a},"point":99999}}"#));
+    // On a line inside, where it hangs, the point it passes through is shown with its corners.
+    run(&mut s, "pattern.place", &format!(r#"{{"pattern":{a},"x":0,"y":1000,"z":600}}"#));
+    let line =
+        id_of(&run(&mut s, "line.add", &format!(r#"{{"pattern":{a},"points":[[-60,0],[60,0]]}}"#)), "line");
+    let start = piece(s.doc(), a).inner[0].points[0].id;
+    run(&mut s, "edge.add-curve-point", &format!(r#"{{"pattern":{a},"point":{start},"x":0,"y":20}}"#));
+    let drawn = run(&mut s, "draw.line", &format!(r#"{{"line":{line}}}"#));
+    let points = drawn.get("points").and_then(Json::as_array).unwrap();
+    let curve: Vec<&Json> =
+        points.iter().filter(|p| p.get("curve").and_then(Json::as_bool) == Some(true)).collect();
+    assert_eq!((points.len(), curve.len()), (3, 1));
+    assert!(
+        (number(curve[0], "y") - 20.0).abs() < 0.01
+            && (number(&drawn, "length") - 2.0 * 60f32.hypot(20.0)).abs() < 2.0
+    );
 }
 
 // ---- the pen on the mannequin --------------------------------------------------------------------
