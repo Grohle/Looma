@@ -116,7 +116,12 @@ impl Session {
         self.ensure_cloth()?;
         let body =
             if a.flag("avatar")?.unwrap_or(false) { Some(self.ensure_body().mesh.clone()) } else { None };
-        let (parts, pictures) = self.dressed_parts(body.as_ref(), a.flag("thick")?.unwrap_or(false), true)?;
+        let (mut parts, mut pictures) =
+            self.dressed_parts(body.as_ref(), a.flag("thick")?.unwrap_or(false), true)?;
+        if a.flag("one_sheet")?.unwrap_or(false) {
+            let size = a.integer("size", 256, 4096)?.unwrap_or(2048) as usize;
+            pictures = self.onto_sheet(&mut parts, size);
+        }
         let files = mesh3d::obj_set("garment", &parts, &pictures).into_iter().map(|(name, data)| {
             Json::obj().with("name", Json::str(name)).with("data", Json::str(cc_core::base64::encode(&data)))
         });

@@ -161,7 +161,7 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
     takesFiles(
       h(
         'div',
-        { class: 'list-foot' },
+        { class: 'list-foot row' },
         button(t('left.addFabric'), add, { icon: 'plus' }),
         pieces.length > 0
           ? button(t('fabrics.assignNew'), () => {

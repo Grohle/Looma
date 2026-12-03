@@ -632,3 +632,103 @@ fn a_fabric_goes_to_gltf_and_back() {
         assert!(other.fails("fabric.import-gltf", &format!(r#"{{"data":"{bad}"}}"#)).contains("glTF"));
     }
 }
+
+#[test]
+fn the_sheet_for_textures_is_laid_packed_and_baked() {
+    let mut b = Bench::new();
+    let (p, _) = b.piece(400.0, 400.0);
+    let (q, _) = b.piece(200.0, 300.0);
+    b.run("sim.settings", r#"{"particle_distance":40}"#);
+    let outline = |b: &mut Bench, k: usize| -> Vec<Vec2> {
+        let l = b.run("uv.layout", "{}");
+        let line = l.get("pieces").unwrap().as_array().unwrap()[k]
+            .get("outline")
+            .unwrap()
+            .as_array()
+            .unwrap()
+            .to_vec();
+        line.chunks(2).map(|c| v2(c[0].as_f32().unwrap(), c[1].as_f32().unwrap())).collect()
+    };
+    let overlapping =
+        |b: &mut Bench| b.run("uv.layout", "{}").get("overlapping").unwrap().as_array().unwrap().len();
+    // As on the table: both inside the first tile, in proportion.
+    let (lo, hi) = geom::bounds(&[outline(&mut b, 0), outline(&mut b, 1)].concat());
+    assert!(lo.x >= 0.0 && lo.y >= 0.0 && hi.x <= 1.0 && hi.y <= 1.0 && hi.x - lo.x > 0.97);
+    assert_eq!(overlapping(&mut b), 0);
+    let before = outline(&mut b, 1);
+    b.run("uv.move", &format!(r#"{{"patterns":[{q}],"du":-0.5}}"#));
+    let moved = outline(&mut b, 1);
+    assert!((before[0].x - moved[0].x - 0.5).abs() < 1e-5);
+    assert_eq!(overlapping(&mut b), 2);
+    b.run("uv.fit", r#"{"margin":0.1}"#);
+    let (lo, hi) = geom::bounds(&[outline(&mut b, 0), outline(&mut b, 1)].concat());
+    assert!((lo.x.min(lo.y) - 0.1).abs() < 1e-4 && (hi.x.max(hi.y) - 0.9).abs() < 1e-4, "{lo:?} {hi:?}");
+    let filled =
+        b.run("uv.pack", r#"{"padding":0.01,"fidelity":4}"#).get("filled").and_then(Json::as_f32).unwrap();
+    assert!(filled > 0.5 && overlapping(&mut b) == 0, "{filled}");
+    let (a, c) = (outline(&mut b, 0), outline(&mut b, 1));
+    let ratio = geom::signed_area(&a) / geom::signed_area(&c);
+    assert!((ratio - 16.0 / 6.0).abs() < 0.01, "{ratio}");
+    let (lo, hi) = geom::bounds(&[a, c].concat());
+    assert!(lo.x > 0.005 && lo.y > 0.005 && hi.x < 0.995 && hi.y < 0.995);
+    let even = b.run("uv.pack", r#"{"keep_scale":false,"thorough":true,"tile_u":1}"#);
+    assert!(even.get("filled").and_then(Json::as_f32).unwrap() > 0.5);
+    let (a, c) = (outline(&mut b, 0), outline(&mut b, 1));
+    assert!((geom::signed_area(&a) / geom::signed_area(&c) - 1.0).abs() < 0.01 && geom::bounds(&a).0.x > 1.0);
+    b.run("uv.reset", "{}");
+    assert!(b.doc().artwork.uv.is_empty());
+    b.run("uv.area", r#"{"left":-200,"bottom":-200,"size":800}"#);
+    assert!(b.fails("uv.area", r#"{"size":5}"#).contains("size"));
+
+    // Baked: the piece in the colours of its picture, the graphic over it, nothing elsewhere.
+    let f = b.doc().fabrics[0].id;
+    let blue = add(&mut b, &file(4, 4, |_, _| [0, 0, 255, 255]), "blue.png");
+    let red = add(&mut b, &file(4, 4, |_, _| [255, 0, 0, 255]), "red.png");
+    b.run("fabric.set-map", &format!(r#"{{"fabric":{f},"image":{blue}}}"#));
+    b.run("graphic.add", &format!(r#"{{"pattern":{p},"image":{red},"width":100}}"#));
+    b.run("fabric.update", &format!(r#"{{"fabric":{f},"roughness":0.5}}"#));
+    let files = b.run("uv.bake", r#"{"maps":"color,roughness","size":128,"fill":2}"#);
+    let files = files.get("files").and_then(Json::as_array).unwrap().to_vec();
+    let read = |k: usize| {
+        let data = cc_core::base64::decode(files[k].get("data").and_then(Json::as_str).unwrap()).unwrap();
+        cc_core::image::decode(&data).unwrap().pixels
+    };
+    let (color, rough) = (read(0), read(1));
+    let at = b.pattern(p).position;
+    let spot = |q: Vec2| {
+        let u = (at + q + v2(200.0, 200.0)) * (1.0 / 800.0);
+        ((u.x * 128.0) as i32, ((1.0 - u.y) * 128.0) as i32)
+    };
+    let seen = |p: &Pixels, q: Vec2| p.at(spot(q).0, spot(q).1);
+    assert_eq!(
+        (seen(&color, v2(0.0, 0.0)), seen(&color, v2(150.0, 150.0))),
+        ([255, 0, 0, 255], [0, 0, 255, 255])
+    );
+    assert_eq!((seen(&rough, v2(150.0, 0.0))[0], seen(&color, v2(0.0, 300.0))[3]), (128, 0));
+    assert!(b.fails("uv.bake", r#"{"maps":"soul"}"#).contains("cannot be baked"));
+    let lines = b.run("uv.snapshot", r##"{"size":256,"color":"#ff0000"}"##);
+    let data = lines.get("files").unwrap().as_array().unwrap()[0]
+        .get("data")
+        .and_then(Json::as_str)
+        .unwrap()
+        .to_string();
+    let lines = cc_core::image::decode(&cc_core::base64::decode(&data).unwrap()).unwrap().pixels;
+    let drawn = lines.rgba.chunks_exact(4).filter(|c| c[3] > 128).count();
+    assert!(drawn > 500 && drawn < 256 * 256 / 3, "{drawn}");
+    // The whole garment with one set of pictures.
+    let set = b.run("export.obj-set", r#"{"one_sheet":true,"size":256}"#);
+    let names: Vec<&str> = set
+        .get("files")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|f| f.get("name")?.as_str())
+        .collect();
+    assert_eq!(
+        names,
+        ["garment.obj", "garment.mtl", "garment_color.png", "garment_surface.png", "garment_normal.png"]
+    );
+    b.run("fabric.set-texture", &format!(r#"{{"fabric":{f},"mapping":"unified","repeat_u":0.5}}"#));
+    assert_eq!(b.doc().production.roll(f).repeat, Vec2::ZERO);
+}

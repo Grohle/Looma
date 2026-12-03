@@ -66,7 +66,7 @@ export const FABRIC_STRINGS = {
   'sides.swap': ['Swap front and back', 'Intercambiar derecho y revés'],
 
   'maps.title': ['Pictures', 'Imágenes'],
-  'maps.none': ['None', 'Ninguna'],
+  'maps.none': ['No', 'No'],
   'maps.open': ['Choose pictures', 'Elegir imágenes'],
   'maps.make': ['Make it from the colour picture', 'Crearla de la imagen de color'],
   'maps.makeAll': ['Make the other maps', 'Crear los demás mapas'],
@@ -76,7 +76,7 @@ export const FABRIC_STRINGS = {
   'map.roughness': ['Roughness', 'Rugosidad'],
   'map.metalness': ['Metal', 'Metal'],
   'map.opacity': ['Opacity', 'Opacidad'],
-  'map.height': ['Height', 'Altura'],
+  'map.height': ['Height map', 'Mapa de altura'],
   'map.wash': ['Wash', 'Lavado'],
   'mapHint.color': ['The design, in its own colours. Several files called Name_COL, Name_NRM, Name_ROUGH… can be chosen or dropped together.', 'El dibujo, con sus colores. Se pueden elegir o soltar juntos varios archivos llamados Nombre_COL, Nombre_NRM, Nombre_ROUGH…'],
   'mapHint.normal': ['A normal map: it leans the light as if the cloth had relief.', 'Un mapa de normales: inclina la luz como si la tela tuviera relieve.'],

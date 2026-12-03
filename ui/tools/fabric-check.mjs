@@ -1,0 +1,310 @@
+// Fabrics, textures and graphics in a real browser, used as a person would: builds nothing (run
+// "npm run build" first) and needs the Chrome that is installed.
+//
+//   node tools/fabric-check.mjs
+//
+// A shirt is dressed in a tartan chosen from a file, its design moved, scaled and turned on the table and
+// in the fitting room, a graphic placed, moved, resized, cropped and copied, materials changed, a fabric
+// saved and opened. Pictures are left in out/fabric-check/.
+
+import { spawn } from 'node:child_process';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { connect, sleep } from './browser.mjs';
+import { arrow, lace, png, tartan } from './patterns.mjs';
+import { findChrome, serve } from './screenshot.mjs';
+
+const ui = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(ui, '..', 'out', 'fabric-check');
+const PORT = 9900 + (process.pid % 90);
+let passed = 0;
+const problems = [];
+function check(what, ok, detail = '') {
+  if (ok) passed += 1;
+  else problems.push(what);
+  console.log(`${ok ? 'ok ' : 'NO '} ${what}${ok || detail === '' ? '' : `: ${detail}`}`);
+}
+
+async function main() {
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(join(out, 'saved'), { recursive: true });
+  const files = { 'tartan_COL.png': tartan(), 'tartan_ROUGH.png': png(60, 60, (x, y) => [90 + ((x + y) % 60) * 2, 90 + ((x + y) % 60) * 2, 90 + ((x + y) % 60) * 2, 255]), 'arrow.png': arrow(), 'lace.png': lace(), 'broken.png': tartan().subarray(0, 400) };
+  for (const [name, data] of Object.entries(files)) writeFileSync(join(out, name), data);
+  const server = await serve(join(ui, 'dist'));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const profile = join(out, 'profile');
+  const chrome = spawn(findChrome(), ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+  try {
+    let page;
+    for (let i = 0; i < 100 && !page; i++) {
+      page = await connect(PORT).catch(() => null);
+      if (!page) await sleep(100);
+    }
+    const { send, run, until, on } = page;
+    const errors = [];
+    let next = [];
+    on('Page.javascriptDialogOpening', () => void send('Page.handleJavaScriptDialog', { accept: true }).catch(() => undefined));
+    on('Runtime.exceptionThrown', (e) => errors.push(e.exceptionDetails.exception?.description ?? e.exceptionDetails.text));
+    on('Page.fileChooserOpened', (e) => void send('DOM.setFileInputFiles', { files: next.map((n) => join(out, n)), backendNodeId: e.backendNodeId }));
+    await send('Page.enable');
+    await send('Runtime.enable');
+    await send('DOM.enable');
+    await send('Page.setInterceptFileChooserDialog', { enabled: true });
+    // Saving goes to the browser's downloads: what is written is kept here instead.
+    await send('Page.addScriptToEvaluateOnNewDocument', { source: 'window.kept = []; delete window.showSaveFilePicker; const make = URL.createObjectURL.bind(URL); URL.createObjectURL = (b) => { window.kept.push(b); return make(b); };' });
+    await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
+    const picture = async (name) => writeFileSync(join(out, `${name}.png`), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+    const open = async (query) => {
+      await send('Page.navigate', { url: `${base}?${query}` });
+      await sleep(200);
+      await until('the interface starts', "return document.querySelector('#app')?.dataset.ready === '1'");
+      await sleep(300);
+    };
+    const mouse = (type, x, y, extra = {}) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1, ...extra });
+    const drag = async (from, to, extra) => {
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: from[0], y: from[1], ...extra });
+      await mouse('mousePressed', ...from, extra);
+      for (let i = 1; i <= 6; i++) await mouse('mouseMoved', from[0] + ((to[0] - from[0]) * i) / 6, from[1] + ((to[1] - from[1]) * i) / 6, extra);
+      await mouse('mouseReleased', ...to, extra);
+      await sleep(80);
+    };
+    const click = (p, extra) => drag(p, p, extra);
+    const key = async (k, code = k, extra = {}) => {
+      await run('document.activeElement?.blur()');
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, ...(k.length === 1 ? { text: k } : {}), ...extra });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, ...extra });
+      await sleep(80);
+    };
+    const box = (selector) => run(`const r = document.querySelector('${selector}').getBoundingClientRect(); return [r.left, r.top, r.width, r.height];`);
+    const press = async (selector, text) => {
+      const done = await run(`const e = [...document.querySelectorAll(${JSON.stringify(selector)})].find((x) => (x.textContent.trim() || x.getAttribute('aria-label')) === ${JSON.stringify(text)}); e?.click(); return !!e;`);
+      if (!done) throw new Error(`there is no "${text}" in ${selector}: ${await run(`return [...document.querySelectorAll(${JSON.stringify(selector)})].map((e) => e.textContent || e.getAttribute('aria-label')).join(' | ')`)}`);
+      await sleep(120);
+    };
+    const label = (text) => `[...document.querySelectorAll('.panel-right .field')].find((e) => e.querySelector('.field-label').textContent === ${JSON.stringify(text)})`;
+    const value = (text) => run(`const f = ${label(text)}; const s = f?.querySelector('select'); return s ? s.selectedOptions[0]?.textContent : (f?.querySelector('input')?.value ?? f?.querySelector('[aria-checked]')?.getAttribute('aria-checked') ?? f?.textContent);`);
+    const type = async (text, v) => {
+      await run(`const i = ${label(text)}.querySelector('input'); i.value = ${JSON.stringify(v)}; i.dispatchEvent(new Event(i.type === 'color' ? 'input' : 'change'));`);
+      await sleep(120);
+    };
+    const pick = async (text, option) => {
+      await run(`const s = ${label(text)}.querySelector('select'); s.selectedIndex = [...s.options].findIndex((o) => o.textContent === ${JSON.stringify(option)}); s.dispatchEvent(new Event('change'));`);
+      await sleep(150);
+    };
+    const flip = async (text) => {
+      await run(`${label(text)}.querySelector('[role=switch]').click()`);
+      await sleep(120);
+    };
+    /** What a canvas shows at a place of the page, as the mean of a small square. */
+    const color = async ([x, y]) => {
+      const shot = (await send('Page.captureScreenshot', { format: 'png', clip: { x: x - 4, y: y - 4, width: 8, height: 8, scale: 1 } })).data;
+      return run(`const i = new Image(); i.src = 'data:image/png;base64,${shot}'; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, 8, 8).data; const m = [0, 0, 0]; for (let k = 0; k < 64; k++) for (let j = 0; j < 3; j++) m[j] += d[k * 4 + j] / 64; return m.map(Math.round);`);
+    };
+    const shown = (view) => run(`const c = document.querySelector('.view-${view} canvas'); return c.toDataURL().length + ':' + c.toDataURL().slice(-400);`);
+    const inspector = () => run("return document.querySelector('.panel-right .panel-body').innerText");
+
+    await open('block=t-shirt&lang=en&theme=dark&layout=both&settle=1&drape=1');
+    await until('it is draped', "return document.querySelector('#app')?.dataset.settled === '1'", 120_000);
+    const before = [await shown('table'), await shown('room')];
+
+    // ---- pictures on a fabric
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    next = ['broken.png'];
+    await run(`${label('Colour')}; [...document.querySelectorAll('.panel-right .map-field .icon-btn')].find((b) => b.title === 'Choose pictures').click()`);
+    await sleep(400);
+    check('a damaged picture is refused with the reason', /PNG.*(early|damaged)/.test(await run("return document.querySelector('.toast')?.textContent ?? ''")), await run("return document.querySelector('.toast')?.textContent ?? ''"));
+    next = ['tartan_COL.png', 'tartan_ROUGH.png'];
+    await run("[...document.querySelectorAll('.panel-right .map-field .icon-btn')].find((b) => b.title === 'Choose pictures').click()");
+    await sleep(700);
+    const after = [await shown('table'), await shown('room')];
+    check('two files chosen together find their places by name', /tartan_ROUGH/.test(await value('Roughness')) && /tartan_COL/.test(await run("return [...document.querySelectorAll('.panel-right .map-field select')][0].selectedOptions[0].textContent")));
+    check('the table and the fitting room show it', before[0] !== after[0] && before[1] !== after[1]);
+    check('it is as large as its file says: 60 mm', Math.abs(Number(await value('Width')) - 6) < 0.05, await value('Width'));
+    await picture('tartan');
+    await type('Width', '12');
+    check('its height follows its width', Math.abs(Number(await value('Height')) - 12) < 0.05, await value('Height'));
+    check('and can be given as a share of the file’s', Math.abs(Number(await value('Width of the file’s')) - 200) < 0.5, await value('Width of the file’s'));
+    await type('Angle', '30');
+    const turned = await shown('room');
+    check('turning it is seen in the fitting room', turned !== after[1]);
+    await type('Angle', '0');
+    await type('Width', '6');
+
+    // ---- by hand on the table
+    const [tx, ty, tw, th] = await box('.view-table');
+    await key('t', 'KeyT');
+    // The front is the first piece from the left.
+    const front = await run("const c = document.querySelector('.view-table canvas'); return [c.clientWidth * 0.26, c.clientHeight * 0.5];").then((p) => [tx + p[0], ty + p[1]]);
+    await click(front);
+    check('a click with the tool selects the piece', /Fabric on the piece/i.test(await inspector()));
+    check('the gizmo is out in both views', (await run("return [...document.querySelectorAll('.art-gizmo')].filter((e) => !e.hidden).length")) === 2);
+    const whole = await shown('table');
+    const x = await value('Across the fabric');
+    await drag(front, [front[0] + 12, front[1]]);
+    check('dragging slides the design on that piece', x !== (await value('Across the fabric')) && whole !== (await shown('table')), `${x} ${await value('Across the fabric')}`);
+    await key('z', 'KeyZ', { modifiers: 2 });
+    check('one undo takes the whole drag back', x === (await value('Across the fabric')), `${x} ${await value('Across the fabric')}`);
+    const handle = (view, name) => run(`const r = document.querySelector('.view-${view} .gizmo-${name} .gizmo-reach').getBoundingClientRect(); const s = document.querySelector('.view-${view} .art-gizmo svg').getBoundingClientRect(); return ${name === 'turn' || name === 'grain' ? `[s.left + s.width / 2 + 27, s.top + s.height / 2 ${name === 'turn' ? '-' : '+'} 27]` : "[(r.left + r.right) / 2, (r.top + r.bottom) / 2]"};`);
+    const read = () => run("return document.querySelector('.view-table .gizmo-read').textContent");
+    const first = await read();
+    let h = await handle('table', 'both');
+    await drag(h, [h[0] + 20, h[1] - 20]);
+    check('the diagonal arrow scales it both ways', /^(\d+\.\d) × \1 mm/.test(await read()) && first !== (await read()), `${first} / ${await read()}`);
+    h = await handle('table', 'width');
+    await drag(h, [h[0] + 20, h[1]]);
+    check('the flat arrow only its width', !/^(\d+\.\d) × \1 mm/.test(await read()), await read());
+    h = await handle('room', 'turn');
+    await drag(h, [h[0] - 25, h[1] - 14], { modifiers: 8 });
+    check('the arc turns it, in steps of 45° with Shift', / 45°| 90°/.test(await read()), await read());
+    h = await handle('table', 'grain');
+    await drag(h, [h[0] - 20, h[1] + 12]);
+    check('the lower arc turns the grain of the piece', Math.abs(Number(await value('Grain'))) > 5 || Math.abs(Number(await run(`return ${label('Grain')}?.querySelector('input').value ?? 0`))) > 5, await value('Grain'));
+    h = await handle('table', 'turn');
+    await mouse('mousePressed', ...h, { button: 'right', buttons: 2 });
+    await mouse('mouseReleased', ...h, { button: 'right', buttons: 0 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: h[0], y: h[1] });
+    await sleep(100);
+    await run("const i = document.querySelector('.art-ask input'); i.value = '10'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));");
+    await sleep(100);
+    check('the right button asks for the number', / 10°/.test(await read()), await read());
+    await picture('gizmo');
+    await press('.panel-right .btn', 'Grain to Y');
+    check('the grain is lined up with the table', Math.abs(Number(await run(`return ${label('Grain')}.querySelector('input').value`))) < 0.05);
+
+    // ---- in the fitting room
+    await key('1', 'Digit1');
+    await sleep(200);
+    const [rx, ry, rw, rh] = await box('.view-room');
+    const room = (u, v) => [rx + rw * u, ry + rh * v];
+    await click(room(0.5, 0.4));
+    const piece = await run("return document.querySelector('.panel-right .panel-title').textContent");
+    const slid = await value('Across the fabric');
+    await drag(room(0.5, 0.4), room(0.54, 0.42));
+    check('the design is slid on the garment too', slid !== (await value('Across the fabric')), `${piece}: ${slid} ${await value('Across the fabric')}`);
+
+    // ---- graphics
+    await key('j', 'KeyJ');
+    next = ['arrow.png'];
+    await press('.help-card .chip', 'Add graphic…');
+    await sleep(500);
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: front[0], y: front[1] });
+    await sleep(80);
+    await picture('guides');
+    await click(front);
+    check('a click puts the graphic on the piece', /PLACE AND SIZE/i.test(await inspector()), (await inspector()).slice(0, 200));
+    await type('Width', '14');
+    const at = await value('X');
+    await drag(front, [front[0] + 14, front[1] - 10]);
+    check('it is moved by dragging it', at !== (await value('X')), `${at} ${await value('X')}`);
+    const spot = [front[0] + 14, front[1] - 10];
+    const corner = await run("const s = window.devicePixelRatio; return s;");
+    check('one picture element a pixel', corner === 1);
+    // How many pixels a centimetre is: read from the move just made.
+    const perCm = 14 / (Number(await value('X')) - Number(at));
+    const half = (14 * perCm) / 2;
+    const w = Number(await value('Width'));
+    await drag([spot[0] + half, spot[1] + half], [spot[0] + half + 8, spot[1] + half + 8]);
+    check('its corner resizes it', Number(await value('Width')) > w + 0.5, `${w} ${await value('Width')}`);
+    await key('z', 'KeyZ', { modifiers: 2 });
+    await drag([spot[0], spot[1] - half - 24], [spot[0] + 40, spot[1] - 20]);
+    check('the circle turns it', Math.abs(Number(await value('Angle'))) > 20, await value('Angle'));
+    await key('z', 'KeyZ', { modifiers: 2 });
+    await press('.help-card .chip', 'Distances');
+    check('the distances to the outline are shown', /^\d/.test(await value('Left')));
+    await type('Left', '10');
+    check('and typed', Math.abs(Number(await value('Left')) - 10) < 0.06, await value('Left'));
+    await picture('distances');
+    await press('.help-card .chip', 'Crop');
+    await type('X', '0');
+    await type('Y', '0');
+    await sleep(100);
+    await flip('Cropped');
+    await type('Left', '25');
+    const left = await run("return [...document.querySelectorAll('.panel-right .field')].filter((e) => e.querySelector('.field-label').textContent === 'Left').map((e) => e.querySelector('input').value).join(' ')");
+    check('the crop is on', (await value('Cropped')) === 'true', left);
+    await key('Escape', 'Escape');
+    await flip('Over the seams');
+    check('it can go over seams', (await value('Over the seams')) === 'true');
+    await key('c', 'KeyC', { modifiers: 2 });
+    const back = [tx + tw * 0.55, front[1]];
+    await click(back);
+    check('a copy is put on another piece', /Back/.test(await inspector()), (await inspector()).slice(0, 80));
+    await press('.panel-left .tab', 'Graphics2');
+    check('the list has the style and both', (await run("return document.querySelectorAll('.panel-left .list-row').length")) >= 3);
+    await picture('graphics');
+    await click(room(0.5, 0.38));
+    await key('Escape', 'Escape');
+
+    // ---- materials
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    const looks = new Set();
+    for (const kind of ['Silk or satin', 'Velvet', 'Leather', 'Metal', 'Glass', 'Glitter', 'Iridescent', 'Cartoon', 'Cotton (matte)']) {
+      await pick('Kind', kind);
+      await sleep(150);
+      looks.add(await shown('room'));
+    }
+    check('nine kinds of material, nine different garments', looks.size === 9, looks.size);
+    next = ['lace.png'];
+    await run("[...document.querySelectorAll('.panel-right .map-field .icon-btn')].find((b) => b.title === 'Choose pictures').click()");
+    await sleep(600);
+    await picture('lace');
+    const skin = await color(room(0.5, 0.4));
+    check('through lace the skin is seen', skin.every((v) => v > 60), skin.join(' '));
+    await press('.panel-right .seg button', 'Back');
+    await flip('Its own look');
+    check('the back has a look of its own', (await value('Its own look')) === 'true');
+    await press('.panel-right .seg button', 'Front');
+    next = ['arrow.png'];
+    await press('.panel-right .btn', 'Add print…');
+    await sleep(600);
+    await pick('Repeats in', 'Half drop');
+    await type('Space across', '4');
+    check('a print is over the whole fabric', (await value('Repeats in')) === 'Half drop');
+    await sleep(200);
+    await picture('print');
+
+    // ---- the library
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    await type('Item number', 'A-12');
+    await press('.panel-right .btn', 'Duplicate');
+    check('a duplicate is in the list', (await run("return document.querySelectorAll('.panel-left .fabric-row').length")) === 2);
+    await run("const i = document.querySelector('.panel-left input[type=search]'); i.value = 'a-12'; i.dispatchEvent(new Event('change'));");
+    await sleep(100);
+    check('searching looks at what is written about them', (await run("return document.querySelectorAll('.panel-left .fabric-row').length")) === 2);
+    await run("const i = document.querySelector('.panel-left input[type=search]'); i.value = ''; i.dispatchEvent(new Event('change'));");
+    await press('.panel-left .btn', 'New folder');
+    check('folders', (await run("return document.querySelectorAll('.panel-left .folder-head').length")) === 1);
+    await press('.panel-right .btn', 'Save as file…');
+    await sleep(500);
+    const saved = await run('return window.kept.length ? await window.kept.at(-1).text() : ""');
+    check('a fabric is saved with its pictures', saved.includes('looma-fabrics') && saved.includes('"file"'), saved.slice(0, 80));
+    writeFileSync(join(out, 'saved', 'cotton.looma'), saved);
+    next = [join('saved', 'cotton.looma')];
+    await press('.panel-left .btn', 'Open fabric…');
+    await sleep(700);
+    check('and opened', (await run("return document.querySelectorAll('.panel-left .fabric-row').length")) === 3);
+    await picture('library');
+
+    // ---- Spanish, light, and a phone
+    await open('block=t-shirt&lang=es&theme=light&layout=both');
+    await press('.panel-left .tab', 'Tejidos1');
+    await press('.panel-left .list-row .row-name', 'Algodón');
+    next = ['tartan_COL.png'];
+    await run("[...document.querySelectorAll('.panel-right .map-field .icon-btn')].find((b) => b.title === 'Elegir imágenes').click()");
+    await sleep(600);
+    await picture('spanish');
+    check('nothing went wrong on the way', errors.length === 0, errors.join(' | '));
+  } finally {
+    chrome.kill();
+    server.close();
+    await sleep(300);
+    rmSync(profile, { recursive: true, force: true });
+  }
+  console.log(`\n${passed} checks passed, ${problems.length} failed. Pictures in out/fabric-check/.`);
+  if (problems.length > 0) process.exit(1);
+}
+
+await main();

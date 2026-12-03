@@ -11,6 +11,7 @@ mod files;
 mod graphics;
 mod looks;
 mod pieces;
+mod uv;
 
 use super::seeing::Run;
 use super::Session;
@@ -31,6 +32,7 @@ pub use files::PARTS;
 pub use graphics::ORDERS;
 pub use looks::SIDES;
 pub use pieces::AXES;
+pub use uv::TILES;
 
 pub(super) fn ok() -> CommandResult {
     Ok(Json::obj())
@@ -52,6 +54,7 @@ impl Session {
             .or_else(|| self.edit_shelf(id, a))
             .or_else(|| self.edit_on_pieces(id, a))
             .or_else(|| self.edit_graphics(id, a))
+            .or_else(|| self.edit_uv(id, a))
     }
 
     pub(super) fn query_fabrics(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
@@ -60,7 +63,12 @@ impl Session {
             "fabric.design" => self.design_of(a),
             "fabric.export-gltf" => self.fabric_export_gltf(a),
             "export.obj-set" => self.export_obj_set(a),
-            _ => return self.query_shelf(id, a).or_else(|| self.query_graphics(id, a)),
+            _ => {
+                return self
+                    .query_shelf(id, a)
+                    .or_else(|| self.query_graphics(id, a))
+                    .or_else(|| self.query_uv(id, a))
+            }
         })
     }
 

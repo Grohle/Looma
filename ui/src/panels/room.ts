@@ -194,6 +194,8 @@ export function roomOverlayLayer(app: App, view: View3d, showCloth: () => void):
   const drawGizmo = () => {
     const held = target();
     if (!held) return;
+    // With what lies on the cloth in hand, the handles that move the cloth would be in the way.
+    if (app.ui.tool === 'texture' || app.ui.tool === 'graphic') return;
     const mode = app.state.preferences.gizmo === 'one' ? 'both' : app.ui.gizmo;
     if (mode === 'select') return;
     const size = view.scaleAt(held.at);
