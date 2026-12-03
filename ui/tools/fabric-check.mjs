@@ -493,6 +493,41 @@ async function main() {
     const raisedSize = await shoot('relief-on');
     check('the engine’s picture shows the raised cloth', flatSize !== raisedSize, `${flatSize} ${raisedSize}`);
 
+    // ---- a picture dropped on a piece asks what kind of map it is
+    const dropPicture = (selector, x, y, name) =>
+      run(`const c = new OffscreenCanvas(16, 16); const g = c.getContext('2d'); g.fillStyle = '#8080ff'; g.fillRect(0, 0, 16, 16); g.fillStyle = '#4040c0'; g.fillRect(0, 0, ${name.length % 15 + 1}, 8); const blob = await c.convertToBlob({ type: 'image/png' }); const d = new DataTransfer(); d.items.add(new File([blob], ${JSON.stringify(name)}, { type: 'image/png' })); const el = document.querySelector(${JSON.stringify(selector)}); el.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: d, clientX: ${x}, clientY: ${y} })); el.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: d, clientX: ${x}, clientY: ${y} }));`);
+    const pictureCount = () => run("return [...document.querySelectorAll('.panel-right .map-field select')][0]?.options.length ?? 0");
+    const [tx2, ty2] = await box('.view-table');
+    const frontAt = await run("const c = document.querySelector('.view-table canvas'); return [c.clientWidth * 0.26, c.clientHeight * 0.5];").then((p) => [tx2 + p[0], ty2 + p[1]]);
+    const picturesBefore = await pictureCount();
+    await dropPicture('.view-table canvas', frontAt[0], frontAt[1], 'weave_NRM.png');
+    await until('the map type is asked', "return !!document.querySelector('.map-type-window')");
+    check('a picture dropped on a piece asks what map it is, guessing by its name', (await run("return document.querySelector('.map-type-window input:checked').value")) === 'normal');
+    await picture('map-type');
+    await run("document.querySelector('.map-type-window input[value=roughness]').click()");
+    await press('.map-type-window .btn', 'OK');
+    await sleep(200);
+    check('and goes on the fabric of that piece as chosen', /weave_NRM/.test(await value('Roughness')), await value('Roughness'));
+    const [rx2, ry2, rw2, rh2] = await box('.view-room');
+    for (const k of [0.45, 0.4, 0.5, 0.35]) {
+      await dropPicture('.view-room canvas', rx2 + rw2 / 2, ry2 + rh2 * k, 'other.png');
+      await sleep(300);
+      if (await run("return !!document.querySelector('.map-type-window')")) break;
+    }
+    check('in the fitting room too', await run("return !!document.querySelector('.map-type-window')"), await run("return document.querySelector('.toast')?.textContent ?? ''"));
+    const withOther = await pictureCount();
+    await press('.map-type-window .btn', 'Cancel');
+    await sleep(200);
+    check('cancelled, the picture does not stay', (await pictureCount()) === withOther - 1 && withOther - 1 === picturesBefore + 1, `${picturesBefore} ${withOther} ${await pictureCount()}`);
+    await dropPicture('.view-table canvas', tx2 + 30, ty2 + 30, 'nowhere.png');
+    await sleep(200);
+    check('dropped on no piece, it says where to drop it', (await run("return document.querySelector('.toast')?.textContent ?? ''")).includes('Drop the picture on a piece'));
+    await run("const d = new DataTransfer(); document.querySelector('.panel-left .fabric-row')");
+    await dropPicture('.panel-left .fabric-row .list-row', 0, 0, 'tile.jpg');
+    await sleep(300);
+    check('a picture dropped on a fabric of the list asks too', await run("return !!document.querySelector('.map-type-window')"));
+    await press('.map-type-window .btn', 'Cancel');
+
     // ---- the fabric library
     const fabricCount = () => run("return Number([...document.querySelectorAll('.panel-left .tab')].find((x) => x.querySelector('.tab-name').textContent === 'Fabrics').querySelector('.count').textContent)");
     const items = () => run("return [...document.querySelectorAll('.library-item .row-name')].map((e) => e.textContent)");

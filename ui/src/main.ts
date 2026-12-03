@@ -58,6 +58,7 @@ import { chosenGraphics, copyGraphics } from './artwork';
 import { copyFabric, pasteFabric } from './panels/fabrics';
 import { type DesignLayer, designLayer } from './design3d';
 import { installColorWindow } from './panels/colors';
+import { takesMaps } from './panels/maptype';
 import { View2d } from './view2d';
 import { numberHelp } from './controls';
 import { restoreDesk, startingGarment } from './desk';
@@ -293,6 +294,16 @@ async function boot(): Promise<void> {
     v: number;
   }
   const rayArgs = (ray: Ray) => ({ ox: ray.origin[0], oy: ray.origin[1], oz: ray.origin[2], dx: ray.direction[0], dy: ray.direction[1], dz: ray.direction[2] });
+  // A picture dropped on a piece asks what kind of map it is for the piece's fabric (panels/maptype.ts).
+  takesMaps(app, tableCanvas, (x, y) => {
+    const r = tableCanvas.getBoundingClientRect();
+    return view2d.pieceUnder(view2d.toWorld(x - r.left, y - r.top))?.fabric ?? null;
+  });
+  takesMaps(app, roomCanvas, (x, y) => {
+    if (!view3d || (!app.state.cloth.built && !showCloth(true))) return null;
+    const hit = engine.execute<Picked>('sim.pick', rayArgs(view3d.rayAt(x, y)));
+    return hit.hit ? (app.state.garment.patterns.find((p) => p.id === hit.pattern)?.fabric ?? null) : null;
+  });
   const grab = (ray: Ray): Hold | null => {
     if (!view3d) return null;
     if (stage?.click(ray)) return { move: () => undefined, end: () => undefined };

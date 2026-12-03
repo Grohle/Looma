@@ -1168,7 +1168,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     command!("fabric.set-map", Edit, ["Set fabric map", "Poner mapa al tejido"],
         ["Puts a picture on a side of a fabric as its colour, relief, roughness, metalness, opacity, height or wash map; without a picture, takes it off.", "Pone una imagen en una cara de un tejido como su mapa de color, relieve, rugosidad, metal, opacidad, altura o lavado; sin imagen, lo quita."],
         [FABRIC, SIDE, SLOT, IMAGE_OPT],
-        ["fabric.texture", "fabric.material.base-color-map", "fabric.material.normal-map", "fabric.material.opacity-map", "fabric.scanned-texture-scale"]),
+        ["fabric.texture", "fabric.material.base-color-map", "fabric.material.normal-map", "fabric.material.opacity-map", "fabric.scanned-texture-scale", "fabric.texture-map-type", "fabric.texture.drop-with-map-type"]),
     command!("fabric.set-maps", Edit, ["Set fabric maps", "Poner mapas al tejido"],
         ["Puts several pictures on a fabric at once, each as the map the end of its name says, as in Denim_NRM.png.", "Pone varias imágenes en un tejido a la vez, cada una como el mapa que dice el final de su nombre, como en Denim_NRM.png."],
         [FABRIC, SIDE, req("images", ParamKind::Ids, "The pictures' ids.", "Los ids de las imágenes.")],

@@ -9,6 +9,7 @@ import { safeFileName } from '../host';
 import { t } from '../strings';
 import { openEmulator } from './emulator';
 import { openLibrary, takesLibrary } from './library';
+import { dropPictures } from './maptype';
 import { lengthField } from './inspector';
 import { openUvEditor } from './uv';
 
@@ -113,7 +114,7 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
       h(
       'div',
       { class: 'fabric-row' },
-      takesFiles(el, (files) => bringIn(app, files, f.id)),
+      takesFiles(el, (files) => (files.some((x) => /\.(looma|glb|gltf)$/i.test(x.name)) ? bringIn(app, files, f.id) : dropPictures(app, f.id, files))),
       pieces.length > 0 ? iconButton('check', t('fabrics.assign'), () => app.run('fabric.assign', { fabric: f.id, patterns: pieces })) : null,
       used(f) === 0 && g.fabrics.length > 1 ? iconButton('trash', t('common.delete'), () => app.run('fabric.delete', { fabric: f.id })) : null,
       ),

@@ -424,4 +424,8 @@ export const FABRIC_STRINGS = {
   'library.group.rubber': ['Rubber', 'Caucho'],
   'library.group.paper': ['Paper', 'Papel'],
   'library.origin': ['From', 'De'],
+  'mapType.title': ['Map type', 'Tipo de mapa'],
+  'mapType.about': ['What is {name} on {fabric}?', '¿Qué es {name} en {fabric}?'],
+  'mapType.nothing': ['Drop the picture on a piece.', 'Suelta la imagen sobre una pieza.'],
+  'mapType.notPicture': ['Only PNG and JPEG pictures go on a fabric.', 'Solo las imágenes PNG y JPEG van en un tejido.'],
 } as const;

@@ -540,3 +540,27 @@
   margin: 0 var(--s4) var(--s3);
   box-shadow: none;
 }
+
+/* What a dropped picture is. */
+.map-types {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-bottom: var(--s3);
+}
+
+.map-type {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--s2);
+  align-items: baseline;
+}
+
+.map-type .muted {
+  grid-column: 2;
+  font-size: var(--fs-aux);
+}
+
+.map-type input {
+  accent-color: var(--ink-0);
+}
