@@ -20,6 +20,7 @@ pub mod poses;
 pub mod registry;
 pub mod render;
 pub mod repackshot;
+pub mod script;
 pub mod session;
 pub mod sheet;
 pub mod sizes;

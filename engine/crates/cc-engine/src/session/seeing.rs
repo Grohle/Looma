@@ -61,8 +61,9 @@ impl Seeing {
     }
 }
 
-/// The revision and the triangles they are of, and then each stretch: its piece and its two ends.
-type InnerLines = (u64, usize, Vec<(Id, [Spot; 2])>);
+/// The revision and the triangles they are of, and then each stretch: its piece, whether it is a guide,
+/// and its two ends.
+type InnerLines = (u64, usize, Vec<(Id, bool, [Spot; 2])>);
 
 /// The cloth as it is to be drawn.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -323,8 +324,24 @@ impl Session {
             }
             out.push(("seams", lines));
         }
+        if let Some(cloth) = self.cloth.as_ref().filter(|_| look.shows("threads")) {
+            // From each point of a seam to the one it is drawn to, until they meet.
+            let pos = cloth.positions_mm();
+            let shown = |i: u32| {
+                let piece =
+                    cloth.pieces.iter().find(|p| (p.first_point..p.first_point + p.point_count).contains(&i));
+                piece.is_some_and(|p| look.shows_piece(p.pattern))
+            };
+            let pairs = cloth.seams().iter().filter(|s| shown(s.0) && shown(s.1));
+            let ends =
+                pairs.map(|s| [pos[s.0 as usize], pos[s.1 as usize]]).filter(|e| e[0].distance(e[1]) > 2.0);
+            out.push(("threads", ends.flatten().collect()));
+        }
         if self.seeing.look.shows("lines") {
-            out.push(("lines", self.inner_lines()));
+            out.push(("lines", self.inner_lines(false)));
+        }
+        if self.seeing.look.shows("baselines") {
+            out.push(("baselines", self.inner_lines(true)));
         }
         let look = &self.seeing.look;
         if look.section.on && look.section.frame {
@@ -344,8 +361,8 @@ impl Session {
         out
     }
 
-    /// The lines inside the pieces, where they lie on the cloth. Guides are only of the table.
-    fn inner_lines(&mut self) -> Vec<Vec3> {
+    /// The lines inside the pieces, or the guides among them, where they lie on the cloth.
+    fn inner_lines(&mut self, guides: bool) -> Vec<Vec3> {
         let Some(cloth) = &self.cloth else { return Vec::new() };
         let made_of = (self.revision, cloth.triangles.len());
         if self.seeing.lines.as_ref().is_none_or(|l| (l.0, l.1) != made_of) {
@@ -353,14 +370,16 @@ impl Session {
             // The cloth is cut in the size that is worn.
             for p in &self.doc.as_worn().patterns {
                 let step = p.particle_distance.unwrap_or(self.doc.sim.particle_distance);
-                for line in p.inner.iter().filter(|l| !l.guide) {
+                for line in &p.inner {
                     for edge in (0..line.edge_count()).map(|i| line.edge_polyline(i)) {
                         let parts = (cc_core::geom::polyline_length(&edge) / step).ceil().clamp(1.0, 500.0);
                         let spots: Vec<Option<Spot>> = (0..=parts as usize)
                             .map(|k| cc_core::geom::point_at(&edge, k as f32 / parts))
                             .map(|q| measures::cloth_spot(cloth, p.id, q).map(|s| s.0))
                             .collect();
-                        found.extend(spots.windows(2).filter_map(|w| Some((p.id, [w[0]?, w[1]?]))));
+                        found.extend(
+                            spots.windows(2).filter_map(|w| Some((p.id, line.guide, [w[0]?, w[1]?]))),
+                        );
                     }
                 }
             }
@@ -378,8 +397,8 @@ impl Session {
                 p + (pos[i] + normals[i] * 0.8) * s.weights[c]
             })
         };
-        let shown = lines.iter().filter(|l| self.seeing.look.shows_piece(l.0));
-        shown.flat_map(|(_, ends)| [at(&ends[0]), at(&ends[1])]).collect()
+        let shown = lines.iter().filter(|l| l.1 == guides && self.seeing.look.shows_piece(l.0));
+        shown.flat_map(|(_, _, ends)| [at(&ends[0]), at(&ends[1])]).collect()
     }
 
     /// Lets the cloth settle where it hangs with fine steps, for the maps.
@@ -617,6 +636,28 @@ impl Session {
                 };
                 Ok(look::camera_json(c))
             })(),
+            "view.from" => a.choice("side").map(|side| {
+                // By the mannequin's own sides: the camera goes round with it when it is turned.
+                let turned = self.doc.avatar.figure.pose.turns[0][2];
+                let c = &mut self.seeing.look.camera;
+                let (yaw, pitch) = match side {
+                    Some("back") => (180.0, 4.0),
+                    Some("left") => (90.0, 4.0),
+                    Some("right") => (-90.0, 4.0),
+                    Some("three-quarter-left") => (32.0, 8.0),
+                    Some("three-quarter-right") => (-32.0, 8.0),
+                    Some("top") => (0.0, 90.0),
+                    Some("bottom") => (0.0, -90.0),
+                    _ => (0.0, 4.0),
+                };
+                (c.yaw, c.pitch) = ((yaw + turned).rem_euclid(360.0), pitch);
+                look::camera_json(c)
+            }),
+            "view.zoom" => a.need_number("by", 0.1, 10.0).map(|by| {
+                let c = &mut self.seeing.look.camera;
+                c.distance = (c.distance / by).clamp(look::DISTANCE.0, look::DISTANCE.1);
+                look::camera_json(c)
+            }),
             "view.reset-camera" => {
                 self.seeing.look.camera = Camera::default();
                 Ok(look::camera_json(&self.seeing.look.camera))

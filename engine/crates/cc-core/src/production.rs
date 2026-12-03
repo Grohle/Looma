@@ -626,6 +626,9 @@ impl Document {
     /// takes the looks the garment has.
     pub fn settle(&mut self) {
         self.settle_trims();
+        let mut more = std::mem::take(&mut self.more);
+        more.settle(&self.patterns, &|id| self.seam(id).is_some());
+        self.more = more;
         let mut p = std::mem::take(&mut self.production);
         if p == Production::default() {
             return;

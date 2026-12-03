@@ -108,7 +108,7 @@ impl Session {
         };
         let mut lines = self.room_lines();
         // Seams and the lines of the pieces are part of the garment; the rest only helps to work.
-        lines.retain(|l| !shot.clean || matches!(l.0, "seams" | "lines"));
+        lines.retain(|l| !shot.clean || matches!(l.0, "seams" | "lines" | "baselines"));
         let readings = if self.seeing.look.shows("measures") { self.readings() } else { Vec::new() };
         let legend =
             if self.seeing.look.shows("legend") && dressed.is_some() { self.read_map().ok() } else { None };
@@ -184,8 +184,11 @@ impl Session {
             }
         }
         for (kind, points) in &lines {
-            let (color, width) =
-                if matches!(*kind, "seams" | "lines") { ([0.05; 3], 2.0) } else { (faint, 1.2) };
+            let (color, width) = if matches!(*kind, "seams" | "lines" | "baselines") {
+                ([0.05; 3], 2.0)
+            } else {
+                (faint, 1.2)
+            };
             drawn.push(Lines { points, color, width, over: false });
         }
         // Pictures of any size have lines and numbers one can read.

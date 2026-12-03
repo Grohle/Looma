@@ -80,7 +80,12 @@ impl Session {
 
     /// Sews a row of stretches to another row. Both rows are walked from end to end and cut where
     /// either has a joint, in proportion to their lengths, so every part joins one stretch to one.
-    fn add_seam_row(&mut self, a: &[Stretch], b: &[Stretch], flip: bool) -> Result<Vec<Id>, CommandError> {
+    pub(super) fn add_seam_row(
+        &mut self,
+        a: &[Stretch],
+        b: &[Stretch],
+        flip: bool,
+    ) -> Result<Vec<Id>, CommandError> {
         let joints = |row: &[Stretch]| -> Vec<f32> {
             let lengths: Vec<f32> =
                 row.iter().map(|(e, s)| self.doc.edge_length(*e).unwrap_or(0.0) * (s[1] - s[0])).collect();

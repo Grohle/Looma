@@ -23,12 +23,20 @@ use std::sync::Arc;
 const HISTORY_LIMIT: usize = 200;
 
 pub(crate) mod avatar;
+pub mod desk;
 mod drafting;
+pub mod files;
 mod inner;
+pub mod library;
+mod modular;
 pub(crate) mod production;
+#[cfg(test)]
+mod project_tests;
+pub mod scripts;
 pub mod seeing;
 mod sewing;
 mod shapes;
+pub mod table;
 mod trims;
 mod twins;
 
@@ -50,6 +58,8 @@ pub struct Session {
     trim_plan: Option<crate::trims::Plan>,
     /// How the fitting room is shown, and what is measured in it.
     seeing: seeing::Seeing,
+    /// What a person keeps from one garment to the next.
+    desk: desk::Desk,
     /// The language new things are named in.
     language: Language,
     /// Counts changes to the garment; `saved` is its value when the garment was last saved.
@@ -111,6 +121,7 @@ impl Session {
             cloth: None,
             trim_plan: None,
             seeing: seeing::Seeing::default(),
+            desk: desk::Desk::default(),
             language: Language::default(),
             revision: 0,
             saved: 0,
@@ -126,7 +137,12 @@ impl Session {
     pub fn load(&mut self, text: &str) -> Result<(), project::ProjectError> {
         let (doc, drape) = project::read_with(text)?;
         self.replace(doc);
-        // How it hung when it was saved, if that is still how it would be meshed.
+        self.hang(drape);
+        Ok(())
+    }
+
+    /// Hangs the garment as it was when it was saved, if that is still how it would be meshed.
+    fn hang(&mut self, drape: Option<project::Drape>) {
         if let Some(drape) = drape {
             if let Ok(mut cloth) = Cloth::build(&self.doc.as_worn()) {
                 if cloth.hang(&drape) {
@@ -137,7 +153,6 @@ impl Session {
                 }
             }
         }
-        Ok(())
     }
 
     fn replace(&mut self, doc: Document) {
@@ -148,6 +163,7 @@ impl Session {
         self.cloth = None;
         self.moving.stands(self.doc.avatar.figure.pose.clone());
         self.seeing.forget();
+        self.desk.table.before.clear();
         self.revision += 1;
         self.saved = self.revision;
     }
@@ -277,6 +293,8 @@ impl Session {
             .with("mannequin", self.moving_json())
             .with("view", self.look_json())
             .with("preferences", self.seeing.preferences.to_json())
+            .with("table", self.desk.table.to_json())
+            .with("desk", self.desk.to_json())
     }
 
     fn cloth_json(&self) -> Json {
@@ -373,6 +391,7 @@ impl Session {
     /// Records an edit that changed the garment.
     fn committed(&mut self, before: Document, spec: &'static CommandSpec, gesture: Option<&str>) {
         self.refresh_cloth(&before);
+        self.desk.table.remember(&before.patterns, &self.doc.patterns);
         let merge = gesture.is_some() && self.gesture.as_deref() == gesture && !self.undo.is_empty();
         if !merge {
             self.undo.push(Entry { doc: before, label: spec.title });
@@ -398,6 +417,7 @@ impl Session {
                 }
                 doc.unit = self.seeing.preferences.unit().unwrap_or(doc.unit);
                 self.replace(doc);
+                self.dress_new();
                 self.saved = self.revision;
                 Ok(Json::obj().with("name", Json::str(&self.doc.name)))
             }
@@ -494,11 +514,13 @@ impl Session {
                 }
                 Ok(self.cloth_json().with("frames", frames.into()).with("settled", (calm >= 20).into()))
             }
-            other => {
-                self.session_avatar(other, a).or_else(|| self.session_seeing(other, a)).unwrap_or_else(|| {
+            other => self
+                .session_avatar(other, a)
+                .or_else(|| self.session_seeing(other, a))
+                .or_else(|| self.session_files(other, a))
+                .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
-                })
-            }
+                }),
         }
     }
 
@@ -762,6 +784,7 @@ impl Session {
                     }
                 }
                 self.doc.production.mirrored(id, horizontal, &renamed);
+                self.doc.more.modular.mirrored(id, &renamed);
                 for elastic in self.doc.elastics.iter_mut().filter(|e| e.edge.pattern == id) {
                     if let Some(&(_, new)) = renamed.iter().find(|(old, _)| *old == elastic.edge.point) {
                         elastic.edge.point = new;
@@ -955,6 +978,7 @@ impl Session {
             "fabric.add" => {
                 let id = self.doc.new_id();
                 let preset = a.choice("preset")?.and_then(materials::find);
+                let plain = preset.is_none();
                 let mut fabric = Fabric::new(id, self.language.name("Fabric"));
                 if let Some(material) = preset {
                     materials::apply(&mut fabric, &material, true);
@@ -967,6 +991,9 @@ impl Session {
                     fabric.name = project::clean_name(name);
                 }
                 self.doc.fabrics.push(fabric);
+                if plain {
+                    self.dress_fabric(id);
+                }
                 Ok(Json::obj().with("fabric", id.into()))
             }
             "fabric.update" => {
@@ -1394,6 +1421,7 @@ impl Session {
                 .or_else(|| self.edit_twins(other, a))
                 .or_else(|| self.edit_shapes(other, a))
                 .or_else(|| self.edit_seeing(other, a))
+                .or_else(|| self.edit_project(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
@@ -1527,6 +1555,8 @@ impl Session {
                 .or_else(|| self.query_avatar(other, a))
                 .or_else(|| self.query_production(other, a))
                 .or_else(|| self.query_seeing(other, a))
+                .or_else(|| self.query_project(other, a))
+                .or_else(|| self.query_desk(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

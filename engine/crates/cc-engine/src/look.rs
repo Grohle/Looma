@@ -31,6 +31,11 @@ pub const SHOWN: &[&str] = &[
     "lengths",
     "legend",
     "navigator",
+    "threads",
+    "baselines",
+    "thirds",
+    "size",
+    "speed",
 ];
 const MAX_VIEWS: usize = 200;
 const MAX_HIDDEN: usize = 4_000;
@@ -149,7 +154,7 @@ pub struct Look {
     pub faces: usize,
     pub map: Map,
     /// In the order of `SHOWN`.
-    pub shown: [bool; 13],
+    pub shown: [bool; SHOWN.len()],
     pub hidden: Vec<Id>,
     /// Pieces shown alone, while something is: everything else steps aside.
     pub alone: Option<Vec<Id>>,
@@ -179,7 +184,8 @@ impl Default for Look {
                 max: [None; 6],
                 colors: SPECTRUM,
             },
-            shown: [true, true, true, true, false, true, true, false, false, true, true, true, true],
+            // What a new garment is seen with; the rest is there when it is asked for.
+            shown: std::array::from_fn(|k| !matches!(k, 4 | 7 | 8 | 13..)),
             hidden: Vec::new(),
             alone: None,
             background: None,

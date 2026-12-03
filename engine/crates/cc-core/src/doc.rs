@@ -31,6 +31,7 @@ pub struct Document {
     pub twins: Vec<Twin>,
     pub trims: crate::trims::Trims,
     pub production: crate::production::Production,
+    pub more: crate::more::More,
     pub avatar: Avatar,
     pub sim: SimSettings,
     /// The next identifier `new_id` hands out.
@@ -847,6 +848,7 @@ impl Document {
             twins: Vec::new(),
             trims: Default::default(),
             production: Default::default(),
+            more: Default::default(),
             avatar: Avatar::preset(Body::Female),
             sim: SimSettings::default(),
             next_id: 1,
@@ -949,6 +951,7 @@ impl Document {
     /// after the cut is now the edge that starts at `new`. A seam across the cut becomes two.
     pub fn split_seams(&mut self, edge: EdgeRef, at: f32, new: Id) {
         self.trims.split(edge.pattern, edge.point, at, new);
+        self.more.modular.split(edge, at, new);
         let after = EdgeRef { pattern: edge.pattern, point: new };
         let mut waiting = std::mem::take(&mut self.seams);
         waiting.reverse();
@@ -960,6 +963,10 @@ impl Document {
                 let [mut head, mut tail] = seam.cut(first, (at - span[0]) / (span[1] - span[0]));
                 let group = seam.group.unwrap_or(seam.id);
                 tail.id = self.new_id();
+                // A seam that comes from the structure is still its own when it is two.
+                if self.more.modular.seams.contains(&head.id) {
+                    self.more.modular.seams.push(tail.id);
+                }
                 (head.group, tail.group) = (Some(group), Some(group));
                 waiting.push(tail);
                 waiting.push(head);
@@ -997,6 +1004,7 @@ impl Document {
         self.seams.iter_mut().for_each(|s| [&mut s.a, &mut s.b].into_iter().for_each(moved));
         self.elastics.iter_mut().for_each(|e| moved(&mut e.edge));
         self.trims.hand_over(from, to, edges, &there);
+        self.more.modular.hand_over(from, to, edges);
         let place = |pattern: &mut Id, at: Vec2| {
             if *pattern == from && there(at) {
                 *pattern = to;

@@ -400,6 +400,7 @@ pub fn document_json(doc: &Document) -> Json {
         .with("simulation", sim_json(&doc.sim))
         .with("trims", doc.trims.to_json())
         .with("production", doc.production.to_json())
+        .with("more", doc.more.to_json())
 }
 
 /// The document as it is stored: like `document_json`, with the shapes of props and of an
@@ -412,6 +413,7 @@ fn stored_json(doc: &Document) -> Json {
         avatar.set("mesh", mesh_json(mesh));
     }
     json.set("avatar", avatar);
+    json.set("more", doc.more.stored_json());
     json
 }
 
@@ -851,6 +853,14 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         None => Default::default(),
     };
 
+    let more = match g.json.get("more") {
+        Some(m) => {
+            let sewn: Vec<Id> = seams.iter().map(|s| s.id).collect();
+            crate::more::More::read(m, &mut ids, &patterns, &sewn)?
+        }
+        None => Default::default(),
+    };
+
     ids.sort_unstable();
     if ids.windows(2).any(|w| w[0] == w[1]) {
         return Err(damaged("garment", "uses the same identifier twice"));
@@ -882,6 +892,7 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         twins,
         trims,
         production,
+        more,
         avatar,
         sim,
         next_id,
@@ -991,22 +1002,23 @@ fn read_inner(o: &Obj<'_>) -> Result<Inner, ProjectError> {
     })
 }
 
+pub(crate) fn read_placement(o: &Obj<'_>) -> Result<Placement, ProjectError> {
+    Ok(Placement {
+        origin: read_vec3(o.req("origin")?, &o.at("origin"))?,
+        yaw: o.num_or("yaw", -3600.0, 3600.0, 0.0)?,
+        pitch: o.num_or("pitch", -3600.0, 3600.0, 0.0)?,
+        roll: o.num_or("roll", -3600.0, 3600.0, 0.0)?,
+        radius: o.num_or("radius", -limits::COORD, limits::COORD, 0.0)?,
+    })
+}
+
 pub(crate) fn read_pattern(o: &Obj<'_>) -> Result<Pattern, ProjectError> {
     let points = read_points(o)?;
     if points.len() < 3 {
         return Err(damaged(&o.at("points"), "has fewer than three points"));
     }
     let placement = match o.json.get("placement") {
-        Some(p) => {
-            let po = Obj::new(p, o.at("placement"))?;
-            Placement {
-                origin: read_vec3(po.req("origin")?, &po.at("origin"))?,
-                yaw: po.num_or("yaw", -3600.0, 3600.0, 0.0)?,
-                pitch: po.num_or("pitch", -3600.0, 3600.0, 0.0)?,
-                roll: po.num_or("roll", -3600.0, 3600.0, 0.0)?,
-                radius: po.num_or("radius", -limits::COORD, limits::COORD, 0.0)?,
-            }
-        }
+        Some(p) => read_placement(&Obj::new(p, o.at("placement"))?)?,
         None => Placement::default(),
     };
     let particle_distance = match o.json.get("particleDistance") {

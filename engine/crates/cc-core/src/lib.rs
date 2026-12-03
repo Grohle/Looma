@@ -5,11 +5,13 @@
 pub mod base64;
 pub mod doc;
 pub mod figure;
+pub mod gather;
 pub mod geom;
 pub mod grade;
 pub mod json;
 pub mod math;
 pub mod meshio;
+pub mod more;
 pub mod production;
 pub mod project;
 pub mod region;

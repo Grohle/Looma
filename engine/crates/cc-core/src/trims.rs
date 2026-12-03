@@ -786,7 +786,7 @@ impl Trims {
 
     // ---- keeping in step with the pieces ------------------------------------------------------
 
-    fn runs(&mut self) -> impl Iterator<Item = &mut Run> {
+    pub(crate) fn runs(&mut self) -> impl Iterator<Item = &mut Run> {
         let halves = self.zippers.iter_mut().flat_map(|z| [&mut z.a, &mut z.b]);
         self.stitches
             .iter_mut()
