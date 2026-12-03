@@ -728,8 +728,7 @@ export class View3d {
       see(bodyAlpha);
       gl.enable(gl.CULL_FACE);
       gl.cullFace(gl.BACK);
-      gl.uniform3fv(u('color'), this.bodyColor);
-      gl.uniform3f(u('warp'), 0.62, 0.62, 0.62);
+      gl.uniform3fv(u('warp'), this.bodyColor);
       gl.bindVertexArray(this.body.vao);
       // The skin is drawn a little further away than it is. Cloth lies a few millimetres off
       // the body and its triangles cut corners over curves; without this the skin would show

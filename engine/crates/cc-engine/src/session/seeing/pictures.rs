@@ -114,7 +114,6 @@ impl Session {
             if self.seeing.look.shows("legend") && dressed.is_some() { self.read_map().ok() } else { None };
         let body_shown = self.body_shown();
         self.ensure_shape();
-        self.ensure_body();
         let worn: Vec<render::Worn> = match &dressed {
             Some(d) if d.colors.is_empty() => d.runs.iter().map(|r| self.worn(r, true)).collect(),
             _ => Vec::new(),

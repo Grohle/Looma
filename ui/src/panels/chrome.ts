@@ -426,7 +426,7 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
       toolBar(
         app,
         (shown, more) => {
-          const pick = (x: Tool) => app.setUi({ tool: x, sewFrom: null, ...(x === 'trim' ? { tab: 'trims' } : {}) });
+          const pick = (x: Tool) => app.setUi({ tool: x, sewFrom: null, ...(x === 'trim' ? { tab: 'trims' } : x === 'graphic' ? { tab: 'graphics' } : {}) });
           const of = (x: Tool) => TOOL_BAR.find((b) => b?.tool === x)!;
           const b = iconButton(of(shown).icon, t(`tool.${shown}`), () => pick(shown), { pressed: tool === shown, kbd: of(shown).key, size: 20 });
           if (more.length === 0) return b;
@@ -439,7 +439,6 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
         },
         () => h('span', { class: 'ov-gap' }),
       ),
-      TOOL_BAR.map((x) => (x ? iconButton(x.icon, t(`tool.${x.tool}`), () => app.setUi({ tool: x.tool, sewFrom: null, ...(x.tool === 'trim' ? { tab: 'trims' } : x.tool === 'graphic' ? { tab: 'graphics' } : {}) }), { pressed: tool === x.tool, kbd: x.key, size: 20 }) : h('span', { class: 'ov-gap' }))),
       h('span', { class: 'ov-gap' }),
       iconButton('inside', t('table.inside'), () => app.setUi({ inside: !app.ui.inside }), { pressed: app.ui.inside, kbd: 'I', size: 20 }),
       iconButton('grid', t('table.fit'), () => view.fit(), { kbd: 'F', size: 20 }),

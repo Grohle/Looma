@@ -415,10 +415,6 @@ export class View2d {
         ctx.fill();
         ctx.globalAlpha = 1;
       }
-      ctx.globalAlpha = p.cutting?.locked ? 0.2 : 0.5;
-      ctx.fillStyle = fabric?.color ?? '#cccccc';
-      ctx.fill();
-      ctx.globalAlpha = 1;
       this.drawWorn(p, path);
       ctx.strokeStyle = this.ink;
       ctx.lineWidth = selected ? 2 : 1;
@@ -442,8 +438,7 @@ export class View2d {
       const [cx, cy, room] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0 - 16];
       let name = p.name;
       while (name.length > 3 && ctx.measureText(name).width > room) name = `${name.replace(/…$/, '').slice(0, -1).trimEnd()}…`;
-      if (shows('names') && ctx.measureText(name).width <= room) ctx.fillText(name, cx, cy);
-      if (ctx.measureText(name).width <= room) {
+      if (shows('names') && ctx.measureText(name).width <= room) {
         if (this.app.dress.piece(p.id)?.sides[0].color) {
           // Over a picture, letters need something of their own behind them.
           ctx.strokeStyle = this.paper;
