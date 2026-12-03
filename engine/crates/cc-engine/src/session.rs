@@ -29,9 +29,9 @@ mod drafting;
 pub mod fabrics;
 pub mod files;
 mod inner;
+mod layers;
 pub mod library;
 mod modular;
-mod layers;
 mod picking;
 pub(crate) mod production;
 #[cfg(test)]

@@ -27,7 +27,6 @@ pub use pictures::with_ppi;
 pub use pictures::{SIDES as PICTURE_SIDES, TURNS};
 pub use preferences::{AXES, GIZMOS, NAVIGATION, THEMES};
 
-pub(super) use measures::cloth_spot;
 use measures::Measure;
 use preferences::Preferences;
 

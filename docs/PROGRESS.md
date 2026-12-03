@@ -1,7 +1,7 @@
 # Progress
 
-**1261 of 3064** catalogued functions are built: **41.2 %**. Left: 1803,
-**58.8 %**.
+**1287 of 3064** catalogued functions are built: **42.0 %**. Left: 1777,
+**58.0 %**.
 
 Written by `tools/progress.sh`, never by hand. A function counts as built when a command of the
 engine names its catalogue key, so this is what `looma-cli catalog stats` says. The functions are not
@@ -25,6 +25,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | 2026-12-03 | 0.1.0 | 736 | 24.0 % | 76.0 % |
 | 2026-12-03 | 0.1.0 | 939 | 30.6 % | 69.4 % |
 | 2026-12-03 | 0.1.0 | 1261 | 41.2 % | 58.8 % |
+| 2026-12-04 | 0.1.0 | 1287 | 42.0 % | 58.0 % |
 
 ## By area
 
@@ -45,7 +46,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | `cloud` | 15 | 0 | 0.0 % |
 | `colorway` | 20 | 12 | 60.0 % |
 | `config` | 159 | 86 | 54.1 % |
-| `dart-pleat` | 21 | 5 | 23.8 % |
+| `dart-pleat` | 21 | 6 | 28.6 % |
 | `design3d` | 130 | 0 | 0.0 % |
 | `details3d` | 119 | 3 | 2.5 % |
 | `display` | 80 | 49 | 61.2 % |
@@ -66,7 +67,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | `mesh` | 26 | 0 | 0.0 % |
 | `modular` | 52 | 35 | 67.3 % |
 | `pattern` | 36 | 14 | 38.9 % |
-| `pattern-edit` | 144 | 80 | 55.6 % |
+| `pattern-edit` | 144 | 82 | 56.9 % |
 | `pattern-info` | 67 | 27 | 40.3 % |
 | `pin` | 12 | 6 | 50.0 % |
 | `piping` | 22 | 12 | 54.5 % |
@@ -76,7 +77,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | `puckering` | 40 | 0 | 0.0 % |
 | `render` | 103 | 83 | 80.6 % |
 | `review` | 32 | 4 | 12.5 % |
-| `sewing` | 74 | 27 | 36.5 % |
+| `sewing` | 74 | 50 | 67.6 % |
 | `simulation` | 48 | 9 | 18.8 % |
 | `topstitch` | 62 | 42 | 67.7 % |
 | `trim` | 32 | 25 | 78.1 % |
