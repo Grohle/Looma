@@ -139,12 +139,116 @@ async function main() {
     await flip('Puller');
     await flip('Stoppers');
 
+    // Piping and binding, strips of cloth sewn on, seen whole from the front.
+    await tool('Piping');
+    await click(at(0.35, 0.2));
+    for (let i = 0; i < 4; i++) await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: rx + rw * 0.5, y: ry + rh * 0.45, deltaX: 0, deltaY: 120 });
+    await sleep(400);
+    check('a piping is cloth, in use', /To the cloth/i.test(await inspector()) && (await value('In use')) === 'true', (await inspector()).slice(0, 120));
+    await sleep(300);
+    const sewn = await roomPixels();
+    await picture('piping-cloth');
+    await flip('In use');
+    await sleep(300);
+    await picture('piping-drawn');
+    check('off, it is only drawn, and the room changes', (await value('In use')) === 'false' && (await roomPixels()) !== sewn);
+    await flip('In use');
+    await flip('Frozen');
+    check('a piping freezes', (await value('Frozen')) === 'true');
+    await flip('Frozen');
+    await press('.panel-right button', 'Drape again');
+    await tool('Binding');
+    await click(at(0.75, 0.2));
+    check('a binding is cloth, in use', (await value('In use')) === 'true');
+    await type('Strip length', '80');
+    check('its strip is cut shorter', (await value('Strip length')) === '80', await value('Strip length'));
+    await press('.panel-right .seg button', 'Warp');
+    check('and along the warp', (await value('Angle to the warp')) === '0', await value('Angle to the warp'));
+    await type('Angle to the warp', '30');
+    check('or at an angle', (await run("return document.querySelector('.panel-right .seg button[aria-pressed=true]')?.textContent")) !== 'Bias' && (await value('Angle to the warp')) === '30');
+    await type('Collision thickness', '2');
+    check('its collision thickness is set', Number(await value('Collision thickness')) === 2, await value('Collision thickness'));
+    await press('.panel-right button', 'Put it back');
+    await picture('strips');
+
+    await press('.panel-left .list-row', 'Piping 1Rectangle 1');
+    await run(`const s = ${fieldOf('Fabric')}.querySelector('select'); s.selectedIndex = 1; s.dispatchEvent(new Event('change'));`);
+    await sleep(200);
+    check('the piping is of the new fabric', (await value('Fabric')) !== 'Cotton', await value('Fabric'));
+    await press('.panel-left .tab', 'Pieces2');
+    for (const name of ['Rectangle 1', 'Rectangle 2']) {
+      await run(`[...document.querySelectorAll('.panel-left .list-row')].find((e) => e.textContent.startsWith(${JSON.stringify(name)})).click()`);
+      await sleep(100);
+      await type('Height above the floor', '75');
+    }
+    for (let i = 0; i < 9; i++) await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: rx + rw * 0.5, y: ry + rh * 0.45, deltaX: 0, deltaY: -120 });
+    await sleep(500);
+    await picture('strips-close');
+    await run("[...document.querySelectorAll('.panel-left .tab')].find((e) => e.textContent.startsWith('Trims')).click()");
+    await sleep(150);
+    await press('.panel-left .list-row', 'Piping 1Rectangle 1');
+    await flip('In use');
+    await sleep(400);
+    await picture('strips-close-off');
+    await flip('In use');
+    await sleep(400);
+    await picture('strips-close-on');
+    await press('.panel-left .tab', 'Trims4');
+    check('the list drapes all piping again', await run("return [...document.querySelectorAll('.panel-left button')].some((b) => b.textContent === 'Drape all piping again')"));
+    await press('.panel-left button', 'Drape all piping again');
+
     // Draped, the frozen one stays as it was and the rest falls.
     await key(' ', 'Space');
     await sleep(2500);
     await key(' ', 'Space');
     await sleep(300);
     await picture('frozen-draped');
+    // Seen close: a small piece with a dark piping along its top and a dark binding along its bottom.
+    await open('lang=en&theme=light&layout=both');
+    await key('m', 'KeyM');
+    await drag(at(0.4, 0.4), at(0.5, 0.46));
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left button', 'New fabric');
+    // Both its colours: cloth is drawn woven of the two.
+    await run("for (const c of document.querySelectorAll('.panel-right input.color')) { c.value = '#1a1a1a'; c.dispatchEvent(new Event('input')); }");
+    await sleep(200);
+    await key('b', 'KeyB');
+    const dark = async () => {
+      await run(`const s = ${fieldOf('Fabric')}.querySelector('select'); s.selectedIndex = 1; s.dispatchEvent(new Event('change'));`);
+      await sleep(200);
+    };
+    await tool('Piping');
+    await click(at(0.45, 0.4));
+    await type('Width', '6');
+    await dark();
+    await key('Escape');
+    await press('.panel-left .tab', 'Trims1');
+    await press('.panel-left .list-row', 'Piping 1Rectangle 1');
+    await tool('Binding');
+    await click(at(0.45, 0.46));
+    await type('Width', '10');
+    await dark();
+    await tool('Select');
+    await press('.panel-left .tab', 'Pieces1');
+    await run("document.querySelector('.panel-left .list-row').click()");
+    await sleep(150);
+    await run(`[...document.querySelectorAll('button')].find((b) => b.title === 'Display' || b.getAttribute('aria-label') === 'Display')?.click()`);
+    await sleep(200);
+    await press('button', 'Frame selected');
+    await run(`[...document.querySelectorAll('button')].find((b) => b.title === 'Display' || b.getAttribute('aria-label') === 'Display')?.click()`);
+    await sleep(500);
+    await picture('strips-close');
+    await run("[...document.querySelectorAll('.panel-left .tab')].find((e) => e.textContent.startsWith('Trims')).click()");
+    await sleep(150);
+    await press('.panel-left .list-row', 'Piping 1Rectangle 1');
+    await flip('In use');
+    await sleep(400);
+    await picture('strips-close-off');
+    await flip('In use');
+    await sleep(400);
+    await picture('strips-close-on');
+    const shot = await run("return [...document.querySelectorAll('canvas')].find((c) => c.closest('.view-room')).toDataURL()");
+    check('the strips are seen close', shot.length > 1000);
     check('nothing went wrong on the way', errors.length === 0, errors.join(' | '));
   } finally {
     chrome.kill();

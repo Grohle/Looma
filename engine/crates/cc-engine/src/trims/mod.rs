@@ -177,6 +177,8 @@ impl Plan {
         }
         let work = Work { doc, skin: Skin::new(cloth) };
         let t = &doc.trims;
+        // Binding and piping that are cloth are drawn with it.
+        let strips = cloth.strip_ids();
         if !t.hide_buttons {
             for f in &t.fasteners {
                 if f.part == Part::Hole {
@@ -193,7 +195,7 @@ impl Plan {
             plan.stitch(&work, "topstitch", s.id, p, &rows, style, s.lift);
         }
         if !t.hide_piping {
-            for x in t.pipings.iter().filter(|x| !x.hidden) {
+            for x in t.pipings.iter().filter(|x| !x.hidden && !strips.contains(&x.id)) {
                 let Some(p) = doc.pattern(x.run.pattern) else { continue };
                 let closed = x.run.closed(p);
                 let stations = work.edge(p, &x.run.line(p), x.fineness, closed);
@@ -210,7 +212,7 @@ impl Plan {
                 });
             }
         }
-        for b in &t.bindings {
+        for b in t.bindings.iter().filter(|b| !strips.contains(&b.id)) {
             plan.binding(&work, b);
         }
         for z in &t.zippers {

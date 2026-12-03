@@ -119,6 +119,9 @@ export interface Piping {
   fineness: number;
   capped: boolean;
   hidden: boolean;
+  /** A tube of its fabric in the cloth; off, only drawn along its edge. */
+  active: boolean;
+  frozen: boolean;
 }
 
 export interface Binding {
@@ -130,6 +133,14 @@ export interface Binding {
   fabric: number;
   fineness: number;
   topstitch: number | null;
+  /** A strip of its fabric in the cloth; off, only drawn along its edge. */
+  active: boolean;
+  frozen: boolean;
+  /** As a share of its edge. */
+  length: number;
+  /** Degrees between its length and the warp. */
+  grain: number;
+  gap: number;
 }
 
 export interface Zipper {

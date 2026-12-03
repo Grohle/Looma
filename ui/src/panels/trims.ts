@@ -8,9 +8,11 @@ import type { EdgeRef } from '../engine';
 import { safeFileName } from '../host';
 import { t } from '../strings';
 import {
+  type Binding,
   type ButtonStyle,
   type Fastener,
   type HoleStyle,
+  type Piping,
   itemsOf,
   kindOfPart,
   setTrim,
@@ -152,7 +154,7 @@ export function trimsList(app: App, row: Row): (Node | null)[] {
     onGarment.length > 0 ? h('div', { class: 'list-head' }, h('span', null, t('trims.onGarment'))) : null,
     ...onGarment,
     ...styles,
-    h('div', { class: 'trim-block' }, shown('buttons', g.hideButtons, t('trims.showButtons')), shown('piping', g.hidePiping, t('trims.showPiping')), shown('topstitches-2d', g.hideTopstitches, t('trims.showStitches')), g.pipings.some((p) => p.hidden) ? button(t('trims.showAllPiping'), () => app.run('piping.show-all')) : null),
+    h('div', { class: 'trim-block' }, shown('buttons', g.hideButtons, t('trims.showButtons')), shown('piping', g.hidePiping, t('trims.showPiping')), shown('topstitches-2d', g.hideTopstitches, t('trims.showStitches')), g.pipings.some((p) => p.hidden) ? button(t('trims.showAllPiping'), () => app.run('piping.show-all')) : null, g.pipings.some((p) => p.active) ? button(t('trims.drapeAllPiping'), () => app.run('piping.refresh')) : null),
   ];
 }
 
@@ -447,8 +449,38 @@ function itemInspector(app: App, s: TrimSelection): HTMLElement[] {
       binding ? field(t('trimTool.topstitch'), toggle(binding.topstitch !== null, (topstitch) => set({ topstitch }), t('trimTool.topstitch'))) : null,
       binding && binding.topstitch !== null ? field(t('trims.style'), styleSelect(app, 'topstitch', binding.topstitch, (style) => set({ style }))) : null,
     ),
+    stripSection(app, kind, x, set),
     section(t('common.actions'), h('div', { class: 'row' }, button(t('common.delete'), () => app.run(`${kind}.delete`, { [kind]: id }), { icon: 'trash' }))),
   ];
+}
+
+/** What a piping or a binding is to the simulation: a strip of its fabric sewn on, or only drawn. */
+function stripSection(app: App, kind: 'piping' | 'binding', x: Piping | Binding, set: (more: Record<string, unknown>) => void): HTMLElement {
+  const binding = kind === 'binding' ? (x as Binding) : null;
+  const grain = binding ? (binding.grain === 45 ? 'bias' : binding.grain === 0 ? 'warp' : 'custom') : 'bias';
+  const again = kind === 'piping' ? () => app.run('piping.refresh', { piping: x.id }) : () => app.run('binding.reset', { binding: x.id });
+  return section(
+    t('trims.toCloth'),
+    field(t('trims.active'), toggle(x.active, (active) => set({ active }), t('trims.active')), t('trims.stripHint')),
+    field(t('trims.frozen'), toggle(x.frozen, (frozen) => set({ frozen }), t('trims.frozen')), t('trims.stripFrozenHint')),
+    binding ? field(t('trims.stripLength'), numberField(binding.length * 100, { min: 50, max: 200, digits: 0, unit: '%' }, (length) => set({ length })), t('trims.stripLengthHint')) : null,
+    binding ? field(t('trims.stripLengthValue'), lengthField(app, binding.length * lineLength(app, 'binding', x.id), { min: 1, max: 10000 }, (v) => set({ length_mm: v }))) : null,
+    binding
+      ? field(
+          t('trims.grain'),
+          segmented(
+            (['bias', 'warp', 'custom'] as const).map((v) => ({ value: v, label: t(`trims.grain.${v}`) })),
+            grain,
+            (v) => {
+              if (v !== 'custom') set({ grain: v === 'bias' ? 45 : 0 });
+            },
+          ),
+        )
+      : null,
+    binding ? field(t('trims.grainAngle'), numberField(binding.grain, { min: -90, max: 90, digits: 0, unit: '°' }, (v) => set({ grain: v })), t('trims.grainHint')) : null,
+    binding ? field(t('trims.stripGap'), mm(binding.gap, { min: 0, max: 10 }, (gap) => set({ gap })), t('trims.stripGapHint')) : null,
+    h('div', { class: 'row' }, button(kind === 'piping' ? t('trims.drapeAgain') : t('trims.putBack'), again, { disabled: !x.active })),
+  );
 }
 
 export function trimInspector(app: App, s: TrimSelection | StyleSelection): [HTMLElement[], string] {

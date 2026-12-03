@@ -417,6 +417,7 @@ impl Session {
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
             || before.trims.holds() != self.doc.trims.holds()
+            || trims::strips_felt(before) != trims::strips_felt(&self.doc)
             || !before.props.iter().map(wares::felt).eq(self.doc.props.iter().map(wares::felt))
             || before.seams != self.doc.seams
             || before.sim.self_collision != self.doc.sim.self_collision
@@ -568,6 +569,8 @@ impl Session {
                 .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_files(other, a))
                 .or_else(|| self.session_timeline(other, a))
+                .or_else(|| self.session_seeing(other, a))
+                .or_else(|| self.session_strips(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

@@ -280,7 +280,9 @@ impl Session {
             }
         }
         let fallback = Fabric::new(0, "");
-        for piece in cloth.pieces.iter().filter(|p| look.shows_piece(p.pattern)) {
+        for piece in
+            cloth.pieces.iter().filter(|p| look.shows_piece(p.pattern) && self.strip_shown(p.pattern))
+        {
             let range = piece.first_triangle as usize..(piece.first_triangle + piece.triangle_count) as usize;
             let triangles = &cloth.triangles[range];
             let first_triangle = d.triangles.len() as u32;

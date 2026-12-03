@@ -113,7 +113,10 @@ impl Sheet {
     pub fn new(doc: &Document, parts: &Parts<'_>, pos: &[Vec3], vel: &[Vec3]) -> Sheet {
         let fallback = Fabric::new(0, "");
         let warp = |id| {
-            let grain = doc.pattern(id).map_or(0.0, |p| p.cutting.grain).to_radians();
+            // A binding or a piping is cut as its own strip says.
+            let grain =
+                doc.pattern(id).map(|p| p.cutting.grain).or_else(|| crate::cloth::strip_grain(doc, id));
+            let grain = grain.unwrap_or(0.0).to_radians();
             RtVec3::new(-grain.sin(), grain.cos(), 0.0)
         };
         let mut piece_of = Vec::with_capacity(pos.len());

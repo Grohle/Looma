@@ -7,6 +7,10 @@
 //! Inside this module lengths are metres and masses kilograms; everything that enters or leaves
 //! is millimetres, like the rest of the application.
 
+mod strips;
+
+pub(crate) use strips::grain as strip_grain;
+
 use crate::body::BodyGrid;
 use crate::contact::Contacts;
 use crate::mesh::{mesh_document, MeshError, PatternMesh};
@@ -112,6 +116,8 @@ pub struct Cloth {
     laden: Vec<(u32, f32)>,
     /// The cloth as Repackshot's simulator has it, while that is the one in use.
     repackshot: Option<repackshot::Sheet>,
+    /// Binding and piping sewn on as cloth, after the pieces.
+    strips: Vec<strips::Strip>,
     /// Scratch space of the solver: one multiplier per link, reset at every step.
     lambda: Vec<f32>,
     /// Where every point was when the current frame began.
@@ -428,6 +434,7 @@ impl Cloth {
             objects: Objects::default(),
             laden: Vec::new(),
             repackshot: None,
+            strips: Vec::new(),
             lambda: Vec::new(),
             frame_start: Vec::new(),
             time: 0.0,
@@ -582,6 +589,8 @@ impl Cloth {
         let drawn: std::collections::BTreeSet<(u32, u32)> =
             cloth.elastic.iter().map(|l| (l.a.min(l.b), l.a.max(l.b))).collect();
         cloth.stretch.retain(|l| !drawn.contains(&(l.a.min(l.b), l.a.max(l.b))));
+        // Binding and piping, as strips of their own fabric sewn on.
+        strips::add(&mut cloth, doc, meshes, &mut layer, &mut half);
         // Under a frozen trim the cloth stays where it is.
         for i in crate::fasten::frozen(doc, meshes, &firsts) {
             cloth.inv_mass[i as usize] = 0.0;
@@ -1099,18 +1108,63 @@ impl Cloth {
     /// Takes over the positions and motion of `old`, when it is the same mesh: used when only
     /// the fabrics changed, so the cloth keeps hanging where it was. Returns whether it did.
     pub fn adopt(&mut self, old: &Cloth) -> bool {
-        if old.pos.len() != self.pos.len() || old.triangles != self.triangles {
-            return false;
+        if old.pos.len() == self.pos.len() && old.triangles == self.triangles {
+            self.pos.clone_from(&old.pos);
+            self.prev.clone_from(&old.prev);
+            self.vel.clone_from(&old.vel);
+        } else {
+            // Strips added, taken away or cut anew: every piece that is still the same keeps its place,
+            // and what is new is laid on the pieces as they are now.
+            let mut any = false;
+            for p in &self.pieces {
+                let Some(q) =
+                    old.pieces.iter().find(|q| q.pattern == p.pattern && q.point_count == p.point_count)
+                else {
+                    continue;
+                };
+                let (to, from) = (p.first_point as usize, q.first_point as usize);
+                let n = p.point_count as usize;
+                self.pos[to..to + n].copy_from_slice(&old.pos[from..from + n]);
+                self.prev[to..to + n].copy_from_slice(&old.prev[from..from + n]);
+                self.vel[to..to + n].copy_from_slice(&old.vel[from..from + n]);
+                any = true;
+            }
+            if !any {
+                return false;
+            }
+            let fresh: Vec<strips::Strip> = self
+                .strips
+                .iter()
+                .filter(|s| !old.strips.iter().any(|o| strips::alike(o, s)))
+                .cloned()
+                .collect();
+            for s in &fresh {
+                strips::place(self, s);
+            }
         }
-        self.pos.clone_from(&old.pos);
-        self.prev.clone_from(&old.prev);
-        self.vel.clone_from(&old.vel);
         self.held.sewing = old.held.sewing;
         self.repackshot = None;
         self.objects.adopt(&old.objects);
         self.time = old.time;
         self.speed = old.speed;
         true
+    }
+
+    /// Lays binding and piping again on their pieces as they are now, still: those named, or all of
+    /// them. Says how many.
+    pub fn lay_strips(&mut self, ids: &[Id]) -> usize {
+        let chosen: Vec<strips::Strip> =
+            self.strips.iter().filter(|s| ids.is_empty() || ids.contains(&s.id)).cloned().collect();
+        for s in &chosen {
+            strips::place(self, s);
+        }
+        self.repackshot = None;
+        chosen.len()
+    }
+
+    /// Which binding and piping are strips of this cloth.
+    pub fn strip_ids(&self) -> Vec<Id> {
+        self.strips.iter().map(|s| s.id).collect()
     }
 
     /// Takes the cloth along with a body that has moved or changed its shape, as skin carries what lies

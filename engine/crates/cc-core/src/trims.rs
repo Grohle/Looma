@@ -368,6 +368,11 @@ pub struct Piping {
     /// Whether its two ends are closed.
     pub capped: bool,
     pub hidden: bool,
+    /// Active, it is a tube of its fabric in the cloth, simulated with the garment; off, it is only
+    /// drawn along its edge.
+    pub active: bool,
+    /// Frozen, it stays where it is while the rest moves.
+    pub frozen: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -381,6 +386,16 @@ pub struct Binding {
     pub fineness: f32,
     /// The style of the stitch that holds it down, if it shows.
     pub stitch: Option<Id>,
+    /// Active, it is a strip of its fabric in the cloth, simulated with the garment; off, it is only
+    /// drawn along its edge.
+    pub active: bool,
+    pub frozen: bool,
+    /// How long the strip is cut for its edge: under 1 it draws the edge in.
+    pub length: f32,
+    /// How the strip is cut: degrees between its length and the warp, 45 on the bias.
+    pub grain: f32,
+    /// What the cloth keeps from it besides its thickness, in millimetres.
+    pub gap: f32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -466,6 +481,9 @@ pub mod ranges {
     pub const PIPING_WIDTH: (f32, f32) = (0.5, 30.0);
     pub const BINDING_WIDTH: (f32, f32) = (1.0, 50.0);
     pub const FINENESS: (f32, f32) = (1.0, 50.0);
+    /// A binding strip's length as a share of its edge's.
+    pub const STRIP_LENGTH: (f32, f32) = (0.5, 2.0);
+    pub const STRIP_GAP: (f32, f32) = (0.0, 10.0);
     /// From the start of one stitch to the start of the next: no less, or there is no end to them.
     pub const SHORTEST_PITCH: f32 = 0.3;
 }
@@ -1380,7 +1398,9 @@ impl Trims {
                     .with("fabric", p.fabric.into())
                     .with("fineness", p.fineness.into())
                     .with("capped", p.capped.into())
-                    .with("hidden", p.hidden.into())),
+                    .with("hidden", p.hidden.into())
+                    .with("active", p.active.into())
+                    .with("frozen", p.frozen.into())),
             )
             .with(
                 "bindings",
@@ -1392,7 +1412,12 @@ impl Trims {
                     .with("width", b.width.into())
                     .with("fabric", b.fabric.into())
                     .with("fineness", b.fineness.into())
-                    .with("topstitch", b.stitch.map_or(Json::Null, Json::from))),
+                    .with("topstitch", b.stitch.map_or(Json::Null, Json::from))
+                    .with("active", b.active.into())
+                    .with("frozen", b.frozen.into())
+                    .with("length", b.length.into())
+                    .with("grain", b.grain.into())
+                    .with("gap", b.gap.into())),
             )
             .with(
                 "zippers",
@@ -1548,6 +1573,8 @@ impl Trims {
                 fineness: o.num("fineness", ranges::FINENESS, 5.0)?,
                 capped: o.flag("capped", true)?,
                 hidden: o.flag("hidden", false)?,
+                active: o.flag("active", true)?,
+                frozen: o.flag("frozen", false)?,
             });
         }
         for o in g.list("bindings", MAX_TRIMS)? {
@@ -1563,6 +1590,11 @@ impl Trims {
                     None | Some(Json::Null) => None,
                     Some(_) => Some(style(&t, &o, "topstitch", StyleKind::Stitch)?),
                 },
+                active: o.flag("active", true)?,
+                frozen: o.flag("frozen", false)?,
+                length: o.num("length", ranges::STRIP_LENGTH, 1.0)?,
+                grain: o.num("grain", (-90.0, 90.0), 45.0)?,
+                gap: o.num("gap", ranges::STRIP_GAP, 0.0)?,
             });
         }
         for o in g.list("zippers", MAX_TRIMS)? {

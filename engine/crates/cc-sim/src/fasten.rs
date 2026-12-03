@@ -23,7 +23,7 @@ fn axes(p: &Pattern, at: Vec2) -> (Vec3, Vec3) {
 }
 
 /// The triangle a point of a piece is in; the nearest one when it is in none.
-fn triangle_at(mesh: &PatternMesh, at: Vec2) -> Option<[u32; 3]> {
+pub(crate) fn triangle_at(mesh: &PatternMesh, at: Vec2) -> Option<[u32; 3]> {
     let inside = |t: &[u32; 3]| {
         let [a, b, c] = t.map(|i| mesh.points[i as usize]);
         let area = (b - a).cross(c - a).max(1e-6);
@@ -141,7 +141,7 @@ fn push(out: &mut Vec<Rope>, a: u32, b: u32, apart: f32, gap: f32) {
 }
 
 /// The mesh points on a run, each with how far along it is, in millimetres; from its end if `back`.
-fn along(mesh: &PatternMesh, pattern: &Pattern, run: &Run, back: bool) -> Vec<(u32, f32)> {
+pub(crate) fn along(mesh: &PatternMesh, pattern: &Pattern, run: &Run, back: bool) -> Vec<(u32, f32)> {
     let mut out: Vec<(u32, f32)> = Vec::new();
     let mut walked = 0.0;
     for (edge, span) in run.stretches(pattern).unwrap_or_default() {

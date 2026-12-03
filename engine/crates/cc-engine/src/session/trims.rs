@@ -150,7 +150,63 @@ fn inside(p: &Pattern, at: Vec2) -> bool {
     geom::point_in_polygon(at, &outline) || geom::distance_to_polygon(at, &outline) < 0.5
 }
 
+/// What of binding and piping the simulation feels: when it changes the cloth is tied anew.
+pub(super) fn strips_felt(doc: &Document) -> impl PartialEq + '_ {
+    let t = &doc.trims;
+    let pipings: Vec<_> =
+        t.pipings.iter().map(|p| (p.id, p.run, p.fabric, p.width, p.active, p.frozen)).collect();
+    let bindings: Vec<_> = t
+        .bindings
+        .iter()
+        .map(|b| (b.id, b.run, b.fabric, b.width, b.cover, (b.active, b.frozen), (b.length, b.grain, b.gap)))
+        .collect();
+    (pipings, bindings)
+}
+
 impl Session {
+    /// Laying binding and piping afresh on the cloth as it hangs: they are not part of the garment.
+    pub(super) fn session_strips(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        let (kind, what) = match id {
+            "piping.refresh" => ("piping", a.id("piping")),
+            "binding.reset" => ("binding", a.id("binding")),
+            _ => return None,
+        };
+        Some((|| {
+            let one = what?;
+            let known = |id: Id| match kind {
+                "piping" => self.doc.trims.pipings.iter().any(|p| p.id == id),
+                _ => self.doc.trims.bindings.iter().any(|b| b.id == id),
+            };
+            if let Some(id) = one.filter(|&id| !known(id)) {
+                return Err(CommandError::not_found(kind, id));
+            }
+            self.ensure_cloth()?;
+            let cloth = self.cloth.as_mut().expect("the cloth was just built");
+            let ids: Vec<Id> = match one {
+                Some(id) => vec![id],
+                // All of the kind.
+                None => match kind {
+                    "piping" => self.doc.trims.pipings.iter().map(|p| p.id).collect(),
+                    _ => self.doc.trims.bindings.iter().map(|b| b.id).collect(),
+                },
+            };
+            let ids: Vec<Id> = ids.into_iter().filter(|id| cloth.strip_ids().contains(id)).collect();
+            if ids.is_empty() {
+                return Err(CommandError::refused(format!(
+                    "no {kind} of this garment is cloth now: make it active"
+                )));
+            }
+            let laid = cloth.lay_strips(&ids);
+            Ok(Json::obj().with("laid", laid.into()))
+        })())
+    }
+
+    /// Whether a piece of the cloth that is a binding or a piping is drawn.
+    pub(super) fn strip_shown(&self, id: Id) -> bool {
+        let t = &self.doc.trims;
+        !t.pipings.iter().any(|p| p.id == id && (p.hidden || t.hide_piping))
+    }
+
     pub(super) fn edit_trims(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         Some(match id {
             "trim-style.add" | "trim-style.copy" => self.style_add(a, id == "trim-style.copy"),
@@ -1206,8 +1262,19 @@ impl Session {
         let (lo, hi) = ranges::PIPING_WIDTH;
         let width = a.number("width", lo, hi)?.unwrap_or(4.0);
         let item = String::new();
-        let piping =
-            Piping { id, name, item, run, width, fabric, fineness: 4.0, capped: true, hidden: false };
+        let piping = Piping {
+            id,
+            name,
+            item,
+            run,
+            width,
+            fabric,
+            fineness: 4.0,
+            capped: true,
+            hidden: false,
+            active: true,
+            frozen: false,
+        };
         self.doc.trims.pipings.push(piping);
         Ok(Json::obj().with("piping", id.into()).with("length", length.into()))
     }
@@ -1231,6 +1298,8 @@ impl Session {
         set!(p.fineness, a.number("fineness", ranges::FINENESS.0, ranges::FINENESS.1)?);
         set!(p.capped, a.flag("capped")?);
         set!(p.hidden, a.flag("hidden")?);
+        set!(p.active, a.flag("active")?);
+        set!(p.frozen, a.flag("frozen")?);
         done()
     }
 
@@ -1255,7 +1324,21 @@ impl Session {
         let name = format!("{} {n}", self.language.name("Binding"));
         let width = a.number("width", ranges::BINDING_WIDTH.0, ranges::BINDING_WIDTH.1)?.unwrap_or(8.0);
         let cover = a.choice("cover")?.and_then(Cover::from_key).unwrap_or(Cover::Both);
-        let binding = Binding { id, name, run, cover, width, fabric, fineness: 5.0, stitch: None };
+        let binding = Binding {
+            id,
+            name,
+            run,
+            cover,
+            width,
+            fabric,
+            fineness: 5.0,
+            stitch: None,
+            active: true,
+            frozen: false,
+            length: 1.0,
+            grain: 45.0,
+            gap: 0.0,
+        };
         self.doc.trims.bindings.push(binding);
         Ok(Json::obj().with("binding", id.into()).with("length", length.into()))
     }
@@ -1276,8 +1359,28 @@ impl Session {
             (Some(true), _) | (None, true) => Some(Some(self.style_arg(a, StyleKind::Stitch)?)),
             _ => None,
         };
+        let (lo, hi) = ranges::STRIP_LENGTH;
+        let mut length = a.number("length", lo * 100.0, hi * 100.0)?.map(|percent| percent / 100.0);
+        // The same typed as a length: a share of the edge it goes along.
+        if let Some(mm) = a.number("length_mm", SHORTEST, limits::COORD)? {
+            let edge = self.pattern(run.pattern)?;
+            let share = mm / run.length(edge).max(1e-3);
+            if !(lo..=hi).contains(&share) {
+                return Err(CommandError::refused(format!(
+                    "a strip is cut from {:.0} to {:.0} mm for this edge",
+                    lo * run.length(edge),
+                    hi * run.length(edge)
+                )));
+            }
+            length = Some(share);
+        }
         let b = &mut self.doc.trims.bindings[i];
         (b.run, b.fabric) = (run, fabric);
+        set!(b.active, a.flag("active")?);
+        set!(b.frozen, a.flag("frozen")?);
+        set!(b.length, length);
+        set!(b.grain, a.number("grain", -90.0, 90.0)?);
+        set!(b.gap, a.number("gap", ranges::STRIP_GAP.0, ranges::STRIP_GAP.1)?);
         set!(b.name, a.text("name")?.map(clean_name));
         set!(b.cover, a.choice("cover")?.and_then(Cover::from_key));
         set!(b.width, a.number("width", ranges::BINDING_WIDTH.0, ranges::BINDING_WIDTH.1)?);
@@ -2235,6 +2338,8 @@ mod tests {
         );
         let cord = id_of(&add, "piping");
         assert_eq!(add.get("length").and_then(Json::as_f32), Some(200.0));
+        // Not cloth: drawn along its edge, as these measure it.
+        run(&mut s, "piping.update", &format!(r#"{{"piping":{cord},"active":false}}"#));
         run(&mut s, "sim.step", r#"{"frames":1}"#);
         let (lo, hi) = seen(&mut s, "piping", cord).unwrap();
         // Along the top (y 1250): as thick as it is wide, half of it beyond the edge and a little more.
@@ -2265,6 +2370,7 @@ mod tests {
 
         let add = format!(r#"{{"pattern":{p},"point":{},"width":12,"cover":"over"}}"#, e[0]);
         let b = id_of(&run(&mut s, "binding.add", &add), "binding");
+        run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"active":false}}"#));
         let (lo, hi) = seen(&mut s, "binding", b).unwrap();
         // Along the bottom (y 950), 12 mm up, on the outside only.
         assert!((hi.y - 962.0).abs() < 0.2 && lo.y < 950.0 && lo.y > 948.0, "{lo:?} {hi:?}");
@@ -2651,5 +2757,171 @@ mod tests {
         let text = format!(r#"{}"hide":[true]{}"#, &text[..at], &text[end..]);
         let wrong = cc_core::project::read(&text).unwrap_err().to_string();
         assert!(wrong.contains("hide"), "{wrong}");
+    }
+
+    /// The points of a binding or a piping that is cloth, in the room.
+    fn strip(s: &Session, id: Id) -> Vec<Vec3> {
+        let cloth = s.cloth().unwrap();
+        let piece = cloth.pieces.iter().find(|p| p.pattern == id).expect("it is not cloth");
+        let range = piece.first_point as usize..(piece.first_point + piece.point_count) as usize;
+        cloth.positions_mm()[range].to_vec()
+    }
+
+    fn bounds(points: &[Vec3]) -> (Vec3, Vec3) {
+        points.iter().fold((points[0], points[0]), |(lo, hi), &p| (lo.min(p), hi.max(p)))
+    }
+
+    #[test]
+    fn a_binding_is_a_strip_of_cloth_round_its_edge() {
+        let (mut s, t) = fronts();
+        let (p, e) = (t[0].0, t[0].1.clone());
+        let add = format!(r#"{{"pattern":{p},"point":{},"width":10}}"#, e[0]);
+        let b = id_of(&run(&mut s, "binding.add", &add), "binding");
+        run(&mut s, "sim.step", r#"{"frames":60}"#);
+        // Along the bottom (y 950 in the room, z 700): 10 mm up the piece on both sides of it.
+        let (lo, hi) = bounds(&strip(&s, b));
+        assert!((hi.x - lo.x - 200.0).abs() < 1.0, "{lo:?} {hi:?}");
+        assert!((hi.y - 960.0).abs() < 1.5 && lo.y > 946.0 && lo.y < 950.5, "{lo:?} {hi:?}");
+        assert!(lo.z < 699.5 && hi.z > 700.5 && hi.z - lo.z < 5.0, "{lo:?} {hi:?}");
+        // Drawn as cloth, of its fabric, and not again as a trim.
+        assert!(seen(&mut s, "binding", b).is_none());
+        let drawn = s.drawn_cloth().unwrap();
+        assert!(drawn.runs.iter().any(|r| r.pattern == b && r.fabric == s.doc().fabrics[0].id));
+        run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"length_mm":150,"grain":0}}"#));
+        assert_eq!(s.doc().trims.bindings[0].grain, 0.0);
+        assert!((s.doc().trims.bindings[0].length - 0.75).abs() < 1e-3);
+        fails(&mut s, "binding.update", &format!(r#"{{"binding":{b},"length_mm":50}}"#));
+        fails(&mut s, "binding.update", &format!(r#"{{"binding":{b},"length":300}}"#));
+        run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"length":100}}"#));
+        // A gap kept from it: the two halves stand further off the piece.
+        let thick = |s: &mut Session, gap: f32| {
+            run(s, "binding.update", &format!(r#"{{"binding":{b},"gap":{gap}}}"#));
+            run(s, "binding.reset", &format!(r#"{{"binding":{b}}}"#));
+            run(s, "sim.step", r#"{"frames":60}"#);
+            // Its two halves, five rows to a column: how far apart the first and the last are.
+            let points = strip(s, b);
+            let apart: Vec<f32> = points.chunks(5).map(|c| c[0].distance(c[4])).collect();
+            apart.iter().sum::<f32>() / apart.len() as f32
+        };
+        let (thin, wide) = (thick(&mut s, 0.0), thick(&mut s, 4.0));
+        // Each half stands off the piece by half the two thicknesses and a millimetre, and the gap.
+        assert!(thin < 4.5 && (wide - thin - 8.0).abs() < 2.0, "{thin} {wide}");
+        let middle = exact(&s, p, v2(0.0, 0.0));
+        // Off, it is drawn along the edge and is no cloth; on again, it is.
+        run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"active":false}}"#));
+        assert!(s.cloth().unwrap().pieces.iter().all(|x| x.pattern != b));
+        assert!(seen(&mut s, "binding", b).is_some());
+        fails(&mut s, "binding.reset", &format!(r#"{{"binding":{b}}}"#));
+        fails(&mut s, "binding.reset", r#"{"binding":999}"#);
+        run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"active":true}}"#));
+        // The piece kept where it was all along: only the binding is laid anew, on it.
+        assert!(exact(&s, p, v2(0.0, 0.0)).distance(middle) < 0.5);
+        let (lo, hi) = bounds(&strip(&s, b));
+        assert!(lo.y > 946.0 && hi.y < 965.0, "{lo:?} {hi:?}");
+    }
+
+    #[test]
+    fn a_binding_cut_short_gathers_its_edge() {
+        // A square hung by its top corners, with no weight, a binding on its hem: how long the hem is.
+        let hem = |length: f32| {
+            let (mut s, t) = fronts();
+            let (p, e) = (t[0].0, t[0].1.clone());
+            for x in [-100, 100] {
+                run(&mut s, "pin.add", &format!(r#"{{"pattern":{p},"x":{x},"y":150}}"#));
+            }
+            let b = id_of(
+                &run(&mut s, "binding.add", &format!(r#"{{"pattern":{p},"point":{}}}"#, e[0])),
+                "binding",
+            );
+            run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"length":{length}}}"#));
+            run(&mut s, "sim.step", r#"{"frames":240}"#);
+            let at = |x: f32| exact(&s, p, v2(x, -150.0));
+            (0..10).map(|k| at(-100.0 + 20.0 * k as f32).distance(at(-80.0 + 20.0 * k as f32))).sum::<f32>()
+        };
+        let (whole, short, long) = (hem(100.0), hem(80.0), hem(120.0));
+        assert!((whole - 200.0).abs() < 2.0, "{whole}");
+        assert!((short - 160.0).abs() < 6.0, "cut at 80 %: {short} mm");
+        assert!(long > 210.0, "cut at 120 %: {long} mm");
+    }
+
+    #[test]
+    fn a_frozen_binding_stays_and_a_free_one_falls_with_its_piece() {
+        for solver in ["looma", "repackshot"] {
+            let (mut s, t) = fronts();
+            let (p, e) = (t[0].0, t[0].1.clone());
+            run(&mut s, "sim.settings", &format!(r#"{{"gravity":9.8,"solver":"{solver}"}}"#));
+            run(&mut s, "avatar.set", r#"{"visible":false}"#);
+            let b = id_of(
+                &run(&mut s, "binding.add", &format!(r#"{{"pattern":{p},"point":{}}}"#, e[0])),
+                "binding",
+            );
+            run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"frozen":true}}"#));
+            run(&mut s, "sim.step", r#"{"frames":2}"#);
+            let before = strip(&s, b);
+            run(&mut s, "sim.step", r#"{"frames":60}"#);
+            let moved = strip(&s, b).iter().zip(&before).map(|(a, b)| a.distance(*b)).fold(0.0, f32::max);
+            assert!(moved < 0.01, "{solver}: frozen, it moved {moved} mm");
+            // The piece hangs from it.
+            let hem = exact(&s, p, v2(0.0, -150.0));
+            let near = before.iter().map(|q| q.distance(hem)).fold(f32::INFINITY, f32::min);
+            assert!(near < 4.0, "{solver}: the hem is {near} mm from its binding");
+            run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"frozen":false}}"#));
+            run(&mut s, "sim.step", r#"{"frames":60}"#);
+            let (lo, _) = bounds(&strip(&s, b));
+            assert!(lo.y < before[2].y - 20.0, "{solver}: free, it falls: {}", lo.y);
+            // Still sewn on: every point of its middle row near the edge.
+            let fold = exact(&s, p, v2(0.0, -150.0));
+            let near = strip(&s, b).iter().map(|q| q.distance(fold)).fold(f32::INFINITY, f32::min);
+            assert!(near < 6.0, "{solver}: {near} mm from the edge");
+        }
+    }
+
+    #[test]
+    fn a_piping_is_a_tube_of_its_fabric_on_its_edge() {
+        let (mut s, t) = fronts();
+        let (p, e) = (t[0].0, t[0].1.clone());
+        let red = id_of(&run(&mut s, "fabric.add", r##"{"preset":"satin"}"##), "fabric");
+        let add = format!(r#"{{"pattern":{p},"point":{},"width":6,"fabric":{red}}}"#, e[2]);
+        let cord = id_of(&run(&mut s, "piping.add", &add), "piping");
+        run(&mut s, "sim.step", r#"{"frames":60}"#);
+        // Along the top (y 1250): a round cord 6 mm thick just beyond the edge.
+        let (lo, hi) = bounds(&strip(&s, cord));
+        assert!((hi.x - lo.x - 200.0).abs() < 1.0, "{lo:?} {hi:?}");
+        assert!((hi.y - 1256.0).abs() < 1.2 && (lo.y - 1250.0).abs() < 1.2, "{lo:?} {hi:?}");
+        assert!((hi.z - lo.z - 6.0).abs() < 1.2, "{lo:?} {hi:?}");
+        let drawn = s.drawn_cloth().unwrap();
+        assert!(drawn.runs.iter().any(|r| r.pattern == cord && r.fabric == red));
+        assert!(seen(&mut s, "piping", cord).is_none());
+        // Hidden on its own or with every piping, it is not drawn but still there.
+        for hide in [format!(r#"{{"piping":{cord},"hidden":true}}"#), String::new()] {
+            if hide.is_empty() {
+                run(&mut s, "piping.show-all", "{}");
+                run(&mut s, "trims.show", r#"{"what":"piping","visible":false}"#);
+            } else {
+                run(&mut s, "piping.update", &hide);
+            }
+            assert!(s.drawn_cloth().unwrap().runs.iter().all(|r| r.pattern != cord));
+            assert!(!strip(&s, cord).is_empty());
+        }
+        run(&mut s, "trims.show", r#"{"what":"piping","visible":true}"#);
+        // Pulled out of shape and laid again, every one of them.
+        run(&mut s, "sim.grab", r#"{"ox":0,"oy":1253,"oz":3000,"dx":0,"dy":0,"dz":-1}"#);
+        run(&mut s, "sim.drag", r#"{"x":0,"y":1320,"z":760}"#);
+        run(&mut s, "sim.step", r#"{"frames":30}"#);
+        run(&mut s, "sim.release", "{}");
+        assert!(bounds(&strip(&s, cord)).1.y > 1270.0);
+        let laid = run(&mut s, "piping.refresh", "{}");
+        assert_eq!(laid.get("laid").and_then(Json::as_u32), Some(1));
+        let (_, hi) = bounds(&strip(&s, cord));
+        let edge = exact(&s, p, v2(0.0, 149.99));
+        assert!(hi.y < edge.y.max(1250.0) + 30.0, "{hi:?} {edge:?}");
+        // A frozen one stays as it is; one that is off is no cloth.
+        run(&mut s, "piping.update", &format!(r#"{{"piping":{cord},"frozen":true}}"#));
+        let before = strip(&s, cord);
+        run(&mut s, "sim.step", r#"{"frames":20}"#);
+        assert!(strip(&s, cord).iter().zip(&before).all(|(a, b)| a.distance(*b) < 0.01));
+        run(&mut s, "piping.update", &format!(r#"{{"piping":{cord},"active":false}}"#));
+        assert!(s.cloth().unwrap().pieces.iter().all(|x| x.pattern != cord));
+        fails(&mut s, "piping.refresh", "{}");
     }
 }
