@@ -14,6 +14,7 @@ import './styles/production.css';
 import './styles/mannequin.css';
 import './styles/nest.css';
 import './styles/files.css';
+import './styles/wares.css';
 import './styles/responsive.css';
 
 import { App, type Layout, type Theme, TOOLS } from './app';
@@ -38,6 +39,7 @@ import { BENCHES } from './production';
 import { type Lang, setLang, t } from './strings';
 import { cancelTrim, deleteTrims, setTrim } from './trims';
 import { trimGrab } from './trims3d';
+import { tieGrab, tintProps } from './wares';
 import { View2d } from './view2d';
 import { numberHelp } from './controls';
 import { restoreDesk, startingGarment } from './desk';
@@ -113,7 +115,7 @@ async function boot(): Promise<void> {
   const showProps = () => {
     if (!view3d) return;
     const { mesh, ranges } = engine.props();
-    view3d.setProps(mesh, ranges);
+    view3d.setProps(mesh, tintProps(app, ranges));
     // Stitching is drawn thread by thread: too much to follow a garment while it moves, and, when there
     // is a lot of it, while something is being dragged. It comes back when there is a pause.
     window.clearTimeout(stitchTimer);
@@ -269,6 +271,7 @@ async function boot(): Promise<void> {
     if (!app.state.cloth.built && !showCloth(true)) return null;
     const draped = (app.state.cloth.seconds ?? 0) > 0;
     try {
+      if (app.ui.ware.tying) return tieGrab(app, rayArgs, ray);
       if (app.ui.tool === 'trim') return trimGrab(app, rayArgs, ray);
       if (app.ui.roomTool === 'pin') {
         const hit = engine.execute<Picked>('sim.pick', rayArgs(ray));
@@ -410,6 +413,7 @@ async function boot(): Promise<void> {
   /** The change the garment last went along with: one stopped halfway is not started again by itself. */
   let followed = '';
   let selection = JSON.stringify([null, []]);
+  let tinted = false;
   const sync = (change: string) => {
     if (change === 'frame') return;
     applyFrame(app, shell);
@@ -435,6 +439,10 @@ async function boot(): Promise<void> {
         camera = now;
         view3d.cameraData = look.camera;
       }
+    }
+    if (app.ui.ware.tint !== tinted) {
+      tinted = app.ui.ware.tint;
+      showProps();
     }
     const chosen = JSON.stringify([app.ui.selection, app.ui.also]);
     if (chosen !== selection) {

@@ -16,6 +16,7 @@ import { trimCard, trimsList } from './trims';
 import { openPictures } from './pictures';
 import { cardButton } from './room';
 import { doctorIssues, formatLength, patternName, seamLengths } from './inspector';
+import { objectsList } from './wares';
 
 const BLOCKS = ['t-shirt', 'skirt', 'dress', 'trousers'] as const;
 
@@ -281,20 +282,7 @@ export function leftPanel(app: App): HTMLElement {
     } else if (app.ui.tab === 'trims') {
       setChildren(list, trimsList(app, row));
     } else if (app.ui.tab === 'objects') {
-      setChildren(
-        list,
-        g.props.length === 0 ? h('div', { class: 'empty' }, h('p', null, t('left.noObjects'))) : null,
-        g.props.map((p) =>
-          row(
-            s?.kind === 'prop' && s.id === p.id,
-            () => app.select({ kind: 'prop', id: p.id }),
-            h('span', { class: 'swatch', style: `background:${p.color}` }),
-            h('span', { class: 'row-name' }, p.name),
-            h('span', { class: 'row-aux' }, p.attach ? patternName(app, p.attach.pattern) : ''),
-          ),
-        ),
-        h('div', { class: 'list-foot' }, button(t('left.importObject'), () => void app.importModel('object'), { icon: 'plus' })),
-      );
+      setChildren(list, objectsList(app));
     } else {
       // The colourways by their colours: one is worn by clicking it.
       const ways = production(app).colorways ?? [];

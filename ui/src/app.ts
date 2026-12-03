@@ -14,6 +14,7 @@ import type { Bench, MeasureMode } from './production';
 import { type Lang, setLang, t } from './strings';
 import { freshTrimUi, type StyleSelection, tidyTrimUi, trimGone, type TrimSelection, type TrimUi } from './trims';
 import type { Updates } from './updates';
+import { freshWareUi, type WareUi } from './wares';
 
 export type Selection =
   | { kind: 'pattern'; id: number }
@@ -98,6 +99,8 @@ export interface UiState {
   alsoPoints: number[];
   gradeStep: number;
   keepSteps: boolean;
+  /** Objects picked together, their colours of state, and tying one. See wares.ts. */
+  ware: WareUi;
   /** On a narrow window, which side panel is slid over the views. */
   drawer: 'left' | 'right' | null;
   /** Frames simulated per second of wall clock, for the status line. */
@@ -187,6 +190,7 @@ export class App {
       alsoPoints: [],
       gradeStep: 1,
       keepSteps: false,
+      ware: freshWareUi(),
       drawer: null,
       fps: 0,
     };
@@ -248,7 +252,7 @@ export class App {
   }
 
   select(selection: Selection): void {
-    this.setUi({ selection, also: [], alsoPoints: [] });
+    this.setUi({ selection, also: [], alsoPoints: [], ware: { ...this.ui.ware, also: [], tying: null } });
   }
 
   /** Picks pieces by one of the engine's ways of choosing, from those picked now. */

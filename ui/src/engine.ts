@@ -9,6 +9,7 @@ import type { TrimLine, TrimRange, TrimsData } from './trims';
 import type { LookData, Preferences } from './seeing';
 import type { ProductionData } from './production';
 import type { DeskData, MoreData, TableLook } from './desk';
+import type { WareData } from './wares';
 
 export interface Label {
   en: string;
@@ -176,6 +177,7 @@ export interface PropData {
   roll: number;
   scale: number;
   attach?: { pattern: number; at: [number, number]; lift: number };
+  ware: WareData;
 }
 
 export interface PropRange {

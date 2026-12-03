@@ -1,7 +1,7 @@
 use crate::session::Session;
 use cc_core::doc::{Id, Prop};
 use cc_core::json::Json;
-use cc_core::math::v3;
+use cc_core::math::{v2, v3};
 use cc_core::ware::Motion;
 
 fn run(s: &mut Session, id: &str, args: &str) -> Json {
@@ -133,6 +133,15 @@ fn an_object_hangs_from_a_garment_and_comes_back_when_it_is_undone() {
     run(&mut s, "prop.tie", &tie);
     let t = s.doc().prop(a).unwrap().ware.ties[0];
     assert!((t.at.y - 12.0).abs() < 0.8 && t.at.x.abs() < 2.0, "{:?}", t.at);
+    // Drawn from the point of the ring to the point of the skirt.
+    let threads = run(&mut s, "prop.threads", "{}");
+    let one = &threads.get("threads").unwrap().as_array().unwrap()[0];
+    let end = |k: &str| -> Vec<f32> {
+        one.get(k).unwrap().as_array().unwrap().iter().map(|v| v.as_f64().unwrap() as f32).collect()
+    };
+    assert!((end("from")[1] - f.y - 12.0).abs() < 1.0, "{:?}", end("from"));
+    let skirt = s.doc().patterns[0].placement.apply(v2(0.0, hem + 15.0));
+    assert!(v3(end("to")[0], end("to")[1], end("to")[2]).distance(skirt) < 20.0, "{:?} {skirt:?}", end("to"));
     run(&mut s, "sim.step", r#"{"frames":150}"#);
     let cloth = s.cloth().unwrap();
     let now = cloth.object_frame(a).unwrap();
@@ -228,4 +237,25 @@ fn it_goes_to_the_mirror_piece_and_pieces_become_an_object() {
     assert_eq!(s.doc().patterns.len(), pieces);
     let every: Vec<String> = s.doc().patterns.iter().map(|p| p.id.to_string()).collect();
     fails(&mut s, "prop.from-pieces", &format!(r#"{{"patterns":[{}]}}"#, every.join(",")));
+}
+
+#[test]
+fn a_ray_finds_the_nearest_object_shown() {
+    let mut s = Session::new();
+    let (a, b) = (make(&mut s, "bead"), make(&mut s, "bead"));
+    // The second one 40 mm behind the first, on the same line of sight.
+    let o = s.doc().prop(a).unwrap().origin;
+    run(&mut s, "prop.update", &format!(r#"{{"prop":{b},"z":{}}}"#, o.z - 40.0));
+    let ray = format!(r#"{{"ox":{},"oy":{},"oz":3000,"dx":0,"dy":0,"dz":-1}}"#, o.x, o.y);
+    let hit = run(&mut s, "prop.pick", &ray);
+    assert_eq!(hit.get("prop").unwrap().as_u32(), Some(a));
+    // A bead of 12 mm: the ray meets it 6 mm before its middle.
+    let z = hit.get("z").unwrap().as_f64().unwrap() as f32;
+    assert!((z - o.z - 6.0).abs() < 0.2, "{z} against {}", o.z);
+    run(&mut s, "prop.behave", &format!(r#"{{"props":[{a}],"hidden":true}}"#));
+    assert_eq!(run(&mut s, "prop.pick", &ray).get("prop").unwrap().as_u32(), Some(b));
+    run(&mut s, "prop.show-all", "{}");
+    assert!(!s.doc().prop(a).unwrap().ware.hidden);
+    let away = format!(r#"{{"ox":{},"oy":{},"oz":3000,"dx":0,"dy":0,"dz":-1}}"#, o.x + 50.0, o.y);
+    assert_eq!(run(&mut s, "prop.pick", &away).get("hit").unwrap().as_bool(), Some(false));
 }

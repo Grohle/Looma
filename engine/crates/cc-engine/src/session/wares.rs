@@ -12,6 +12,7 @@ use cc_core::project::clean_name;
 use cc_core::ware::{self, plain, ranges, Motion, Tie, Ware, MAX_PARTS, MAX_TIES};
 use cc_sim::objects::own_frame;
 use cc_sim::surface::Surface;
+use cc_sim::tape::Skin;
 use std::sync::Arc;
 
 /// How a mirrored copy goes with what it was copied from.
@@ -62,6 +63,8 @@ impl Session {
         Some(match id {
             "prop.save" => self.prop_save(a),
             "prop.parts" => self.prop_parts(a),
+            "prop.pick" => self.prop_pick(a),
+            "prop.threads" => Ok(self.prop_threads()),
             _ => return None,
         })
     }
@@ -151,6 +154,56 @@ impl Session {
         }
         self.share_article(id);
         Ok(Json::obj())
+    }
+
+    /// The object a ray meets first, of those that are shown, and where.
+    fn prop_pick(&mut self, a: &Args<'_>) -> CommandResult {
+        let (origin, direction) = super::ray(a)?;
+        let near = self
+            .prop_surfaces()
+            .into_iter()
+            .filter_map(|(id, _, surface)| Some((id, Skin::of_body(&surface).hit(origin, direction)?)))
+            .min_by(|x, y| x.1 .2.total_cmp(&y.1 .2));
+        let Some((id, (_, p, _))) = near else { return Ok(Json::obj().with("hit", false.into())) };
+        Ok(Json::obj()
+            .with("hit", true.into())
+            .with("prop", id.into())
+            .with("x", p.x.into())
+            .with("y", p.y.into())
+            .with("z", p.z.into()))
+    }
+
+    /// Every thread an object shown hangs by, from its point of the object to its point of the cloth.
+    fn prop_threads(&self) -> Json {
+        let positions = self.cloth.as_ref().map(|c| c.positions_mm()).unwrap_or_default();
+        let on_cloth = |pattern: Id, at: cc_core::math::Vec2| -> Option<Vec3> {
+            let Some(cloth) = self.cloth.as_ref() else {
+                // Not cut yet: where the piece is arranged.
+                return self.doc.pattern(pattern).map(|p| p.placement.apply(at));
+            };
+            let piece = cloth.pieces.iter().find(|p| p.pattern == pattern)?;
+            let range = piece.first_point as usize..(piece.first_point + piece.point_count) as usize;
+            let near =
+                range.min_by(|&i, &j| cloth.flat[i].distance(at).total_cmp(&cloth.flat[j].distance(at)))?;
+            positions.get(near).copied()
+        };
+        let mut out = Vec::new();
+        for p in self.doc.props.iter().filter(|p| !p.ware.hidden) {
+            let frame = self.prop_frame(p);
+            for t in &p.ware.ties {
+                let Some(to) = on_cloth(t.pattern, t.on) else { continue };
+                let from = frame.apply(p.sized(t.at));
+                let xyz = |v: Vec3| Json::Arr([v.x, v.y, v.z].map(Json::f32).to_vec());
+                out.push(
+                    Json::obj()
+                        .with("prop", p.id.into())
+                        .with("tie", t.id.into())
+                        .with("from", xyz(from))
+                        .with("to", xyz(to)),
+                );
+            }
+        }
+        Json::obj().with("threads", Json::Arr(out))
     }
 
     fn prop_parts(&mut self, a: &Args<'_>) -> CommandResult {

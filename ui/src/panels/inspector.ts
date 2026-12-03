@@ -9,6 +9,8 @@ import type { EdgeRef, FabricData, InnerData, PatternData, PropData, SeamData } 
 import { t } from '../strings';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
+import { pickedProps } from '../wares';
+import { pieceToTrim, severalProps, wareSections } from './wares';
 
 const UNIT_MM = { mm: 1, cm: 10, in: 25.4 } as const;
 
@@ -228,6 +230,7 @@ function prop(app: App, p: PropData): HTMLElement[] {
               )
             : h('p', { class: 'muted' }, t('prop.fastenHint')),
         ),
+    ...wareSections(app, p),
     section(t('common.actions'), h('div', { class: 'row' }, button(t('common.delete'), () => app.run('prop.delete', { prop: p.id }), { icon: 'trash' }))),
   ];
 }
@@ -429,6 +432,7 @@ function pattern(app: App, p: PatternData): HTMLElement[] {
         button(t('pattern.flip'), () => app.run('pattern.flip', { pattern: p.id, axis: 'horizontal' })),
         button(t('common.delete'), () => app.run('pattern.delete', { pattern: p.id }), { icon: 'trash' }),
       ),
+      h('div', { class: 'row' }, pieceToTrim(app, p.id)),
     ),
   ];
 }
@@ -720,6 +724,8 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string]): 
     } else if (s?.kind === 'seam') {
       const found = g.seams.find((x) => x.id === s.id);
       if (found) [content, heading] = [seam(app, found), t('seam.title')];
+    } else if (s?.kind === 'prop' && pickedProps(app).length > 1) {
+      [content, heading] = severalProps(app, pickedProps(app));
     } else if (s?.kind === 'prop') {
       const found = g.props.find((x) => x.id === s.id);
       if (found) [content, heading] = [prop(app, found), found.name];

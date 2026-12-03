@@ -10,6 +10,7 @@ import type { LegendData, MeasureData, PointOnBody, PointReading, RoomHit, Vec3 
 import { t } from '../strings';
 import { cameraFrame, type Hold, type Ray, type View3d } from '../view3d';
 import { formatLength } from './inspector';
+import { threadPaths } from '../wares';
 
 const NS = 'http://www.w3.org/2000/svg';
 const rayArgs = (ray: Ray) => ({ ox: ray.origin[0], oy: ray.origin[1], oz: ray.origin[2], dx: ray.direction[0], dy: ray.direction[1], dz: ray.direction[2] });
@@ -127,7 +128,8 @@ export function roomOverlayLayer(app: App, view: View3d, showCloth: () => void):
       };
     }
     const prop = s?.kind === 'prop' ? g.props.find((p) => p.id === s.id) : undefined;
-    if (prop && !prop.attach) {
+    // While it is being tied, a click on it is a point of it, not a handle.
+    if (prop && !prop.attach && !app.ui.ware.tying) {
       const send = (extra: Record<string, unknown>, gesture: string) => app.run('arrange.move', { objects: [prop.id], ...extra, gesture }, true);
       return { at: prop.origin, axes: choose(axesOf(prop.yaw, prop.pitch, prop.roll)), move: (shift, gesture) => send(args(shift), gesture), turn: (u, angle, gesture) => send(about(u, angle), gesture), done: () => app.refresh() };
     }
@@ -416,6 +418,7 @@ export function roomOverlayLayer(app: App, view: View3d, showCloth: () => void):
     svg.replaceChildren();
     svg.setAttribute('viewBox', `0 0 ${Math.max(view.canvas.clientWidth, 1)} ${Math.max(view.canvas.clientHeight, 1)}`);
     drawMeasures();
+    for (const d of threadPaths(app, line)) el('path', { d, class: 'tape ware-thread' });
     drawPoints();
     drawGizmo();
     drawNavigator();
