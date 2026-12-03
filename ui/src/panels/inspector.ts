@@ -11,6 +11,7 @@ import { t } from '../strings';
 import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
 import { seamActions } from './sewing';
+import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
 import { pickedProps } from '../wares';
@@ -405,6 +406,7 @@ function pattern(app: App, p: PatternData): HTMLElement[] {
         button(t('twin.mirror'), () => app.run('pattern.clone-linked', { pattern: p.id })),
         button(t('twin.mirrorSewn'), () => app.run('pattern.clone-linked', { pattern: p.id, sewing: true })),
         button(t('twin.same'), () => app.run('pattern.clone-linked', { pattern: p.id, mirror: false })),
+        ...layerButtons(app, p.id),
         g.twins.some((x) => x.a === p.id || x.b === p.id) ? button(t('twin.unlink'), () => app.run('pattern.unlink', { pattern: p.id })) : null,
       ),
     ),

@@ -2,7 +2,7 @@
 
 export const SEWING_STRINGS = {
   'help.sew5': ['Hold Ctrl to sew from one notch to the next. While drawing, press the right button to type the length. Alt sews a whole edge the other way round.', 'Mantén Ctrl para coser de un piquete al siguiente. Mientras dibujas, pulsa el botón derecho para escribir la longitud. Alt cose un borde entero al revés.'],
-  'help.sew6': ['It works the same on the garment in the fitting room. Drag a selected seam to move it, or its ends.', 'Funciona igual sobre la prenda en el probador. Arrastra una costura seleccionada para moverla, o sus extremos.'],
+  'help.sew6': ['It works the same on the garment in the fitting room. Drag a selected seam to move it, or its ends. Once an edge is picked, a sewn edge is sewn again, as another layer.', 'Funciona igual sobre la prenda en el probador. Arrastra una costura seleccionada para moverla, o sus extremos. Con un borde ya elegido, un borde cosido se vuelve a coser, como otra capa.'],
   'show.table_seams': ['Seams on the table', 'Costuras en la mesa'],
   'sewing.check': ['Check lengths', 'Comprobar longitudes'],
   'sewing.checkHint': ['Draws in heavy lines the seams whose two sides differ by more than this.', 'Dibuja con trazo grueso las costuras cuyos dos lados difieren más que esto.'],
@@ -24,4 +24,9 @@ export const SEWING_STRINGS = {
   'sewing.hide': ['Hide', 'Ocultar'],
   'sewing.showAll': ['Show all seams', 'Mostrar todas las costuras'],
   'sewing.length': ['Length', 'Longitud'],
+  'sewing.pleats': ['Pleats, fold by fold', 'Tablas, pliegue a pliegue'],
+  'sewing.pleatsHint': ['The second side is pleated: each part between two folds is sewn to where it lies on the first, the cloth under the pleats too.', 'El segundo lado lleva tablas: cada parte entre dos pliegues se cose donde queda sobre el primero, también la tela bajo las tablas.'],
+  'layer.over': ['Layer over', 'Capa encima'],
+  'layer.under': ['Layer under', 'Capa debajo'],
+  'layer.hint': ['A linked copy a few millimetres off the face, sewn all round: for linings, padding, collars and cuffs.', 'Una copia enlazada a unos milímetros de la cara, cosida por todo el contorno: para forros, acolchados, cuellos y puños.'],
 } as const;

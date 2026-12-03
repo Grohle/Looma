@@ -3,7 +3,7 @@
 
 import type { App, Stretch } from './app';
 import { CommandError, type EdgeRef, type SeamData } from './engine';
-import { chosenSeams, type EdgePlace, flipOf, grippedSpan, gripSeam, moveGrip, pickSeam, sewAt, sidesOf, stretchOf } from './sewing';
+import { chosenSeams, type EdgePlace, flipOf, grippedSpan, gripSeam, moveGrip, pickSeam, sewAt, sewing, sidesOf, stretchOf } from './sewing';
 import type { Hold, Ray, View3d } from './view3d';
 
 type Vec3 = [number, number, number];
@@ -141,7 +141,7 @@ class SewingRoom {
         this.drawn = null;
         if (!drawing) return;
         const picked = stretchOf(app.state.garment, drawing.from, drawing.to, reach, this.keys.ctrl);
-        if (start.seam !== undefined && picked.way === undefined) pickSeam(app, start.seam, this.keys.shift);
+        if (start.seam !== undefined && picked.way === undefined && !sewing(app)) pickSeam(app, start.seam, this.keys.shift);
         else sewAt(app, picked, this.keys);
       },
     };
@@ -221,7 +221,7 @@ class SewingRoom {
     // What edge it is, for whoever reads the page.
     const near = path(this.line(next), 'near');
     near?.setAttribute('data-edge', `${h.pattern}:${h.point}${h.seam === undefined ? '' : `:${h.seam}`}`);
-    if (sewFrom && h.seam === undefined) threads(sewFrom, next, flipOf(sewFrom, next, this.keys.alt));
+    if (sewFrom) threads(sewFrom, next, flipOf(sewFrom, next, this.keys.alt));
   }
 
   private mark(group: Element, [a, b]: [Vec3, Vec3]): void {

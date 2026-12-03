@@ -59,10 +59,19 @@ export function seamAt(g: GarmentData, x: Stretch): SeamData | undefined {
   return g.seams.find((s) => (same(s.a, x) && meet(s.spanA, x.span)) || (same(s.b, x) && meet(s.spanB, x.span)));
 }
 
+/** Whether a seam is being picked: then an edge that is sewn already is sewn again, as another layer. */
+export function sewing(app: App): boolean {
+  const { sewFrom, sewRow, sewFirst } = app.ui;
+  return sewFrom !== null || sewFirst !== null || sewRow.length > 0;
+}
+
+/** The arguments that name a row of stretches as one side of a seam. */
+const side = (row: Stretch[], name: 'a' | 'b') => ({ [`patterns_${name}`]: row.map((x) => x.pattern), [`points_${name}`]: row.map((x) => x.point), [`spans_${name}`]: row.map((x) => x.span) });
+
 /** A stretch was picked with the sewing tool. */
 export function sewAt(app: App, x: Stretch, keys: { shift: boolean; alt: boolean }): void {
   const { sewFrom, sewRow, sewFirst } = app.ui;
-  const sewn = seamAt(app.state.garment, x);
+  const sewn = sewing(app) ? undefined : seamAt(app.state.garment, x);
   if (sewn) {
     pickSeam(app, sewn.id, keys.shift);
   } else if (keys.shift || sewFirst) {
@@ -73,6 +82,10 @@ export function sewAt(app: App, x: Stretch, keys: { shift: boolean; alt: boolean
     app.setUi({ sewFrom: x });
   } else if (same(sewFrom, x) && meet(sewFrom.span, x.span)) {
     app.setUi({ sewFrom: null });
+  } else if (app.ui.sewPleats) {
+    // The second edge is the pleated one: it is sewn fold by fold.
+    const made = app.run<{ seams: number[] }>('seam.add-pleats', { ...side([sewFrom], 'a'), ...side([x], 'b'), flip: flipOf(sewFrom, x, keys.alt) });
+    app.setUi({ sewFrom: null, selection: made?.seams[0] !== undefined ? { kind: 'seam', id: made.seams[0] } : app.ui.selection, also: [] });
   } else {
     const made = app.run<{ seam: number }>('seam.add', {
       pattern_a: sewFrom.pattern,
@@ -117,9 +130,10 @@ export function finishRow(app: App): boolean {
     app.setUi({ sewFirst: sewRow, sewRow: [] });
     return true;
   }
-  const side = (row: Stretch[], name: 'a' | 'b') => ({ [`patterns_${name}`]: row.map((x) => x.pattern), [`points_${name}`]: row.map((x) => x.point), [`spans_${name}`]: row.map((x) => x.span) });
-  const made = app.run<{ seam: number }>('seam.add-row', { ...side(sewFirst, 'a'), ...side(sewRow, 'b') });
-  app.setUi({ sewRow: [], sewFirst: null, selection: made ? { kind: 'seam', id: made.seam } : app.ui.selection });
+  const made = app.ui.sewPleats
+    ? app.run<{ seams: number[] }>('seam.add-pleats', { ...side(sewFirst, 'a'), ...side(sewRow, 'b') })?.seams[0]
+    : app.run<{ seam: number }>('seam.add-row', { ...side(sewFirst, 'a'), ...side(sewRow, 'b') })?.seam;
+  app.setUi({ sewRow: [], sewFirst: null, selection: made !== undefined ? { kind: 'seam', id: made } : app.ui.selection });
   return true;
 }
 

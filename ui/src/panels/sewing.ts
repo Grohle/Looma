@@ -33,6 +33,7 @@ export function sewCard(app: App): HTMLElement {
     { class: 'sew-card' },
     [1, 2, 3, 4, 5, 6].map((i) => h('p', null, t(`help.sew${i}` as 'help.sew1'))),
     field(t('show.table_seams'), toggle(shown, (table_seams) => app.run('view.show', { table_seams }), t('show.table_seams'))),
+    field(t('sewing.pleats'), toggle(app.ui.sewPleats, (sewPleats) => app.setUi({ sewPleats }), t('sewing.pleats')), t('sewing.pleatsHint')),
     field(t('sewing.check'), toggle(c.on, (on) => set({ on }), t('sewing.check')), t('sewing.checkHint')),
     c.on ? h('div', { class: 'row' }, toggle(c.byLength, (byLength) => set({ byLength }), t('sewing.byLength')), h('span', null, t('sewing.byLength')), numberField(c.length, { min: 0.1, max: 500, step: 1, digits: 1, unit: 'mm' }, (length) => set({ length }))) : null,
     c.on ? h('div', { class: 'row' }, toggle(c.byRatio, (byRatio) => set({ byRatio }), t('sewing.byRatio')), h('span', null, t('sewing.byRatio')), numberField(c.ratio, { min: 0.1, max: 100, step: 1, digits: 1, unit: '%' }, (ratio) => set({ ratio }))) : null,
@@ -86,6 +87,16 @@ export function sewBar(app: App): HTMLElement {
   app.subscribe((change) => change !== 'frame' && render());
   render();
   return bar;
+}
+
+/** Doubles the pieces selected with a linked copy over them or under, sewn all round. */
+export function layerButtons(app: App, id: number): HTMLElement[] {
+  const patterns = [id, ...app.ui.also];
+  const copy = (side: 'over' | 'under') => {
+    const made = app.run<{ patterns: number[] }>('pattern.layer-clone', { patterns, side });
+    if (made?.patterns[0] !== undefined) app.setUi({ selection: { kind: 'pattern', id: made.patterns[0] }, also: made.patterns.slice(1) });
+  };
+  return [button(t('layer.over'), () => copy('over'), { title: t('layer.hint') }), button(t('layer.under'), () => copy('under'), { title: t('layer.hint') })];
 }
 
 /** Asks for a length at a place of the window while something is being drawn. */

@@ -80,6 +80,8 @@ export interface UiState {
   sewFirst: Stretch[] | null;
   /** What the check of lengths is told: whether it is on, and the most the two sides may differ, in mm and in per cent. */
   seamCheck: { on: boolean; byLength: boolean; length: number; byRatio: boolean; ratio: number };
+  /** The second side picked is pleated: it is sewn fold by fold. */
+  sewPleats: boolean;
   /** Pieces picked besides the selected one, to be arranged together; or seams besides the selected one. */
   also: number[];
   /** The frame: widths of the side panels in pixels, the share of the views the table takes, what is folded away. */
@@ -190,6 +192,7 @@ export class App {
       sewRow: [],
       sewFirst: null,
       seamCheck: { on: false, byLength: true, length: 3, byRatio: false, ratio: 2 },
+      sewPleats: false,
       also: [],
       leftWidth: saved.leftWidth ?? PANEL.left,
       rightWidth: saved.rightWidth ?? PANEL.right,

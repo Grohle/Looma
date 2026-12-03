@@ -61,53 +61,138 @@ pub fn spacing_of(doc: &Document, pattern: &Pattern) -> f32 {
 pub type Cut = (f32, f32, usize);
 
 /// How each edge of each pattern is cut: `plan[pattern index][edge index]`. Edges are cut where
-/// seams begin and end, and the two sides of a seam get the same number of pieces: what their
-/// average length asks for at the finer of their two spacings. Seams that are switched off count
-/// too, so that switching one does not change the mesh.
+/// seams begin and end, and the stretches a seam joins get the same number of pieces: what their
+/// average length asks for at the finest of their spacings. Seams may overlap (a third layer sewn
+/// over a seam, the folds of a pleat): a cut inside one side of a seam is carried to the other, so
+/// that every seam still joins point to point. Seams that are switched off count too, so that
+/// switching one does not change the mesh.
 pub fn plan_edges(doc: &Document) -> Vec<Vec<Vec<Cut>>> {
+    /// Shares of an edge closer than this are one place.
+    const NEAR: f32 = 1e-4;
     let pieces = |len: f32, h: f32| ((len / h).round() as usize).clamp(1, 4_000);
     let lengths: Vec<Vec<f32>> = doc
         .patterns
         .iter()
         .map(|p| p.all_edges().iter().map(|(_, line)| geom::polyline_length(line)).collect())
         .collect();
+    let spacing: Vec<f32> = doc.patterns.iter().map(|p| spacing_of(doc, p)).collect();
     let locate = |e: EdgeRef| -> Option<(usize, usize)> {
         let pi = doc.patterns.iter().position(|p| p.id == e.pattern)?;
         Some((pi, doc.patterns[pi].edge_slot(e.point)?))
     };
-    let mut plan: Vec<Vec<Vec<Cut>>> = lengths.iter().map(|l| vec![Vec::new(); l.len()]).collect();
-    for seam in &doc.seams {
-        let (Some((pa, ea)), Some((pb, eb))) = (locate(seam.a), locate(seam.b)) else {
-            continue;
-        };
-        let la = lengths[pa][ea] * (seam.span_a[1] - seam.span_a[0]);
-        let lb = lengths[pb][eb] * (seam.span_b[1] - seam.span_b[0]);
-        let h = spacing_of(doc, &doc.patterns[pa]).min(spacing_of(doc, &doc.patterns[pb]));
-        let n = pieces((la + lb) * 0.5, h);
-        plan[pa][ea].push((seam.span_a[0], seam.span_a[1], n));
-        plan[pb][eb].push((seam.span_b[0], seam.span_b[1], n));
-    }
-    for (pi, edges) in plan.iter_mut().enumerate() {
-        let h = spacing_of(doc, &doc.patterns[pi]);
-        for (ei, cuts) in edges.iter_mut().enumerate() {
-            cuts.sort_by(|x, y| x.0.total_cmp(&y.0));
-            // What no seam uses is filled with stretches of its own.
-            let mut at = 0.0f32;
-            let mut all = Vec::with_capacity(2 * cuts.len() + 1);
-            for &(from, to, n) in cuts.iter() {
-                if from > at + 1e-4 {
-                    all.push((at, from, pieces(lengths[pi][ei] * (from - at), h)));
-                }
-                all.push((from.max(at), to, n));
-                at = to;
-            }
-            if at < 1.0 - 1e-4 {
-                all.push((at, 1.0, pieces(lengths[pi][ei] * (1.0 - at), h)));
-            }
-            *cuts = all;
+    // Each seam as its two sides, (pattern, edge, stretch), and whether they run the same way.
+    type Side = (usize, usize, [f32; 2]);
+    let seams: Vec<(Side, Side, bool)> = doc
+        .seams
+        .iter()
+        .filter_map(|s| {
+            let ((pa, ea), (pb, eb)) = (locate(s.a)?, locate(s.b)?);
+            Some(((pa, ea, s.span_a), (pb, eb, s.span_b), s.flip))
+        })
+        .filter(|(a, b, _)| a.2[1] - a.2[0] > NEAR && b.2[1] - b.2[0] > NEAR)
+        .collect();
+    let mut cuts: Vec<Vec<Vec<f32>>> = lengths.iter().map(|l| vec![vec![0.0, 1.0]; l.len()]).collect();
+    let add = |cuts: &mut Vec<Vec<Vec<f32>>>, (p, e): (usize, usize), t: f32| {
+        let here = &mut cuts[p][e];
+        let new = !here.iter().any(|c| (c - t).abs() < NEAR);
+        if new {
+            here.push(t.clamp(0.0, 1.0));
+        }
+        new
+    };
+    for (a, b, _) in &seams {
+        for (p, e, s) in [a, b] {
+            add(&mut cuts, (*p, *e), s[0]);
+            add(&mut cuts, (*p, *e), s[1]);
         }
     }
-    plan
+    // Carried from side to side until nothing new is found; a few rounds settle any real garment.
+    for _ in 0..8 {
+        let mut changed = false;
+        for (a, b, same) in &seams {
+            for (from, to) in [(a, b), (b, a)] {
+                for t in cuts[from.0][from.1].clone() {
+                    if t > from.2[0] + NEAR && t < from.2[1] - NEAR {
+                        let u = (t - from.2[0]) / (from.2[1] - from.2[0]);
+                        let u = if *same { u } else { 1.0 - u };
+                        changed |= add(&mut cuts, (to.0, to.1), to.2[0] + u * (to.2[1] - to.2[0]));
+                    }
+                }
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    // The stretches between two cuts, numbered edge after edge, and which of them are joined.
+    let mut first = Vec::new();
+    let mut count = 0;
+    for edges in cuts.iter_mut() {
+        let mut firsts = Vec::new();
+        for c in edges.iter_mut() {
+            c.sort_by(f32::total_cmp);
+            firsts.push(count);
+            count += c.len() - 1;
+        }
+        first.push(firsts);
+    }
+    let mut group: Vec<usize> = (0..count).collect();
+    fn root(group: &mut [usize], mut k: usize) -> usize {
+        while group[k] != k {
+            group[k] = group[group[k]];
+            k = group[k];
+        }
+        k
+    }
+    let within = |(p, e, s): &Side| -> Vec<usize> {
+        let c = &cuts[*p][*e];
+        (0..c.len() - 1)
+            .filter(|&k| c[k] >= s[0] - NEAR && c[k + 1] <= s[1] + NEAR)
+            .map(|k| first[*p][*e] + k)
+            .collect()
+    };
+    for (a, b, same) in &seams {
+        let (ka, mut kb) = (within(a), within(b));
+        // When the cuts could not be made to agree the seam is left alone, and is not sewn.
+        if ka.len() != kb.len() {
+            continue;
+        }
+        if !same {
+            kb.reverse();
+        }
+        for (x, y) in ka.into_iter().zip(kb) {
+            let (x, y) = (root(&mut group, x), root(&mut group, y));
+            group[x] = y;
+        }
+    }
+    // What each group asks for: its length and how many there are, and the finest spacing.
+    let mut asks = vec![(0.0f32, 0usize, f32::INFINITY); count];
+    for (p, edges) in cuts.iter().enumerate() {
+        for (e, c) in edges.iter().enumerate() {
+            for k in 0..c.len() - 1 {
+                let g = root(&mut group, first[p][e] + k);
+                let ask = &mut asks[g];
+                *ask = (ask.0 + lengths[p][e] * (c[k + 1] - c[k]), ask.1 + 1, ask.2.min(spacing[p]));
+            }
+        }
+    }
+    cuts.iter()
+        .enumerate()
+        .map(|(p, edges)| {
+            edges
+                .iter()
+                .enumerate()
+                .map(|(e, c)| {
+                    (0..c.len() - 1)
+                        .map(|k| {
+                            let (sum, n, h) = asks[root(&mut group, first[p][e] + k)];
+                            (c[k], c[k + 1], pieces(sum / n as f32, h))
+                        })
+                        .collect()
+                })
+                .collect()
+        })
+        .collect()
 }
 
 /// A number in `[-1, 1)` that depends only on the two integers: the same lattice point is nudged
@@ -489,6 +574,37 @@ mod tests {
         assert_eq!(meshes[0].edges[1].len(), (470.0f32 / 18.0).round() as usize + 1);
         check(&meshes[0], &doc.patterns[0]);
         check(&meshes[1], &doc.patterns[1]);
+    }
+
+    #[test]
+    fn seams_that_overlap_still_join_point_to_point() {
+        let mut doc = Document::new();
+        add_pattern(&mut doc, "Under", &rectangle_points(300.0, 500.0));
+        add_pattern(&mut doc, "Over", &rectangle_points(300.0, 500.0));
+        add_pattern(&mut doc, "Facing", &rectangle_points(100.0, 230.0));
+        let edge = |doc: &Document, k: usize, i: usize| EdgeRef {
+            pattern: doc.patterns[k].id,
+            point: doc.patterns[k].points[i].id,
+        };
+        let (ea, eb, ec) = (edge(&doc, 0, 1), edge(&doc, 1, 1), edge(&doc, 2, 3));
+        let sew = |doc: &mut Document, x: EdgeRef, sx: [f32; 2], y: EdgeRef, sy: [f32; 2], flip: bool| {
+            let id = doc.new_id();
+            doc.seams.push(Seam { span_a: sx, span_b: sy, ..Seam::whole(id, x, y, flip) });
+        };
+        // The second layer lies on the first, whole edge on whole edge, and a facing on half of both.
+        sew(&mut doc, ea, [0.0, 1.0], eb, [0.0, 1.0], true);
+        sew(&mut doc, ec, [0.0, 1.0], ea, [0.25, 0.75], false);
+        let meshes = mesh_document(&doc).unwrap();
+        let side = |k: usize, e: usize, s: [f32; 2]| meshes[k].stretch(e, s).len();
+        assert_eq!(side(0, 1, [0.0, 1.0]), side(1, 1, [0.0, 1.0]));
+        assert_eq!(side(2, 3, [0.0, 1.0]), side(0, 1, [0.25, 0.75]));
+        // The facing's ends cut the second layer too, where they fall on it.
+        assert!(side(1, 1, [0.25, 0.75]) == side(2, 3, [0.0, 1.0]));
+        let cloth = crate::cloth::Cloth::from_meshes(&doc, &meshes);
+        assert_eq!(cloth.seams().len(), side(0, 1, [0.0, 1.0]) + side(2, 3, [0.0, 1.0]));
+        for m in &meshes {
+            check(m, doc.pattern(m.pattern).unwrap());
+        }
     }
 
     #[test]

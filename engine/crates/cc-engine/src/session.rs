@@ -30,6 +30,7 @@ pub mod files;
 mod inner;
 pub mod library;
 mod modular;
+mod layers;
 mod picking;
 pub(crate) mod production;
 #[cfg(test)]
@@ -75,6 +76,8 @@ pub struct Session {
     saved: u64,
     /// Size of the mannequin's grid cells, in millimetres. Smaller is smoother and slower to build.
     pub body_cell: f32,
+    /// A cloth the next one is to hang from, when a command changed the mesh. See `layers`.
+    carried: Option<layers::Carry>,
 }
 
 impl Default for Session {
@@ -145,6 +148,7 @@ impl Session {
             revision: 0,
             saved: 0,
             body_cell: 10.0,
+            carried: None,
         }
     }
 
@@ -406,6 +410,8 @@ impl Session {
                 .pieces
                 .iter()
                 .map(|p| (p.pattern, p.collision)))
+            self.carry_drape();
+        } else if before.fabrics != self.doc.fabrics
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
@@ -1456,6 +1462,7 @@ impl Session {
                 .or_else(|| self.edit_production(other, a))
                 .or_else(|| self.edit_inner(other, a))
                 .or_else(|| self.edit_twins(other, a))
+                .or_else(|| self.edit_layers(other, a))
                 .or_else(|| self.edit_shapes(other, a))
                 .or_else(|| self.edit_seeing(other, a))
                 .or_else(|| self.edit_project(other, a))

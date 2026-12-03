@@ -214,6 +214,29 @@ async function main() {
     await press('Switch on');
     check('and switched on again', /Switch off/.test(await bar()), await bar());
 
+    // An edge picked first, then one that is sewn already: sewn again, as a third layer.
+    await click(...found.at);
+    const loose = await findEdge([0.3, 0.7], [0.3, 0.6], (near) => near.seam !== null);
+    check('an edge that is not sewn shows on the garment', loose !== null);
+    if (loose) {
+      const before = await seams();
+      await click(...loose.at);
+      await click(...found.at);
+      check('picked first, a loose edge is sewn over a seam as another layer', (await seams()) === before + 1, `${before} -> ${await seams()}`);
+      await picture('room-third-layer');
+      await key('z', 'KeyZ', { modifiers: 2 });
+    }
+
+    // A piece doubled by a layer over it, sewn all round, from the inspector.
+    await key('v', 'KeyV');
+    await run("document.querySelector('.panel-left .list-row').click()");
+    const pieces = () => run("return document.querySelectorAll('.panel-left .list-row').length");
+    const [p0, s0] = [await pieces(), await seams()];
+    await press('Layer over', '.panel-right');
+    check('a layer over the piece is added and sewn all round', (await pieces()) === p0 + 1 && (await seams()) > s0 + 3, `${p0} ${s0} -> ${await pieces()} ${await seams()}`);
+    await sleep(300);
+    await picture('room-layer-over');
+
     // ---- the pattern table -----------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=table&tool=sew');
     const toggleIn = (label) => run(`const f = [...document.querySelectorAll('.view-table .field')].find((f) => f.querySelector('.field-label')?.textContent === ${JSON.stringify(label)}); f?.querySelector('.toggle')?.click(); return !!f;`);
@@ -226,6 +249,8 @@ async function main() {
     const many = Number((await foundText()).match(/(\d+) found/)?.[1] ?? -1);
     check('a closer limit finds more of them', many > 0, await foundText());
     await picture('table-check');
+    // Pleats sewn fold by fold: with no folds the second edge is refused, saying why.
+    check('the sewing card offers pleats fold by fold', await toggleIn('Pleats, fold by fold'));
     check('seams can be taken off the table', await toggleIn('Seams on the table'));
     await sleep(200);
     await picture('table-no-seams');

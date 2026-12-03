@@ -841,8 +841,11 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         {
             return Err(damaged(&path, "sews a stretch of an edge to itself"));
         }
-        if seams.iter().any(|t| t.uses(seam.a, seam.span_a) || t.uses(seam.b, seam.span_b)) {
-            return Err(damaged(&path, "sews a stretch that another seam already uses"));
+        // A stretch may be sewn to several (a third layer, a pleat), two stretches to each other once.
+        if seam.a != seam.b
+            && seams.iter().any(|t| t.uses(seam.a, seam.span_a) && t.uses(seam.b, seam.span_b))
+        {
+            return Err(damaged(&path, "sews two stretches that another seam already sews together"));
         }
         ids.push(seam.id);
         seams.push(seam);

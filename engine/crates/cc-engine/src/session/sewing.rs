@@ -7,7 +7,7 @@ use cc_core::json::Json;
 use cc_core::math::v2;
 
 /// The shortest stretch that can be sewn, as a share of its edge.
-const SHORTEST: f32 = 0.005;
+pub(super) const SHORTEST: f32 = 0.005;
 
 type Stretch = (EdgeRef, [f32; 2]);
 
@@ -31,16 +31,20 @@ impl Session {
         Ok(())
     }
 
-    /// Refuses a seam that would use what another already does, or the same stretch twice.
-    fn add_seam(&mut self, seam: Seam) -> Result<Id, CommandError> {
-        for (e, s) in seam.sides() {
+    /// Refuses a seam between two stretches already sewn to each other, or a stretch sewn to itself.
+    pub(super) fn add_seam(&mut self, seam: Seam) -> Result<Id, CommandError> {
+        for (e, _) in seam.sides() {
             self.known_edge(e)?;
-            if let Some(other) = self.doc.seam_on(e, s) {
-                return Err(CommandError::refused(format!(
-                    "one of these edges is already sewn there (seam {}); unpick it first",
-                    other.id
-                )));
-            }
+        }
+        // A stretch may be sewn to more than one other (a third layer, the folds of a pleat), but two
+        // stretches are sewn to each other once.
+        let [x, y] = seam.sides();
+        let twice = |s: &&Seam| (s.uses(x.0, x.1) && s.uses(y.0, y.1)) && x.0 != y.0;
+        if let Some(other) = self.doc.seams.iter().find(twice) {
+            return Err(CommandError::refused(format!(
+                "these two stretches are sewn to each other already (seam {})",
+                other.id
+            )));
         }
         if seam.a == seam.b && seam.span_a[0] < seam.span_b[1] && seam.span_b[0] < seam.span_a[1] {
             return Err(CommandError::refused("a stretch of an edge cannot be sewn to itself"));
@@ -50,7 +54,7 @@ impl Session {
         Ok(id)
     }
 
-    fn stretches(&self, a: &Args<'_>, side: &str) -> Result<Vec<Stretch>, CommandError> {
+    pub(super) fn stretches(&self, a: &Args<'_>, side: &str) -> Result<Vec<Stretch>, CommandError> {
         let patterns = a.ids(&format!("patterns_{side}"), 64)?;
         let points = a.ids(&format!("points_{side}"), 64)?;
         let spans = a.points(&format!("spans_{side}"), 64)?.unwrap_or_default();
@@ -441,7 +445,9 @@ mod tests {
         run(&mut s, "pattern.place", &format!(r#"{{"pattern":{},"y":1000}}"#, t[1].0));
         run(&mut s, "pattern.place", &format!(r#"{{"pattern":{},"y":1200}}"#, t[2].0));
         run(&mut s, "seam.add", &seam(1, 0.0, 0.5));
-        assert!(s.execute("seam.add", &Json::parse(&seam(2, 0.4, 1.0)).unwrap()).is_err(), "they overlap");
+        let before = s.doc().clone();
+        assert!(s.execute("seam.add", &Json::parse(&seam(1, 0.2, 0.4)).unwrap()).is_err(), "sewn already");
+        assert_eq!(*s.doc(), before);
         run(&mut s, "seam.add", &seam(2, 0.5, 1.0));
         run(&mut s, "sim.step", r#"{"frames":240}"#);
         let cloth = s.cloth().unwrap();
