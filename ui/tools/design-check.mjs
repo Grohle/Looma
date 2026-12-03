@@ -108,7 +108,7 @@ async function main() {
       await sleep(250);
     };
     const chooseField = async (label, value) => {
-      await run(`const f = [...document.querySelectorAll('.room-card .field')].find((x) => x.querySelector('.field-label')?.textContent === ${JSON.stringify(label)}); const s = f.querySelector('select'); s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event('change', { bubbles: true }));`);
+      await run(`const f = [...document.querySelectorAll('.room-card .field')].find((x) => x.querySelector('.field-label')?.textContent === ${JSON.stringify(label)}); const s = f.querySelector('select'); s.selectedIndex = [...s.options].findIndex((o) => o.textContent === ${JSON.stringify(value)}); s.dispatchEvent(new Event('change', { bubbles: true }));`);
       await sleep(250);
     };
 
@@ -170,7 +170,7 @@ async function main() {
 
     // A shape, drawn as the camera sees it, closed on its first point.
     await tool('Pen as seen');
-    await chooseField('Becomes', 'inner');
+    await chooseField('Becomes', 'An inner line');
     const s0 = [c[0] - 30, c[1] + 70];
     await click(s0);
     await click([c[0] + 30, c[1] + 70]);
@@ -262,7 +262,7 @@ async function main() {
 
     // ---- cutting both halves of the linked pieces laid flat ---------------------------------------
     await tool('Pen');
-    await chooseField('Becomes', 'inner');
+    await chooseField('Becomes', 'An inner line');
     const mid = [(q[0][0] + q[1][0] + q[3][0]) / 3, (q[0][1] + q[1][1] + q[3][1]) / 3];
     await click([mid[0] - 12, mid[1]]);
     await click([mid[0] + 30, mid[1] - 2]);
@@ -326,6 +326,51 @@ async function main() {
     check('a line of the mannequin is deleted', (await lines()) === was2 - 1);
     await press('Delete all');
     check('all of them are deleted', (await lines()) === 0, String(await lines()));
+
+    // ---- the pattern drafter ----------------------------------------------------------------------
+    await open('lang=en&theme=dark&layout=both');
+    const menuItem = async (label) => {
+      await run("document.querySelector('.panel-left [aria-label=\"Add\"]')?.click()");
+      await sleep(200);
+      const there = await run(`const b = [...document.querySelectorAll('.menu .menu-item')].find((x) => x.textContent.trim() === ${JSON.stringify(label)}); b?.click(); return Boolean(b);`);
+      if (!there) problems.push(`no menu item "${label}"`);
+      await sleep(300);
+    };
+    const drafter = () => run("return document.querySelector('.drafter-window')?.textContent ?? ''");
+    const field = (key) => run(`return Number(document.querySelector('.drafter-window input[data-key="${key}"]')?.value ?? NaN)`);
+    const setField = async (key, value) => {
+      await run(`const i = document.querySelector('.drafter-window input[data-key="${key}"]'); i.value = '${value}'; i.dispatchEvent(new Event('change', { bubbles: true }));`);
+      await sleep(150);
+    };
+    await menuItem('Pattern drafter…');
+    check('the drafter opens with the table of a block', /Bodice with darts/.test(await drafter()) && (await count('.drafter-row')) > 8, String(await count('.drafter-row')));
+    await run("const s = document.querySelector('.drafter-window select'); s.selectedIndex = [...s.options].findIndex((o) => o.textContent === 'Skirt with darts'); s.dispatchEvent(new Event('change', { bubbles: true }));");
+    await sleep(300);
+    check('another block shows its own measurements', (await count('.drafter-row')) > 4 && !Number.isNaN(await field('hip')));
+    await setField('hip', 120);
+    await press('Match to the mannequin', '.drafter-window');
+    check('matched to the mannequin, the hip is the mannequin\'s', Math.abs((await field('hip')) - 96) < 3, String(await field('hip')));
+    await setField('length', 60);
+    await picture('drafter');
+    const p0 = await pieces();
+    await press('Draft', '.drafter-window');
+    check('the block is drafted as pieces', (await count('.drafter-window')) === 0 && (await pieces()) > p0, `${p0} -> ${await pieces()}`);
+    const p1 = await pieces();
+    await menuItem('Pattern drafter…');
+    check('opened again, it offers the block drafted', /Skirt with darts/.test(await drafter()));
+    await run("[...document.querySelectorAll('.drafter-window .drafter-list button')][0].click()");
+    await sleep(300);
+    check('the block drafted comes back with its own values', Math.abs((await field('length')) - 60) < 0.01, String(await field('length')));
+    await setField('length', 70);
+    await press('Draft again', '.drafter-window');
+    check('drafted again in place: the same pieces', (await count('.drafter-window')) === 0 && (await pieces()) === p1, `${p1} -> ${await pieces()}`);
+    await menuItem('Pattern drafter…');
+    await run("[...document.querySelectorAll('.drafter-window .drafter-list button')][0].click()");
+    await sleep(300);
+    check('with the new length', Math.abs((await field('length')) - 70) < 0.01, String(await field('length')));
+    await press('Draft as new pieces', '.drafter-window');
+    check('and as new pieces beside them', (await pieces()) === 2 * p1, `${p1} -> ${await pieces()}`);
+    await picture('drafted');
 
     check('no errors in the page', errors.length === 0, errors.join(' | '));
   } finally {

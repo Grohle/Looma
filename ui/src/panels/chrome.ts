@@ -19,6 +19,7 @@ import { autoSewButton, sewCard } from './sewing';
 import { trimCard, trimsList } from './trims';
 import { openPictures } from './pictures';
 import { openReview } from './review';
+import { openDrafter } from './drafter';
 import { cardButton } from './room';
 import { doctorIssues, formatLength, patternName, seamLengths } from './inspector';
 import { objectsList } from './wares';
@@ -220,6 +221,7 @@ export function leftPanel(app: App): HTMLElement {
     menu(add, [
       { heading: t('left.blocks') },
       ...BLOCKS.map((block) => ({ label: t(`block.${block}`), run: () => app.run('block.add', { block }) })),
+      { label: t('drafter.open'), icon: 'table' as IconName, run: () => openDrafter(app) },
       'line',
       { heading: t('left.draw') },
       { label: t('tool.rectangle'), icon: 'rectangle' as IconName, kbd: 'M', run: () => app.setUi({ tool: 'rectangle', layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }) },
