@@ -16,6 +16,7 @@ pub mod production;
 pub mod project;
 pub mod region;
 pub mod trims;
+pub mod ware;
 
 /// Version of the application, the same for every crate of the workspace.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

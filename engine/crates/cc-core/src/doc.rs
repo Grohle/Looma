@@ -703,6 +703,8 @@ pub struct Prop {
     pub roll: f32,
     pub scale: f32,
     pub attach: Option<Attach>,
+    /// What it is as hardware, and to the cloth.
+    pub ware: crate::ware::Ware,
 }
 
 /// Fastens a prop to a point of a piece: it then follows the cloth there, lying flat on it.
@@ -1018,6 +1020,7 @@ impl Document {
             }
         }
         self.props.iter_mut().filter_map(|p| p.attach.as_mut()).for_each(|a| place(&mut a.pattern, a.at));
+        self.props.iter_mut().flat_map(|p| &mut p.ware.ties).for_each(|t| place(&mut t.pattern, t.on));
         self.production.hand_over(from, to, edges, there);
     }
 
@@ -1055,6 +1058,7 @@ impl Document {
     /// Keeps the trims in step with the pieces and the fabrics. See `Trims::settle`.
     pub fn settle_trims(&mut self) {
         self.trims.settle(&self.patterns, &self.fabrics);
+        self.settle_wares();
     }
 }
 

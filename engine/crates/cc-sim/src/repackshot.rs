@@ -9,6 +9,7 @@
 use crate::body::BodyGrid;
 use crate::cloth::{Held, Link, Piece, Touch, FRAME};
 use crate::contact::Contacts;
+use crate::objects::Objects;
 use cc_core::doc::{Document, Fabric, Measured};
 use cc_core::math::{v3, Vec2, Vec3};
 use rt_cloth::garment::Hook;
@@ -83,6 +84,8 @@ pub(crate) struct World<'a> {
     pub gravity: f32,
     pub air_damping: f32,
     pub gap: f32,
+    /// Points that carry more than their cloth, and how much, in kilograms.
+    pub laden: &'a [(u32, f32)],
 }
 
 /// The garment as Repackshot's simulator holds it.
@@ -148,11 +151,20 @@ impl Sheet {
     }
 
     /// One frame of 1/60 s; leaves the result in `pos` and `vel`.
-    pub fn frame(&mut self, world: &World<'_>, contacts: &mut Contacts, pos: &mut [Vec3], vel: &mut [Vec3]) {
+    pub fn frame(
+        &mut self,
+        world: &World<'_>,
+        contacts: &mut Contacts,
+        objects: &mut Objects,
+        pos: &mut [Vec3],
+        vel: &mut [Vec3],
+    ) {
         contacts.gather(pos, vel, world.triangles, FRAME, true);
         let mut garment = Garment {
             world,
             contacts,
+            objects,
+            begun: false,
             pos: vec![Vec3::ZERO; pos.len()],
             prev: vec![Vec3::ZERO; pos.len()],
             vel: vec![Vec3::ZERO; pos.len()],
@@ -172,6 +184,9 @@ impl Sheet {
 struct Garment<'a> {
     world: &'a World<'a>,
     contacts: &'a Contacts,
+    objects: &'a mut Objects,
+    /// Whether the step's first pass is over: there are two.
+    begun: bool,
     pos: Vec<Vec3>,
     prev: Vec<Vec3>,
     vel: Vec<Vec3>,
@@ -187,6 +202,10 @@ impl Hook for Garment<'_> {
     fn constraints(&mut self, x: &mut [RtVec3], w: &[f32], h: f32) {
         for (p, q) in self.pos.iter_mut().zip(x.iter()) {
             *p = back(*q);
+        }
+        if !self.begun {
+            self.begun = true;
+            self.objects.advance(back(self.gravity()), h);
         }
         let held = self.world.held;
         // Called in each of the two iterations of a substep: half the way each time.
@@ -204,6 +223,7 @@ impl Hook for Garment<'_> {
         }
         held.fold(&mut self.pos, w, h);
         held.pull_seams(&mut self.pos, w, h);
+        self.objects.tie(&mut self.pos, w, h);
         held.pull_hand(&mut self.pos, w, 0.12);
         for (p, q) in self.pos.iter().zip(x.iter_mut()) {
             *q = out(*p);
@@ -216,6 +236,8 @@ impl Hook for Garment<'_> {
             self.prev[i] = back(prev[i]);
         }
         self.contacts.solve(&mut self.pos, &self.prev, w, self.world.triangles);
+        self.objects.touch(&mut self.pos, &self.prev, w);
+        self.objects.stand(self.world.body);
         self.world.held.touch(
             &mut self.pos,
             &self.prev,
@@ -235,8 +257,17 @@ impl Hook for Garment<'_> {
         for (p, q) in self.vel.iter_mut().zip(v.iter()) {
             *p = back(*q);
         }
+        // What buttons and buckles weigh is a pull, not mass: this simulator holds badly together what
+        // weighs many times the points round it.
+        if !self.world.held.sewing {
+            for &(i, kg) in self.world.laden {
+                self.vel[i as usize].y -= self.world.gravity * kg * w[i as usize] * h;
+            }
+        }
         let held = self.world.held;
         held.calm(&mut self.vel, &self.touches, 0.5f32.powf(h * SEWING_RATE));
+        self.objects.settle(&mut self.vel, h);
+        self.begun = false;
         held.share_speed(&mut self.vel, w);
         let keep = if held.sewing {
             SEWING_KEEP.powf(h * SEWING_RATE)

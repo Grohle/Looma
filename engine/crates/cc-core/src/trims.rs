@@ -1039,7 +1039,7 @@ impl Run {
 
 /// Reads one object of the file, remembering where it is for what it says when it is wrong.
 pub struct Reader<'a> {
-    json: &'a Json,
+    pub(crate) json: &'a Json,
     path: String,
 }
 
@@ -1051,12 +1051,12 @@ impl<'a> Reader<'a> {
         }
     }
 
-    fn wrong<T>(&self, key: &str, what: &str) -> Result<T, String> {
+    pub(crate) fn wrong<T>(&self, key: &str, what: &str) -> Result<T, String> {
         Err(format!("{}.{key} {what}", self.path))
     }
 
     /// A number that has to be within a range, or a default when it is not said.
-    fn num(&self, key: &str, (lo, hi): (f32, f32), default: f32) -> Result<f32, String> {
+    pub(crate) fn num(&self, key: &str, (lo, hi): (f32, f32), default: f32) -> Result<f32, String> {
         match self.json.get(key) {
             None => Ok(default),
             Some(v) => match v.as_f32() {
@@ -1066,14 +1066,14 @@ impl<'a> Reader<'a> {
         }
     }
 
-    fn id(&self, key: &str) -> Result<Id, String> {
+    pub(crate) fn id(&self, key: &str) -> Result<Id, String> {
         match self.json.get(key).and_then(Json::as_u32) {
             Some(v) if v > 0 => Ok(v),
             _ => self.wrong(key, "is not an identifier"),
         }
     }
 
-    fn flag(&self, key: &str, default: bool) -> Result<bool, String> {
+    pub(crate) fn flag(&self, key: &str, default: bool) -> Result<bool, String> {
         match self.json.get(key) {
             None => Ok(default),
             Some(v) => match v.as_bool() {
@@ -1083,12 +1083,12 @@ impl<'a> Reader<'a> {
         }
     }
 
-    fn text(&self, key: &str) -> String {
+    pub(crate) fn text(&self, key: &str) -> String {
         let text = self.json.get(key).and_then(Json::as_str).unwrap_or("");
         text.chars().filter(|c| !c.is_control()).take(120).collect()
     }
 
-    fn color(&self, key: &str, default: [f32; 3]) -> Result<[f32; 3], String> {
+    pub(crate) fn color(&self, key: &str, default: [f32; 3]) -> Result<[f32; 3], String> {
         match self.json.get(key) {
             None => Ok(default),
             Some(v) => match v.as_str().and_then(color_from_hex) {
@@ -1098,7 +1098,7 @@ impl<'a> Reader<'a> {
         }
     }
 
-    fn word<T>(&self, key: &str, from: fn(&str) -> Option<T>, default: T) -> Result<T, String> {
+    pub(crate) fn word<T>(&self, key: &str, from: fn(&str) -> Option<T>, default: T) -> Result<T, String> {
         match self.json.get(key) {
             None => Ok(default),
             Some(v) => match v.as_str().and_then(from) {
@@ -1108,7 +1108,7 @@ impl<'a> Reader<'a> {
         }
     }
 
-    fn list(&self, key: &str, most: usize) -> Result<Vec<Reader<'a>>, String> {
+    pub(crate) fn list(&self, key: &str, most: usize) -> Result<Vec<Reader<'a>>, String> {
         let Some(v) = self.json.get(key) else { return Ok(Vec::new()) };
         match v.as_array() {
             Some(list) if list.len() <= most => list
@@ -1118,6 +1118,23 @@ impl<'a> Reader<'a> {
                 .collect(),
             Some(_) => self.wrong(key, &format!("has more than {most} items")),
             None => self.wrong(key, "is not a list"),
+        }
+    }
+
+    /// So many numbers, none further than anything of a garment can be.
+    pub(crate) fn numbers<const N: usize>(&self, key: &str) -> Result<[f32; N], String> {
+        let mut out = [0.0; N];
+        match self.json.get(key).and_then(Json::as_array) {
+            Some(list) if list.len() == N => {
+                for (slot, v) in out.iter_mut().zip(list) {
+                    match v.as_f32().filter(|n| n.is_finite() && n.abs() <= limits::COORD) {
+                        Some(n) => *slot = n,
+                        None => return self.wrong(key, "has something that is not a number in range"),
+                    }
+                }
+                Ok(out)
+            }
+            _ => self.wrong(key, &format!("is not {N} numbers")),
         }
     }
 

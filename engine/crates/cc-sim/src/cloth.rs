@@ -9,6 +9,7 @@
 
 use crate::body::BodyGrid;
 use crate::contact::Contacts;
+use crate::objects::Objects;
 use crate::mesh::{mesh_document, MeshError, PatternMesh};
 use crate::repackshot;
 use crate::surface::Surface;
@@ -102,6 +103,10 @@ pub struct Cloth {
     held: Held,
     elastic: Vec<Link>,
     contacts: Contacts,
+    /// Imported objects the cloth rests on and that hang from it.
+    pub(crate) objects: Objects,
+    /// Points that carry more than their own cloth: a button, a buckle.
+    laden: Vec<(u32, f32)>,
     /// The cloth as Repackshot's simulator has it, while that is the one in use.
     repackshot: Option<repackshot::Sheet>,
     /// Scratch space of the solver: one multiplier per link, reset at every step.
@@ -400,6 +405,8 @@ impl Cloth {
             held: Held { skin: [1.0, 1.0], ..Held::default() },
             elastic: Vec::new(),
             contacts: Contacts::default(),
+            objects: Objects::default(),
+            laden: Vec::new(),
             repackshot: None,
             lambda: Vec::new(),
             frame_start: Vec::new(),
@@ -432,8 +439,10 @@ impl Cloth {
                 }
                 cloth.triangles.push([t[0] + first, t[1] + first, t[2] + first]);
             }
-            for (i, kg) in crate::fasten::loads(&doc.trims, pattern.id, mesh) {
+            let objects = crate::objects::loads(doc, pattern.id, mesh);
+            for (i, kg) in crate::fasten::loads(&doc.trims, pattern.id, mesh).into_iter().chain(objects) {
                 mass[i as usize] += kg;
+                cloth.laden.push((i + first, kg));
             }
             cloth
                 .inv_mass
@@ -563,6 +572,7 @@ impl Cloth {
         for (i, j, thread) in crate::fasten::ropes(doc, meshes, &firsts) {
             cloth.held.tacks.push((i, Tied::Point(j), thread));
         }
+        cloth.objects = Objects::new(doc, meshes, &firsts);
         cloth.prev = cloth.pos.clone();
         cloth.vel = vec![Vec3::ZERO; cloth.pos.len()];
         cloth.held.sewing = cloth.seam_gap().1 > SEWN_GAP;
@@ -834,6 +844,11 @@ impl Cloth {
         self.held.sewing
     }
 
+    /// Where an imported object that is simulated is now, in millimetres.
+    pub fn object_frame(&self, prop: Id) -> Option<cc_core::math::Frame> {
+        self.objects.frame(prop)
+    }
+
     /// Advances the cloth by one frame (1/60 s), with the simulator the document asks for.
     pub fn step(&mut self, doc: &Document, body: Option<&BodyGrid>) {
         if self.held.sewing && (self.time > SEWING_LIMIT || self.seam_gap().1 <= SEWN_GAP) {
@@ -878,8 +893,10 @@ impl Cloth {
             gravity: doc.sim.gravity,
             air_damping: doc.sim.air_damping,
             gap: doc.sim.collision_gap * 0.001,
+            laden: &self.laden,
         };
-        sheet.frame(&world, &mut self.contacts, &mut self.pos, &mut self.vel);
+        self.objects.gather(&self.pos, &self.triangles);
+        sheet.frame(&world, &mut self.contacts, &mut self.objects, &mut self.pos, &mut self.vel);
         self.prev.clone_from(&self.pos);
         self.repackshot = Some(sheet);
     }
@@ -910,8 +927,10 @@ impl Cloth {
         if doc.sim.self_collision {
             self.contacts.gather(&self.pos, &self.vel, &self.triangles, FRAME, false);
         }
+        self.objects.gather(&self.pos, &self.triangles);
         let mut touches: Vec<Touch> = Vec::new();
         for _ in 0..substeps {
+            self.objects.advance(gravity, dt);
             for i in 0..self.pos.len() {
                 self.prev[i] = self.pos[i];
                 if self.inv_mass[i] == 0.0 {
@@ -933,12 +952,15 @@ impl Cloth {
             solve_links(&mut self.pos, &self.inv_mass, &self.elastic, &mut self.lambda, inv_dt2, false);
             self.held.fold(&mut self.pos, &self.inv_mass, dt);
             self.held.pull_seams(&mut self.pos, &self.inv_mass, dt);
+            self.objects.tie(&mut self.pos, &self.inv_mass, dt);
             // The hand comes before the body, so cloth can be pulled over the body but never
             // through it.
             self.held.pull_hand(&mut self.pos, &self.inv_mass, 0.5);
             if doc.sim.self_collision {
                 self.contacts.solve(&mut self.pos, &self.prev, &self.inv_mass, &self.triangles);
             }
+            self.objects.touch(&mut self.pos, &self.prev, &self.inv_mass);
+            self.objects.stand(body);
             self.held.touch(
                 &mut self.pos,
                 &self.prev,
@@ -955,6 +977,7 @@ impl Cloth {
                 }
             }
             self.held.calm(&mut self.vel, &touches, 0.5);
+            self.objects.settle(&mut self.vel, dt);
             for l in &self.stretch {
                 let (a, b) = (l.a as usize, l.b as usize);
                 let (wa, wb) = (self.inv_mass[a], self.inv_mass[b]);
@@ -981,6 +1004,7 @@ impl Cloth {
             positions: self.positions_mm(),
             pose: None,
             sewn: false,
+            objects: self.objects.moved(),
         }
     }
 
@@ -996,6 +1020,7 @@ impl Cloth {
         for (p, q) in self.pos.iter_mut().zip(&drape.positions) {
             *p = *q * 0.001;
         }
+        self.objects.put(&drape.objects);
         self.freeze();
         self.held.sewing = !drape.sewn && self.seam_gap().1 > SEWN_GAP;
         // It has been simulated: it is not the cloth as it was arranged.
@@ -1036,6 +1061,7 @@ impl Cloth {
         self.vel.clone_from(&old.vel);
         self.held.sewing = old.held.sewing;
         self.repackshot = None;
+        self.objects.adopt(&old.objects);
         self.time = old.time;
         self.speed = old.speed;
         true
@@ -1118,7 +1144,7 @@ impl Cloth {
 
     /// Whether every position is a real number: false means the simulation blew up.
     pub fn is_sound(&self) -> bool {
-        self.pos.iter().all(|p| p.is_finite())
+        self.objects.is_sound() && self.pos.iter().all(|p| p.is_finite())
     }
 }
 

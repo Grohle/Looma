@@ -255,6 +255,37 @@ pub struct Landmarks {
     pub thigh_radius: f32,
 }
 
+impl Landmarks {
+    /// Those of nothing that has a body's parts.
+    pub const NONE: Landmarks = Landmarks {
+        height: 0.0,
+        crotch_y: 0.0,
+        hip_y: 0.0,
+        waist_y: 0.0,
+        bust_y: 0.0,
+        armpit_y: 0.0,
+        shoulder_y: 0.0,
+        neck_y: 0.0,
+        hip: Vec2::ZERO,
+        waist: Vec2::ZERO,
+        bust: Vec2::ZERO,
+        hip_girth: 0.0,
+        waist_girth: 0.0,
+        bust_girth: 0.0,
+        front: 0.0,
+        back: 0.0,
+        shoulder: Vec3::ZERO,
+        arm_dir: Vec3::ZERO,
+        arm_length: 0.0,
+        upper_arm_radius: 0.0,
+        wrist_radius: 0.0,
+        neck_radius: 0.0,
+        leg_top: Vec3::ZERO,
+        ankle: Vec3::ZERO,
+        thigh_radius: 0.0,
+    };
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum ScanError {
     /// The mesh does not look like a standing body; the string says what was missing.

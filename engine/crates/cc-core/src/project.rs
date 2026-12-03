@@ -356,7 +356,8 @@ pub fn prop_summary_json(p: &Prop) -> Json {
         .with("yaw", p.yaw.into())
         .with("pitch", p.pitch.into())
         .with("roll", p.roll.into())
-        .with("scale", p.scale.into());
+        .with("scale", p.scale.into())
+        .with("ware", p.ware.to_json());
     if let Some(a) = p.attach {
         let attach = Json::obj()
             .with("pattern", a.pattern.into())
@@ -429,6 +430,8 @@ pub struct Drape {
     pub pose: Option<Pose>,
     /// It was sewn before the mannequin moved, whatever a crease of the body now holds open.
     pub sewn: bool,
+    /// Where the objects that moved with the cloth were, by their id, with their three angles.
+    pub objects: Vec<(Id, Vec3, [f32; 3])>,
 }
 
 impl Drape {
@@ -443,11 +446,15 @@ impl Drape {
             Some(pose) => json.with("pose", pose.to_json()),
             None => json,
         };
-        if self.sewn {
-            json.with("sewn", true.into())
-        } else {
-            json
+        let json = if self.sewn { json.with("sewn", true.into()) } else { json };
+        if self.objects.is_empty() {
+            return json;
         }
+        let objects = self.objects.iter().map(|(id, p, t)| {
+            let place = [p.x, p.y, p.z, t[0], t[1], t[2]].map(Json::f32).to_vec();
+            Json::obj().with("object", (*id).into()).with("place", Json::Arr(place))
+        });
+        json.with("objects", Json::Arr(objects.collect()))
     }
 
     fn read(json: &Json) -> Option<Drape> {
@@ -471,6 +478,19 @@ impl Drape {
                 None => None,
             },
             sewn: json.get("sewn").and_then(Json::as_bool).unwrap_or(false),
+            objects: match json.get("objects") {
+                None => Vec::new(),
+                Some(list) => {
+                    let one = |o: &Json| {
+                        let place = o.get("place")?.as_array()?;
+                        let v: Vec<f32> = place.iter().filter_map(Json::as_f32).collect();
+                        let sound = v.len() == 6 && v.iter().all(|n| n.is_finite() && n.abs() < 100_000.0);
+                        let id = o.get("object")?.as_u32()?;
+                        sound.then(|| (id, crate::math::v3(v[0], v[1], v[2]), [v[3], v[4], v[5]]))
+                    };
+                    list.as_array()?.iter().map(one).collect::<Option<_>>()?
+                }
+            },
         })
     }
 }
@@ -750,6 +770,11 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
                 roll: o.num_or("roll", -3600.0, 3600.0, 0.0)?,
                 scale: o.num_or("scale", 0.001, 1000.0, 1.0)?,
                 attach,
+                ware: match o.json.get("ware") {
+                    None => crate::ware::Ware::default(),
+                    Some(w) => crate::ware::Ware::read(w, &o.at("ware"), &patterns, &mut ids)
+                        .map_err(ProjectError::Damaged)?,
+                },
             };
             ids.push(prop.id);
             props.push(prop);
@@ -1179,6 +1204,7 @@ mod tests {
             positions: vec![v3(0.1, 2.0, -3.5), v3(4.0, 5.0, 6.0)],
             pose: Some(Pose::of(&[(6, [0.0, -30.0, 0.0])])),
             sewn: true,
+            objects: vec![(9, crate::math::v3(1.5, 900.0, -2.0), [10.0, -20.0, 30.0])],
         };
         let text = write_with(&doc, Some(&drape));
         assert_eq!(read_with(&text).unwrap(), (doc.clone(), Some(drape)));

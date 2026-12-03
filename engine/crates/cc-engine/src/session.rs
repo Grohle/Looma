@@ -1200,6 +1200,7 @@ impl Session {
                     roll: 0.0,
                     scale: 1.0,
                     attach: None,
+                    ware: cc_core::ware::Ware { motion: cc_core::ware::Motion::Free, ..Default::default() },
                 });
                 Ok(Json::obj().with("prop", id.into()))
             }

@@ -10,6 +10,7 @@ pub mod fasten;
 pub mod human;
 pub mod maps;
 pub mod mesh;
+pub mod objects;
 pub mod pose;
 pub mod repackshot;
 pub mod surface;
