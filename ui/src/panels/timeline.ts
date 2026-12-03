@@ -175,6 +175,8 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     window.addEventListener('keydown', esc, true);
     window.addEventListener('contextmenu', right, true);
   };
+  /** The frame of the key clicked last, where a range picked with Shift starts. */
+  let base: number | null = null;
   let shift = 0;
   let squeeze: { pivot: number; factor: number } | null = null;
   const placed = (name: string, f: number) => (keys.has(name) ? (squeeze ? squeeze.pivot + (f - squeeze.pivot) * squeeze.factor : f + shift) : f);
@@ -236,7 +238,8 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     const step = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10_000].find((s) => (s / (seen[1] - seen[0])) * width() > 46) ?? 25_000;
     for (let f = Math.ceil(seen[0] / step) * step; f <= seen[1]; f += step) {
       el('path', { class: 'track-tick', d: `M${x(f)} ${RULER - 8}V${high}` });
-      el('text', { class: 'track-number', x: x(f) + 3, y: RULER - 10 }).textContent = String(f);
+      // A number is written only where it fits before the edge.
+      if (x(f) + 3 + 7 * String(f).length <= width()) el('text', { class: 'track-number', x: x(f) + 3, y: RULER - 10 }).textContent = String(f);
     }
     if (app.state.film.frames > 0) el('rect', { class: 'track-film', x: x(0), y: RULER - 4, width: Math.max(0, x((app.state.film.frames * l.fps) / app.state.film.fps) - x(0)), height: 4 });
     all.forEach(({ row, layer }, i) => {
@@ -273,11 +276,16 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
           const ev = e as PointerEvent;
           if (ev.button !== 0) return ev.stopPropagation();
           if (ev.ctrlKey || ev.metaKey) names.forEach((n) => (on ? keys.delete(n) : keys.add(n)));
-          else if (ev.shiftKey) names.forEach((n) => keys.add(n));
+          else if (ev.shiftKey && base !== null) {
+            // From the key clicked before to this one, in the rows that are open.
+            const [lo, hi] = [Math.min(base, f), Math.max(base, f)];
+            for (const s of shown()) for (const q of s.layer ? [s.layer] : []) for (const k of q.keys) if (k[0] >= lo - 0.001 && k[0] <= hi + 0.001) keys.add(keyName(s.row, q, k));
+          } else if (ev.shiftKey) names.forEach((n) => keys.add(n));
           else if (!on) {
             keys.clear();
             names.forEach((n) => keys.add(n));
           }
+          if (!ev.shiftKey) base = f;
           draw();
           if (names.some((n) => keys.has(n))) dragKeys(ev);
         });
@@ -533,7 +541,11 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     const f = app.state.film;
     const busy = !!filming;
     const addRow = iconButton('plus', t('timeline.add'), () => menu(addRow, [
-      ...targets.filter((x) => !l.rows.some((r) => r.of === x.of && (r.id ?? null) === x.id)).map((x) => ({ label: title(x), run: () => { if (app.run('timeline.add-row', args(x))) open.add(nameOf(x)); } })),
+      ...targets.filter((x) => !l.rows.some((r) => r.of === x.of && (r.id ?? null) === x.id)).map((x) => ({ label: title(x), run: () => {
+        // Open before it is drawn: the row comes with its layers showing.
+        open.add(nameOf(x));
+        if (!app.run('timeline.add-row', args(x))) open.delete(nameOf(x));
+      } })),
       'line',
       { label: t('timeline.addAll'), run: () => app.run('timeline.add-all') },
     ]));
@@ -568,7 +580,10 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
       h('span', { class: 'ov-gap' }),
       h('button', { class: 'btn', type: 'button', 'aria-pressed': String(auto), title: t('timeline.autoHint'), onclick: () => { auto = !auto; render(); } }, t('timeline.auto')),
       iconButton('pin', t('timeline.keyAll'), () => app.run('timeline.key', { all: true, frame: Math.round(frame()) }), { disabled: l.rows.length === 0 }),
-      iconButton('camera', t('timeline.keyCamera'), () => { if (app.run('timeline.key', { of: 'camera', frame: Math.round(frame()) })) open.add('camera'); }),
+      iconButton('camera', t('timeline.keyCamera'), () => {
+        open.add('camera');
+        app.run('timeline.key', { of: 'camera', frame: Math.round(frame()) });
+      }),
       button(t('timeline.keyPicked'), () => {
         const gesture = app.gesture();
         for (const n of rows) {
@@ -615,13 +630,15 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     const now = JSON.stringify([c, lights]);
     const before = last;
     last = now;
-    if (!auto || playing || filming || !before || before === now || app.state.film.frame === null) return;
+    // What changed because another frame is looked at is not a change to key.
+    const sought = app.state.film.shown !== seeking;
+    seeking = app.state.film.shown;
+    if (!auto || playing || filming || sought || !before || before === now || app.state.film.frame === null) return;
     const [c0, lights0] = JSON.parse(before) as [unknown, string[]];
     const at0 = Math.round(frame());
     const write = (r: RowData) => {
       for (const q of r.layers) if (q.keys.length > 0) app.engine.execute('timeline.key', { ...args(r), property: q.property, frame: at0 });
     };
-    if (seeking !== app.state.film.shown) return void (seeking = app.state.film.shown);
     if (JSON.stringify(c0) !== JSON.stringify(c)) l.rows.filter((r) => r.of === 'camera').forEach(write);
     app.state.garment.stage.lights.forEach((x, i) => { if (lights0[i] !== lights[i]) l.rows.filter((r) => r.of === 'light' && r.id === x.id).forEach(write); });
     app.state = app.engine.state();

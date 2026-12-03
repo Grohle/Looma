@@ -186,7 +186,8 @@ export function stageRoom(app: App, view: View3d, light: () => number, choose: (
     const tool = app.ui.roomTool;
     if (tool !== 'note' && tool !== 'sketch') return false;
     const hit = app.engine.execute<{ hit: boolean; pattern: number; x: number; y: number; z: number; u: number; v: number }>('sim.pick', { ox: ray.origin[0], oy: ray.origin[1], oz: ray.origin[2], dx: ray.direction[0], dy: ray.direction[1], dz: ray.direction[2] });
-    if (!hit.hit) return true;
+    // Off the cloth the room turns as it always does.
+    if (!hit.hit) return false;
     const place = `${hit.pattern} ${hit.u.toFixed(2)} ${hit.v.toFixed(2)}`;
     if (tool === 'note') {
       const p = view.project([hit.x, hit.y, hit.z]);

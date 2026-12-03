@@ -65,6 +65,8 @@ export interface Progress {
   /** 0 to 1, of this picture. */
   share: number;
   done: boolean;
+  /** Ended before it was as clean as asked. */
+  stopped?: boolean;
 }
 
 /** The pictures one after another: those of a view in every colourway, or the frames of a film. */
@@ -118,7 +120,7 @@ export class Rendering {
 
   stop(): void {
     this.turn += 1;
-    if (this.progress) this.progress = { ...this.progress, done: true };
+    if (this.progress && !this.progress.done) this.progress = { ...this.progress, done: true, stopped: true };
     this.onChange();
   }
 

@@ -15,6 +15,7 @@ export const STAGE_STRINGS = {
   'render.copied': ['Picture copied', 'Imagen copiada'],
   'render.focused': ['Sharp at {distance} mm', 'Nítido a {distance} mm'],
   'render.progress': ['{samples} samples · noise {noise} % · {seconds} s', '{samples} muestras · ruido {noise} % · {seconds} s'],
+  'render.stopped': ['stopped', 'parado'],
   'render.done': ['done', 'terminado'],
   'renderTab.lights': ['Lights', 'Luces'],
   'renderTab.camera': ['Camera', 'Cámara'],

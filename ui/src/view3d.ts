@@ -616,9 +616,11 @@ export class View3d {
   frame(height: number): void {
     const radius = Math.hypot(height * 0.5, 450);
     const half = Math.atan(halfTan(this.camera));
-    const aspect = this.canvas.clientWidth / Math.max(this.canvas.clientHeight, 1);
+    // A room that is not shown (another layout, a narrow window) has no size to speak of: it is framed as a square.
+    const [w, h] = [this.canvas.clientWidth, this.canvas.clientHeight];
+    const aspect = w >= 32 && h >= 32 ? w / h : 1;
     const fit = Math.atan(Math.min(Math.tan(half), Math.tan(half) * aspect));
-    this.camera = { ...this.camera, target: [0, height * 0.5, 0], distance: (radius / Math.sin(fit)) * 1.04 };
+    this.camera = { ...this.camera, target: [0, height * 0.5, 0], distance: Math.min(50_000, Math.max(50, (radius / Math.sin(fit)) * 1.04)) };
     this.requestDraw();
     this.onCamera?.();
   }

@@ -97,7 +97,7 @@ export function renderUi(app: App): RenderUi {
     status.hidden = !g;
     if (g) {
       const line = t('render.progress', { samples: g.samples, noise: (g.noise * 100).toFixed(1), seconds: g.seconds.toFixed(0) });
-      status.textContent = `${making ? `${making} · ` : ''}${line}${g.done ? ` · ${t('render.done')}` : ''}`;
+      status.textContent = `${making ? `${making} · ` : ''}${line}${g.done ? ` · ${t(g.stopped ? 'render.stopped' : 'render.done')}` : ''}`;
     }
   };
 
@@ -141,6 +141,9 @@ export function renderUi(app: App): RenderUi {
     const part = region && out.what === 'image' ? { x: Math.round(region.x0 * s.width), y: Math.round(region.y0 * s.height), w: Math.max(1, Math.round((region.x1 - region.x0) * s.width)), h: Math.max(1, Math.round((region.y1 - region.y0) * s.height)) } : null;
     const [w, hh] = part ? [part.w, part.h] : [s.width, s.height];
     live = false;
+    // The inspector says it is busy until the files are saved.
+    making = t('render.final');
+    app.setUi({});
     const files: { name: string; bytes: Uint8Array }[] = [];
     const jpg = out.format === 'jpg';
     const start = camera();
@@ -189,7 +192,7 @@ export function renderUi(app: App): RenderUi {
     } finally {
       making = '';
       sheet.length = 0;
-      render();
+      app.setUi({});
     }
   };
   /** The pictures kept to be laid side by side, and the sheets they make. */

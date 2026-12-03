@@ -65,6 +65,15 @@ counts them.
   standing a piece where you click, arranging by name.
 - **Pictures** drawn by the engine, the same from the window and the command line: any
   size, transparent, every saved view, a turn as a numbered set of PNG.
+- **The final render** (Render, beside the fitting room): a path tracer of the engine's own
+  that clears up as you look, follows the camera or holds it, and renders a region. Lights
+  of six kinds taken and turned in the room, presets, measured lamps (IES) and surroundings
+  from a picture (HDR); a camera with exposure, depth of field and a panoramic lens; pictures,
+  turns, films (AVI, animated PNG, GIF) and the timeline, in every colourway and saved view.
+- **The timeline**, under the views: record the cloth as it is simulated, play it, key the
+  camera, the lights, gravity and pins, move and scale keys, marks, and film the room.
+- **Remarks and versions**: notes and lines drawn on the cloth, and kept versions of the
+  garment side by side with what differs between them.
 - **Preferences**: every key can be changed, steps, decimals, mouse, copies saved by
   themselves and offered again if the garment was left without saving.
 - **Lines inside a piece** (I, then the pen, the rectangle or the ellipse): sew to

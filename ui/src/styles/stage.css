@@ -438,3 +438,11 @@
   padding: var(--s2) var(--pad);
   border-bottom: 1px solid var(--line);
 }
+
+/* A tall, narrow window: the render above the fitting room, as the two views of Both are. */
+@media (max-width: 700px) {
+  .app[data-layout='render'] .views {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
