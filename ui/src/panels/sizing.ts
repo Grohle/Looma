@@ -2,7 +2,7 @@
 // and whether its detailed measurements follow. Everything is worked out by the engine.
 
 import type { App } from '../app';
-import { field, numberField, segmented, select, textField, toggle } from '../controls';
+import { field, numberField, select, textField, toggle } from '../controls';
 import { h } from '../dom';
 import type { MeasurementData } from '../mannequin';
 import { t } from '../strings';
@@ -76,7 +76,7 @@ export function overallSize(app: App, measure: Measure): (Node | null)[] {
   return [
     field(
       t('sizing.heightFrom'),
-      segmented(
+      select(
         [
           { value: 'total', label: t('sizing.total') },
           { value: 'neck', label: t('sizing.toNeck') },
@@ -90,7 +90,7 @@ export function overallSize(app: App, measure: Measure): (Node | null)[] {
     ...height,
     field(
       t('sizing.widthFrom'),
-      segmented(
+      select(
         [
           { value: 'bust', label: t('avatar.bust') },
           { value: 'under-bust', label: t('sizing.underBust') },
