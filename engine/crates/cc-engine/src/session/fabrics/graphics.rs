@@ -164,7 +164,7 @@ impl Session {
                 // A picture larger than the piece starts as large as fits on it.
                 let room = (hi - lo) * 0.8;
                 let k = (room.x / s.material.size.x).min(room.y / s.material.size.y).min(1.0);
-                s.material.size = s.material.size * k;
+                s.material.size *= k;
                 edit_size(&mut s.material, a)?;
                 id
             }
@@ -261,7 +261,7 @@ impl Session {
                     return Err(refused("the size of a graphic is locked"));
                 }
                 let range = cc_core::material::SIZE;
-                s.material.size = s.material.size * scale;
+                s.material.size *= scale;
                 if [s.material.size.x, s.material.size.y].iter().any(|v| !(range.0..=range.1).contains(v)) {
                     return Err(refused("the graphic would be too small or too large"));
                 }

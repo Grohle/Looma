@@ -193,7 +193,7 @@ impl Store {
             Recipe::Normal(m) => {
                 let guessed = m.relief > 0.0 && m.map(Slot::Color).is_some();
                 let raised = m.height > 0.0 && m.map(Slot::Height).is_some();
-                if !raised && !guessed && !(m.relief > 0.0 && m.map(Slot::Normal).is_some()) {
+                if !raised && !guessed && (m.relief <= 0.0 || m.map(Slot::Normal).is_none()) {
                     return None;
                 }
                 for slot in [Slot::Normal, Slot::Height, Slot::Color] {
@@ -547,8 +547,11 @@ mod tests {
     use super::*;
     use cc_core::math::v2;
 
+    /// A picture's width, height and the colour of each pixel.
+    type Painted<'a> = (u32, u32, &'a dyn Fn(u32, u32) -> [u8; 4]);
+
     /// An artwork with pictures made of these colours, and their ids.
-    fn art(pictures: &[(u32, u32, &dyn Fn(u32, u32) -> [u8; 4])]) -> Artwork {
+    fn art(pictures: &[Painted<'_>]) -> Artwork {
         let mut a = Artwork::default();
         for (k, (w, h, f)) in pictures.iter().enumerate() {
             let rgba: Vec<u8> = (0..w * h).flat_map(|i| f(i % w, i / w)).collect();

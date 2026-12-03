@@ -26,6 +26,7 @@ impl Session {
             "fabric.reset" => self.fabric_reset(a),
             "fabric.replace" => self.fabric_replace(a),
             "fabric.load" => self.fabric_load(a),
+            "fabric.from-measures" => self.fabric_measured(a),
             "fabric.import-gltf" => self.fabric_import_gltf(a),
             "fabric.add-folder" => self.folder_add(a),
             "fabric.rename-folder" => self.folder_rename(a),

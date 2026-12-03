@@ -160,7 +160,7 @@ fn materials_sides_and_maps() {
     let f = b.doc().fabrics[0].id;
     b.run(
         "fabric.set-material",
-        &format!(r##"{{"fabric":{f},"kind":"toon","color_1":"#203040","hardness":0.5,"opacity":0.5}}"##),
+        &format!(r##"{{"fabric":{f},"kind":"toon","color_one":"#203040","hardness":0.5,"opacity":0.5}}"##),
     );
     let m = b.doc().fabrics[0].look.material;
     assert_eq!((m.kind, m.amounts[0], color_to_hex(m.colors[0])), (Kind::Toon, 0.5, "#203040".into()));

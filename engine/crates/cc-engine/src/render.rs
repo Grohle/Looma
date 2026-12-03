@@ -551,9 +551,9 @@ impl Shader<'_> {
             let flash = smooth(0.955, 0.985, flake.dot(half)) * 1.6 + 0.12;
             let seen = (1.5 - s.pixel * (0.35 + m.amounts[0] * 0.02)).clamp(0.15, 1.0);
             if there {
-                for k in 0..3 {
+                for (k, to) in out.iter_mut().enumerate().take(3) {
                     let own = 1.0 + (chance(x + 7 * k as i32, y + 311) - 0.5) * 2.0 * m.amounts[1];
-                    out[k] += to_linear(m.colors[0][k]) * own * flash * seen;
+                    *to += to_linear(m.colors[0][k]) * own * flash * seen;
                 }
             }
         }

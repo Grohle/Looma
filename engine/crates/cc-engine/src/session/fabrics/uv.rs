@@ -531,6 +531,10 @@ fn overlap(a: &[Vec2], b: &[Vec2]) -> bool {
         || geom::point_in_polygon(b[0], a)
 }
 
+/// Where a shape may go: its turn, the cell of its corner, its origin there, and the cells of each row it
+/// takes.
+type Spot = (usize, usize, usize, Vec2, Vec<Vec<usize>>);
+
 /// Lays shapes scaled by `k` in a square, cell by cell: each at the lowest place it fits, then the leftmost.
 /// For each shape, in their own order, which of its turns and where its origin is.
 fn lay(
@@ -545,7 +549,7 @@ fn lay(
     let mut taken = vec![false; cells * cells];
     let mut out = vec![(0, Vec2::ZERO); shapes.len()];
     for &i in order {
-        let mut best: Option<(usize, usize, usize, Vec2, Vec<Vec<usize>>)> = None;
+        let mut best: Option<Spot> = None;
         for (turn, line) in shapes[i].iter().enumerate() {
             let line: Vec<Vec2> = line.iter().map(|q| *q * k).collect();
             let (lo, hi) = geom::bounds(&line);

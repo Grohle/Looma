@@ -409,7 +409,8 @@ pub(super) fn edit_material(m: &mut Material, a: &Args<'_>, flat: bool) -> Resul
         m.amounts[k] = a.number(name, lo, hi)?.unwrap_or(m.amounts[k]);
     }
     for (k, to) in m.colors.iter_mut().enumerate() {
-        *to = color(a, ["color_1", "color_2", "color_3", "color_4", "color_5"][k])?.unwrap_or(*to);
+        *to = color(a, ["color_one", "color_two", "color_three", "color_four", "color_five"][k])?
+            .unwrap_or(*to);
     }
     Ok(())
 }

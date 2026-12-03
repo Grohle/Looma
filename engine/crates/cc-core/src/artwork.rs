@@ -19,7 +19,6 @@ pub const MAX_IMAGES: usize = 300;
 /// Bytes of all the image files together.
 pub const MAX_TOTAL: usize = 128 << 20;
 pub const MAX_GRAPHICS: usize = 2_000;
-pub const MAX_SWATCHES: usize = 5_000;
 
 words!(
     /// What a graphic is made with.
@@ -169,12 +168,6 @@ pub struct UvPlace {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct Swatch {
-    pub name: String,
-    pub color: [f32; 3],
-}
-
-#[derive(Clone, Debug, PartialEq)]
 pub struct Folder {
     pub id: Id,
     pub name: String,
@@ -196,7 +189,6 @@ pub struct Artwork {
     /// The part of the table that is the first sheet, by its lower left and upper right corners; none is
     /// the box round all the pieces.
     pub uv_area: Option<[Vec2; 2]>,
-    pub palette: Vec<Swatch>,
 }
 
 impl OnPiece {
@@ -528,8 +520,6 @@ impl Artwork {
         });
         list("uv", uv.collect());
         list("uvArea", self.uv_area.iter().flatten().map(|p| vec2_json(*p)).collect());
-        let swatches = self.palette.iter().map(|s| Json::Arr(vec![Json::str(&s.name), hex(s.color)]));
-        list("palette", swatches.collect());
         out
     }
 
@@ -715,15 +705,6 @@ impl Artwork {
                 return Err(wrong());
             }
             self.uv_area = Some([lo, hi]);
-        }
-        if root.json.get("palette").is_some() {
-            for s in root.list("palette", MAX_SWATCHES)? {
-                let part = |k: usize| s.as_array().and_then(|s| s.get(k)).and_then(Json::as_str);
-                let color = part(1).and_then(color_from_hex);
-                let color = color
-                    .ok_or_else(|| damaged(&root.at("palette"), "has something that is not a colour"))?;
-                self.palette.push(Swatch { name: crate::project::clean_name(part(0).unwrap_or("")), color });
-            }
         }
         Ok(())
     }

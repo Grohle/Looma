@@ -10,6 +10,7 @@ mod export;
 mod files;
 mod graphics;
 mod looks;
+mod measured;
 mod pieces;
 mod uv;
 
