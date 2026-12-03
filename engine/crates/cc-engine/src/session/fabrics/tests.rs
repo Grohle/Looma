@@ -1,4 +1,4 @@
-use super::super::production::bench::{id, Bench};
+use super::super::production::bench::{id, num, Bench};
 use super::*;
 use cc_core::image::Pixels;
 use cc_core::json::Json;
@@ -731,4 +731,76 @@ fn the_sheet_for_textures_is_laid_packed_and_baked() {
     );
     b.run("fabric.set-texture", &format!(r#"{{"fabric":{f},"mapping":"unified","repeat_u":0.5}}"#));
     assert_eq!(b.doc().production.roll(f).repeat, Vec2::ZERO);
+}
+
+/// The colour of a pixel of `fabric.roll-picture`, counted from the top left.
+fn roll_pixel(out: &Json, i: u32, j: u32) -> [u8; 3] {
+    let png = cc_core::base64::decode(out.get("data").and_then(Json::as_str).unwrap()).unwrap();
+    let p = cc_core::image::decode(&png).unwrap().pixels;
+    let c = p.at(i as i32, j as i32);
+    [c[0], c[1], c[2]]
+}
+
+#[test]
+fn the_roll_shows_the_design_and_its_prints_repeating() {
+    let mut b = Bench::new();
+    b.piece(300.0, 400.0);
+    let f = b.doc().fabrics[0].id;
+    let image = add(&mut b, &quarters(), "q.png");
+    b.run("fabric.set-map", &format!(r#"{{"fabric":{f},"image":{image}}}"#));
+    b.run("fabric.set-texture", &format!(r#"{{"fabric":{f},"width":80}}"#));
+    let ask = |b: &mut Bench, more: &str| {
+        b.run("fabric.roll-picture", &format!(r#"{{"fabric":{f},"width":160,"length":160,"size":16{more}}}"#))
+    };
+    let out = ask(&mut b, "");
+    // Ten millimetres a pixel; the bottom row is the near end of the roll, where a repeat starts.
+    assert_eq!((num(&out, "width"), num(&out, "height")), (16.0, 16.0));
+    let mm = out.get("mmPerPixel").and_then(Json::as_array).unwrap()[0].as_f32();
+    assert_eq!(mm, Some(10.0));
+    // (25, 5) is blue, (65, 5) white, (25, 45) red, (65, 45) green, and again 80 mm further each way.
+    assert_eq!([roll_pixel(&out, 2, 15), roll_pixel(&out, 6, 15)], [[0, 0, 255], [255; 3]]);
+    assert_eq!([roll_pixel(&out, 2, 11), roll_pixel(&out, 6, 11)], [[255, 0, 0], [0, 255, 0]]);
+    assert_eq!([roll_pixel(&out, 10, 7), roll_pixel(&out, 14, 3)], [[0, 0, 255], [0, 255, 0]]);
+    // From further along the roll the same: 80 mm on, the rectangle starts where it did.
+    let on = ask(&mut b, r#","x":80,"y":-80"#);
+    assert_eq!(on.get("data"), out.get("data"));
+    // A colour over a picture tints it.
+    b.run("fabric.update", &format!(r##"{{"fabric":{f},"color":"#808080"}}"##));
+    assert_eq!(roll_pixel(&ask(&mut b, ""), 6, 15), [128; 3]);
+    b.run("fabric.update", &format!(r##"{{"fabric":{f},"color":"#ffffff"}}"##));
+
+    // A print of black squares 20 mm wide, 60 mm apart: the roll repeats every 240 mm, which is both.
+    let ink = add(&mut b, &file(4, 4, |_, _| [0, 0, 0, 255]), "ink.png");
+    let print = id(&b.run("print.add", &format!(r#"{{"fabric":{f},"image":{ink}}}"#)), "print");
+    b.run(
+        "print.update",
+        &format!(
+            r#"{{"print":{print},"width":20,"height":20,"keep_ratio":false,"space_x":40,"space_y":40}}"#
+        ),
+    );
+    assert_eq!(b.doc().production.roll(f).repeat, v2(240.0, 240.0));
+    let design = b.run("fabric.design", &format!(r#"{{"fabric":{f}}}"#));
+    assert_eq!(design.get("ownRepeat"), Some(&Json::Arr(vec![240.0.into(), 240.0.into()])));
+    // The square lies in the top left of each cell of 60: from 0 to 20 across and 40 to 60 along.
+    let out =
+        b.run("fabric.roll-picture", &format!(r#"{{"fabric":{f},"width":120,"length":120,"size":24}}"#));
+    let dark = |c: [u8; 3]| c.iter().all(|&v| v < 30);
+    // Five millimetres a pixel: (12.5, 52.5) and (72.5, 112.5) are under squares, (32.5, 52.5) is not.
+    assert!(dark(roll_pixel(&out, 2, 13)) && dark(roll_pixel(&out, 14, 1)), "{:?}", roll_pixel(&out, 2, 13));
+    assert_eq!(roll_pixel(&out, 6, 13), [255, 0, 0]);
+    assert_eq!(roll_pixel(&out, 2, 21), [0, 0, 255]);
+    // A print that is turned so that it never repeats leaves the roll to the picture of the face.
+    b.run("print.update", &format!(r#"{{"print":{print},"angle":17}}"#));
+    assert_eq!(b.doc().production.roll(f).repeat, v2(80.0, 80.0));
+    b.run("print.delete", &format!(r#"{{"print":{print}}}"#));
+    assert_eq!(b.doc().production.roll(f).repeat, v2(80.0, 80.0));
+
+    // Refused: no size, or too many pixels.
+    assert!(b.fails("fabric.roll-picture", &format!(r#"{{"fabric":{f},"width":100}}"#)).contains("length"));
+    let huge = format!(r#"{{"fabric":{f},"width":100000,"length":100000,"size":8192}}"#);
+    assert!(b.fails("fabric.roll-picture", &huge).contains("too large"));
+    // A plain fabric is its colour.
+    b.run("fabric.set-map", &format!(r#"{{"fabric":{f}}}"#));
+    b.run("fabric.update", &format!(r##"{{"fabric":{f},"color":"#336699"}}"##));
+    assert_eq!(roll_pixel(&ask(&mut b, ""), 3, 3), [0x33, 0x66, 0x99]);
 }

@@ -12,6 +12,7 @@ mod graphics;
 mod looks;
 mod measured;
 mod pieces;
+mod roll;
 mod uv;
 
 use super::seeing::Run;
@@ -51,11 +52,40 @@ pub(super) fn color(a: &Args<'_>, name: &str) -> Result<Option<[f32; 3]>, Comman
 
 impl Session {
     pub(super) fn edit_fabrics(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
-        self.edit_looks(id, a)
+        let before = self.repeats();
+        let out = self
+            .edit_looks(id, a)
             .or_else(|| self.edit_shelf(id, a))
             .or_else(|| self.edit_on_pieces(id, a))
             .or_else(|| self.edit_graphics(id, a))
-            .or_else(|| self.edit_uv(id, a))
+            .or_else(|| self.edit_uv(id, a));
+        // Whatever changed how a fabric's design repeats, a picture or a print, the roll repeats with it;
+        // a repeat typed for the roll stays until then.
+        if matches!(out, Some(Ok(_))) {
+            for (fabric, now) in self.repeats() {
+                if before.iter().all(|b| *b != (fabric, now)) {
+                    self.tell_roll(fabric);
+                }
+            }
+        }
+        out
+    }
+
+    /// How often the design of each fabric repeats.
+    fn repeats(&self) -> Vec<(Id, Vec2)> {
+        self.doc.fabrics.iter().map(|f| (f.id, self.own_repeat(f))).collect()
+    }
+
+    /// How often a fabric's design repeats across and along, made up: its face's picture and the prints on
+    /// its face together.
+    pub(super) fn own_repeat(&self, f: &Fabric) -> Vec2 {
+        let mut out = f.look.material.repeat();
+        for p in self.doc.artwork.prints.iter().filter(|p| p.fabric == f.id && p.face != Face::Back) {
+            let ((w, h), _) = layout(p);
+            let one = material::lattice(v2(w, h), p.material.angle);
+            out = v2(material::common_repeat(out.x, one.x), material::common_repeat(out.y, one.y));
+        }
+        out
     }
 
     pub(super) fn query_fabrics(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
@@ -67,6 +97,7 @@ impl Session {
             _ => {
                 return self
                     .query_shelf(id, a)
+                    .or_else(|| self.query_roll(id, a))
                     .or_else(|| self.query_graphics(id, a))
                     .or_else(|| self.query_uv(id, a))
             }
@@ -457,14 +488,14 @@ impl Session {
             .with("angle", m.angle.into())
             .with("flip", Json::Arr(m.flip.iter().map(|&f| f.into()).collect()))
             .with("repeat", pair(roll.repeat))
-            .with("ownRepeat", pair(m.repeat()))
+            .with("ownRepeat", pair(self.own_repeat(&fabric)))
             .with("marks", Json::Arr(marks.collect())))
     }
 
     /// After the picture of a fabric's face changed: the roll repeats as it does.
     pub(super) fn tell_roll(&mut self, fabric: Id) {
         let Some(f) = self.doc.fabric(fabric) else { return };
-        let m = f.look.material;
+        let own = self.own_repeat(f);
         let mut roll = self.doc.production.roll(fabric);
         // On the roll the cloth is larger by what it will shrink.
         let larger = |percent: f32| {
@@ -474,7 +505,6 @@ impl Session {
                 1.0
             }
         };
-        let own = m.repeat();
         let repeat = v2(own.x * larger(roll.shrink_weft), own.y * larger(roll.shrink_warp));
         if roll.repeat != repeat && repeat.x <= 5_000.0 && repeat.y <= 5_000.0 {
             roll.repeat = repeat;

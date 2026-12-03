@@ -202,6 +202,52 @@ pub fn onto_picture(size: Vec2, at: Vec2, angle: f32, flip: [bool; 2]) -> Affine
     [u[0], u[1], u[2], v[0], v[1], v[2]]
 }
 
+/// How often a picture of `size` turned by `angle` degrees repeats across the fabric and along it; 0 in a
+/// direction in which it does not within a few repeats.
+pub fn lattice(size: Vec2, angle: f32) -> Vec2 {
+    let (s, c) = angle.to_radians().sin_cos();
+    let (u, v) = (v2(c, s) * size.x, v2(-s, c) * size.y);
+    let along = |across: bool| {
+        let mut best = f32::INFINITY;
+        for i in 0..=12i32 {
+            for j in -12..=12i32 {
+                let p = u * i as f32 + v * j as f32;
+                let (on, off) = if across { (p.x, p.y) } else { (p.y, p.x) };
+                if off.abs() < 0.05 && on.abs() > 0.1 {
+                    best = best.min(on.abs());
+                }
+            }
+        }
+        if best <= 5000.0 {
+            // To a hundredth of a millimetre: a turned size is never exact.
+            (best * 100.0).round() / 100.0
+        } else {
+            0.0
+        }
+    };
+    v2(along(true), along(false))
+}
+
+/// The shortest length that is a whole number of times both `a` and `b` (0 is no repeat), up to 5 m; when
+/// there is none, the longer of the two, which is the design the eye follows.
+pub fn common_repeat(a: f32, b: f32) -> f32 {
+    if a <= 0.0 || b <= 0.0 {
+        return a.max(b);
+    }
+    let (short, long) = (a.min(b), a.max(b));
+    for k in 1..=64 {
+        let length = long * k as f32;
+        if length > 5000.0 {
+            break;
+        }
+        let times = (length / short).round();
+        if (length - times * short).abs() < 0.05 {
+            return (length * 100.0).round() / 100.0;
+        }
+    }
+    long
+}
+
 impl Material {
     pub fn map(&self, slot: Slot) -> Option<Id> {
         self.maps[slot as usize]
@@ -218,27 +264,7 @@ impl Material {
         if self.map(Slot::Color).is_none() || self.unified.is_some() {
             return Vec2::ZERO;
         }
-        let (s, c) = self.angle.to_radians().sin_cos();
-        let (u, v) = (v2(c, s) * self.size.x, v2(-s, c) * self.size.y);
-        let along = |across: bool| {
-            let mut best = f32::INFINITY;
-            for i in 0..=12i32 {
-                for j in -12..=12i32 {
-                    let p = u * i as f32 + v * j as f32;
-                    let (on, off) = if across { (p.x, p.y) } else { (p.y, p.x) };
-                    if off.abs() < 0.05 && on.abs() > 0.1 {
-                        best = best.min(on.abs());
-                    }
-                }
-            }
-            if best <= 5000.0 {
-                // To a hundredth of a millimetre: a turned size is never exact.
-                (best * 100.0).round() / 100.0
-            } else {
-                0.0
-            }
-        };
-        v2(along(true), along(false))
+        lattice(self.size, self.angle)
     }
 
     pub fn uses(&self, image: Id) -> bool {
