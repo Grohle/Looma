@@ -1,0 +1,27 @@
+// The words of sewing beyond the first ones. Part of the table in strings.ts.
+
+export const SEWING_STRINGS = {
+  'help.sew5': ['Hold Ctrl to sew from one notch to the next. While drawing, press the right button to type the length. Alt sews a whole edge the other way round.', 'Mantén Ctrl para coser de un piquete al siguiente. Mientras dibujas, pulsa el botón derecho para escribir la longitud. Alt cose un borde entero al revés.'],
+  'help.sew6': ['It works the same on the garment in the fitting room. Drag a selected seam to move it, or its ends.', 'Funciona igual sobre la prenda en el probador. Arrastra una costura seleccionada para moverla, o sus extremos.'],
+  'show.table_seams': ['Seams on the table', 'Costuras en la mesa'],
+  'sewing.check': ['Check lengths', 'Comprobar longitudes'],
+  'sewing.checkHint': ['Draws in heavy lines the seams whose two sides differ by more than this.', 'Dibuja con trazo grueso las costuras cuyos dos lados difieren más que esto.'],
+  'sewing.byLength': ['By length', 'Por longitud'],
+  'sewing.byRatio': ['By share', 'Por proporción'],
+  'sewing.found': ['{count} found', '{count} encontradas'],
+  'sewing.choose': ['Select those with the same…', 'Seleccionar las de igual…'],
+  'sewing.by.fold': ['fold angle', 'ángulo de pliegue'],
+  'sewing.by.fold-strength': ['fold strength', 'fuerza del pliegue'],
+  'sewing.by.tension': ['tension', 'tensión'],
+  'sewing.by.active': ['state (on or off)', 'estado (activa o no)'],
+  'sewing.by.fabrics': ['fabrics', 'tejidos'],
+  'sewing.one': ['Seam', 'Costura'],
+  'sewing.several': ['{count} seams', '{count} costuras'],
+  'sewing.reverse': ['Reverse', 'Invertir'],
+  'sewing.on': ['Switch on', 'Activar'],
+  'sewing.off': ['Switch off', 'Desactivar'],
+  'sewing.merge': ['Join pieces', 'Unir piezas'],
+  'sewing.hide': ['Hide', 'Ocultar'],
+  'sewing.showAll': ['Show all seams', 'Mostrar todas las costuras'],
+  'sewing.length': ['Length', 'Longitud'],
+} as const;

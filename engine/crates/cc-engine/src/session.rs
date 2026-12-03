@@ -30,6 +30,7 @@ pub mod files;
 mod inner;
 pub mod library;
 mod modular;
+mod picking;
 pub(crate) mod production;
 #[cfg(test)]
 mod project_tests;
@@ -558,6 +559,7 @@ impl Session {
                 .session_avatar(other, a)
                 .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_files(other, a))
+                .or_else(|| self.session_sewing(other, a))
                 .or_else(|| self.session_timeline(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
@@ -1609,6 +1611,8 @@ impl Session {
             other => self
                 .query_trims(other, a)
                 .or_else(|| self.query_wares(other, a))
+                .or_else(|| self.query_picking(other, a))
+                .or_else(|| self.query_sewing(other, a))
                 .or_else(|| self.query_avatar(other, a))
                 .or_else(|| self.query_production(other, a))
                 .or_else(|| self.query_seeing(other, a))

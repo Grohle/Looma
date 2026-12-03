@@ -9,6 +9,8 @@ import { ArtTable } from './art-tools';
 import { paintPiece } from './dress';
 import type { EdgeRef, InnerData, PatternData, SeamData } from './engine';
 import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, dragHandle, type Drawn, edgesOf, type EdgeNodes, insertInner, locate, moveInner, type P, pathArgs, removeInner, setHandles, type Side } from './nodes';
+import { askLength, type UnevenSeam, unevenSeams } from './panels/sewing';
+import { type EdgePlace, flipOf, gripSeam, moveGrip, pickSeam, type SeamGrip, sewAt, sidesOf, stretchOf } from './sewing';
 import { t } from './strings';
 import { TrimTable } from './trims2d';
 import { TableTools } from './table-tools';
@@ -104,6 +106,21 @@ export function partOf(line: P[], [from, to]: [number, number]): P[] {
   return out.length > 1 ? out : line;
 }
 
+/** The place at a share of a polyline's length. */
+function placeOn(line: P[], share: number): P {
+  let left = share * line.slice(1).reduce((sum, p, i) => sum + dist(line[i]!, p), 0);
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1]!, line[i]!];
+    const length = dist(a, b);
+    if (left <= length && length > 0) return [a[0] + ((b[0] - a[0]) * left) / length, a[1] + ((b[1] - a[1]) * left) / length];
+    left -= length;
+  }
+  return line.at(-1) ?? [0, 0];
+}
+
+/** Pixels within which the sewing tool means a corner, a notch or the end of a seam. */
+const SEW_REACH = 8;
+
 function midpoint(line: P[]): P {
   return nearestOnPolyline(line[Math.floor(line.length / 2)] ?? [0, 0], line).where;
 }
@@ -126,6 +143,7 @@ export class View2d {
     | { kind: 'pull'; pattern: number; point: number; k: number; gesture: string; moved: boolean; from: P }
     | { kind: 'bend'; pattern: number; point: number; last: P; place: { span: number; t: number }; gesture: string; moved: boolean; from: P }
     | { kind: 'stretch'; pattern: number; point: number; from: number; to: number }
+    | { kind: 'seam'; grip: SeamGrip; pattern: number; point: number; from: P; gesture: string; moved: boolean }
     | { kind: 'marquee'; from: P; to: P; more: boolean }
     | { kind: 'pen'; index: number }
     | { kind: 'scale'; id: number; grip: P; last: P; gesture: string }
@@ -139,9 +157,10 @@ export class View2d {
   private pathOn: number | null = null;
   /** Anchors chosen with the direct selection tool, as `pattern:point:k`. */
   private chosen = new Set<string>();
-  /** Shift and Alt as the last pointer event had them. */
+  /** Shift, Alt and Ctrl as the last pointer event had them. */
   private shift = false;
   private alt = false;
+  private ctrl = false;
   private pointers = new Map<number, P>();
   private pinch = 0;
   private fitted = false;
@@ -455,6 +474,14 @@ export class View2d {
     // looked at: the sewing tool in hand, the seams list open, or a seam selected.
     const numbered = ui.tool === 'sew' || ui.tab === 'seams' || sel?.kind === 'seam';
     if (shows('sewing') && !shows('seam_rows')) garment.seams.forEach((seam, index) => this.drawSeam(seam, index + 1, sel?.kind === 'seam' && sel.id === seam.id, numbered, path));
+    const look = this.app.state.view;
+    const uneven = new Map(unevenSeams(this.app).map((x) => [x.seam, x]));
+    garment.seams.forEach((seam, index) => {
+      // With the sewing tool in hand every seam is there to be picked, except those hidden one by one.
+      const there = (look.show.table_seams || ui.tool === 'sew') && !look.hiddenSeams.includes(seam.id);
+      const chosen = sel?.kind === 'seam' && (sel.id === seam.id || ui.also.includes(seam.id));
+      if (there || chosen) this.drawSeam(seam, index + 1, chosen, numbered, uneven.get(seam.id), path);
+    });
 
     this.trims.draw(ctx, path);
     const drawing = ui.tool === 'direct' || ui.tool === 'pen' || ui.tool === 'add' || ui.tool === 'remove' || ui.tool === 'convert' || ui.tool === 'bend';
@@ -536,13 +563,17 @@ export class View2d {
     }
     if (this.hover?.kind === 'edge' && (ui.tool === 'sew' || drawing)) emphasise({ pattern: this.hover.pattern, point: this.hover.point }, 3, [5, 4]);
     if (ui.tool === 'sew' && ui.sewFrom && this.hover?.kind === 'edge') {
-      // A thread from the edge already picked to the one under the pointer.
-      const from = this.edgeLine(ui.sewFrom);
-      if (from) {
-        path([midpoint(from), this.hover.where]);
+      // Threads from the ends of the edge already picked to those of the one under the pointer: crossed, the seam is twisted.
+      const [from, to] = [this.edgeLine(ui.sewFrom), this.edgeLine(this.hover)];
+      const other: Stretch = { pattern: this.hover.pattern, point: this.hover.point, span: [0, 1] };
+      if (from && to) {
+        const [p, q] = [partOf(from, ui.sewFrom.span), flipOf(ui.sewFrom, other, this.alt) ? to : [...to].reverse()];
         ctx.setLineDash([2, 4]);
         ctx.lineWidth = 1;
-        ctx.stroke();
+        for (const ends of [[p[0]!, q[0]!], [p.at(-1)!, q.at(-1)!]]) {
+          path(ends);
+          ctx.stroke();
+        }
         ctx.setLineDash([]);
       }
     }
@@ -742,7 +773,7 @@ export class View2d {
     }
   }
 
-  private drawSeam(seam: SeamData, number: number, selected: boolean, numbered: boolean, path: (line: P[]) => void): void {
+  private drawSeam(seam: SeamData, number: number, selected: boolean, numbered: boolean, uneven: UnevenSeam | undefined, path: (line: P[]) => void): void {
     const { ctx } = this;
     const sides: [EdgeRef, [number, number]][] = [
       [seam.a, seam.spanA],
@@ -756,7 +787,7 @@ export class View2d {
       if (!line) continue;
       path(line);
       ctx.strokeStyle = this.ink;
-      ctx.lineWidth = selected ? 4 : 2.5;
+      ctx.lineWidth = uneven ? 7 : selected ? 4 : 2.5;
       // A seam that is switched off is there, but only just.
       if (!seam.active) ctx.setLineDash([4, 6]);
       ctx.stroke();
@@ -776,6 +807,25 @@ export class View2d {
         ctx.fillText(String(number), x, y + 0.5);
       }
     }
+    if (selected || numbered) for (const side of sidesOf(seam)) this.drawStart(side.edge, side.start, side.end);
+    if (uneven && lines[0]) {
+      // How much longer one side is than the other, on a label of its own beside the first side.
+      const [x, y] = this.toScreen(midpoint(lines[0]));
+      const text = `± ${this.length(Math.abs(uneven.lengthA - uneven.lengthB))}`;
+      ctx.save();
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const w = ctx.measureText(text).width;
+      ctx.fillStyle = this.paper;
+      ctx.fillRect(x + 10, y - 8, w + 8, 16);
+      ctx.strokeStyle = this.ink;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 10.5, y - 7.5, w + 7, 15);
+      ctx.fillStyle = this.ink;
+      ctx.fillText(text, x + 14, y + 0.5);
+      ctx.restore();
+    }
     if (selected && lines[0] && lines[1]) {
       path([midpoint(lines[0]), midpoint(lines[1])]);
       ctx.setLineDash([2, 4]);
@@ -783,6 +833,27 @@ export class View2d {
       ctx.stroke();
       ctx.setLineDash([]);
     }
+  }
+
+  /** The mark at the end a seam is sewn from: the same on both its sides, pointing the way it goes. */
+  private drawStart(edge: EdgeRef, start: number, end: number): void {
+    const whole = this.edgeLine(edge);
+    if (!whole) return;
+    const { ctx } = this;
+    const long = this.onEdge(edge, 0).length * this.scale || 1;
+    const step = Math.min(8 / long, Math.abs(end - start)) * Math.sign(end - start);
+    const [a, b] = [this.toScreen(placeOn(whole, start)), this.toScreen(placeOn(whole, start + step))];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const [x, y] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+    // Into the piece: edges run counter-clockwise, and the screen's y goes down.
+    const side = end > start ? 1 : -1;
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(a[0] + y * 9 * side, a[1] - x * 9 * side);
+    ctx.lineTo(a[0] + x * 9, a[1] + y * 9);
+    ctx.closePath();
+    ctx.fillStyle = this.ink;
+    ctx.fill();
   }
 
   private drawGrid(w: number, h: number): void {
@@ -894,6 +965,22 @@ export class View2d {
       return [e.clientX - r.left, e.clientY - r.top];
     };
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    // The right button while a stretch is being drawn asks for its length.
+    canvas.addEventListener('mousedown', (e) => {
+      const d = this.drag;
+      if (e.button !== 2 || d?.kind !== 'stretch') return;
+      // The press must not take the focus away from the field it opens.
+      e.preventDefault();
+      const from = this.onEdge(d, d.from);
+      const way = d.to < d.from ? -1 : 1;
+      const keys = { shift: this.shift, alt: this.alt };
+      this.drag = null;
+      askLength(this.app, e.clientX, e.clientY, Math.abs(d.to - d.from) * from.length, (length) => {
+        const to = length === null ? d.from : Math.max(0, Math.min(1, d.from + (way * length) / from.length));
+        if (length !== null) sewAt(this.app, { pattern: d.pattern, point: d.point, span: [Math.min(d.from, to), Math.max(d.from, to)], way }, keys);
+        this.draw();
+      });
+    });
     canvas.addEventListener(
       'wheel',
       (e) => {
@@ -1045,7 +1132,11 @@ export class View2d {
         if (!e.shiftKey) app.setUi({ sewFrom: null, sewRow: [], sewFirst: null });
         return;
       }
-      this.drag = { kind: 'stretch', pattern: hit.pattern, point: hit.point, from: hit.at, to: hit.at };
+      const { sewFrom, sewRow, sewFirst } = app.ui;
+      const grip = sewFrom || sewFirst || sewRow.length > 0 || e.shiftKey ? null : gripSeam(app, this.onEdge(hit, hit.at), SEW_REACH / this.scale);
+      this.ctrl = e.ctrlKey || e.metaKey;
+      if (grip) this.drag = { kind: 'seam', grip, pattern: hit.pattern, point: hit.point, from: q, gesture: app.gesture(), moved: false };
+      else this.drag = { kind: 'stretch', pattern: hit.pattern, point: hit.point, from: hit.at, to: hit.at };
       return;
     }
     if (tool === 'pen') {
@@ -1142,41 +1233,11 @@ export class View2d {
     this.app.select({ kind: 'point', pattern: hit.pattern, point: made.point });
   }
 
-  /** A stretch of edge was clicked (the whole edge) or dragged along (that part of it). */
-  private sewAt(x: Stretch): void {
-    const app = this.app;
-    const uses = (e: EdgeRef, span: [number, number]) => e.pattern === x.pattern && e.point === x.point && span[0] < x.span[1] && x.span[0] < span[1];
-    const sewn = app.state.garment.seams.find((s) => uses(s.a, s.spanA) || uses(s.b, s.spanB));
-    if (sewn) {
-      app.setUi({ selection: { kind: 'seam', id: sewn.id }, sewFrom: null });
-    } else if (this.shift || app.ui.sewFirst) {
-      const { sewFrom, sewRow, sewFirst } = app.ui;
-      // One edge, then Shift: the edge already picked is a whole side by itself.
-      if (sewFrom && !sewFirst) app.setUi({ sewFirst: [sewFrom], sewFrom: null, sewRow: [x] });
-      else app.setUi({ sewRow: [...sewRow, x] });
-    } else if (!app.ui.sewFrom) {
-      app.setUi({ sewFrom: x });
-    } else if (app.ui.sewFrom.pattern === x.pattern && app.ui.sewFrom.point === x.point && app.ui.sewFrom.span[0] < x.span[1] && x.span[0] < app.ui.sewFrom.span[1]) {
-      app.setUi({ sewFrom: null });
-    } else {
-      const from = app.ui.sewFrom;
-      const made = app.run<{ seam: number }>('seam.add', { pattern_a: from.pattern, point_a: from.point, from_a: from.span[0], to_a: from.span[1], pattern_b: x.pattern, point_b: x.point, from_b: x.span[0], to_b: x.span[1] });
-      app.setUi({ sewFrom: null, selection: made ? { kind: 'seam', id: made.seam } : app.ui.selection });
-    }
-  }
-
-  /** Enter with the sewing tool: the side being picked is complete. Returns whether there was one. */
-  finishRow(): boolean {
-    const { sewRow, sewFirst } = this.app.ui;
-    if (sewRow.length === 0) return false;
-    if (!sewFirst) {
-      this.app.setUi({ sewFirst: sewRow, sewRow: [] });
-      return true;
-    }
-    const side = (row: Stretch[], name: 'a' | 'b') => ({ [`patterns_${name}`]: row.map((x) => x.pattern), [`points_${name}`]: row.map((x) => x.point), [`spans_${name}`]: row.map((x) => x.span) });
-    const made = this.app.run<{ seam: number }>('seam.add-row', { ...side(sewFirst, 'a'), ...side(sewRow, 'b') });
-    this.app.setUi({ sewRow: [], sewFirst: null, selection: made ? { kind: 'seam', id: made.seam } : this.app.ui.selection });
-    return true;
+  private onEdge(e: EdgeRef, at: number): EdgePlace {
+    const line = this.edgeLine(e) ?? [];
+    let length = 0;
+    for (let i = 1; i < line.length; i++) length += dist(line[i - 1]!, line[i]!);
+    return { pattern: e.pattern, point: e.point, at, length };
   }
 
   private cursor(hover: Hit): string {
@@ -1238,6 +1299,13 @@ export class View2d {
         const line = this.edgeLine(drag);
         if (line) drag.to = nearestOnPolyline(q, line).at;
         this.draw();
+        return;
+      }
+      case 'seam': {
+        const line = this.edgeLine(drag);
+        if (!line || (!drag.moved && far(drag.from) < 4)) return;
+        drag.moved = true;
+        moveGrip(app, drag.grip, this.onEdge(drag, nearestOnPolyline(q, line).at), SEW_REACH / this.scale, drag.gesture);
         return;
       }
       case 'marquee':
@@ -1391,14 +1459,10 @@ export class View2d {
         this.app.say(t('table.tooSmall'));
       }
     } else if (drag?.kind === 'stretch') {
-      const line = this.edgeLine(drag);
-      let length = 0;
-      for (let i = 1; i < (line?.length ?? 0); i++) length += dist(line![i - 1]!, line![i]!);
-      // Dragged less than a few pixels it was a click: the whole edge. Ends near a corner go to it.
-      const snap = (v: number) => (v * length * this.scale < 8 ? 0 : (1 - v) * length * this.scale < 8 ? 1 : v);
-      const span: [number, number] = [snap(Math.min(drag.from, drag.to)), snap(Math.max(drag.from, drag.to))];
-      const whole = (Math.abs(drag.to - drag.from) * length * this.scale < 6);
-      this.sewAt({ pattern: drag.pattern, point: drag.point, span: whole ? [0, 1] : span });
+      const picked = stretchOf(this.app.state.garment, this.onEdge(drag, drag.from), this.onEdge(drag, drag.to), SEW_REACH / this.scale, this.ctrl);
+      sewAt(this.app, picked, { shift: this.shift, alt: this.alt });
+    } else if (drag?.kind === 'seam' && !drag.moved) {
+      pickSeam(this.app, drag.grip.seam, this.shift);
     } else if (drag?.kind === 'marquee') {
       const [x0, x1] = [Math.min(drag.from[0], drag.to[0]), Math.max(drag.from[0], drag.to[0])];
       const [y0, y1] = [Math.min(drag.from[1], drag.to[1]), Math.max(drag.from[1], drag.to[1])];

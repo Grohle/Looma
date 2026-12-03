@@ -15,6 +15,7 @@ import { t } from '../strings';
 import type { View2d } from '../view2d';
 import type { View3d } from '../view3d';
 import { rail, resizer, togglePanel, togglePanels } from './frame';
+import { sewCard } from './sewing';
 import { trimCard, trimsList } from './trims';
 import { openPictures } from './pictures';
 import { openReview } from './review';
@@ -461,6 +462,7 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
       h('div', { class: 'help-head' }, h('strong', null, t(`tool.${tool}`)), h('kbd', null, key), iconButton('close', t('help.hide'), () => app.setUi({ help: false }), { size: 14 })),
       app.ui.inside && (tool === 'pen' || tool === 'rectangle' || tool === 'ellipse') ? h('p', null, t(tool === 'pen' ? 'help.insidePen' : 'help.inside')) : null,
       tool === 'trim' ? trimCard(app) : tool === 'graphic' ? graphicCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
+      tool === 'trim' ? trimCard(app) : tool === 'sew' && !waiting ? sewCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
     );
   };
   app.subscribe((change) => {
@@ -478,7 +480,7 @@ export function roomOverlay(app: App, view: View3d): HTMLElement[] {
   const render = () => {
     title.textContent = t('layout.room');
     const pinning = app.ui.roomTool === 'pin';
-    hint.textContent = t(pinning ? 'room.pinHint' : app.ui.roomTool === 'note' ? 'remark.noteHint' : app.ui.roomTool === 'sketch' ? 'remark.sketchHint' : 'room.hint');
+    hint.textContent = t(pinning ? 'room.pinHint' : app.ui.tool === 'sew' ? (app.ui.sewFirst || app.ui.sewRow.length > 0 ? 'hint.sewRow' : app.ui.sewFrom ? 'hint.sewSecond' : 'help.sew1') : app.ui.roomTool === 'note' ? 'remark.noteHint' : app.ui.roomTool === 'sketch' ? 'remark.sketchHint' : 'room.hint');
     const visible = app.state.garment.avatar.visible && app.state.view.show.mannequin;
     setChildren(
       bar,
@@ -486,6 +488,7 @@ export function roomOverlay(app: App, view: View3d): HTMLElement[] {
       iconButton('side', t('room.side'), () => view.look('left'), { kbd: '3', size: 20 }),
       iconButton('room', t('room.threeQuarter'), () => view.look('three-quarter'), { kbd: '5', size: 20 }),
       h('span', { class: 'ov-gap' }),
+      iconButton('sew', t('tool.sew'), () => app.setUi({ tool: app.ui.tool === 'sew' ? 'select' : 'sew', roomTool: 'hand', sewFrom: null }), { pressed: app.ui.tool === 'sew', kbd: 'S', size: 20 }),
       iconButton('pin', t('room.pin'), () => app.setUi({ roomTool: pinning ? 'hand' : 'pin' }), { pressed: pinning, size: 20 }),
       iconButton(visible ? 'eye' : 'eyeOff', t('avatar.show'), () => {
         // Hidden in the file or only here: showing it undoes both, hiding it is only of the view.

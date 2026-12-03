@@ -1,0 +1,64 @@
+/* The sewing tool: its card, the bar over the fitting room and what is drawn there. */
+
+.sew-card {
+  display: grid;
+  gap: var(--s2);
+}
+
+.sew-bar {
+  bottom: var(--s2);
+  left: var(--s2);
+  width: fit-content;
+}
+
+/* While seams are chosen with the sewing tool, the bar takes the place of the hint. */
+.view-room:has(.sew-bar:not([hidden])) .hint {
+  display: none;
+}
+
+.sew-bar[hidden] {
+  display: none;
+}
+
+.room-sewing path {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-sewing .seam {
+  stroke-width: 4;
+}
+
+.room-sewing .near {
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+}
+
+.room-sewing .thread {
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.room-sewing .start {
+  fill: var(--ink-0);
+  stroke-width: 1;
+}
+
+.ask-length {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2);
+  background: var(--panel-bg, var(--viewport-bg));
+  color: var(--ink-0);
+  border: 1px solid var(--line, currentColor);
+  border-radius: var(--s1);
+}
+
+.ask-length input {
+  width: 72px;
+}

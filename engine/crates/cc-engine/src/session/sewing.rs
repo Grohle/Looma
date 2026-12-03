@@ -170,9 +170,15 @@ impl Session {
 
     /// What is done to a seam is done to all of its group.
     fn seam_change(&mut self, command: &str, a: &Args<'_>) -> CommandResult {
-        let id = a.need_id("seam")?;
-        self.doc.seam(id).ok_or_else(|| CommandError::not_found("seam", id))?;
-        let group = self.doc.seam_group(id);
+        let mut group = Vec::new();
+        for id in [a.need_id("seam")?].into_iter().chain(if command == "seam.unlink" {
+            vec![]
+        } else {
+            a.ids("also", 10_000)?
+        }) {
+            self.doc.seam(id).ok_or_else(|| CommandError::not_found("seam", id))?;
+            group.extend(self.doc.seam_group(id));
+        }
         if command == "seam.delete" {
             self.doc.seams.retain(|s| !group.contains(&s.id));
             return Ok(Json::obj().with("removed", group.len().into()));
@@ -201,6 +207,96 @@ impl Session {
             }
         }
         Ok(Json::obj())
+    }
+
+    /// Hiding and showing seams, and whether the sewing tool is in hand: how the garment is looked at.
+    pub(super) fn session_sewing(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        Some(match id {
+            "seam.show" => self.seam_show(a),
+            "view.sewing" => a.flag("on").map(|on| {
+                self.seeing.sewing = on.unwrap_or(true);
+                Json::obj()
+            }),
+            _ => return None,
+        })
+    }
+
+    fn seam_show(&mut self, a: &Args<'_>) -> CommandResult {
+        let shown = a.flag("shown")?.unwrap_or(true);
+        let mut ids = a.ids("seams", 10_000)?;
+        for &id in &ids {
+            self.doc.seam(id).ok_or_else(|| CommandError::not_found("seam", id))?;
+        }
+        if ids.is_empty() {
+            ids = self.doc.seams.iter().map(|s| s.id).collect();
+        }
+        // The parts of one seam are hidden together.
+        let all: Vec<Id> = ids.iter().flat_map(|&id| self.doc.seam_group(id)).collect();
+        let doc = &self.doc;
+        let hidden = &mut self.seeing.hidden_seams;
+        hidden.retain(|h| doc.seam(*h).is_some() && !all.contains(h));
+        if !shown {
+            hidden.extend(all);
+            hidden.sort_unstable();
+            hidden.dedup();
+        }
+        Ok(Json::obj().with("hidden", hidden.len().into()))
+    }
+
+    pub(super) fn query_sewing(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        Some(match id {
+            "seam.check" => self.seam_check(a),
+            "seam.choose" => self.seam_choose(a),
+            _ => return None,
+        })
+    }
+
+    /// The seams whose two sides differ by more than a length, or by more than a share of the longer.
+    /// The parts of one seam of several edges are judged together.
+    fn seam_check(&mut self, a: &Args<'_>) -> CommandResult {
+        let (length, ratio) = (a.number("length", 0.0, 5000.0)?, a.number("ratio", 0.0, 1.0)?);
+        let length = if length.is_none() && ratio.is_none() { Some(5.0) } else { length };
+        let doc = self.doc.as_worn();
+        let mut sums: Vec<(Id, f32, f32)> = Vec::new();
+        for s in &doc.seams {
+            let (la, lb) = doc.seam_lengths(s);
+            let key = s.group.unwrap_or(s.id);
+            match sums.iter_mut().find(|x| x.0 == key) {
+                Some(x) => (x.1, x.2) = (x.1 + la, x.2 + lb),
+                None => sums.push((key, la, lb)),
+            }
+        }
+        let uneven = |la: f32, lb: f32| {
+            let off = (la - lb).abs();
+            length.is_some_and(|most| off > most) || ratio.is_some_and(|most| off > most * la.max(lb))
+        };
+        let found = doc.seams.iter().filter_map(|s| {
+            let &(_, la, lb) = sums.iter().find(|x| x.0 == s.group.unwrap_or(s.id))?;
+            let seam = Json::obj().with("seam", s.id.into());
+            uneven(la, lb).then(|| seam.with("lengthA", la.into()).with("lengthB", lb.into()))
+        });
+        Ok(Json::obj().with("seams", Json::Arr(found.collect())))
+    }
+
+    /// The seams that share something with one.
+    fn seam_choose(&mut self, a: &Args<'_>) -> CommandResult {
+        let id = a.need_id("seam")?;
+        let one = self.doc.seam(id).ok_or_else(|| CommandError::not_found("seam", id))?.clone();
+        let how = a.choice("how")?.unwrap_or("fold");
+        let fabrics = |s: &Seam| {
+            let mut f = [s.a, s.b].map(|e| self.doc.pattern(e.pattern).map_or(0, |p| p.fabric));
+            f.sort_unstable();
+            f
+        };
+        let same = |s: &&Seam| match how {
+            "fold-strength" => s.fold_strength == one.fold_strength,
+            "tension" => (s.tension, s.tension_strength) == (one.tension, one.tension_strength),
+            "active" => s.active == one.active,
+            "fabrics" => fabrics(s) == fabrics(&one),
+            _ => s.fold == one.fold,
+        };
+        let ids = self.doc.seams.iter().filter(same).map(|s| s.id.into()).collect();
+        Ok(Json::obj().with("seams", Json::Arr(ids)))
     }
 
     fn seam_move(&mut self, a: &Args<'_>) -> CommandResult {
@@ -385,6 +481,89 @@ mod tests {
         assert_eq!(s.doc().seams.iter().filter(|x| x.flip).count(), 1);
         run(&mut s, "seam.delete", &format!(r#"{{"seam":{id}}}"#));
         assert_eq!(s.doc().seams.len(), 1);
+    }
+
+    #[test]
+    fn uneven_seams_are_found_and_seams_alike_are_chosen_and_changed_together() {
+        let (mut s, t) = table(&[
+            (200.0, 300.0, 0.0),
+            (200.0, 292.0, 250.0),
+            (200.0, 300.0, 500.0),
+            (200.0, 300.0, 750.0),
+        ]);
+        let mut ids = Vec::new();
+        for k in 0..3 {
+            let args = format!(
+                r#"{{"pattern_a":{},"point_a":{},"pattern_b":{},"point_b":{}}}"#,
+                t[k].0,
+                t[k].1[1],
+                t[k + 1].0,
+                t[k + 1].1[3]
+            );
+            ids.push(run(&mut s, "seam.add", &args).get("seam").and_then(Json::as_u32).unwrap());
+        }
+        let list = |out: Json, key: &str| -> Vec<Id> {
+            let all = out.get("seams").and_then(Json::as_array).unwrap();
+            all.iter()
+                .map(|x| if key.is_empty() { x } else { x.get(key).unwrap() }.as_u32().unwrap())
+                .collect()
+        };
+        // 300 to 292: 8 mm, 2.7 %.
+        assert_eq!(list(run(&mut s, "seam.check", "{}"), "seam"), ids[..2]);
+        assert!(list(run(&mut s, "seam.check", r#"{"length":10}"#), "seam").is_empty());
+        assert_eq!(list(run(&mut s, "seam.check", r#"{"length":10,"ratio":0.02}"#), "seam"), ids[..2]);
+        assert!(list(run(&mut s, "seam.check", r#"{"ratio":0.03}"#), "seam").is_empty());
+        // Two are folded together; the third is left out of those alike.
+        let two = format!(r#"{{"seam":{},"also":[{}],"fold":90,"fold_strength":70}}"#, ids[0], ids[2]);
+        run(&mut s, "seam.update", &two);
+        let alike = |s: &mut Session, how: &str| {
+            let out = run(s, "seam.choose", &format!(r#"{{"seam":{},"how":"{how}"}}"#, ids[0]));
+            list(out, "")
+        };
+        assert_eq!(alike(&mut s, "fold"), [ids[0], ids[2]]);
+        assert_eq!(alike(&mut s, "fold-strength"), [ids[0], ids[2]]);
+        assert_eq!(alike(&mut s, "tension").len(), 3);
+        let before = s.doc().clone();
+        assert!(s
+            .execute("seam.flip", &Json::parse(&format!(r#"{{"seam":{},"also":[9999]}}"#, ids[0])).unwrap())
+            .is_err());
+        assert_eq!(*s.doc(), before);
+        run(&mut s, "seam.delete", &format!(r#"{{"seam":{},"also":[{}]}}"#, ids[0], ids[2]));
+        assert_eq!(s.doc().seams.len(), 1);
+    }
+
+    #[test]
+    fn hidden_seams_are_not_drawn_until_they_are_shown() {
+        let (mut s, t) = table(&[(200.0, 300.0, 0.0), (200.0, 300.0, 250.0)]);
+        let sew = |k: usize, l: usize| {
+            format!(
+                r#"{{"pattern_a":{},"point_a":{},"pattern_b":{},"point_b":{}}}"#,
+                t[0].0, t[0].1[k], t[1].0, t[1].1[l]
+            )
+        };
+        let a = run(&mut s, "seam.add", &sew(1, 3)).get("seam").and_then(Json::as_u32).unwrap();
+        run(&mut s, "seam.add", &sew(0, 0));
+        run(&mut s, "view.show", r#"{"seams":true}"#);
+        s.ensure_cloth().unwrap();
+        // Millimetres of seam that are drawn, both sides of each.
+        let drawn = |s: &mut Session, kind: &str| -> f32 {
+            let lines = s.room_lines();
+            let Some((_, points)) = lines.iter().find(|l| l.0 == kind) else { return 0.0 };
+            points.chunks(2).map(|w| w[0].distance(w[1])).sum()
+        };
+        assert!((drawn(&mut s, "seams") - 1000.0).abs() < 5.0, "{}", drawn(&mut s, "seams"));
+        run(&mut s, "seam.show", &format!(r#"{{"seams":[{a}],"shown":false}}"#));
+        assert!((drawn(&mut s, "seams") - 400.0).abs() < 5.0);
+        let state = s.state();
+        let hidden = state.get("view").and_then(|v| v.get("hiddenSeams")).and_then(Json::as_array).unwrap();
+        assert_eq!(hidden.len(), 1);
+        run(&mut s, "seam.show", r#"{"shown":false}"#);
+        assert_eq!(drawn(&mut s, "seams"), 0.0);
+        run(&mut s, "seam.show", "{}");
+        assert!((drawn(&mut s, "seams") - 1000.0).abs() < 5.0);
+        assert_eq!(drawn(&mut s, "edges"), 0.0);
+        run(&mut s, "view.sewing", "{}");
+        assert!((drawn(&mut s, "edges") - 2000.0).abs() < 5.0);
     }
 
     #[test]

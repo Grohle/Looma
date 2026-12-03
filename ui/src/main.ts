@@ -11,6 +11,7 @@ import './styles/plugins.css';
 import './styles/trims.css';
 import './styles/fabric.css';
 import './styles/seeing.css';
+import './styles/sewing.css';
 import './styles/production.css';
 import './styles/mannequin.css';
 import './styles/nest.css';
@@ -39,9 +40,12 @@ import { timelinePanel } from './panels/timeline';
 import { applyFrame, togglePanels, viewSplitter } from './panels/frame';
 import { pluginsUi } from './panels/plugins';
 import { productionPanel } from './panels/production';
+import { askLength, sewBar } from './panels/sewing';
 import { startUpdates } from './panels/updates';
 import { type KeyFunction, keysFor, keysOf, runKeys } from './shortcuts';
 import { BENCHES } from './production';
+import { finishRow, toSeams } from './sewing';
+import { sewingLayer, type SewingLayer } from './sewing3d';
 import { type Lang, setLang, t } from './strings';
 import { cancelTrim, deleteTrims, setTrim } from './trims';
 import { trimGrab } from './trims3d';
@@ -110,6 +114,7 @@ async function boot(): Promise<void> {
   let view3d: View3d | null = null;
   let roomNote: HTMLElement | null = null;
   let joints: JointsLayer | null = null;
+  let sewing: SewingLayer | null = null;
   let overlay: RoomOverlay | null = null;
   let stage: StageRoom | null = null;
   try {
@@ -293,6 +298,7 @@ async function boot(): Promise<void> {
       if (app.ui.ware.tying) return tieGrab(app, rayArgs, ray);
       if (app.ui.tool === 'trim') return trimGrab(app, rayArgs, ray);
       if (app.ui.tool === 'texture' || app.ui.tool === 'graphic') return artGrab(app, rayArgs, ray);
+      if (app.ui.tool === 'sew' && app.ui.roomTool === 'hand') return sewing?.grab(ray) ?? null;
       if (app.ui.roomTool === 'pin') {
         const hit = engine.execute<Picked>('sim.pick', rayArgs(ray));
         if (!hit.hit) return null;
@@ -354,12 +360,18 @@ async function boot(): Promise<void> {
     overlay = roomOverlayLayer(app, view, () => showCloth(true));
     const over = overlay;
     joints = jointsLayer(app, view);
+    const threads = sewingLayer(app, view, askLength);
+    sewing = threads;
     const [marks, drawn] = [joints, view.onDraw];
     view.onDraw = () => {
       drawn?.();
       marks.draw();
+      threads.draw();
     };
-    view.onHover = (ray) => over.hover(ray);
+    view.onHover = (ray) => {
+      over.hover(ray);
+      threads.hover(ray);
+    };
     view.onCamera = () => {
       const c = view.cameraData;
       c.yaw = ((c.yaw % 360) + 360) % 360;
@@ -404,7 +416,7 @@ async function boot(): Promise<void> {
 
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
-  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, view3d ? sewBar(app) : null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
@@ -478,7 +490,8 @@ async function boot(): Promise<void> {
     if (view3d) {
       view3d.navigation = prefs.navigation;
       view3d.viewDistance = prefs.view_distance;
-      view3d.measuring = app.ui.roomTool === 'line';
+      view3d.measuring = app.ui.roomTool === 'line' || app.ui.tool === 'sew';
+      view3d.sewing = app.ui.tool === 'sew' && app.ui.roomTool === 'hand';
       view3d.setLook(look);
       const now = JSON.stringify(look.camera);
       if (now !== camera) {
@@ -536,6 +549,7 @@ async function boot(): Promise<void> {
   // ---- keyboard -------------------------------------------------------------------------------
   const s = () => app.ui.selection;
   const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : tool === 'texture' ? app.setUi({ tool }) : tool === 'graphic' ? app.setUi({ tool, tab: 'graphics' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }));
+  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' && tool !== 'sew' ? 'both' : app.ui.layout }));
   /** Makes the last change again on what is selected now. */
   const repeat = () => {
     const x = s();
@@ -670,7 +684,7 @@ async function boot(): Promise<void> {
       if (app.ui.roomTool !== 'hand') app.setUi({ roomTool: 'hand' });
       else if (!cancelTrim(app) && !view2d.cancel()) app.setUi({ selection: null, tool: 'select' });
     } else if (key === 'enter') {
-      if (!view2d.more.finish() && !view2d.finishRow()) view2d.finishPath();
+      if (!view2d.more.finish() && !finishRow(app)) view2d.finishPath();
     } else if (key === 'delete' || key === 'backspace') {
       if (app.ui.lastView === 'room' && app.ui.measure !== null && app.ui.roomCard === 'measures') {
         app.run('measure.delete', { measure: app.ui.measure });
@@ -685,6 +699,7 @@ async function boot(): Promise<void> {
       else if (x?.kind === 'print') app.run('print.delete', { print: x.id });
       else if (x?.kind === 'fabric' && !app.state.garment.patterns.some((p) => p.fabric === x.id)) app.run('fabric.delete', { fabric: x.id });
       else if (x?.kind === 'seam') app.run('seam.delete', { seam: x.id });
+      else if (x?.kind === 'seam') toSeams(app, 'seam.delete');
       else if (x?.kind === 'line') app.run('line.delete', { line: x.id });
       else if (x?.kind === 'edge') app.run('edge.set-curve', { pattern: x.pattern, point: x.point, through: [] });
     }

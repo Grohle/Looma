@@ -6,9 +6,11 @@ import { type App, points } from '../app';
 import { button, field, numberField, section, segmented, select, slider, textField, toggle, iconButton } from '../controls';
 import { h, setChildren } from '../dom';
 import type { EdgeRef, FabricData, InnerData, PatternData, PropData, SeamData } from '../engine';
+import { toSeams } from '../sewing';
 import { t } from '../strings';
 import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
+import { seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
 import { pickedProps } from '../wares';
@@ -598,17 +600,18 @@ function seam(app: App, s: SeamData): HTMLElement[] {
       apart > 0.5 ? h('p', { class: apart > 8 ? 'warn' : 'muted' }, t('seam.apart', { percent: apart.toFixed(1) })) : null,
       field(
         t('seam.reversed'),
-        toggle(s.flip, () => app.run('seam.flip', { seam: s.id }), t('seam.reversed')),
+        toggle(s.flip, () => toSeams(app, 'seam.flip'), t('seam.reversed')),
         t('seam.reversedHint'),
       ),
-      field(t('seam.active'), toggle(s.active, (active) => app.run('seam.update', { seam: s.id, active }), t('seam.active')), t('seam.activeHint')),
-      field(t('seam.tension'), numberField(s.tension * 100, { min: 20, max: 200, unit: '%' }, (v) => app.run('seam.update', { seam: s.id, tension: v / 100 })), t('seam.tensionHint')),
-      s.tension === 1 ? null : field(t('elastic.strength'), slider(app, s.tensionStrength, { min: 0, max: 100 }, (strength, gesture) => app.run('seam.update', { seam: s.id, strength, gesture }, true))),
-      field(t('seam.fold'), slider(app, s.fold, { min: 0, max: 360, step: 5 }, (fold, gesture) => app.run('seam.update', { seam: s.id, fold, gesture }, true)), t('seam.foldHint')),
-      field(t('seam.foldStrength'), slider(app, s.foldStrength, { min: 0, max: 100 }, (fold_strength, gesture) => app.run('seam.update', { seam: s.id, fold_strength, gesture }, true))),
+      field(t('seam.active'), toggle(s.active, (active) => toSeams(app, 'seam.update', { active }), t('seam.active')), t('seam.activeHint')),
+      field(t('seam.tension'), numberField(s.tension * 100, { min: 20, max: 200, unit: '%' }, (v) => toSeams(app, 'seam.update', { tension: v / 100 })), t('seam.tensionHint')),
+      s.tension === 1 ? null : field(t('elastic.strength'), slider(app, s.tensionStrength, { min: 0, max: 100 }, (strength, gesture) => toSeams(app, 'seam.update', { strength, gesture }))),
+      field(t('seam.fold'), slider(app, s.fold, { min: 0, max: 360, step: 5 }, (fold, gesture) => toSeams(app, 'seam.update', { fold, gesture })), t('seam.foldHint')),
+      field(t('seam.foldStrength'), slider(app, s.foldStrength, { min: 0, max: 100 }, (fold_strength, gesture) => toSeams(app, 'seam.update', { fold_strength, gesture }))),
       s.group === null ? null : h('div', { class: 'row' }, h('span', { class: 'muted' }, t('seam.group')), button(t('seam.unlink'), () => app.run('seam.unlink', { seam: s.id }))),
+      ...seamActions(app),
       h('div', { class: 'row' }, button(t('seam.merge'), () => app.run('pattern.merge', { seam: s.id }))),
-      h('div', { class: 'row' }, button(t('seam.unpick'), () => app.run('seam.delete', { seam: s.id }), { icon: 'trash' })),
+      h('div', { class: 'row' }, button(t('seam.unpick'), () => toSeams(app, 'seam.delete'), { icon: 'trash' })),
     ),
   ];
 }

@@ -27,6 +27,7 @@ pub use pictures::with_ppi;
 pub use pictures::{SIDES as PICTURE_SIDES, TURNS};
 pub use preferences::{AXES, GIZMOS, NAVIGATION, THEMES};
 
+pub(super) use measures::cloth_spot;
 use measures::Measure;
 use preferences::Preferences;
 
@@ -44,6 +45,12 @@ pub(super) struct Seeing {
     settled: Option<f32>,
     /// The lines inside the pieces as places on the cloth, for the garment and the mesh they were made of.
     lines: Option<InnerLines>,
+    /// Where the edges lie on the cloth. See `picking`.
+    pub edges: super::picking::Edges,
+    /// Seams that are not drawn, on the table or in the room.
+    pub hidden_seams: Vec<Id>,
+    /// The sewing tool is in hand: every edge is drawn in the room.
+    pub sewing: bool,
     pub preferences: Preferences,
     /// The last change made on its own, to be made again: its command and arguments.
     pub last: Option<(&'static str, Json)>,
@@ -54,6 +61,8 @@ impl Seeing {
     pub fn forget(&mut self) {
         self.look.hidden.clear();
         self.look.alone = None;
+        self.hidden_seams.clear();
+        self.edges = Default::default();
         self.look.limits.clear();
         self.measures.clear();
         self.heirs.clear();
@@ -131,7 +140,9 @@ impl Session {
                     .with("chosen", chosen.into())
             })
             .collect();
+        let hidden = self.seeing.hidden_seams.iter().filter(|id| self.doc.seam(**id).is_some());
         look.to_json()
+            .with("hiddenSeams", Json::Arr(hidden.map(|&id| id.into()).collect()))
             .with("alone", alone.unwrap_or(Json::Null))
             .with("limits", Json::Arr(limits))
             .with("draw", look.drawing_json())
@@ -300,27 +311,20 @@ impl Session {
     pub fn room_lines(&mut self) -> Vec<(&'static str, Vec<Vec3>)> {
         let mut out = Vec::new();
         let look = &self.seeing.look;
-        if let Some(cloth) = self.cloth.as_ref().filter(|_| look.shows("seams")) {
-            let (pos, normals) = (cloth.positions_mm(), cloth.normals());
-            let piece = |i: u32| {
-                cloth.pieces.iter().find(|p| (p.first_point..p.first_point + p.point_count).contains(&i))
+        let (seams, sewing) = (look.shows("seams"), self.seeing.sewing);
+        if seams || sewing {
+            let edges = self.laid_edges();
+            let pairs = |line: &[Vec3]| line.windows(2).flat_map(|w| [w[0], w[1]]).collect::<Vec<_>>();
+            let hidden = &self.seeing.hidden_seams;
+            let sewn = self.doc.seams.iter().filter(|s| s.active && !hidden.contains(&s.id));
+            let sides = sewn.flat_map(|s| s.sides());
+            let line = |(e, span): (cc_core::doc::EdgeRef, [f32; 2])| {
+                edges.iter().find(|l| l.0 == e).map(|l| pairs(&super::picking::part(&l.1, span)))
             };
-            let at = |i: u32| pos[i as usize] + normals[i as usize] * 0.8;
-            let mut lines = Vec::new();
-            for w in cloth.seams().windows(2) {
-                // Neighbours along one seam; where one seam ends and the next begins there is no line.
-                for (i, j) in [(w[0].0, w[1].0), (w[0].1, w[1].1)] {
-                    let (Some(p), Some(q)) = (piece(i), piece(j)) else { continue };
-                    let pattern = self.doc.pattern(p.pattern);
-                    let step =
-                        pattern.and_then(|x| x.particle_distance).unwrap_or(self.doc.sim.particle_distance);
-                    let near = cloth.flat[i as usize].distance(cloth.flat[j as usize]) < step * 2.2;
-                    if p.pattern == q.pattern && near && i != j && look.shows_piece(p.pattern) {
-                        lines.extend([at(i), at(j)]);
-                    }
-                }
+            out.push(("seams", sides.filter_map(line).flatten().collect()));
+            if sewing {
+                out.push(("edges", edges.iter().flat_map(|l| pairs(&l.1)).collect()));
             }
-            out.push(("seams", lines));
         }
         if let Some(cloth) = self.cloth.as_ref().filter(|_| look.shows("threads")) {
             // From each point of a seam to the one it is drawn to, until they meet.

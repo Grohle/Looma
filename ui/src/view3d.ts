@@ -263,6 +263,8 @@ export class View3d {
   navigation: Preferences['navigation'] = 'looma';
   /** A tool is in hand that Shift means something to. */
   measuring = false;
+  /** The sewing tool is in hand: Alt and Ctrl mean something to it too. */
+  sewing = false;
   /** After every drawing: what lies over the room follows it. */
   onDraw: (() => void) | null = null;
   /** After a person moved the camera. */
@@ -866,6 +868,7 @@ export class View3d {
     gl.disable(gl.CULL_FACE);
     for (const range of this.extra.ranges) {
       const own = range.kind === 'seams' || range.kind === 'lines' || range.kind === 'baselines';
+      const own = range.kind === 'seams' || range.kind === 'lines' || range.kind === 'edges';
       useLines(own ? [0.05, 0.05, 0.05] : (faint.map((v, i) => v + (ink[i]! - v) * 0.25) as Vec3), own ? 0.0004 : 0, range.kind === 'section');
       gl.bindVertexArray(this.extra.vao);
       gl.drawArrays(gl.LINES, range.first, range.points);
@@ -1005,7 +1008,7 @@ export class View3d {
       if (e.button === 1) return e.altKey ? (e.ctrlKey ? 'zoom' : 'rotate') : 'pan';
       return e.button === 0 ? 'use' : 'pan';
     }
-    if (e.button === 0 && e.altKey) return 'rotate';
+    if (e.button === 0 && e.altKey && !this.sewing) return 'rotate';
     return e.button === 0 && (!e.shiftKey || this.measuring) ? 'use' : 'pan';
   }
 

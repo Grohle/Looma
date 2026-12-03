@@ -6,6 +6,7 @@ import { PLUGIN_STRINGS } from './strings-plugins';
 import { SEEING_STRINGS } from './strings-seeing';
 import { NEST_STRINGS } from './strings-nest';
 import { STAGE_STRINGS } from './strings-stage';
+import { SEWING_STRINGS } from './strings-sewing';
 import { TRIM_STRINGS } from './strings-trims';
 import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
@@ -17,6 +18,7 @@ export type Lang = 'en' | 'es';
 const TABLE = {
   ...MANNEQUIN_STRINGS,
   ...PLUGIN_STRINGS,
+  ...SEWING_STRINGS,
   ...TRIM_STRINGS,
   ...SEEING_STRINGS,
   ...STAGE_STRINGS,

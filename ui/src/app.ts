@@ -42,6 +42,8 @@ export type Tab = 'pieces' | 'seams' | 'fabrics' | 'graphics' | 'trims' | 'objec
 /** Part of an edge: where it starts and ends as shares of the edge's length. */
 export interface Stretch extends EdgeRef {
   span: [number, number];
+  /** Which way it was drawn, when it was. */
+  way?: 1 | -1;
 }
 
 export interface UiState {
@@ -76,7 +78,9 @@ export interface UiState {
   /** Stretches picked with Shift for the side of a seam that has several, and the first side once it is complete. */
   sewRow: Stretch[];
   sewFirst: Stretch[] | null;
-  /** Pieces picked besides the selected one, to be arranged together. */
+  /** What the check of lengths is told: whether it is on, and the most the two sides may differ, in mm and in per cent. */
+  seamCheck: { on: boolean; byLength: boolean; length: number; byRatio: boolean; ratio: number };
+  /** Pieces picked besides the selected one, to be arranged together; or seams besides the selected one. */
   also: number[];
   /** The frame: widths of the side panels in pixels, the share of the views the table takes, what is folded away. */
   leftWidth: number;
@@ -185,6 +189,7 @@ export class App {
       sewFrom: null,
       sewRow: [],
       sewFirst: null,
+      seamCheck: { on: false, byLength: true, length: 3, byRatio: false, ratio: 2 },
       also: [],
       leftWidth: saved.leftWidth ?? PANEL.left,
       rightWidth: saved.rightWidth ?? PANEL.right,
