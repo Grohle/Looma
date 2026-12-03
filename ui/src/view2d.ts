@@ -4,6 +4,7 @@
 // pointer, and turns gestures into commands. It never computes a curve or changes a pattern
 // itself.
 
+import { DraftTable } from './drafts2d';
 import type { App, Stretch, Tool } from './app';
 import { ArtTable } from './art-tools';
 import { paintPiece } from './dress';
@@ -171,6 +172,8 @@ export class View2d {
   readonly trims: TrimTable;
   /** The tools of textures and graphics. */
   readonly art: ArtTable;
+  /** The drafts on the table, and their card. */
+  readonly drafts: DraftTable;
   // What the trims are drawn and picked with.
   readonly toTable = toTable;
   readonly fromTable = fromTable;
@@ -188,6 +191,7 @@ export class View2d {
     this.more = new TableTools(app, this);
     this.look = new TableLookLayer(app, this);
     this.art = new ArtTable(app, this);
+    this.drafts = new DraftTable(app, this);
     this.listen();
     new ResizeObserver(() => {
       if (!this.fitted) this.fit();
@@ -608,6 +612,7 @@ export class View2d {
       ctx.stroke();
       ctx.setLineDash([]);
     }
+    this.drafts.draw(ctx, path, this.ink);
     this.more.draw(ctx, path);
     this.art.draw(ctx, path);
     if (this.path.length > 0) this.drawPath(path);
@@ -1061,6 +1066,7 @@ export class View2d {
 
   private down(q: P, e: PointerEvent): void {
     if (this.more.down(q, e)) return;
+    if (this.drafts.down(q, e)) return;
     const app = this.app;
     const tool: Tool = app.ui.tool;
     this.shift = e.shiftKey;
@@ -1263,6 +1269,7 @@ export class View2d {
   }
 
   private move(q: P, x: number, y: number): void {
+    if (!this.drag && this.drafts.move(q)) return;
     if (!this.drag && this.more.move(q)) return;
     if (!this.drag && this.art.active()) {
       this.canvas.style.cursor = this.art.move(q, { shiftKey: this.shift }) ? 'grabbing' : this.app.ui.tool === 'texture' ? 'grab' : 'default';
@@ -1441,6 +1448,7 @@ export class View2d {
   private up(): void {
     this.more.up();
     this.art.up();
+    if (this.drafts.up()) return;
     const drag = this.drag;
     this.drag = null;
     if (!drag && this.app.ui.tool === 'trim') return this.trims.up();

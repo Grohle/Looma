@@ -48,6 +48,13 @@ export interface DesignState {
   adding: 'point' | 'curve' | null;
   /** The camera is to look at the mannequin from the front or the back, for sketching. */
   look: 'front' | 'back' | null;
+  /** The pen, the rectangle and the ellipse of the table draw drafts. */
+  drafting: boolean;
+  /** The draft picked on the table, and its point. */
+  draft: number | null;
+  draftPoint: number | null;
+  /** The next click on the table joins the end picked to another, extends it to a draft, or makes a piece of the area there. */
+  draftAction: 'join' | 'trace' | 'reach' | null;
   /** What the fold tool holds: a line inside a piece, or a piece and its edge. */
   fold: { line?: number; pattern?: number; point?: number } | null;
 }
@@ -69,6 +76,10 @@ export const design: DesignState = {
   eraser: 20,
   adding: null,
   look: null,
+  drafting: false,
+  draft: null,
+  draftPoint: null,
+  draftAction: null,
   fold: null,
 };
 
@@ -168,7 +179,7 @@ export function skinAreas(app: App): AreaData[] | null {
 export interface DraftData {
   id: number;
   name: string;
-  points: { id: number; p: [number, number]; curve?: [number, number][] }[];
+  points: { id: number; p: [number, number]; curve?: [number, number][]; bezier?: boolean }[];
   closed: boolean;
 }
 

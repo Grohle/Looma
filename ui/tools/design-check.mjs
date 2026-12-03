@@ -372,6 +372,67 @@ async function main() {
     check('and as new pieces beside them', (await pieces()) === 2 * p1, `${p1} -> ${await pieces()}`);
     await picture('drafted');
 
+    // ---- drafts on the table -----------------------------------------------------------------------
+    await open('lang=en&theme=dark&layout=table');
+    const drafts = async () => Number((await run("return document.querySelector('.drafts-card:not([hidden]) .help-head .muted')?.textContent ?? '-1'")) || 0);
+    const draftCard = () => run("return document.querySelector('.drafts-card')?.textContent ?? ''");
+    const box = await run("const r = document.querySelector('.view-table canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height];");
+    const tx = (fx, fy) => [box[0] + box[2] * fx, box[1] + box[3] * fy];
+    await menuItem('Draft rectangle');
+    await drag(tx(0.35, 0.3), tx(0.65, 0.55), 6);
+    check('a draft rectangle is dragged out on the table', (await drafts()) === 1, String(await drafts()));
+    await menuItem('Draft line');
+    await click(tx(0.5, 0.2));
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: tx(0.5, 0.66)[0], y: tx(0.5, 0.66)[1] });
+    await click(tx(0.5, 0.66));
+    await picture('draft-line');
+    await key('Enter');
+    check('a draft line is drawn point by point and ended with Enter', (await drafts()) === 2, String(await drafts()));
+    await click(tx(0.8, 0.8));
+    await click(tx(0.85, 0.8));
+    await click(tx(0.85, 0.9));
+    await click(tx(0.8, 0.8));
+    check('a draft shape is closed on its first point', (await drafts()) === 3, String(await drafts()));
+    await key('Delete');
+    check('Delete takes the draft picked away', (await drafts()) === 2, String(await drafts()));
+    const n0 = await pieces();
+    await press('Piece of an area…', '.drafts-card');
+    await click(tx(0.42, 0.42));
+    check('a piece is made of the area clicked between the drafts', (await pieces()) === n0 + 1, `${n0} -> ${await pieces()} ${await toast()}`);
+    await press('Piece from the drafts', '.drafts-card');
+    check('and one of all they enclose', (await pieces()) === n0 + 2, `${n0} -> ${await pieces()} ${await toast()}`);
+    check('the drafts stay as they were', (await drafts()) === 2);
+    await picture('drafts-traced');
+    // Picked with the selection tool, and changed.
+    await run("document.querySelector('.view-table .tool-bar [aria-label=\"Selection\"]')?.click()");
+    await sleep(200);
+    await click(tx(0.5, 0.66));
+    check('a point of a draft is picked on the table', /Cut here/.test(await draftCard()), (await draftCard()).slice(0, 200));
+    await press('Extend', '.drafts-card');
+    await press('Extend to…', '.drafts-card');
+    check('extending to another draft asks for it', /Click the draft it is to reach/.test(await draftCard()));
+    await key('Escape');
+    await press('Line at a right angle', '.drafts-card');
+    check('an end is extended, and a line drawn square from it', (await drafts()) === 3 && !/not|only/.test(await toast()), `${await drafts()} ${await toast()}`);
+    await click(tx(0.35, 0.3));
+    await press('Cut here', '.drafts-card');
+    check('the rectangle is opened at a corner', /Join to/.test(await draftCard()) && (await toast()) === '', await toast());
+    await press('Join to…', '.drafts-card');
+    await click(tx(0.35, 0.3));
+    check('and its two ends joined again', (await drafts()) === 3 && !/not|only/.test(await toast()), `${await drafts()} ${await toast()}`);
+    await press('Mirrored copy', '.drafts-card');
+    check('a mirrored copy of it is put beside it', (await drafts()) === 4);
+    await menuItem('Draft ellipse');
+    await click(tx(0.2, 0.8));
+    await run("const i = document.querySelector('.draft-size input'); i.value = '150'; i.dispatchEvent(new Event('change', { bubbles: true }));");
+    await press('Draw', '.draft-size');
+    check('a click without a drag asks the size of the ellipse', (await drafts()) === 5, String(await drafts()));
+    await run("[...document.querySelectorAll('.panel-left .row-name')][0]?.click()");
+    await sleep(300);
+    await press('Piece as draft', '.drafts-card');
+    check('a piece is copied as a draft and stays', (await drafts()) === 6 && (await pieces()) === n0 + 2, `${await drafts()} ${await pieces()}`);
+    await picture('drafts');
+
     check('no errors in the page', errors.length === 0, errors.join(' | '));
   } finally {
     chrome.kill();

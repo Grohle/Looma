@@ -20,6 +20,7 @@ import { trimCard, trimsList } from './trims';
 import { openPictures } from './pictures';
 import { openReview } from './review';
 import { openDrafter } from './drafter';
+import { startDrafting } from '../drafts2d';
 import { cardButton } from './room';
 import { doctorIssues, formatLength, patternName, seamLengths } from './inspector';
 import { objectsList } from './wares';
@@ -227,6 +228,7 @@ export function leftPanel(app: App): HTMLElement {
       { label: t('tool.rectangle'), icon: 'rectangle' as IconName, kbd: 'M', run: () => app.setUi({ tool: 'rectangle', layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }) },
       { label: t('tool.ellipse'), icon: 'ellipse' as IconName, kbd: 'L', run: () => app.setUi({ tool: 'ellipse', layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }) },
       { label: t('tool.pen'), icon: 'pen' as IconName, kbd: 'P', run: () => app.setUi({ tool: 'pen', layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }) },
+      ...(['pen', 'rectangle', 'ellipse'] as const).map((tool) => ({ label: t(`drafts.${tool === 'pen' ? 'line' : tool}`), icon: tool as IconName, run: () => startDrafting(app, tool) })),
       'line',
       { label: t('left.addFabric'), icon: 'fabric' as IconName, run: () => addFabric() },
       { label: t('left.importObject'), icon: 'open' as IconName, run: () => void app.importModel('object') },
