@@ -425,7 +425,11 @@ impl Session {
     }
 
     fn arrange_move(&mut self, a: &Args<'_>) -> CommandResult {
-        let (patterns, props) = (a.ids("patterns", 2000)?, a.ids("objects", 2000)?);
+        let (patterns, mut props) = (a.ids("patterns", 2000)?, a.ids("objects", 2000)?);
+        // What is grouped goes together.
+        props = props.into_iter().flat_map(|p| self.doc.moves_with(p)).collect();
+        props.sort_unstable();
+        props.dedup();
         self.known(&patterns)?;
         if let Some(&p) = props.iter().find(|&&p| self.doc.prop(p).is_none()) {
             return Err(CommandError::not_found("object", p));

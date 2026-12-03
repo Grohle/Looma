@@ -49,6 +49,17 @@ const NAMES: &[(&str, &str)] = &[
     ("Binding", "Ribete"),
     ("Roll", "Rollo"),
     ("Remnant", "Retal"),
+    ("Ring", "Anilla"),
+    ("D-ring", "Anilla en D"),
+    ("Square ring", "Anilla cuadrada"),
+    ("Strap slider", "Pasador de correa"),
+    ("Buckle", "Hebilla"),
+    ("Hook", "Gancho"),
+    ("Eyelet", "Ojete"),
+    ("Cord lock", "Tope de cordón"),
+    ("Bead", "Cuenta"),
+    ("Toggle", "Muletilla"),
+    ("Lacing", "Cordón"),
 ];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

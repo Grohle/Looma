@@ -286,10 +286,7 @@ pub fn file_json(p: &Prop) -> Json {
         .with("color", Json::str(color_to_hex(p.color)))
         .with("scale", p.scale.into())
         .with("ware", ware.to_json())
-        .with(
-            "positions",
-            Json::Arr(p.mesh.positions.iter().flat_map(|&v| flat(v)).map(Json::f32).collect()),
-        )
+        .with("positions", Json::Arr(p.mesh.positions.iter().flat_map(|&v| flat(v)).map(Json::f32).collect()))
         .with("triangles", Json::Arr(p.mesh.triangles.iter().flatten().map(|&i| i.into()).collect()))
 }
 

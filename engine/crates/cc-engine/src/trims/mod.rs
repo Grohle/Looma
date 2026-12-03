@@ -6,7 +6,7 @@
 //! searching.
 
 mod flat;
-mod shapes;
+pub(crate) mod shapes;
 mod skin;
 
 use cc_core::doc::{Document, Id, Pattern};

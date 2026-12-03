@@ -39,6 +39,7 @@ mod shapes;
 pub mod table;
 mod trims;
 mod twins;
+pub(crate) mod wares;
 
 struct Entry {
     doc: Document,
@@ -224,7 +225,8 @@ impl Session {
     fn prop_frame(&self, prop: &Prop) -> Frame {
         let own = Frame::from_euler_deg(prop.origin, prop.yaw, prop.pitch, prop.roll);
         let Some(attach) = prop.attach else {
-            return own;
+            // One that is simulated is where it went.
+            return self.cloth.as_ref().and_then(|c| c.object_frame(prop.id)).unwrap_or(own);
         };
         // The cloth's own frame at the point: z out of the cloth, x along the pattern's x.
         let on_cloth = self.cloth.as_ref().and_then(|cloth| {
@@ -262,15 +264,16 @@ impl Session {
         Frame { origin: base.origin, x: base.rotate(own.x), y: base.rotate(own.y), z: base.rotate(own.z) }
     }
 
-    /// Every prop as a surface in the room, in document order, with its id and colour.
+    /// Every prop that is shown as a surface in the room, in document order, with its id and colour.
     pub fn prop_surfaces(&self) -> Vec<(Id, [f32; 3], BodySurface)> {
         self.doc
             .props
             .iter()
+            .filter(|p| !p.ware.hidden)
             .map(|prop| {
                 let frame = self.prop_frame(prop);
-                let positions = prop.mesh.positions.iter().map(|&p| frame.apply(p * prop.scale)).collect();
-                (prop.id, prop.color, BodySurface::new(positions, prop.mesh.triangles.clone()))
+                let positions = prop.mesh.positions.iter().map(|&p| frame.apply(prop.sized(p))).collect();
+                (prop.id, prop.color, BodySurface::new(positions, prop.faces()))
             })
             .collect()
     }
@@ -326,6 +329,7 @@ impl Session {
             Effect::Session => self.session_command(spec, &a),
             Effect::Edit => {
                 let before = self.doc.clone();
+                self.land_objects(&a);
                 match self.edit(spec, &a) {
                     Err(e) => {
                         self.doc = before;
@@ -370,6 +374,7 @@ impl Session {
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
             || before.trims.holds() != self.doc.trims.holds()
+            || !before.props.iter().map(wares::felt).eq(self.doc.props.iter().map(wares::felt))
             || before.seams != self.doc.seams
             || before.sim.self_collision != self.doc.sim.self_collision
             || before.patterns.iter().zip(&self.doc.patterns).any(|(p, q)| {
@@ -714,23 +719,7 @@ impl Session {
             "pattern.delete" => {
                 let id = a.need_id("pattern")?;
                 self.pattern(id)?;
-                self.doc.patterns.retain(|p| p.id != id);
-                // Objects fastened to it stay in the room, where they were.
-                let loose: Vec<(Id, Frame)> = self
-                    .doc
-                    .props
-                    .iter()
-                    .filter(|p| p.attach.is_some_and(|a| a.pattern == id))
-                    .map(|p| (p.id, self.prop_frame(p)))
-                    .collect();
-                for (prop, frame) in loose {
-                    if let Some(p) = self.doc.prop_mut(prop) {
-                        p.attach = None;
-                        p.origin = frame.origin;
-                    }
-                }
-                let seams = self.doc.drop_dangling_seams();
-                Ok(Json::obj().with("seamsRemoved", seams.into()))
+                Ok(Json::obj().with("seamsRemoved", self.remove_piece(id).into()))
             }
             "pattern.duplicate" => {
                 let id = self.duplicate(a.need_id("pattern")?, a.flag("mirror")?.unwrap_or(false))?;
@@ -1227,6 +1216,7 @@ impl Session {
                 p.pitch = pitch.unwrap_or(p.pitch);
                 p.roll = roll.unwrap_or(p.roll);
                 p.scale = scale.unwrap_or(p.scale);
+                self.share_article(id);
                 ok()
             }
             "prop.attach" => {
@@ -1417,6 +1407,7 @@ impl Session {
                 .or_else(|| self.edit_drafting(other, a))
                 .or_else(|| self.edit_avatar(other, a))
                 .or_else(|| self.edit_trims(other, a))
+                .or_else(|| self.edit_wares(other, a))
                 .or_else(|| self.edit_production(other, a))
                 .or_else(|| self.edit_inner(other, a))
                 .or_else(|| self.edit_twins(other, a))
@@ -1430,6 +1421,22 @@ impl Session {
     }
 
     /// Puts a copy of a pattern, or its mirror image, beside it.
+    /// Takes a piece off the table, with what was sewn to it. Returns how many seams went.
+    fn remove_piece(&mut self, id: Id) -> usize {
+        self.doc.patterns.retain(|p| p.id != id);
+        // Objects fastened to it stay in the room, where they were.
+        let fastened = |p: &&Prop| p.attach.is_some_and(|a| a.pattern == id);
+        let loose: Vec<(Id, Frame)> =
+            self.doc.props.iter().filter(fastened).map(|p| (p.id, self.prop_frame(p))).collect();
+        for (prop, frame) in loose {
+            if let Some(p) = self.doc.prop_mut(prop) {
+                p.attach = None;
+                p.origin = frame.origin;
+            }
+        }
+        self.doc.drop_dangling_seams()
+    }
+
     fn duplicate(&mut self, id: Id, mirror: bool) -> Result<Id, CommandError> {
         let mut copy = self.pattern(id)?.clone();
         let (lo, hi) = copy.bounds();
@@ -1553,6 +1560,7 @@ impl Session {
             "catalog.stats" => Ok(catalog::stats()),
             other => self
                 .query_trims(other, a)
+                .or_else(|| self.query_wares(other, a))
                 .or_else(|| self.query_avatar(other, a))
                 .or_else(|| self.query_production(other, a))
                 .or_else(|| self.query_seeing(other, a))

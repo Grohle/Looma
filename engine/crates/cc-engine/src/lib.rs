@@ -7,6 +7,7 @@ pub mod command;
 pub mod dwg;
 pub mod export;
 pub mod formula;
+pub mod hardware;
 pub mod import;
 pub mod look;
 pub mod materials;

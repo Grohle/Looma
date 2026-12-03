@@ -33,13 +33,16 @@ struct Shape {
     grid: BodyGrid,
 }
 
+/// A member as its grid was made: its model, size factor, stretch, mirroring and place in the body.
+type MadeOf = (Arc<TriMesh>, f32, [f32; 3], bool, Frame);
+
 /// Some objects that move as one.
 #[derive(Clone, Debug)]
 pub(crate) struct Body {
     /// Each object and where it is in the body's own axes, in millimetres.
     pub members: Vec<(Id, Frame)>,
     /// What its grid was made from, to be kept while it is the same.
-    made_of: Vec<(Arc<TriMesh>, f32, [f32; 3], bool, Frame)>,
+    made_of: Vec<MadeOf>,
     solid: bool,
     gap: f32,
     moves: bool,
@@ -184,8 +187,7 @@ impl Body {
         // A fortieth of its size, but no finer than a mesh of cloth could ever feel.
         let cell = (self.radius * 2.0 / 40.0).clamp(0.0006, 0.02);
         let scale = 4.0 / cell;
-        let surface =
-            Surface::new(self.points.iter().map(|&p| p * scale).collect(), self.triangles.clone());
+        let surface = Surface::new(self.points.iter().map(|&p| p * scale).collect(), self.triangles.clone());
         let shape = Arc::new(Shape { scale, grid: BodyGrid::from_surface(&surface, NOWHERE, 4.0) });
         self.shape = Some(shape.clone());
         shape
@@ -194,7 +196,10 @@ impl Body {
     /// How easily it gives at a place (from its middle, in the room) along a direction.
     fn ease(&self, r: Vec3, n: Vec3) -> f32 {
         let t = into(&self.at, r.cross(n));
-        self.inv_mass + t.x * t.x * self.inv_turn.x + t.y * t.y * self.inv_turn.y + t.z * t.z * self.inv_turn.z
+        self.inv_mass
+            + t.x * t.x * self.inv_turn.x
+            + t.y * t.y * self.inv_turn.y
+            + t.z * t.z * self.inv_turn.z
     }
 
     /// An impulse at a place of it, which moves and turns it at once.
@@ -236,9 +241,8 @@ pub fn loads(doc: &Document, pattern: Id, mesh: &PatternMesh) -> Vec<(u32, f32)>
     let mut out = Vec::new();
     let mut put = |at: Vec2, reach: f32, grams: f32| {
         let reach = reach.max(1.2 * mesh.spacing);
-        let near: Vec<u32> = (0..mesh.points.len() as u32)
-            .filter(|&i| mesh.points[i as usize].distance(at) < reach)
-            .collect();
+        let near: Vec<u32> =
+            (0..mesh.points.len() as u32).filter(|&i| mesh.points[i as usize].distance(at) < reach).collect();
         let share = grams * 0.001 / near.len().max(1) as f32;
         out.extend(near.into_iter().map(|i| (i, share)));
     };
@@ -302,9 +306,7 @@ impl Objects {
 
     /// Where an object is now, in millimetres, if it is one of these.
     pub fn frame(&self, prop: Id) -> Option<Frame> {
-        self.bodies
-            .iter()
-            .find_map(|b| b.members.iter().find(|m| m.0 == prop).map(|m| b.member(&m.1)))
+        self.bodies.iter().find_map(|b| b.members.iter().find(|m| m.0 == prop).map(|m| b.member(&m.1)))
     }
 
     /// Those that are not where they were put.
@@ -378,7 +380,7 @@ impl Objects {
                 continue;
             }
             b.speed = (b.speed + gravity * dt) * keep;
-            b.spin = b.spin * keep;
+            b.spin *= keep;
             b.at.origin += b.speed * dt;
             b.at = turned(&b.at, b.spin * dt);
         }
@@ -498,8 +500,8 @@ impl Objects {
             b.spin = if spin.length() > 60.0 { spin.normalized() * 60.0 } else { spin };
             // At a crawl it stops, as things do.
             if b.speed.length() + b.spin.length() * b.radius < 0.004 {
-                b.speed = b.speed * 0.5;
-                b.spin = b.spin * 0.5;
+                b.speed *= 0.5;
+                b.spin *= 0.5;
             }
         }
         for &(i, n, moved) in &self.touching {

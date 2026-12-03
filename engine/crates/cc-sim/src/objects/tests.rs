@@ -80,7 +80,8 @@ fn cloth_lies_on_a_still_object_and_falls_past_one_that_is_off() {
                 cloth.step(&doc, None);
             }
             let p = cloth.positions_mm();
-            let over: Vec<f32> = p.iter().filter(|p| p.x.abs() < 45.0 && p.z.abs() < 45.0).map(|p| p.y).collect();
+            let over: Vec<f32> =
+                p.iter().filter(|p| p.x.abs() < 45.0 && p.z.abs() < 45.0).map(|p| p.y).collect();
             assert!(over.len() > 8, "{} points", over.len());
             for y in over {
                 if rests {

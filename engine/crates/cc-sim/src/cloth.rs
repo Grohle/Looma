@@ -9,8 +9,8 @@
 
 use crate::body::BodyGrid;
 use crate::contact::Contacts;
-use crate::objects::Objects;
 use crate::mesh::{mesh_document, MeshError, PatternMesh};
+use crate::objects::Objects;
 use crate::repackshot;
 use crate::surface::Surface;
 use cc_core::doc::{Document, EdgeRef, Fabric, Id, Solver, TackEnd, Taper};

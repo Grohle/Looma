@@ -177,6 +177,16 @@ impl<'a> Args<'a> {
         }
     }
 
+    /// An identifier, if the command has such an argument and it was given one.
+    pub fn id_if_any(&self, name: &str) -> Option<u32> {
+        self.json.get(name).and_then(Json::as_u32)
+    }
+
+    pub fn ids_if_any(&self, name: &str) -> Vec<u32> {
+        let list = self.json.get(name).and_then(Json::as_array).unwrap_or(&[]);
+        list.iter().filter_map(Json::as_u32).collect()
+    }
+
     pub fn need_id(&self, name: &str) -> Result<u32, CommandError> {
         self.id(name)?.ok_or_else(|| self.wrong(name, "given"))
     }

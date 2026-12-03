@@ -853,7 +853,7 @@ impl Session {
 
     /// The piece that is the mirror image of another, as `pattern.duplicate` makes them, and by how
     /// much they are apart: `-x + dx, y + dy`. A piece that is its own mirror image is its own.
-    fn mirror_piece(&self, pattern: Id) -> Result<(Id, Vec2), CommandError> {
+    pub(super) fn mirror_piece(&self, pattern: Id) -> Result<(Id, Vec2), CommandError> {
         let p = self.pattern(pattern)?;
         // A linked mirror image has the same coordinates, turned over.
         if let Some(twin) = self.doc.twins.iter().find(|t| t.mirrored && t.other(pattern).is_some()) {
