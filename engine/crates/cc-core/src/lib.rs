@@ -13,12 +13,14 @@ pub mod image;
 pub mod inflate;
 pub mod json;
 pub mod material;
+pub mod lightfiles;
 pub mod math;
 pub mod meshio;
 pub mod more;
 pub mod production;
 pub mod project;
 pub mod region;
+pub mod stage;
 pub mod trims;
 pub mod ware;
 

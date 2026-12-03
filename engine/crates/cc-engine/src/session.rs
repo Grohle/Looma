@@ -38,6 +38,7 @@ pub mod seeing;
 mod sewing;
 mod shapes;
 pub mod table;
+pub mod stage;
 mod trims;
 mod twins;
 pub(crate) mod wares;

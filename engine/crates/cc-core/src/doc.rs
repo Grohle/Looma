@@ -34,6 +34,7 @@ pub struct Document {
     pub more: crate::more::More,
     /// Pictures, graphics and how the designs of the fabrics lie. See `artwork`.
     pub artwork: crate::artwork::Artwork,
+    pub stage: crate::stage::Stage,
     pub avatar: Avatar,
     pub sim: SimSettings,
     /// The next identifier `new_id` hands out.
@@ -908,6 +909,7 @@ impl Document {
             production: Default::default(),
             more: Default::default(),
             artwork: Default::default(),
+            stage: Default::default(),
             avatar: Avatar::preset(Body::Female),
             sim: SimSettings::default(),
             next_id: 1,

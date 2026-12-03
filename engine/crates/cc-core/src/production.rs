@@ -631,6 +631,7 @@ impl Document {
         let mut more = std::mem::take(&mut self.more);
         more.settle(&self.patterns, &|id| self.seam(id).is_some());
         self.more = more;
+        self.settle_stage();
         let mut p = std::mem::take(&mut self.production);
         if p == Production::default() {
             return;

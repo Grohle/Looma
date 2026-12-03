@@ -165,6 +165,9 @@ impl Material {
     fn is_clear(&self) -> bool {
         let holes = self.sheets[0].as_ref().and_then(|s| s.texture.as_ref());
         self.opacity < 1.0 || self.kind == GLASS || holes.is_some_and(|t| t.levels[0].has_alpha())
+    pub(crate) fn flat(color: [f32; 3]) -> Material {
+        let (warp, weft) = (color, color);
+        Material { warp, weft, weave: 0, threads_per_mm: 0.0, depth: 0.0, fuzz: 0.0, roughness: 1.0 }
     }
 }
 
@@ -306,7 +309,7 @@ impl Default for RenderOptions {
     }
 }
 
-fn to_linear(c: f32) -> f32 {
+pub(crate) fn to_linear(c: f32) -> f32 {
     if c <= 0.04045 {
         c / 12.92
     } else {
@@ -314,7 +317,7 @@ fn to_linear(c: f32) -> f32 {
     }
 }
 
-fn to_srgb(c: f32) -> f32 {
+pub(crate) fn to_srgb(c: f32) -> f32 {
     let c = c.clamp(0.0, 1.0);
     if c <= 0.003_130_8 {
         c * 12.92
@@ -324,7 +327,7 @@ fn to_srgb(c: f32) -> f32 {
 }
 
 /// Which thread is on top at a crossing of the weave: 1 the warp, 0 the weft.
-fn warp_up(x: f32, y: f32, weave: u32) -> bool {
+pub(crate) fn warp_up(x: f32, y: f32, weave: u32) -> bool {
     let m = |v: f32, by: f32| v.rem_euclid(by);
     match weave {
         1 | 5 => m(x + y, 2.0) < 0.5,
@@ -336,7 +339,7 @@ fn warp_up(x: f32, y: f32, weave: u32) -> bool {
 }
 
 /// The share of the surface the warp covers, for cloth too far away to see its threads.
-fn warp_share(weave: u32) -> f32 {
+pub(crate) fn warp_share(weave: u32) -> f32 {
     match weave {
         3 | 6 => 0.75,
         4 => 0.875,

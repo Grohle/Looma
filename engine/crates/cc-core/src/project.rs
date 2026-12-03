@@ -450,6 +450,10 @@ pub fn sim_json(s: &SimSettings) -> Json {
 
 /// The document's content, without the file envelope: what the interface and `inspect` see.
 pub fn document_json(doc: &Document) -> Json {
+    described(doc).with("stage", doc.stage.to_json(false))
+}
+
+fn described(doc: &Document) -> Json {
     Json::obj()
         .with("name", Json::str(&doc.name))
         .with("unit", Json::str(doc.unit.key()))
@@ -473,7 +477,7 @@ pub fn document_json(doc: &Document) -> Json {
 /// The document as it is stored: like `document_json`, with the shapes of props and of an
 /// imported mannequin included.
 fn stored_json(doc: &Document) -> Json {
-    let mut json = document_json(doc);
+    let mut json = described(doc);
     json.set("props", Json::Arr(doc.props.iter().map(prop_json).collect()));
     let mut avatar = avatar_json(&doc.avatar);
     if let Some(mesh) = &doc.avatar.custom {
@@ -482,7 +486,26 @@ fn stored_json(doc: &Document) -> Json {
     json.set("avatar", avatar);
     json.set("more", doc.more.stored_json());
     json.set("artwork", doc.artwork.to_json(true));
+    if doc.stage != crate::stage::Stage::default() {
+        json.set("stage", doc.stage.to_json(true));
+    }
     json
+}
+
+/// A garment as it is stored, with how it hangs.
+pub fn garment_json(doc: &Document, drape: Option<&Drape>) -> Json {
+    let mut garment = stored_json(doc);
+    if let Some(drape) = drape {
+        garment.set("drape", drape.to_json());
+    }
+    garment
+}
+
+/// Reads what `garment_json` wrote. One that is `nested` is a version inside another garment.
+pub(crate) fn read_garment(json: &Json, nested: bool) -> Result<(Document, Option<Drape>), ProjectError> {
+    let mut doc = read_document(json)?;
+    crate::stage::Stage::read(json.get("stage"), &mut doc, nested)?;
+    Ok((doc, json.get("drape").and_then(Drape::read)))
 }
 
 /// How a garment hung when it was saved. It only means something for the mesh it was made on,
@@ -569,10 +592,7 @@ pub fn write(doc: &Document) -> String {
 
 /// The project file's text for a document and how it hangs.
 pub fn write_with(doc: &Document, drape: Option<&Drape>) -> String {
-    let mut garment = stored_json(doc);
-    if let Some(drape) = drape {
-        garment.set("drape", drape.to_json());
-    }
+    let garment = garment_json(doc, drape);
     Json::obj()
         .with("format", Json::str(FORMAT))
         .with("schema", SCHEMA.into())
@@ -601,7 +621,7 @@ pub fn read_with(text: &str) -> Result<(Document, Option<Drape>), ProjectError> 
         return Err(ProjectError::NewerVersion(schema));
     }
     let garment = root.get("garment").ok_or_else(|| damaged("garment", "is missing"))?;
-    Ok((read_document(garment)?, garment.get("drape").and_then(Drape::read)))
+    read_garment(garment, false)
 }
 
 pub(crate) fn damaged(path: &str, what: &str) -> ProjectError {
@@ -1005,6 +1025,7 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         production,
         more,
         artwork,
+        stage: Default::default(),
         avatar,
         sim,
         next_id,
