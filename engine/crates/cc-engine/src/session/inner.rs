@@ -91,13 +91,13 @@ impl Session {
         Ok(&self.pattern(p)?.inner[i])
     }
 
-    fn line_mut(&mut self, line: Id) -> Result<&mut Inner, CommandError> {
+    pub(super) fn line_mut(&mut self, line: Id) -> Result<&mut Inner, CommandError> {
         let (p, i) = self.line_at(line)?;
         Ok(&mut self.pattern_mut(p)?.inner[i])
     }
 
     /// Adds a line to a piece from its corners and the handles of each edge.
-    fn push_line(
+    pub(super) fn push_line(
         &mut self,
         pattern: Id,
         corners: Vec<(Vec2, Vec<Vec2>)>,
@@ -656,8 +656,12 @@ impl Session {
     // ---- cutting -----------------------------------------------------------------------------
 
     fn line_cut(&mut self, a: &Args<'_>) -> CommandResult {
-        let id = a.need_id("line")?;
-        let sew = a.flag("sew")?.unwrap_or(false);
+        let (sew, both) = (a.flag("sew")?.unwrap_or(false), a.flag("both")?.unwrap_or(false));
+        self.cut_along(a.need_id("line")?, sew, both)
+    }
+
+    /// Cuts one piece along one of its lines.
+    pub(super) fn cut_line(&mut self, id: Id, sew: bool) -> CommandResult {
         let (pattern, i) = self.line_at(id)?;
         // Only one of two twins is cut: they are no longer alike.
         self.doc.twins.retain(|t| t.other(pattern).is_none());

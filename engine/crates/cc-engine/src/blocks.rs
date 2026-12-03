@@ -107,7 +107,7 @@ impl Draft<'_> {
 }
 
 /// A placement whose axes are given: `y` is where the pattern's up points, `z` its outside.
-fn placement_from_axes(origin: Vec3, y: Vec3, z: Vec3, radius: f32) -> Placement {
+pub(crate) fn placement_from_axes(origin: Vec3, y: Vec3, z: Vec3, radius: f32) -> Placement {
     let y = y.normalized();
     let z = (z - y * z.dot(y)).normalized();
     let frame = Frame { origin, x: y.cross(z), y, z };

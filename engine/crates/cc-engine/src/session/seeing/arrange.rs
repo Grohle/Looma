@@ -443,7 +443,7 @@ impl Session {
         let mut middles: Vec<Vec3> = Vec::new();
         for p in self.doc.patterns.iter().filter(|p| patterns.contains(&p.id)) {
             let (lo, hi) = p.bounds();
-            middles.push(p.placement.apply((lo + hi) * 0.5));
+            middles.push(self.doc.start(p).at((lo + hi) * 0.5));
         }
         middles.extend(props.iter().filter_map(|&p| self.doc.prop(p)).map(|p| p.origin));
         let about = middles.iter().fold(Vec3::ZERO, |s, &m| s + m) / middles.len() as f32;
@@ -683,7 +683,8 @@ impl Session {
                 self.ensure_cloth()?;
                 let cloth = self.cloth.as_mut().expect("the cloth was just built");
                 for p in self.doc.patterns.iter().filter(|p| ids.contains(&p.id)) {
-                    cloth.put(p.id, |flat, _| p.placement.apply(flat));
+                    let start = self.doc.start(p);
+                    cloth.put(p.id, |flat, _| start.at(flat));
                 }
                 Ok(self.cloth_json())
             })(),

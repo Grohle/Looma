@@ -318,6 +318,7 @@ impl Session {
                     cloth.carry(&worn.mesh, &body.mesh);
                 }
                 *worn = Worn::of(body);
+                self.hold_ties();
             }
             None => self.moving.worn = Some(Worn::of(body)),
         }

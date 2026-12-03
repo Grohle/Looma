@@ -60,6 +60,21 @@ const NAMES: &[(&str, &str)] = &[
     ("Bead", "Cuenta"),
     ("Toggle", "Muletilla"),
     ("Lacing", "Cordón"),
+    ("Front left", "Delantero izdo."),
+    ("Front right", "Delantero dcho."),
+    ("Back left", "Espalda izda."),
+    ("Back right", "Espalda dcha."),
+    ("Side left", "Costado izdo."),
+    ("Side right", "Costado dcho."),
+    ("Area", "Zona"),
+    ("Bodice front", "Cuerpo delantero"),
+    ("Bodice back", "Cuerpo espalda"),
+    ("Collar", "Cuello"),
+    ("Waistband", "Cinturilla"),
+    ("Line", "Línea"),
+    ("Tape", "Cinta"),
+    ("Sketch", "Boceto"),
+    ("Draft", "Boceto de mesa"),
 ];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

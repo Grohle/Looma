@@ -345,7 +345,10 @@ impl Session {
         }
         if self.seeing.look.shows("baselines") {
             out.push(("baselines", self.inner_lines(true)));
+            out.push(("lines", self.inner_lines()));
+            out.push(("guides", self.guide_lines()));
         }
+        out.extend(self.skin_lines());
         let look = &self.seeing.look;
         if look.section.on && look.section.frame {
             let (u, v, _) = look.section.axes();

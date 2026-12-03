@@ -25,6 +25,7 @@ const HISTORY_LIMIT: usize = 200;
 mod autosew;
 pub(crate) mod avatar;
 pub mod desk;
+pub(crate) mod design;
 mod drafting;
 pub mod fabrics;
 pub mod files;
@@ -60,6 +61,8 @@ pub struct Session {
     /// What the mannequin is doing: its way from one pose to another.
     moving: avatar::Moving,
     cloth: Option<Cloth>,
+    /// What designing in the fitting room keeps between commands. See `design`.
+    design: design::Working,
     /// What is on the cloth, ready to follow it. See `trims::Plan`.
     trim_plan: Option<crate::trims::Plan>,
     /// How the fitting room is shown, and what is measured in it.
@@ -103,6 +106,7 @@ fn same_cloth_shape(a: &Document, b: &Document) -> bool {
             // Switching a seam off or tightening it does not change the mesh it was cut for.
             (s.a, s.b, s.span_a, s.span_b, s.flip) == (t.a, t.b, t.span_a, t.span_b, t.flip)
         })
+        && a.design.same_start(&b.design)
         && a.patterns.len() == b.patterns.len()
         && a.patterns.iter().zip(&b.patterns).all(|(p, q)| {
             p.id == q.id
@@ -124,10 +128,13 @@ fn same_behaviour(a: &[Fabric], b: &[Fabric]) -> bool {
 
 /// Whether the lines inside two pieces would cut the same mesh: how they fold does not change it.
 fn same_inner(a: &[Inner], b: &[Inner]) -> bool {
-    a.len() == b.len()
+    // The cloth does not know of the lines that only guide.
+    let cut = |l: &&Inner| !l.guide;
+    a.iter().filter(cut).count() == b.iter().filter(cut).count()
         && a.iter()
-            .zip(b)
-            .all(|(l, m)| l.points == m.points && (l.closed, l.hole, l.guide) == (m.closed, m.hole, m.guide))
+            .filter(cut)
+            .zip(b.iter().filter(cut))
+            .all(|(l, m)| l.points == m.points && (l.closed, l.hole) == (m.closed, m.hole))
 }
 
 impl Session {
@@ -140,6 +147,7 @@ impl Session {
             body: None,
             moving: avatar::Moving::default(),
             cloth: None,
+            design: design::Working::default(),
             trim_plan: None,
             seeing: seeing::Seeing::default(),
             desk: desk::Desk::default(),
@@ -186,6 +194,7 @@ impl Session {
         self.redo.clear();
         self.gesture = None;
         self.cloth = None;
+        self.design.forget();
         self.moving.stands(self.doc.avatar.figure.pose.clone());
         self.seeing.forget();
         self.desk.table.before.clear();
@@ -221,6 +230,8 @@ impl Session {
             let cloth =
                 Cloth::build(&self.doc.as_worn()).map_err(|e| CommandError::refused(e.to_string()))?;
             self.cloth = Some(cloth);
+            self.hang_again();
+            self.hold_ties();
         }
         Ok(self.cloth.as_ref().expect("the cloth was just built"))
     }
@@ -276,7 +287,7 @@ impl Session {
                 // Not draped yet: where the piece is arranged.
                 Some(pattern) => {
                     let f = pattern.placement.frame();
-                    (pattern.placement.apply(attach.at), f.z, f.x)
+                    (self.doc.start(pattern).at(attach.at), f.z, f.x)
                 }
                 None => return own,
             },
@@ -376,6 +387,7 @@ impl Session {
                             self.doc = before;
                             return Err(e);
                         }
+                        self.forms_follow(&before, spec.id);
                         self.doc.settle();
                         if a.gesture().is_none() {
                             self.seeing.remember(spec.id, args);
@@ -413,6 +425,8 @@ impl Session {
                 .pieces
                 .iter()
                 .map(|p| (p.pattern, p.collision)))
+            self.put_by(before);
+        } else if before.fabrics != self.doc.fabrics
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
@@ -420,6 +434,8 @@ impl Session {
             || trims::strips_felt(before) != trims::strips_felt(&self.doc)
             || !before.props.iter().map(wares::felt).eq(self.doc.props.iter().map(wares::felt))
             || before.seams != self.doc.seams
+            || before.design.ties != self.doc.design.ties
+            || (!self.doc.design.ties.is_empty() && before.design.lines != self.doc.design.lines)
             || before.sim.self_collision != self.doc.sim.self_collision
             || before.patterns.iter().zip(&self.doc.patterns).any(|(p, q)| {
                 (p.fabric, p.layer, p.frozen, p.cutting.grain)
@@ -432,6 +448,7 @@ impl Session {
                 if let Ok(mut fresh) = Cloth::build(&self.doc.as_worn()) {
                     fresh.adopt(&old);
                     self.cloth = Some(fresh);
+                    self.hold_ties();
                 }
             }
         }
@@ -538,6 +555,7 @@ impl Session {
             }
             "sim.reset" => {
                 self.cloth = None;
+                self.design.forget_cloth();
                 self.ensure_cloth()?;
                 Ok(self.cloth_json())
             }
@@ -571,6 +589,9 @@ impl Session {
                 .or_else(|| self.session_timeline(other, a))
                 .or_else(|| self.session_strips(other, a))
                 .unwrap_or_else(|| {
+            other => {
+                let done = self.session_avatar(other, a).or_else(|| self.session_seeing(other, a));
+                done.or_else(|| self.session_design(other, a)).unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
         }
@@ -831,6 +852,9 @@ impl Session {
                 }
                 self.doc.trims.mirror(id, horizontal, &renamed);
                 self.doc.artwork.mirror(id, horizontal);
+                let over = |q: Vec2| if horizontal { v2(-q.x, q.y) } else { v2(q.x, -q.y) };
+                self.doc.design.redrawn(id, over, |p| p);
+                self.edges_flipped(id, horizontal, &renamed);
                 ok()
             }
             "pattern.scale" => {
@@ -846,6 +870,7 @@ impl Session {
                 }
                 p.move_inner(|q| v2(q.x * fx, q.y * fy));
                 let id = a.need_id("pattern")?;
+                self.doc.design.redrawn(id, |q| v2(q.x * fx, q.y * fy), |p| p);
                 for pin in self.doc.pins.iter_mut().filter(|p| p.pattern == id) {
                     pin.at = v2(pin.at.x * fx, pin.at.y * fy);
                 }
@@ -1362,12 +1387,7 @@ impl Session {
                     return Err(CommandError::refused("the garment already has as many pins as it can hold"));
                 }
                 // Where the cloth is now, or, before it is draped, where the piece is arranged.
-                let placed = self
-                    .doc
-                    .pattern(pattern)
-                    .ok_or_else(|| CommandError::not_found("pattern", pattern))?
-                    .placement
-                    .apply(at);
+                let placed = self.doc.start(self.pattern(pattern)?).at(at);
                 let to = self.cloth.as_ref().and_then(|c| c.point_at(pattern, at)).unwrap_or(placed);
                 let id = self.doc.new_id();
                 self.doc.pins.push(Pin { id, pattern, at, to });
@@ -1478,10 +1498,39 @@ impl Session {
                 .or_else(|| self.edit_project(other, a))
                 .or_else(|| self.edit_fabrics(other, a))
                 .or_else(|| self.edit_stage(other, a))
+                .or_else(|| self.edit_design(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
         }
+    }
+
+    /// After a piece was drawn anew as its mirror image: what names its edges, and places on it, follows.
+    fn edges_flipped(&mut self, id: Id, horizontal: bool, renamed: &[(Id, Id)]) {
+        // Each edge is now named by the point that used to end it, and runs the other way:
+        // reversing the seam's direction once per affected side keeps the same points joined.
+        for seam in self.doc.seams.iter_mut() {
+            for (side, span) in [(&mut seam.a, &mut seam.span_a), (&mut seam.b, &mut seam.span_b)] {
+                if side.pattern == id {
+                    if let Some(&(_, new)) = renamed.iter().find(|(old, _)| *old == side.point) {
+                        side.point = new;
+                        seam.flip = !seam.flip;
+                        *span = [1.0 - span[1], 1.0 - span[0]];
+                    }
+                }
+            }
+        }
+        self.doc.production.mirrored(id, horizontal, renamed);
+        self.doc.design.mirrored(id, renamed);
+        for elastic in self.doc.elastics.iter_mut().filter(|e| e.edge.pattern == id) {
+            if let Some(&(_, new)) = renamed.iter().find(|(old, _)| *old == elastic.edge.point) {
+                elastic.edge.point = new;
+            }
+        }
+        for pin in self.doc.pins.iter_mut().filter(|p| p.pattern == id) {
+            pin.at = if horizontal { v2(-pin.at.x, pin.at.y) } else { v2(pin.at.x, -pin.at.y) };
+        }
+        self.doc.trims.mirror(id, horizontal, renamed);
     }
 
     /// Puts a copy of a pattern, or its mirror image, beside it.
@@ -1510,6 +1559,8 @@ impl Session {
         if mirror {
             let renamed = mirror_pattern(&mut copy, true);
             self.doc.production.mirrored(copy.id, true, &renamed);
+            self.doc.design.redrawn(copy.id, |q| v2(-q.x, q.y), |p| v3(-p.x, p.y, p.z));
+            self.doc.design.mirrored(copy.id, &renamed);
             self.doc.trims.mirror(copy.id, true, &renamed);
             self.doc.artwork.mirror(copy.id, true);
             copy.placement.origin.x = -copy.placement.origin.x;
@@ -1637,6 +1688,7 @@ impl Session {
                 .or_else(|| self.query_desk(other, a))
                 .or_else(|| self.query_fabrics(other, a))
                 .or_else(|| self.query_stage(other, a))
+                .or_else(|| self.query_design(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

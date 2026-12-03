@@ -269,6 +269,7 @@ fn arguments(spec: &CommandSpec, p: &Parsed) -> Result<Json, Failure> {
             ParamKind::Text | ParamKind::Choice(_) | ParamKind::Color => Json::str(text),
             ParamKind::Ids => Json::parse(text).map_err(|_| bad("a JSON list of ids"))?,
             ParamKind::Points => Json::parse(text).map_err(|_| bad("a JSON list of [x, y] points"))?,
+            ParamKind::Places => Json::parse(text).map_err(|_| bad("a JSON list of [x, y, z] places"))?,
         };
         args.set(&key, json);
     }

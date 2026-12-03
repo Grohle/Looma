@@ -21,6 +21,8 @@ pub enum ParamKind {
     Choice(&'static [&'static str]),
     /// A list of `[x, y]` points in millimetres.
     Points,
+    /// A list of `[x, y, z]` places of the fitting room in millimetres.
+    Places,
     /// A list of identifiers.
     Ids,
     /// A colour as `#rrggbb`.
@@ -258,6 +260,21 @@ impl<'a> Args<'a> {
         Ok(Some(out))
     }
 
+    /// A list of places of the fitting room.
+    pub fn places(&self, name: &str, max: usize) -> Result<Vec<cc_core::math::Vec3>, CommandError> {
+        let Some(v) = self.raw(name) else {
+            return Ok(Vec::new());
+        };
+        let wrong = || self.wrong(name, "a list of [x, y, z] places in millimetres");
+        let near = |n: &Json| n.as_f32().filter(|n| n.is_finite() && n.abs() <= 10_000.0).ok_or_else(wrong);
+        let list = v.as_array().filter(|l| l.len() <= max).ok_or_else(wrong)?;
+        let place = |item: &Json| match item.as_array() {
+            Some([x, y, z]) => Ok(cc_core::math::v3(near(x)?, near(y)?, near(z)?)),
+            _ => Err(wrong()),
+        };
+        list.iter().map(place).collect()
+    }
+
     pub fn ids(&self, name: &str, max: usize) -> Result<Vec<u32>, CommandError> {
         let Some(v) = self.raw(name) else {
             return Ok(Vec::new());
@@ -285,6 +302,7 @@ impl ParamKind {
             ParamKind::Id => "id",
             ParamKind::Choice(_) => "choice",
             ParamKind::Points => "points",
+            ParamKind::Places => "places",
             ParamKind::Ids => "ids",
             ParamKind::Color => "color",
         }
@@ -304,13 +322,11 @@ impl ParamKind {
                 ty("string").with("enum", Json::Arr(options.iter().map(|o| Json::str(*o)).collect()))
             }
             ParamKind::Ids => ty("array").with("items", Json::obj().with("type", Json::str("integer"))),
-            ParamKind::Points => ty("array").with(
-                "items",
-                ty("array")
-                    .with("items", ty("number"))
-                    .with("minItems", Json::int(2))
-                    .with("maxItems", Json::int(2)),
-            ),
+            ParamKind::Points | ParamKind::Places => {
+                let n = if *self == ParamKind::Points { 2 } else { 3 };
+                let item = ty("array").with("items", ty("number"));
+                ty("array").with("items", item.with("minItems", Json::int(n)).with("maxItems", Json::int(n)))
+            }
         }
     }
 }

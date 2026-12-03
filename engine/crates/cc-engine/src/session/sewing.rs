@@ -355,7 +355,7 @@ impl Session {
             return Ok(TackEnd::Cloth { pattern: to, at });
         }
         // The mannequin's skin nearest to where the cloth is now.
-        let placed = self.pattern(pattern)?.placement.apply(at);
+        let placed = self.doc.start(self.pattern(pattern)?).at(at);
         let from = self.cloth.as_ref().and_then(|cloth| cloth.point_at(pattern, at)).unwrap_or(placed);
         // Looked for on the mesh: the grid of distances ends a little way off the body.
         let skin = &self.ensure_body().mesh.positions;

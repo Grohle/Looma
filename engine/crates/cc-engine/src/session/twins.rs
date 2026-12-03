@@ -100,6 +100,23 @@ impl Session {
         let (id, to) = (a.need_id("pattern")?, a.need_id("to")?);
         let mirrored = a.flag("mirror")?.unwrap_or(false);
         let sewing = a.flag("sewing")?.unwrap_or(false);
+        self.link_pieces(id, to, mirrored, sewing)
+    }
+
+    pub(super) fn link_pieces(&mut self, id: Id, to: Id, mirrored: bool, sewing: bool) -> CommandResult {
+        self.link_near(id, to, mirrored, sewing, ALIKE)
+    }
+
+    /// Links two pieces whose points are no further than `near` from each other's: the second becomes the
+    /// image of the first.
+    pub(super) fn link_near(
+        &mut self,
+        id: Id,
+        to: Id,
+        mirrored: bool,
+        sewing: bool,
+        near: f32,
+    ) -> CommandResult {
         if id == to || self.twins_of(id).contains(&to) {
             return Err(CommandError::refused("two different pieces are linked, once"));
         }
@@ -118,7 +135,7 @@ impl Session {
             .find(|&k| {
                 (0..n).all(|i| {
                     let j = (k + twin.image(i, n, true)) % n;
-                    (q.points[j].p + by).distance(m(p.points[i].p)) < ALIKE
+                    (q.points[j].p + by).distance(m(p.points[i].p)) < near
                 })
             })
             .ok_or_else(refused)?;
@@ -128,7 +145,7 @@ impl Session {
                 && r.points.len() == count
                 && (0..count).all(|i| {
                     let j = twin.image(i, count, l.closed);
-                    (r.points[j].p + by).distance(m(l.points[i].p)) < ALIKE
+                    (r.points[j].p + by).distance(m(l.points[i].p)) < near
                 });
             if !same {
                 return Err(refused());
@@ -143,7 +160,12 @@ impl Session {
         }
         q.move_inner(|v| v + by);
         q.position -= by.rotated(q.rotation.to_radians());
-        q.placement.origin = q.placement.apply(-by);
+        // A shape of its own moves with the drawing; bent round a cylinder, the place it starts does.
+        if self.doc.design.form(to).is_none() {
+            let q = self.pattern_mut(to)?;
+            q.placement.origin = q.placement.apply(-by);
+        }
+        self.doc.design.redrawn(to, |v| v + by, |p| p);
         self.doc.pins.iter_mut().filter(|x| x.pattern == to).for_each(|x| x.at += by);
         self.doc.twins.push(twin);
         let before = self.doc.clone();
