@@ -303,6 +303,7 @@ impl Session {
                 let positions = prop.mesh.positions.iter().map(|&p| frame.apply(prop.sized(p))).collect();
                 (prop.id, prop.color, BodySurface::new(positions, prop.faces()))
             })
+            .chain(self.worn_surfaces())
             .collect()
     }
 

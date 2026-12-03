@@ -2,6 +2,7 @@
 //!
 //! Like `cc-core`, nothing here touches the operating system, and every result is deterministic.
 
+pub mod accessories;
 pub mod body;
 pub mod cloth;
 pub mod contact;

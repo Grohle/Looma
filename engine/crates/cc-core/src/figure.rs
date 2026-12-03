@@ -329,6 +329,13 @@ pub fn read_details(json: &Json, path: &str) -> Result<Details, ProjectError> {
     Ok(out)
 }
 
+fn read_color(o: &Obj<'_>) -> Result<[f32; 3], ProjectError> {
+    o.req("color")?
+        .as_str()
+        .and_then(color_from_hex)
+        .ok_or_else(|| damaged(&o.at("color"), "is not a colour like #a1b2c3"))
+}
+
 /// A pose with a name, kept with the garment.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SavedPose {
@@ -642,6 +649,68 @@ impl Rigging {
     }
 }
 
+/// Hair of a simple shape of Looma's own, laid over the head.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Hair {
+    pub style: HairStyle,
+    pub color: [f32; 3],
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HairStyle {
+    /// Close to the head, to the nape.
+    Short,
+    /// Down to the jaw at the sides and the back.
+    Bob,
+    /// Short over the head and gathered in a bun at the back.
+    Bun,
+}
+
+impl HairStyle {
+    pub const KEYS: &'static [&'static str] = &["short", "bob", "bun"];
+
+    pub fn key(self) -> &'static str {
+        Self::KEYS[self as usize]
+    }
+
+    pub fn from_key(key: &str) -> Option<HairStyle> {
+        [HairStyle::Short, HairStyle::Bob, HairStyle::Bun].into_iter().find(|s| s.key() == key)
+    }
+}
+
+/// Shoes of a simple shape of Looma's own, made round the feet.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Shoes {
+    pub style: ShoeStyle,
+    /// How high the heel is, in millimetres: what the heel of the foot is raised by when it is.
+    pub heel: f32,
+    pub color: [f32; 3],
+    /// The feet stand on the heels; otherwise flat, as if barefoot.
+    pub raised: bool,
+}
+
+pub const HEEL: (f32, f32) = (0.0, 150.0);
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ShoeStyle {
+    /// Low, below the ankle.
+    Low,
+    /// Up the calf.
+    Boots,
+}
+
+impl ShoeStyle {
+    pub const KEYS: &'static [&'static str] = &["low", "boots"];
+
+    pub fn key(self) -> &'static str {
+        Self::KEYS[self as usize]
+    }
+
+    pub fn from_key(key: &str) -> Option<ShoeStyle> {
+        [ShoeStyle::Low, ShoeStyle::Boots].into_iter().find(|s| s.key() == key)
+    }
+}
+
 /// A size of a table of sizes: the mannequin's measurements under a label.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SizeRow {
@@ -715,6 +784,8 @@ pub struct Figure {
     /// The skeleton of a body brought from a file, once it has been given one. It is stored with the
     /// body's mesh, not with the rest of the figure.
     pub rig: Option<std::sync::Arc<Rigging>>,
+    pub hair: Option<Hair>,
+    pub shoes: Option<Shoes>,
 }
 
 impl Default for Figure {
@@ -729,6 +800,8 @@ impl Default for Figure {
             sizing: Sizing::default(),
             table: Vec::new(),
             rig: None,
+            hair: None,
+            shoes: None,
         }
     }
 }
@@ -768,6 +841,22 @@ impl Figure {
         }
         if !self.table.is_empty() {
             o.set("table", Json::Arr(self.table.iter().map(SizeRow::to_json).collect()));
+        }
+        if let Some(h) = &self.hair {
+            o.set(
+                "hair",
+                Json::obj()
+                    .with("style", Json::str(h.style.key()))
+                    .with("color", Json::str(color_to_hex(h.color))),
+            );
+        }
+        if let Some(z) = &self.shoes {
+            let shoes = Json::obj()
+                .with("style", Json::str(z.style.key()))
+                .with("heel", z.heel.into())
+                .with("color", Json::str(color_to_hex(z.color)))
+                .with("raised", z.raised.into());
+            o.set("shoes", shoes);
         }
         o
     }
@@ -837,6 +926,30 @@ impl Figure {
                 rows
             },
             rig: None,
+            hair: match o.json.get("hair") {
+                None => None,
+                Some(_) => {
+                    let h = o.child("hair")?;
+                    let style = h.req("style")?.as_str().and_then(HairStyle::from_key);
+                    Some(Hair {
+                        style: style.ok_or_else(|| damaged(&h.at("style"), "is not short, bob or bun"))?,
+                        color: read_color(&h)?,
+                    })
+                }
+            },
+            shoes: match o.json.get("shoes") {
+                None => None,
+                Some(_) => {
+                    let z = o.child("shoes")?;
+                    let style = z.req("style")?.as_str().and_then(ShoeStyle::from_key);
+                    Some(Shoes {
+                        style: style.ok_or_else(|| damaged(&z.at("style"), "is not low or boots"))?,
+                        heel: z.num_or("heel", HEEL.0, HEEL.1, 0.0)?,
+                        color: read_color(&z)?,
+                        raised: z.flag_or("raised", false)?,
+                    })
+                }
+            },
         })
     }
 
@@ -938,8 +1051,10 @@ mod tests {
             inseam: 810.0,
             details: figure.details,
         });
+        figure.hair = Some(Hair { style: HairStyle::Bun, color: [0.2, 0.1, 0.0] });
+        figure.shoes = Some(Shoes { style: ShoeStyle::Boots, heel: 60.0, color: [0.0; 3], raised: true });
         let text = figure.to_json().to_compact();
-        assert_eq!(Figure::read(&Json::parse(&text).unwrap(), "f").unwrap(), figure);
+        assert_eq!(Figure::read(&Json::parse(&text).unwrap(), "f").unwrap().to_json(), figure.to_json());
         for (bad, place) in [
             (r#"{"pose":{"elbow":[1,2,3]}}"#, "f.pose.elbow"),
             (r#"{"pose":{"left-elbow":[1,2]}}"#, "f.pose.left-elbow"),
@@ -959,6 +1074,9 @@ mod tests {
             ),
             (r#"{"sizing":{"cups":[{"name":"A","ease":-5}]}}"#, "f.sizing.cups[0].ease"),
             (r#"{"details":{"neck-apex":20}}"#, "f.details.neck-apex"),
+            (r##"{"hair":{"style":"mohawk","color":"#000000"}}"##, "f.hair.style"),
+            (r##"{"shoes":{"style":"low","heel":400,"color":"#000000"}}"##, "f.shoes.heel"),
+            (r#"{"shoes":{"style":"low","color":"black"}}"#, "f.shoes.color"),
             (
                 r#"{"table":[{"label":"S","body":"female","height":1600,"bust":80,"waist":700,"hip":900,"inseam":700}]}"#,
                 "f.table[0].bust",

@@ -322,3 +322,50 @@ fn a_body_from_a_file_is_given_a_skeleton_and_poses_as_the_mannequin_does() {
     run(&mut s, "avatar.builtin", "{}");
     assert!(s.doc().avatar.figure.rig.is_none());
 }
+
+#[test]
+fn hair_and_shoes_are_worn_and_the_feet_stand_on_heels() {
+    let mut s = session();
+    run(&mut s, "block.add", r#"{"block":"trousers"}"#);
+    let l = s.standing_landmarks();
+    assert!(s.prop_surfaces().is_empty());
+    run(&mut s, "avatar.hair", r##"{"style":"bun","color":"#402010"}"##);
+    let worn = s.prop_surfaces();
+    assert_eq!(worn.len(), 2, "a cap of hair and a bun");
+    let (lo, hi) = worn[0].2.bounds();
+    // Over the head: above the side of the neck, a little above the crown, round the skull.
+    assert!(lo.y > l.neck_y && hi.y > l.height + 3.0 && hi.y < l.height + 30.0, "{lo:?} {hi:?}");
+    assert!(hi.x - lo.x > 120.0 && hi.x - lo.x < 260.0, "{lo:?} {hi:?}");
+    let (blo, bhi) = worn[1].2.bounds();
+    assert!(bhi.z < lo.z + 60.0 && blo.y > l.neck_y, "the bun is at the back: {blo:?} {bhi:?}");
+    assert_eq!(worn[0].1, cc_core::project::color_from_hex("#402010").unwrap());
+    run(&mut s, "avatar.hair", r#"{"style":"bob"}"#);
+    let bob = s.prop_surfaces()[0].2.bounds();
+    assert!(bob.0.y < lo.y - 30.0, "a bob comes lower: {bob:?} against {lo:?}");
+    // Shoes round the feet, and on heels the body stands higher by them.
+    run(&mut s, "avatar.shoes", r#"{"style":"low","heel":70}"#);
+    let shoes = s.prop_surfaces().into_iter().filter(|w| w.2.bounds().1.y < l.height * 0.2).count();
+    assert_eq!(shoes, 1, "no heel blocks while the feet are flat");
+    let crotch = s.landmarks().crotch_y;
+    run(&mut s, "avatar.heels", "{}");
+    assert!(s.doc().avatar.figure.shoes.unwrap().raised);
+    let up = s.landmarks().crotch_y - crotch;
+    assert!(up > 35.0 && up < 90.0, "the body rose {up} mm on heels of 70");
+    let low: Vec<_> = s.prop_surfaces().into_iter().filter(|w| w.2.bounds().1.y < l.height * 0.2).collect();
+    assert_eq!(low.len(), 3, "a shoe and two heels");
+    let heel = low.iter().filter(|w| w.2.positions.len() == 8).map(|w| w.2.bounds().1.y).fold(0.0, f32::max);
+    assert!(heel > 40.0 && heel < 100.0, "the heels are {heel} mm high");
+    // A pose keeps the feet on the heels; the garment went along.
+    run(&mut s, "avatar.pose", r#"{"pose":"t"}"#);
+    assert!((s.landmarks().crotch_y - crotch - up).abs() < 10.0);
+    reopened(&mut s);
+    run(&mut s, "avatar.heels", r#"{"raised":false}"#);
+    assert!((s.landmarks().crotch_y - crotch).abs() < 3.0);
+    run(&mut s, "avatar.shoes", r#"{"heel":0}"#);
+    assert_eq!(fails(&mut s, "avatar.heels", r#"{"raised":true}"#).code, "refused");
+    assert_eq!(fails(&mut s, "avatar.hair", r#"{"color":"red"}"#).code, "bad-argument");
+    run(&mut s, "avatar.shoes", r#"{"style":"none"}"#);
+    run(&mut s, "avatar.hair", r#"{"style":"none"}"#);
+    assert!(s.prop_surfaces().is_empty());
+    reopened(&mut s);
+}

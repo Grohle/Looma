@@ -43,6 +43,8 @@ export interface FigureData {
   solid?: boolean;
   details?: Record<string, number>;
   table?: import('./panels/size-table').SizeRow[];
+  hair?: { style: 'short' | 'bob' | 'bun'; color: string };
+  shoes?: { style: 'low' | 'boots'; heel: number; color: string; raised: boolean };
 }
 
 export const ANGLES = ['bend', 'side', 'twist'] as const;

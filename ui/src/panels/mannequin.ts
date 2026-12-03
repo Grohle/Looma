@@ -40,6 +40,7 @@ export function mannequinParts(app: App): HTMLElement {
     posable ? part('motion', t('motion.title'), () => motion(app)) : null,
     imported ? null : part('details', t('detail.title'), () => details(app)),
     part('table', t('table.title'), () => sizeTable(app)),
+    part('looks', t('looks.title'), () => looks(app)),
     part('skin', t('skin.title'), () => skin(app)),
     ),
   );
@@ -288,6 +289,48 @@ function commitSlider(value: number, onCommit: (value: number) => void): HTMLEle
   const readout = h('span', { class: 'slider-value' }, String(value));
   const range = h('input', { type: 'range', min: -100, max: 100, step: 5, value, oninput: () => (readout.textContent = range.value), onchange: () => onCommit(Number(range.value)) });
   return h('div', { class: 'slider' }, range, readout);
+}
+
+/** Hair and shoes of simple shapes, and heels to stand on. */
+function looks(app: App): (Node | null)[] {
+  const figure: FigureData = app.state.garment.avatar.figure ?? {};
+  const { hair, shoes } = figure;
+  const colour = (value: string, label: string, command: string) => {
+    const picker = h('input', { class: 'color', type: 'color', value, 'aria-label': label, onchange: () => app.run(command, { color: picker.value }) });
+    return field(label, picker);
+  };
+  const posable = !app.state.garment.avatar.imported || Boolean(app.state.garment.avatar.rigged);
+  return [
+    field(
+      t('looks.hair'),
+      select(
+        [
+          { value: 'none', label: t('looks.none') },
+          { value: 'short', label: t('looks.short') },
+          { value: 'bob', label: t('looks.bob') },
+          { value: 'bun', label: t('looks.bun') },
+        ],
+        hair?.style ?? 'none',
+        (style) => app.run('avatar.hair', { style }),
+      ),
+    ),
+    hair ? colour(hair.color, t('looks.hairColor'), 'avatar.hair') : null,
+    field(
+      t('looks.shoes'),
+      select(
+        [
+          { value: 'none', label: t('looks.barefoot') },
+          { value: 'low', label: t('looks.low') },
+          { value: 'boots', label: t('looks.boots') },
+        ],
+        shoes?.style ?? 'none',
+        (style) => app.run('avatar.shoes', { style }),
+      ),
+    ),
+    shoes ? field(t('looks.heel'), lengthField(app, shoes.heel, { min: 0, max: 150 }, (heel) => app.run('avatar.shoes', { heel }))) : null,
+    shoes ? colour(shoes.color, t('looks.shoesColor'), 'avatar.shoes') : null,
+    shoes && posable ? field(t('looks.raised'), toggle(shoes.raised, (raised) => app.run('avatar.heels', { raised }), t('looks.raised')), t('looks.raisedHint')) : null,
+  ];
 }
 
 function skin(app: App): (Node | null)[] {

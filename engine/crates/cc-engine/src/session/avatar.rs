@@ -9,13 +9,15 @@ use crate::command::{Args, CommandError, CommandResult};
 use crate::poses;
 use cc_core::doc::{limits, Avatar, Body, Document};
 use cc_core::figure::{
-    detail_index, details_json, joint_index, read_details, Beat, Figure, Motion, Pose, Sizing, Skin, BEAT,
-    DETAILS, DETAIL_COUNT, FRICTION, JOINTS, JOINT_COUNT, MAX_BEATS, PLACE,
+    detail_index, details_json, joint_index, read_details, Beat, Figure, Hair, HairStyle, Motion, Pose,
+    ShoeStyle, Shoes, Sizing, Skin, BEAT, DETAILS, DETAIL_COUNT, FRICTION, HEEL, JOINTS, JOINT_COUNT,
+    MAX_BEATS, PLACE,
 };
 use cc_core::json::Json;
 use cc_core::math::{v3, Vec3};
 use cc_core::meshio::TriMesh;
 use cc_core::project;
+use cc_sim::accessories::{dress, Worn as Dress};
 use cc_sim::body::{BodyGrid, Landmarks, Standing};
 use cc_sim::pose::{reach, Reach};
 use cc_sim::surface::Surface;
@@ -23,6 +25,8 @@ use std::sync::Arc;
 
 pub const RANGES: &[&str] = &["part", "body"];
 pub const PLACES: &[&str] = &["center", "ground"];
+pub const HAIRS: &[&str] = &["none", "short", "bob", "bun"];
+pub const SHOES: &[&str] = &["none", "low", "boots"];
 
 /// Millimetres the skin moves at most in a frame on its way to a pose.
 const PACE: f32 = 14.0;
@@ -45,6 +49,9 @@ pub(super) struct BodyCache {
     pub grid: BodyGrid,
     /// Changes whenever the mesh does.
     pub stamp: u32,
+    /// The hair and shoes over it, and what they were made from.
+    pub worn: Vec<Dress>,
+    dressed: (Option<Hair>, Option<Shoes>),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -216,9 +223,20 @@ impl Session {
     /// Makes the body in the pose it has now, unless it already is.
     fn set_body(&mut self) {
         let avatar = &self.doc.avatar;
-        let old = self.body.take();
-        if let Some(b) = &old {
+        let dressed = (avatar.figure.hair, avatar.figure.shoes);
+        let mut old = self.body.take();
+        if let Some(b) = &mut old {
             if b.avatar.same_body(avatar) && b.pose == self.moving.now && b.cell == self.body_cell {
+                if b.dressed != dressed {
+                    b.worn = dress(
+                        &b.standing.surface,
+                        &b.standing.landmarks,
+                        &b.mesh,
+                        dressed.0.as_ref(),
+                        dressed.1.as_ref(),
+                    );
+                    b.dressed = dressed;
+                }
                 self.body = old;
                 return;
             }
@@ -230,7 +248,11 @@ impl Session {
         };
         let pose = self.moving.now.clone();
         let (mesh, landmarks) = standing.posed(&pose);
+        let worn =
+            dress(&standing.surface, &standing.landmarks, &mesh, dressed.0.as_ref(), dressed.1.as_ref());
         self.body = Some(BodyCache {
+            worn,
+            dressed,
             standing,
             avatar: avatar.clone(),
             pose,
@@ -241,6 +263,13 @@ impl Session {
             grid: BodyGrid::empty(landmarks),
             stamp,
         });
+    }
+
+    /// The hair and the shoes the mannequin wears, as it stands now, drawn and exported with the objects
+    /// of the room under the id 0, which no object has.
+    pub(super) fn worn_surfaces(&self) -> Vec<(cc_core::doc::Id, [f32; 3], Surface)> {
+        let Some(body) = self.body.as_ref().filter(|_| self.doc.avatar.visible) else { return Vec::new() };
+        body.worn.iter().map(|w| (0, w.color, w.surface.clone())).collect()
     }
 
     pub fn body_mesh(&mut self) -> &Surface {
@@ -388,10 +417,31 @@ impl Session {
                 let before = self.doc.avatar.figure.pose.clone();
                 let result = self.edit_pose(id, a);
                 if result.is_ok() {
+                    // A pose of its own says nothing of shoes: on heels the feet stay on them.
+                    let whole = matches!(
+                        id,
+                        "avatar.pose" | "avatar.load-pose" | "avatar.reset-joints" | "avatar.flip-pose"
+                    );
+                    if whole && self.doc.avatar.figure.shoes.is_some_and(|z| z.raised) {
+                        self.put_on_heels(true);
+                    }
                     self.pieces_follow(&before);
                 }
                 result
             }
+            "avatar.heels" => {
+                if !self.has_skeleton() {
+                    return Some(Err(no_joints()));
+                }
+                let before = self.doc.avatar.figure.pose.clone();
+                let result = self.change_heels(a);
+                if result.is_ok() {
+                    self.pieces_follow(&before);
+                }
+                result
+            }
+            "avatar.hair" => self.set_hair(a),
+            "avatar.shoes" => self.set_shoes(a),
             "avatar.keep-pose" => self.keep_pose(a),
             "avatar.forget-pose" => {
                 a.text("name").and_then(|name| self.forget_pose(&project::clean_name(name.unwrap_or(""))))
@@ -739,6 +789,89 @@ impl Session {
             self.doc.avatar.figure.solid = solid;
         }
         Ok(Json::obj())
+    }
+
+    // ---- hair and shoes ------------------------------------------------------------------------
+
+    fn color_of(a: &Args<'_>, now: Option<[f32; 3]>, fallback: &str) -> Result<[f32; 3], CommandError> {
+        match a.text("color")? {
+            None | Some("") => Ok(now.or_else(|| project::color_from_hex(fallback)).unwrap_or([0.5; 3])),
+            Some(text) => project::color_from_hex(text)
+                .ok_or_else(|| CommandError::bad("the colour must look like #a1b2c3")),
+        }
+    }
+
+    fn set_hair(&mut self, a: &Args<'_>) -> CommandResult {
+        let now = self.doc.avatar.figure.hair;
+        let style = match a.choice("style")? {
+            Some("none") => None,
+            Some(key) => Some(HairStyle::from_key(key).ok_or_else(|| CommandError::bad("unknown hair"))?),
+            None => Some(now.map_or(HairStyle::Short, |h| h.style)),
+        };
+        let color = Self::color_of(a, now.map(|h| h.color), "#3b291c")?;
+        self.doc.avatar.figure.hair = style.map(|style| Hair { style, color });
+        self.ensure_shape();
+        Ok(Json::obj())
+    }
+
+    fn set_shoes(&mut self, a: &Args<'_>) -> CommandResult {
+        let now = self.doc.avatar.figure.shoes;
+        let style = match a.choice("style")? {
+            Some("none") => None,
+            Some(key) => Some(ShoeStyle::from_key(key).ok_or_else(|| CommandError::bad("unknown shoes"))?),
+            None => Some(now.map_or(ShoeStyle::Low, |z| z.style)),
+        };
+        let color = Self::color_of(a, now.map(|z| z.color), "#1f1f1f")?;
+        let heel = a.number("heel", HEEL.0, HEEL.1)?.unwrap_or(now.map_or(0.0, |z| z.heel));
+        let raised = now.is_some_and(|z| z.raised) && style.is_some();
+        let before = self.doc.avatar.figure.pose.clone();
+        self.doc.avatar.figure.shoes = style.map(|style| Shoes { style, heel, color, raised });
+        // Barefoot, or on a heel of another height, the feet stand as they now can.
+        if now.is_some_and(|z| z.raised) && self.has_skeleton() {
+            self.put_on_heels(raised);
+            self.pieces_follow(&before);
+        }
+        self.ensure_shape();
+        Ok(Json::obj())
+    }
+
+    fn change_heels(&mut self, a: &Args<'_>) -> CommandResult {
+        let Some(shoes) = self.doc.avatar.figure.shoes else {
+            return Err(refused("the mannequin wears no shoes: give it some (avatar.shoes) with a heel"));
+        };
+        let raised = a.flag("raised")?.unwrap_or(!shoes.raised);
+        if raised && shoes.heel <= 0.0 {
+            return Err(refused("these shoes have no heel to stand on: give them one (avatar.shoes heel)"));
+        }
+        self.doc.avatar.figure.shoes = Some(Shoes { raised, ..shoes });
+        self.put_on_heels(raised);
+        self.pose_json()
+    }
+
+    /// Stands the feet on the heels of the shoes, or flat: the ankles point the feet down until the
+    /// heels are as high as the shoes' are, and the toes stay on the floor. The body is lifted with them.
+    fn put_on_heels(&mut self, raised: bool) {
+        let heel = self.doc.avatar.figure.shoes.map_or(0.0, |z| z.heel);
+        let angle = if raised && heel > 0.0 {
+            self.ensure_shape();
+            let standing = &self.body.as_ref().expect("the body was just built").standing;
+            let (rig, joints) = (standing.rig(), standing.joints.as_ref());
+            let reach = joints.map_or(150.0, |j| {
+                let (ankle, ball) = (j[rig.place("foot.L")], j[rig.place("toes.L")]);
+                // From under the heel, which is behind the ankle, to the ball of the foot.
+                (ball.z - ankle.z).abs() * 1.3
+            });
+            cc_sim::accessories::heel_angle(heel, reach)
+        } else {
+            0.0
+        };
+        let pose = &mut self.doc.avatar.figure.pose;
+        for (ankle, toes) in [(16, 17), (29, 30)] {
+            let [_, side, twist] = pose.turns[ankle];
+            pose.set(ankle, [-angle, side, twist]);
+            let [_, side, twist] = pose.turns[toes];
+            pose.set(toes, [angle, side, twist]);
+        }
     }
 
     // ---- movements ---------------------------------------------------------------------------

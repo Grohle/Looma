@@ -208,6 +208,26 @@ async function main() {
       await size(1440, 1000);
     }
 
+    // Hair and shoes, and heels to stand on.
+    await open('block=trousers&lang=en&theme=dark&layout=room&view=front');
+    await unfold('looks');
+    const dark = () => run("const c = document.querySelector('.view-room canvas'); const p = document.createElement('canvas'); p.width = c.width; p.height = c.height; const g = p.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, p.width, p.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > d[i + 2] + 12 && d[i] < 110) n++; return n;");
+    const before = await dark();
+    await choose('Hair', 'In a bun');
+    await type('Hair colour', '#6a3a1c');
+    check('hair is worn, in its colour', (await dark()) > before + 500, `${before} then ${await dark()}`);
+    await choose('Shoes', 'Low');
+    await type('Heel', 7);
+    await press('On the heels', '[data-part="looks"]');
+    check('the feet stand on the heels', (await run(`return ${fieldSel('On the heels')}.querySelector('[role=switch]').getAttribute('aria-checked')`)) === 'true');
+    await sleep(1500);
+    for (const view of ['1', '3']) {
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: view, code: `Digit${view}`, text: view });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: view, code: `Digit${view}` });
+      await sleep(300);
+      await picture(`hair-shoes-${view}`);
+    }
+
     // A body from a file, given a skeleton, posed.
     if (existsSync(cli)) {
       const scan = scannedBody();
