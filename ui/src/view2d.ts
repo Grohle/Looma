@@ -5,6 +5,7 @@
 // itself.
 
 import type { App, Stretch, Tool } from './app';
+import { paintPiece } from './dress';
 import type { EdgeRef, InnerData, PatternData, SeamData } from './engine';
 import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, dragHandle, type Drawn, edgesOf, type EdgeNodes, insertInner, locate, moveInner, type P, pathArgs, removeInner, setHandles, type Side } from './nodes';
 import { t } from './strings';
@@ -410,6 +411,11 @@ export class View2d {
         ctx.fill();
         ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = p.cutting?.locked ? 0.2 : 0.5;
+      ctx.fillStyle = fabric?.color ?? '#cccccc';
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      this.drawWorn(p, path);
       ctx.strokeStyle = this.ink;
       ctx.lineWidth = selected ? 2 : 1;
       // The twin of the selected piece, which follows it, is outlined too.
@@ -620,6 +626,28 @@ export class View2d {
 
   private closes(q: P): boolean {
     return this.path.length >= 3 && dist(this.path[0]!.p, q) < 10 / this.scale;
+  }
+
+  /** From a piece's own coordinates to the screen, for what is painted on it. */
+  ontoScreen(p: PatternData): [number, number, number, number, number, number] {
+    const a = (p.rotation * Math.PI) / 180;
+    const [c, s, k] = [Math.cos(a), Math.sin(a), this.scale];
+    const [x, y] = this.toScreen(p.position);
+    return [c * k, -s * k, x, -s * k, -c * k, y];
+  }
+
+  /** The picture of the piece's fabric, its prints and the graphics on it. */
+  private drawWorn(p: PatternData, path: (line: P[], close?: boolean) => void): void {
+    const worn = this.app.dress.piece(p.id);
+    if (!worn) return;
+    const back = this.app.state.view.draw.faces === 'inside';
+    if (!worn.sides[back ? 1 : 0].color && worn.decals.length === 0) return;
+    const line = this.outline(p);
+    this.ctx.globalAlpha = p.cutting?.locked ? 0.4 : 1;
+    paintPiece(this.ctx, this.app.dress, worn, () => path(line, true), this.ontoScreen(p), back);
+    this.ctx.globalAlpha = 1;
+    // The outline is stroked next.
+    path(line, true);
   }
 
   /** The lines inside a piece: a hole is empty, a guide is dotted, a fold says which way. */

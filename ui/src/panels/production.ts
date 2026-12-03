@@ -5,7 +5,6 @@
 import type { App } from '../app';
 import { button, field, iconButton, numberField, segmented, select, toggle } from '../controls';
 import { h, setChildren } from '../dom';
-import type { FabricData } from '../engine';
 
 import { type Bench, BENCHES, bomReport, type ColorwayData, gradedChoice, MEASURE_MODES, nest, pomTable, production } from '../production';
 import { t } from '../strings';
@@ -45,10 +44,9 @@ function colorsTab(app: App, view: () => View3d | null): Tab {
     const room = view();
     if (!room || room.canvas.clientWidth < 10) return;
     for (const c of production(app).colorways ?? []) {
-      const fabrics = new Map<number, FabricData>(app.state.garment.fabrics.map((f) => [f.id, { ...f, ...c.looks.find((l) => l.item === f.id) }]));
       const canvas = pictures.get(c.id) ?? h('canvas', { width: 480, height: 600 });
       pictures.set(c.id, canvas);
-      room.picture(fabrics, new Map(c.looks.map((l) => [l.item, l])), canvas);
+      room.picture(app.dress.of(c.id), new Map(c.looks.map((l) => [l.item, l])), canvas);
     }
   };
 

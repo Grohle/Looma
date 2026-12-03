@@ -131,6 +131,122 @@ export interface CuttingData {
   allowances: { point: number; width: number }[];
 }
 
+export const SLOTS = ['color', 'normal', 'roughness', 'metalness', 'opacity', 'height', 'wash'] as const;
+export type Slot = (typeof SLOTS)[number];
+export const KINDS = ['matte', 'shiny', 'satin', 'velvet', 'leather', 'metal', 'plastic', 'glass', 'denim', 'iridescent', 'glitter', 'toon'] as const;
+export type Kind = (typeof KINDS)[number];
+
+export interface MaterialJson {
+  kind?: Kind;
+  metalness?: number;
+  reflection?: number;
+  specular?: string;
+  opacity?: number;
+  emission?: string;
+  relief?: number;
+  height?: number;
+  clip?: number;
+  roughMap?: number;
+  roughInvert?: boolean;
+  byAlpha?: boolean;
+  recolor?: 'none' | 'grey' | 'switch';
+  shadow?: [number, number];
+  size?: [number, number];
+  angle?: number;
+  at?: [number, number];
+  flip?: [boolean, boolean];
+  unified?: [number, number];
+  wash?: string;
+  colors?: string[];
+  amounts?: number[];
+  maps?: Partial<Record<Slot, number>>;
+}
+
+/** A side of a fabric with a look of its own. */
+export interface SideJson {
+  color: string;
+  sameColor: boolean;
+  weave: Weave;
+  weftColor: string;
+  threads: number;
+  depth: number;
+  fuzz: number;
+  roughness: number;
+  material?: MaterialJson;
+}
+
+export interface PictureData {
+  id: number;
+  name: string;
+  width: number;
+  height: number;
+  bytes: number;
+  size: [number, number];
+}
+
+export interface GraphicStyleData {
+  id: number;
+  name: string;
+  item: string;
+  technique: 'print' | 'embroidery' | 'logo' | 'wash';
+  ink: 'plain' | 'blend' | 'crack' | 'distress' | 'foil';
+  color: string;
+  roughness: number;
+  material: MaterialJson;
+  locked: boolean;
+  note: string;
+  fields: [string, string][];
+}
+
+export interface GraphicData {
+  id: number;
+  style: number;
+  pattern: number;
+  at: [number, number];
+  angle: number;
+  flip: [boolean, boolean];
+  face: 'front' | 'back' | 'both';
+  tile: 'none' | 'row' | 'column' | 'all';
+  lift: number;
+  locked: boolean;
+  over: boolean;
+  crop: [number, number, number, number];
+  cropped: boolean;
+  fill: 'clear' | 'extend' | 'tile' | 'color';
+  fillColor: string;
+  group: number | null;
+  pinned: boolean;
+  perSize: [number, number][];
+}
+
+export interface PrintData {
+  id: number;
+  fabric: number;
+  name: string;
+  face: 'front' | 'back' | 'both';
+  repeat: 'block' | 'half-drop' | 'brick' | 'diamond' | 'stripe';
+  space: [number, number];
+  shift: [number, number];
+  color: string;
+  roughness: number;
+  material: MaterialJson;
+  blend: boolean;
+}
+
+/** Pictures and what is done with them; a list that is empty is left out. */
+export interface ArtworkData {
+  images?: PictureData[];
+  folders?: { id: number; name: string }[];
+  pieces?: { pattern: number; at: [number, number]; drawn: number; collision: number }[];
+  styles?: GraphicStyleData[];
+  graphics?: GraphicData[];
+  groups?: { id: number; name: string; locked: boolean }[];
+  prints?: PrintData[];
+  uv?: { pattern: number; at: [number, number]; scale: number; angle: number }[];
+  uvArea?: [[number, number], [number, number]];
+  palette?: [string, string][];
+}
+
 export interface FabricData {
   id: number;
   name: string;
@@ -149,6 +265,17 @@ export interface FabricData {
   depth: number;
   fuzz: number;
   roughness: number;
+  /** What it is made of to the eye; only what is not as usual. See the engine's `cc_core::material`. */
+  material?: MaterialJson;
+  back?: SideJson;
+  edge?: SideJson;
+  item?: string;
+  classification?: string;
+  supplier?: string;
+  owner?: string;
+  folder?: number;
+  bendBias?: number;
+  damping?: number;
   /** Present while the fabric behaves as one of a measured table says. */
   measured: { stretch: number; shear: number; bend: number; damping: number } | null;
 }
@@ -225,6 +352,7 @@ export interface GarmentData {
   production?: ProductionData;
   /** The sheet, the states, the guidelines and the blocks (desk.ts). */
   more: MoreData;
+  artwork: ArtworkData;
 }
 
 export interface ClothInfo {
@@ -329,6 +457,8 @@ export interface ClothRun {
   fabric: number;
   firstTriangle: number;
   triangles: number;
+  /** Drawn with its thickness: from which of its triangles on they are of the back, and of the cut edge. */
+  parts: [number, number] | null;
 }
 
 /** Lines drawn in the room besides the surfaces: pairs of points. */
@@ -369,6 +499,10 @@ interface Exports {
   cc_trims_positions(): number;
   cc_trims_normals(): number;
   cc_trims_triangles(): number;
+  cc_sheet(ptr: number, len: number): number;
+  cc_sheet_pixels(): number;
+  cc_sheet_width(): number;
+  cc_sheet_height(): number;
   cc_body_update(): number;
   cc_body_point_count(): number;
   cc_body_triangle_count(): number;
@@ -498,6 +632,21 @@ export class Engine {
   }
 
   private propsVersion = 0;
+
+  /** A picture that `fabric.drawing` named, four bytes a pixel in rows from the top; a copy of its own. */
+  sheet(key: string): { width: number; height: number; data: Uint8Array } | null {
+    const text = encoder.encode(key);
+    const ptr = this.x.cc_alloc(text.length);
+    new Uint8Array(this.x.memory.buffer, ptr, text.length).set(text);
+    const made = this.x.cc_sheet(ptr, text.length);
+    this.x.cc_free(ptr, text.length);
+    if (!made) return null;
+    const [width, height] = [this.x.cc_sheet_width(), this.x.cc_sheet_height()];
+    const data = new Uint8Array(this.x.memory.buffer, this.x.cc_sheet_pixels(), width * height * 4).slice();
+    // The engine need not keep it.
+    this.x.cc_sheet(0, 0);
+    return { width, height, data };
+  }
 
   /** The mannequin's surface; its version changes when its measurements do. */
   body(): Mesh {

@@ -7,6 +7,7 @@
 
 import { clamp, PANEL, SPLIT } from './panels/frame';
 import { CommandError, type CommandSpec, type EdgeRef, type Engine, type EngineState, type Label, type MaterialData, type PatternData, type PointData, type SizeStandard } from './engine';
+import { Dress } from './dress';
 import { type FileTarget, type Host, safeFileName, toBase64 } from './host';
 import { type Posing, posing } from './mannequin';
 import type { MeasureData } from './seeing';
@@ -135,6 +136,8 @@ export class App {
   toast: Toast | null = null;
   /** Updating from inside the application; null where the host has no such thing (a browser). */
   updates: Updates | null = null;
+  /** What the cloth is dressed in, as it is drawn. */
+  dress: Dress;
   /** The measures as they read last. */
   measures: MeasureData[] = [];
   /** Runs a command as the palette does: at once, or with its form. */
@@ -148,6 +151,7 @@ export class App {
     public host: Host,
   ) {
     this.state = engine.state();
+    this.dress = new Dress(this);
     this.commands = engine.commands();
     this.standards = engine.execute<{ standards: SizeStandard[] }>('avatar.standards').standards;
     this.materials = engine.execute<{ materials: MaterialData[] }>('fabric.presets').materials;

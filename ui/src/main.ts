@@ -108,7 +108,7 @@ async function boot(): Promise<void> {
     roomNote = h('div', { class: 'view-note' }, t('boot.noWebgl'));
   }
 
-  const colors = () => new Map(app.state.garment.fabrics.map((f) => [f.id, f]));
+  if (view3d) view3d.pictures = app.dress;
   let clothProblem = '';
   let stitchTimer = 0;
   let stitchCost = 0;
@@ -134,7 +134,7 @@ async function boot(): Promise<void> {
     if (!view3d) return false;
     try {
       const mesh = app.state.garment.patterns.length > 0 ? engine.cloth(build) : null;
-      view3d.setCloth(mesh, colors());
+      view3d.setCloth(mesh, app.dress.now());
       const { positions, ranges } = engine.lines();
       view3d.setLines(positions, ranges);
       if (build) app.state = engine.state();
@@ -144,7 +144,7 @@ async function boot(): Promise<void> {
       clothProblem = '';
       return mesh !== null;
     } catch (error) {
-      view3d.setCloth(null, colors());
+      view3d.setCloth(null, app.dress.now());
       const message = error instanceof CommandError ? error.message : String(error);
       // Said once per problem, not on every step of the drag that causes it.
       if (message !== clothProblem) app.say(message, true);

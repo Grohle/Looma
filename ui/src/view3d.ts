@@ -4,7 +4,9 @@
 // point: one finger or the left button turns it, two fingers or the right button move and zoom.
 
 import type { TrimRange } from './trims';
-import type { ClothRun, FabricData, LineRange, Mesh, PropRange, Weave } from './engine';
+import { CLOTH_FRAGMENT } from './cloth-shader';
+import { type DrawDecal, type Drawing, type DrawMaterial, type DrawPiece, GLASS } from './dress';
+import type { ClothRun, LineRange, Mesh, PropRange } from './engine';
 import type { CameraData, LookData, Preferences } from './seeing';
 
 const VERTEX = `#version 300 es
@@ -23,86 +25,6 @@ void main() {
   vFlat = flat2;
   vPosition = position;
   gl_Position = viewProjection * vec4(position, 1.0);
-}`;
-
-// The same shading, formula by formula, as the engine's own pictures (render.rs): what the command
-// line draws matches the screen.
-const FRAGMENT = `#version 300 es
-precision highp float;
-in vec3 vNormal;
-in vec3 vPosition;
-in vec2 vFlat;
-in vec3 vPaint;
-uniform vec3 color;
-// 1 when every point brings its own colour: a map, a grey, a piece's own.
-uniform float painted;
-uniform float alpha;
-// The plane that cuts the room: a point of it, and the side that is hidden (nothing: no cut).
-uniform vec3 cutAt;
-uniform vec3 cutAway;
-uniform vec3 weftColor;
-// Weave (0 none), threads per mm, depth, and then fuzz, roughness.
-uniform vec3 weave;
-uniform vec2 finish;
-uniform vec3 right;
-uniform vec3 up;
-uniform vec3 forward;
-// How bright the back is next to the outside.
-uniform float back;
-uniform float ambient;
-uniform vec4 keyLight;
-uniform vec4 fillLight;
-uniform vec4 rimLight;
-out vec4 outColor;
-vec3 toLinear(vec3 c) { return pow(c, vec3(2.2)); }
-vec3 toSrgb(vec3 c) { return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
-// Which thread is on top at a crossing: 1 the warp, 0 the weft.
-float warpUp(vec2 cell, float kind) {
-  if (kind < 1.5 || (kind > 4.5 && kind < 5.5)) return mod(cell.x + cell.y, 2.0) < 0.5 ? 1.0 : 0.0;
-  if (kind < 2.5) return mod(cell.x + cell.y, 4.0) < 1.5 ? 1.0 : 0.0;
-  if (kind < 3.5) return mod(cell.x + cell.y, 4.0) < 2.5 ? 1.0 : 0.0;
-  if (kind < 4.5) return mod(cell.x + cell.y * 3.0, 8.0) < 0.5 ? 0.0 : 1.0;
-  return 1.0;
-}
-// The share of the surface the warp covers, for cloth too far away to see its threads.
-float warpShare(float kind) {
-  if (kind > 2.5 && kind < 3.5) return 0.75;
-  if (kind > 3.5 && kind < 4.5) return 0.875;
-  if (kind > 5.5) return 0.75;
-  return 0.5;
-}
-vec3 toRoom(vec4 l) { return normalize(right * l.x + up * l.y + forward * l.z); }
-void main() {
-  if (dot(vPosition - cutAt, cutAway) > 0.0) discard;
-  vec3 n = normalize(vNormal);
-  vec3 cloth = toLinear(painted > 0.5 ? vPaint : color);
-  float relief = 1.0;
-  if (weave.x > 0.5 && painted < 0.5) {
-    vec2 threads = vFlat * weave.y;
-    vec2 cell = floor(threads);
-    vec2 in_ = fract(threads) - 0.5;
-    float up = warpUp(cell, weave.x);
-    // Each thread is a cylinder: bright along its middle, dark where it dives under the next.
-    float across = up > 0.5 ? in_.x : in_.y;
-    float round_ = 1.0 - 4.0 * across * across;
-    vec3 near = mix(toLinear(weftColor), cloth, up);
-    vec3 far = mix(toLinear(weftColor), cloth, warpShare(weave.x));
-    // Fades out as a thread gets narrower than two pixels, so the weave never shimmers.
-    float seen = clamp(1.6 - 2.4 * max(fwidth(threads.x), fwidth(threads.y)), 0.0, 1.0);
-    cloth = mix(far, near, seen);
-    relief = mix(1.0, 0.55 + 0.6 * round_, seen * weave.z);
-  }
-  float tone = gl_FrontFacing ? 1.0 : back;
-  if (dot(n, forward) > 0.0) n = -n;
-  vec3 key = toRoom(keyLight);
-  float diffuse = ambient + keyLight.w * max(dot(n, key), 0.0) + fillLight.w * max(dot(n, toRoom(fillLight)), 0.0);
-  float edge = pow(clamp(1.0 + dot(n, forward), 0.0, 1.0), 3.0) * rimLight.w * max(dot(n, toRoom(rimLight)), 0.0);
-  // Highlights of the key light, sharper and stronger the smoother the surface.
-  float shine = 1.0 - finish.y;
-  float glint = pow(max(dot(n, normalize(key - forward)), 0.0), mix(6.0, 90.0, shine * shine)) * shine * shine * 0.55;
-  float haze = pow(clamp(1.0 + dot(n, forward), 0.0, 1.0), 2.5) * finish.x * 0.35;
-  vec3 c = min(cloth * (diffuse * relief * tone + haze) + edge + glint * tone, vec3(1.0));
-  outColor = vec4(toSrgb(c), alpha);
 }`;
 
 // The background: a triangle that covers the picture, one colour at the top and another below.
@@ -270,8 +192,14 @@ export function hexToRgb(hex: string): Vec3 {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-/** How the shader numbers the weaves. */
-const WEAVE_NUMBER: Record<Weave, number> = { smooth: 0, plain: 1, twill: 2, twill31: 3, satin: 4, canvas: 5, knit: 6, felt: 0 };
+/** What has a colour and nothing else. */
+const PLAIN: DrawMaterial = { warp: '#cccccc', weft: '#cccccc', weave: 0, threads: 0, depth: 0, fuzz: 0, roughness: 1, kind: 0, metalness: 0, reflection: 0.5, specular: '#ffffff', opacity: 1, emission: '#000000', colors: ['#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff'], amounts: [0, 0, 0, 0], onto: [1, 0, 0, 0, 1, 0], fabric: [1, 0, 0, 0, 1, 0], laid: null, color: null, surface: null, normal: null };
+
+/** Where the pictures of the cloth come from. */
+export interface Pictures {
+  pixels(key: string): { width: number; height: number; data: Uint8Array } | null;
+  isClear(key: string): boolean;
+}
 
 interface GpuMesh {
   vao: WebGLVertexArrayObject;
@@ -310,7 +238,11 @@ export class View3d {
   private clothPoints = new Float32Array();
   private painted = false;
   private extra: { vao: WebGLVertexArrayObject; buffer: WebGLBuffer; ranges: LineRange[] };
-  private fabrics = new Map<number, FabricData>();
+  private dress: Drawing = { pieces: [], fabrics: [], images: [], styles: [] };
+  /** The pictures on the graphics card, by key. */
+  private textures = new Map<string, WebGLTexture | null>();
+  pictures: Pictures = { pixels: () => null, isClear: () => false };
+  private places = new Map<string, WebGLUniformLocation | null>();
   private pins: { vao: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number };
   private bodyVisible = true;
   private pending = false;
@@ -342,7 +274,7 @@ export class View3d {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: true });
     if (!gl) throw new Error('WebGL 2 is not available');
     this.gl = gl;
-    this.solid = program(gl, VERTEX, FRAGMENT);
+    this.solid = program(gl, VERTEX, CLOTH_FRAGMENT);
     this.lines = program(gl, LINE_VERTEX, LINE_FRAGMENT);
     this.back = program(gl, BACK_VERTEX, BACK_FRAGMENT);
     this.body = this.makeMesh();
@@ -474,13 +406,95 @@ export class View3d {
     this.requestDraw();
   }
 
-  setCloth(mesh: Mesh | null, fabrics: Map<number, FabricData>): void {
+  setCloth(mesh: Mesh | null, dress: Drawing): void {
     this.upload(this.cloth, mesh);
     this.pieces = mesh?.runs ?? [];
     this.painted = (mesh?.colors?.length ?? 0) > 0;
     this.clothPoints = mesh ? mesh.positions.slice() : new Float32Array();
-    this.fabrics = fabrics;
+    this.setDress(dress);
+  }
+
+  /** What the cloth is dressed in. */
+  setDress(dress: Drawing): void {
+    if (dress !== this.dress) {
+      this.dress = dress;
+      // What nothing shows any more leaves the graphics card.
+      const used = new Set(dress.pieces.flatMap((p) => [...p.sides, ...p.decals.map((d) => d.material)]).flatMap((m) => [m.color, m.surface, m.normal]));
+      for (const [key, texture] of this.textures) {
+        if (used.has(key) || this.textures.size < 24) continue;
+        this.gl.deleteTexture(texture);
+        this.textures.delete(key);
+      }
+    }
     this.requestDraw();
+  }
+
+  /** A uniform of the solid shader. Looking one up by name is slow, and there are many to every piece. */
+  private u(name: string): WebGLUniformLocation | null {
+    let at = this.places.get(name);
+    if (at === undefined) {
+      at = this.gl.getUniformLocation(this.solid, name);
+      this.places.set(name, at);
+    }
+    return at;
+  }
+
+  private texture(key: string): WebGLTexture | null {
+    const known = this.textures.get(key);
+    if (known !== undefined) return known;
+    const gl = this.gl;
+    const p = this.pictures.pixels(key);
+    const made = p && gl.createTexture();
+    if (p && made) {
+      gl.bindTexture(gl.TEXTURE_2D, made);
+      let { width, height } = p;
+      let data: Uint8Array = p.data;
+      // A small card takes every second pixel until it fits.
+      const most = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+      while (width > most || height > most) {
+        const [w, h] = [width >> 1, height >> 1];
+        const half = new Uint8Array(w * h * 4);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let k = 0; k < 4; k++) half[(y * w + x) * 4 + k] = data[(y * 2 * width + x * 2) * 4 + k]!;
+        [width, height, data] = [w, h, half];
+      }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      const sharper = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (sharper) gl.texParameterf(gl.TEXTURE_2D, sharper.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharper.MAX_TEXTURE_MAX_ANISOTROPY_EXT) as number));
+    }
+    this.textures.set(key, made);
+    return made;
+  }
+
+  /** Tells the shader what is drawn next. */
+  private useMaterial(m: DrawMaterial): void {
+    const gl = this.gl;
+    gl.uniform3fv(this.u('warp'), hexToRgb(m.warp));
+    gl.uniform3fv(this.u('weft'), hexToRgb(m.weft));
+    gl.uniform4f(this.u('weave'), m.weave, m.threads, m.depth, m.fuzz);
+    gl.uniform4f(this.u('surface'), m.roughness, m.metalness, m.reflection, m.opacity);
+    gl.uniform3fv(this.u('specular'), hexToRgb(m.specular));
+    gl.uniform3fv(this.u('emission'), hexToRgb(m.emission));
+    gl.uniform1i(this.u('kind'), m.kind);
+    if (m.kind >= 9) gl.uniform3fv(this.u('colors'), m.colors.flatMap(hexToRgb));
+    gl.uniform4fv(this.u('amounts'), m.amounts);
+    gl.uniform3fv(this.u('onto'), m.onto);
+    gl.uniform3fv(this.u('fabric'), m.fabric);
+    gl.uniform3fv(this.u('laid'), m.laid ?? [0, 0, 0, 0, 0, 0]);
+    const has = [m.color, m.surface, m.normal].map((key, unit) => {
+      const texture = key && this.texture(key);
+      if (!texture) return 0;
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      return 1;
+    });
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform3iv(this.u('has'), has);
+  }
+
+  private isClear(m: DrawMaterial): boolean {
+    return m.opacity < 1 || m.kind === GLASS || (m.color !== null && this.pictures.isClear(m.color));
   }
 
   /** The middle of the box round some pieces of the cloth as it hangs, or null when none is shown. */
@@ -564,16 +578,16 @@ export class View3d {
   }
 
   /** Draws the garment as it is seen now, with other fabrics and colours of objects, into a small picture. */
-  picture(fabrics: Map<number, FabricData>, colors: Map<number, { color: string; more?: (string | null)[] }>, into: HTMLCanvasElement): void {
-    const before = [this.fabrics, this.propRanges, this.trimRanges] as const;
-    this.fabrics = fabrics;
+  picture(dress: Drawing, colors: Map<number, { color: string; more?: (string | null)[] }>, into: HTMLCanvasElement): void {
+    const before = [this.dress, this.propRanges, this.trimRanges] as const;
+    this.dress = dress;
     this.propRanges = this.propRanges.map((r) => ({ ...r, color: colors.get(r.prop)?.color ?? r.color }));
     this.trimRanges = this.trimRanges.map((r) => ({ ...r, color: (r.slot > 0 ? colors.get(r.item)?.more?.[r.slot - 1] : null) ?? colors.get(r.item)?.color ?? r.color }));
     this.draw();
     const [w, h] = [this.canvas.width, this.canvas.height];
     const scale = Math.max(into.width / w, into.height / h);
     into.getContext('2d')?.drawImage(this.canvas, (into.width - w * scale) / 2, (into.height - h * scale) / 2, w * scale, h * scale);
-    [this.fabrics, this.propRanges, this.trimRanges] = before;
+    [this.dress, this.propRanges, this.trimRanges] = before;
     this.draw();
   }
 
@@ -673,7 +687,10 @@ export class View3d {
     }
 
     gl.useProgram(this.solid);
-    const u = (name: string) => gl.getUniformLocation(this.solid, name);
+    const u = (name: string) => this.u(name);
+    gl.uniform1i(u('colorMap'), 0);
+    gl.uniform1i(u('surfaceMap'), 1);
+    gl.uniform1i(u('normalMap'), 2);
     gl.uniformMatrix4fv(u('viewProjection'), false, matrix);
     gl.uniform3fv(u('right'), right);
     gl.uniform3fv(u('up'), up);
@@ -684,9 +701,10 @@ export class View3d {
     gl.uniform4fv(u('keyLight'), draw?.key ?? [-0.55, 0.65, -0.75, 0.62]);
     gl.uniform4fv(u('fillLight'), draw?.fill ?? [0.8, 0.15, -0.55, 0.22]);
     gl.uniform4fv(u('rimLight'), draw?.rim ?? [0, 0.5, 0.85, 0.25]);
-    const plain = () => {
-      gl.uniform3f(u('weave'), 0, 0, 0);
-      gl.uniform2f(u('finish'), 0, 1);
+    const plain = (color = PLAIN.warp, roughness = 1) => {
+      this.useMaterial({ ...PLAIN, warp: color, weft: color, roughness });
+      gl.uniform1i(u('pass_'), 0);
+      gl.uniform1i(u('decal'), 0);
       gl.uniform1f(u('painted'), 0);
       gl.uniform1f(u('back'), 1);
       gl.uniform1f(u('alpha'), 1);
@@ -711,6 +729,7 @@ export class View3d {
       gl.enable(gl.CULL_FACE);
       gl.cullFace(gl.BACK);
       gl.uniform3fv(u('color'), this.bodyColor);
+      gl.uniform3f(u('warp'), 0.62, 0.62, 0.62);
       gl.bindVertexArray(this.body.vao);
       // The skin is drawn a little further away than it is. Cloth lies a few millimetres off
       // the body and its triangles cut corners over curves; without this the skin would show
@@ -725,16 +744,60 @@ export class View3d {
         this.drawSides(this.body);
       }
     };
-    const drawCloth = () => {
-      gl.useProgram(this.solid);
-      plain();
-      see(draw?.clothAlpha ?? 1);
-      const faces = draw?.faces ?? 'both';
+    const single = draw?.faces ?? 'both';
+    const seeThrough = (draw?.clothAlpha ?? 1) < 1;
+    const worn = new Map(this.dress.pieces.map((p) => [p.pattern, p]));
+    /** Draws some triangles of a piece, the outside or the inside of them or both. */
+    const triangles = (from: number, count: number, faces: 'both' | 'outside' | 'inside') => {
+      if (count <= 0) return;
       if (faces === 'both') gl.disable(gl.CULL_FACE);
       else {
         gl.enable(gl.CULL_FACE);
         gl.cullFace(faces === 'outside' ? gl.BACK : gl.FRONT);
       }
+      gl.drawElements(gl.TRIANGLES, count * 3, gl.UNSIGNED_INT, from * 3 * 4);
+    };
+    /** The sheets of a piece: what is drawn, with which side of its fabric, seen from which side. */
+    const sheets = (run: ClothRun, p: DrawPiece | undefined): [number, number, 0 | 1 | 2, 'both' | 'outside' | 'inside'][] => {
+      const [first, all] = [run.firstTriangle, run.triangles];
+      if (run.parts) {
+        const [back, edge] = run.parts;
+        return [
+          [first, back, 0, single],
+          [first + back, edge - back, 1, single],
+          [first + edge, all - edge, 2, single],
+        ];
+      }
+      if (!p?.own && !p?.decals.length) return [[first, all, 0, single]];
+      return (['outside', 'inside'] as const).flatMap((way, k) => (single === 'both' || single === way ? [[first, all, k as 0 | 1, way] as [number, number, 0 | 1 | 2, 'outside' | 'inside']] : []));
+    };
+    const decals = (list: DrawDecal[], back: boolean, sheet: () => void) => {
+      const mine = list.filter((d) => d.back === back);
+      if (mine.length === 0) return;
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthFunc(gl.LEQUAL);
+      gl.depthMask(false);
+      gl.uniform1i(u('decal'), 1);
+      gl.uniform1i(u('pass_'), 0);
+      for (const d of mine) {
+        this.useMaterial(d.material);
+        gl.uniform4fv(u('frame'), d.frame);
+        gl.uniform2i(u('tile'), d.tile[0] ? 1 : 0, d.tile[1] ? 1 : 0);
+        gl.uniform1i(u('fill_'), d.fill);
+        gl.uniform3fv(u('fillColor'), hexToRgb(d.fillColor));
+        gl.uniform1f(u('lift'), d.lift);
+        sheet();
+      }
+      gl.uniform1i(u('decal'), 0);
+      gl.depthFunc(gl.LESS);
+      see(draw?.clothAlpha ?? 1);
+    };
+    /** What hides what is behind it first (`clear` false), and later what does not. */
+    const drawCloth = (clear: boolean) => {
+      gl.useProgram(this.solid);
+      plain();
+      see(draw?.clothAlpha ?? 1);
       gl.uniform1f(u('back'), draw?.back ?? 0.72);
       gl.uniform1f(u('painted'), this.painted ? 1 : 0);
       gl.bindVertexArray(this.cloth.vao);
@@ -743,19 +806,38 @@ export class View3d {
         gl.enable(gl.POLYGON_OFFSET_FILL);
         gl.polygonOffset(1, 2);
       }
-      for (const piece of this.pieces) {
-        const f = this.fabrics.get(piece.fabric);
-        gl.uniform3fv(u('color'), f ? hexToRgb(f.color) : [0.8, 0.8, 0.8]);
-        if (f && !this.painted) {
-          gl.uniform3fv(u('weftColor'), hexToRgb(f.weftColor));
-          gl.uniform3f(u('weave'), WEAVE_NUMBER[f.weave], f.threads / 10, f.depth);
-          gl.uniform2f(u('finish'), f.fuzz, f.roughness);
+      for (const run of this.pieces) {
+        const p = worn.get(run.pattern);
+        if (this.painted) {
+          if (!clear) triangles(run.firstTriangle, run.triangles, single);
+          continue;
         }
-        gl.drawElements(gl.TRIANGLES, piece.triangles * 3, gl.UNSIGNED_INT, piece.firstTriangle * 3 * 4);
+        const list = sheets(run, p);
+        // Through clear cloth its far side is seen: that one is drawn first.
+        if (clear && !run.parts && list.length > 1) list.reverse();
+        for (const [from, count, side, way] of list) {
+          const m = p?.sides[side] ?? PLAIN;
+          const through = !seeThrough && this.isClear(m);
+          if (clear && !through) continue;
+          this.useMaterial(m);
+          gl.uniform1i(u('pass_'), through ? (clear ? 2 : 1) : 0);
+          if (clear) {
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.depthMask(false);
+            if (way === 'both') {
+              triangles(from, count, 'inside');
+              triangles(from, count, 'outside');
+            } else triangles(from, count, way);
+            see(1);
+          } else triangles(from, count, way);
+          if (p && side < 2 && clear === through) decals(p.decals, side === 1, () => triangles(from, count, way));
+        }
       }
       gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.uniform1i(u('pass_'), 0);
       see(1);
-      if (mesh) {
+      if (mesh && !clear) {
         useLines([0.18, 0.18, 0.18], 0);
         this.drawSides(this.cloth);
       }
@@ -768,7 +850,7 @@ export class View3d {
       gl.bindVertexArray(this.props.vao);
       for (const range of this.propRanges) {
         const c = hexToRgb(range.color);
-        gl.uniform3f(u('color'), c[0], c[1], c[2]);
+        gl.uniform3f(u('warp'), c[0], c[1], c[2]);
         gl.drawElements(gl.TRIANGLES, range.triangles * 3, gl.UNSIGNED_INT, range.firstTriangle * 3 * 4);
       }
     };
@@ -778,7 +860,7 @@ export class View3d {
     if (body && !glass) drawBody();
     if (this.props.count > 0 && (look?.show.objects ?? true) && !look?.alone) drawProps();
     if (body && glass && (draw?.clothAlpha ?? 1) < 1) drawBody();
-    if (this.cloth.count > 0) drawCloth();
+    if (this.cloth.count > 0) drawCloth(false);
     if (body && glass && (draw?.clothAlpha ?? 1) === 1) drawBody();
     gl.disable(gl.CULL_FACE);
     for (const range of this.extra.ranges) {
@@ -793,12 +875,14 @@ export class View3d {
       gl.disable(gl.CULL_FACE);
       gl.bindVertexArray(this.trims.vao);
       for (const range of this.trimRanges) {
-        gl.uniform3fv(u('color'), hexToRgb(range.color));
-        gl.uniform2f(u('finish'), 0, 1 - 0.8 * range.shine);
+        gl.uniform3fv(u('warp'), hexToRgb(range.color));
+        gl.uniform4f(u('surface'), 1 - 0.8 * range.shine, 0, 0.5, 1);
         gl.drawElements(gl.TRIANGLES, range.triangles * 3, gl.UNSIGNED_INT, range.firstTriangle * 3 * 4);
       }
       plain();
     }
+    if (this.cloth.count > 0 && !this.painted && !seeThrough) drawCloth(true);
+    gl.disable(gl.CULL_FACE);
     if (this.pins.count > 0 && (look?.show.pins ?? true)) {
       // Pins are drawn over everything: one behind the body still has to be found.
       useLines(ink, 0, true);
