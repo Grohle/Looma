@@ -23,22 +23,41 @@ export function unevenSeams(app: App): UnevenSeam[] {
   return app.engine.execute<{ seams: UnevenSeam[] }>('seam.check', { ...(c.byLength ? { length: c.length } : {}), ...(c.byRatio ? { ratio: c.ratio / 100 } : {}) }).seams;
 }
 
+/** Whether the sewing card shows its options as well as how the tool works: short by default, so
+ * that it covers little of the table. */
+let more = false;
+
 /** The sewing tool's part of the help card. */
 export function sewCard(app: App): HTMLElement {
   const c = app.ui.seamCheck;
   const set = (patch: Partial<typeof c>) => app.setUi({ seamCheck: { ...c, ...patch } });
   const shown = app.state.view.show.table_seams;
+  const options = more
+    ? [
+        [5, 6].map((i) => h('p', null, t(`help.sew${i}` as 'help.sew1'))),
+        autoSewButton(app),
+        field(t('show.table_seams'), toggle(shown, (table_seams) => app.run('view.show', { table_seams }), t('show.table_seams'))),
+        field(t('sewing.pleats'), toggle(app.ui.sewPleats, (sewPleats) => app.setUi({ sewPleats }), t('sewing.pleats')), t('sewing.pleatsHint')),
+        field(t('sewing.check'), toggle(c.on, (on) => set({ on }), t('sewing.check')), t('sewing.checkHint')),
+        c.on ? h('div', { class: 'row' }, toggle(c.byLength, (byLength) => set({ byLength }), t('sewing.byLength')), h('span', null, t('sewing.byLength')), numberField(c.length, { min: 0.1, max: 500, step: 1, digits: 1, unit: 'mm' }, (length) => set({ length }))) : null,
+        c.on ? h('div', { class: 'row' }, toggle(c.byRatio, (byRatio) => set({ byRatio }), t('sewing.byRatio')), h('span', null, t('sewing.byRatio')), numberField(c.ratio, { min: 0.1, max: 100, step: 1, digits: 1, unit: '%' }, (ratio) => set({ ratio }))) : null,
+      ]
+    : [];
   return h(
     'div',
     { class: 'sew-card' },
-    [1, 2, 3, 4, 5, 6].map((i) => h('p', null, t(`help.sew${i}` as 'help.sew1'))),
-    autoSewButton(app),
-    field(t('show.table_seams'), toggle(shown, (table_seams) => app.run('view.show', { table_seams }), t('show.table_seams'))),
-    field(t('sewing.pleats'), toggle(app.ui.sewPleats, (sewPleats) => app.setUi({ sewPleats }), t('sewing.pleats')), t('sewing.pleatsHint')),
-    field(t('sewing.check'), toggle(c.on, (on) => set({ on }), t('sewing.check')), t('sewing.checkHint')),
-    c.on ? h('div', { class: 'row' }, toggle(c.byLength, (byLength) => set({ byLength }), t('sewing.byLength')), h('span', null, t('sewing.byLength')), numberField(c.length, { min: 0.1, max: 500, step: 1, digits: 1, unit: 'mm' }, (length) => set({ length }))) : null,
-    c.on ? h('div', { class: 'row' }, toggle(c.byRatio, (byRatio) => set({ byRatio }), t('sewing.byRatio')), h('span', null, t('sewing.byRatio')), numberField(c.ratio, { min: 0.1, max: 100, step: 1, digits: 1, unit: '%' }, (ratio) => set({ ratio }))) : null,
+    [1, 2, 3, 4].map((i) => h('p', null, t(`help.sew${i}` as 'help.sew1'))),
+    ...options,
+    // What the check finds is said even while the options are folded away.
     c.on ? h('p', { class: 'muted' }, t('sewing.found', { count: unevenSeams(app).length })) : null,
+    h(
+      'div',
+      { class: 'row' },
+      button(t(more ? 'sewing.less' : 'sewing.more'), () => {
+        more = !more;
+        app.setUi({});
+      }),
+    ),
   );
 }
 

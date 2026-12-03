@@ -24,6 +24,8 @@ export const SEWING_STRINGS = {
   'sewing.hide': ['Hide', 'Ocultar'],
   'sewing.showAll': ['Show all seams', 'Mostrar todas las costuras'],
   'sewing.length': ['Length', 'Longitud'],
+  'sewing.more': ['More of sewing…', 'Más de coser…'],
+  'sewing.less': ['Less', 'Menos'],
   'sewing.auto': ['Sew what lies together', 'Coser lo que está junto'],
   'sewing.autoChosen': ['Sew the pieces selected', 'Coser las piezas seleccionadas'],
   'sewing.autoHint': ['Sews the free edges that face each other as the pieces are arranged round the mannequin, never across the body or an opening. Seams already there are kept.', 'Cose los bordes libres que se encuentran frente a frente tal como las piezas están colocadas alrededor del maniquí, nunca a través del cuerpo ni de una abertura. Las costuras que ya hay se conservan.'],

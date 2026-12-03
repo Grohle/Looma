@@ -239,6 +239,7 @@ async function main() {
 
     // ---- the pattern table -----------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=table&tool=sew');
+    await press('More of sewing…', '.view-table');
     const toggleIn = (label) => run(`const f = [...document.querySelectorAll('.view-table .field')].find((f) => f.querySelector('.field-label')?.textContent === ${JSON.stringify(label)}); f?.querySelector('.toggle')?.click(); return !!f;`);
     check('the sewing card has the check of lengths', await toggleIn('Check lengths'));
     await sleep(200);
