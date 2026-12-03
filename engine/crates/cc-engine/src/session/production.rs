@@ -74,7 +74,7 @@ impl Session {
 }
 
 #[cfg(test)]
-pub(super) mod bench {
+pub(in crate::session) mod bench {
     //! What the tests of these commands share.
 
     use super::*;

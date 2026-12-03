@@ -132,6 +132,9 @@ pub struct Material {
     pub at: Vec2,
     /// Left to right, and top to bottom.
     pub flip: [bool; 2],
+    /// Laid once over the sheet for textures instead of repeating over the fabric: how much of the sheet
+    /// the picture covers across and up.
+    pub unified: Option<[f32; 2]>,
     pub wash: Wash,
     pub colors: [[f32; 3]; 5],
     pub amounts: [f32; 4],
@@ -160,6 +163,7 @@ impl Default for Material {
             angle: 0.0,
             at: Vec2::ZERO,
             flip: [false; 2],
+            unified: None,
             wash: Wash::Unwashed,
             colors,
             amounts,
@@ -211,7 +215,7 @@ impl Material {
     /// How often the picture repeats across the fabric and along it; 0 in a direction in which it does not
     /// within a few repeats, because it is turned.
     pub fn repeat(&self) -> Vec2 {
-        if self.map(Slot::Color).is_none() {
+        if self.map(Slot::Color).is_none() || self.unified.is_some() {
             return Vec2::ZERO;
         }
         let (s, c) = self.angle.to_radians().sin_cos();
@@ -270,6 +274,8 @@ impl Material {
             "angle": angle => self.angle.into(),
             "at": at => crate::project::vec2_json(self.at),
             "flip": flip => Json::Arr(self.flip.iter().map(|&v| v.into()).collect()),
+            "unified": unified =>
+                self.unified.map_or(Json::Null, |u| Json::Arr(u.iter().map(|&v| Json::f32(v)).collect())),
             "wash": wash => Json::str(self.wash.key()),
             "colors": colors => Json::Arr(self.colors.iter().map(|&c| hex(c)).collect()),
             "amounts": amounts => Json::Arr(self.amounts.iter().map(|&v| Json::f32(v)).collect()),
@@ -365,6 +371,10 @@ impl Material {
             angle: o.num_or("angle", -360.0, 360.0, 0.0)?,
             at: v2(at[0], at[1]),
             flip,
+            unified: match o.json.get("unified") {
+                None | Some(Json::Null) => None,
+                Some(_) => Some(pair("unified", 0.01, 1.0, [1.0; 2])?),
+            },
             wash: Wash::from_key(word("wash")).unwrap_or(Wash::Unwashed),
             colors,
             amounts,

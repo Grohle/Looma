@@ -5,6 +5,7 @@
 const NAMES: &[(&str, &str)] = &[
     ("Untitled", "Sin título"),
     ("Fabric", "Tejido"),
+    ("Folder", "Carpeta"),
     ("Pattern", "Patrón"),
     ("Rectangle", "Rectángulo"),
     ("Ellipse", "Elipse"),

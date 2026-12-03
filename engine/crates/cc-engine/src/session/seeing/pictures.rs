@@ -1,7 +1,7 @@
 //! Pictures of the fitting room as PNG files: one, several views in one go, or a turn all round.
 //! They show what the fitting room shows: the same pieces, styles, maps, lights and marks.
 
-use super::{grid_lines, material, scale, unit, Session};
+use super::{grid_lines, scale, unit, Session};
 use crate::command::{Args, CommandError, CommandResult};
 use crate::look::{GARMENT, MANNEQUIN, MAPS};
 use crate::png;
@@ -114,6 +114,11 @@ impl Session {
             if self.seeing.look.shows("legend") && dressed.is_some() { self.read_map().ok() } else { None };
         let body_shown = self.body_shown();
         self.ensure_shape();
+        self.ensure_body();
+        let worn: Vec<render::Worn> = match &dressed {
+            Some(d) if d.colors.is_empty() => d.runs.iter().map(|r| self.worn(r, true)).collect(),
+            _ => Vec::new(),
+        };
         let (look, body) = (&self.seeing.look, &self.body.as_ref().expect("the body was just built").mesh);
         let mut surfaces: Vec<Surface<'_>> = Vec::new();
         if body_shown {
@@ -129,19 +134,9 @@ impl Session {
                 )
             });
         }
-        let fabrics: Vec<(u32, render::Material)>;
         if let Some(d) = &dressed {
-            let fallback = cc_core::doc::Fabric::new(0, "");
-            fabrics = d
-                .runs
-                .iter()
-                .map(|r| (r.first_triangle, material(self.doc.fabric(r.fabric).unwrap_or(&fallback))))
-                .collect();
-            let paint = if d.colors.is_empty() {
-                Paint::Fabrics(&fabrics, &d.flat)
-            } else {
-                Paint::Points(&d.colors)
-            };
+            let paint =
+                if d.colors.is_empty() { Paint::Fabrics(&worn, &d.flat) } else { Paint::Points(&d.colors) };
             surfaces.push(Surface {
                 positions: &d.positions,
                 normals: &d.normals,

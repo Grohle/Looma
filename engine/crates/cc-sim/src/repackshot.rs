@@ -126,7 +126,7 @@ impl Sheet {
                         stretch: m.stretch,
                         shear: m.shear,
                         bend: m.bend,
-                        damping: m.damping,
+                        damping: m.damping + fabric.damping * 0.15,
                         thickness: fabric.thickness.max(1.0),
                         friction: fabric.friction,
                         // The warp runs along the pattern's y, unless the piece is cut at an angle.

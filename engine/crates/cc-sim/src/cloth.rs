@@ -102,6 +102,9 @@ pub struct Cloth {
     /// Everything that acts on the cloth from outside it, whichever simulator moves it.
     held: Held,
     elastic: Vec<Link>,
+    /// What each point's fabric loses to its own friction besides what all cloth does, as a share of how
+    /// fast its neighbours move against it. Empty when none does.
+    damping: Vec<f32>,
     contacts: Contacts,
     /// Imported objects the cloth rests on and that hang from it.
     pub(crate) objects: Objects,
@@ -404,6 +407,7 @@ impl Cloth {
             bend: Vec::new(),
             held: Held { skin: [1.0, 1.0], ..Held::default() },
             elastic: Vec::new(),
+            damping: Vec::new(),
             contacts: Contacts::default(),
             objects: Objects::default(),
             laden: Vec::new(),
@@ -419,13 +423,18 @@ impl Cloth {
             let fabric = doc.fabric(pattern.fabric).unwrap_or(&fallback);
             let first = cloth.pos.len() as u32;
             let first_triangle = cloth.triangles.len() as u32;
+            if doc.fabrics.iter().any(|f| f.damping > 0.0) {
+                let own = 0.5 * (fabric.damping * 0.01).powi(2);
+                cloth.damping.resize(first as usize + mesh.points.len(), own);
+            }
+            let added = doc.artwork.piece(pattern.id).collision;
             for &p in &mesh.points {
                 cloth.pos.push(pattern.placement.apply(p) * 0.001);
                 cloth.flat.push(p);
                 cloth.held.friction.push(fabric.friction.clamp(0.0, 1.0));
                 cloth.held.over.push(pattern.layer.max(0) as f32 * LAYER_GAP * 0.001);
                 layer.push(pattern.layer);
-                half.push(0.5 * (fabric.thickness + CLOTH_GAP) * 0.001);
+                half.push(0.5 * (fabric.thickness + added + CLOTH_GAP) * 0.001);
             }
             // Each point carries a third of the weight of every triangle around it.
             let mut mass = vec![0.0f32; mesh.points.len()];
@@ -474,7 +483,10 @@ impl Cloth {
                     let other = sides[i + 1].2;
                     let d = threads.normalized();
                     // Folding along a side that runs with the warp bends the weft, and the reverse.
-                    let resistance = fabric.bend_weft * d.y * d.y + fabric.bend_warp * d.x * d.x;
+                    let straight = fabric.bend_weft * d.y * d.y + fabric.bend_warp * d.x * d.x;
+                    let on_bias = 4.0 * d.x * d.x * d.y * d.y;
+                    let resistance =
+                        fabric.bend_bias.map_or(straight, |bias| straight + (bias - straight) * on_bias);
                     cloth.bend.push(Link {
                         a: far + first,
                         b: other + first,
@@ -991,6 +1003,11 @@ impl Cloth {
                 let closing = (self.vel[b] - self.vel[a]).dot(n) * LINK_DAMPING;
                 self.vel[a] += n * (closing * wa / w);
                 self.vel[b] -= n * (closing * wb / w);
+                if let Some(own) = self.damping.get(a).filter(|d| **d > 0.0) {
+                    let apart = (self.vel[b] - self.vel[a]) * *own;
+                    self.vel[a] += apart * (wa / w);
+                    self.vel[b] -= apart * (wb / w);
+                }
             }
             self.held.share_speed(&mut self.vel, &self.inv_mass);
         }
@@ -1420,6 +1437,53 @@ mod tests {
         let (stiff, soft) = (hang(95.0), hang(5.0));
         assert!((stiff - 600.0).abs() < 10.0, "stiff cloth hangs {stiff} mm long");
         assert!(soft > stiff + 8.0, "soft cloth ({soft} mm) should hang longer than stiff ({stiff} mm)");
+    }
+
+    /// A strip held by one end, lying level at first; how far its free end is down after so many frames, and
+    /// the fastest the end moved in the last of them (millimetres per second).
+    fn shelf(edit: impl Fn(&mut Document), held: f32, frames: u32) -> (f32, f32) {
+        let mut doc = Document::new();
+        doc.sim.particle_distance = 20.0;
+        doc.sim.air_damping = 0.0;
+        let at = level(1000.0);
+        add(&mut doc, "Strip", 100.0, 400.0, at);
+        edit(&mut doc);
+        let mut cloth = Cloth::build(&doc).unwrap();
+        for i in 0..cloth.point_count() {
+            if cloth.flat[i].y > held {
+                cloth.inv_mass[i] = 0.0;
+            }
+        }
+        let mut fast = 0.0f32;
+        for frame in 0..frames {
+            cloth.step(&doc, None);
+            if frame + 30 > frames {
+                fast = fast.max(cloth.speed);
+            }
+        }
+        (1000.0 - cloth.positions_mm().iter().map(|p| p.y).fold(f32::INFINITY, f32::min), fast)
+    }
+
+    #[test]
+    fn a_fabric_bends_on_the_bias_as_it_is_told_and_loses_its_swing_to_itself() {
+        // Cut on the bias, stiff threads do not help when the bias itself is soft.
+        let down = |bias: Option<f32>, grain: f32| {
+            let edit = |d: &mut Document| {
+                (d.fabrics[0].bend_weft, d.fabrics[0].bend_warp, d.fabrics[0].bend_bias) =
+                    (100.0, 100.0, bias);
+                d.fabrics[0].weight = 30.0;
+                d.fabrics[0].damping = 60.0;
+                d.patterns[0].cutting.grain = grain;
+            };
+            shelf(edit, -100.0, 240).0
+        };
+        let (as_threads, soft) = (down(None, 45.0), down(Some(0.0), 45.0));
+        assert!(soft > as_threads * 1.1, "{as_threads} {soft}");
+        // Along the threads there are still links on the bias, but most of it holds.
+        assert!(down(Some(0.0), 0.0) < soft, "{soft}");
+        let swing = |damping: f32| shelf(|d| d.fabrics[0].damping = damping, 170.0, 240).1;
+        let (free, held) = (swing(0.0), swing(100.0));
+        assert!(held < free * 0.7, "{free} {held}");
     }
 
     fn level(height: f32) -> Placement {

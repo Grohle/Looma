@@ -29,6 +29,8 @@ pub enum ProjectError {
     NotJson(String),
     /// It is JSON, but not a Looma project.
     NotAProject,
+    /// It is a file of fabrics, to be brought in from their list.
+    Fabrics,
     /// Written by a newer version of the application.
     NewerVersion(u32),
     /// A project whose contents do not hold together; the string says where.
@@ -40,6 +42,9 @@ impl std::fmt::Display for ProjectError {
         match self {
             ProjectError::NotJson(m) => write!(f, "the file is not valid JSON: {m}"),
             ProjectError::NotAProject => write!(f, "the file is not a Looma project"),
+            ProjectError::Fabrics => {
+                write!(f, "the file has fabrics, not a garment: open it from the list of fabrics")
+            }
             ProjectError::NewerVersion(v) => {
                 write!(f, "the project was saved by a newer version (schema {v}, this version reads up to {SCHEMA})")
             }
@@ -585,6 +590,9 @@ pub fn read(text: &str) -> Result<Document, ProjectError> {
 /// read is left out: it can always be simulated again, and the garment is worth more than it.
 pub fn read_with(text: &str) -> Result<(Document, Option<Drape>), ProjectError> {
     let root = Json::parse(text).map_err(|e| ProjectError::NotJson(e.to_string()))?;
+    if root.get("format").and_then(Json::as_str) == Some("looma-fabrics") {
+        return Err(ProjectError::Fabrics);
+    }
     if root.get("format").and_then(Json::as_str) != Some(FORMAT) {
         return Err(ProjectError::NotAProject);
     }
@@ -1001,6 +1009,31 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         sim,
         next_id,
     })
+}
+
+/// Reads the fabrics of a fabric file, with their prints and the pictures they name.
+pub fn read_fabrics(root: &Json) -> Result<(Vec<Fabric>, crate::artwork::Artwork), ProjectError> {
+    let o = Obj::new(root, "file")?;
+    let mut ids = Vec::new();
+    let none = Json::obj();
+    let drawn = root.get("artwork").unwrap_or(&none);
+    let mut artwork = crate::artwork::Artwork::read_images(drawn, &mut ids)?;
+    let images: Vec<Id> = artwork.images.iter().map(|i| i.id).collect();
+    let mut fabrics = Vec::new();
+    for (i, f) in o.list("fabrics", 10_000)?.iter().enumerate() {
+        let fabric = read_fabric(&Obj::new(f, format!("file.fabrics[{i}]"))?, &images)?;
+        ids.push(fabric.id);
+        fabrics.push(Fabric { folder: None, ..fabric });
+    }
+    if fabrics.is_empty() {
+        return Err(damaged("file.fabrics", "is empty"));
+    }
+    artwork.read(drawn, &[], &fabrics, &mut ids)?;
+    ids.sort_unstable();
+    if ids.windows(2).any(|w| w[0] == w[1]) {
+        return Err(damaged("file", "uses the same identifier twice"));
+    }
+    Ok((fabrics, artwork))
 }
 
 /// Reads what `look_json` wrote.

@@ -26,6 +26,7 @@ pub(crate) mod avatar;
 pub mod desk;
 mod drafting;
 pub mod files;
+pub mod fabrics;
 mod inner;
 pub mod library;
 mod modular;
@@ -61,6 +62,8 @@ pub struct Session {
     seeing: seeing::Seeing,
     /// What a person keeps from one garment to the next.
     desk: desk::Desk,
+    /// Pictures decoded and made ready to draw. See `textures`.
+    textures: crate::textures::Store,
     /// The language new things are named in.
     language: Language,
     /// Counts changes to the garment; `saved` is its value when the garment was last saved.
@@ -102,6 +105,15 @@ fn same_cloth_shape(a: &Document, b: &Document) -> bool {
         })
 }
 
+/// Whether two lists of fabrics move alike, whatever they look like.
+fn same_behaviour(a: &[Fabric], b: &[Fabric]) -> bool {
+    let moves = |f: &Fabric| {
+        let threads = [f.stretch_weft, f.stretch_warp, f.shear, f.bend_weft, f.bend_warp];
+        (f.id, threads, [f.weight, f.thickness, f.friction, f.damping], f.bend_bias, f.measured)
+    };
+    a.len() == b.len() && a.iter().zip(b).all(|(f, g)| moves(f) == moves(g))
+}
+
 /// Whether the lines inside two pieces would cut the same mesh: how they fold does not change it.
 fn same_inner(a: &[Inner], b: &[Inner]) -> bool {
     a.len() == b.len()
@@ -123,6 +135,7 @@ impl Session {
             trim_plan: None,
             seeing: seeing::Seeing::default(),
             desk: desk::Desk::default(),
+            textures: Default::default(),
             language: Language::default(),
             revision: 0,
             saved: 0,
@@ -165,6 +178,7 @@ impl Session {
         self.moving.stands(self.doc.avatar.figure.pose.clone());
         self.seeing.forget();
         self.desk.table.before.clear();
+        self.textures = Default::default();
         self.revision += 1;
         self.saved = self.revision;
     }
@@ -369,7 +383,13 @@ impl Session {
         }
         if !same_cloth_shape(&was, &self.doc.as_worn()) {
             self.cloth = None;
-        } else if before.fabrics != self.doc.fabrics
+        } else if !same_behaviour(&before.fabrics, &self.doc.fabrics)
+            || before.artwork.pieces.iter().map(|p| (p.pattern, p.collision)).ne(self
+                .doc
+                .artwork
+                .pieces
+                .iter()
+                .map(|p| (p.pattern, p.collision)))
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
@@ -1009,6 +1029,8 @@ impl Session {
                     res("bend_warp")?,
                 );
                 let friction = a.number("friction", 0.0, 1.0)?;
+                let (bias, damping) = (a.number("bend_bias", 0.0, 100.0)?, res("damping")?);
+                let even = a.flag("bias_from_threads")?.unwrap_or(false);
                 let weave = a.choice("weave")?.and_then(Weave::from_key);
                 let weft_color = match a.text("weft_color")? {
                     None => None,
@@ -1045,6 +1067,8 @@ impl Session {
                 f.bend_weft = bw.unwrap_or(f.bend_weft);
                 f.bend_warp = bp.unwrap_or(f.bend_warp);
                 f.friction = friction.unwrap_or(f.friction);
+                f.bend_bias = if even { None } else { bias.or(f.bend_bias) };
+                f.damping = damping.unwrap_or(f.damping);
                 ok()
             }
             "fabric.apply-preset" => {
@@ -1417,6 +1441,7 @@ impl Session {
                 .or_else(|| self.edit_shapes(other, a))
                 .or_else(|| self.edit_seeing(other, a))
                 .or_else(|| self.edit_project(other, a))
+                .or_else(|| self.edit_fabrics(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
@@ -1570,6 +1595,7 @@ impl Session {
                 .or_else(|| self.query_seeing(other, a))
                 .or_else(|| self.query_project(other, a))
                 .or_else(|| self.query_desk(other, a))
+                .or_else(|| self.query_fabrics(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

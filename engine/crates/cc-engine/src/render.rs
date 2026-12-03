@@ -3,7 +3,10 @@
 //!
 //! The shading is the same, formula by formula, as the fitting room's in `ui/src/view3d.ts`.
 
-use cc_core::math::{v3, Vec2, Vec3};
+use crate::textures::{chance, Texture};
+use cc_core::material::{apply, Affine};
+use cc_core::math::{v2, v3, Vec2, Vec3};
+use std::sync::Arc;
 
 /// A surface to draw. Positions are millimetres.
 pub struct Surface<'a> {
@@ -58,13 +61,43 @@ pub enum Paint<'a> {
     Flat([f32; 3]),
     /// An sRGB colour for every point.
     Points(&'a [[f32; 3]]),
-    /// A fabric for each run of triangles, sorted by first triangle, and where each point lies on
-    /// its flat pattern.
-    Fabrics(&'a [(u32, Material)], &'a [Vec2]),
+    /// What each run of triangles wears, sorted by first triangle, and where each point lies on its
+    /// flat pattern.
+    Fabrics(&'a [Worn], &'a [Vec2]),
 }
 
-/// How a fabric takes the light.
-#[derive(Clone, Copy, Debug, PartialEq)]
+/// How a run of triangles is dressed.
+#[derive(Clone, Debug)]
+pub struct Worn {
+    pub first_triangle: u32,
+    /// The face, the back and the cut edge.
+    pub sides: [Material; 3],
+    /// Triangles of the run from which, when the cloth is drawn with its thickness, the back and the edge
+    /// start; past the end when it is a single sheet.
+    pub parts: [u32; 2],
+    /// Graphics and prints, from the lowest.
+    pub decals: Vec<Decal>,
+}
+
+/// A picture lying on the cloth.
+#[derive(Clone, Debug)]
+pub struct Decal {
+    pub material: Material,
+    /// Which side it is on.
+    pub back: bool,
+    /// What is shown of the picture (left, top, right, bottom); beyond it, again across or down.
+    pub frame: [f32; 4],
+    pub tile: [bool; 2],
+    /// Outside 0 to 1 but in the frame: 0 nothing, 1 the edge drawn out, 2 the picture again, 3 a colour.
+    pub fill: u32,
+    pub fill_color: [f32; 3],
+    /// Millimetres off the cloth.
+    pub lift: f32,
+}
+
+/// How a surface takes the light: `cc_core::material::Material` and the look of a fabric, ready to draw.
+/// The fitting room's shader has the same numbers under the same names.
+#[derive(Clone, Debug)]
 pub struct Material {
     pub warp: [f32; 3],
     pub weft: [f32; 3],
@@ -74,12 +107,64 @@ pub struct Material {
     pub depth: f32,
     pub fuzz: f32,
     pub roughness: f32,
+    /// By its place in `cc_core::material::Kind`.
+    pub kind: u32,
+    pub metalness: f32,
+    pub reflection: f32,
+    pub specular: [f32; 3],
+    pub opacity: f32,
+    pub emission: [f32; 3],
+    pub colors: [[f32; 3]; 5],
+    pub amounts: [f32; 4],
+    /// From a place on the pattern to one on the pictures, and to one on the fabric.
+    pub onto: Affine,
+    pub fabric: Affine,
+    /// Where the roughness and the relief lie, when that is not where the colour does: those of the cloth
+    /// under a print.
+    pub laid: Option<Affine>,
+    /// Colour, roughness with metalness, and relief, each with its key for who keeps its own.
+    pub sheets: [Option<Sheet>; 3],
 }
 
+#[derive(Clone, Debug)]
+pub struct Sheet {
+    pub key: String,
+    /// Nothing when only the keys were asked for.
+    pub texture: Option<Arc<Texture>>,
+}
+
+pub const STILL: Affine = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
+
 impl Material {
-    fn flat(color: [f32; 3]) -> Material {
-        let (warp, weft) = (color, color);
-        Material { warp, weft, weave: 0, threads_per_mm: 0.0, depth: 0.0, fuzz: 0.0, roughness: 1.0 }
+    pub fn flat(color: [f32; 3]) -> Material {
+        let usual = cc_core::material::Material::default();
+        Material {
+            warp: color,
+            weft: color,
+            weave: 0,
+            threads_per_mm: 0.0,
+            depth: 0.0,
+            fuzz: 0.0,
+            roughness: 1.0,
+            kind: 0,
+            metalness: 0.0,
+            reflection: usual.reflection,
+            specular: usual.specular,
+            opacity: 1.0,
+            emission: [0.0; 3],
+            colors: usual.colors,
+            amounts: usual.amounts,
+            onto: STILL,
+            fabric: STILL,
+            laid: None,
+            sheets: [None, None, None],
+        }
+    }
+
+    /// Whether anything behind it may be seen.
+    fn is_clear(&self) -> bool {
+        let holes = self.sheets[0].as_ref().and_then(|s| s.texture.as_ref());
+        self.opacity < 1.0 || self.kind == GLASS || holes.is_some_and(|t| t.levels[0].has_alpha())
     }
 }
 
@@ -274,54 +359,325 @@ const BAND: usize = 128;
 /// How far in front of the surfaces lines are drawn, as a share of their distance.
 const LIFT: f32 = 0.0015;
 
+/// Kinds of material, by their place in `cc_core::material::Kind`.
+const SATIN: u32 = 2;
+const VELVET: u32 = 3;
+const LEATHER: u32 = 4;
+const METAL: u32 = 5;
+const GLASS: u32 = 7;
+const IRIDESCENT: u32 = 9;
+const GLITTER: u32 = 10;
+const TOON: u32 = 11;
+/// How much of the room each kind mirrors.
+const MIRROR: [f32; 12] = [0.0, 0.5, 0.3, 0.0, 0.4, 1.0, 0.9, 1.0, 0.0, 0.9, 0.35, 0.0];
+
 struct Shader<'a> {
     lights: &'a Lights,
     key: Vec3,
     fill: Vec3,
     rim: Vec3,
+    right: Vec3,
+    up: Vec3,
     forward: Vec3,
 }
 
+/// A place on a surface.
+struct Spot {
+    flat: Vec2,
+    /// How many millimetres of it a pixel covers.
+    pixel: f32,
+    normal: Vec3,
+    /// How the room changes along the pattern's x and y.
+    along: [Vec3; 2],
+    tone: f32,
+}
+
+fn smooth(lo: f32, hi: f32, v: f32) -> f32 {
+    let t = ((v - lo) / (hi - lo)).clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+fn mix3(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
+    [0, 1, 2].map(|k| a[k] + (b[k] - a[k]) * t)
+}
+
 impl Shader<'_> {
-    /// Linear colour of a point of cloth. `pixel` is how many millimetres of it a pixel covers.
-    fn shade(&self, m: &Material, flat: Vec2, pixel: f32, mut n: Vec3, tone: f32) -> [f32; 3] {
+    /// The colours of a sheet at a place on its picture.
+    fn read(m: &Material, sheet: usize, at: Vec2, pixel: f32) -> Option<[f32; 4]> {
+        let t = m.sheets[sheet].as_ref()?.texture.as_ref()?;
+        let whole = &t.levels[0];
+        let wide = (m.onto[0] * whole.width as f32).hypot(m.onto[3] * whole.height as f32);
+        let high = (m.onto[1] * whole.width as f32).hypot(m.onto[4] * whole.height as f32);
+        Some(t.sample(at.x, at.y, (pixel * wide.max(high)).max(1.0).log2()))
+    }
+
+    /// The room as a surface mirrors it: lighter above, and a window where the key and the fill are.
+    fn room(&self, r: Vec3, rough: f32) -> f32 {
+        let sky = 0.16 + 0.55 * smooth(-0.5, 0.9, r.dot(self.up));
+        let window = |d: Vec3, strength: f32| strength * smooth(0.86 - 0.6 * rough, 0.96, r.dot(d));
+        let sharp =
+            sky + window(self.key, 2.4 * self.lights.key[3]) + window(self.fill, 2.0 * self.lights.fill[3]);
+        sharp + (0.45 - sharp) * rough * 0.6
+    }
+
+    /// Linear colour and opacity of a place on a surface. `on` is where it is on the material's pictures.
+    fn shade(&self, m: &Material, on: Vec2, s: &Spot) -> [f32; 4] {
         let warp = m.warp.map(to_linear);
-        let (mut cloth, mut relief) = (warp, 1.0);
+        let (mut cloth, mut relief, mut alpha) = (warp, 1.0, m.opacity);
+        let mut painted = false;
+        if let Some(c) = Self::read(m, 0, on, s.pixel) {
+            cloth = [0, 1, 2].map(|k| warp[k] * to_linear(c[k]));
+            alpha *= c[3];
+            painted = true;
+        }
+        let on_fabric = apply(&m.fabric, s.flat);
+        let (under, lay) = match &m.laid {
+            Some(a) => (apply(a, s.flat), a),
+            None => (on, &m.onto),
+        };
         if m.weave > 0 {
-            let weft = m.weft.map(to_linear);
-            let (tx, ty) = (flat.x * m.threads_per_mm, flat.y * m.threads_per_mm);
+            let weft = if painted { cloth } else { m.weft.map(to_linear) };
+            let (tx, ty) = (on_fabric.x * m.threads_per_mm, on_fabric.y * m.threads_per_mm);
             let up = warp_up(tx.floor(), ty.floor(), m.weave);
             // Each thread is a cylinder: bright along its middle, dark where it dives under the next.
             let across = if up { tx - tx.floor() - 0.5 } else { ty - ty.floor() - 0.5 };
             let round = 1.0 - 4.0 * across * across;
             let share = warp_share(m.weave);
             // Fades out as a thread gets narrower than two pixels, so the weave never shimmers.
-            let seen = (1.6 - 2.4 * pixel * m.threads_per_mm).clamp(0.0, 1.0);
+            let seen = (1.6 - 2.4 * s.pixel * m.threads_per_mm).clamp(0.0, 1.0);
             for k in 0..3 {
-                let far = weft[k] + (warp[k] - weft[k]) * share;
-                let near = if up { warp[k] } else { weft[k] };
+                let far = weft[k] + (cloth[k] - weft[k]) * share;
+                let near = if up { cloth[k] } else { weft[k] };
                 cloth[k] = far + (near - far) * seen;
             }
             relief = 1.0 + (0.55 + 0.6 * round - 1.0) * seen * m.depth;
         }
+        if m.kind == LEATHER && m.sheets[2].is_none() {
+            relief *= grain(on_fabric * 1.1, s.pixel * 1.1);
+        }
+        let (mut rough, mut metal) = (m.roughness, m.metalness);
+        if m.kind == METAL {
+            metal = 1.0;
+        }
+        if let Some(c) = Self::read(m, 1, under, s.pixel) {
+            (rough, metal) = (rough * c[1], metal * c[2]);
+        }
         // Shade the side that is looked at, whichever way the normals were wound.
+        let mut n = s.normal;
         if n.dot(self.forward) > 0.0 {
             n = -n;
+        }
+        // Along the picture and up it, on the surface.
+        if let Some(c) = Self::read(m, 2, under, s.pixel) {
+            let way = |x: f32, y: f32| (s.along[0] * x + s.along[1] * y).normalized();
+            let side = (lay[0] * lay[4] - lay[1] * lay[3]).signum();
+            let t = way(lay[4] * side, -lay[3] * side);
+            let b = way(lay[1] * side, -lay[0] * side);
+            let c = [0, 1, 2].map(|k| c[k] * 2.0 - 1.0);
+            n = (t * c[0] + b * c[1] + n * c[2].max(0.05)).normalized();
         }
         let l = self.lights;
         let lit = l.ambient + l.key[3] * n.dot(self.key).max(0.0) + l.fill[3] * n.dot(self.fill).max(0.0);
         let grazing = (1.0 + n.dot(self.forward)).clamp(0.0, 1.0);
         let edge = grazing.powi(3) * l.rim[3] * n.dot(self.rim).max(0.0);
-        let shine = 1.0 - m.roughness;
+        let shine = 1.0 - rough;
         let half = (self.key - self.forward).normalized();
-        let glint = if shine > 0.0 {
+        let mut glint = if shine > 0.0 {
             n.dot(half).max(0.0).powf(6.0 + 84.0 * shine * shine) * shine * shine * 0.55
         } else {
             0.0
         };
         let haze = grazing.powf(2.5) * m.fuzz * 0.35;
-        cloth.map(|c| (c * (lit * relief * tone + haze) + edge + glint * tone).min(1.0))
+        let specular = m.specular.map(to_linear);
+        let gain = m.reflection * 2.0;
+        match m.kind {
+            SATIN => {
+                // Threads that all lie one way throw the light in a band across them.
+                let warp_way = s.along[0] * -m.fabric[1] + s.along[1] * m.fabric[0];
+                let t = (warp_way - n * warp_way.dot(n)).normalized();
+                let across = (1.0 - t.dot(half).powi(2)).max(0.0).sqrt();
+                glint = glint * 0.4
+                    + across.powf(12.0 + 70.0 * shine * shine)
+                        * n.dot(self.key).max(0.0).sqrt()
+                        * (0.10 + 0.5 * shine);
+            }
+            VELVET => {
+                // The pile swallows the light that comes straight in and glows at the sides.
+                let body = 0.42 + 0.9 * grazing.powf(1.5);
+                cloth = cloth.map(|c| c * body);
+            }
+            IRIDESCENT => {
+                let t = (1.0 - grazing).clamp(0.0, 0.9999) * 4.0;
+                let k = t as usize;
+                let own = mix3(m.colors[k].map(to_linear), m.colors[k + 1].map(to_linear), t.fract());
+                cloth = mix3(cloth, own, m.amounts[1]);
+            }
+            TOON => {
+                let soft = (1.0 - m.amounts[0]) * 0.5 + 0.005;
+                let edge = 0.5 + 0.5 * m.amounts[1];
+                let day = smooth(edge - soft, edge + soft, n.dot(self.key) * 0.5 + 0.5);
+                let shade = m.colors[0].map(to_linear);
+                let rim = (grazing + m.amounts[3]).clamp(0.0, 1.0).powf(m.amounts[2]);
+                let c = [0, 1, 2].map(|k| {
+                    cloth[k] * (shade[k] + (1.0 - shade[k]) * day) * 0.95
+                        + m.colors[1].map(to_linear)[k] * rim
+                        + to_linear(m.emission[k])
+                });
+                return [c[0].min(1.0), c[1].min(1.0), c[2].min(1.0), alpha];
+            }
+            _ => {}
+        }
+        let mirror = MIRROR[m.kind as usize].max(metal).max((gain - 1.0).max(0.0) * 0.6);
+        let mut out = [0, 1, 2].map(|k| {
+            let body = cloth[k] * (lit * relief * s.tone + haze) * (1.0 - 0.85 * metal);
+            body + edge + glint * s.tone * gain * specular[k]
+        });
+        if mirror > 0.0 {
+            let r = self.forward - n * (2.0 * n.dot(self.forward));
+            let room = self.room(r, rough) * (0.6 + 0.4 * relief);
+            let rising = grazing.powi(5) * (1.0 - 0.7 * rough);
+            for k in 0..3 {
+                let straight = 0.05 * gain + (cloth[k] * (0.6 + 0.4 * gain) - 0.05 * gain) * metal;
+                let much = (straight + (1.0 - straight) * rising) * specular[k];
+                out[k] += room * much * mirror * s.tone;
+            }
+        }
+        if m.kind == GLITTER {
+            let grid = on_fabric * (0.35 + m.amounts[0] * 0.02);
+            let (x, y) = (grid.x.floor() as i32, grid.y.floor() as i32);
+            let lean = [chance(x, y) - 0.5, chance(x + 91, y - 17) - 0.5];
+            let there = (grid.x.fract().abs() - 0.5).hypot(grid.y.fract().abs() - 0.5) < 0.36;
+            let flake = (n + self.right * lean[0] + self.up * lean[1]).normalized();
+            let flash = smooth(0.955, 0.985, flake.dot(half)) * 1.6 + 0.12;
+            let seen = (1.5 - s.pixel * (0.35 + m.amounts[0] * 0.02)).clamp(0.15, 1.0);
+            if there {
+                for k in 0..3 {
+                    let own = 1.0 + (chance(x + 7 * k as i32, y + 311) - 0.5) * 2.0 * m.amounts[1];
+                    out[k] += to_linear(m.colors[0][k]) * own * flash * seen;
+                }
+            }
+        }
+        if m.kind == GLASS {
+            alpha *= (m.amounts[0] + 0.08 + grazing.powi(3) + glint).min(1.0);
+        } else if alpha < 1.0 && m.opacity < 1.0 {
+            // Seen at a slant there is more of it to look through.
+            alpha = 1.0 - (1.0 - alpha).powf(1.0 / (1.0 - grazing).max(0.2));
+        }
+        for (v, e) in out.iter_mut().zip(m.emission) {
+            *v = (*v + to_linear(e)).min(1.0);
+        }
+        [out[0], out[1], out[2], alpha]
     }
+
+    /// The colour with the graphics and the prints that lie there.
+    fn dressed(&self, w: &Worn, side: usize, s: &Spot) -> [f32; 4] {
+        let m = &w.sides[side];
+        let mut c = self.shade(m, apply(&m.onto, s.flat), s);
+        for d in w.decals.iter().filter(|d| side < 2 && d.back == (side == 1)) {
+            // Off the cloth, it is seen from the side moved on it.
+            let toward = v2(s.along[0].dot(self.forward), s.along[1].dot(self.forward));
+            let off = toward * (d.lift / s.normal.dot(self.forward).abs().max(0.2));
+            if let Some((at, fill)) = d.place(apply(&d.material.onto, s.flat - off)) {
+                let mut over = if fill {
+                    let plain = Material {
+                        warp: d.fill_color,
+                        sheets: [None, d.material.sheets[1].clone(), d.material.sheets[2].clone()],
+                        ..d.material.clone()
+                    };
+                    self.shade(&plain, at, s)
+                } else {
+                    self.shade(&d.material, at, s)
+                };
+                // A printed picture is seen on cloth that may itself be clear.
+                let seen = over[3] + c[3] * (1.0 - over[3]);
+                if seen > 1e-4 {
+                    for k in 0..3 {
+                        let mixed = to_srgb(over[k]) * over[3] + to_srgb(c[k]) * c[3] * (1.0 - over[3]);
+                        over[k] = to_linear(mixed / seen);
+                    }
+                }
+                c = [over[0], over[1], over[2], seen];
+            }
+        }
+        c
+    }
+}
+
+/// The light and dark of the pores of leather, fading when they are too small to see.
+fn grain(p: Vec2, pixel: f32) -> f32 {
+    let (ix, iy) = (p.x.floor() as i32, p.y.floor() as i32);
+    let (mut first, mut second) = (9.0f32, 9.0f32);
+    for (dx, dy) in (-1..=1).flat_map(|a| (-1..=1).map(move |b| (a, b))) {
+        let (cx, cy) = (ix + dx, iy + dy);
+        let d = (cx as f32 + chance(cx, cy) - p.x).hypot(cy as f32 + chance(cx + 71, cy - 37) - p.y);
+        if d < first {
+            (first, second) = (d, first);
+        } else {
+            second = second.min(d);
+        }
+    }
+    let seen = (1.4 - 1.6 * pixel).clamp(0.0, 1.0);
+    1.0 - 0.45 * seen * (1.0 - smooth(0.0, 0.28, second - first))
+}
+
+impl Decal {
+    /// Where on the picture a place is, and whether it is in the part that is filled with a colour.
+    /// Nothing outside what is shown.
+    pub fn place(&self, mut p: Vec2) -> Option<(Vec2, bool)> {
+        let [l, t, r, b] = self.frame;
+        let again =
+            |v: f32, lo: f32, hi: f32, on: bool| if on { lo + (v - lo).rem_euclid(hi - lo) } else { v };
+        p = v2(again(p.x, l, r, self.tile[0]), again(p.y, t, b, self.tile[1]));
+        if p.x < l || p.x > r || p.y < t || p.y > b {
+            return None;
+        }
+        let inside = (0.0..=1.0).contains(&p.x) && (0.0..=1.0).contains(&p.y);
+        match self.fill {
+            _ if inside => Some((p, false)),
+            1 => Some((v2(p.x.clamp(0.001, 0.999), p.y.clamp(0.001, 0.999)), false)),
+            2 => Some((p, false)),
+            3 => Some((p, true)),
+            _ => None,
+        }
+    }
+}
+
+/// When a surface is drawn: what hides what is behind it first, then what is see-through, the far side
+/// before the near one.
+#[derive(Clone, Copy, PartialEq)]
+enum Pass {
+    Whole,
+    Behind,
+    Before,
+}
+
+fn passes(surfaces: &[Surface<'_>]) -> Vec<(usize, Pass)> {
+    let clear = |s: &Surface<'_>| match &s.paint {
+        Paint::Fabrics(runs, _) => runs.iter().any(|r| r.sides.iter().any(Material::is_clear)),
+        _ => false,
+    };
+    let all = || surfaces.iter().enumerate();
+    let mut out: Vec<(usize, Pass)> =
+        all().filter(|(_, s)| s.alpha == 1.0).map(|(i, _)| (i, Pass::Whole)).collect();
+    for (i, s) in all() {
+        if clear(s) {
+            out.extend([(i, Pass::Behind), (i, Pass::Before)]);
+        } else if s.alpha < 1.0 {
+            out.push((i, Pass::Whole));
+        }
+    }
+    out
+}
+
+/// How the room changes along the flat pattern's x and y on a triangle.
+fn directions(p: [Vec3; 3], flat: [Vec2; 3]) -> [Vec3; 2] {
+    let (e, f) = (p[1] - p[0], p[2] - p[0]);
+    let (a, b) = (flat[1] - flat[0], flat[2] - flat[0]);
+    let det = a.x * b.y - a.y * b.x;
+    if det.abs() < 1e-9 {
+        return [Vec3::ZERO; 2];
+    }
+    [(e * b.y - f * a.y) * (1.0 / det), (f * a.x - e * b.x) * (1.0 / det)]
 }
 
 /// Renders the surfaces to an RGBA image, `width * height * 4` bytes, rows from the top. Opaque
@@ -343,6 +699,8 @@ pub fn render(
         key: to_room(&options.lights.key),
         fill: to_room(&options.lights.fill),
         rim: to_room(&options.lights.rim),
+        right,
+        up,
         forward,
     };
     let project = |p: Vec3| -> (f32, f32, f32) {
@@ -353,8 +711,7 @@ pub fn render(
     };
     let projected: Vec<Vec<(f32, f32, f32)>> =
         surfaces.iter().map(|s| s.positions.iter().map(|&p| project(p)).collect()).collect();
-    let mut order: Vec<usize> = (0..surfaces.len()).collect();
-    order.sort_by_key(|&i| surfaces[i].alpha < 1.0);
+    let order = passes(surfaces);
 
     let mut out = Vec::with_capacity(ow * oh * 4);
     let rows = BAND * SS;
@@ -374,7 +731,7 @@ pub fn render(
             };
             color[y * w..(y + 1) * w].fill(c);
         }
-        for &si in &order {
+        for &(si, pass) in &order {
             let s = &surfaces[si];
             let mut run = 0usize;
             for (ti, t) in s.triangles.iter().enumerate() {
@@ -396,16 +753,26 @@ pub fn render(
                 if (facing && s.faces == Faces::Inside) || (!facing && s.faces == Faces::Outside) {
                     continue;
                 }
-                let material = match &s.paint {
-                    Paint::Flat(c) => Material::flat(*c),
-                    Paint::Points(_) => Material::flat([0.0; 3]),
-                    Paint::Fabrics(runs, _) => {
-                        while run + 1 < runs.len() && runs[run + 1].0 as usize <= ti {
+                if (pass == Pass::Behind && facing) || (pass == Pass::Before && !facing) {
+                    continue;
+                }
+                let mut plain = Material::flat([0.0; 3]);
+                let mut worn: Option<(&Worn, usize)> = None;
+                let mut along = [Vec3::ZERO; 2];
+                match &s.paint {
+                    Paint::Flat(c) => plain = Material::flat(*c),
+                    Paint::Points(_) => {}
+                    Paint::Fabrics(runs, at) => {
+                        while run + 1 < runs.len() && runs[run + 1].first_triangle as usize <= ti {
                             run += 1;
                         }
-                        runs.get(run).map_or(Material::flat([0.8; 3]), |r| r.1)
+                        let Some(r) = runs.get(run) else { continue };
+                        let k = ti as u32 - r.first_triangle.min(ti as u32);
+                        let sheet = (k >= r.parts[0]) as usize + (k >= r.parts[1]) as usize;
+                        worn = Some((r, if r.parts[0] == u32::MAX && !facing { 1 } else { sheet }));
+                        along = directions(p, i.map(|i| at[i]));
                     }
-                };
+                }
                 let n = if s.normals.is_empty() { [face; 3] } else { i.map(|i| s.normals[i]) };
                 let tone = if facing { 1.0 } else { s.back };
                 let x0 = v[0].0.min(v[1].0).min(v[2].0).floor().max(0.0) as usize;
@@ -441,21 +808,31 @@ pub fn render(
                             }
                         }
                         let normal = (n[0] * c[0] + n[1] * c[1] + n[2] * c[2]).normalized();
-                        let mut flat = Vec2::ZERO;
-                        let mut m = material;
-                        match &s.paint {
-                            Paint::Points(colors) => {
-                                let q = i.map(|i| colors[i]);
-                                m.warp = [0, 1, 2].map(|k| q[0][k] * c[0] + q[1][k] * c[1] + q[2][k] * c[2]);
-                            }
-                            Paint::Fabrics(_, at) if material.weave > 0 => {
-                                flat = at[i[0]] * c[0] + at[i[1]] * c[1] + at[i[2]] * c[2];
-                            }
-                            _ => {}
-                        }
                         let pixel = if camera.parallel { camera.distance } else { z } / focal * SS as f32;
-                        let mut lit = shader.shade(&m, flat, pixel, normal, tone);
-                        let mut alpha = s.alpha;
+                        let mut spot = Spot { flat: Vec2::ZERO, pixel, normal, along, tone };
+                        let lit = match (&s.paint, worn) {
+                            (Paint::Fabrics(_, at), Some((w, side))) => {
+                                spot.flat = at[i[0]] * c[0] + at[i[1]] * c[1] + at[i[2]] * c[2];
+                                shader.dressed(w, side, &spot)
+                            }
+                            (Paint::Points(colors), _) => {
+                                let q = i.map(|i| colors[i]);
+                                plain.warp =
+                                    [0, 1, 2].map(|k| q[0][k] * c[0] + q[1][k] * c[1] + q[2][k] * c[2]);
+                                shader.shade(&plain, Vec2::ZERO, &spot)
+                            }
+                            _ => shader.shade(&plain, Vec2::ZERO, &spot),
+                        };
+                        // What is not quite see-through is drawn with what hides what is behind it.
+                        let whole = lit[3] > 0.995;
+                        if lit[3] < 0.004 || (pass == Pass::Whole && !whole && s.alpha == 1.0) {
+                            continue;
+                        }
+                        if matches!(pass, Pass::Behind | Pass::Before) && whole && s.alpha == 1.0 {
+                            continue;
+                        }
+                        let mut alpha = s.alpha * if whole { 1.0 } else { lit[3] };
+                        let mut lit = [lit[0], lit[1], lit[2]];
                         if s.mesh && b0.min(b1).min(b2) * area.abs().sqrt() < 0.9 {
                             lit = lit.map(|x| x * 0.25);
                             alpha = 1.0;

@@ -352,9 +352,339 @@ pub const FABRIC_PRESETS: &[&str] = crate::materials::KEYS;
 pub const WEAVES: &[&str] = cc_core::doc::Weave::KEYS;
 pub const SOLVERS: &[&str] = cc_core::doc::Solver::KEYS;
 
+use crate::session::fabrics as fb;
+use cc_core::{artwork as aw, material as mt};
+
+const IMAGE: Param = req("image", ParamKind::Id, "The picture's id.", "El id de la imagen.");
+const IMAGE_OPT: Param = opt("image", ParamKind::Id, "The picture's id.", "El id de la imagen.");
+const IMAGE_DATA: Param =
+    req("data", ParamKind::Text, "The PNG or JPEG file in base64.", "El archivo PNG o JPEG en base64.");
+const SIDE: Param = opt(
+    "side",
+    ParamKind::Choice(fb::SIDES),
+    "Which side of the fabric (the front if left out).",
+    "Qué cara del tejido (el derecho si no se dice).",
+);
+const SLOT: Param =
+    opt("slot", ParamKind::Choice(mt::Slot::KEYS), "Which of its maps.", "Cuál de sus mapas.");
+const GRAPHIC: Param = req("graphic", ParamKind::Id, "The graphic's id.", "El id del gráfico.");
+const GRAPHICS: Param = req("graphics", ParamKind::Ids, "The graphics' ids.", "Los ids de los gráficos.");
+const ART_STYLE: Param =
+    req("style", ParamKind::Id, "The graphic style's id.", "El id del estilo de gráfico.");
+const FOLDER: Param = req("folder", ParamKind::Id, "The folder's id.", "El id de la carpeta.");
+const PRINT: Param = req("print", ParamKind::Id, "The print's id.", "El id del estampado.");
+const ART_FACE: Param = opt(
+    "face",
+    ParamKind::Choice(t::Face::KEYS),
+    "On the front, the back or both.",
+    "Por el derecho, el revés o ambos.",
+);
+/// What a material can be told.
+const MATERIAL: [Param; 33] = [
+    opt("kind", ParamKind::Choice(mt::Kind::KEYS), "How it answers the light.", "Cómo responde a la luz."),
+    opt("metalness", ParamKind::Number, "0 is cloth, 1 is metal.", "0 es tela, 1 es metal."),
+    opt(
+        "reflection",
+        ParamKind::Number,
+        "How much it reflects, 0 to 1; 0.5 is usual.",
+        "Cuánto refleja, de 0 a 1; 0,5 es lo normal.",
+    ),
+    opt("specular", ParamKind::Color, "Colour of what it reflects.", "Color de lo que refleja."),
+    opt("opacity", ParamKind::Number, "1 hides what is behind.", "1 oculta lo que hay detrás."),
+    opt(
+        "emission",
+        ParamKind::Color,
+        "Light it gives off; black is none.",
+        "Luz que emite; negro es ninguna.",
+    ),
+    opt("relief", ParamKind::Number, "Strength of the relief, 0 to 4.", "Fuerza del relieve, de 0 a 4."),
+    opt(
+        "height",
+        ParamKind::Length,
+        "What white is above black in the height map.",
+        "Lo que el blanco está sobre el negro en el mapa de altura.",
+    ),
+    opt(
+        "clip",
+        ParamKind::Number,
+        "There is no cloth where the height map is below this, 0 to 1.",
+        "No hay tela donde el mapa de altura baja de esto, de 0 a 1.",
+    ),
+    opt(
+        "rough_map",
+        ParamKind::Number,
+        "Strength of the roughness map, 0 to 2.",
+        "Fuerza del mapa de rugosidad, de 0 a 2.",
+    ),
+    opt(
+        "rough_invert",
+        ParamKind::Bool,
+        "Black is rough in the roughness map.",
+        "En el mapa de rugosidad, lo negro es lo rugoso.",
+    ),
+    opt(
+        "by_alpha",
+        ParamKind::Bool,
+        "Read the opacity map from its transparency.",
+        "Leer el mapa de opacidad de su transparencia.",
+    ),
+    opt(
+        "recolor",
+        ParamKind::Choice(mt::Recolor::KEYS),
+        "Keep the picture's colours, turn it grey, or switch it to the colour chosen.",
+        "Dejar los colores de la imagen, pasarla a gris o cambiarla al color elegido.",
+    ),
+    opt(
+        "shadow_intensity",
+        ParamKind::Number,
+        "In grey: the contrast of its shades, 0 to 4.",
+        "En gris: el contraste de sus sombras, de 0 a 4.",
+    ),
+    opt(
+        "shadow_brightness",
+        ParamKind::Number,
+        "In grey: how light they are, 0 to 4.",
+        "En gris: lo claras que son, de 0 a 4.",
+    ),
+    opt("wash", ParamKind::Choice(mt::Wash::KEYS), "Denim: how it was washed.", "Vaquero: cómo se lavó."),
+    opt(
+        "cycle",
+        ParamKind::Number,
+        "Denim: how long it was washed, 0 to 1.",
+        "Vaquero: cuánto se lavó, de 0 a 1.",
+    ),
+    opt(
+        "absorbency",
+        ParamKind::Number,
+        "Denim: how far the wash soaks in, 0 to 1.",
+        "Vaquero: cuánto penetra el lavado, de 0 a 1.",
+    ),
+    opt(
+        "concentration",
+        ParamKind::Number,
+        "Denim: strength of the wash, 0 to 1.",
+        "Vaquero: fuerza del lavado, de 0 a 1.",
+    ),
+    opt(
+        "absorption",
+        ParamKind::Number,
+        "Glass: how much of what is behind it keeps back, 0 to 1.",
+        "Vidrio: cuánto tapa de lo que hay detrás, de 0 a 1.",
+    ),
+    opt(
+        "hue_shift",
+        ParamKind::Angle,
+        "Iridescent: turns the hue of its colours.",
+        "Iridiscente: gira el tono de sus colores.",
+    ),
+    opt(
+        "weight",
+        ParamKind::Number,
+        "Iridescent: strength of its colours, 0 to 1.",
+        "Iridiscente: fuerza de sus colores, de 0 a 1.",
+    ),
+    opt(
+        "number",
+        ParamKind::Number,
+        "Glitter: how many particles, 0 to 100.",
+        "Purpurina: cuántas partículas, de 0 a 100.",
+    ),
+    opt(
+        "variation",
+        ParamKind::Number,
+        "Glitter: how much their colours differ, 0 to 1.",
+        "Purpurina: cuánto varían sus colores, de 0 a 1.",
+    ),
+    opt(
+        "hardness",
+        ParamKind::Number,
+        "Cartoon: how sharp the edge of the shadow is, 0 to 1.",
+        "Dibujo: lo nítido que es el borde de la sombra, de 0 a 1.",
+    ),
+    opt(
+        "shift",
+        ParamKind::Number,
+        "Cartoon: more shadow (up to 1) or less (down to -1).",
+        "Dibujo: más sombra (hasta 1) o menos (hasta -1).",
+    ),
+    opt(
+        "rim_power",
+        ParamKind::Number,
+        "Cartoon: how thin the light at the rim is.",
+        "Dibujo: lo fina que es la luz del contorno.",
+    ),
+    opt(
+        "rim_lift",
+        ParamKind::Number,
+        "Cartoon: how far in the light at the rim comes, 0 to 1.",
+        "Dibujo: cuánto entra la luz del contorno, de 0 a 1.",
+    ),
+    opt(
+        "color_1",
+        ParamKind::Color,
+        "Its colour number 1: iridescent 1 to 5, glitter 1, cartoon 1 (shadow) and 2 (rim).",
+        "Su color número 1: iridiscente del 1 al 5, purpurina 1, dibujo 1 (sombra) y 2 (contorno).",
+    ),
+    opt(
+        "color_2",
+        ParamKind::Color,
+        "Its colour number 2: iridescent 1 to 5, glitter 1, cartoon 1 (shadow) and 2 (rim).",
+        "Su color número 2: iridiscente del 1 al 5, purpurina 1, dibujo 1 (sombra) y 2 (contorno).",
+    ),
+    opt(
+        "color_3",
+        ParamKind::Color,
+        "Its colour number 3: iridescent 1 to 5, glitter 1, cartoon 1 (shadow) and 2 (rim).",
+        "Su color número 3: iridiscente del 1 al 5, purpurina 1, dibujo 1 (sombra) y 2 (contorno).",
+    ),
+    opt(
+        "color_4",
+        ParamKind::Color,
+        "Its colour number 4: iridescent 1 to 5, glitter 1, cartoon 1 (shadow) and 2 (rim).",
+        "Su color número 4: iridiscente del 1 al 5, purpurina 1, dibujo 1 (sombra) y 2 (contorno).",
+    ),
+    opt(
+        "color_5",
+        ParamKind::Color,
+        "Its colour number 5: iridescent 1 to 5, glitter 1, cartoon 1 (shadow) and 2 (rim).",
+        "Su color número 5: iridiscente del 1 al 5, purpurina 1, dibujo 1 (sombra) y 2 (contorno).",
+    ),
+];
+/// How large a picture is on the cloth.
+const PICTURE_SIZE: [Param; 4] = [
+    opt("width", ParamKind::Length, "Width of the picture on the cloth.", "Ancho de la imagen en la tela."),
+    opt("height", ParamKind::Length, "Its height.", "Su alto."),
+    opt(
+        "keep_ratio",
+        ParamKind::Bool,
+        "Change both when only one is given (default).",
+        "Cambiar los dos cuando solo se da uno (por defecto).",
+    ),
+    opt(
+        "scale",
+        ParamKind::Number,
+        "Makes it this many times as large.",
+        "Lo hace este número de veces mayor.",
+    ),
+];
+/// How it lies.
+const LAID: [Param; 9] = [
+    opt("angle", ParamKind::Angle, "Turn from the warp.", "Giro respecto a la urdimbre."),
+    opt("turn", ParamKind::Angle, "Turns it by this much more.", "Lo gira esto más."),
+    opt(
+        "x",
+        ParamKind::Length,
+        "Where its corner lies across the fabric.",
+        "Dónde cae su esquina a lo ancho del tejido.",
+    ),
+    opt("y", ParamKind::Length, "And along it.", "Y a lo largo."),
+    opt("flip_horizontal", ParamKind::Bool, "Mirrored left to right.", "Reflejada de izquierda a derecha."),
+    opt("flip_vertical", ParamKind::Bool, "Mirrored top to bottom.", "Reflejada de arriba abajo."),
+    opt(
+        "mapping",
+        ParamKind::Choice(&["repeat", "unified"]),
+        "Repeat it over the fabric, or lay it once over the sheet for textures (UV).",
+        "Repetirla en el tejido o extenderla una vez sobre la hoja de texturas (UV).",
+    ),
+    opt(
+        "repeat_u",
+        ParamKind::Number,
+        "How much of the sheet it covers across, 0 to 1.",
+        "Cuánto de la hoja cubre a lo ancho, de 0 a 1.",
+    ),
+    opt("repeat_v", ParamKind::Number, "And up, 0 to 1.", "Y a lo alto, de 0 a 1."),
+];
+
+/// Lists of arguments one after the other.
+const fn joined<const N: usize>(lists: &[&[Param]]) -> [Param; N] {
+    let mut out = [FABRIC; N];
+    let (mut n, mut i) = (0, 0);
+    while i < lists.len() {
+        let mut k = 0;
+        while k < lists[i].len() {
+            out[n] = lists[i][k];
+            n += 1;
+            k += 1;
+        }
+        i += 1;
+    }
+    assert!(n == N);
+    out
+}
+
+/// A material's own `height` is of its relief; where a size is given too, that one is of the picture.
+const fn material_without_height<const N: usize>() -> [Param; N] {
+    let mut out = [FABRIC; N];
+    let (mut n, mut k) = (0, 0);
+    while k < MATERIAL.len() {
+        if k != 7 {
+            out[n] = MATERIAL[k];
+            n += 1;
+        }
+        k += 1;
+    }
+    out
+}
+
+const M: usize = MATERIAL.len();
+const SET_MATERIAL: [Param; M + 2] = joined(&[&[FABRIC, SIDE], &MATERIAL]);
+const SET_TEXTURE: [Param; 15] = joined(&[&[FABRIC, SIDE], &PICTURE_SIZE, &LAID]);
+const FLAT: [Param; M - 1] = material_without_height();
+const UPDATE_STYLE: [Param; M + 16] = joined(&[
+    &[
+        ART_STYLE,
+        IMAGE_OPT,
+        NAME_OPT,
+        ITEM,
+        opt("technique", ParamKind::Choice(aw::Technique::KEYS), "What it is made with.", "Con qué se hace."),
+        opt("ink", ParamKind::Choice(aw::Ink::KEYS), "How its ink lies: as it is, taking the cloth's relief, cracked, worn off, or as a foil.", "Cómo queda la tinta: tal cual, con el relieve de la tela, agrietada, gastada o como lámina metálica."),
+        opt("color", ParamKind::Color, "Colour laid over the picture; white leaves it as it is.", "Color sobre la imagen; el blanco la deja como es."),
+        opt("roughness", ParamKind::Number, "0 shines, 1 is matte.", "0 brilla, 1 es mate."),
+        opt("locked", ParamKind::Bool, "Keep its size.", "Mantener su tamaño."),
+        opt("note", ParamKind::Text, "A description.", "Una descripción."),
+        opt("field", ParamKind::Text, "Name of a field of your own.", "Nombre de un campo propio."),
+        opt("value", ParamKind::Text, "What it says; nothing removes it.", "Lo que dice; vacío lo quita."),
+        opt("original_size", ParamKind::Bool, "Back to the size the picture came in.", "Volver al tamaño con que vino la imagen."),
+    ],
+    &PICTURE_SIZE,
+    &FLAT,
+]);
+const UPDATE_PRINT: [Param; M + 21] = joined(&[
+    &[
+        PRINT,
+        IMAGE_OPT,
+        NAME_OPT,
+        ART_FACE,
+        opt(
+            "repeat",
+            ParamKind::Choice(aw::Repeat::KEYS),
+            "How its images follow each other.",
+            "Cómo se siguen sus imágenes.",
+        ),
+        opt("space_x", ParamKind::Length, "Between images, across.", "Entre imágenes, a lo ancho."),
+        opt("space_y", ParamKind::Length, "Between images, along.", "Entre imágenes, a lo largo."),
+        opt("shift_x", ParamKind::Length, "Moves the print across.", "Desplaza el estampado a lo ancho."),
+        opt("shift_y", ParamKind::Length, "Moves the print along.", "Desplaza el estampado a lo largo."),
+        opt("color", ParamKind::Color, "Colour laid over the picture.", "Color sobre la imagen."),
+        opt("roughness", ParamKind::Number, "0 shines, 1 is matte.", "0 brilla, 1 es mate."),
+        opt(
+            "blend",
+            ParamKind::Bool,
+            "Take the cloth's relief and shine.",
+            "Tomar el relieve y el brillo de la tela.",
+        ),
+    ],
+    &PICTURE_SIZE,
+    &[LAID[0], LAID[1], LAID[2], LAID[3], LAID[4], LAID[5]],
+    &FLAT,
+]);
+
 macro_rules! command {
     ($id:literal, $effect:ident, [$en:literal, $es:literal], [$aen:literal, $aes:literal], [$($p:expr),* $(,)?], [$($c:literal),* $(,)?]) => {
         CommandSpec { id: $id, title: ($en, $es), about: ($aen, $aes), params: &[$($p),*], effect: Effect::$effect, catalog: &[$($c),*] }
+    };
+    ($id:literal, $effect:ident, [$en:literal, $es:literal], [$aen:literal, $aes:literal], $list:ident, [$($c:literal),* $(,)?]) => {
+        CommandSpec { id: $id, title: ($en, $es), about: ($aen, $aes), params: &$list, effect: Effect::$effect, catalog: &[$($c),*] }
     };
 }
 
@@ -728,6 +1058,9 @@ pub const COMMANDS: &[CommandSpec] = &[
          opt("shear", ParamKind::Number, "Resistance to stretching on the bias.", "Resistencia al estiramiento al bies."),
          opt("bend_weft", ParamKind::Number, "Resistance to bending across.", "Resistencia a doblarse a lo ancho."),
          opt("bend_warp", ParamKind::Number, "Resistance to bending along.", "Resistencia a doblarse a lo largo."),
+         opt("bend_bias", ParamKind::Number, "Resistance to bending on the bias.", "Resistencia a doblarse al bies."),
+         opt("bias_from_threads", ParamKind::Bool, "Leave the bias to what the two directions give.", "Dejar el bies a lo que den las dos direcciones."),
+         opt("damping", ParamKind::Number, "How much of its own movement it loses, 0 to 100.", "Cuánto de su propio movimiento pierde, de 0 a 100."),
          opt("friction", ParamKind::Number, "Grip on the body, 0 to 1.", "Agarre sobre el cuerpo, de 0 a 1."),
          opt("weave", ParamKind::Choice(WEAVES), "How its threads cross; smooth has none.", "Cómo se cruzan los hilos; smooth no tiene."),
          opt("weft_color", ParamKind::Color, "Colour of the crossing threads.", "Color de los hilos de la trama."),
@@ -743,6 +1076,236 @@ pub const COMMANDS: &[CommandSpec] = &[
         ["Lists the fabrics to start from: Looma's own and the soft materials of Repackshot.", "Lista los tejidos de los que partir: los de Looma y los materiales blandos de Repackshot."], [], ["fabric.bundled-library"]),
     command!("fabric.delete", Edit, ["Delete fabric", "Eliminar tejido"],
         ["Removes a fabric; patterns cut from it move to the first fabric left.", "Elimina un tejido; los patrones cortados de él pasan al primer tejido restante."], [FABRIC], ["fabric.delete"]),
+    // ---- what fabrics look like (session/fabrics.rs) -------------------------------------------
+    command!("image.add", Edit, ["Add picture", "Añadir imagen"],
+        ["Keeps a PNG or JPEG picture in the project, once, for fabrics and graphics to use.", "Guarda una imagen PNG o JPEG en el proyecto, una sola vez, para que la usen tejidos y gráficos."],
+        [IMAGE_DATA, opt("name", ParamKind::Text, "The file's name.", "El nombre del archivo.")],
+        []),
+    command!("image.replace", Edit, ["Replace picture", "Sustituir imagen"],
+        ["Puts another file in the place of a picture, wherever it is shown.", "Pone otro archivo en el lugar de una imagen, en todos los sitios donde se ve."],
+        [IMAGE, IMAGE_DATA, NAME_OPT],
+        []),
+    command!("image.rename", Edit, ["Rename picture", "Renombrar imagen"],
+        ["Renames a picture of the project.", "Cambia el nombre de una imagen del proyecto."],
+        [IMAGE, req("name", ParamKind::Text, "The new name.", "El nombre nuevo.")],
+        []),
+    command!("image.delete", Edit, ["Delete picture", "Eliminar imagen"],
+        ["Takes a picture that nothing shows out of the project.", "Quita del proyecto una imagen que nada muestra."],
+        [IMAGE],
+        []),
+    command!("image.clean", Edit, ["Remove unused pictures", "Quitar imágenes sin usar"],
+        ["Takes every picture that nothing shows out of the project.", "Quita del proyecto todas las imágenes que nada muestra."],
+        [],
+        []),
+    command!("image.file", Query, ["Picture as a file", "Imagen como archivo"],
+        ["The file of a picture of the project.", "El archivo de una imagen del proyecto."],
+        [IMAGE, opt("png", ParamKind::Bool, "As a PNG whatever it was (default).", "Como PNG, sea cual fuera (por defecto).")],
+        []),
+    command!("fabric.set-map", Edit, ["Set fabric map", "Poner mapa al tejido"],
+        ["Puts a picture on a side of a fabric as its colour, relief, roughness, metalness, opacity, height or wash map; without a picture, takes it off.", "Pone una imagen en una cara de un tejido como su mapa de color, relieve, rugosidad, metal, opacidad, altura o lavado; sin imagen, lo quita."],
+        [FABRIC, SIDE, SLOT, IMAGE_OPT],
+        []),
+    command!("fabric.set-maps", Edit, ["Set fabric maps", "Poner mapas al tejido"],
+        ["Puts several pictures on a fabric at once, each as the map the end of its name says, as in Denim_NRM.png.", "Pone varias imágenes en un tejido a la vez, cada una como el mapa que dice el final de su nombre, como en Denim_NRM.png."],
+        [FABRIC, SIDE, req("images", ParamKind::Ids, "The pictures' ids.", "Los ids de las imágenes.")],
+        []),
+    command!("fabric.generate-maps", Edit, ["Make the other maps", "Crear los demás mapas"],
+        ["Guesses the relief, the height, the roughness and the other maps of a fabric from its colour picture.", "Deduce de la imagen de color de un tejido su relieve, su altura, su rugosidad y los demás mapas."],
+        [FABRIC, SIDE, SLOT],
+        []),
+    command!("fabric.set-texture", Edit, ["Lay fabric picture", "Colocar imagen del tejido"],
+        ["Sets how large the picture of a fabric is, how it is turned and mirrored, and where it starts; the roll repeats with it.", "Fija lo grande que es la imagen de un tejido, su giro, su reflejo y dónde empieza; el rollo se repite con ella."],
+        SET_TEXTURE,
+        []),
+    command!("fabric.set-material", Edit, ["Edit material", "Editar material"],
+        ["Changes what a side of a fabric is made of to the eye: its kind, metal, reflection, transparency, light, relief and colours.", "Cambia de qué parece hecha una cara de un tejido: su clase, metal, reflejo, transparencia, luz, relieve y colores."],
+        SET_MATERIAL,
+        []),
+    command!("fabric.set-side", Edit, ["Back and edge of fabric", "Revés y canto del tejido"],
+        ["Gives the back or the cut edge of a fabric a look of its own, changes it, or makes it like the front again.", "Da al revés o al canto de un tejido un aspecto propio, lo cambia o lo iguala otra vez al derecho."],
+        [FABRIC, SIDE, opt("own", ParamKind::Bool, "Whether it has a look of its own.", "Si tiene un aspecto propio."), opt("same_color", ParamKind::Bool, "Its colour follows the front's.", "Su color sigue al del derecho."), opt("color", ParamKind::Color, "Its colour.", "Su color."), opt("weft_color", ParamKind::Color, "Colour of its crossing threads.", "Color de sus hilos de trama."), opt("weave", ParamKind::Choice(WEAVES), "Its weave.", "Su ligamento."), opt("depth", ParamKind::Number, "Depth of the weave, 0 to 1.", "Profundidad del ligamento, de 0 a 1."), opt("fuzz", ParamKind::Number, "Loose fibres, 0 to 1.", "Pelusa, de 0 a 1."), opt("roughness", ParamKind::Number, "0 shines, 1 is matte.", "0 brilla, 1 es mate.")],
+        []),
+    command!("fabric.swap-sides", Edit, ["Swap front and back", "Intercambiar derecho y revés"],
+        ["Exchanges the front and the back of a fabric.", "Intercambia el derecho y el revés de un tejido."],
+        [FABRIC],
+        []),
+    command!("fabric.info", Edit, ["Fabric information", "Información del tejido"],
+        ["Writes the name, the item number, the classification, the supplier and the owner of a fabric.", "Escribe el nombre, el número de artículo, la clasificación, el proveedor y el propietario de un tejido."],
+        [FABRIC, NAME_OPT, ITEM, opt("classification", ParamKind::Text, "What it is made of and for.", "De qué y para qué es."), opt("supplier", ParamKind::Text, "Supplier.", "Proveedor."), opt("owner", ParamKind::Text, "Owner.", "Propietario.")],
+        []),
+    command!("fabric.duplicate", Edit, ["Duplicate fabric", "Duplicar tejido"],
+        ["Adds a fabric with everything another has, its prints included.", "Añade un tejido con todo lo que tiene otro, también sus estampados."],
+        [FABRIC],
+        []),
+    command!("fabric.assign", Edit, ["Cut pieces from fabric", "Cortar piezas del tejido"],
+        ["Cuts several pieces from a fabric.", "Corta varias piezas de un tejido."],
+        [FABRIC, PATTERNS],
+        []),
+    command!("fabric.assign-new", Edit, ["Cut pieces from a new fabric", "Cortar piezas de un tejido nuevo"],
+        ["Adds a fabric and cuts pieces from it.", "Añade un tejido y corta piezas de él."],
+        [PATTERNS, NAME_OPT],
+        []),
+    command!("fabric.reset", Edit, ["Reset fabric", "Restablecer tejido"],
+        ["Puts a fabric, or the one a piece is cut from, back to how a new one is.", "Devuelve un tejido, o el de una pieza, a como es uno nuevo."],
+        [opt("fabric", ParamKind::Id, "The fabric's id.", "El id del tejido."), opt("pattern", ParamKind::Id, "Or a piece cut from it.", "O una pieza cortada de él.")],
+        []),
+    command!("fabric.replace", Edit, ["Replace fabric", "Sustituir tejido"],
+        ["Cuts everything that was cut from a fabric from another.", "Corta de otro tejido todo lo que se cortaba de uno."],
+        [FABRIC, req("with", ParamKind::Id, "The other fabric.", "El otro tejido."), opt("delete", ParamKind::Bool, "Delete the first one.", "Eliminar el primero.")],
+        []),
+    command!("fabric.file", Query, ["Fabric as a file", "Tejido como archivo"],
+        ["The text of a file with a fabric, or with all of them, and the pictures they need.", "El texto de un archivo con un tejido, o con todos, y las imágenes que necesitan."],
+        [opt("fabric", ParamKind::Id, "Only this one.", "Solo este.")],
+        []),
+    command!("fabric.read-file", Query, ["Look into fabric file", "Ver archivo de tejido"],
+        ["Lists the fabrics of a file without bringing them in.", "Lista los tejidos de un archivo sin traerlos."],
+        [req("text", ParamKind::Text, "The file's text.", "El texto del archivo.")],
+        []),
+    command!("fabric.load", Edit, ["Open fabric file", "Abrir archivo de tejido"],
+        ["Brings the fabrics of a file into the list or, given a fabric, gives it what the file has, or only some parts of it.", "Trae los tejidos de un archivo a la lista o, dado un tejido, le da lo que tiene el archivo, o solo algunas partes."],
+        [req("text", ParamKind::Text, "The file's text.", "El texto del archivo."), opt("fabric", ParamKind::Id, "The fabric to change.", "El tejido que cambia."), opt("parts", ParamKind::Text, "What to take, with commas: all, physical, look, front, back, edge, info.", "Qué tomar, con comas: all, physical, look, front, back, edge, info."), opt("folder", ParamKind::Id, "Put them in this folder.", "Ponerlos en esta carpeta.")],
+        []),
+    command!("fabric.add-folder", Edit, ["New fabric folder", "Nueva carpeta de tejidos"],
+        ["Adds a folder to the list of fabrics.", "Añade una carpeta a la lista de tejidos."],
+        [NAME_OPT],
+        []),
+    command!("fabric.rename-folder", Edit, ["Rename fabric folder", "Renombrar carpeta de tejidos"],
+        ["Renames a folder of fabrics.", "Cambia el nombre de una carpeta de tejidos."],
+        [FOLDER, req("name", ParamKind::Text, "The new name.", "El nombre nuevo.")],
+        []),
+    command!("fabric.delete-folder", Edit, ["Delete fabric folder", "Eliminar carpeta de tejidos"],
+        ["Removes a folder; its fabrics stay in the list.", "Quita una carpeta; sus tejidos siguen en la lista."],
+        [FOLDER],
+        []),
+    command!("fabric.set-folder", Edit, ["Move fabric to folder", "Mover tejido a carpeta"],
+        ["Puts a fabric in a folder, or in none.", "Pone un tejido en una carpeta, o en ninguna."],
+        [FABRIC, opt("folder", ParamKind::Id, "The folder; none takes it out.", "La carpeta; ninguna lo saca.")],
+        []),
+    command!("fabric.drawing", Query, ["How fabrics are drawn", "Cómo se dibujan los tejidos"],
+        ["Everything that is drawn on the cloth of each piece, as data: materials, pictures, graphics and prints.", "Todo lo que se dibuja en la tela de cada pieza, como datos: materiales, imágenes, gráficos y estampados."],
+        [opt("colorway", ParamKind::Id, "As it is in this colourway.", "Como es en este color.")],
+        []),
+    command!("fabric.design", Query, ["Design of fabric", "Dibujo del tejido"],
+        ["The picture of a fabric for who lays pieces on it: its repeat on the roll and where on each piece a repeat starts.", "La imagen de un tejido para quien coloca piezas encima: cómo se repite en el rollo y dónde empieza una repetición en cada pieza."],
+        [FABRIC],
+        []),
+    command!("texture.move", Edit, ["Move fabric on piece", "Mover el tejido en la pieza"],
+        ["Slides the design of the fabric over one piece; the others keep theirs.", "Desliza el dibujo del tejido sobre una pieza; las demás conservan el suyo."],
+        [PATTERN, opt("dx", ParamKind::Length, "Shift on the pattern, x.", "Desplazamiento en el patrón, x."), opt("dy", ParamKind::Length, "Shift on the pattern, y.", "Desplazamiento en el patrón, y."), opt("x", ParamKind::Length, "Or its place across the fabric.", "O su lugar a lo ancho del tejido."), opt("y", ParamKind::Length, "And along it.", "Y a lo largo.")],
+        []),
+    command!("texture.turn", Edit, ["Turn fabric on piece", "Girar el tejido en la pieza"],
+        ["Turns the grain of a piece, and with it what is on the fabric; the cloth then hangs by it.", "Gira el hilo de una pieza y, con él, lo que hay en el tejido; la tela cae según él."],
+        [PATTERN, opt("angle", ParamKind::Angle, "The grain's angle.", "El ángulo del hilo."), opt("by", ParamKind::Angle, "Or turn it by this much.", "O girarlo esto.")],
+        []),
+    command!("texture.reset-angle", Edit, ["Straighten fabric on piece", "Enderezar el tejido en la pieza"],
+        ["Puts the grain of a piece straight again.", "Vuelve a poner recto el hilo de una pieza."],
+        [PATTERN, opt("place", ParamKind::Bool, "Put the design back where it was too.", "Devolver también el dibujo a su sitio.")],
+        []),
+    command!("texture.align-grain", Edit, ["Align grain", "Alinear el hilo"],
+        ["Turns the grain of pieces along the table's x or y, or to an angle.", "Gira el hilo de las piezas según el eje x o y de la mesa, o a un ángulo."],
+        [PATTERNS, opt("axis", ParamKind::Choice(fb::AXES), "The table's y (default) or x, or an angle of your own.", "El eje y de la mesa (por defecto) o el x, o un ángulo propio."), opt("angle", ParamKind::Angle, "With custom: degrees from the table's y.", "Con custom: grados desde el eje y de la mesa.")],
+        []),
+    command!("texture.match", Edit, ["Match design over seam", "Casar el dibujo en la costura"],
+        ["Lays the fabric on a piece so that its design goes on over a seam from the piece beside it.", "Coloca el tejido en una pieza de modo que su dibujo continúe en la costura el de la pieza contigua."],
+        [PATTERN, POINT, opt("to_pattern", ParamKind::Id, "Match this piece instead of the one sewn to it.", "Casar con esta pieza en vez de con la cosida."), opt("to_point", ParamKind::Id, "And this edge of it.", "Y con este borde suyo.")],
+        []),
+    command!("pattern.set-thickness", Edit, ["Added thickness", "Grosor añadido"],
+        ["What pieces add to the thickness of their fabric: when it is drawn thick, and to the distance cloth keeps.", "Lo que añaden las piezas al grosor de su tejido: al dibujarlo con grosor, y a la distancia que guarda la tela."],
+        [PATTERNS, opt("drawn", ParamKind::Length, "Drawn thickness added.", "Grosor dibujado añadido."), opt("collision", ParamKind::Length, "Distance added between cloths.", "Distancia añadida entre telas.")],
+        []),
+    command!("graphic.add", Edit, ["Add graphic", "Añadir gráfico"],
+        ["Places a picture, or a graphic style, on a piece.", "Pone una imagen, o un estilo de gráfico, en una pieza."],
+        [PATTERN, IMAGE_OPT, opt("style", ParamKind::Id, "Or a style there is already.", "O un estilo que ya existe."), AT_X, AT_Y, opt("width", ParamKind::Length, "Its width.", "Su ancho."), opt("height", ParamKind::Length, "Its height.", "Su alto."), opt("keep_ratio", ParamKind::Bool, "Change both when only one is given (default).", "Cambiar los dos cuando solo se da uno (por defecto)."), opt("scale", ParamKind::Number, "Makes it this many times as large.", "Lo hace este número de veces mayor."),
+            ART_FACE],
+        []),
+    command!("graphic.update", Edit, ["Edit graphic", "Editar gráfico"],
+        ["Moves, turns, mirrors or resizes a graphic, or changes how it lies on its piece. Its size is its style's.", "Mueve, gira, refleja o redimensiona un gráfico, o cambia cómo está en su pieza. Su tamaño es el de su estilo."],
+        [GRAPHIC, opt("pattern", ParamKind::Id, "Put it on this piece.", "Ponerlo en esta pieza."), opt("x", ParamKind::Length, "Its middle on the pattern, x.", "Su centro en el patrón, x."), opt("y", ParamKind::Length, "Its middle on the pattern, y.", "Su centro en el patrón, y."), opt("angle", ParamKind::Angle, "Its turn.", "Su giro."), opt("width", ParamKind::Length, "Width of its style.", "Ancho de su estilo."), opt("height", ParamKind::Length, "Height of its style.", "Alto de su estilo."), opt("keep_ratio", ParamKind::Bool, "Change both when only one is given (default).", "Cambiar los dos cuando solo se da uno (por defecto)."), opt("scale", ParamKind::Number, "Makes its style this many times as large.", "Hace su estilo este número de veces mayor."), opt("flip_horizontal", ParamKind::Bool, "Mirrored left to right.", "Reflejado de izquierda a derecha."), opt("flip_vertical", ParamKind::Bool, "Mirrored top to bottom.", "Reflejado de arriba abajo."), ART_FACE, opt("tile", ParamKind::Choice(aw::Tile::KEYS), "Copies of it: in a row, in a column or all over the piece.", "Copias: en fila, en columna o por toda la pieza."), opt("lift", ParamKind::Length, "Away from the cloth, up to 20 mm.", "Separación de la tela, hasta 20 mm."), opt("over_seams", ParamKind::Bool, "Go on over the seams of the piece.", "Continuar por encima de las costuras de la pieza."), opt("locked", ParamKind::Bool, "Keep it where it is.", "Dejarlo donde está."), opt("pinned", ParamKind::Bool, "Hold it in its place in its group.", "Sujetarlo en su lugar dentro de su grupo.")],
+        []),
+    command!("graphic.move", Edit, ["Move graphics", "Mover gráficos"],
+        ["Moves, turns and scales graphics together, with the groups they are in.", "Mueve, gira y escala gráficos juntos, con los grupos en que están."],
+        [GRAPHICS, opt("dx", ParamKind::Length, "Shift on the pattern, x.", "Desplazamiento en el patrón, x."), opt("dy", ParamKind::Length, "Shift on the pattern, y.", "Desplazamiento en el patrón, y."), opt("turn", ParamKind::Angle, "Degrees to turn.", "Grados de giro."), opt("scale", ParamKind::Number, "How many times as large.", "Cuántas veces mayor."), opt("alone", ParamKind::Bool, "Leave the rest of the group where it is.", "Dejar el resto del grupo donde está.")],
+        []),
+    command!("graphic.measures", Query, ["Where a graphic is", "Dónde está un gráfico"],
+        ["The distances from a graphic, and from its middle, to the outline of its piece.", "Las distancias de un gráfico, y de su centro, al contorno de su pieza."],
+        [GRAPHIC],
+        []),
+    command!("graphic.measure", Edit, ["Place graphic by distances", "Colocar gráfico por distancias"],
+        ["Puts a graphic at some distances from the outline of its piece.", "Pone un gráfico a ciertas distancias del contorno de su pieza."],
+        [GRAPHIC, opt("from", ParamKind::Choice(&["outline", "centre"]), "Counted from its own outline (default) or its middle.", "Contadas desde su contorno (por defecto) o su centro."), opt("left", ParamKind::Length, "To the left.", "A la izquierda."), opt("right", ParamKind::Length, "To the right.", "A la derecha."), opt("up", ParamKind::Length, "Upwards.", "Hacia arriba."), opt("down", ParamKind::Length, "Downwards.", "Hacia abajo.")],
+        []),
+    command!("graphic.crop", Edit, ["Crop graphic", "Recortar gráfico"],
+        ["Shows only a part of a graphic, or more than it, as shares of the picture from its top left corner. The picture itself stays whole.", "Muestra solo una parte de un gráfico, o más que él, en partes de la imagen desde su esquina superior izquierda. La imagen sigue entera."],
+        [GRAPHIC, opt("left", ParamKind::Number, "Left side, 0 to 1 inside the picture.", "Lado izquierdo, de 0 a 1 dentro de la imagen."), opt("top", ParamKind::Number, "Top side.", "Lado superior."), opt("right", ParamKind::Number, "Right side.", "Lado derecho."), opt("bottom", ParamKind::Number, "Bottom side.", "Lado inferior."), opt("on", ParamKind::Bool, "Whether the crop is on.", "Si el recorte está puesto."), opt("fill", ParamKind::Choice(aw::Fill::KEYS), "What is outside the picture.", "Qué hay fuera de la imagen."), opt("fill_color", ParamKind::Color, "Its colour, when it is one.", "Su color, si lo es.")],
+        []),
+    command!("graphic.order", Edit, ["Order graphic", "Ordenar gráfico"],
+        ["Puts a graphic over or under the others of its piece.", "Pone un gráfico sobre o bajo los demás de su pieza."],
+        [GRAPHIC, opt("to", ParamKind::Choice(fb::ORDERS), "Where it goes.", "Dónde va.")],
+        []),
+    command!("graphic.duplicate", Edit, ["Duplicate graphics", "Duplicar gráficos"],
+        ["Copies graphics, or their mirror image, to a place of the same piece or of another.", "Copia gráficos, o su imagen reflejada, a un lugar de la misma pieza o de otra."],
+        [GRAPHICS, opt("pattern", ParamKind::Id, "The piece they go to.", "La pieza a la que van."), opt("x", ParamKind::Length, "Where the first one goes, x.", "Dónde va el primero, x."), opt("y", ParamKind::Length, "Where the first one goes, y.", "Dónde va el primero, y."), opt("mirror", ParamKind::Bool, "Mirrored.", "Reflejados.")],
+        []),
+    command!("graphic.to-twin", Edit, ["Graphic on linked piece", "Gráfico en la pieza vinculada"],
+        ["Puts a copy of a graphic at the same place of the linked piece.", "Pone una copia de un gráfico en el mismo lugar de la pieza vinculada."],
+        [GRAPHIC],
+        []),
+    command!("graphic.delete", Edit, ["Delete graphics", "Eliminar gráficos"],
+        ["Takes graphics off their pieces; the style stays.", "Quita gráficos de sus piezas; el estilo se queda."],
+        [GRAPHICS],
+        []),
+    command!("graphic.set-size-style", Edit, ["Graphic of a size", "Gráfico de una talla"],
+        ["Shows another graphic style in one size of the piece; without one, the same as in the others.", "Muestra otro estilo de gráfico en una talla de la pieza; sin él, el mismo que en las demás."],
+        [GRAPHIC, SIZE, opt("style", ParamKind::Id, "The style for that size.", "El estilo para esa talla.")],
+        []),
+    command!("graphic.trace", Edit, ["Trace graphic", "Calcar gráfico"],
+        ["Draws the outline of the artwork as a shape inside the piece.", "Dibuja el contorno del motivo como una figura dentro de la pieza."],
+        [GRAPHIC, opt("tolerance", ParamKind::Length, "How closely it is followed.", "Con qué precisión se sigue.")],
+        []),
+    command!("graphic.group", Edit, ["Group graphics", "Agrupar gráficos"],
+        ["Makes a group of graphics of one piece, which then move together.", "Hace un grupo con gráficos de una pieza, que desde entonces se mueven juntos."],
+        [GRAPHICS, NAME_OPT],
+        []),
+    command!("graphic.update-group", Edit, ["Edit graphic group", "Editar grupo de gráficos"],
+        ["Renames a group, holds its members where they are in it, or adds more.", "Cambia el nombre de un grupo, sujeta a sus miembros en él o añade más."],
+        [req("group", ParamKind::Id, "The group's id.", "El id del grupo."), NAME_OPT, opt("locked", ParamKind::Bool, "Hold its members.", "Sujetar a sus miembros."), opt("graphics", ParamKind::Ids, "Graphics that join it.", "Gráficos que se unen.")],
+        []),
+    command!("graphic.ungroup", Edit, ["Ungroup graphics", "Desagrupar gráficos"],
+        ["Undoes a group; its graphics stay.", "Deshace un grupo; sus gráficos se quedan."],
+        [req("group", ParamKind::Id, "The group's id.", "El id del grupo.")],
+        []),
+    command!("graphic.add-style", Edit, ["New graphic style", "Nuevo estilo de gráfico"],
+        ["Makes a graphic style from a picture, to be placed later.", "Hace un estilo de gráfico con una imagen, para ponerlo después."],
+        [IMAGE],
+        []),
+    command!("graphic.update-style", Edit, ["Edit graphic style", "Editar estilo de gráfico"],
+        ["Changes a graphic style, and with it everything that shows it: size, colour, material, ink and what is written about it.", "Cambia un estilo de gráfico y, con él, todo lo que lo muestra: tamaño, color, material, tinta y lo que se anota de él."],
+        UPDATE_STYLE,
+        []),
+    command!("graphic.delete-style", Edit, ["Delete graphic style", "Eliminar estilo de gráfico"],
+        ["Removes a graphic style and what shows it.", "Quita un estilo de gráfico y lo que lo muestra."],
+        [ART_STYLE],
+        []),
+    command!("graphic.pick", Query, ["Graphics at a place", "Gráficos en un lugar"],
+        ["The graphics at a place of a piece, from the one on top.", "Los gráficos en un lugar de una pieza, desde el de arriba."],
+        [PATTERN, req("x", ParamKind::Length, "The place, x.", "El lugar, x."), req("y", ParamKind::Length, "The place, y.", "El lugar, y.")],
+        []),
+    command!("print.add", Edit, ["Add print", "Añadir estampado"],
+        ["Prints a picture all over a fabric, over what it has.", "Estampa una imagen por todo un tejido, sobre lo que tiene."],
+        [FABRIC, IMAGE],
+        []),
+    command!("print.update", Edit, ["Edit print", "Editar estampado"],
+        ["Changes a print: its face, how its images follow each other, its size, place and material.", "Cambia un estampado: su cara, cómo se siguen sus imágenes, su tamaño, lugar y material."],
+        UPDATE_PRINT,
+        []),
+    command!("print.duplicate", Edit, ["Duplicate print", "Duplicar estampado"],
+        ["Copies a print, on its fabric or on another.", "Copia un estampado, en su tejido o en otro."],
+        [PRINT, opt("fabric", ParamKind::Id, "The fabric it goes to.", "El tejido al que va.")],
+        []),
+    command!("print.delete", Edit, ["Delete print", "Eliminar estampado"],
+        ["Takes a print off its fabric.", "Quita un estampado de su tejido."],
+        [PRINT],
+        []),
     // ---- trims (session/trims.rs) -----------------------------------------------------------
     command!("trim-style.add", Edit, ["New trim style", "Nuevo estilo de avío"],
         ["Adds a style of button, buttonhole, snap, topstitch or zipper, like the default one. What uses a style changes with it.", "Añade un estilo de botón, ojal, broche, pespunte o cremallera, como el de por defecto. Lo que usa un estilo cambia con él."],

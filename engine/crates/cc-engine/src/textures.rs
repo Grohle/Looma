@@ -98,14 +98,16 @@ pub enum Recipe {
 #[derive(Debug, Default)]
 pub struct Store {
     /// What was decoded, with the file it was of: an id can come again after an undo.
-    decoded: Vec<(Arc<[u8]>, u64, Arc<Pixels>)>,
+    decoded: Vec<(Arc<[u8]>, Arc<Pixels>)>,
+    /// What each file is called, which is asked again and again.
+    hashes: Vec<(Arc<[u8]>, u64)>,
     made: Vec<(String, Arc<Texture>)>,
     /// What the last drawing asked for.
     recipes: Vec<(String, Recipe)>,
 }
 
-/// Bytes of pixels kept ready.
-const KEPT: usize = 96 << 20;
+/// Bytes of pixels kept ready: less in a browser, which keeps its own copies and may be a phone's.
+const KEPT: usize = if cfg!(target_arch = "wasm32") { 24 << 20 } else { 96 << 20 };
 
 fn trim<T>(list: &mut Vec<T>, size: impl Fn(&T) -> usize) {
     // The newest are at the end.
@@ -124,31 +126,31 @@ fn hash(data: &[u8]) -> u64 {
 }
 
 impl Store {
-    fn entry(&mut self, image: &Image) -> Option<(u64, Arc<Pixels>)> {
+    pub fn remember(&mut self, image: &Image, pixels: Pixels) {
+        self.decoded.push((image.data.clone(), Arc::new(pixels)));
+        trim(&mut self.decoded, |d| d.1.rgba.len());
+    }
+
+    pub fn pixels(&mut self, art: &Artwork, id: Option<Id>) -> Option<Arc<Pixels>> {
+        let image = art.image(id?)?;
         if let Some(at) = self.decoded.iter().position(|d| Arc::ptr_eq(&d.0, &image.data)) {
             let found = self.decoded.remove(at);
             self.decoded.push(found);
         } else {
-            let pixels = image::decode(&image.data).ok()?.pixels;
-            self.remember(image, pixels);
+            self.remember(image, image::decode(&image.data).ok()?.pixels);
         }
-        self.decoded.last().map(|d| (d.1, d.2.clone()))
-    }
-
-    pub fn remember(&mut self, image: &Image, pixels: Pixels) {
-        self.decoded.push((image.data.clone(), hash(&image.data), Arc::new(pixels)));
-        trim(&mut self.decoded, |d| d.2.rgba.len());
-    }
-
-    pub fn pixels(&mut self, art: &Artwork, id: Option<Id>) -> Option<Arc<Pixels>> {
-        self.entry(art.image(id?)?).map(|e| e.1)
+        self.decoded.last().map(|d| d.1.clone())
     }
 
     fn hash(&mut self, art: &Artwork, id: Option<Id>) -> Option<u64> {
         let image = art.image(id?)?;
-        // Without decoding it again only to know its name.
-        let known = self.decoded.iter().find(|d| Arc::ptr_eq(&d.0, &image.data)).map(|d| d.1);
-        Some(known.unwrap_or_else(|| hash(&image.data)))
+        if let Some(known) = self.hashes.iter().find(|h| Arc::ptr_eq(&h.0, &image.data)) {
+            return Some(known.1);
+        }
+        // Those of pictures that are gone would keep their files alive.
+        self.hashes.retain(|h| art.images.iter().any(|i| Arc::ptr_eq(&h.0, &i.data)));
+        self.hashes.push((image.data.clone(), hash(&image.data)));
+        self.hashes.last().map(|h| h.1)
     }
 
     /// The name of what a recipe makes; nothing when the material has no such sheet.

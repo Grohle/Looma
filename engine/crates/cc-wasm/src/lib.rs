@@ -41,6 +41,10 @@ pub struct Engine {
     body_version: u32,
     /// Which of the session's meshes the buffers hold.
     body_stamp: Option<u32>,
+    body_avatar: Option<cc_core::doc::Avatar>,
+    /// The picture asked for last, and how wide and high it is.
+    sheet: Vec<u8>,
+    sheet_size: [u32; 2],
 }
 
 impl Default for Engine {
@@ -78,7 +82,22 @@ impl Engine {
             body_triangles: Vec::new(),
             body_version: 0,
             body_stamp: None,
+            body_avatar: None,
+            sheet: Vec::new(),
+            sheet_size: [0; 2],
         }
+    }
+
+    /// Makes a picture that `fabric.drawing` or `fabric.design` named, four bytes a pixel. Returns whether
+    /// there is one; the page copies it and lets it go with an empty key.
+    pub fn sheet(&mut self, key: &str) -> bool {
+        let made = if key.is_empty() { None } else { self.session.sheet(key) };
+        self.sheet = Vec::new();
+        self.sheet_size = [0; 2];
+        let Some(p) = made else { return false };
+        self.sheet_size = [p.width, p.height];
+        self.sheet = p.rgba;
+        true
     }
 
     /// Runs `{"command": id, "args": {...}}`. The result buffer then holds
@@ -227,6 +246,14 @@ impl Engine {
                 .with("fabric", r.fabric.into())
                 .with("firstTriangle", r.first_triangle.into())
                 .with("triangles", r.triangles.into())
+                .with(
+                    "parts",
+                    if r.parts[0] == u32::MAX {
+                        Json::Null
+                    } else {
+                        Json::Arr(r.parts.iter().map(|&p| p.into()).collect())
+                    },
+                )
         });
         self.result = Json::Arr(runs.collect()).to_compact().into_bytes();
         self.cloth_version
@@ -515,6 +542,30 @@ mod ffi {
     #[no_mangle]
     pub extern "C" fn cc_trims_triangles() -> *const u32 {
         engine().trim_triangles.as_ptr()
+    }
+
+    /// # Safety
+    /// `ptr` must point to `len` readable bytes.
+    #[no_mangle]
+    pub unsafe extern "C" fn cc_sheet(ptr: *const u8, len: usize) -> u32 {
+        // SAFETY: by this function's contract the bytes are readable for the call.
+        let bytes = unsafe { std::slice::from_raw_parts(ptr, len) };
+        u32::from(engine().sheet(std::str::from_utf8(bytes).unwrap_or("")))
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_sheet_pixels() -> *const u8 {
+        engine().sheet.as_ptr()
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_sheet_width() -> u32 {
+        engine().sheet_size[0]
+    }
+
+    #[no_mangle]
+    pub extern "C" fn cc_sheet_height() -> u32 {
+        engine().sheet_size[1]
     }
 
     #[no_mangle]

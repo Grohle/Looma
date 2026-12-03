@@ -12,7 +12,7 @@ mod preferences;
 use super::{ray, Session};
 use crate::command::{Args, CommandError, CommandResult};
 use crate::look::{self, Look, Map, FIT, GARMENT, MAPS, STEPS};
-use crate::render::{Camera, Material};
+use crate::render::Camera;
 pub use arrange::ORIENTATIONS;
 use cc_core::doc::{Avatar, Fabric, Id, Solver};
 use cc_core::json::Json;
@@ -86,19 +86,9 @@ pub struct Run {
     pub fabric: Id,
     pub first_triangle: u32,
     pub triangles: u32,
-}
-
-/// How a fabric takes the light.
-pub(super) fn material(f: &Fabric) -> Material {
-    Material {
-        warp: f.color,
-        weft: f.look.weft_color,
-        weave: crate::render::weave_number(f.look.weave),
-        threads_per_mm: f.look.threads_per_cm * 0.1,
-        depth: f.look.depth,
-        fuzz: f.look.fuzz,
-        roughness: f.look.roughness,
-    }
+    /// From which of its triangles on they are of the back, and from which of the cut edge: past the end
+    /// unless the cloth is drawn with its thickness.
+    pub parts: [u32; 2],
 }
 
 /// Passes of the solver in a frame while the cloth is settled to be read. With the dozen it is draped
@@ -282,9 +272,14 @@ impl Session {
             let range = piece.first_triangle as usize..(piece.first_triangle + piece.triangle_count) as usize;
             let triangles = &cloth.triangles[range];
             let first_triangle = d.triangles.len() as u32;
+            let mut parts = [u32::MAX; 2];
             if style == "thick" {
-                let half = self.doc.fabric(piece.fabric).unwrap_or(&fallback).thickness * 0.5;
+                let own = self.doc.artwork.piece(piece.pattern).drawn;
+                let half = (self.doc.fabric(piece.fabric).unwrap_or(&fallback).thickness + own) * 0.5;
                 thicken(&mut d, triangles, piece.first_point, piece.point_count, half, look.faces);
+                let sheet = triangles.len() as u32;
+                let sides = [sheet * u32::from(look.faces != 2), sheet * u32::from(look.faces != 1)];
+                parts = [sides[0], sides[0] + sides[1]];
             } else {
                 d.triangles.extend_from_slice(triangles);
             }
@@ -293,6 +288,7 @@ impl Session {
                 fabric: piece.fabric,
                 first_triangle,
                 triangles: d.triangles.len() as u32 - first_triangle,
+                parts,
             });
         }
         Some(d)
