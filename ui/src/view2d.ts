@@ -10,6 +10,7 @@ import { ArtTable } from './art-tools';
 import { paintPiece } from './dress';
 import type { EdgeRef, InnerData, PatternData, SeamData } from './engine';
 import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, dragHandle, type Drawn, edgesOf, type EdgeNodes, insertInner, locate, moveInner, type P, pathArgs, removeInner, setHandles, type Side } from './nodes';
+import { drawHolds } from './holds';
 import { askLength, type UnevenSeam, unevenSeams } from './panels/sewing';
 import { type EdgePlace, flipOf, gripSeam, moveGrip, pickSeam, type SeamGrip, sewAt, sidesOf, stretchOf } from './sewing';
 import { t } from './strings';
@@ -489,6 +490,7 @@ export class View2d {
     });
 
     this.trims.draw(ctx, path);
+    drawHolds(this.app, ctx, (q) => this.toScreen(q), this.ink);
     const drawing = ui.tool === 'direct' || ui.tool === 'pen' || ui.tool === 'add' || ui.tool === 'remove' || ui.tool === 'convert' || ui.tool === 'bend';
     const line = (from: P, to: P) => {
       path([from, to]);

@@ -13,7 +13,7 @@ type Stretch = (EdgeRef, [f32; 2]);
 
 impl Session {
     /// A stretch of an edge from a command's arguments: shares of the edge, the whole by default.
-    fn span(a: &Args<'_>, from: &str, to: &str) -> Result<[f32; 2], CommandError> {
+    pub(super) fn span(a: &Args<'_>, from: &str, to: &str) -> Result<[f32; 2], CommandError> {
         let (from, to) = (a.number(from, 0.0, 1.0)?.unwrap_or(0.0), a.number(to, 0.0, 1.0)?.unwrap_or(1.0));
         let span = [from.min(to), from.max(to)];
         if span[1] - span[0] < SHORTEST {
@@ -22,7 +22,7 @@ impl Session {
         Ok(span)
     }
 
-    fn known_edge(&self, e: EdgeRef) -> Result<(), CommandError> {
+    pub(super) fn known_edge(&self, e: EdgeRef) -> Result<(), CommandError> {
         let p = self.pattern(e.pattern)?;
         p.edge_slot(e.point).ok_or_else(|| CommandError::not_found("point", e.point))?;
         if p.inner.iter().any(|l| l.guide && l.points.iter().any(|q| q.id == e.point)) {
@@ -357,10 +357,29 @@ impl Session {
         // The mannequin's skin nearest to where the cloth is now.
         let placed = self.doc.start(self.pattern(pattern)?).at(at);
         let from = self.cloth.as_ref().and_then(|cloth| cloth.point_at(pattern, at)).unwrap_or(placed);
+        let from = self.cloth_now(pattern, at)?;
+        self.skin_near(from).map(TackEnd::Room)
+    }
+
+    /// Where a point of a piece is now: on the cloth, or before it is draped where the piece is arranged.
+    pub(super) fn cloth_now(
+        &self,
+        pattern: Id,
+        at: cc_core::math::Vec2,
+    ) -> Result<cc_core::math::Vec3, CommandError> {
+        let placed = self.pattern(pattern)?.placement.apply(at);
+        Ok(self.cloth.as_ref().and_then(|cloth| cloth.point_at(pattern, at)).unwrap_or(placed))
+    }
+
+    /// The mannequin's skin nearest to a place of the room.
+    pub(super) fn skin_near(
+        &mut self,
+        from: cc_core::math::Vec3,
+    ) -> Result<cc_core::math::Vec3, CommandError> {
         // Looked for on the mesh: the grid of distances ends a little way off the body.
         let skin = &self.ensure_body().mesh.positions;
         let nearest = skin.iter().min_by(|p, q| p.distance(from).total_cmp(&q.distance(from)));
-        nearest.map(|&p| TackEnd::Room(p)).ok_or_else(|| CommandError::refused("there is no mannequin"))
+        nearest.copied().ok_or_else(|| CommandError::refused("there is no mannequin"))
     }
 
     fn tack_add(&mut self, a: &Args<'_>) -> CommandResult {
@@ -373,7 +392,7 @@ impl Session {
         let to = self.tack_end(a, pattern, at)?;
         let id = self.doc.new_id();
         let thread = a.number("thread", 0.0, 1000.0)?.unwrap_or(0.0);
-        self.doc.tacks.push(Tack { id, pattern, at, to, thread });
+        self.doc.tacks.push(Tack { id, pattern, at, to, thread, line: None });
         Ok(Json::obj().with("tack", id.into()))
     }
 

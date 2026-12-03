@@ -62,3 +62,54 @@
 .ask-length input {
   width: 72px;
 }
+
+/* Pins and tacks over the room, and the bar of the tack tool. */
+.tack-bar {
+  bottom: var(--s2);
+  left: var(--s2);
+  width: fit-content;
+}
+
+.tack-bar[hidden] {
+  display: none;
+}
+
+.view-room:has(.tack-bar:not([hidden])) .hint {
+  display: none;
+}
+
+.room-holding path {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.room-holding .thread {
+  stroke-dasharray: 3 3;
+}
+
+.room-holding .chosen {
+  stroke-width: 3;
+}
+
+.room-holding .wide {
+  stroke-width: 5;
+}
+
+.room-holding circle {
+  fill: var(--ink-0);
+  stroke: none;
+}
+
+.room-holding .pin-chosen {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 2;
+}
+
+.room-holding .area {
+  stroke-dasharray: 5 4;
+  fill: var(--overlay);
+  fill-opacity: 0.25;
+}

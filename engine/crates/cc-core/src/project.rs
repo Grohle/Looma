@@ -8,6 +8,9 @@ use crate::doc::{
     limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, FabricInfo, Id, Inner, Look,
     Measured, Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings,
     Solver, Stage, Tack, TackEnd, Taper, Twin, Unit, Weave,
+    limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, Id, Inner, Look, Measured,
+    Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, SimSettings, Solver, Stage,
+    Tack, TackEnd, TackLine, Taper, Twin, Unit, Weave,
 };
 use crate::figure::{Figure, Pose, Rigging};
 use crate::json::Json;
@@ -371,6 +374,59 @@ fn tack_json(t: &Tack) -> Json {
         TackEnd::Room(p) => o.with("to", vec3_json(p)),
     }
     .with("thread", t.thread.into())
+    .with(
+        "line",
+        t.line.map_or(Json::Null, |l| {
+            let o = Json::obj()
+                .with("point", l.edge.point.into())
+                .with("span", Json::Arr(vec![l.span[0].into(), l.span[1].into()]))
+                .with("reversed", l.reversed.into());
+            match l.to_edge {
+                Some((e, s)) => o
+                    .with("toPoint", e.point.into())
+                    .with("toSpan", Json::Arr(vec![s[0].into(), s[1].into()])),
+                None => o.with("end", vec3_json(l.end)),
+            }
+        }),
+    )
+}
+
+/// The lines of a line tack, on the edges of the pieces its two ends are on.
+fn read_tack_line(l: &Json, tack: &Tack, patterns: &[Pattern], path: &str) -> Result<TackLine, ProjectError> {
+    let o = Obj::new(l, path.to_string())?;
+    let edge = |pattern: Id, key: &str| -> Result<EdgeRef, ProjectError> {
+        let e = EdgeRef { pattern, point: o.id(key)? };
+        match patterns.iter().find(|p| p.id == pattern).and_then(|p| p.edge_slot(e.point)) {
+            Some(_) => Ok(e),
+            None => Err(damaged(&o.at(key), "names an edge that does not exist")),
+        }
+    };
+    let span = |key: &str| -> Result<[f32; 2], ProjectError> {
+        match o
+            .json
+            .get(key)
+            .and_then(Json::as_array)
+            .map(|s| (s.first().and_then(Json::as_f32), s.get(1).and_then(Json::as_f32), s.len()))
+        {
+            Some((Some(from), Some(to), 2)) if from >= 0.0 && to <= 1.0 && from < to => Ok([from, to]),
+            _ => Err(damaged(&o.at(key), "is not a stretch of the edge")),
+        }
+    };
+    let to_edge = match tack.to {
+        TackEnd::Cloth { pattern, .. } => Some((edge(pattern, "toPoint")?, span("toSpan")?)),
+        TackEnd::Room(_) => None,
+    };
+    let end = match tack.to {
+        TackEnd::Room(_) => read_vec3(o.req("end")?, &o.at("end"))?,
+        TackEnd::Cloth { .. } => Vec3::ZERO,
+    };
+    Ok(TackLine {
+        edge: edge(tack.pattern, "point")?,
+        span: span("span")?,
+        to_edge,
+        end,
+        reversed: o.flag_or("reversed", false)?,
+    })
 }
 
 fn elastic_json(e: &Elastic) -> Json {
@@ -987,6 +1043,11 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
                 at: o.vec2("at")?,
                 to,
                 thread: o.num_or("thread", 0.0, 1000.0, 0.0)?,
+                line: None,
+            };
+            let tack = match o.json.get("line").filter(|l| !l.is_null()) {
+                None => tack,
+                Some(l) => Tack { line: Some(read_tack_line(l, &tack, &patterns, &o.at("line"))?), ..tack },
             };
             let known = |id: Id| patterns.iter().any(|p| p.id == id);
             if !known(tack.pattern) || matches!(tack.to, TackEnd::Cloth { pattern, .. } if !known(pattern)) {

@@ -508,6 +508,22 @@ pub struct Tack {
     pub to: TackEnd,
     /// How far apart the two ends may be.
     pub thread: f32,
+    /// A line tack runs along a stretch of an edge instead of holding one point; `at` and `to` are
+    /// then where its two lines start.
+    pub line: Option<TackLine>,
+}
+
+/// The lines of a line tack: a stretch of an edge (or of a line inside the piece) of its own piece,
+/// tied along to a stretch of an edge of another, or to the skin from `to` to `end`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TackLine {
+    pub edge: EdgeRef,
+    pub span: [f32; 2],
+    pub to_edge: Option<(EdgeRef, [f32; 2])>,
+    /// Where the line on the mannequin ends, in the room.
+    pub end: Vec3,
+    /// The second line is walked from its end: the tack is crossed.
+    pub reversed: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -1075,6 +1091,12 @@ impl Document {
         };
         self.seams.iter_mut().for_each(|s| [&mut s.a, &mut s.b].into_iter().for_each(moved));
         self.elastics.iter_mut().for_each(|e| moved(&mut e.edge));
+        for line in self.tacks.iter_mut().filter_map(|t| t.line.as_mut()) {
+            moved(&mut line.edge);
+            if let Some((e, _)) = line.to_edge.as_mut() {
+                moved(e);
+            }
+        }
         self.trims.hand_over(from, to, edges, &there);
         self.more.modular.hand_over(from, to, edges);
         let place = |pattern: &mut Id, at: Vec2| {
@@ -1118,6 +1140,16 @@ impl Document {
         for p in &mut self.patterns {
             p.drop_dangling_marks();
         }
+        // A line tack goes with the edges it runs along.
+        let keep: Vec<bool> = self
+            .tacks
+            .iter()
+            .map(|t| {
+                t.line.is_none_or(|l| alive(self, l.edge) && l.to_edge.is_none_or(|(e, _)| alive(self, e)))
+            })
+            .collect();
+        let mut it = keep.into_iter();
+        self.tacks.retain(|_| it.next().unwrap_or(false));
         let keep: Vec<bool> = self.elastics.iter().map(|e| alive(self, e.edge)).collect();
         let mut it = keep.into_iter();
         self.elastics.retain(|_| it.next().unwrap_or(false));

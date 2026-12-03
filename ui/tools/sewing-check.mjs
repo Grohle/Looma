@@ -237,6 +237,94 @@ async function main() {
     await sleep(300);
     await picture('room-layer-over');
 
+    // ---- pins and tacks in the room -------------------------------------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=room&view=front');
+    const [rx, ry, rw, rh] = await box('.view-room canvas');
+    const spot = (u, v) => [rx + rw * u, ry + rh * v];
+    const toast = () => run("return document.querySelector('.toast')?.textContent ?? ''");
+    const threads = () => run("return document.querySelectorAll('.room-holding .thread').length");
+    // A free edge to tie along later, found as the sewing tool shows it.
+    await key('s', 'KeyS');
+    const hem = await findEdge([0.4, 0.6], [0.45, 0.6], (near) => near.seam !== null);
+    await key('Escape');
+    check('a free edge is found for the line tack', hem !== null);
+    await press('Pins');
+    await click(...spot(0.5, 0.4));
+    await click(...spot(0.5, 0.4));
+    check('a click pins the cloth, and a click on the pin picks it', (await title()) === 'Pin', await title());
+    await drag(spot(0.45, 0.45), spot(0.55, 0.55), {}, 6);
+    const put = Number((await toast()).match(/(\d+) pins put in/)?.[1] ?? 0);
+    check('a box dragged over the cloth pins all of it inside', put > 10, await toast());
+    await picture('room-pins-box');
+    await drag(spot(0.44, 0.44), spot(0.56, 0.56), { modifiers: 2 }, 6);
+    const taken = Number((await toast()).match(/(\d+) pins taken out/)?.[1] ?? 0);
+    check('with Ctrl the pins inside are taken out', taken >= put, await toast());
+    const lasso = async () => {
+      const ring = Array.from({ length: 12 }, (_, i) => spot(0.5 + 0.05 * Math.cos((i / 12) * 2 * Math.PI), 0.5 + 0.05 * Math.sin((i / 12) * 2 * Math.PI)));
+      await move(...ring[0], { modifiers: 8 });
+      await mouse('mousePressed', ...ring[0], { modifiers: 8 });
+      for (const p of [...ring.slice(1), ring[0]]) await mouse('mouseMoved', ...p, { modifiers: 8 });
+      await mouse('mouseReleased', ...ring[0], { modifiers: 8 });
+      await sleep(150);
+    };
+    await lasso();
+    check('with Shift a freehand ring pins what is inside', /pins put in/.test(await toast()), await toast());
+    await picture('room-pins-lasso');
+    await click(...spot(0.5, 0.4));
+    await press('All on this piece', '.panel-right');
+    check('the pins of a piece are picked together', /^\d+ pins$/.test(await title()), await title());
+    await press('Take them out', '.panel-right');
+    check('and taken out together', (await title()) !== 'Pin' && !/pins$/.test(await title()), await title());
+
+    // Tacks: two points, a copy pasted, a line along an edge to the mannequin.
+    await press('Tacks');
+    await click(...spot(0.47, 0.35));
+    await click(...spot(0.53, 0.5));
+    check('two clicks on the cloth tie a tack between them', (await title()) === 'Tack' && (await threads()) === 1, `${await title()} ${await threads()}`);
+    await press('Copy', '.panel-right');
+    await click(...spot(0.44, 0.42));
+    check('a tack copied is pasted where the cloth is clicked', (await threads()) === 2, `${await threads()} ${await toast()} ${await run("return document.querySelector('.tack-bar')?.innerText")}`);
+    await press('Done');
+    await click(...spot(0.56, 0.3));
+    await click(...spot(0.5, 0.85));
+    check('a click off the cloth ties the first point to the mannequin', (await threads()) === 3, `${await threads()} ${await toast()}`);
+    await picture('room-tacks');
+    await run(`[...document.querySelectorAll('.tack-bar button')].find((b) => b.textContent === 'Lines').click()`);
+    await sleep(150);
+    await drag(along(hem.line, 0.2), along(hem.line, 0.8), {}, 10);
+    await click(...spot(0.5, 0.85));
+    check('a line along an edge is tied to the mannequin under it', (await title()) === 'Line tack' && (await threads()) === 6, `${await title()} ${await threads()}`);
+    await press('Reverse', '.panel-right');
+    await picture('room-line-tack');
+    await run("document.querySelector('.view-room canvas').focus(); document.activeElement?.blur()");
+    await key('Delete');
+    check('Delete takes the tack picked out', (await threads()) === 3, String(await threads()));
+    // Mirrored: a copy pasted the other way round, and pins and tacks on the symmetric piece.
+    await press('Points');
+    await click(...spot(0.47, 0.35));
+    await press('Copy mirrored', '.panel-right');
+    await click(...spot(0.53, 0.3));
+    check('a tack copied mirrored is pasted where the cloth is clicked', (await threads()) === 4, `${await threads()} ${await toast()} ${await title()}`);
+    await press('Done');
+    await run("[...document.querySelectorAll('.panel-left .list-row')].find((r) => r.textContent.startsWith('Front')).click()");
+    await press('Mirrored copy', '.panel-right');
+    await click(...spot(0.47, 0.35));
+    await press('On the symmetric piece', '.panel-right');
+    check('a tack goes to the symmetric piece', (await title()) === 'Tack' && /copy/.test(await sentence()), `${await title()} ${await sentence()}`);
+    await press('Pins');
+    await click(...spot(0.6, 0.4));
+    await click(...spot(0.6, 0.4));
+    await press('On the symmetric piece', '.panel-right');
+    check('a pin goes to the symmetric piece', (await title()) === 'Pin' && /copy/.test(await run("return document.querySelector('.panel-right .muted')?.textContent ?? ''")), await title());
+    await picture('room-mirrored');
+    await press('Display', '.view-room .ov-tl');
+    const show = async (on) => run(`const f = [...document.querySelectorAll('.room-card .field')].find((f) => f.querySelector('.field-label').textContent === 'Pins'); const g = f.querySelector('.toggle'); if (g.getAttribute('aria-checked') !== '${on}') g.click(); return true;`);
+    await show(false);
+    await sleep(200);
+    check('pins and tacks are hidden with the pins', (await threads()) === 0, String(await threads()));
+    await picture('room-holds-hidden');
+    await show(true);
+
     // ---- the pattern table -----------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=table&tool=sew');
     await press('More of sewing…', '.view-table');

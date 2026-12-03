@@ -454,7 +454,7 @@ export function roomOverlayLayer(app: App, view: View3d, showCloth: () => void):
   const still: Hold = { move: () => undefined, end: () => undefined };
   const grab = (ray: Ray): Hold | null | undefined => {
     const tool = app.ui.roomTool;
-    if (tool === 'hand' || tool === 'pin') return undefined;
+    if (tool === 'hand' || tool === 'pin' || tool === 'tack') return undefined;
     if (tool === 'probe') {
       reading = query<PointReading>('map.at', rayArgs(ray));
       if (!reading?.hit) return null;

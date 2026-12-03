@@ -11,6 +11,7 @@ import { toSeams } from '../sewing';
 import { t } from '../strings';
 import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
+import { pinInspector, tackInspector } from './holds';
 import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
@@ -744,6 +745,7 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string], r
     }
     if (s?.kind === 'graphic' || s?.kind === 'graphicStyle' || s?.kind === 'print') [content, heading] = artInspector(app, s);
     if (s?.kind === 'trim' || s?.kind === 'trimStyle') [content, heading] = trimInspector(app, s);
+    if (s?.kind === 'pin' || s?.kind === 'tack') [content, heading] = (s.kind === 'pin' ? pinInspector(app, s.id) : tackInspector(app, s.id)) ?? [content, heading];
     if (content.length === 0) content = garment(app);
     title.textContent = heading;
     title.title = heading;

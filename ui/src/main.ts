@@ -42,6 +42,8 @@ import { applyFrame, togglePanels, viewSplitter } from './panels/frame';
 import { pluginsUi } from './panels/plugins';
 import { productionPanel } from './panels/production';
 import { askLength, sewBar } from './panels/sewing';
+import { tackBar } from './panels/holds';
+import { holdsLayer, type HoldsLayer } from './holds';
 import { startUpdates } from './panels/updates';
 import { type KeyFunction, keysFor, keysOf, runKeys } from './shortcuts';
 import { BENCHES } from './production';
@@ -117,6 +119,7 @@ async function boot(): Promise<void> {
   let roomNote: HTMLElement | null = null;
   let joints: JointsLayer | null = null;
   let sewing: SewingLayer | null = null;
+  let holds: HoldsLayer | null = null;
   let overlay: RoomOverlay | null = null;
   let stage: StageRoom | null = null;
   let designing: DesignLayer | null = null;
@@ -304,15 +307,7 @@ async function boot(): Promise<void> {
       if (app.ui.tool === 'trim') return trimGrab(app, rayArgs, ray);
       if (app.ui.tool === 'texture' || app.ui.tool === 'graphic') return artGrab(app, rayArgs, ray);
       if (app.ui.tool === 'sew' && app.ui.roomTool === 'hand') return sewing?.grab(ray) ?? null;
-      if (app.ui.roomTool === 'pin') {
-        const hit = engine.execute<Picked>('sim.pick', rayArgs(ray));
-        if (!hit.hit) return null;
-        // A pin within a thumb's width of the click is taken out; anywhere else, one goes in.
-        const near = app.state.garment.pins.find((p) => Math.hypot(p.to[0] - hit.x, p.to[1] - hit.y, p.to[2] - hit.z) < 15);
-        if (near) app.run('pin.delete', { pin: near.id });
-        else app.run('pin.add', { pattern: hit.pattern, x: hit.u, y: hit.v });
-        return { move: () => undefined, end: () => undefined };
-      }
+      if (app.ui.roomTool === 'pin' || app.ui.roomTool === 'tack') return holds?.grab(ray) ?? null;
       if (!draped) {
         const hit = engine.execute<Picked>('sim.pick', rayArgs(ray));
         const pattern = app.state.garment.patterns.find((p) => p.id === hit.pattern);
@@ -369,11 +364,15 @@ async function boot(): Promise<void> {
     sewing = threads;
     designing = designLayer(app, view, () => showCloth(true));
     const [marks, drawn, lines] = [joints, view.onDraw, designing];
+    const held = holdsLayer(app, view);
+    holds = held;
+    const [marks, drawn] = [joints, view.onDraw];
     view.onDraw = () => {
       drawn?.();
       marks.draw();
       threads.draw();
       lines.draw();
+      held.draw();
     };
     view.onHover = (ray) => {
       over.hover(ray);
@@ -425,6 +424,8 @@ async function boot(): Promise<void> {
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d), view2d.drafts.node);
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, view3d ? sewBar(app) : null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
@@ -498,9 +499,11 @@ async function boot(): Promise<void> {
     if (view3d) {
       view3d.navigation = prefs.navigation;
       view3d.viewDistance = prefs.view_distance;
-      view3d.measuring = app.ui.roomTool === 'line' || app.ui.tool === 'sew';
+      view3d.measuring = app.ui.roomTool === 'line' || app.ui.roomTool === 'pin' || app.ui.roomTool === 'tack' || app.ui.tool === 'sew';
       view3d.sewing = app.ui.tool === 'sew' && app.ui.roomTool === 'hand';
       view3d.setLook(look);
+      // Pins put in or taken out show at once, not with the next cloth.
+      if (change === 'state') view3d.setPins(app.state.garment.pins.map((p) => p.to));
       const now = JSON.stringify(look.camera);
       if (now !== camera) {
         camera = now;
@@ -688,7 +691,8 @@ async function boot(): Promise<void> {
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     const x = s();
     if (key === 'escape') {
-      if (app.ui.roomTool !== 'hand') app.setUi({ roomTool: 'hand' });
+      if (app.ui.tackClip) app.setUi({ tackClip: null });
+      else if (app.ui.roomTool !== 'hand') app.setUi({ roomTool: 'hand' });
       else if (!cancelTrim(app) && !view2d.cancel()) app.setUi({ selection: null, tool: 'select' });
     } else if (key === 'enter') {
       if (!view2d.more.finish() && !finishRow(app)) view2d.finishPath();
@@ -706,6 +710,8 @@ async function boot(): Promise<void> {
       else if (x?.kind === 'print') app.run('print.delete', { print: x.id });
       else if (x?.kind === 'fabric' && !app.state.garment.patterns.some((p) => p.fabric === x.id)) app.run('fabric.delete', { fabric: x.id });
       else if (x?.kind === 'seam') toSeams(app, 'seam.delete');
+      else if (x?.kind === 'pin') for (const pin of [x.id, ...app.ui.also]) app.run('pin.delete', { pin });
+      else if (x?.kind === 'tack') app.run('tack.delete', { tack: x.id });
       else if (x?.kind === 'line') app.run('line.delete', { line: x.id });
       else if (x?.kind === 'edge') app.run('edge.set-curve', { pattern: x.pattern, point: x.point, through: [] });
     }

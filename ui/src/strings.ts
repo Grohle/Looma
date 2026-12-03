@@ -191,7 +191,7 @@ const TABLE = {
   'table.tooSmall': ['Drag further: a piece needs at least a centimetre each way.', 'Arrastra más: una pieza necesita al menos un centímetro de lado.'],
 
   'room.pin': ['Pins', 'Alfileres'],
-  'room.pinHint': ['Click the cloth to pin it where it is. Click a pin to take it out.', 'Haz clic en la tela para prenderla donde está. Haz clic en un alfiler para quitarlo.'],
+  'room.pinHint': ['Click the cloth to pin it where it is; drag a box over it, or with Shift draw round it, to pin all of it inside, and with Ctrl to take the pins out. Click a pin to pick it.', 'Haz clic en la tela para prenderla donde está; arrastra un rectángulo sobre ella, o con Mayús rodéala a mano alzada, para prender todo lo de dentro, y con Ctrl para quitar los alfileres. Haz clic en un alfiler para elegirlo.'],
   'room.hint': [
     'Drag the garment to move it: a piece before draping, the cloth itself once draped. Drag the background to turn the view.',
     'Arrastra la prenda para moverla: una pieza antes de drapear, la propia tela una vez drapeada. Arrastra el fondo para girar la vista.',

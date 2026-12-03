@@ -43,6 +43,7 @@ mod sewing;
 mod shapes;
 pub mod stage;
 pub mod table;
+mod tacks;
 mod trims;
 mod twins;
 pub(crate) mod wares;
@@ -1470,6 +1471,7 @@ impl Session {
                 .or_else(|| self.edit_twins(other, a))
                 .or_else(|| self.edit_layers(other, a))
                 .or_else(|| self.edit_autosew(other, a))
+                .or_else(|| self.edit_tacks(other, a))
                 .or_else(|| self.edit_shapes(other, a))
                 .or_else(|| self.edit_seeing(other, a))
                 .or_else(|| self.edit_project(other, a))
@@ -1659,6 +1661,7 @@ impl Session {
                 .query_trims(other, a)
                 .or_else(|| self.query_wares(other, a))
                 .or_else(|| self.query_picking(other, a))
+                .or_else(|| self.query_tacks(other, a))
                 .or_else(|| self.query_sewing(other, a))
                 .or_else(|| self.query_avatar(other, a))
                 .or_else(|| self.query_production(other, a))

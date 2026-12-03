@@ -1,0 +1,87 @@
+// Pins and tacks in the inspector, and the bar over the fitting room while the tack tool is in hand.
+
+import type { App } from '../app';
+import { button, field, numberField, section, segmented } from '../controls';
+import { h, setChildren } from '../dom';
+import { tacksOf } from '../holds';
+import { t } from '../strings';
+import { patternName } from './inspector';
+
+/** The inspector for the pins picked. */
+export function pinInspector(app: App, id: number): [HTMLElement[], string] | null {
+  const g = app.state.garment;
+  const pin = g.pins.find((p) => p.id === id);
+  if (!pin) return null;
+  const chosen = [id, ...app.ui.also].filter((x) => g.pins.some((p) => p.id === x));
+  const several = chosen.length > 1;
+  const sameRow = () => app.setUi({ selection: { kind: 'pin', id }, also: g.pins.filter((p) => p.pattern === pin.pattern && p.id !== id).map((p) => p.id) });
+  const remove = () => {
+    for (const x of chosen) app.run('pin.delete', { pin: x });
+  };
+  return [
+    [
+      section(
+        several ? t('pins.several', { count: chosen.length }) : t('pins.one'),
+        h('p', { class: 'muted' }, t('pins.on', { piece: patternName(app, pin.pattern) })),
+        h('div', { class: 'row' }, button(t('pins.samePiece'), sameRow), button(t('pins.mirror'), () => {
+            const made = app.run<{ pins: number[] }>('pin.mirror', { pins: chosen });
+            if (made?.pins[0] !== undefined) app.setUi({ selection: { kind: 'pin', id: made.pins[0] }, also: made.pins.slice(1) });
+          }, { title: t('pins.mirrorHint') })),
+        h('div', { class: 'row' }, button(t(several ? 'pins.removeAll' : 'pins.remove'), remove, { icon: 'trash' })),
+      ),
+    ],
+    t(several ? 'pins.several' : 'pins.one', { count: chosen.length }),
+  ];
+}
+
+/** The inspector for a tack. */
+export function tackInspector(app: App, id: number): [HTMLElement[], string] | null {
+  const tack = tacksOf(app).find((x) => x.id === id);
+  if (!tack) return null;
+  const other = tack.toPattern !== undefined ? patternName(app, tack.toPattern) : t('tack.mannequin');
+  const copy = (mirror: boolean) => app.setUi({ tackClip: { tack: id, mirror }, roomTool: 'tack', tackMode: 'point' });
+  return [
+    [
+      section(
+        t(tack.line ? 'tack.line' : 'tack.point'),
+        h('p', { class: 'sentence' }, `${patternName(app, tack.pattern)} → ${other}`),
+        field(t('tack.thread'), numberField(tack.thread, { min: 0, max: 1000, step: 1, digits: 1, unit: 'mm' }, (thread) => app.run('tack.update', { tack: id, thread })), t('tack.threadHint')),
+        tack.line ? h('div', { class: 'row' }, button(t('tack.reverse'), () => app.run('tack.reverse', { tack: id }))) : null,
+        tack.line
+          ? null
+          : h('div', { class: 'row' }, button(t('tack.copy'), () => copy(false), { title: t('tack.copyHint') }), button(t('tack.mirrorPaste'), () => copy(true), { title: t('tack.copyHint') }), button(t('tack.symmetric'), () => {
+              const made = app.run<{ tack: number }>('tack.mirror', { tack: id });
+              if (made) app.setUi({ selection: { kind: 'tack', id: made.tack } });
+            })),
+        h('div', { class: 'row' }, button(t('tack.remove'), () => app.run('tack.delete', { tack: id }), { icon: 'trash' })),
+      ),
+    ],
+    t(tack.line ? 'tack.line' : 'tack.point'),
+  ];
+}
+
+/** The bar over the room while the tack tool is in hand: a point or a line, and pasting. */
+export function tackBar(app: App): HTMLElement {
+  const bar = h('div', { class: 'ov tack-bar', role: 'toolbar' });
+  const render = () => {
+    bar.hidden = app.ui.roomTool !== 'tack';
+    if (bar.hidden) return;
+    const clip = app.ui.tackClip;
+    setChildren(
+      bar,
+      segmented(
+        [
+          { value: 'point', label: t('tack.byPoint') },
+          { value: 'line', label: t('tack.byLine') },
+        ],
+        app.ui.tackMode,
+        (tackMode) => app.setUi({ tackMode, tackClip: null }),
+      ),
+      h('span', { class: 'muted' }, t(clip ? (clip.mirror ? 'tack.pastingMirror' : 'tack.pasting') : app.ui.tackMode === 'line' ? 'tack.lineHint' : 'tack.pointHint')),
+      clip ? button(t('tack.stopPasting'), () => app.setUi({ tackClip: null })) : null,
+    );
+  };
+  app.subscribe((change) => change !== 'frame' && render());
+  render();
+  return bar;
+}

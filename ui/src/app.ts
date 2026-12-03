@@ -26,6 +26,8 @@ export type Selection =
   | { kind: 'line'; pattern: number; id: number }
   | { kind: 'fabric'; id: number }
   | { kind: 'prop'; id: number }
+  | { kind: 'pin'; id: number }
+  | { kind: 'tack'; id: number }
   | TrimSelection
   | StyleSelection
   | ArtSelection
@@ -56,6 +58,10 @@ export interface UiState {
    * two points, round it, up from the floor), read the map at a point, or stand the selection there.
    */
   roomTool: 'hand' | 'pin' | 'line' | 'ring' | 'height' | 'probe' | 'place' | 'note' | 'sketch';
+  roomTool: 'hand' | 'pin' | 'tack' | 'line' | 'ring' | 'height' | 'probe' | 'place';
+  /** The tack tool ties points, or lines along edges; a tack copied is pasted where the cloth is clicked. */
+  tackMode: 'point' | 'line';
+  tackClip: { tack: number; mirror: boolean } | null;
   /** The card open over the fitting room. */
   roomCard: 'view' | 'map' | 'measures' | 'arrange' | 'design' | null;
   /** Which handle is out when moving and turning have one each. */
@@ -176,6 +182,8 @@ export class App {
       tool: 'select',
       inside: false,
       roomTool: 'hand',
+      tackMode: 'point',
+      tackClip: null,
       posing: posing(),
       roomCard: null,
       gizmo: 'select',
@@ -322,7 +330,9 @@ export class App {
         (s.kind === 'fabric' && !g.fabrics.some((x) => x.id === s.id)) ||
         ((s.kind === 'graphic' || s.kind === 'graphicStyle' || s.kind === 'print') && artGone(g.artwork, s)) ||
         ((s.kind === 'trim' || s.kind === 'trimStyle') && trimGone(g, s)) ||
-        (s.kind === 'prop' && !g.props.some((x) => x.id === s.id)));
+        (s.kind === 'prop' && !g.props.some((x) => x.id === s.id)) ||
+        (s.kind === 'pin' && !g.pins.some((x) => x.id === s.id)) ||
+        (s.kind === 'tack' && !(g as unknown as { tacks?: { id: number }[] }).tacks?.some((x) => x.id === s.id)));
     if (gone) this.ui.selection = null;
     tidyTrimUi(g, this.ui.trim);
     this.emit('state');

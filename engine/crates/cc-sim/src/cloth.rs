@@ -18,6 +18,7 @@ use crate::objects::Objects;
 use crate::repackshot;
 use crate::surface::Surface;
 use cc_core::doc::{Document, EdgeRef, Fabric, Id, Solver, TackEnd, Taper};
+use cc_core::geom;
 use cc_core::math::{v3, Vec2, Vec3};
 use cc_core::project::Drape;
 
@@ -568,7 +569,33 @@ impl Cloth {
             }
         }
         cloth.add_folds(doc, meshes, &creases);
-        for tack in &doc.tacks {
+        for (tack, line) in doc.tacks.iter().filter_map(|t| Some((t, t.line?))) {
+            // A line tack holds its two lines point to point, a point every particle distance.
+            let Some(from) = doc.edge_polyline(line.edge).map(|l| geom::part(&l, line.span[0], line.span[1]))
+            else {
+                continue;
+            };
+            let to = line
+                .to_edge
+                .and_then(|(e, s)| Some((e.pattern, geom::part(&doc.edge_polyline(e)?, s[0], s[1]))));
+            let step = doc.sim.particle_distance.max(1.0);
+            let count = (geom::polyline_length(&from) / step).ceil().clamp(1.0, 400.0) as usize;
+            for k in 0..=count {
+                let u = k as f32 / count as f32;
+                let v = if line.reversed { 1.0 - u } else { u };
+                let Some(i) = cloth.nearest(tack.pattern, geom::point_at(&from, u)) else { continue };
+                let tied = match (&to, tack.to) {
+                    (Some((pattern, l)), _) => match cloth.nearest(*pattern, geom::point_at(l, v)) {
+                        Some(j) if j != i => Tied::Point(j),
+                        _ => continue,
+                    },
+                    (None, TackEnd::Room(p)) => Tied::Place((p + (line.end - p) * v) * 0.001),
+                    (None, TackEnd::Cloth { .. }) => continue,
+                };
+                cloth.held.tacks.push((i, tied, tack.thread * 0.001));
+            }
+        }
+        for tack in doc.tacks.iter().filter(|t| t.line.is_none()) {
             let near = |pattern: Id, at: Vec2| cloth.nearest(pattern, at);
             let Some(from) = near(tack.pattern, tack.at) else { continue };
             let to = match tack.to {
@@ -1719,7 +1746,14 @@ mod tests {
                 for x in [-75.0f32, 0.0, 75.0] {
                     let (id, at) = (doc.new_id(), cc_core::math::v2(x, 75.0));
                     let to = TackEnd::Cloth { pattern: panel, at };
-                    doc.tacks.push(cc_core::doc::Tack { id, pattern: pocket, at, to, thread: 0.0 });
+                    doc.tacks.push(cc_core::doc::Tack {
+                        id,
+                        pattern: pocket,
+                        at,
+                        to,
+                        thread: 0.0,
+                        line: None,
+                    });
                 }
                 let mut cloth = Cloth::build(&doc).unwrap();
                 (0..75).for_each(|_| cloth.step(&doc, None));
