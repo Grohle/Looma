@@ -323,6 +323,8 @@ pub struct Fastener {
     pub bind: f32,
     /// One that is off is not fastened and weighs nothing.
     pub active: bool,
+    /// The cloth under one that is frozen stays where it is while the rest moves.
+    pub frozen: bool,
     /// What a button or a stud is fastened to.
     pub to: Option<Id>,
     pub row: Option<InRow>,
@@ -396,6 +398,10 @@ pub struct Zipper {
     /// The second half keeps the slider when it is open.
     pub other_side: bool,
     pub active: bool,
+    /// The cloth along a frozen one stays where it is while the rest moves.
+    pub frozen: bool,
+    /// Its slider, its puller and its stoppers, each not shown.
+    pub hide: [bool; 3],
 }
 
 /// What a document holds of all this.
@@ -758,7 +764,10 @@ impl Trims {
             .filter(|z| z.active)
             .map(|z| (z.a, z.b, [z.flip, z.reverse], z.slider, self.zip_style(z.style).gauge))
             .collect();
-        (weighs, closed, zips)
+        let frozen: Vec<(Id, Vec2)> =
+            self.fasteners.iter().filter(|f| f.frozen).map(|f| (f.pattern, f.at)).collect();
+        let still: Vec<(Run, Run)> = self.zippers.iter().filter(|z| z.frozen).map(|z| (z.a, z.b)).collect();
+        (weighs, closed, zips, frozen, still)
     }
 
     /// The ids of all the styles of a kind, in their order.
@@ -1320,6 +1329,7 @@ fn fastener_json(f: &Fastener) -> Json {
         .with("lift", f.lift.into())
         .with("bind", f.bind.into())
         .with("active", f.active.into())
+        .with("frozen", f.frozen.into())
         .with("fastenedTo", f.to.map_or(Json::Null, Json::from))
         .with(
             "row",
@@ -1395,7 +1405,9 @@ impl Trims {
                     .with("slider", z.slider.into())
                     .with("reverse", z.reverse.into())
                     .with("otherSide", z.other_side.into())
-                    .with("active", z.active.into())),
+                    .with("active", z.active.into())
+                    .with("frozen", z.frozen.into())
+                    .with("hide", Json::Arr(z.hide.map(Json::from).to_vec()))),
             )
             .with("hideButtons", self.hide_buttons.into())
             .with("hidePiping", self.hide_piping.into())
@@ -1484,6 +1496,7 @@ impl Trims {
                 lift: o.num("lift", ranges::LIFT, 0.0)?,
                 bind: o.num("bind", (0.0, 1.0), 0.5)?,
                 active: o.flag("active", true)?,
+                frozen: o.flag("frozen", false)?,
                 to: match o.json.get("fastenedTo") {
                     None | Some(Json::Null) => None,
                     Some(_) => Some(o.id("fastenedTo")?),
@@ -1563,6 +1576,16 @@ impl Trims {
                 reverse: o.flag("reverse", false)?,
                 other_side: o.flag("otherSide", false)?,
                 active: o.flag("active", true)?,
+                frozen: o.flag("frozen", false)?,
+                hide: match o.json.get("hide") {
+                    None => [false; 3],
+                    Some(Json::Arr(list))
+                        if list.len() == 3 && list.iter().all(|v| v.as_bool().is_some()) =>
+                    {
+                        [0, 1, 2].map(|k| list[k].as_bool().unwrap_or(false))
+                    }
+                    Some(_) => return o.wrong("hide", "is not three true or false"),
+                },
             });
         }
         ids.extend(t.stitches.iter().map(|s| s.id));

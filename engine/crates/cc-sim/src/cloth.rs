@@ -582,6 +582,10 @@ impl Cloth {
         let drawn: std::collections::BTreeSet<(u32, u32)> =
             cloth.elastic.iter().map(|l| (l.a.min(l.b), l.a.max(l.b))).collect();
         cloth.stretch.retain(|l| !drawn.contains(&(l.a.min(l.b), l.a.max(l.b))));
+        // Under a frozen trim the cloth stays where it is.
+        for i in crate::fasten::frozen(doc, meshes, &firsts) {
+            cloth.inv_mass[i as usize] = 0.0;
+        }
         for pin in &doc.pins {
             if let Some(i) = cloth.nearest(pin.pattern, pin.at) {
                 cloth.inv_mass[i as usize] = 0.0;

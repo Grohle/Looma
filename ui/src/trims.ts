@@ -86,6 +86,7 @@ export interface Fastener {
   lift: number;
   bind: number;
   active: boolean;
+  frozen: boolean;
   fastenedTo: number | null;
   row: { group: number; point: number; share: number; inset: number } | null;
 }
@@ -141,6 +142,9 @@ export interface Zipper {
   reverse: boolean;
   otherSide: boolean;
   active: boolean;
+  frozen: boolean;
+  /** Slider, puller and stoppers not shown. */
+  hide: [boolean, boolean, boolean];
 }
 
 export interface TrimsData {

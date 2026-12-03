@@ -593,6 +593,7 @@ impl Session {
             lift: 0.0,
             bind: 0.5,
             active: true,
+            frozen: false,
             to: None,
             row: None,
         }
@@ -701,6 +702,7 @@ impl Session {
             set!(f.bind, a.number("bind", 0.0, 100.0)?.map(|b| b / 100.0));
             set!(f.back, a.flag("back")?);
             set!(f.active, a.flag("active")?);
+            set!(f.frozen, a.flag("frozen")?);
         }
         done()
     }
@@ -1338,6 +1340,8 @@ impl Session {
             reverse: a.flag("reverse")?.unwrap_or(false),
             other_side: false,
             active: true,
+            frozen: false,
+            hide: [false; 3],
         });
         Ok(Json::obj().with("zipper", id.into()).with("length", length.into()))
     }
@@ -1359,6 +1363,10 @@ impl Session {
         set!(z.reverse, a.flag("reverse")?);
         set!(z.other_side, a.flag("other_side")?);
         set!(z.active, a.flag("active")?);
+        set!(z.frozen, a.flag("frozen")?);
+        for (k, name) in ["hide_slider", "hide_puller", "hide_stoppers"].into_iter().enumerate() {
+            set!(z.hide[k], a.flag(name)?);
+        }
         set!(z.flip, a.flag("flip")?);
         if let Some(length) = a.number("length", SHORTEST, limits::COORD)? {
             // From the same start, on both sides, as far as the edges go.
@@ -2564,5 +2572,84 @@ mod tests {
         let start = old.find("\"trims\"").unwrap();
         let json = Json::parse(&old).unwrap();
         assert!(start > 0 && json.get("garment").is_some());
+    }
+
+    /// A square let fall, with a button in it: how far that point falls, in millimetres, with each
+    /// simulator, when the button is frozen from the start, from half way, or not at all.
+    #[test]
+    fn the_cloth_under_a_frozen_button_stays_where_it_is() {
+        for solver in ["looma", "repackshot"] {
+            let fall = |when: Option<u32>| {
+                let mut s = Session::new();
+                s.body_cell = 30.0;
+                run(&mut s, "avatar.set", r#"{"visible":false}"#);
+                run(&mut s, "sim.settings", &format!(r#"{{"particle_distance":20,"solver":"{solver}"}}"#));
+                run(&mut s, "pattern.add-rectangle", r#"{"width":200,"height":200}"#);
+                let p = s.doc().patterns[0].id;
+                run(&mut s, "pattern.place", &format!(r#"{{"pattern":{p},"y":1200,"z":800}}"#));
+                let b = id_of(
+                    &run(&mut s, "button.add", &format!(r#"{{"pattern":{p},"x":0,"y":-80}}"#)),
+                    "fastener",
+                );
+                let freeze = format!(r#"{{"fasteners":[{b}],"frozen":true}}"#);
+                if when == Some(0) {
+                    run(&mut s, "fastener.update", &freeze);
+                }
+                run(&mut s, "sim.step", r#"{"frames":60}"#);
+                let half = exact(&s, p, v2(0.0, -80.0));
+                if when == Some(60) {
+                    run(&mut s, "fastener.update", &freeze);
+                }
+                run(&mut s, "sim.step", r#"{"frames":120}"#);
+                let end = exact(&s, p, v2(0.0, -80.0));
+                (1120.0 - end.y, half.distance(end))
+            };
+            let (free, still, later) = (fall(None), fall(Some(0)), fall(Some(60)));
+            assert!(
+                free.0 > 50.0,
+                "{solver}: a button that is not frozen goes down with the cloth: {free:?}"
+            );
+            assert!(still.0.abs() < 0.5, "{solver}: frozen from the start it stays: {still:?}");
+            assert!(later.1 < 0.5 && later.0 > 1.0, "{solver}: frozen half way, it stays there: {later:?}");
+        }
+    }
+
+    #[test]
+    fn a_frozen_zipper_holds_its_edges_and_its_hardware_can_be_hidden() {
+        let (mut s, t) = fronts();
+        let (p, q) = (t[0].0, t[1].0);
+        run(&mut s, "sim.settings", r#"{"gravity":9.8}"#);
+        run(&mut s, "avatar.set", r#"{"visible":false}"#);
+        let halves =
+            format!(r#""pattern_a":{p},"point_a":{},"pattern_b":{q},"point_b":{}"#, t[0].1[1], t[1].1[3]);
+        let z = id_of(&run(&mut s, "zipper.add", &format!(r#"{{{halves},"slider":0}}"#)), "zipper");
+        let edge = |s: &Session| exact(s, p, v2(99.99, 0.0));
+        // Not frozen, the two pieces fall.
+        run(&mut s, "sim.step", r#"{"frames":60}"#);
+        assert!(edge(&s).y < 1100.0 - 20.0, "{:?}", edge(&s));
+        run(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"frozen":true}}"#));
+        let start = edge(&s);
+        run(&mut s, "sim.step", r#"{"frames":120}"#);
+        assert!(edge(&s).distance(start) < 0.5, "{:?} {start:?}", edge(&s));
+        // Slider, puller and stoppers: each, when hidden, takes something away from what is drawn.
+        let drawn = |s: &mut Session| -> usize {
+            s.trim_parts(false).iter().filter(|x| x.kind == "zipper").map(|x| x.surface.positions.len()).sum()
+        };
+        run(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"slider":0.5}}"#));
+        let mut before = drawn(&mut s);
+        for name in ["hide_slider", "hide_puller", "hide_stoppers"] {
+            run(&mut s, "zipper.update", &format!(r#"{{"zipper":{z},"{name}":true}}"#));
+            let now = drawn(&mut s);
+            assert!(now < before, "{name}: {now} of {before}");
+            before = now;
+        }
+        assert_eq!(s.doc().trims.zippers[0].hide, [true; 3]);
+        // A file that says it in another way is refused with its place.
+        let text = s.project_text();
+        let at = text.find(r#""hide""#).unwrap();
+        let end = at + text[at..].find(']').unwrap() + 1;
+        let text = format!(r#"{}"hide":[true]{}"#, &text[..at], &text[end..]);
+        let wrong = cc_core::project::read(&text).unwrap_err().to_string();
+        assert!(wrong.contains("hide"), "{wrong}");
     }
 }

@@ -106,6 +106,8 @@ struct Zip {
     halves: [Half; 2],
     closed: f32,
     other_side: bool,
+    /// Slider, puller and stoppers not shown.
+    hide: [bool; 3],
 }
 
 /// What is on a garment, ready to follow its cloth.
@@ -507,6 +509,7 @@ impl Plan {
             halves,
             closed: z.slider,
             other_side: z.other_side,
+            hide: z.hide,
         });
     }
 
@@ -755,10 +758,15 @@ fn zipped(z: &Zip, now: &Now) -> (Solid, Solid) {
         } else {
             facing((a.0.p + b.0.p) * 0.5, (a.0.n + b.0.n).normalized(), a.0.toward(a.2) + b.0.toward(b.2))
         };
-        hardware.put(&shapes::slider(&z.style), &place, 1.0);
+        if !z.hide[0] {
+            hardware.put(&shapes::slider(&z.style), &place, 1.0);
+        }
+        if !z.hide[1] {
+            hardware.put(&shapes::puller(&z.style), &place, 1.0);
+        }
     }
     let stop = shapes::stopper(&z.style);
-    for h in 0..2 {
+    for h in (0..2).filter(|_| !z.hide[2]) {
         for end in [0.0, 1.0] {
             if let Some((s, out, along)) = spot(h, end) {
                 let f = frame(&s, out, along, g * 0.3);

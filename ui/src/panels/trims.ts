@@ -317,6 +317,7 @@ function fasteners(app: App, ids: number[]): HTMLElement[] {
       f.part === 'buttonhole' ? field(t('trims.bind'), numberField(f.bind * 100, { min: 0, max: 100, unit: '%' }, (bind) => set({ bind })), t('trims.bindHint')) : null,
       field(t('trims.back'), toggle(f.back, (back) => set({ back }), t('trims.back'))),
       field(t('trims.active'), toggle(f.active, (active) => set({ active }), t('trims.active')), t('trims.activeHint')),
+      field(t('trims.frozen'), toggle(f.frozen, (frozen) => set({ frozen }), t('trims.frozen')), t('trims.frozenHint')),
     ),
     section(
       t('trims.fastening'),
@@ -412,7 +413,15 @@ function itemInspector(app: App, s: TrimSelection): HTMLElement[] {
         on('other_side', z.otherSide, t('trims.keeper'), t('trims.keeperHint')),
         on('flip', z.flip, t('trims.twisted'), t('trims.twistedHint')),
         on('active', z.active, t('trims.active'), t('trims.zipActiveHint')),
+        on('frozen', z.frozen, t('trims.frozen'), t('trims.zipFrozenHint')),
         h('p', { class: 'muted' }, t('trims.zipHint')),
+      ),
+      section(
+        t('trims.hardware'),
+        ...([['slider', 'trims.showSlider'], ['puller', 'trims.showPuller'], ['stoppers', 'trims.showStoppers']] as const).map(([part, key], k) => {
+          const label = t(key);
+          return field(label, toggle(!z.hide[k], (shown) => set({ [`hide_${part}`]: !shown }), label));
+        }),
       ),
       section(t('common.actions'), h('div', { class: 'row' }, button(t('trims.giveNew'), () => app.run('trim-style.assign-new', { kind: 'zipper', items: [id] })), button(t('common.delete'), () => app.run('zipper.delete', { zipper: id }), { icon: 'trash' }))),
     ];

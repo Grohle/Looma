@@ -400,7 +400,12 @@ pub fn slider(z: &ZipStyle) -> Solid {
         .map(|&(y, h)| (v3(0.0, y * g, h * g), v3(1.0, 0.0, 0.0), g * 0.12))
         .collect();
     out.tube(&bridge, 6, false, false);
-    let p = z.gauge * z.puller;
+    out
+}
+
+/// The tab that hangs from the slider's bridge, in the slider's own frame.
+pub fn puller(z: &ZipStyle) -> Solid {
+    let (g, p, mut out) = (z.gauge * z.slider, z.gauge * z.puller, Solid::default());
     out.block(v3(0.0, -p * 1.6, g * 0.78), v3(p * 0.75, p * 3.0, p * 0.2));
     out
 }

@@ -165,6 +165,38 @@ fn along(mesh: &PatternMesh, pattern: &Pattern, run: &Run, back: bool) -> Vec<(u
     out
 }
 
+/// The points held where they are: the cloth under a frozen button, buttonhole or snap, as far
+/// round as it is wide, and along both halves of a frozen zipper. `firsts` as for `ropes`.
+pub fn frozen(doc: &Document, meshes: &[PatternMesh], firsts: &[u32]) -> Vec<u32> {
+    let find = |id: Id| doc.patterns.iter().position(|p| p.id == id);
+    let trims = &doc.trims;
+    let mut out = Vec::new();
+    for f in trims.fasteners.iter().filter(|f| f.frozen) {
+        let Some(i) = find(f.pattern) else { continue };
+        let width = match f.part {
+            Part::Button => trims.button_style(f.style).width,
+            Part::Hole => trims.hole_style(f.style).size,
+            _ => trims.snap_style(f.style).width,
+        };
+        let mesh = &meshes[i];
+        // At least the points round it, however small it is.
+        let reach = (width * 0.5).max(1.2 * mesh.spacing);
+        let near = (0..mesh.points.len() as u32).filter(|&p| mesh.points[p as usize].distance(f.at) < reach);
+        out.extend(near.map(|p| p + firsts[i]));
+    }
+    for zip in trims.zippers.iter().filter(|z| z.frozen) {
+        for run in [&zip.a, &zip.b] {
+            let Some(i) = find(run.pattern) else { continue };
+            out.extend(
+                along(&meshes[i], &doc.patterns[i], run, false).into_iter().map(|(p, _)| p + firsts[i]),
+            );
+        }
+    }
+    out.sort_unstable();
+    out.dedup();
+    out
+}
+
 /// What buttons and snaps weigh: for each point of a piece's mesh near one, kilograms to add to it.
 pub fn loads(trims: &Trims, pattern: Id, mesh: &PatternMesh) -> Vec<(u32, f32)> {
     /// The weight is spread over the cloth this far round, in millimetres: more than a button's own
