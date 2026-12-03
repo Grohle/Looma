@@ -9,6 +9,7 @@ import { safeFileName } from '../host';
 import { t } from '../strings';
 import { openEmulator } from './emulator';
 import { lengthField } from './inspector';
+import { openUvEditor } from './uv';
 
 type Row = (selected: boolean, onClick: () => void, ...children: (Node | string | null)[]) => HTMLElement;
 
@@ -174,6 +175,7 @@ export function fabricsList(app: App, row: Row, ways: Node | null, aside: (f: Fa
         button(t('fabrics.saveAll'), () => void saveFabric(app, null), { icon: 'save' }),
         button(t('fabrics.folder'), () => app.run('fabric.add-folder')),
         button(t('emulator.open'), () => openEmulator(app)),
+        button(t('uv.open'), () => openUvEditor(app)),
         app.ui.art.copied ? button(t('fabrics.paste'), () => pasteFabric(app)) : null,
         h('p', { class: 'muted' }, t('fabrics.dropHint')),
       ),

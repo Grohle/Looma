@@ -334,6 +334,46 @@ async function main() {
     await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
     await press('.emulator .btn', 'Cancel');
 
+    // ---- the UV editor
+    await press('.panel-left .btn', 'UV editor…');
+    const uvStatus = () => run("return document.querySelector('.uv-status')?.textContent ?? ''");
+    const uvCorner = async () => (await uvStatus()).match(/from u (-?[\d.]+), v (-?[\d.]+)/)?.slice(1).map(Number) ?? null;
+    check('the UV editor shows the four pieces', /4 pieces/.test(await uvStatus()), await uvStatus());
+    await press('.uv-window .btn', 'Pack');
+    await press('.uv-window .btn', 'All pieces');
+    check('packing leaves no piece over another, inside the tile', !/overlap/.test(await uvStatus()) && (await uvCorner()).every((x) => x >= 0 && x < 0.1), await uvStatus());
+    await press('.uv-window .btn', 'Fit into the tile');
+    const fitted = await uvCorner();
+    check('fitting keeps the margin', fitted && Math.abs(Math.min(...fitted) - 0.02) < 0.002, String(fitted));
+    await run("document.querySelector('.uv-canvas').focus()");
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight' });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight' });
+    await sleep(150);
+    const stepped = await uvCorner();
+    check('an arrow moves the selection a hundredth of a tile', stepped && Math.abs(stepped[0] - fitted[0] - 0.01) < 1e-3, `${fitted} → ${stepped}`);
+    // A point inside a piece: where the canvas shows the fill of a selected piece all round.
+    const inner = await run("const c = document.querySelector('.uv-canvas'); const g = c.getContext('2d'); const r = c.width / c.clientWidth; const d = g.getImageData(0, 0, c.width, c.height).data; const at = (x, y) => d.slice((y * c.width + x) * 4, (y * c.width + x) * 4 + 3).join(); for (let y = 20; y < c.height - 20; y += 7) for (let x = 20; x < c.width - 20; x += 7) { const k = at(x, y); if (k !== at(5, 5) && [[-6, 0], [6, 0], [0, -6], [0, 6]].every(([a, b]) => at(x + a, y + b) === k)) { const b = c.getBoundingClientRect(); return [b.left + x / r, b.top + y / r]; } } return null;");
+    check('a piece can be found on the sheet', !!inner);
+    if (inner) {
+      await drag(inner, [inner[0] + 60, inner[1]]);
+      const dragged = await uvCorner();
+      check('dragging moves the selected pieces to the right', dragged && dragged[0] > stepped[0] + 0.01 && Math.abs(dragged[1] - stepped[1]) < 1e-3, `${stepped} → ${dragged}`);
+    }
+    await press('.uv-window .btn', 'As on the table');
+    const keptBefore = await run('return window.kept.length');
+    await press('.uv-window .btn', 'Save the lines…');
+    await sleep(400);
+    check('the lines are saved as a picture', (await run('return window.kept.length')) === keptBefore + 1 && (await run('return window.kept.at(-1).size')) > 200);
+    await press('.uv-window .btn', 'Bake textures…');
+    await sleep(800);
+    check('and the textures baked', (await run('return window.kept.length')) === keptBefore + 2 && (await run('return window.kept.at(-1).size')) > 1000);
+    const plain = await run("return document.querySelector('.uv-canvas').toDataURL().length");
+    await run("const s = [...document.querySelectorAll('.uv-window select')][0]; s.selectedIndex = [...s.options].findIndex((o) => o.textContent === 'Colour'); s.dispatchEvent(new Event('change'));");
+    await sleep(600);
+    check('the colour map can be seen behind the lines', (await run("return document.querySelector('.uv-canvas').toDataURL().length")) !== plain);
+    await picture('uv-editor');
+    await press('.uv-window .btn', 'Close');
+
     // ---- Spanish, light, and a phone
     await open('block=t-shirt&lang=es&theme=light&layout=both');
     await press('.panel-left .tab', 'Tejidos1');

@@ -217,3 +217,74 @@
   font-variant-numeric: tabular-nums;
   color: var(--ink-0);
 }
+
+/* The UV editor: the sheet, and its tools beside it or under it when narrow. */
+.window.uv-window {
+  container-type: inline-size;
+  width: min(1100px, 100%);
+  height: min(760px, 100%);
+}
+
+.uv-body {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(240px, 1fr) auto;
+  gap: var(--s3);
+  min-height: 0;
+  padding: 0 var(--s4) var(--s3);
+  overflow-y: auto;
+}
+
+@container (min-width: 720px) {
+  .uv-body {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+.uv-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-height: 0;
+}
+
+.uv-canvas {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 240px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.uv-canvas:focus-visible {
+  outline: 2px solid var(--ink-0);
+}
+
+.uv-status {
+  margin: 0;
+}
+
+.uv-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.uv-maps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  font-size: var(--fs-label);
+}
+
+.uv-map {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
