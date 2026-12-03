@@ -40,7 +40,7 @@ fn text_file(text: String, extension: &str) -> CommandResult {
 }
 
 /// A file that is not text: its bytes in base64.
-fn binary_file(bytes: &[u8], extension: &str) -> CommandResult {
+pub(crate) fn binary_file(bytes: &[u8], extension: &str) -> CommandResult {
     Ok(Json::obj()
         .with("data", Json::str(cc_core::base64::encode(bytes)))
         .with("extension", Json::str(extension)))

@@ -65,6 +65,8 @@ pub struct Session {
     desk: desk::Desk,
     /// Pictures decoded and made ready to draw. See `textures`.
     textures: crate::textures::Store,
+    /// How the garment moved, and where in that it is being looked at.
+    film: stage::Film,
     /// The language new things are named in.
     language: Language,
     /// Counts changes to the garment; `saved` is its value when the garment was last saved.
@@ -137,6 +139,7 @@ impl Session {
             seeing: seeing::Seeing::default(),
             desk: desk::Desk::default(),
             textures: Default::default(),
+            film: stage::Film::default(),
             language: Language::default(),
             revision: 0,
             saved: 0,
@@ -150,7 +153,7 @@ impl Session {
 
     /// Replaces the garment with one read from a project file's text. Clears the history.
     pub fn load(&mut self, text: &str) -> Result<(), project::ProjectError> {
-        let (doc, drape) = project::read_with(text)?;
+        let (doc, drape, recording) = project::read_all(text)?;
         self.replace(doc);
         self.hang(drape);
         Ok(())
@@ -158,6 +161,8 @@ impl Session {
 
     /// Hangs the garment as it was when it was saved, if that is still how it would be meshed.
     fn hang(&mut self, drape: Option<project::Drape>) {
+        self.film = stage::Film::of(recording);
+        // How it hung when it was saved, if that is still how it would be meshed.
         if let Some(drape) = drape {
             if let Ok(mut cloth) = Cloth::build(&self.doc.as_worn()) {
                 if cloth.hang(&drape) {
@@ -180,6 +185,7 @@ impl Session {
         self.seeing.forget();
         self.desk.table.before.clear();
         self.textures = Default::default();
+        self.film = stage::Film::default();
         self.revision += 1;
         self.saved = self.revision;
     }
@@ -195,7 +201,7 @@ impl Session {
         let drape = self.cloth.as_ref().filter(|c| c.time > 0.0).map(Cloth::drape);
         let drape =
             drape.map(|d| project::Drape { pose: self.moving.away(&self.doc), sewn: self.moving.sewn, ..d });
-        project::write_with(&self.doc, drape.as_ref())
+        project::write_all(&self.doc, drape.as_ref(), self.film.recording.as_ref())
     }
 
     pub fn is_dirty(&self) -> bool {
@@ -221,11 +227,13 @@ impl Session {
     fn step(&mut self, frames: u32) -> Result<(), CommandError> {
         self.ensure_cloth()?;
         for _ in 0..frames {
+            self.before_step();
             self.move_body();
             let (Some(cloth), Some(body)) = (self.cloth.as_mut(), self.body.as_ref()) else {
                 return Ok(());
             };
             cloth.step(&self.doc, self.doc.avatar.figure.solid.then_some(&body.grid));
+            self.record_step();
         }
         if !self.cloth.as_ref().is_some_and(Cloth::is_sound) {
             self.cloth = None;
@@ -310,6 +318,7 @@ impl Session {
             .with("cloth", self.cloth_json())
             .with("mannequin", self.moving_json())
             .with("view", self.look_json())
+            .with("film", self.film_json())
             .with("preferences", self.seeing.preferences.to_json())
             .with("table", self.desk.table.to_json())
             .with("desk", self.desk.to_json())
@@ -544,6 +553,7 @@ impl Session {
                 .session_avatar(other, a)
                 .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_files(other, a))
+                .or_else(|| self.session_timeline(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
@@ -1443,6 +1453,7 @@ impl Session {
                 .or_else(|| self.edit_seeing(other, a))
                 .or_else(|| self.edit_project(other, a))
                 .or_else(|| self.edit_fabrics(other, a))
+                .or_else(|| self.edit_stage(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
@@ -1599,6 +1610,7 @@ impl Session {
                 .or_else(|| self.query_project(other, a))
                 .or_else(|| self.query_desk(other, a))
                 .or_else(|| self.query_fabrics(other, a))
+                .or_else(|| self.query_stage(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

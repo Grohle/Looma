@@ -21,7 +21,9 @@ use cc_core::project::color_from_hex;
 use cc_sim::maps::{self, Maps};
 use cc_sim::surface::Landmarks;
 use cc_sim::tape::Spot;
+pub(in crate::session) use measures::cloth_spot;
 pub use measures::{HOW as TAPES, ON as MEASURED};
+pub use pictures::with_ppi;
 pub use pictures::{SIDES as PICTURE_SIDES, TURNS};
 pub use preferences::{AXES, GIZMOS, NAVIGATION, THEMES};
 
@@ -659,8 +661,8 @@ impl Session {
                 Ok(look::camera_json(&self.seeing.look.camera))
             }
             "view.frame" | "view.focus" => self.view_frame(id == "view.focus", a),
-            "view.save" | "view.recall" | "view.overwrite" | "view.rename" | "view.delete"
-            | "view.delete-all" => self.saved_view(id, a),
+            "view.save" | "view.set-focus" | "view.recall" | "view.overwrite" | "view.rename"
+            | "view.delete" | "view.delete-all" => self.saved_view(id, a),
             "view.load-settings" => (|| {
                 let json = Json::parse(a.text("text")?.unwrap_or(""))
                     .map_err(|e| CommandError::refused(format!("the settings are not JSON: {e}")))?;
@@ -802,6 +804,8 @@ impl Session {
     }
 
     fn saved_view(&mut self, id: &str, a: &Args<'_>) -> CommandResult {
+        let studio = &self.doc.stage.studio;
+        let focus = studio.blur.then_some(studio.focus);
         let look = &mut self.seeing.look;
         if id == "view.delete-all" {
             look.views.clear();
@@ -816,6 +820,9 @@ impl Session {
             };
             let camera = look.camera;
             let made = look.add_view(&name, camera, display).map_err(CommandError::refused)?;
+            if let Some(v) = look.views.last_mut() {
+                v.focus = focus;
+            }
             return Ok(Json::obj().with("view", made.into()));
         }
         let wanted = a.need_id("view")?;
@@ -833,7 +840,9 @@ impl Session {
             "view.overwrite" => {
                 let display = look.views[k].display.is_some().then(|| look.display_json());
                 (look.views[k].camera, look.views[k].display) = (look.camera, display);
+                look.views[k].focus = focus.or(look.views[k].focus);
             }
+            "view.set-focus" => look.views[k].focus = a.number("focus", 10.0, 100_000.0)?,
             "view.rename" => {
                 look.views[k].name = cc_core::project::clean_name(a.text("name")?.unwrap_or(""));
             }

@@ -279,8 +279,9 @@ impl Default for Studio {
             height: 1600.0,
             ppi: 0.0,
             clear: false,
-            top: [0.93; 3],
-            bottom: [0.84; 3],
+            // Colours a file can hold exactly.
+            top: [237.0 / 255.0; 3],
+            bottom: [214.0 / 255.0; 3],
             shadow: true,
             shadow_strength: 0.85,
             section_light: false,

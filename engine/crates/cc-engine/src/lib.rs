@@ -28,6 +28,7 @@ pub mod sizes;
 pub mod textures;
 pub mod trace;
 pub mod trims;
+pub mod video;
 
 pub use cc_core::json::Json;
 pub use command::{CommandError, CommandResult, CommandSpec};

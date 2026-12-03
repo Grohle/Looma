@@ -65,7 +65,7 @@ impl Session {
             .collect()
     }
 
-    fn wear_colorway(&mut self, id: Id) -> Result<(), CommandError> {
+    pub(in crate::session) fn wear_colorway(&mut self, id: Id) -> Result<(), CommandError> {
         let found = self.doc.production.colorways.iter().find(|c| c.id == id).cloned();
         let colorway = found.ok_or_else(|| CommandError::not_found("colourway", id))?;
         self.dress(&colorway.looks);

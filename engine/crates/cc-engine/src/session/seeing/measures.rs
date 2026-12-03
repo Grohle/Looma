@@ -67,7 +67,7 @@ struct Reading {
 }
 
 /// The place of a point of a pattern on the cloth that was cut from it, and how far it was from it.
-pub(super) fn cloth_spot(cloth: &Cloth, pattern: Id, at: Vec2) -> Option<(Spot, f32)> {
+pub(in crate::session) fn cloth_spot(cloth: &Cloth, pattern: Id, at: Vec2) -> Option<(Spot, f32)> {
     let piece = cloth.pieces.iter().find(|p| p.pattern == pattern)?;
     let mut best: Option<(f32, Spot)> = None;
     for t in piece.first_triangle..piece.first_triangle + piece.triangle_count {

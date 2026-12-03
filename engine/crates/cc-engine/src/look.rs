@@ -145,6 +145,8 @@ pub struct SavedView {
     pub camera: Camera,
     /// The display as it was, when the view restores it too.
     pub display: Option<Json>,
+    /// How far what is sharp is, in a final render of this view.
+    pub focus: Option<f32>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -406,6 +408,10 @@ impl Look {
                     .with("id", v.id.into())
                     .with("name", Json::str(&v.name))
                     .with("camera", camera_json(&v.camera));
+                let view = match v.focus {
+                    Some(f) => view.with("focus", f.into()),
+                    None => view,
+                };
                 match &v.display {
                     Some(d) => view.with("display", d.clone()),
                     None => view,
@@ -532,7 +538,12 @@ impl Look {
                     Look::default().read_display(d)?;
                 }
                 let camera = read_camera(camera, Camera::default())?;
+                let mut focus = f32::NAN;
+                Reader(v).number("focus", 10.0, 100_000.0, &mut focus)?;
                 next.add_view(name, camera, display)?;
+                if let Some(v) = next.views.last_mut() {
+                    v.focus = (!focus.is_nan()).then_some(focus);
+                }
             }
         }
         *self = next;
@@ -544,7 +555,7 @@ impl Look {
             return Err(format!("there are already {MAX_VIEWS} saved views"));
         }
         let id = self.views.iter().map(|v| v.id).max().unwrap_or(0) + 1;
-        self.views.push(SavedView { id, name: clean_name(name), camera, display });
+        self.views.push(SavedView { id, name: clean_name(name), camera, display, focus: None });
         Ok(id)
     }
 }

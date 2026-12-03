@@ -40,7 +40,7 @@ fn angles(side: &str) -> Option<(f32, f32)> {
 }
 
 /// A PNG that says how many pixels go in an inch when it is printed.
-fn with_ppi(png: Vec<u8>, ppi: Option<f32>) -> Vec<u8> {
+pub fn with_ppi(png: Vec<u8>, ppi: Option<f32>) -> Vec<u8> {
     let Some(ppi) = ppi else { return png };
     let per_metre = (ppi / 0.0254).round() as u32;
     let mut chunk = b"pHYs".to_vec();
@@ -88,6 +88,12 @@ impl Session {
         let pixels = self.draw(&camera, &shot);
         (self.seeing.look.garment, self.seeing.look.mannequin) = (garment, mannequin);
         render::opaque(&pixels)
+    }
+
+    /// The room as a camera sees it, on its background and without the marks that help to work: RGBA.
+    pub fn room_picture(&mut self, camera: &Camera, width: u32, height: u32) -> Vec<u8> {
+        let background = Some(self.seeing.look.background.unwrap_or(STUDIO));
+        self.draw(camera, &Shot { width, height, background, clean: true, ppi: None })
     }
 
     /// The room from a direction, all of what is shown in the picture.

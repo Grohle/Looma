@@ -150,6 +150,22 @@ const MOTION_FILE: &str = "looma-motion";
 impl Session {
     // ---- the body ----------------------------------------------------------------------------
 
+    /// How the mannequin stands now, to be recorded; the same when it is not yet where the garment says.
+    pub(super) fn standing_pose(&mut self) -> Pose {
+        self.ensure_shape().pose.clone()
+    }
+
+    pub(super) fn away_pose(&self) -> Option<Pose> {
+        self.moving.away(&self.doc)
+    }
+
+    /// Puts the mannequin in a pose at once, without the garment going along.
+    pub(super) fn stand(&mut self, pose: Pose) {
+        let sewn = self.moving.sewn;
+        self.moving.stands(pose);
+        self.moving.sewn = sewn;
+    }
+
     pub(super) fn hangs(&self) -> bool {
         self.cloth.as_ref().is_some_and(|c| c.time > 0.0)
     }

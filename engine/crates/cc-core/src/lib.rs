@@ -19,6 +19,7 @@ pub mod meshio;
 pub mod more;
 pub mod production;
 pub mod project;
+pub mod recording;
 pub mod region;
 pub mod stage;
 pub mod trims;

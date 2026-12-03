@@ -1,0 +1,442 @@
+use super::*;
+use crate::session::production::bench::{id, num, text, Bench};
+use cc_core::json::Json;
+use cc_core::stage::Target;
+
+/// A cloth held by one corner: it swings.
+fn cape() -> (Bench, u32) {
+    let mut b = Bench::new();
+    b.run("sim.settings", r#"{"particle_distance":40}"#);
+    b.run("avatar.set", r#"{"visible":false}"#);
+    let (piece, _) = b.piece(300.0, 300.0);
+    let pin = id(&b.run("pin.add", &format!(r#"{{"pattern":{piece},"x":-140,"y":140}}"#)), "pin");
+    (b, pin)
+}
+
+fn lit(b: &mut Bench, samples: u32) -> f32 {
+    b.run("render.settings", r#"{"width":48,"height":64,"clean":0}"#);
+    let file = b.0.render_now(b.0.look().camera, crate::trace::Frame::whole(48, 64), None, samples);
+    file.chunks_exact(4).map(|p| f32::from(p[0])).sum::<f32>() / (48.0 * 64.0)
+}
+
+#[test]
+fn lights_are_added_changed_and_taken_away() {
+    let mut b = Bench::new();
+    assert!(b.doc().stage.lights.is_empty() && b.0.lighting().len() == 2);
+    // The default lighting becomes the garment's own with the first change.
+    let made = id(
+        &b.run("light.add", r##"{"kind":"spot","cone":30,"color":"#ff8000","x":100,"y":2000,"z":1500}"##),
+        "light",
+    );
+    let l = b.doc().stage.lights.last().unwrap().clone();
+    assert_eq!(
+        (b.doc().stage.lights.len(), l.id, l.cone, l.at.y, l.name.as_str()),
+        (3, made, 30.0, 2000.0, "Spot")
+    );
+    b.run("light.update", &format!(r#"{{"light":{made},"on":false,"strength":7.5,"name":"Key"}}"#));
+    let l = b.doc().stage.lights.last().unwrap().clone();
+    assert_eq!((l.on, l.strength, l.name.as_str(), l.cone), (false, 7.5, "Key", 30.0));
+    for (args, why) in [
+        (format!(r#"{{"light":{made},"cone":400}}"#), "number"),
+        (r#"{"light":99,"on":true}"#.to_string(), "no light"),
+        (format!(r#"{{"light":{made},"picture":"AAAA"}}"#), "dome"),
+        (format!(r#"{{"light":{made},"profile":"AAAA"}}"#), "IES"),
+    ] {
+        let m = b.fails("light.update", &args);
+        assert!(m.contains(why), "{m}");
+    }
+    assert!(b.fails("light.add", r#"{"kind":"ies"}"#).contains("IES file"));
+    b.run("light.delete", &format!(r#"{{"lights":[{made}]}}"#));
+    assert!(b.fails("light.delete", r#"{"lights":[1,77]}"#).contains("77"));
+    // None at all is dark, and not the default again.
+    b.run("light.delete", r#"{"lights":[1,2]}"#);
+    assert!(b.0.lighting().is_empty());
+    b.run("light.preset", r#"{"preset":"three-point"}"#);
+    assert_eq!(b.doc().stage.lights.len(), 4);
+    let kept = b.doc().stage.lights.clone();
+    let file = b.run("light.save", "{}");
+    b.run("light.preset", r#"{"preset":"soft"}"#);
+    b.run("light.load", &Json::obj().with("text", Json::str(text(&file, "text"))).to_compact());
+    assert_eq!(b.doc().stage.lights, kept);
+    assert!(b.fails("light.load", r#"{"text":"{}"}"#).contains("looma-lights"));
+}
+
+#[test]
+fn a_measured_lamp_and_a_picture_travel_with_the_project() {
+    let mut b = Bench::new();
+    let ies = cc_core::base64::encode(b"TILT=NONE\n1 1000 2 3 1 1 2 0 0 0\n1 1 10\n0 45 90\n0\n500 250 0\n");
+    let made = id(&b.run("light.add", &format!(r#"{{"kind":"ies","profile":"{ies}"}}"#)), "light");
+    b.run("light.update", &format!(r#"{{"light":{made},"lumens":900}}"#));
+    assert_eq!(b.doc().stage.lights.last().unwrap().lumens, Some(900.0));
+    b.run("light.update", &format!(r#"{{"light":{made},"own_lumens":true}}"#));
+    assert_eq!(b.doc().stage.lights.last().unwrap().lumens, None);
+    let mut hdr = b"#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 2 +X 4\n".to_vec();
+    hdr.extend([128u8, 128, 128, 129].repeat(8));
+    let hdr = cc_core::base64::encode(&hdr);
+    b.run("light.add", &format!(r#"{{"kind":"dome","picture":"{hdr}"}}"#));
+    let dome = b.doc().stage.lights.last().unwrap();
+    assert_eq!(dome.picture.as_ref().map(|p| (p.width, p.height)), Some((4, 2)));
+}
+
+#[test]
+fn the_settings_of_a_render_do_what_they_say() {
+    let mut b = Bench::new();
+    let plain = lit(&mut b, 4);
+    b.run("render.settings", r##"{"top":"#000000","bottom":"#000000"}"##);
+    let usual = lit(&mut b, 4);
+    assert!(usual < plain);
+    // Twice the light by each way of asking for it, and back.
+    for brighter in [r#"{"iso":200}"#, r#"{"shutter":30}"#, r#"{"exposure":1}"#, r#"{"f_number":5.6569}"#] {
+        let before = b.0.developing().exposure;
+        b.run("render.settings", brighter);
+        assert!((b.0.developing().exposure / before - 2.0).abs() < 0.01, "{brighter}");
+        b.run("edit.undo", "{}");
+    }
+    b.run("render.settings", r#"{"width":800,"height":600,"cap":"low","curve":"reinhard","burn":0.2}"#);
+    let studio = b.doc().stage.studio.clone();
+    let file = b.run("render.save-settings", "{}");
+    b.run("render.settings", r#"{"cap":"none","width":90}"#);
+    b.run("render.load-settings", &Json::obj().with("text", Json::str(text(&file, "text"))).to_compact());
+    assert_eq!(b.doc().stage.studio, studio);
+    assert!(b.fails("render.settings", r#"{"near":500,"far":400}"#).contains("far limit"));
+    assert!(b.fails("render.settings", r#"{"width":8192,"height":8192}"#).contains("24 million"));
+    b.fails("render.settings", r#"{"curve":"aces"}"#);
+}
+
+#[test]
+fn renders_are_files_of_the_size_and_region_asked_for() {
+    let mut b = Bench::new();
+    b.run("block.add", r#"{"block":"t-shirt"}"#);
+    b.run("render.settings", r#"{"width":60,"height":80,"smooth":0}"#);
+    let size = |f: &Json| {
+        let png = cc_core::base64::decode(text(f, "data")).unwrap();
+        let at = |i: usize| u32::from_be_bytes(png[i..i + 4].try_into().unwrap());
+        (at(16), at(20), png[25])
+    };
+    let files = |j: &Json| j.get("files").unwrap().as_array().unwrap().to_vec();
+    assert_eq!(size(&files(&b.run("render.picture", r#"{"samples":1}"#))[0]), (60, 80, 2));
+    b.run("render.settings", r#"{"clear":true}"#);
+    let part = b.run("render.picture", r#"{"samples":1,"left":0.5,"upper":0.25,"lower":0.75}"#);
+    assert_eq!(size(&files(&part)[0]), (30, 40, 6));
+    assert!(b.fails("render.picture", r#"{"format":"jpg"}"#).contains("see-through"));
+    b.fails("render.picture", r#"{"left":0.6,"right":0.4}"#);
+    b.run("render.settings", r#"{"clear":false}"#);
+    b.run("colorway.add", "{}");
+    b.run("view.save", r#"{"name":"A/B"}"#);
+    let before = b.doc().clone();
+    let all =
+        files(&b.run("render.picture", r#"{"samples":1,"views":[1],"all_colorways":true,"format":"jpg"}"#));
+    let names: Vec<&str> = all.iter().map(|f| text(f, "name")).collect();
+    assert_eq!(names, ["01 A-B Colourway 1.jpg", "02 A-B Colourway 2.jpg"]);
+    assert_eq!(b.doc(), &before, "rendering a colourway does not wear it");
+}
+
+#[test]
+fn what_is_clicked_is_in_focus() {
+    let mut b = Bench::new();
+    b.run("view.camera", r#"{"x":0,"y":1200,"z":0,"yaw":0,"pitch":0,"distance":3000}"#);
+    let far = num(&b.run("render.focus", r#"{"x":0.5,"y":0.5}"#), "focus");
+    // The chest is nearer than the middle of the body, which is three metres away.
+    assert!((2750.0..2990.0).contains(&far), "{far}");
+    let s = &b.doc().stage.studio;
+    assert!(s.blur && s.focus == far);
+    assert!(b.fails("render.focus", r#"{"x":0.01,"y":0.01}"#).contains("nothing there"));
+    let view = id(&b.run("view.save", "{}"), "view");
+    assert_eq!(b.0.look().views[0].focus, Some(far));
+    b.run("view.set-focus", &format!(r#"{{"view":{view},"focus":1234}}"#));
+    assert_eq!(b.0.look().views[0].focus, Some(1234.0));
+}
+
+#[test]
+fn the_garment_is_recorded_played_and_trimmed() {
+    let (mut b, _) = cape();
+    b.run("timeline.settings", r#"{"length":40,"end":40}"#);
+    b.run("timeline.record", "{}");
+    b.run("sim.step", r#"{"frames":40}"#);
+    let film = b.run("timeline.record", r#"{"on":false}"#);
+    // Thirty frames a second of a simulation of sixty, and the one it starts with.
+    assert_eq!((num(&film, "frames"), num(&film, "fps")), (21.0, 30.0));
+    b.run("sim.step", r#"{"frames":10}"#);
+    let hung = b.0.cloth().unwrap().positions_mm();
+    let low =
+        |b: &Bench| b.0.cloth().unwrap().positions_mm().iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
+    b.run("timeline.seek", r#"{"frame":0}"#);
+    let first = low(&b);
+    b.run("timeline.seek", r#"{"frame":20}"#);
+    assert!(low(&b) < first - 20.0, "it fell: {first} {}", low(&b));
+    b.run("timeline.leave", "{}");
+    let back = b.0.cloth().unwrap().positions_mm();
+    assert!(hung.iter().zip(&back).all(|(p, q)| p.distance(*q) < 0.01));
+    // It is in the project, and plays there too.
+    let mut other = Session::new();
+    other.body_cell = 30.0;
+    other.load(&b.0.project_text()).unwrap();
+    other.execute("timeline.seek", &Json::parse(r#"{"frame":20}"#).unwrap()).unwrap();
+    let trimmed = b.run("timeline.trim", r#"{"from":5,"to":15}"#);
+    assert_eq!(num(&trimmed, "frames"), 11.0);
+    b.fails("timeline.trim", r#"{"from":30,"to":35}"#);
+    b.run("timeline.warp", r#"{"speed":2}"#);
+    assert_eq!(b.0.film_json().get("fps").and_then(Json::as_f32), Some(60.0));
+    // Another mesh cannot be played with it.
+    b.run("sim.settings", r#"{"particle_distance":30}"#);
+    assert!(b.fails("timeline.seek", r#"{"frame":1}"#).contains("record it again"));
+    b.run("timeline.erase", "{}");
+    b.run("timeline.seek", r#"{"frame":1}"#);
+}
+
+#[test]
+fn keys_let_go_of_a_pin_and_change_gravity_while_it_is_recorded() {
+    let fall = |keys: &dyn Fn(&mut Bench, u32)| {
+        let (mut b, pin) = cape();
+        keys(&mut b, pin);
+        b.run("timeline.record", "{}");
+        b.run("sim.step", r#"{"frames":60}"#);
+        b.run("timeline.record", r#"{"on":false}"#);
+        let y = b.0.cloth().unwrap().positions_mm().iter().map(|p| p.y).fold(f32::NEG_INFINITY, f32::max);
+        // What keys change is only for the recording.
+        assert_eq!((b.doc().sim.gravity, b.doc().pins.len()), (Session::new().doc().sim.gravity, 1));
+        y
+    };
+    let held = fall(&|_, _| {});
+    let let_go = fall(&|b, pin| {
+        b.run("timeline.key", &format!(r#"{{"of":"pin","id":{pin},"property":"on","frame":0,"a":1}}"#));
+        b.run("timeline.key", &format!(r#"{{"of":"pin","id":{pin},"property":"on","frame":10,"a":0}}"#));
+    });
+    assert!(let_go < held - 200.0, "{held} {let_go}");
+    let floating = fall(&|b, pin| {
+        b.run("timeline.key", &format!(r#"{{"of":"pin","id":{pin},"property":"on","frame":0,"a":0}}"#));
+        b.run("timeline.key", r#"{"of":"simulation","property":"gravity","frame":0,"a":0}"#);
+    });
+    assert!(floating > let_go + 200.0, "{floating} {let_go}");
+}
+
+#[test]
+fn keys_move_the_camera_and_the_lights() {
+    let mut b = Bench::new();
+    b.run("view.camera", r#"{"yaw":350,"distance":3000}"#);
+    b.run("timeline.key", r#"{"of":"camera","frame":0,"way":"linear"}"#);
+    b.run("view.camera", r#"{"yaw":30,"distance":4000}"#);
+    b.run("timeline.key", r#"{"of":"camera","frame":40}"#);
+    // The short way from 350 to 30 degrees, and half of it half way.
+    let c = b.0.camera_at(20.0).unwrap();
+    assert!((c.yaw - 370.0).abs() < 1e-3 && (c.distance - 3500.0).abs() < 0.1, "{c:?}");
+    b.run("timeline.seek", r#"{"frame":20}"#);
+    assert!((b.0.look().camera.distance - 3500.0).abs() < 0.1);
+    b.run("timeline.leave", "{}");
+    assert!(num(
+        &b.run("timeline.path", "{}").get("path").unwrap().as_array().unwrap()[0..1]
+            .iter()
+            .fold(Json::obj(), |o, v| o.with("x", v.clone())),
+        "x"
+    )
+    .is_finite());
+    let file = b.run("timeline.save-camera", "{}");
+    b.run("timeline.remove-row", r#"{"of":"camera"}"#);
+    assert!(b.0.camera_at(20.0).is_none() && b.fails("timeline.save-camera", "{}").contains("no keys"));
+    b.run("timeline.load-camera", &Json::obj().with("text", Json::str(text(&file, "text"))).to_compact());
+    assert!((b.0.camera_at(20.0).unwrap().yaw - 370.0).abs() < 1e-2);
+
+    b.run("timeline.add-row", r#"{"of":"light","id":2}"#);
+    b.run("timeline.key", r#"{"of":"light","id":2,"property":"strength","frame":0,"a":0,"way":"linear"}"#);
+    b.run("timeline.key", r#"{"of":"light","id":2,"property":"strength","frame":10,"a":8}"#);
+    b.run("timeline.seek", r#"{"frame":5}"#);
+    assert_eq!(b.0.lighting()[1].strength, 4.0);
+    b.run("timeline.update-row", r#"{"of":"light","id":2,"property":"strength","on":false}"#);
+    assert!(b.0.lighting()[1].strength > 8.0);
+    // A light that is gone takes its row with it.
+    b.run("light.delete", r#"{"lights":[2]}"#);
+    assert!(b.doc().stage.timeline.row(Target::Light(2)).is_none());
+    for (args, why) in [
+        (r#"{"of":"light","id":9,"frame":1}"#, "nothing"),
+        (r#"{"of":"camera","property":"wings","frame":1}"#, "cannot be animated"),
+        (r#"{"of":"camera","property":"fov","frame":1,"a":500}"#, "out of range"),
+        (r#"{"of":"light","frame":1}"#, "'id' is needed"),
+    ] {
+        let m = b.fails("timeline.key", args);
+        assert!(m.contains(why) || why == "nothing", "{m}");
+    }
+}
+
+fn frames(b: &Bench, property: &str) -> Vec<f32> {
+    let row = b.doc().stage.timeline.row(Target::Camera).unwrap();
+    row.layers.iter().find(|l| l.property == property).unwrap().keys.iter().map(|k| k.frame).collect()
+}
+
+#[test]
+fn keys_are_moved_copied_stretched_baked_and_put_on_whole_frames() {
+    let mut b = Bench::new();
+    for (f, v) in [(0, 20), (10, 40), (20, 30)] {
+        b.run(
+            "timeline.key",
+            &format!(r#"{{"of":"camera","property":"fov","frame":{f},"a":{v},"way":"linear"}}"#),
+        );
+    }
+    b.run("timeline.move-keys", r#"{"keys":"camera/fov@10","by":4}"#);
+    assert_eq!(frames(&b, "fov"), [0.0, 14.0, 20.0]);
+    b.run("timeline.move-keys", r#"{"keys":"camera/fov@0, camera/fov@14","to":30,"copy":true}"#);
+    assert_eq!(frames(&b, "fov"), [0.0, 14.0, 20.0, 30.0, 44.0]);
+    b.run("timeline.delete-keys", r#"{"keys":"camera/fov@30, camera/fov@44"}"#);
+    b.run(
+        "timeline.scale-keys",
+        r#"{"keys":"camera/fov@0, camera/fov@14, camera/fov@20","pivot":0,"factor":0.5}"#,
+    );
+    assert_eq!(frames(&b, "fov"), [0.0, 7.0, 10.0]);
+    // Slower by a quarter: keys fall between frames, and the whole keeps its time.
+    b.run("timeline.settings", r#"{"fps":24}"#);
+    assert_eq!(frames(&b, "fov").map_to(|f| (f * 100.0).round() / 100.0), [0.0, 5.6, 8.0]);
+    b.run("timeline.whole-frames", r#"{"of":"camera"}"#);
+    assert_eq!(frames(&b, "fov"), [0.0, 6.0, 8.0]);
+    let mid = b.doc().stage.timeline.at(Target::Camera, "fov", 3.0).unwrap()[0];
+    b.run("timeline.bake", r#"{"of":"camera","property":"fov"}"#);
+    assert_eq!(frames(&b, "fov").len(), 9);
+    assert!((b.doc().stage.timeline.at(Target::Camera, "fov", 3.0).unwrap()[0] - mid).abs() < 1e-4);
+    b.run("timeline.key-way", r#"{"keys":"camera/fov@0","way":"constant"}"#);
+    assert_eq!(b.doc().stage.timeline.at(Target::Camera, "fov", 0.9).unwrap()[0], 20.0);
+    b.run("timeline.settings", r#"{"fit":true}"#);
+    assert_eq!((b.doc().stage.timeline.start, b.doc().stage.timeline.end), (0.0, 8.0));
+    for (id, args) in [
+        ("timeline.move-keys", r#"{"keys":"camera/fov@0","by":-3}"#),
+        ("timeline.delete-keys", r#"{"keys":"camera/fov@99"}"#),
+        ("timeline.delete-keys", r#"{"keys":"camera fov"}"#),
+        ("timeline.scale-keys", r#"{"keys":"camera/fov@0","pivot":0,"factor":2}"#),
+        ("timeline.scale-keys", r#"{"keys":"camera/fov@0, camera/fov@1","pivot":0,"factor":0.01}"#),
+        ("timeline.settings", r#"{"start":50,"end":20}"#),
+    ] {
+        b.fails(id, args);
+    }
+}
+
+trait MapTo {
+    fn map_to(&self, f: fn(f32) -> f32) -> Vec<f32>;
+}
+
+impl MapTo for Vec<f32> {
+    fn map_to(&self, f: fn(f32) -> f32) -> Vec<f32> {
+        self.iter().map(|&v| f(v)).collect()
+    }
+}
+
+#[test]
+fn marks_are_put_changed_copied_and_taken_away() {
+    let mut b = Bench::new();
+    let one = id(&b.run("timeline.mark", r#"{"frame":10,"name":"Turn"}"#), "mark");
+    let two = id(&b.run("timeline.mark", r#"{"frame":25}"#), "mark");
+    b.run("timeline.change-mark", &format!(r#"{{"mark":{one},"frame":12}}"#));
+    b.run("timeline.copy-marks", &format!(r#"{{"marks":[{one},{two}],"frame":100}}"#));
+    let all: Vec<(String, f32)> =
+        b.doc().stage.timeline.markers.iter().map(|m| (m.name.clone(), m.frame)).collect();
+    let is = |n: &str, f: f32| (n.to_string(), f);
+    assert_eq!(all, [is("Turn", 12.0), is("Mark 2", 25.0), is("Turn", 100.0), is("Mark 2", 113.0)]);
+    b.run("timeline.delete-marks", &format!(r#"{{"marks":[{one}]}}"#));
+    assert!(b.doc().stage.timeline.markers.len() == 3);
+    b.fails("timeline.delete-marks", &format!(r#"{{"marks":[{one}]}}"#));
+}
+
+#[test]
+fn films_are_made_of_the_timeline_and_of_a_turn() {
+    let (mut b, _) = cape();
+    b.run("timeline.settings", r#"{"length":10,"end":4}"#);
+    assert!(b.fails("timeline.video", "{}").contains("nothing on the timeline"));
+    b.run("timeline.key", r#"{"of":"camera","frame":0}"#);
+    let film = b.run("timeline.video", r#"{"width":32,"height":32}"#);
+    assert_eq!((num(&film, "frames"), text(&film, "extension")), (5.0, "avi"));
+    let camera = b.0.look().camera;
+    let turn = b.run(
+        "timeline.video",
+        r#"{"turn":true,"count":4,"format":"gif","width":32,"height":32,"samples":1}"#,
+    );
+    assert_eq!((num(&turn, "frames"), text(&turn, "extension"), b.0.look().camera), (4.0, "gif", camera));
+    assert!(b
+        .fails("timeline.video", r#"{"samples":1024,"count":3600,"turn":true,"width":2048,"height":2048}"#)
+        .contains("too much"));
+}
+
+#[test]
+fn remarks_stay_where_they_were_put_on_the_cloth() {
+    let (mut b, _) = cape();
+    let piece = b.doc().patterns[0].id;
+    let note = id(
+        &b.run("remark.add", &format!(r#"{{"places":"{piece} 50 -50","text":"Take in here"}}"#)),
+        "remark",
+    );
+    let line = b.run(
+        "remark.add",
+        &format!(r#"{{"places":"{piece} -90 0; {piece} 0 60; {piece} 90 0","curved":true}}"#),
+    );
+    b.run("sim.step", r#"{"frames":5}"#);
+    let list = b.run("remark.list", "{}");
+    let list = list.get("remarks").unwrap().as_array().unwrap();
+    let places = |k: usize| list[k].get("line").unwrap().as_array().unwrap().len() / 3;
+    assert_eq!((places(0), places(1)), (1, 17));
+    b.run("remark.update", &format!(r#"{{"remark":{note},"text":"Let out"}}"#));
+    assert_eq!(b.doc().stage.remarks[0].text, "Let out");
+    b.fails("remark.update", &format!(r#"{{"remark":{note},"text":""}}"#));
+    b.fails("remark.add", r#"{"places":"999 0 0","text":"x"}"#);
+    b.fails("remark.add", &format!(r#"{{"places":"{piece} 0 0"}}"#));
+    b.run("remark.delete", &format!(r#"{{"remark":{}}}"#, id(&line, "remark")));
+    // They go with their piece.
+    b.run("pattern.delete", &format!(r#"{{"pattern":{piece}}}"#));
+    assert!(b.doc().stage.remarks.is_empty());
+}
+
+#[test]
+fn versions_keep_the_garment_and_how_it_hung() {
+    let (mut b, _) = cape();
+    b.run("sim.step", r#"{"frames":8}"#);
+    let kept = b.0.cloth().unwrap().positions_mm();
+    let v = id(&b.run("version.keep", r#"{"name":"First","note":"Too wide","when":"Monday"}"#), "version");
+    let piece = b.doc().patterns[0].id;
+    assert!(b
+        .run("version.compare", &format!(r#"{{"version":{v}}}"#))
+        .get("differences")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .is_empty());
+    b.run("pattern.scale", &format!(r#"{{"pattern":{piece},"fx":0.5,"fy":1}}"#));
+    let diff = b.run("version.compare", &format!(r#"{{"version":{v}}}"#));
+    let width = diff
+        .get("differences")
+        .unwrap()
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| text(d, "what") == "width")
+        .unwrap()
+        .clone();
+    assert_eq!((num(&width, "before"), num(&width, "after")), (300.0, 150.0));
+    // It opens as a garment of its own, hanging as it did.
+    let open = b.run("version.open", &format!(r#"{{"version":{v}}}"#));
+    let mut other = Session::new();
+    other.load(text(&open, "text")).unwrap();
+    assert!(other.doc().stage.versions.is_empty());
+    let hung = other.cloth().unwrap().positions_mm();
+    assert!(kept.iter().zip(&hung).all(|(p, q)| p.distance(*q) < 0.01));
+    b.run("version.update", &format!(r#"{{"version":{v},"note":"Right"}}"#));
+    b.run("version.restore", &format!(r#"{{"version":{v}}}"#));
+    let (lo, hi) = b.doc().patterns[0].bounds();
+    assert!((hi.x - lo.x - 300.0).abs() < 0.01 && b.doc().stage.versions[0].note == "Right");
+    b.run("edit.undo", "{}");
+    b.run("version.delete", &format!(r#"{{"version":{v}}}"#));
+    b.fails("version.restore", &format!(r#"{{"version":{v}}}"#));
+}
+
+#[test]
+fn damaged_stages_are_refused_with_their_place() {
+    let (mut b, _) = cape();
+    b.run("light.add", r#"{"kind":"sphere"}"#);
+    b.run("timeline.key", r#"{"of":"camera","frame":3}"#);
+    b.run("version.keep", "{}");
+    let good = b.0.project_text();
+    assert!(cc_core::project::read(&good).is_ok());
+    for (from, to, place) in [
+        ("\"kind\": \"sphere\"", "\"kind\": \"candle\"", "lights[2].kind"),
+        ("\"radius\": 120", "\"radius\": 1e9", "lights"),
+        ("\"of\": \"camera\"", "\"of\": \"moon\"", "rows[0].of"),
+        ("\"fps\": 30", "\"fps\": 0", "timeline.fps"),
+    ] {
+        assert!(good.contains(from), "{from}");
+        let e = cc_core::project::read(&good.replacen(from, to, 1)).unwrap_err().to_string();
+        assert!(e.contains(place), "{e}");
+    }
+}

@@ -1,12 +1,19 @@
 //! Final renders, the lights and the studio, the timeline, and what people say of the garment. The data
 //! is `cc_core::stage`; light itself is in `trace`.
 
+mod lights;
+mod review;
 mod scene;
+mod timeline;
 
 use super::Session;
+use crate::command::{Args, CommandResult};
 use crate::trace::lamps::DOMES;
 use cc_core::math::v3;
 use cc_core::stage::{Light, LightKind};
+
+pub use lights::{picture_file, FORMATS};
+pub use timeline::Film;
 
 /// The ready-made lightings of a render. The first is what a garment has until somebody lights it.
 pub const LIGHTINGS: &[&str] =
@@ -59,7 +66,8 @@ pub fn lighting(key: &str) -> Vec<Light> {
         "daylight" => {
             add("Sky", Dome, &dome("daylight", 0.62));
             add("Sun", Directional, &|l| {
-                (l.turn, l.tilt, l.strength, l.color) = (142.0, -42.0, 1.5, [1.0, 0.97, 0.90])
+                (l.turn, l.tilt, l.strength, l.color) =
+                    (142.0, -42.0, 1.5, [1.0, 247.0 / 255.0, 230.0 / 255.0])
             });
         }
         "evening" => add("Dome", Dome, &dome("evening", 1.25)),
@@ -77,75 +85,23 @@ impl Session {
     /// The lights a render is made with.
     pub fn lighting(&self) -> Vec<Light> {
         let stage = &self.doc.stage;
-        if stage.lights.is_empty() && !stage.dark {
+        let mut lights = if stage.lights.is_empty() && !stage.dark {
             lighting(LIGHTINGS[0])
         } else {
             stage.lights.clone()
-        }
+        };
+        self.light_keys(&mut lights);
+        lights
+    }
+
+    pub(super) fn edit_stage(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        self.edit_lights(id, a).or_else(|| self.edit_timeline(id, a)).or_else(|| self.edit_review(id, a))
+    }
+
+    pub(super) fn query_stage(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        self.query_lights(id, a).or_else(|| self.query_timeline(id, a)).or_else(|| self.query_review(id, a))
     }
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::trace::film::{Develop, Film};
-    use crate::trace::Frame;
-    use cc_core::json::Json;
-
-    #[test]
-    #[ignore]
-    fn look_at_it() {
-        let mut s = Session::new();
-        let run = |s: &mut Session, id: &str, args: &str| s.execute(id, &Json::parse(args).unwrap()).unwrap();
-        let env = |k: &str, d: &str| std::env::var(k).unwrap_or(d.to_string());
-        run(&mut s, "block.add", &format!(r#"{{"block":"{}"}}"#, env("BLOCK", "t-shirt")));
-        let f = s.doc().fabrics[0].id;
-        run(
-            &mut s,
-            "fabric.apply-preset",
-            &format!(r#"{{"fabric":{f},"preset":"{}","look":true}}"#, env("FABRIC", "cotton")),
-        );
-        run(&mut s, "sim.drape", r#"{"max_frames":400}"#);
-        let (w, h): (u32, u32) = (env("W", "600").parse().unwrap(), env("H", "800").parse().unwrap());
-        let mut cam = s.look().camera;
-        cam.yaw = env("YAW", "28").parse().unwrap();
-        cam.distance = env("DIST", "4200").parse().unwrap();
-        cam.target.y = env("TY", "950").parse().unwrap();
-        cam.target.x = env("TX", "0").parse().unwrap();
-        cam.target.z = env("TZ", "0").parse().unwrap();
-        s.doc.stage.lights = lighting(&env("LIGHT", "studio"));
-        s.doc.stage.studio.smooth = env("SMOOTH", "2").parse().unwrap();
-        let t = std::time::Instant::now();
-        let scene = s.trace_scene(cam, Frame::whole(w, h), None);
-        println!("scene {} triangles in {:?}", scene.triangles.len(), t.elapsed());
-        let spp: u32 = env("SPP", "32").parse().unwrap();
-        let t = std::time::Instant::now();
-        let mut film = Film::new(w, h);
-        let rows = 16;
-        let next = std::sync::atomic::AtomicU32::new(0);
-        let done = std::sync::Mutex::new(Vec::new());
-        std::thread::scope(|sc| {
-            for _ in 0..8 {
-                sc.spawn(|| loop {
-                    let y = next.fetch_add(rows, std::sync::atomic::Ordering::Relaxed);
-                    if y >= h {
-                        break;
-                    }
-                    let mut out = Vec::new();
-                    let r = (0, y, w, rows.min(h - y));
-                    scene.tile(r, 0, spp, &mut out);
-                    done.lock().unwrap().push((r, out));
-                });
-            }
-        });
-        for (r, out) in done.into_inner().unwrap() {
-            assert!(film.add(r, spp, &out));
-        }
-        println!("traced in {:?}, noise {}", t.elapsed(), film.noise((0, 0, w, h)));
-        let t = std::time::Instant::now();
-        let clean = env("CLEAN", "1").parse().unwrap();
-        let px = film.develop(&Develop { clean, ..Develop::default() });
-        println!("developed in {:?}", t.elapsed());
-        std::fs::write(env("OUT", "../../../out/render.png"), crate::png::encode(w, h, 4, &px)).unwrap();
-    }
-}
+mod tests;

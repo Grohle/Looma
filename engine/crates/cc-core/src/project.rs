@@ -13,6 +13,7 @@ use crate::figure::{Figure, Pose};
 use crate::json::Json;
 use crate::math::{v2, v3, Vec2, Vec3};
 use crate::meshio::TriMesh;
+use crate::recording::Recording;
 use std::sync::Arc;
 
 pub const FORMAT: &str = "looma-project";
@@ -592,7 +593,15 @@ pub fn write(doc: &Document) -> String {
 
 /// The project file's text for a document and how it hangs.
 pub fn write_with(doc: &Document, drape: Option<&Drape>) -> String {
-    let garment = garment_json(doc, drape);
+    write_all(doc, drape, None)
+}
+
+/// The same with how it moved, when that was recorded.
+pub fn write_all(doc: &Document, drape: Option<&Drape>, recording: Option<&Recording>) -> String {
+    let mut garment = garment_json(doc, drape);
+    if let Some(r) = recording {
+        garment.set("recording", r.to_json());
+    }
     Json::obj()
         .with("format", Json::str(FORMAT))
         .with("schema", SCHEMA.into())
@@ -609,6 +618,11 @@ pub fn read(text: &str) -> Result<Document, ProjectError> {
 /// Reads a project file's text, and how the garment hung if the file says. A drape that cannot be
 /// read is left out: it can always be simulated again, and the garment is worth more than it.
 pub fn read_with(text: &str) -> Result<(Document, Option<Drape>), ProjectError> {
+    read_all(text).map(|(doc, drape, _)| (doc, drape))
+}
+
+/// The same with how it moved, which is left out like a drape when it cannot be read.
+pub fn read_all(text: &str) -> Result<(Document, Option<Drape>, Option<Recording>), ProjectError> {
     let root = Json::parse(text).map_err(|e| ProjectError::NotJson(e.to_string()))?;
     if root.get("format").and_then(Json::as_str) == Some("looma-fabrics") {
         return Err(ProjectError::Fabrics);
@@ -621,7 +635,8 @@ pub fn read_with(text: &str) -> Result<(Document, Option<Drape>), ProjectError> 
         return Err(ProjectError::NewerVersion(schema));
     }
     let garment = root.get("garment").ok_or_else(|| damaged("garment", "is missing"))?;
-    read_garment(garment, false)
+    let (doc, drape) = read_garment(garment, false)?;
+    Ok((doc, drape, garment.get("recording").and_then(Recording::read)))
 }
 
 pub(crate) fn damaged(path: &str, what: &str) -> ProjectError {
