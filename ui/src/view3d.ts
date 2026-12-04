@@ -236,6 +236,8 @@ export class View3d {
   private pieces: ClothRun[] = [];
   /** Where the cloth's points are, for finding the middle of a piece. */
   private clothPoints = new Float32Array();
+  /** The cloth as it is shown, for what is drawn over it. */
+  clothMesh: Mesh | null = null;
   private painted = false;
   private extra: { vao: WebGLVertexArrayObject; buffer: WebGLBuffer; ranges: LineRange[] };
   private dress: Drawing = { pieces: [], fabrics: [], images: [], styles: [] };
@@ -422,6 +424,7 @@ export class View3d {
     this.pieces = mesh?.runs ?? [];
     this.painted = (mesh?.colors?.length ?? 0) > 0;
     this.clothPoints = mesh ? mesh.positions.slice() : new Float32Array();
+    this.clothMesh = mesh ? { ...mesh, positions: this.clothPoints, triangles: mesh.triangles.slice(), runs: mesh.runs?.map((r) => ({ ...r })) } : null;
     this.setDress(dress);
   }
 

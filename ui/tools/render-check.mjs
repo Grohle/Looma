@@ -1053,6 +1053,45 @@ async function main() {
     await sleep(300);
     check('a right click on the mannequin hides it', (await run(LOOK('.view-room canvas'))).sum !== withBody);
 
+    // ---- display: style lines over the garment, and the schematic drawing ------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=room&settle=1&view=front');
+    await press('Display', '.view-room .ov-tl');
+    const lineD = () => run("const s = document.querySelector('.view-room .style-lines'); return s && s.style.display !== 'none' ? s.querySelector('.style-line').getAttribute('d').length : 0");
+    check('no style lines at first', (await lineD()) === 0);
+    await set('Style lines', true, '.room-card');
+    await sleep(300);
+    const linesFront = await lineD();
+    const frontD = await run("return document.querySelector('.view-room .style-lines .style-line').getAttribute('d')");
+    check('style lines are drawn over the garment', linesFront > 500, String(linesFront));
+    const linesBox = await run("const r = document.querySelector('.view-room .style-lines .style-line').getBBox(); return [r.width, r.height]");
+    check('they span the garment', linesBox[0] > 150 && linesBox[1] > 150, JSON.stringify(linesBox));
+    await drag([420, 600], [520, 600]);
+    await sleep(300);
+    const linesTurned = await run("return document.querySelector('.view-room .style-lines .style-line').getAttribute('d')");
+    check('turning the camera draws them anew', linesTurned.length > 500 && linesTurned !== frontD, `${frontD.slice(0, 40)} ${linesTurned.slice(0, 40)}`);
+    await set('Line thickness', 5, '.room-card');
+    check('the lines are made thicker', (await run("return getComputedStyle(document.querySelector('.view-room .style-lines .style-line')).strokeWidth")) === '5px');
+    await set('Line colour', '#808080', '.room-card');
+    check('and given a colour of their own', (await run("return getComputedStyle(document.querySelector('.view-room .style-lines .style-line')).stroke")) === 'rgb(128, 128, 128)');
+    await picture('style-lines');
+    await press('As the interface', '.room-card');
+    await set('Silhouette', false, '.room-card');
+    const noSilhouette = await lineD();
+    check('without the silhouette, only the outlines are drawn', noSilhouette > 0 && noSilhouette < linesTurned.length, `${noSilhouette} ${linesTurned.length}`);
+    await set('Silhouette', true, '.room-card');
+    await set('Style lines', false, '.room-card');
+    check('and they are put away', (await lineD()) === 0);
+    const garmentBefore = await value('Garment', '.room-card');
+    const shaded = (await run(LOOK('.view-room canvas'))).sum;
+    await set('Schematic drawing', true, '.room-card');
+    await sleep(400);
+    check('the schematic drawing makes the garment plain', (await value('Garment', '.room-card')) === 'Grey', String(await value('Garment', '.room-card')));
+    check('with its style lines and the mannequin put away', (await lineD()) > 500 && (await run(LOOK('.view-room canvas'))).sum !== shaded);
+    await picture('schematic');
+    await set('Schematic drawing', false, '.room-card');
+    await sleep(400);
+    check('turned off, the room is as it was', (await value('Garment', '.room-card')) === garmentBefore && (await lineD()) === 0, String(await value('Garment', '.room-card')));
+
     // ---- versions side by side -------------------------------------------------------------------
     await fromMenu('Versions side by side');
     await sleep(1500);

@@ -119,6 +119,11 @@ export interface UiState {
   viewfinder: boolean;
   lamps: boolean;
   remarks: boolean;
+  /** The garment's style lines over the fitting room, and the schematic drawing they make. */
+  styleLines: boolean;
+  schematic: boolean;
+  /** How the style lines are drawn: their thickness in pixels, their colour (empty: the ink's) and whether the silhouette is. */
+  styleLine: { thickness: number; color: string; silhouette: boolean };
   palette: boolean;
   catalog: boolean;
   /** The production panel: which of its tabs is open, and what is picked in them. */
@@ -229,6 +234,9 @@ export class App {
       viewfinder: false,
       lamps: true,
       remarks: true,
+      styleLines: false,
+      schematic: false,
+      styleLine: { thickness: 2.25, color: '', silhouette: true },
       palette: false,
       catalog: false,
       bench: null,

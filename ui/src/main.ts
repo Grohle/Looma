@@ -42,6 +42,7 @@ import { type StageRoom, stageRoom } from './panels/stage-room';
 import { windRoom } from './panels/wind-room';
 import { timelinePanel } from './panels/timeline';
 import { viewfinder } from './panels/viewfinder';
+import { styleLines } from './panels/style-lines';
 import { applyFrame, togglePanels, viewSplitter } from './panels/frame';
 import { pluginsUi } from './panels/plugins';
 import { productionPanel } from './panels/production';
@@ -444,17 +445,20 @@ async function boot(): Promise<void> {
     windMarks = winds.node;
     const drawn = view3d.onDraw;
     const finder = viewfinder(app, view3d);
-    finderNodes = finder.nodes;
+    const lines = styleLines(app, view3d);
+    finderNodes = [...finder.nodes, lines.node];
     view3d.onDraw = () => {
       drawn?.();
       marks.draw();
       winds.draw();
       finder.draw();
+      lines.draw();
     };
     app.subscribe(() => {
       marks.refresh();
       winds.draw();
       finder.refresh();
+      lines.draw();
     });
   }
   // Recording is simulating with the film running; whichever ends first ends the other.

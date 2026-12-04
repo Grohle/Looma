@@ -1,6 +1,7 @@
 // The cards over the fitting room: how it is displayed, the maps of the cloth, the measures, and
 // placing pieces round the mannequin. One is open at a time.
 
+import { schematic } from './style-lines';
 import type { App } from '../app';
 import { button, field, iconButton, numberField, section, select, slider, textField, toggle } from '../controls';
 import { h, setChildren } from '../dom';
@@ -59,6 +60,18 @@ function colorInput(value: string, label: string, onInput: (value: string) => vo
   return el;
 }
 
+/** The three settings of the style lines: thickness, colour and the silhouette. */
+function styleLineFields(app: App): HTMLElement[] {
+  const line = app.ui.styleLine;
+  const set = (patch: Partial<App['ui']['styleLine']>) => app.setUi({ styleLine: { ...app.ui.styleLine, ...patch } });
+  const color = h('input', { type: 'color', class: 'color', value: line.color || '#ffffff', 'aria-label': t('style.lineColor'), onchange: () => set({ color: color.value }) });
+  return [
+    field(t('style.thickness'), slider(app, line.thickness, { min: 0.5, max: 8, step: 0.25, digits: 2, unit: 'px' }, (thickness) => set({ thickness }))),
+    field(t('style.lineColor'), h('div', { class: 'row' }, color, button(t('style.inkColor'), () => set({ color: '' }), { disabled: !line.color }))),
+    field(t('style.silhouette'), toggle(line.silhouette, (silhouette) => set({ silhouette }), t('style.silhouette')), t('style.silhouetteHint')),
+  ];
+}
+
 function displayCard(app: App, view: View3d): Node[] {
   const look = app.state.view;
   const run = (command: string, args: Record<string, unknown> = {}) => app.run(command, args);
@@ -95,6 +108,9 @@ function displayCard(app: App, view: View3d): Node[] {
       field(t('view.garment'), choose((['textured', 'thick', 'transparent', 'plain', 'mesh', 'pieces'] as const).map((value) => ({ value, label: t(`style.${value}`) })), look.garment, (garment) => run('view.style', { garment }))),
       field(t('view.mannequin'), choose((['plain', 'transparent', 'mesh'] as const).map((value) => ({ value, label: t(`style.${value}`) })), look.mannequin, (mannequin) => run('view.style', { mannequin }))),
       field(t('view.faces'), choose((['both', 'outside', 'inside'] as const).map((value) => ({ value, label: t(`faces.${value}`) })), look.faces, (faces) => run('view.style', { faces }))),
+      field(t('style.lines'), toggle(app.ui.styleLines, (styleLines) => app.setUi({ styleLines }), t('style.lines')), t('style.linesHint')),
+      field(t('style.schematic'), toggle(app.ui.schematic, (on) => schematic(app, on), t('style.schematic')), t('style.schematicHint')),
+      ...(app.ui.styleLines || app.ui.schematic ? styleLineFields(app) : []),
     ),
     section(
       t('view.pieces'),

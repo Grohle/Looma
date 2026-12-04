@@ -397,4 +397,13 @@ export const STAGE_STRINGS = {
   'clip.grey': ['Grey {n}', 'Gris {n}'],
   'clip.loadAs': ['Load as a clip', 'Cargar como clip'],
   'layout.animation': ['Animation', 'Animación'],
+  'style.lines': ['Style lines', 'Líneas de estilo'],
+  'style.linesHint': ['Outlines, seams, inner lines and the silhouette drawn strong over the garment.', 'Contornos, costuras, líneas internas y la silueta marcados sobre la prenda.'],
+  'style.schematic': ['Schematic drawing', 'Dibujo técnico'],
+  'style.schematicHint': ['The garment plain, with its style lines and no mannequin: a flat technical drawing.', 'La prenda lisa, con sus líneas de estilo y sin maniquí: un dibujo técnico plano.'],
+  'style.thickness': ['Line thickness', 'Grosor de línea'],
+  'style.lineColor': ['Line colour', 'Color de línea'],
+  'style.inkColor': ['As the interface', 'Como la interfaz'],
+  'style.silhouette': ['Silhouette', 'Silueta'],
+  'style.silhouetteHint': ['Where the cloth turns away from the camera: its outline against the background and its folds.', 'Donde la tela se aparta de la cámara: su contorno contra el fondo y sus pliegues.'],
 } as const;

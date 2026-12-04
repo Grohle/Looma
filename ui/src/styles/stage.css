@@ -738,3 +738,15 @@
 .clip-form[hidden] {
   display: none;
 }
+
+/* Style lines over the fitting room: the garment as a technical drawing has it. */
+.style-line {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.style-line.inside {
+  stroke-width: 1.25;
+}
