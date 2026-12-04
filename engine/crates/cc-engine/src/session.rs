@@ -43,6 +43,7 @@ mod sewing;
 mod shapes;
 pub mod stage;
 pub mod table;
+mod simulating;
 mod tacks;
 mod trims;
 mod twins;
@@ -178,7 +179,7 @@ impl Session {
     /// Hangs the garment as it was when it was saved, if that is still how it would be meshed.
     fn hang(&mut self, drape: Option<project::Drape>) {
         if let Some(drape) = drape {
-            if let Ok(mut cloth) = Cloth::build(&self.doc.as_worn()) {
+            if let Ok(mut cloth) = Cloth::build(&self.cloth_doc()) {
                 if cloth.hang(&drape) {
                     // It may have been saved with the mannequin still on its way to its pose.
                     self.moving.stands(drape.pose.unwrap_or_else(|| self.doc.avatar.figure.pose.clone()));
@@ -228,8 +229,7 @@ impl Session {
     /// The cloth, built from the patterns if it is not there yet.
     pub fn ensure_cloth(&mut self) -> Result<&Cloth, CommandError> {
         if self.cloth.is_none() {
-            let cloth =
-                Cloth::build(&self.doc.as_worn()).map_err(|e| CommandError::refused(e.to_string()))?;
+            let cloth = Cloth::build(&self.cloth_doc()).map_err(|e| CommandError::refused(e.to_string()))?;
             self.cloth = Some(cloth);
             self.hang_again();
             self.hold_ties();
@@ -432,6 +432,10 @@ impl Session {
                 .pieces
                 .iter()
                 .map(|p| (p.pattern, p.collision)))
+        if !same_cloth_shape(&was, &self.doc.as_worn()) || before.sim.held_out != self.doc.sim.held_out {
+            self.cloth = None;
+            self.carry_drape();
+        } else if before.fabrics != self.doc.fabrics
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
@@ -442,6 +446,7 @@ impl Session {
             || before.design.ties != self.doc.design.ties
             || (!self.doc.design.ties.is_empty() && before.design.lines != self.doc.design.lines)
             || before.sim.self_collision != self.doc.sim.self_collision
+            || before.sim.strengthened != self.doc.sim.strengthened
             || before.patterns.iter().zip(&self.doc.patterns).any(|(p, q)| {
                 (p.fabric, p.layer, p.frozen, p.cutting.grain)
                     != (q.fabric, q.layer, q.frozen, q.cutting.grain)
@@ -450,7 +455,7 @@ impl Session {
         {
             // Same mesh, different cloth: rebuild its links and keep it where it hangs.
             if let Some(old) = self.cloth.take() {
-                if let Ok(mut fresh) = Cloth::build(&self.doc.as_worn()) {
+                if let Ok(mut fresh) = Cloth::build(&self.cloth_doc()) {
                     fresh.adopt(&old);
                     self.cloth = Some(fresh);
                     self.hold_ties();
@@ -1472,6 +1477,7 @@ impl Session {
                 .or_else(|| self.edit_layers(other, a))
                 .or_else(|| self.edit_autosew(other, a))
                 .or_else(|| self.edit_tacks(other, a))
+                .or_else(|| self.edit_simulating(other, a))
                 .or_else(|| self.edit_shapes(other, a))
                 .or_else(|| self.edit_seeing(other, a))
                 .or_else(|| self.edit_project(other, a))

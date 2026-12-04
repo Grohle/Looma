@@ -132,6 +132,9 @@ pub struct Cloth {
 
 /// How easily a link gives, from a 0 to 100 resistance: stretchy jersey near 0, canvas near 100.
 /// The scale is logarithmic, like the feel of cloth in the hand.
+/// How much less a strengthened piece gives than its fabric: next to nothing.
+const STRENGTHENED: f32 = 1e-5;
+
 fn stretch_compliance(resistance: f32) -> f32 {
     10f32.powf(-1.5 - 4.5 * (resistance.clamp(0.0, 100.0) / 100.0))
 }
@@ -487,6 +490,8 @@ impl Cloth {
 
             // Links: one along every triangle side, and one across every side shared by two
             // triangles (between their far corners), which resists folding along that side.
+            // A piece strengthened for a while gives next to nothing.
+            let stiffer = if doc.sim.strengthened.contains(&pattern.id) { STRENGTHENED } else { 1.0 };
             let mut sides: Vec<(u32, u32, u32)> = Vec::with_capacity(mesh.triangles.len() * 3);
             for t in &mesh.triangles {
                 for k in 0..3 {
@@ -505,7 +510,7 @@ impl Cloth {
                     a: a + first,
                     b: b + first,
                     rest: along.length() * 0.001,
-                    compliance: stretch_compliance(stretch_resistance(fabric, threads)),
+                    compliance: stretch_compliance(stretch_resistance(fabric, threads)) * stiffer,
                 });
                 if i + 1 < sides.len() && sides[i + 1].0 == a && sides[i + 1].1 == b {
                     let other = sides[i + 1].2;
@@ -519,7 +524,7 @@ impl Cloth {
                         a: far + first,
                         b: other + first,
                         rest: mesh.points[far as usize].distance(mesh.points[other as usize]) * 0.001,
-                        compliance: bend_compliance(resistance),
+                        compliance: bend_compliance(resistance) * stiffer,
                     });
                     i += 1;
                 }
@@ -699,7 +704,13 @@ impl Cloth {
                         Taper::End => along,
                     };
                     let angle = 180.0 + (line.fold - 180.0) * share;
-                    add(self, [a, b, c, d], angle, line.fold_strength, false);
+                    // Strengthened, a piece keeps its folds harder.
+                    let strength = if doc.sim.strengthened.contains(&pattern.id) {
+                        (line.fold_strength * 2.0).min(100.0)
+                    } else {
+                        line.fold_strength
+                    };
+                    add(self, [a, b, c, d], angle, strength, false);
                 }
             }
         }

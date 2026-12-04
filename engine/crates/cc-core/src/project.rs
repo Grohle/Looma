@@ -503,6 +503,9 @@ pub fn sim_json(s: &SimSettings) -> Json {
         .with("selfCollision", s.self_collision.into())
         .with("collisionGap", s.collision_gap.into())
         .with("airDamping", s.air_damping.into())
+        .with("strengthened", Json::Arr(s.strengthened.iter().map(|&id| id.into()).collect()))
+        .with("heldOut", Json::Arr(s.held_out.iter().map(|&id| id.into()).collect()))
+        .with("muted", Json::Arr(s.muted.iter().map(|&id| id.into()).collect()))
 }
 
 /// The document's content, without the file envelope: what the interface and `inspect` see.
@@ -1105,6 +1108,12 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         Some(s) => read_sim(&Obj::new(s, "garment.simulation")?)?,
         None => SimSettings::default(),
     };
+    let piece = |id: &Id| patterns.iter().any(|p| p.id == *id);
+    if !sim.strengthened.iter().chain(&sim.held_out).all(piece)
+        || !sim.muted.iter().all(|id| seams.iter().any(|s| s.id == *id))
+    {
+        return Err(damaged("garment.simulation", "names a piece or a seam that does not exist"));
+    }
     Ok(Document {
         name: g.text("name")?,
         unit,
@@ -1387,7 +1396,24 @@ fn read_sim(o: &Obj<'_>) -> Result<SimSettings, ProjectError> {
             base.collision_gap,
         )?,
         air_damping: o.num_or("airDamping", 0.0, 1.0, base.air_damping)?,
+        strengthened: read_ids(o, "strengthened")?,
+        held_out: read_ids(o, "heldOut")?,
+        muted: read_ids(o, "muted")?,
     })
+}
+
+/// A list of identifiers, none twice; empty when it is not there.
+fn read_ids(o: &Obj<'_>, key: &str) -> Result<Vec<Id>, ProjectError> {
+    let Some(list) = o.json.get(key) else { return Ok(Vec::new()) };
+    let bad = || damaged(&o.at(key), "is not a list of identifiers");
+    let items = list.as_array().ok_or_else(bad)?;
+    if items.len() > 100_000 {
+        return Err(bad());
+    }
+    let mut ids: Vec<Id> = items.iter().map(|x| x.as_u32().ok_or_else(bad)).collect::<Result<_, _>>()?;
+    ids.sort_unstable();
+    ids.dedup();
+    Ok(ids)
 }
 
 #[cfg(test)]

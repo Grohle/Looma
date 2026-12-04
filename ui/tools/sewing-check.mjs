@@ -325,6 +325,34 @@ async function main() {
     await picture('room-holds-hidden');
     await show(true);
 
+    // ---- what the simulation is told about pieces --------------------------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=room&view=front');
+    const canvasSum = () => run("const c = document.querySelector('.view-room canvas'); const p = document.createElement('canvas'); [p.width, p.height] = [c.width, c.height]; const g = p.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, p.width, p.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) n += d[i] > 150 ? 1 : 0; return n;");
+    const fieldIn = (label) => `[...document.querySelectorAll('.panel-right .field')].find((f) => f.querySelector('.field-label')?.textContent === ${JSON.stringify(label)})`;
+    await run("[...document.querySelectorAll('.panel-left .list-row')].find((r) => r.textContent.startsWith('Left sleeve')).click()");
+    await sleep(200);
+    const lit = await canvasSum();
+    await press('Leave out', '.panel-right');
+    await sleep(400);
+    const without = await canvasSum();
+    check('a piece left out of the simulation leaves the fitting room', without < lit * 0.97, `${lit} -> ${without}`);
+    await picture('room-left-out');
+    await press('Bring back', '.panel-right');
+    await sleep(400);
+    check('and comes back to it', Math.abs((await canvasSum()) - lit) < lit * 0.01, `${lit} -> ${await canvasSum()}`);
+    await press('Leave out with its seams', '.panel-right');
+    check('left out with its seams, they are switched off', /Bring back/.test(await run("return document.querySelector('.panel-right').innerText")));
+    await press('Bring back', '.panel-right');
+    await run(`${fieldIn('Strengthened')}.querySelector('.toggle').click()`);
+    await sleep(150);
+    check('a piece is strengthened from the inspector', (await run(`return ${fieldIn('Strengthened')}.querySelector('.toggle').getAttribute('aria-checked')`)) === 'true');
+    await run("document.querySelector('.panel-left .panel-title, .panel-left').click()");
+    await key('Escape');
+    await sleep(150);
+    const steps = await run(`const f = ${fieldIn('Steps per frame')}; if (!f) return null; const i = f.querySelector('input'); i.value = '20'; i.dispatchEvent(new Event('change', { bubbles: true })); return true;`);
+    await sleep(150);
+    check('the solver settings show for the garment, and its substeps change', steps === true && (await run(`return ${fieldIn('Steps per frame')}.querySelector('input').value`)) === '20');
+
     // ---- the pattern table -----------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=table&tool=sew');
     await press('More of sewing…', '.view-table');

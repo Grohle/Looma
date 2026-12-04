@@ -440,6 +440,11 @@ export class View2d {
         ctx.globalAlpha = 1;
       }
       this.drawWorn(p, path);
+      // A piece left out of the simulation is only just there.
+      ctx.globalAlpha = p.cutting?.locked || garment.simulation.heldOut.includes(p.id) ? 0.2 : 0.5;
+      ctx.fillStyle = fabric?.color ?? '#cccccc';
+      ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.strokeStyle = this.ink;
       ctx.lineWidth = selected ? 2 : 1;
       // The twin of the selected piece, which follows it, is outlined too.

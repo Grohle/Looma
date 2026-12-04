@@ -336,6 +336,10 @@ export interface SimData {
   substeps: number;
   collisionGap: number;
   airDamping: number;
+  /** Pieces made much stiffer for a while, pieces left out, and the seams switched off with them. */
+  strengthened: number[];
+  heldOut: number[];
+  muted: number[];
 }
 
 export interface GarmentData {

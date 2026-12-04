@@ -225,7 +225,7 @@ impl Session {
     /// where it hung, at the same place of its pattern, and each new piece on the one it lies on.
     pub(super) fn carry_drape(&mut self) {
         let Some((old, new)) = self.carried.take() else { return };
-        let Ok(mut fresh) = Cloth::build(&self.doc.as_worn()) else { return };
+        let Ok(mut fresh) = Cloth::build(&self.cloth_doc()) else { return };
         let normals = old.normals();
         let was = |pattern: Id, at: cc_core::math::Vec2, off: f32| -> Option<Vec3> {
             let (spot, _) = cloth_spot(&old, pattern, at)?;

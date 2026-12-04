@@ -867,6 +867,12 @@ pub struct SimSettings {
     pub collision_gap: f32,
     /// Fraction of speed the cloth loses per second to the air, 0 to 1.
     pub air_damping: f32,
+    /// Pieces made much stiffer for a while, whatever their fabric, so that they fold where their
+    /// lines say and come apart when they lie tangled.
+    pub strengthened: Vec<Id>,
+    /// Pieces left out of the simulation, and the seams that were switched off with them.
+    pub held_out: Vec<Id>,
+    pub muted: Vec<Id>,
 }
 
 impl Default for SimSettings {
@@ -879,6 +885,9 @@ impl Default for SimSettings {
             substeps: 12,
             collision_gap: 3.0,
             air_damping: 0.35,
+            strengthened: Vec::new(),
+            held_out: Vec::new(),
+            muted: Vec::new(),
         }
     }
 }
@@ -1157,6 +1166,10 @@ impl Document {
         let there = |id: Id| patterns.iter().any(|p| p.id == id);
         self.twins.retain(|t| there(t.a) && there(t.b));
         self.pins.retain(|pin| there(pin.pattern));
+        let seams: Vec<Id> = self.seams.iter().map(|s| s.id).collect();
+        self.sim.strengthened.retain(|&id| there(id));
+        self.sim.held_out.retain(|&id| there(id));
+        self.sim.muted.retain(|id| seams.contains(id));
         self.tacks.retain(|t| {
             there(t.pattern) && !matches!(t.to, TackEnd::Cloth { pattern, .. } if !there(pattern))
         });

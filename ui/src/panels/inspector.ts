@@ -12,6 +12,7 @@ import { t } from '../strings';
 import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
 import { pinInspector, tackInspector } from './holds';
+import { pinInspector, simulationFields, tackInspector } from './holds';
 import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
@@ -377,6 +378,7 @@ function pattern(app: App, p: PatternData): HTMLElement[] {
         toggle(p.frozen ?? false, (frozen) => app.run('pattern.freeze', { pattern: p.id, frozen }), t('pattern.frozen')),
         t('pattern.frozenHint'),
       ),
+      ...simulationFields(app, p.id),
       pins > 0 ? field(t('pattern.pins'), h('div', { class: 'row' }, h('span', { class: 'readout' }, String(pins)), button(t('pattern.clearPins'), () => app.run('pin.clear', { pattern: p.id })))) : null,
       field(
         t('pattern.ownFineness'),

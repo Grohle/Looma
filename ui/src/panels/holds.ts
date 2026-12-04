@@ -1,11 +1,29 @@
 // Pins and tacks in the inspector, and the bar over the fitting room while the tack tool is in hand.
 
 import type { App } from '../app';
-import { button, field, numberField, section, segmented } from '../controls';
+import { button, field, numberField, section, segmented, toggle } from '../controls';
 import { h, setChildren } from '../dom';
 import { tacksOf } from '../holds';
 import { t } from '../strings';
 import { patternName } from './inspector';
+
+/** How a piece takes part in the simulation: strengthened, or left out (with its seams) and brought back. */
+export function simulationFields(app: App, id: number): HTMLElement[] {
+  const sim = app.state.garment.simulation;
+  const patterns = [id];
+  const strong = sim.strengthened.includes(id);
+  const out = sim.heldOut.includes(id);
+  return [
+    field(t('sim.strengthen'), toggle(strong, (on) => app.run('sim.strengthen', { patterns, on }), t('sim.strengthen')), t('sim.strengthenHint')),
+    field(
+      t('sim.leftOut'),
+      out
+        ? button(t('sim.bringIn'), () => app.run('sim.bring-in', { patterns }))
+        : h('div', { class: 'row' }, button(t('sim.leaveOut'), () => app.run('sim.leave-out', { patterns })), button(t('sim.leaveOutSewn'), () => app.run('sim.leave-out', { patterns, seams: true }))),
+      t('sim.leftOutHint'),
+    ),
+  ];
+}
 
 /** The inspector for the pins picked. */
 export function pinInspector(app: App, id: number): [HTMLElement[], string] | null {
