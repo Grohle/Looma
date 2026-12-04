@@ -466,4 +466,11 @@ export const FABRIC_STRINGS = {
   'physical.buckleWarp': ['Buckling stiffness, along', 'Rigidez de pandeo, a lo largo'],
   'physical.buckleBias': ['Buckling stiffness, on the bias', 'Rigidez de pandeo, al bies'],
   'physical.buckleHint': ['How much of its bending stiffness is left where a fold gave way, in per cent.', 'Cuánto de su rigidez a la flexión queda donde un pliegue cedió, en tanto por ciento.'],
+  'addGraphic.title': ['Add graphic', 'Añadir gráfico'],
+  'addGraphic.distancesHint': ['Leave the distances at 0 to keep it where it was clicked.', 'Deja las distancias a 0 para dejarlo donde se hizo clic.'],
+  'addGraphic.from': ['Distances from', 'Distancias desde'],
+  'addGraphic.fromOutline': ['Its outline', 'Su contorno'],
+  'addGraphic.fromCentre': ['Its centre', 'Su centro'],
+  'addGraphic.left': ['To the outline on the left', 'Al contorno por la izquierda'],
+  'addGraphic.up': ['To the outline above', 'Al contorno por arriba'],
 } as const;

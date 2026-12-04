@@ -1,6 +1,7 @@
 // Pictures, fabrics and graphics as the interface handles them: bringing files in, what is in hand, and
 // what is selected.
 
+import { addGraphicWindow } from './panels/addgraphic';
 import type { App } from './app';
 import type { ArtworkData, FabricData, GraphicData, GraphicStyleData, MaterialJson, PictureData, Slot } from './engine';
 import { toBase64 } from './host';
@@ -142,7 +143,7 @@ export function copyGraphics(app: App, mirror = false): boolean {
 }
 
 /** A click of the graphic tool on a piece, at a place of it. Returns whether it put something down. */
-export function putGraphic(app: App, pattern: number, x: number, y: number): boolean {
+export function putGraphic(app: App, pattern: number, x: number, y: number, onTable = true): boolean {
   const { adding, paste } = app.ui.art;
   if (paste) {
     const made = app.run<{ graphics: number[] }>('graphic.duplicate', { graphics: paste.ids, pattern, x, y, mirror: paste.mirror });
@@ -150,8 +151,8 @@ export function putGraphic(app: App, pattern: number, x: number, y: number): boo
     return true;
   }
   if (!adding) return false;
-  const made = app.run<{ graphic: number }>('graphic.add', { pattern, x, y, ...adding });
-  app.setUi({ selection: made ? { kind: 'graphic', id: made.graphic } : app.ui.selection, art: { ...app.ui.art, adding: null } });
+  // The window asks how large it is, and on the table how far from the outline, before it is made.
+  addGraphicWindow(app, { pattern, x, y }, adding, onTable);
   return true;
 }
 

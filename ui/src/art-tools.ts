@@ -427,7 +427,7 @@ export function artGrab(app: App, rayArgs: (ray: Ray) => Record<string, unknown>
       end: () => undefined,
     };
   }
-  if (putGraphic(app, hit.pattern, hit.x, hit.y)) return nothing;
+  if (putGraphic(app, hit.pattern, hit.x, hit.y, false)) return nothing;
   const here = app.engine.execute<{ graphics: number[] }>('graphic.pick', { pattern: hit.pattern, x: hit.x, y: hit.y }).graphics;
   const id = here[0];
   if (id === undefined) return null;

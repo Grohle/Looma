@@ -193,6 +193,10 @@ async function main() {
     await sleep(80);
     await picture('guides');
     await click(front);
+    await until('the Add graphic window asks', "return !!document.querySelector('.add-graphic-window')");
+    check('on the table the Add graphic window asks its size and its distances to the outline', (await run("return [...document.querySelectorAll('.add-graphic-window .field-label')].map((e) => e.textContent).join('|')")).includes('To the outline on the left'));
+    await press('.add-graphic-window .btn', 'OK');
+    await sleep(200);
     check('a click puts the graphic on the piece', /PLACE AND SIZE/i.test(await inspector()), (await inspector()).slice(0, 200));
     await type('Width', '14');
     const at = await value('X');
@@ -231,7 +235,20 @@ async function main() {
     const back = [tx + tw * 0.55, front[1]];
     await click(back);
     check('a copy is put on another piece', /Back/.test(await inspector()), (await inspector()).slice(0, 80));
-    await press('.panel-left .tab', 'Graphics2');
+    // In the fitting room: the size only, and the place where the garment was clicked.
+    const graphicsNow = await run("return Number([...document.querySelectorAll('.panel-left .tab')].find((x) => x.querySelector('.tab-name').textContent === 'Graphics').querySelector('.count').textContent)");
+    next = ['arrow.png'];
+    await press('.help-card .chip', 'Add graphic…');
+    await sleep(500);
+    await click(room(0.5, 0.42));
+    await until('the Add graphic window asks in the fitting room', "return !!document.querySelector('.add-graphic-window')");
+    check('in the fitting room it asks the size only', !(await run("return document.querySelector('.add-graphic-window').textContent")).includes('To the outline'));
+    await run("const f = [...document.querySelectorAll('.add-graphic-window .field')].find((e) => e.querySelector('.field-label').textContent === 'Width'); const i = f.querySelector('input'); i.value = '3'; i.dispatchEvent(new Event('change'));");
+    await sleep(100);
+    await press('.add-graphic-window .btn', 'OK');
+    await sleep(300);
+    check('and the graphic is on the garment, as large as asked', (await run("return Number([...document.querySelectorAll('.panel-left .tab')].find((x) => x.querySelector('.tab-name').textContent === 'Graphics').querySelector('.count').textContent)")) === graphicsNow + 1 && Math.abs(Number(await value('Width')) - 3) < 0.05, await value('Width'));
+    await press('.panel-left .tab', 'Graphics3');
     check('the list has the style and both', (await run("return document.querySelectorAll('.panel-left .list-row').length")) >= 3);
     await picture('graphics');
     await click(room(0.5, 0.38));
