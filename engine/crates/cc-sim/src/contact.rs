@@ -25,6 +25,9 @@ const FRICTION: f32 = 0.35;
 /// Cloth that begins a step already too close, or on its wrong side, is moved out no faster than this,
 /// metres per second, and leaves with no speed of its own: it is put right, not shot out.
 const EASE_SPEED: f32 = 1.0;
+/// How much closer than it began (metres) a step must bring cloth of one layer to its neighbour for the
+/// two to count as pressed together.
+const PRESSED: f32 = 1e-5;
 
 /// What does not change while the cloth keeps its mesh.
 #[derive(Clone, Debug, Default)]
@@ -284,9 +287,18 @@ impl Contacts {
             }
             // What of it was so when the step began, and what the step brought.
             let old = (gap - side * before).clamp(0.0, depth);
-            let ease = old.min(EASE_SPEED * dt);
-            let out = n * (side * ease / sum);
-            let push = out + n * (side * (depth - old) / sum);
+            // Cloth that began the step too close is put right slowly and leaves with no speed: between
+            // layers always, within a layer while nothing presses the two together. Pressed together (a
+            // seam pulling a piece through another) it is held apart at once and the push is motion, as
+            // before easing: eased, what pressed would undo the easing at every step and be paid back as
+            // speed, until the cloth crumpled.
+            let pressed = lp == lt && depth - old > PRESSED;
+            let (out, push) = if pressed {
+                (Vec3::ZERO, n * (side * depth.min(gap + 0.002) / sum))
+            } else {
+                let out = n * (side * old.min(EASE_SPEED * dt) / sum);
+                (out, out + n * (side * (depth - old) / sum))
+            };
             // Friction: the two slide past each other less than they would.
             let moved =
                 (x - prev[p]) - (0..3).fold(Vec3::ZERO, |m, k| m + (pos[tri[k]] - prev[tri[k]]) * share[k]);
