@@ -329,7 +329,13 @@ fn hair_and_shoes_are_worn_and_the_feet_stand_on_heels() {
     run(&mut s, "block.add", r#"{"block":"trousers"}"#);
     let l = s.standing_landmarks();
     assert!(s.prop_surfaces().is_empty());
+    // Just over the crown, and just behind the heel of a foot on the floor.
+    let crown =
+        s.body_mesh().positions.iter().copied().max_by(|a, b| a.y.total_cmp(&b.y)).unwrap() + Vec3::Y * 5.0;
+    assert!(s.ensure_body().grid.distance(crown) > 2.0, "over the bare head");
     run(&mut s, "avatar.hair", r##"{"style":"bun","color":"#402010"}"##);
+    let d = s.ensure_body().grid.distance(crown);
+    assert!(d < -2.0, "the cloth rests on the hair: 5 mm over the scalp is {d} mm from it");
     let worn = s.prop_surfaces();
     assert_eq!(worn.len(), 2, "a cap of hair and a bun");
     let (lo, hi) = worn[0].2.bounds();
@@ -354,6 +360,10 @@ fn hair_and_shoes_are_worn_and_the_feet_stand_on_heels() {
     let low: Vec<_> = s.prop_surfaces().into_iter().filter(|w| w.2.bounds().1.y < l.height * 0.2).collect();
     assert_eq!(low.len(), 3, "a shoe and two heels");
     let heel = low.iter().filter(|w| w.2.positions.len() == 8).map(|w| w.2.bounds().1.y).fold(0.0, f32::max);
+    // And on the heels: the middle of one is inside what the cloth meets.
+    let block = low.iter().find(|w| w.2.positions.len() == 8).unwrap().2.bounds();
+    let inside = s.ensure_body().grid.distance((block.0 + block.1) * 0.5);
+    assert!(inside < 0.0, "the middle of a heel is {inside} mm from what the cloth meets");
     assert!(heel > 40.0 && heel < 100.0, "the heels are {heel} mm high");
     // A pose keeps the feet on the heels; the garment went along.
     run(&mut s, "avatar.pose", r#"{"pose":"t"}"#);
@@ -367,5 +377,90 @@ fn hair_and_shoes_are_worn_and_the_feet_stand_on_heels() {
     run(&mut s, "avatar.shoes", r#"{"style":"none"}"#);
     run(&mut s, "avatar.hair", r#"{"style":"none"}"#);
     assert!(s.prop_surfaces().is_empty());
+    reopened(&mut s);
+}
+
+/// How far apart the thighs are just under the crotch: twice the nearest the skin of a leg comes to the
+/// middle there.
+fn thigh_gap(s: &mut Session) -> f32 {
+    let l = s.standing_landmarks();
+    let y = l.crotch_y - 40.0;
+    let mesh = s.body_mesh().clone();
+    let inner =
+        mesh.positions.iter().filter(|p| (p.y - y).abs() < 6.0 && p.x.abs() < l.hip.x).map(|p| p.x.abs());
+    inner.fold(f32::MAX, f32::min) * 2.0
+}
+
+#[test]
+fn the_hips_are_fuller_or_dip_the_thighs_part_and_the_high_hip_is_measured() {
+    let mut s = session();
+    let l = s.standing_landmarks();
+    // How far out the side of the trunk is, at a share of the way from the hip to the waist.
+    let side = |s: &mut Session, share: f32| {
+        let y = l.hip_y + (l.waist_y - l.hip_y) * share;
+        let mesh = s.body_mesh().clone();
+        mesh.positions
+            .iter()
+            .filter(|p| (p.y - y).abs() < 5.0 && p.x > 0.0 && p.x < l.hip.x * 1.25)
+            .map(|p| p.x)
+            .fold(0.0, f32::max)
+    };
+    let (high, hip_side, dip_side, gap) =
+        (reads(&mut s, "high-hip"), side(&mut s, 0.0), side(&mut s, 0.5), thigh_gap(&mut s));
+    assert!(high > reads(&mut s, "waist") && high < reads(&mut s, "hip"), "the high hip reads {high}");
+    // Fuller hips: the hip girth asked for holds, and above it the body is fuller.
+    run(&mut s, "avatar.detail", r#"{"measure":"hip-volume","value":100}"#);
+    assert!((reads(&mut s, "hip") - s.doc().avatar.hip).abs() < 8.0, "hip reads {}", reads(&mut s, "hip"));
+    let fuller = reads(&mut s, "high-hip");
+    assert!(fuller > high + 8.0, "high hip {high} then {fuller}");
+    run(&mut s, "avatar.detail", r#"{"measure":"hip-volume"}"#);
+    // Dips: half way to the waist the side goes in, more than at the hip, whose girth holds.
+    run(&mut s, "avatar.detail", r#"{"measure":"hip-dips","value":100}"#);
+    let (at_hip, dipped) = (side(&mut s, 0.0) - hip_side, side(&mut s, 0.5) - dip_side);
+    assert!(dipped < -10.0 && dipped < at_hip - 4.0, "the side went in {dipped} mm, at the hip {at_hip}");
+    assert!((reads(&mut s, "hip") - s.doc().avatar.hip).abs() < 8.0);
+    run(&mut s, "avatar.detail", r#"{"measure":"hip-dips","value":-100}"#);
+    assert!(side(&mut s, 0.5) > dip_side + 5.0, "filled: {dip_side} then {}", side(&mut s, 0.5));
+    run(&mut s, "avatar.detail", r#"{"measure":"hip-dips"}"#);
+    // The gap at the crotch.
+    run(&mut s, "avatar.detail", r#"{"measure":"crotch-gap","value":100}"#);
+    let wider = thigh_gap(&mut s);
+    assert!(wider > gap + 6.0, "the thighs were {gap} mm apart, then {wider}");
+    run(&mut s, "avatar.detail", r#"{"measure":"crotch-gap","value":-100}"#);
+    assert!(thigh_gap(&mut s) < gap - 3.0, "closer: {}", thigh_gap(&mut s));
+    run(&mut s, "avatar.detail", r#"{"measure":"crotch-gap"}"#);
+    // The high hip asked for; fullness given way to it.
+    run(&mut s, "avatar.detail", r#"{"measure":"hip-volume","value":50}"#);
+    let want = (high * 1.03).round();
+    run(&mut s, "avatar.detail", &format!(r#"{{"measure":"high-hip","value":{want}}}"#));
+    assert_eq!(s.doc().avatar.figure.details[index("hip-volume")], None);
+    assert!((reads(&mut s, "high-hip") - want).abs() < 4.0, "{} for {want}", reads(&mut s, "high-hip"));
+    reopened(&mut s);
+}
+
+#[test]
+fn the_upper_or_the_lower_body_follows_and_the_height_stays() {
+    let mut s = session();
+    let (front, back, inseam) =
+        (reads(&mut s, "front-waist"), reads(&mut s, "back-waist"), s.doc().avatar.inseam);
+    let want = (front + 30.0).round();
+    run(&mut s, "avatar.proportion", &format!(r#"{{"front_waist":{want}}}"#));
+    assert!((reads(&mut s, "front-waist") - want).abs() < 4.0, "{} for {want}", reads(&mut s, "front-waist"));
+    let legs = s.doc().avatar.inseam;
+    assert!((legs - (inseam - (want - front))).abs() < 0.01, "the legs gave {}", inseam - legs);
+    assert!((reads(&mut s, "inseam") - legs).abs() < 8.0 && (reads(&mut s, "height") - 1680.0).abs() < 1.0);
+    // The inseam given, the trunk follows: shorter legs, a longer back.
+    run(&mut s, "avatar.proportion", &format!(r#"{{"inseam":{}}}"#, inseam - 40.0));
+    assert_eq!(s.doc().avatar.figure.details[index("front-waist")], None);
+    assert!(
+        reads(&mut s, "back-waist") > back + 10.0,
+        "the back was {back}, now {}",
+        reads(&mut s, "back-waist")
+    );
+    assert!((reads(&mut s, "height") - 1680.0).abs() < 1.0);
+    assert_eq!(
+        fails(&mut s, "avatar.proportion", r#"{"inseam":700,"front_waist":400}"#).code,
+        "bad-argument"
+    );
     reopened(&mut s);
 }

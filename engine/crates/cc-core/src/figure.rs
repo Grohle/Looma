@@ -269,9 +269,13 @@ pub const DETAILS: &[Detail] = &[
     length("front-waist", "Centre front neck to waist", "Talle delantero", 200.0, 620.0),
     length("neck-wrist", "Centre front neck to wrist", "Del centro del cuello a la muñeca", 450.0, 1100.0),
     length("neck-apex", "Neck to bust point", "Del cuello al ápice del pecho", 120.0, 480.0),
+    length("high-hip", "High hip", "Cadera alta", 450.0, 1800.0),
+    form("hip-volume", "Fullness of the hips", "Volumen de las caderas"),
+    form("hip-dips", "Hip dips", "Hendidura lateral de la cadera"),
+    form("crotch-gap", "Gap at the crotch", "Separación de la entrepierna"),
 ];
 
-pub const DETAIL_COUNT: usize = 27;
+pub const DETAIL_COUNT: usize = 31;
 
 /// Measurements that move the body by the same means: asking for one gives up what was asked of the
 /// others, which it would otherwise pull against.
@@ -281,6 +285,8 @@ pub fn rivals(k: usize) -> &'static [usize] {
         "front-waist" => &[13],
         "arm-upper" | "arm-lower" => &[25],
         "neck-wrist" => &[6, 7],
+        "high-hip" => &[28],
+        "hip-volume" => &[27],
         _ => &[],
     }
 }

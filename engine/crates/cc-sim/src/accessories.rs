@@ -127,12 +127,15 @@ pub fn dress(
     posed: &Surface,
     hair: Option<&Hair>,
     shoes: Option<&Shoes>,
-) -> Vec<Worn> {
+) -> Dressed {
     let mut out = Vec::new();
     let n = standing.positions.len();
     if posed.positions.len() != n {
-        return out;
+        return Dressed { worn: out, collider: None };
     }
+    // How far the skin the cloth rests on is raised, point by point, and the heels it may meet.
+    let mut raise = vec![0.0f32; n];
+    let mut heels: Vec<Surface> = Vec::new();
     if let Some(hair) = hair {
         let at = head(standing, l);
         // The hairline is high at the forehead and goes down behind the ears to the nape.
@@ -155,6 +158,9 @@ pub fn dress(
             _ => 7.0,
         };
         let lift = |i: usize| thick + 6.0 * at(i).0.clamp(0.0, 1.0);
+        for i in (0..n).filter(|&i| chosen[i]) {
+            raise[i] = lift(i);
+        }
         out.push(Worn { kind: "hair", color: hair.color, surface: shell(posed, &chosen, &lift) });
         if hair.style == HairStyle::Bun {
             // At the back of the crown, over the points of the skin there.
@@ -182,6 +188,9 @@ pub fn dress(
         let chosen: Vec<bool> = standing.positions.iter().map(|p| p.y < cut).collect();
         // The sole is the skin that faces down: it stays where the foot stands.
         let lift = |i: usize| if standing.normals[i].y < -0.5 { 0.5 } else { 4.0 };
+        for i in (0..n).filter(|&i| chosen[i]) {
+            raise[i] = lift(i);
+        }
         out.push(Worn { kind: "shoes", color: shoes.color, surface: shell(posed, &chosen, &lift) });
         // A heel under each foot: from the floor to the lowest point of the heel of the foot.
         if shoes.heel > 0.0 {
@@ -205,11 +214,34 @@ pub fn dress(
                         color: shoes.color,
                         surface: block(v3(p.x - w, 0.0, p.z - d * 0.6), v3(p.x + w, p.y + 2.0, p.z + d)),
                     });
+                    // What the cloth meets stops short of the foot: two solids that overlapped would
+                    // confuse which side of the skin is inside.
+                    heels.push(block(v3(p.x - w, 0.0, p.z - d * 0.6), v3(p.x + w, p.y - 1.0, p.z + d)));
                 }
             }
         }
     }
-    out
+    let collider = (raise.iter().any(|&r| r > 0.0) || !heels.is_empty()).then(|| {
+        let mut positions: Vec<Vec3> =
+            posed.positions.iter().zip(&posed.normals).zip(&raise).map(|((&p, &n), &r)| p + n * r).collect();
+        let mut triangles = posed.triangles.clone();
+        for h in &heels {
+            let base = positions.len() as u32;
+            positions.extend(&h.positions);
+            triangles.extend(h.triangles.iter().map(|t| t.map(|i| i + base)));
+        }
+        let mut s = Surface { positions, normals: Vec::new(), triangles };
+        s.update_normals();
+        s
+    });
+    Dressed { worn: out, collider }
+}
+
+/// What is worn, and the skin the cloth rests on with it: the hair and the shoes over the head and the
+/// feet, and the heels. A bun is drawn but not rested on.
+pub struct Dressed {
+    pub worn: Vec<Worn>,
+    pub collider: Option<Surface>,
 }
 
 /// Degrees the foot turns down for its heel to stand `heel` high, the ball of the foot `reach` ahead.

@@ -18,6 +18,12 @@
     "makehuman/data/targets/pelvis/bulge-decr.target",
     "makehuman/data/targets/stomach/stomach-pregnant-incr.target",
     "makehuman/data/targets/stomach/stomach-pregnant-decr.target",
+    "makehuman/data/targets/hip/hip-scale-horiz-incr.target",
+    "makehuman/data/targets/hip/hip-scale-depth-incr.target",
+    "makehuman/data/targets/hip/hip-scale-horiz-decr.target",
+    "makehuman/data/targets/hip/hip-scale-depth-decr.target",
+    "makehuman/data/targets/armslegs/l-upperleg-fat-incr.target",
+    "makehuman/data/targets/armslegs/r-upperleg-fat-incr.target",
     "makehuman/data/rigs/default.mhskel",
     "makehuman/data/rigs/default_weights.mhw"
   ],
@@ -330,6 +336,30 @@
       {
         "name": "belly-decr",
         "vertices": 140
+      },
+      {
+        "name": "hip-volume-incr",
+        "vertices": 1200
+      },
+      {
+        "name": "hip-volume-decr",
+        "vertices": 1198
+      },
+      {
+        "name": "hip-dips-incr",
+        "vertices": 1092
+      },
+      {
+        "name": "hip-dips-decr",
+        "vertices": 1092
+      },
+      {
+        "name": "crotch-gap-incr",
+        "vertices": 949
+      },
+      {
+        "name": "crotch-gap-decr",
+        "vertices": 949
       }
     ]
   }

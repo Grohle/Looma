@@ -103,7 +103,14 @@ export function overallSize(app: App, measure: Measure): (Node | null)[] {
     ...width,
     measure('waist', t('avatar.waist'), av.waist, girth),
     measure('hip', t('avatar.hip'), av.hip, girth),
-    z.stature === 'inseam' ? null : measure('inseam', t('avatar.inseam'), av.inseam, { min: 400, max: 1200 }),
+    z.stature === 'inseam'
+      ? null
+      : field(t('avatar.inseam'), lengthField(app, av.inseam, { min: 400, max: 1200 }, (inseam) => app.run('avatar.proportion', { inseam })), t('sizing.inseamHint')),
+    field(
+      t('sizing.front'),
+      lengthField(app, reads('front-waist'), { min: 200, max: 620 }, (front_waist) => app.run('avatar.proportion', { front_waist })),
+      t('sizing.frontHint'),
+    ),
     z.width === 'weight' ? null : h('p', { class: 'muted', 'data-weight': z.weight.toFixed(1) }, t('sizing.weighs', { kg: z.weight.toFixed(1) })),
     field(t('sizing.linked'), toggle(z.linked, (linked) => app.run('avatar.basis', { linked }), t('sizing.linked')), t('sizing.linkedHint')),
   ];

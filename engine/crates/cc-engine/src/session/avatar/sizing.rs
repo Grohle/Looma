@@ -86,6 +86,8 @@ impl Session {
             "avatar.weight" => self.set_weight(a),
             "avatar.stature" => self.set_stature(a),
             _ => return self.edit_size_table(id, a),
+            "avatar.proportion" => self.set_proportion(a),
+            _ => return self.edit_table(id, a),
         };
         Some(result.map(|()| Json::obj().with("measurements", self.measurements_json())))
     }
@@ -247,6 +249,43 @@ impl Session {
                     }
                     self.grow(value / reads)?;
                 }
+            }
+        }
+        Ok(())
+    }
+
+    /// Shifts the balance between the upper and the lower body, its height kept: the inseam given, the
+    /// trunk takes up the rest; the length from the front of the neck to the waist given, the legs give
+    /// or take what it gains or loses.
+    fn set_proportion(&mut self, a: &Args<'_>) -> Result<(), CommandError> {
+        self.sized_here()?;
+        const FRONT: usize = 24;
+        const BACK: usize = 13;
+        match (
+            a.number("inseam", 400.0, 1200.0)?,
+            a.number("front_waist", DETAILS[FRONT].limits.0, DETAILS[FRONT].limits.1)?,
+        ) {
+            (Some(inseam), None) => {
+                let details = &mut self.doc.avatar.figure.details;
+                details[FRONT] = None;
+                details[BACK] = None;
+                self.doc.avatar.inseam = inseam;
+            }
+            (None, Some(front)) => {
+                let reads = self.tapes_now()[FRONT];
+                let inseam = self.doc.avatar.inseam - (front - reads);
+                if !(400.0..=1200.0).contains(&inseam) {
+                    return Err(refused(&format!(
+                        "the legs would be {inseam:.0} mm to the crotch, and they can be from 400 to 1200"
+                    )));
+                }
+                self.doc.avatar.inseam = inseam;
+                self.ask_detail(FRONT, Some(front));
+            }
+            _ => {
+                return Err(CommandError::bad(
+                    "give the inseam or the length from the front of the neck to the waist, one of them",
+                ))
             }
         }
         Ok(())

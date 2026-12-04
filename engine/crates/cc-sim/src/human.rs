@@ -187,6 +187,10 @@ const BEHIND: [&str; DETAIL_COUNT] = [
     "napetowaist-dist",
     "",
     "breast-height",
+    "hip-volume",
+    "hip-volume",
+    "hip-dips",
+    "crotch-gap",
 ];
 
 /// The skin's points and the skeleton's, mixed alike.
@@ -302,6 +306,8 @@ const HEAD: usize = 23;
 const BREAST_HEIGHT: usize = 16;
 const NECK_WRIST: usize = 25;
 const NECK_APEX: usize = 26;
+const HIGH_HIP: usize = 27;
+const HIP_VOLUME: usize = 28;
 
 /// A body, its landmarks and its skeleton.
 type Built = (Surface, Landmarks, Joints);
@@ -442,6 +448,11 @@ pub fn tapes(body: Body, surface: &Surface, joints: &Joints) -> [f32; DETAIL_COU
                 notch.distance(shoulder) + shoulder.distance(elbow) + elbow.distance(wrist)
             }
             "neck-apex" => skin(spots.neck).distance(apex[0]),
+            // Half way from the hip to the waist, round the trunk.
+            "high-hip" => {
+                let y = (skin(spots.waist).y + skin(spots.hip).y) * 0.5;
+                girth_across(surface, v3(0.0, y, joint("root").z), Vec3::Y)
+            }
             "waist-hip" => skin(spots.waist).y - skin(spots.hip).y,
             "neck-height" => skin(spots.neck).y,
             _ => 0.0,
@@ -556,6 +567,13 @@ fn refine(avatar: &Avatar, (built, mut mix): (Built, Mix)) -> Built {
     // A length from the neck to the bust point puts the breasts where it says.
     if asked[NECK_APEX].is_some() {
         mix.more[BREAST_HEIGHT] = 0.0;
+    }
+    // Both of its targets at once are a lot: the whole of the shape is six tenths of them, as far as the
+    // hip girth asked for can still be held.
+    mix.more[HIP_VOLUME] *= 0.6;
+    // The high hip is made by the hips' fullness.
+    if asked[HIGH_HIP].is_some() {
+        mix.more[HIP_VOLUME] = 0.0;
     }
     let lengths: Vec<usize> =
         (0..DETAIL_COUNT).filter(|&k| DETAILS[k].length && asked[k].is_some()).collect();

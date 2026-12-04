@@ -114,4 +114,7 @@ export const MANNEQUIN_STRINGS = {
   'looks.shoesColor': ['Shoes colour', 'Color de los zapatos'],
   'looks.raised': ['On the heels', 'Sobre los tacones'],
   'looks.raisedHint': ['The ankles turn and the body rises by the heel; a garment on it goes along.', 'Los tobillos giran y el cuerpo sube con el tacón; la prenda que lleve lo acompaña.'],
+  'sizing.inseamHint': ['The height stays: the trunk follows.', 'La altura se conserva: el tronco sigue.'],
+  'sizing.front': ['Front length', 'Talle delantero'],
+  'sizing.frontHint': ['From the front of the neck to the waist. The height stays: the legs follow.', 'Del delantero del cuello a la cintura. La altura se conserva: las piernas siguen.'],
 } as const satisfies Record<string, readonly [string, string]>;

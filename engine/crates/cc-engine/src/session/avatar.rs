@@ -51,6 +51,8 @@ pub(super) struct BodyCache {
     pub stamp: u32,
     /// The hair and shoes over it, and what they were made from.
     pub worn: Vec<Dress>,
+    /// The skin with the hair and shoes on it, which the cloth rests on when they are worn.
+    collider: Option<Surface>,
     dressed: (Option<Hair>, Option<Shoes>),
 }
 
@@ -213,9 +215,10 @@ impl Session {
         let cell = self.body_cell;
         let body = self.body.as_mut().expect("the body was just built");
         if body.made < wanted {
+            let skin = body.collider.as_ref().unwrap_or(&body.mesh);
             body.grid = match wanted {
-                Made::Finely => BodyGrid::from_surface(&body.mesh, body.landmarks, cell),
-                _ => BodyGrid::with_band(&body.mesh, body.landmarks, cell.max(COARSE.0), COARSE.1),
+                Made::Finely => BodyGrid::from_surface(skin, body.landmarks, cell),
+                _ => BodyGrid::with_band(skin, body.landmarks, cell.max(COARSE.0), COARSE.1),
             };
             body.made = wanted;
         }
@@ -230,14 +233,17 @@ impl Session {
         if let Some(b) = &mut old {
             if b.avatar.same_body(avatar) && b.pose == self.moving.now && b.cell == self.body_cell {
                 if b.dressed != dressed {
-                    b.worn = dress(
+                    let d = dress(
                         &b.standing.surface,
                         &b.standing.landmarks,
                         &b.mesh,
                         dressed.0.as_ref(),
                         dressed.1.as_ref(),
                     );
+                    (b.worn, b.collider) = (d.worn, d.collider);
                     b.dressed = dressed;
+                    // What the cloth rests on changed: its grid is made again.
+                    b.made = Made::No;
                 }
                 self.body = old;
                 return;
@@ -250,10 +256,10 @@ impl Session {
         };
         let pose = self.moving.now.clone();
         let (mesh, landmarks) = standing.posed(&pose);
-        let worn =
-            dress(&standing.surface, &standing.landmarks, &mesh, dressed.0.as_ref(), dressed.1.as_ref());
+        let d = dress(&standing.surface, &standing.landmarks, &mesh, dressed.0.as_ref(), dressed.1.as_ref());
         self.body = Some(BodyCache {
-            worn,
+            worn: d.worn,
+            collider: d.collider,
             dressed,
             standing,
             avatar: avatar.clone(),

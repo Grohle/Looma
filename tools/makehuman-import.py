@@ -57,6 +57,16 @@ EXTRA = {
     'buttocks-incr': ['buttocks/buttocks-volume-incr'], 'buttocks-decr': ['buttocks/buttocks-volume-decr'],
     'bulge-incr': ['pelvis/bulge-incr'], 'bulge-decr': ['pelvis/bulge-decr'],
     'belly-incr': ['stomach/stomach-pregnant-incr'], 'belly-decr': ['stomach/stomach-pregnant-decr'],
+    # Fuller hips: wider and deeper at once.
+    'hip-volume-incr': ['hip/hip-scale-horiz-incr', 'hip/hip-scale-depth-incr'],
+    'hip-volume-decr': ['hip/hip-scale-horiz-decr', 'hip/hip-scale-depth-decr'],
+    # The dip at the side of the hips: the hips taken in at the sides, which the hip girth asked for
+    # then brings back where the hip is fullest, so the side goes in above and below it. A name
+    # starting with '-' is a file taken the other way.
+    'hip-dips-incr': ['-hip/hip-scale-horiz-incr'], 'hip-dips-decr': ['hip/hip-scale-horiz-incr'],
+    # The gap between the thighs at the crotch: the fat of the upper legs, taken away or put on.
+    'crotch-gap-incr': ['-armslegs/l-upperleg-fat-incr', '-armslegs/r-upperleg-fat-incr'],
+    'crotch-gap-decr': ['armslegs/l-upperleg-fat-incr', 'armslegs/r-upperleg-fat-incr'],
 }
 
 def pack_targets(targets):
@@ -131,6 +141,9 @@ def pack_rig(data, verts, remap, targets, extra):
 def read_target(path):
     out = {}
     with open(path) as f:
+        text = f.read()
+    assert 'CC0' in text.split('\n\n')[0] or 'CC0' in text[:600], f'{path} does not say it is CC0'
+    with open(path) as f:
         for line in f:
             if line.startswith('#') or not line.strip():
                 continue
@@ -198,7 +211,9 @@ def main():
     out += packed
     with open(os.path.join(out_dir, 'human.bin'), 'wb') as f:
         f.write(out)
-    extra = {name: blend([(1.0, t(*f'{file}.target'.split('/'))) for file in files]) for name, files in EXTRA.items()}
+    weight = lambda file: -1.0 if file.startswith('-') else 1.0
+    extra = {name: blend([(weight(file), t(*f'{file.lstrip("-")}.target'.split('/'))) for file in files])
+             for name, files in EXTRA.items()}
     rig, bones, extra_listing = pack_rig(data, verts, remap, targets, extra)
     with open(os.path.join(out_dir, 'human-rig.bin'), 'wb') as f:
         f.write(rig)
@@ -210,7 +225,7 @@ def main():
             'licence': 'CC0 1.0 Universal (the MakeHuman assets; see LICENSE.ASSETS.md in the source repository)',
             'files': ['makehuman/data/3dobjs/base.obj', 'makehuman/data/targets/macrodetails/*-young*.target',
                       'makehuman/data/targets/measure/*.target',
-                      *(f'makehuman/data/targets/{file}.target' for files in EXTRA.values() for file in files),
+                      *dict.fromkeys(f'makehuman/data/targets/{file.lstrip("-")}.target' for files in EXTRA.values() for file in files),
                       'makehuman/data/rigs/default.mhskel', 'makehuman/data/rigs/default_weights.mhw'],
             'packed_by': 'tools/makehuman-import.py',
             'vertices': len(kept), 'quads': len(quads['body']) + len(eye_quads), 'targets': listing,

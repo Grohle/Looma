@@ -164,6 +164,36 @@ async function main() {
     await unfold('details');
     check('the new measurements are listed', (await count('[data-measure="front-waist"], [data-measure="neck-wrist"], [data-measure="neck-apex"]')) === 3);
     await picture('sizing');
+
+    // The hips' shapes and the high hip, the body measured before and after; the balance of trunk and legs.
+    await open('lang=en&theme=dark&layout=room&view=front');
+    await unfold('details');
+    const tape = (key) => run(`const r = document.querySelector('[data-measure="${key}"] .readout'); return r ? parseFloat(r.textContent) : null;`);
+    const shape = async (title, v) => {
+      await run(`const r = [...document.querySelectorAll('[data-part="details"] .field')].find((f) => f.querySelector('.field-label').textContent === ${J(title)}).querySelector('input'); r.value = ${v}; r.dispatchEvent(new Event('change'));`);
+      await sleep(1500);
+    };
+    const high = await tape('high-hip');
+    await shape('Fullness of the hips', 100);
+    const fuller = await tape('high-hip');
+    check('fuller hips: the high hip grows', fuller > high + 0.8, `${high} then ${fuller}`);
+    await picture('hips-full');
+    await shape('Fullness of the hips', 0);
+    await shape('Hip dips', 100);
+    const dipped = await tape('high-hip');
+    check('hip dips: the side goes in above the hip', dipped < high - 0.3, `${high} then ${dipped}`);
+    await picture('hips-dips');
+    await shape('Hip dips', 0);
+    const thigh = await tape('thigh');
+    await shape('Gap at the crotch', 100);
+    const parted = await tape('thigh');
+    check('a gap at the crotch: the thighs are slimmer inside', parted < thigh - 0.5, `${thigh} then ${parted}`);
+    await picture('crotch-gap');
+    await shape('Gap at the crotch', 0);
+    const legs = Number(await value('Inseam'));
+    const front = Number(await value('Front length'));
+    await type('Front length', front + 3);
+    check('a longer front, the legs follow', Math.abs(Number(await value('Inseam')) - (legs - 3)) < 0.35 && Math.abs(parseFloat(await value('Height')) - 168) < 0.1, `${await value('Inseam')} from ${legs}`);
     for (const lang of ['es', 'en']) {
       for (const [w, h] of [[1440, 900], [760, 900], [390, 800]]) {
         await size(w, h);
