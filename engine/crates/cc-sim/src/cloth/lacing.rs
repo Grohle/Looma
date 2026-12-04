@@ -43,7 +43,7 @@ pub(super) fn add(cloth: &mut Cloth, doc: &Document, meshes: &[PatternMesh]) {
                 .map(|(i, &q)| (hf + i as u32, q.distance(middle) * 0.001))
                 .collect();
             for &(b, rest) in &rim {
-                cloth.stretch.push(Link { a: point, b, rest, compliance: COMPLIANCE });
+                cloth.stretch.push(Link::new(point, b, rest, COMPLIANCE));
                 // Both simulators keep it within reach of every point of the rim, a millimetre to spare.
                 cloth.held.tacks.push((point, Tied::Point(b), rest + 0.001));
             }

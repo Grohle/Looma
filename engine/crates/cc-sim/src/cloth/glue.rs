@@ -88,7 +88,7 @@ pub(super) fn add(cloth: &mut Cloth, doc: &Document, meshes: &[PatternMesh], lay
             let corners = t.map(|k| (bf + k, bm.points[k as usize].distance(q)));
             for &(corner, d) in &corners {
                 let rest = d.hypot(gap) * 0.001;
-                cloth.stretch.push(Link { a: point, b: corner, rest, compliance });
+                cloth.stretch.push(Link::new(point, corner, rest, compliance));
             }
             let (near, d) =
                 corners.iter().copied().min_by(|a, b| a.1.total_cmp(&b.1)).unwrap_or((bf + t[0], 0.0));
