@@ -8,6 +8,7 @@ import type { Preset } from '../desk';
 import { h, icon, setChildren } from '../dom';
 import { CommandError, type CommandSpec } from '../engine';
 import { t } from '../strings';
+import { openText, saveText } from './files';
 import { score } from './palette';
 
 // ---- the menu of what is under the pointer ---------------------------------------------------------
@@ -213,6 +214,12 @@ export function presetRow(app: App, spec: CommandSpec, read: () => Record<string
           app.say(t('preset.kept', { name: name.value }));
           render();
         }
+      }),
+      // Kept options go to a file and come back from one, to hand to someone else.
+      button(t('preset.save'), () => void saveText(app, 'desk.save', { part: 'presets' }, 'looma-options')),
+      button(t('preset.open'), async () => {
+        const text = await openText(app, ['lset', 'json']);
+        if (text !== null && app.run('desk.load', { text, part: 'presets' })) render();
       }),
     );
   };

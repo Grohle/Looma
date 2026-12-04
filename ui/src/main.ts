@@ -71,7 +71,7 @@ import { restoreDesk, startingGarment } from './desk';
 import { aroundMenu } from './panels/around';
 import { dropInBox } from './panels/blocks';
 import { listenForMenu, openCalculator, setCalculator } from './panels/commands';
-import { openSheet, roomMarks } from './panels/files';
+import { nextInGroup, openSheet, roomMarks } from './panels/files';
 import { type Hold, hexToRgb, type Ray, View3d } from './view3d';
 
 const root = document.getElementById('app') as HTMLElement;
@@ -662,6 +662,15 @@ async function boot(): Promise<void> {
     { id: 'ui.nest', title: 'layout.nest', keys: ['n'], run: () => app.setUi({ layout: app.ui.layout === 'nest' ? 'table' : 'nest' }) },
     { id: 'ui.panels', title: 'frame.both', keys: ['tab'], run: () => togglePanels(app) },
     { id: 'ui.inside', title: 'table.inside', keys: ['i'], run: () => app.setUi({ inside: !app.ui.inside }) },
+    {
+      id: 'ui.tool-cycle',
+      title: 'bar.cycle',
+      keys: ['`'],
+      run: () => {
+        const next = nextInGroup(app);
+        if (next) app.setUi({ tool: next, sewFrom: null });
+      },
+    },
     { id: 'ui.help', title: 'help.toggle', keys: ['?'], run: () => app.setUi({ help: !app.ui.help }) },
     {
       id: 'ui.frame',

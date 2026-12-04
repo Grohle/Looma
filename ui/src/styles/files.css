@@ -522,3 +522,17 @@ textarea.sheet-text {
 .preset-row .text-input {
   width: 160px;
 }
+
+/* The tool bar while its tools are dragged into place. */
+.tool-group-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s1) 0;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.tool-group-edit [draggable='true'] {
+  cursor: grab;
+}

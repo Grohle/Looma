@@ -261,6 +261,54 @@ async function main() {
     await until('the form closes', "return document.querySelector('.form-window') === null", 5000);
     check('an AAMA file named .aam is read as the DXF it is', (await pieces()) === had * 2, `${had} ${await pieces()}`);
     await picture('imported');
+    // ---- the tool bar, rearranged by dragging, and a key that goes round a group --------------------
+    await open('lang=en&layout=table');
+    await run("document.querySelector('.tool-bar button[aria-label=\"Rearrange the tools by dragging them\"]').click()");
+    await sleep(150);
+    check('the tool bar can be rearranged', (await count('.tool-bar .tool-group-edit')) >= 4, String(await count('.tool-bar .tool-group-edit')));
+    const order = () => run("return [...document.querySelectorAll('.tool-bar [data-tool]')].map((b) => b.dataset.tool).join()");
+    const was = await order();
+    await run(`
+      const from = document.querySelector('.tool-bar [data-tool="ellipse"]');
+      const to = document.querySelector('.tool-bar [data-tool="select"]');
+      const data = new DataTransfer();
+      from.dispatchEvent(new DragEvent('dragstart', { dataTransfer: data, bubbles: true }));
+      to.dispatchEvent(new DragEvent('dragover', { dataTransfer: data, bubbles: true, cancelable: true }));
+      to.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }));`);
+    await sleep(200);
+    const now = await order();
+    check('a tool dragged onto another goes before it', now.startsWith('ellipse,select'), `${was} -> ${now}`);
+    await picture('toolbar-rearranged');
+    await run("document.querySelector('.tool-bar button[aria-label=\"Done rearranging\"]').click()");
+    await menu('Settings and default files…');
+    await set('Arrangement', 'Tools grouped');
+    await closeWindows();
+    await run("document.querySelector('.view-table canvas').focus()");
+    await key('v', 'KeyV');
+    await key('`', 'Backquote');
+    check('a key goes to the next tool of the group', (await run("return document.querySelector('.app').dataset.tool")) === 'direct', await run("return document.querySelector('.app').dataset.tool"));
+    await menu('Settings and default files…');
+    await set('Arrangement', 'Every tool by itself');
+    await closeWindows();
+
+    // ---- options kept under a name, to a file and back ----------------------------------------------
+    await key('k', 'KeyK', { modifiers: 2 });
+    await run("const i = document.querySelector('.palette-input'); i.value = 'export.obj'; i.dispatchEvent(new Event('input'))");
+    await sleep(100);
+    await key('Enter', 'Enter');
+    await until('the form of the export', "return document.querySelector('.form-window .preset-row')", 5000);
+    await run("const i = document.querySelector('.preset-row input'); i.value = 'With body'");
+    await press('Keep options', '.form-window');
+    before = files();
+    await press('Save kept options…', '.form-window');
+    const options = await newFile(before, '.lset');
+    check('kept options are saved to a file', !!options && readFileSync(options, 'utf8').includes('With body'));
+    await run("const s = document.querySelector('.preset-row select'); s.selectedIndex = 1; s.dispatchEvent(new Event('change'))");
+    await press('Delete', '.form-window .preset-row');
+    await pick(options, () => press('Open kept options…', '.form-window'));
+    check('and come back from it', (await run("return [...document.querySelectorAll('.preset-row option')].some((o) => o.textContent === 'With body')")) === true);
+    await picture('options');
+    await closeWindows();
     check('no error was thrown', errors.length === 0, errors.join(' | ').slice(0, 800));
   } catch (error) {
     await page?.run('return document.body.innerText.slice(0, 300)').then((text) => console.log(text, errors.join('\n')), () => undefined);

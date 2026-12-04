@@ -423,16 +423,61 @@ export function openSettings(app: App): void {
 }
 
 /** The buttons of the tool bar as the person arranged them: a group shows the tool last used in it. */
+/** Whether the tool bar is being rearranged by dragging its tools. */
+let rearranging = false;
+
 export function toolBar(app: App, button_: (tool: Tool, more: Tool[]) => HTMLElement, gap: () => HTMLElement): HTMLElement[] {
   const groups = app.state.desk?.bar.groups ?? TOOLS.map((tool) => [tool]);
   const section = (tool: Tool) => (['select', 'direct'].includes(tool) ? 0 : ['pen', 'add', 'remove', 'convert', 'bend'].includes(tool) ? 1 : ['rectangle', 'ellipse'].includes(tool) ? 2 : 3);
   const out: HTMLElement[] = [];
+  const toggle = iconButton('arrange', t(rearranging ? 'bar.rearranged' : 'bar.rearrange'), () => {
+    rearranging = !rearranging;
+    app.setUi({});
+  }, { pressed: rearranging, size: 20 });
+  if (rearranging) {
+    // Every tool by itself, in its group: one dropped on another goes before it, in its group.
+    let dragged: Tool | null = null;
+    groups.forEach((g, k) => {
+      const box = h('span', { class: 'tool-group-edit', 'data-group': k });
+      for (const tool of g) {
+        const b = button_(tool, []);
+        b.setAttribute('draggable', 'true');
+        b.dataset.tool = tool;
+        b.addEventListener('dragstart', (e) => {
+          dragged = tool;
+          e.dataTransfer?.setData('text/plain', tool);
+        });
+        b.addEventListener('dragover', (e) => e.preventDefault());
+        b.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const moving = dragged ?? (e.dataTransfer?.getData('text/plain') as Tool | undefined);
+          if (!moving || moving === tool) return;
+          const next = groups.map((x) => x.filter((y) => y !== moving));
+          const into = next.find((x) => x.includes(tool))!;
+          into.splice(into.indexOf(tool), 0, moving);
+          app.run('toolbar.arrange', { groups: JSON.stringify(next.filter((x) => x.length > 0)) });
+        });
+        box.append(b);
+      }
+      out.push(box);
+    });
+    out.push(toggle);
+    return out;
+  }
   groups.forEach((g, k) => {
     if (k > 0 && section(g[0]!) !== section(groups[k - 1]![0]!)) out.push(gap());
     const shown = g.includes(app.ui.tool) ? app.ui.tool : g[0]!;
     out.push(button_(shown, g.filter((x) => x !== shown)));
   });
+  out.push(gap(), toggle);
   return out;
+}
+
+/** The next tool of the group the tool in hand is in, as a key goes round them. */
+export function nextInGroup(app: App): Tool | null {
+  const g = app.state.desk?.bar.groups.find((x) => x.includes(app.ui.tool));
+  if (!g || g.length < 2) return null;
+  return g[(g.indexOf(app.ui.tool) + 1) % g.length]!;
 }
 
 // ---- the table's properties, in the inspector -----------------------------------------------------

@@ -122,6 +122,9 @@ export const FILE_STRINGS = {
   'bar.keep': ['Keep', 'Guardar'],
   'bar.forget': ['Delete arrangement', 'Eliminar disposición'],
   'bar.reset': ['As it came', 'Como venía'],
+  'bar.rearrange': ['Rearrange the tools by dragging them', 'Reordenar las herramientas arrastrándolas'],
+  'bar.rearranged': ['Done rearranging', 'Terminar de reordenar'],
+  'bar.cycle': ['Next tool of the group', 'Siguiente herramienta del grupo'],
   'bar.more': ['More tools of this group', 'Más herramientas de este grupo'],
 
   'look.title': ['Pattern table', 'Mesa de patrones'],
@@ -192,6 +195,8 @@ export const FILE_STRINGS = {
   'preset.none': ['No kept options', 'Sin opciones guardadas'],
   'preset.delete': ['Delete', 'Eliminar'],
   'preset.keep': ['Keep options', 'Guardar opciones'],
+  'preset.save': ['Save kept options…', 'Guardar opciones…'],
+  'preset.open': ['Open kept options…', 'Abrir opciones…'],
   'preset.kept': ['Options kept as {name}', 'Opciones guardadas como {name}'],
   'blocks.title': ['Blocks', 'Bloques'],
   'blocks.open.menu': ['Blocks…', 'Bloques…'],
