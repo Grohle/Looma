@@ -474,6 +474,40 @@ async function main() {
     check('with the new length', Math.abs((await field('length')) - 70) < 0.01, String(await field('length')));
     await press('Draft as new pieces', '.drafter-window');
     check('and as new pieces beside them', (await pieces()) === 2 * p1, `${p1} -> ${await pieces()}`);
+    // Which measurements are listed, and the block graded in more sizes.
+    await menuItem('Pattern drafter…');
+    await run("[...document.querySelectorAll('.drafter-window .drafter-list button')][0].click()");
+    await sleep(300);
+    const all = await count('.drafter-row');
+    await run("const f = [...document.querySelectorAll('.drafter-window .field')].find((x) => x.querySelector('.field-label')?.textContent === 'Measurements listed'); const s = f.querySelector('select'); s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true }));");
+    await sleep(200);
+    const ofBody = await count('.drafter-row');
+    check('only the measurements of the body are listed when asked', ofBody > 0 && ofBody < all, `${ofBody} of ${all}`);
+    await press('Choose them…', '.drafter-window');
+    check('every measurement can be chosen to be listed', (await count('.drafter-row input[type=checkbox]')) === all);
+    await run("document.querySelector('.drafter-row input[type=checkbox]').click()");
+    await press('Done', '.drafter-window');
+    check('a measurement left out is not listed, and the list is one\'s own', (await count('.drafter-row')) === all - 1 && /Those chosen/.test(await run("const f = [...document.querySelectorAll('.drafter-window .field')].find((x) => x.querySelector('.field-label')?.textContent === 'Measurements listed'); const s = f.querySelector('select'); return s.options[s.selectedIndex].textContent")));
+    await run("const f = [...document.querySelectorAll('.drafter-window .field')].find((x) => x.querySelector('.field-label')?.textContent === 'Measurements listed'); const s = f.querySelector('select'); s.selectedIndex = 0; s.dispatchEvent(new Event('change', { bubbles: true }));");
+    await sleep(200);
+    await press('Add a smaller size', '.drafter-window');
+    await press('Add a larger size', '.drafter-window');
+    await press('Add a larger size', '.drafter-window');
+    check('sizes add a column each', (await count('.drafter-cell')) === 3 * all, String(await count('.drafter-cell')));
+    await run("document.querySelector('.drafter-window [aria-label=\"Take size XL out\"]').click()");
+    await sleep(200);
+    check('and a size is taken out again', (await count('.drafter-cell')) === 2 * all, String(await count('.drafter-cell')));
+    const cell = async (size, key, value) => {
+      await run(`const i = document.querySelector('.drafter-cell[data-size="${size}"][data-key="${key}"]'); i.value = '${value}'; i.dispatchEvent(new Event('input', { bubbles: true }));`);
+    };
+    await cell('S', 'hip', '-4');
+    await cell('S', 'waist', '-4');
+    await cell('L', 'hip', '+4');
+    await cell('L', 'length', '75');
+    await picture('drafter-sizes');
+    await press('Grade in these sizes', '.drafter-window');
+    check('the block is graded in those sizes', (await count('.drafter-window')) === 0 && !/not|cannot|refused/.test(await toast()), `${await count('.drafter-window')} ${await run("return document.querySelector('.drafter-window .warn:not([hidden])')?.textContent ?? ''")}`);
+    await picture('graded');
     await picture('drafted');
 
     // ---- drafts on the table -----------------------------------------------------------------------
