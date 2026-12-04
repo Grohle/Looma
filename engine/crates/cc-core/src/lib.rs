@@ -29,6 +29,7 @@ pub mod region;
 pub mod stage;
 pub mod swatches;
 pub mod trims;
+pub mod volume;
 pub mod ware;
 pub mod wind;
 

@@ -219,7 +219,9 @@ impl Session {
     }
 
     pub(super) fn edit_trims(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
-        if let Some(done) = self.edit_puckers(id, a).or_else(|| self.edit_glue(id, a)) {
+        if let Some(done) =
+            self.edit_puckers(id, a).or_else(|| self.edit_glue(id, a)).or_else(|| self.edit_volumes(id, a))
+        {
             return Some(done);
         }
         Some(match id {
@@ -298,11 +300,14 @@ impl Session {
             self.trim_plan = None;
             return Vec::new();
         }
-        let Some(cloth) = &self.cloth else { return Vec::new() };
+        let volumes = self.volume_parts();
+        let Some(cloth) = &self.cloth else { return volumes };
         if !self.trim_plan.as_ref().is_some_and(|p| p.fits(&self.doc, cloth, threads)) {
             self.trim_plan = Some(Plan::new(&self.doc, cloth, threads));
         }
-        self.trim_plan.as_ref().map_or(Vec::new(), |p| p.parts(cloth, threads))
+        let mut parts = self.trim_plan.as_ref().map_or(Vec::new(), |p| p.parts(cloth, threads));
+        parts.extend(volumes);
+        parts
     }
 
     // ---- styles -------------------------------------------------------------------------------
@@ -1806,6 +1811,7 @@ impl Session {
 
 mod glue;
 mod pucker;
+mod volume;
 
 #[cfg(test)]
 mod tests {

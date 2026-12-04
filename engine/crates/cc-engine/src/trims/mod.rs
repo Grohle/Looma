@@ -145,7 +145,8 @@ pub fn any(doc: &Document) -> bool {
         && t.pipings.is_empty()
         && t.bindings.is_empty()
         && t.zippers.is_empty()
-        && t.puckers.is_empty())
+        && t.puckers.is_empty()
+        && t.volumes.is_empty())
 }
 
 impl Plan {

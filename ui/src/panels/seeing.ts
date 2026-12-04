@@ -3,14 +3,14 @@
 
 import { schematic } from './style-lines';
 import type { App } from '../app';
-import { button, field, iconButton, numberField, section, select, slider, textField, toggle } from '../controls';
+import { button, field, iconButton, numberField, section, segmented, select, slider, textField, toggle } from '../controls';
 import { h, setChildren } from '../dom';
 import type { Label } from '../engine';
 import { type LookData, type MeasureData, SHOWN, type Standing } from '../seeing';
 import { t } from '../strings';
 import type { View3d } from '../view3d';
 import { designCard } from './design';
-import { formatLength } from './inspector';
+import { formatLength, patternName } from './inspector';
 
 type Options<T extends string> = { value: T; label: string }[];
 
@@ -299,7 +299,52 @@ function measuresCard(app: App): Node[] {
       ),
       body,
     ),
+    volumesSection(app),
   ];
+}
+
+/** What some pieces enclose, in litres: measured from the pieces chosen, and kept as it was measured. */
+function volumesSection(app: App): HTMLElement {
+  const volumes = app.state.garment.trims.volumes;
+  const pieces = selected(app);
+  const litres = (v: number) => t('volume.litres', { litres: v.toFixed(2) });
+  const measure = () => {
+    const made = app.run<{ volume: number }>('volume.measure', { patterns: pieces });
+    if (made) app.setUi({ volume: made.volume });
+  };
+  const detail = (v: (typeof volumes)[number]) => {
+    const set = (args: Record<string, unknown>) => app.run('volume.update', { volume: v.id, ...args });
+    return h(
+      'div',
+      { class: 'measure-detail' },
+      field(t('tape.name'), textField(v.name, (name) => set({ name }))),
+      field(t('volume.result'), h('span', { class: 'readout' }, litres(v.now))),
+      v.scale === 1 ? null : field(t('volume.measured'), h('span', { class: 'readout' }, litres(v.litres))),
+      field(t('volume.pieces'), h('span', { class: 'readout' }, v.patterns.map((id) => patternName(app, id)).join(', '))),
+      field(t('volume.scale'), numberField(v.scale * 100, { min: 50, max: 150, step: 1, unit: '%' }, (s) => set({ scale: s / 100 })), t('volume.scaleHint')),
+      field(t('volume.target'), numberField(v.target ?? 0, { min: 0, max: 10000, step: 0.1, digits: 2, unit: 'L' }, (target) => set({ target })), t('volume.targetHint')),
+      field(t('volume.tolerance'), numberField(v.tolerance, { min: 0, max: 10000, step: 0.1, digits: 2, unit: v.percent ? '%' : 'L' }, (tolerance) => set({ tolerance }))),
+      field(t('volume.unit'), segmented([{ value: 'litres', label: t('volume.unit.litres') }, { value: 'percent', label: t('volume.unit.percent') }], v.percent ? 'percent' : 'litres', (unit) => set({ unit }))),
+      v.within === null ? null : h('p', { class: v.within ? 'muted' : 'warn' }, v.within ? t('volume.within') : t('volume.outside')),
+      h('div', { class: 'row' }, button(t('volume.reset'), () => app.run('volume.reset', { volume: v.id }), { disabled: v.scale === 1 }), button(t('volume.delete'), () => { if (app.run('volume.delete', { volume: v.id })) app.setUi({ volume: null }); }, { icon: 'trash' })),
+    );
+  };
+  return section(
+    t('volume.title'),
+    h('p', { class: 'muted' }, t('volume.hint')),
+    h('div', { class: 'row' }, button(t('volume.measure'), measure, { disabled: pieces.length === 0 }), h('span', { class: 'muted' }, pieces.length === 0 ? t('volume.choose') : pieces.length === 1 ? patternName(app, pieces[0]!) : t('align.count', { count: pieces.length }))),
+    volumes.length === 0 ? h('p', { class: 'muted' }, t('volume.none')) : null,
+    ...volumes.flatMap((v) => [
+      h(
+        'button',
+        { class: `list-row${app.ui.volume === v.id ? ' selected' : ''}`, type: 'button', onclick: () => app.setUi({ volume: app.ui.volume === v.id ? null : v.id }) },
+        h('span', { class: 'tag' }, String(v.id)),
+        h('span', { class: 'row-name' }, v.name),
+        h('span', { class: 'row-aux' }, litres(v.now)),
+      ),
+      app.ui.volume === v.id ? detail(v) : null,
+    ]),
+  );
 }
 
 function arrangeCard(app: App): Node[] {

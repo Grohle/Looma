@@ -196,6 +196,21 @@ export interface Glue {
   flip: [boolean, boolean];
 }
 
+/** What some pieces enclose, measured once into a mesh of its own. */
+export interface Volume {
+  id: number;
+  name: string;
+  patterns: number[];
+  /** As measured, and now at its scale. */
+  litres: number;
+  now: number;
+  scale: number;
+  target: number | null;
+  tolerance: number;
+  percent: boolean;
+  within: boolean | null;
+}
+
 export interface TrimsData {
   buttonStyles: ButtonStyle[];
   buttonholeStyles: HoleStyle[];
@@ -210,6 +225,7 @@ export interface TrimsData {
   zippers: Zipper[];
   puckering: Pucker[];
   glues: Glue[];
+  volumes: Volume[];
   hideButtons: boolean;
   hidePiping: boolean;
   hideTopstitches: boolean;

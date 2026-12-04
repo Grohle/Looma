@@ -788,6 +788,11 @@ async function boot(): Promise<void> {
         app.setUi({ measure: null });
         return;
       }
+      if (app.ui.lastView === 'room' && app.ui.volume !== null && app.ui.roomCard === 'measures') {
+        app.run('volume.delete', { volume: app.ui.volume });
+        app.setUi({ volume: null });
+        return;
+      }
       if (view2d.removeChosen()) return;
       if (x?.kind === 'pattern') app.run('pattern.delete', { pattern: x.id });
       else if (x?.kind === 'point') app.run('point.delete', { pattern: x.pattern, point: x.point });

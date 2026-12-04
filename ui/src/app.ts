@@ -74,6 +74,8 @@ export interface UiState {
   gizmo: 'select' | 'move' | 'rotate';
   /** The chosen measure, and what the next one is taken on and how. */
   measure: number | null;
+  /** The chosen volume measure. */
+  volume: number | null;
   measureOn: 'garment' | 'mannequin';
   measureHow: 'straight' | 'surface' | 'taut';
   /** The view that was used last: the arrow keys move things there. */
@@ -205,6 +207,7 @@ export class App {
       roomCard: null,
       gizmo: 'select',
       measure: null,
+      volume: null,
       measureOn: 'garment',
       measureHow: 'straight',
       lastView: 'table',

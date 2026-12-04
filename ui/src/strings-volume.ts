@@ -1,0 +1,25 @@
+// The words of volume measures: what some pieces enclose, in litres. Part of the table in strings.ts.
+
+export const VOLUME_STRINGS = {
+  'volume.title': ['Volume', 'Volumen'],
+  'volume.measure': ['Measure volume', 'Medir volumen'],
+  'volume.hint': ['Choose the pieces that enclose it, on the table or in the room, then measure: their cloth as it hangs is closed across its openings and measured in litres. It stays as measured; delete it and measure again after the garment changes.', 'Elige las piezas que lo encierran, en la mesa o en el probador, y mide: su tela tal como cuelga se cierra en sus aberturas y se mide en litros. Queda tal como se midió; bórralo y vuelve a medir cuando la prenda cambie.'],
+  'volume.choose': ['Choose the pieces first.', 'Elige antes las piezas.'],
+  'volume.none': ['No volumes yet.', 'Aún no hay volúmenes.'],
+  'volume.litres': ['{litres} L', '{litres} l'],
+  'volume.result': ['Volume', 'Volumen'],
+  'volume.measured': ['As measured', 'Tal como se midió'],
+  'volume.scale': ['Mesh scale', 'Escala de la malla'],
+  'volume.scaleHint': ['Grows or shrinks the measurement mesh about its middle; the volume follows.', 'Agranda o encoge la malla de medición respecto a su centro; el volumen la sigue.'],
+  'volume.target': ['Target', 'Objetivo'],
+  'volume.targetHint': ['What it should hold; 0 for none.', 'Lo que debe contener; 0 para ninguno.'],
+  'volume.tolerance': ['Tolerance', 'Tolerancia'],
+  'volume.unit': ['Unit', 'Unidad'],
+  'volume.unit.litres': ['L', 'l'],
+  'volume.unit.percent': ['%', '%'],
+  'volume.within': ['Within the target', 'Dentro del objetivo'],
+  'volume.outside': ['Outside the target', 'Fuera del objetivo'],
+  'volume.pieces': ['Pieces', 'Piezas'],
+  'volume.reset': ['Reset', 'Restablecer'],
+  'volume.delete': ['Delete', 'Eliminar'],
+} as const satisfies Record<string, readonly [string, string]>;
