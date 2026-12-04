@@ -31,6 +31,13 @@ impl Session {
         })
     }
 
+    /// The cloth about to be cut again keeps hanging as it does, each piece where it was.
+    fn keep_hanging(&mut self) {
+        if let Some(old) = self.cloth.take().filter(|c| c.time > 0.0) {
+            self.carried = Some((old, Vec::new()));
+        }
+    }
+
     fn named_pieces(&self, a: &Args<'_>) -> Result<Vec<Id>, CommandError> {
         let ids = a.ids("patterns", 2_000)?;
         if ids.is_empty() {
@@ -79,7 +86,9 @@ impl Session {
         if self.doc.patterns.iter().all(|p| out.contains(&p.id)) {
             return Err(CommandError::refused("at least one piece has to stay in the simulation"));
         }
-        Ok(Json::obj().with("out", out.len().into()))
+        let count = out.len();
+        self.keep_hanging();
+        Ok(Json::obj().with("out", count.into()))
     }
 
     /// Brings pieces back into the simulation, and the seams that were switched off with them, unless
@@ -98,6 +107,7 @@ impl Session {
             }
         }
         sim.muted.retain(|id| !back.contains(id));
+        self.keep_hanging();
         Ok(Json::obj().with("seams", back.len().into()))
     }
 }
@@ -187,8 +197,13 @@ mod tests {
         let cloth = s.ensure_cloth().unwrap();
         assert_eq!(cloth.pieces.len(), whole - 1);
         assert!(cloth.pieces.iter().all(|p| p.pattern != sleeve));
-        run(&mut s, "sim.step", r#"{"frames":5}"#);
+        // The rest keeps hanging where it was while the sleeve goes and comes back.
+        run(&mut s, "sim.step", r#"{"frames":30}"#);
+        let front = ids[0];
+        let hung = s.cloth().unwrap().point_at(front, v2(0.0, 0.0)).unwrap();
         run(&mut s, "sim.bring-in", &format!(r#"{{"patterns":[{sleeve}]}}"#));
+        let cloth = s.cloth().expect("the cloth was carried over");
+        assert!(cloth.time > 0.0 && cloth.point_at(front, v2(0.0, 0.0)).unwrap().distance(hung) < 1.0);
         assert_eq!(s.ensure_cloth().unwrap().pieces.len(), whole);
         // With its seams: they are switched off, and on again when it comes back.
         run(&mut s, "sim.leave-out", &format!(r#"{{"patterns":[{sleeve}],"seams":true}}"#));
