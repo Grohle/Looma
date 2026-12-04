@@ -11,12 +11,14 @@ import { paintPiece } from './dress';
 import type { EdgeRef, InnerData, PatternData, SeamData } from './engine';
 import { type Anchor, anchorsOf, bend, type Change, constrain, cubicLine, dist, dragHandle, type Drawn, edgesOf, type EdgeNodes, insertInner, locate, moveInner, type P, pathArgs, removeInner, setHandles, type Side } from './nodes';
 import { drawHolds } from './holds';
+import { drawMesh } from './mesh2d';
 import { askLength, type UnevenSeam, unevenSeams } from './panels/sewing';
 import { type EdgePlace, flipOf, gripSeam, moveGrip, pickSeam, type SeamGrip, sewAt, sidesOf, stretchOf } from './sewing';
 import { t } from './strings';
 import { TrimTable } from './trims2d';
 import { TableTools } from './table-tools';
 import { pieceFill, TableLookLayer } from './table-look';
+import { PleatTool } from './pleats2d';
 
 /** Where the pointer is over, on the table. */
 export type Hit =
@@ -132,6 +134,7 @@ export class View2d {
   readonly more: TableTools;
   /** How the table is shown: style, grid, rulers, guidelines and the rest (table-look.ts). */
   readonly look: TableLookLayer;
+  private pleats: PleatTool;
   /** Pixels per millimetre, and the table point at the canvas centre. */
   scale = 0.5;
   centre: P = [0, 0];
@@ -193,6 +196,7 @@ export class View2d {
     this.look = new TableLookLayer(app, this);
     this.art = new ArtTable(app, this);
     this.drafts = new DraftTable(app, this);
+    this.pleats = new PleatTool(app, (q) => this.hit(q, true), (q) => this.toScreen(q), () => this.draw());
     this.listen();
     new ResizeObserver(() => {
       if (!this.fitted) this.fit();
@@ -496,6 +500,7 @@ export class View2d {
 
     this.trims.draw(ctx, path);
     drawHolds(this.app, ctx, (q) => this.toScreen(q), this.ink);
+    drawMesh(this.app, ctx, (q) => this.toScreen(q), this.ink);
     const drawing = ui.tool === 'direct' || ui.tool === 'pen' || ui.tool === 'add' || ui.tool === 'remove' || ui.tool === 'convert' || ui.tool === 'bend';
     const line = (from: P, to: P) => {
       path([from, to]);
@@ -622,6 +627,7 @@ export class View2d {
     this.drafts.draw(ctx, path, this.ink);
     this.more.draw(ctx, path);
     this.art.draw(ctx, path);
+    this.pleats.draw(ctx, this.ink);
     if (this.path.length > 0) this.drawPath(path);
     this.look.draw(ctx, path);
   }
@@ -910,6 +916,7 @@ export class View2d {
   /** Abandons whatever is half done: a piece being drawn, an edge waiting for its partner. */
   cancel(): boolean {
     if (this.more.cancel() || this.art.cancel()) return true;
+    if (this.pleats.cancel() || this.more.cancel()) return true;
     const busy = this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst !== null || this.path.length > 0 || this.app.ui.sewFrom !== null || this.drag !== null || this.chosen.size > 0;
     const trims = this.trims.cancel();
     this.path = [];
@@ -1074,6 +1081,7 @@ export class View2d {
   private down(q: P, e: PointerEvent): void {
     if (this.more.down(q, e)) return;
     if (this.drafts.down(q, e)) return;
+    if (this.pleats.down(q) || this.more.down(q, e)) return;
     const app = this.app;
     const tool: Tool = app.ui.tool;
     this.shift = e.shiftKey;

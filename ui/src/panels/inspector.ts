@@ -13,6 +13,7 @@ import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
 import { pinInspector, tackInspector } from './holds';
 import { pinInspector, simulationFields, tackInspector } from './holds';
+import { pleatsSection } from '../pleats2d';
 import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { rail, resizer, togglePanel } from './frame';
@@ -286,6 +287,7 @@ function garment(app: App): HTMLElement[] {
         numberField(sim.particleDistance, { min: 4, max: 80, unit: 'mm' }, (particle_distance) => app.run('sim.settings', { particle_distance })),
         t('sim.finenessHint'),
       ),
+      field(t('show.table_mesh'), toggle(app.state.view.show.table_mesh, (table_mesh) => app.run('view.show', { table_mesh }), t('show.table_mesh')), t('show.table_meshHint')),
       field(
         t('sim.substeps'),
         numberField(sim.substeps, { min: 1, max: 64 }, (substeps) => app.run('sim.settings', { substeps: Math.round(substeps) })),
@@ -408,6 +410,7 @@ function pattern(app: App, p: PatternData): HTMLElement[] {
         g.twins.some((x) => x.a === p.id || x.b === p.id) ? button(t('twin.unlink'), () => app.run('pattern.unlink', { pattern: p.id })) : null,
       ),
     ),
+    pleatsSection(app, p.id),
     section(t('choose.title'), h('div', { class: 'row' }, ...(['sewn', 'fabric', 'layer', 'particle-distance'] as const).map((how) => button(t(`choose.${how}`), () => app.choose(how))))),
     onPiece(app, p.id, p.cutting?.grain ?? 0),
     cutting(app, p),

@@ -36,8 +36,30 @@ impl Session {
     pub(super) fn query_tacks(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         Some(match id {
             "cloth.tacks" => self.cloth_tacks(a),
+            "cloth.flat" => self.cloth_flat(),
             _ => return None,
         })
+    }
+
+    /// The mesh of each piece on its pattern: points as x, y pairs, and triangles by those points.
+    fn cloth_flat(&mut self) -> CommandResult {
+        self.ensure_cloth()?;
+        let cloth = self.cloth.as_ref().expect("the cloth was just built");
+        let pieces = cloth.pieces.iter().map(|p| {
+            let points = (p.first_point..p.first_point + p.point_count)
+                .flat_map(|i| [cloth.flat[i as usize].x, cloth.flat[i as usize].y])
+                .map(Json::f32);
+            let triangles = cloth.triangles
+                [p.first_triangle as usize..(p.first_triangle + p.triangle_count) as usize]
+                .iter()
+                .flat_map(|t| t.map(|i| i - p.first_point))
+                .map(Json::from);
+            Json::obj()
+                .with("pattern", p.pattern.into())
+                .with("points", Json::Arr(points.collect()))
+                .with("triangles", Json::Arr(triangles.collect()))
+        });
+        Ok(Json::obj().with("pieces", Json::Arr(pieces.collect())))
     }
 
     /// Where each tack is in the room: its first line (one place for a point tack) and its second.
@@ -490,6 +512,40 @@ mod tests {
         assert_eq!((copy.pattern, copy.at, copy.to), (twin, v2(-30.0, 0.0), v3(-held.x, held.y, held.z)));
         fails(&mut s, "pin.mirror", r#"{"pins":[99999]}"#);
         fails(&mut s, "tack.paste", &format!(r#"{{"tack":{tack},"pattern":99999,"x":0,"y":0}}"#));
+    }
+
+    #[test]
+    fn the_mesh_of_each_piece_is_given_on_its_pattern_and_shown_on_the_table() {
+        let (mut s, p) = panels(&[0.0, 300.0]);
+        let out = run(&mut s, "cloth.flat", "{}");
+        let pieces = out.get("pieces").and_then(Json::as_array).unwrap();
+        assert_eq!(pieces.len(), 2);
+        let cloth = s.cloth().unwrap();
+        for (k, piece) in pieces.iter().enumerate() {
+            let points = piece.get("points").and_then(Json::as_array).unwrap();
+            let triangles = piece.get("triangles").and_then(Json::as_array).unwrap();
+            let c = &cloth.pieces[k];
+            assert_eq!(piece.get("pattern").and_then(Json::as_u32), Some(p[k].0));
+            assert_eq!(
+                (points.len(), triangles.len()),
+                (2 * c.point_count as usize, 3 * c.triangle_count as usize)
+            );
+            // Every point on the panel of 200 by 300, every triangle by points of its own piece.
+            assert!(points
+                .chunks(2)
+                .all(|q| q[0].as_f32().unwrap().abs() <= 100.01 && q[1].as_f32().unwrap().abs() <= 150.01));
+            assert!(triangles.iter().all(|i| i.as_u32().unwrap() < c.point_count));
+        }
+        let shown = |s: &mut Session| {
+            s.state()
+                .get("view")
+                .and_then(|v| v.get("show"))
+                .and_then(|v| v.get("table_mesh"))
+                .and_then(Json::as_bool)
+        };
+        assert_eq!(shown(&mut s), Some(false));
+        run(&mut s, "view.show", r#"{"table_mesh":true}"#);
+        assert_eq!(shown(&mut s), Some(true));
     }
 
     #[test]

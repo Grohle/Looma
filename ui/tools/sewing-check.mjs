@@ -383,6 +383,34 @@ async function main() {
     // Pleats sewn fold by fold: with no folds the second edge is refused, saying why.
     check('the sewing card offers pleats fold by fold', await toggleIn('Pleats, fold by fold'));
     check('seams can be taken off the table', await toggleIn('Seams on the table'));
+
+    // Pleats put into a piece from the inspector and a line drawn across it, and the mesh on the table.
+    await open('lang=en&theme=dark&layout=table');
+    const [px, py, pw, ph] = await box('.view-table');
+    const onTable = (u, v) => [px + pw * u, py + ph * v];
+    await key('m', 'KeyM');
+    await drag(onTable(0.3, 0.3), onTable(0.5, 0.7));
+    await key('v', 'KeyV');
+    await run("document.querySelector('.panel-left .list-row').click()");
+    await sleep(150);
+    const sizeOf = () => run("const f = [...document.querySelectorAll('.panel-right .field')].find((f) => f.querySelector('.field-label')?.textContent === 'Size'); return f?.querySelector('.readout')?.textContent ?? ''");
+    const unpleated = await sizeOf();
+    await press('Draw their line…', '.panel-right');
+    await click(...onTable(0.4, 0.7));
+    await click(...onTable(0.4, 0.3));
+    await sleep(150);
+    const wide = (text) => Number(text.replace(',', '.').match(/[\d.]+/)?.[0] ?? 0);
+    check('pleats drawn across a piece open it by their cloth', Math.abs(wide(await sizeOf()) - wide(unpleated) - 12) < 0.2, `${unpleated} -> ${await sizeOf()}`);
+    await picture('table-pleats');
+    await key('Escape');
+    await key('Escape');
+    const tableSum = () => run("const c = document.querySelector('.view-table canvas'); const p = document.createElement('canvas'); [p.width, p.height] = [c.width, c.height]; const g = p.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, p.width, p.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) n = (n * 31 + d[i]) % 1000003; return n;");
+    const plain = await tableSum();
+    const meshToggle = "[...document.querySelectorAll('.panel-right .field')].find((f) => f.querySelector('.field-label')?.textContent === 'Mesh on the table')?.querySelector('.toggle')";
+    check('the garment inspector offers the mesh on the table', await run(`const t = ${meshToggle}; t?.click(); return !!t;`));
+    await sleep(300);
+    check('the mesh of the pieces is drawn on the table', (await tableSum()) !== plain);
+    await picture('table-mesh');
     await sleep(200);
     await picture('table-no-seams');
   } finally {

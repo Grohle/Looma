@@ -86,6 +86,8 @@ export interface UiState {
   sewFirst: Stretch[] | null;
   /** What the check of lengths is told: whether it is on, and the most the two sides may differ, in mm and in per cent. */
   seamCheck: { on: boolean; byLength: boolean; length: number; byRatio: boolean; ratio: number };
+  /** Pleats to put into a piece, while their line is being drawn across it. */
+  pleating: ({ pattern: number } & import('./pleats2d').Pleating) | null;
   /** The second side picked is pleated: it is sewn fold by fold. */
   sewPleats: boolean;
   /** Pieces picked besides the selected one, to be arranged together; or seams besides the selected one. */
@@ -201,6 +203,7 @@ export class App {
       sewFirst: null,
       seamCheck: { on: false, byLength: true, length: 3, byRatio: false, ratio: 2 },
       sewPleats: false,
+      pleating: null,
       also: [],
       leftWidth: saved.leftWidth ?? PANEL.left,
       rightWidth: saved.rightWidth ?? PANEL.right,
