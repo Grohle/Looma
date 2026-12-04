@@ -59,6 +59,95 @@ function scannedBody() {
   return file;
 }
 
+/** How Mixamo names the built-in skeleton's joints. */
+const MIXAMO = {
+  hips: 'Hips', waist: 'Spine', chest: 'Spine2', neck: 'Neck', head: 'Head',
+  'left-collar': 'LeftShoulder', 'left-shoulder': 'LeftArm', 'left-elbow': 'LeftForeArm', 'left-wrist': 'LeftHand',
+  'left-thumb': 'LeftHandThumb1', 'left-index': 'LeftHandIndex1', 'left-middle': 'LeftHandMiddle1', 'left-ring': 'LeftHandRing1', 'left-little': 'LeftHandPinky1',
+  'left-thigh': 'LeftUpLeg', 'left-knee': 'LeftLeg', 'left-ankle': 'LeftFoot', 'left-toes': 'LeftToeBase',
+};
+const mixamo = (key) => MIXAMO[key] ?? MIXAMO[key.replace('right-', 'left-')].replace('Left', 'Right');
+
+/**
+ * The same body as a glTF file with a skeleton of its own, as an exporter would write it: Mixamo's names
+ * (with one, the left forearm's, spelt the way no list knows, to be given by hand), the joints where the
+ * mannequin's are, and each point following the bone nearest to it.
+ */
+function skinnedBody() {
+  const project = join(out, 'scan.looma');
+  const joints = JSON.parse(execFileSync(cli, ['run', project, 'avatar.joints']).toString()).joints;
+  const lines = readFileSync(join(out, 'scan.obj'), 'utf8').split('\n');
+  const points = lines.filter((l) => l.startsWith('v ')).map((l) => l.slice(2).trim().split(/\s+/).map(Number));
+  const faces = lines.filter((l) => l.startsWith('f ')).map((l) => l.slice(2).trim().split(/\s+/).map((x) => Number(x) - 1));
+  const at = new Map(joints.map((j) => [j.key, j.at]));
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const segment = (p, a, b) => {
+    const d = sub(b, a);
+    const t = Math.max(0, Math.min(1, (sub(p, a)[0] * d[0] + sub(p, a)[1] * d[1] + sub(p, a)[2] * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1)));
+    const q = [a[0] + d[0] * t, a[1] + d[1] * t, a[2] + d[2] * t];
+    return Math.hypot(...sub(p, q));
+  };
+  const near = points.map((p) => {
+    let best = [Infinity, 0];
+    joints.forEach((j, k) => {
+      const children = joints.filter((c) => c.parent === j.key);
+      const d = children.length ? Math.min(...children.map((c) => segment(p, j.at, c.at))) : Math.hypot(...sub(p, j.at));
+      if (d < best[0]) best = [d, k];
+    });
+    return best[1];
+  });
+  const name = (key) => (key === 'left-elbow' ? 'mixamorig:LeftLowerArmBone' : `mixamorig:${mixamo(key)}`);
+  const n = points.length;
+  const bin = Buffer.alloc(n * 12 + faces.length * 12 + n * 8 + n * 16);
+  let o = 0;
+  for (const p of points) for (const c of p) o = bin.writeFloatLE(c, o);
+  const indexAt = o;
+  for (const f of faces) for (const i of f) o = bin.writeUInt32LE(i, o);
+  const jointsAt = o;
+  for (const k of near) for (const j of [k, 0, 0, 0]) o = bin.writeUInt16LE(j, o);
+  const weightsAt = o;
+  for (let i = 0; i < n; i++) for (const w of [1, 0, 0, 0]) o = bin.writeFloatLE(w, o);
+  const lo = [0, 1, 2].map((k) => Math.min(...points.map((p) => p[k])));
+  const hi = [0, 1, 2].map((k) => Math.max(...points.map((p) => p[k])));
+  const nodes = [{ mesh: 0, skin: 0 }, ...joints.map((j) => {
+    const parent = j.parent ? at.get(j.parent) : [0, 0, 0];
+    const children = joints.map((c, k) => (c.parent === j.key ? k + 1 : -1)).filter((k) => k > 0);
+    return { name: name(j.key), translation: sub(j.at, parent), ...(children.length ? { children } : {}) };
+  })];
+  const view = (byteOffset, byteLength) => ({ buffer: 0, byteOffset, byteLength });
+  const gltf = {
+    asset: { version: '2.0' },
+    scene: 0,
+    scenes: [{ nodes: [0, 1] }],
+    nodes,
+    meshes: [{ primitives: [{ attributes: { POSITION: 0, JOINTS_0: 2, WEIGHTS_0: 3 }, indices: 1 }] }],
+    skins: [{ joints: joints.map((_, k) => k + 1) }],
+    buffers: [{ byteLength: bin.length }],
+    bufferViews: [view(0, indexAt), view(indexAt, jointsAt - indexAt), view(jointsAt, weightsAt - jointsAt), view(weightsAt, bin.length - weightsAt)],
+    accessors: [
+      { bufferView: 0, componentType: 5126, count: n, type: 'VEC3', min: lo, max: hi },
+      { bufferView: 1, componentType: 5125, count: faces.length * 3, type: 'SCALAR' },
+      { bufferView: 2, componentType: 5123, count: n, type: 'VEC4' },
+      { bufferView: 3, componentType: 5126, count: n, type: 'VEC4' },
+    ],
+  };
+  let json = Buffer.from(JSON.stringify(gltf));
+  json = Buffer.concat([json, Buffer.alloc((4 - (json.length % 4)) % 4, 0x20)]);
+  const header = Buffer.alloc(12);
+  header.write('glTF', 0);
+  header.writeUInt32LE(2, 4);
+  header.writeUInt32LE(12 + 8 + json.length + 8 + bin.length, 8);
+  const chunk = (data, kind) => {
+    const h = Buffer.alloc(8);
+    h.writeUInt32LE(data.length, 0);
+    h.writeUInt32LE(kind, 4);
+    return Buffer.concat([h, data]);
+  };
+  const file = join(out, 'rigged.glb');
+  writeFileSync(file, Buffer.concat([header, chunk(json, 0x4e4f534a), chunk(bin, 0x004e4942)]));
+  return file;
+}
+
 async function main() {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'files'), { recursive: true });
@@ -274,6 +363,39 @@ async function main() {
       await picture('imported-t');
       const wide = await run("const c = document.querySelector('.view-room canvas'); const p = document.createElement('canvas'); p.width = c.width; p.height = c.height; const g = p.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, Math.floor(p.height * 0.32), p.width, 1).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - d[i + 4 * 0]) >= 0 && d[i] > 90 && d[i] < 230) n++; return n;");
       check('in a T pose its arms reach out', wide > 0, String(wide));
+
+      // A body with a skeleton of its own: its joints shown, recognised by name, one given by hand.
+      const rigged = skinnedBody();
+      await open('lang=en&theme=dark&layout=room&view=front');
+      await chooseFile(rigged, `[...document.querySelectorAll('.panel-right button')].find((b) => b.textContent.trim() === 'Import mannequin…').click()`);
+      await until('the body comes in', "return document.querySelector('[data-part=\"convert\"] .roles') !== null", 60_000);
+      check('its own joints are shown over the room', (await count('[data-file-joint]')) === 31, String(await count('[data-file-joint]')));
+      await press('Recognise them by name', '[data-part="convert"]');
+      const given = () => run(`return [...document.querySelectorAll('[data-part="convert"] .role select')].filter((s) => s.selectedIndex > 0).length`);
+      check('every joint Mixamo names is recognised, the odd one not', (await given()) === 30, String(await given()));
+      check('without its elbows it cannot be given its own skeleton yet', await run(`return [...document.querySelectorAll('[data-part="convert"] button')].find((b) => b.textContent.trim() === 'Give it a skeleton').disabled`));
+      await picture('own-joints');
+      // A role, then its joint in the room: the other side follows by its name.
+      await run(`document.querySelector('[data-role="left-elbow"] .chip').click()`);
+      await sleep(300);
+      const spot = await run(`const r = document.querySelector('[data-file-joint="mixamorig:LeftLowerArmBone"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];`);
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: spot[0], y: spot[1] });
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: spot[0], y: spot[1], button: 'left', buttons: 1, clickCount: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: spot[0], y: spot[1], button: 'left', buttons: 0, clickCount: 1 });
+      await sleep(600);
+      check('a role and a click on its joint give it', (await given()) === 31, String(await given()));
+      await press('Save…', '[data-part="convert"]');
+      await sleep(800);
+      check('the roles are saved in a file', readdirSync(join(out, 'files')).some((f) => f.endsWith('.lmap')));
+      await press('Give it a skeleton', '[data-part="convert"]');
+      await until('it has its skeleton', "return document.querySelector('[data-part=\"pose\"]') !== null", 60_000);
+      await run(`document.querySelector('[data-pose="t"]').click()`);
+      await sleep(1500);
+      await picture('own-skeleton-t');
+      await press('Back to the stance it came in', '[data-part="pose"]');
+      await sleep(1500);
+      await picture('own-skeleton-back');
+      check('and goes back to the stance it came in', (await count('[data-part="pose"]')) === 1);
     } else {
       problems.push(`no ${cli}: run tools/progress.sh first`);
     }

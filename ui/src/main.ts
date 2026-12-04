@@ -63,6 +63,7 @@ import { artGizmo, artGrab } from './art-tools';
 import { chosenGraphics, copyGraphics } from './artwork';
 import { copyFabric, pasteFabric } from './panels/fabrics';
 import { type DesignLayer, designLayer } from './design3d';
+import { type FileJointsLayer, fileJointsLayer } from './panels/skeleton';
 import { installColorWindow } from './panels/colors';
 import { takesMaps } from './panels/maptype';
 import { View2d } from './view2d';
@@ -133,6 +134,7 @@ async function boot(): Promise<void> {
   let stage: StageRoom | null = null;
   let windMarks: Node | null = null;
   let designing: DesignLayer | null = null;
+  let ownJoints: FileJointsLayer | null = null;
   let finderNodes: Node[] = [];
   let finderOpen = false;
   try {
@@ -383,6 +385,8 @@ async function boot(): Promise<void> {
     overlay = roomOverlayLayer(app, view, () => showCloth(true));
     const over = overlay;
     joints = jointsLayer(app, view);
+    ownJoints = fileJointsLayer(app, view);
+    const theirs = ownJoints;
     const threads = sewingLayer(app, view, askLength);
     sewing = threads;
     designing = designLayer(app, view, () => showCloth(true));
@@ -392,6 +396,7 @@ async function boot(): Promise<void> {
     view.onDraw = () => {
       drawn?.();
       marks.draw();
+      theirs.draw();
       threads.draw();
       lines.draw();
       held.draw();
@@ -459,6 +464,7 @@ async function boot(): Promise<void> {
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d), view2d.drafts.node);
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null, windMarks ?? null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, ownJoints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(

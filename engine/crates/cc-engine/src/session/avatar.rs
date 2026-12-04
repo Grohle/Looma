@@ -718,13 +718,28 @@ impl Session {
             None => self.doc.avatar.body,
         };
         let skin = Surface::new(mesh.positions.clone(), mesh.triangles.clone());
-        let rigged = cc_sim::rigging::rig(&skin, body)
-            .map_err(|e| refused(&format!("no skeleton fits this body: {e}")))?;
+        // Its own skeleton, when it brought one and its roles are given, unless asked otherwise.
+        let figure = &self.doc.avatar.figure;
+        let ready = cc_core::figure::REQUIRED.iter().all(|&r| figure.mapping[r].is_some());
+        let own = match (a.flag("own")?, &figure.bones) {
+            (Some(true), None) => return Err(refused("this body brought no skeleton of its own")),
+            (Some(true), Some(_)) if !ready => {
+                return Err(refused("not every role of its skeleton is played yet: the hips, shoulders, elbows, wrists, hip joints, knees and ankles"))
+            }
+            (Some(false), _) | (None, None) => None,
+            (_, Some(bones)) => ready.then(|| bones.clone()),
+        };
+        let rigged = match &own {
+            Some(bones) => cc_sim::rigging::rig_own(&skin, body, bones, &figure.mapping),
+            None => cc_sim::rigging::rig(&skin, body),
+        }
+        .map_err(|e| refused(&format!("no skeleton fits this body: {e}")))?;
         let av = &mut self.doc.avatar;
         av.body = body;
         av.custom = Some(Arc::new(TriMesh { positions: rigged.rest, triangles: skin.triangles }));
         av.figure.rig = Some(Arc::new(rigged.rigging));
         av.figure.pose = rigged.pose.clone();
+        av.figure.registered = Some(rigged.pose.clone());
         // It stands as it came at once: nothing moved.
         self.moving.stands(rigged.pose);
         self.pose_json()
@@ -758,7 +773,7 @@ impl Session {
         let av = &self.doc.avatar;
         // The cups are a list one sets up, not a size: they stay.
         let sizing = Sizing { cups: av.figure.sizing.cups.clone(), ..Sizing::default() };
-        let figure = Figure { details: [None; DETAIL_COUNT], sizing, rig: None, ..av.figure.clone() };
+        let figure = Figure { details: [None; DETAIL_COUNT], sizing, ..av.figure.without_file() };
         self.doc.avatar = Avatar { visible: av.visible, figure, ..Avatar::preset(av.body) };
         Ok(Json::obj().with("avatar", project::avatar_json(&self.doc.avatar)))
     }
@@ -790,7 +805,7 @@ impl Session {
             inseam: number("inseam", (400.0, 1200.0))?,
             visible: av.visible,
             custom: None,
-            figure: Figure { details, sizing, rig: None, ..av.figure.clone() },
+            figure: Figure { details, sizing, ..av.figure.without_file() },
         };
         Ok(Json::obj().with("avatar", project::avatar_json(&self.doc.avatar)))
     }
@@ -1136,6 +1151,9 @@ impl Session {
 pub mod sizing;
 #[cfg(test)]
 mod sizing_tests;
+pub mod skins;
+#[cfg(test)]
+mod skins_tests;
 pub mod table;
 #[cfg(test)]
 mod tests;

@@ -1217,7 +1217,7 @@ impl Session {
                 let av = &mut self.doc.avatar;
                 av.figure = av.figure.for_another_size();
                 av.custom = None;
-                av.figure.rig = None;
+                av.figure.forget_file();
                 av.body = Body::from_key(&size.body).unwrap_or(av.body);
                 let mut given = Vec::new();
                 for (name, value, slot) in [
@@ -1246,9 +1246,16 @@ impl Session {
                     a.choice("up")?.unwrap_or("y"),
                 )
                 .map_err(CommandError::refused)?;
+                let bones = crate::session::avatar::skins::bones_of(
+                    name,
+                    &bytes,
+                    a.choice("up")?.unwrap_or("y"),
+                    &mesh,
+                );
                 let av = &mut self.doc.avatar;
                 av.custom = Some(Arc::new(mesh));
-                av.figure.rig = None;
+                av.figure.forget_file();
+                av.figure.bones = bones;
                 // Its measurements are what the tape reads on it.
                 av.height = l.height.clamp(limits::HEIGHT.0, limits::HEIGHT.1);
                 av.bust = l.bust_girth.clamp(limits::GIRTH.0, limits::GIRTH.1);
@@ -1259,7 +1266,7 @@ impl Session {
             }
             "avatar.builtin" => {
                 self.doc.avatar.custom = None;
-                self.doc.avatar.figure.rig = None;
+                self.doc.avatar.figure.forget_file();
                 ok()
             }
             "prop.add" => {

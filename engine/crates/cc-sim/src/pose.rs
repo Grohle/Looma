@@ -110,7 +110,7 @@ fn right_name(name: &str) -> String {
     name.replace(".L", ".R")
 }
 
-fn bone_of(joint: usize) -> String {
+pub fn bone_of(joint: usize) -> String {
     let name = HEADS[left_of(joint)];
     if joint == left_of(joint) {
         name.to_string()

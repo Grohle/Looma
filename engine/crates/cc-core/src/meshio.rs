@@ -1214,6 +1214,9 @@ const DRACO: &str = "the model is compressed with Draco (KHR_draco_mesh_compress
 const MESHOPT: &str = "the model is compressed with meshopt (EXT_meshopt_compression), which is not \
                        supported; export it without compression";
 
+mod skin;
+pub use skin::{read_skin, skin_limit, FileJoint, FileSkin};
+
 /// A 4x4 matrix as glTF writes it: column after column.
 type Mat4 = [f64; 16];
 
@@ -1596,7 +1599,12 @@ impl<'a> Gltf<'a> {
             let what = format!("its type is \"{}\", where {kind} is needed", show(ty.as_bytes()));
             return Err(fail(GLTF, At::Item(at), what));
         }
-        let size = component_size * if kind == "VEC3" { 3 } else { 1 };
+        let size = component_size
+            * match kind {
+                "VEC3" => 3,
+                "VEC4" => 4,
+                _ => 1,
+            };
         // Without a stride the elements are packed one after the other.
         let stride = uint(view, "byteStride", view_at)?.unwrap_or(size);
         if stride < size {

@@ -8,6 +8,7 @@ import { ANGLES, type FigureData, jointsOf, loadFile, type MeasurementData, type
 import { t } from '../strings';
 import { formatLength, lengthField } from './inspector';
 import { sizeTable } from './size-table';
+import { fileJoints, rolesPart } from './skeleton';
 
 /** Parts a person folded open stay open while the panel is drawn again. */
 const open = new Set<string>(['pose', 'convert']);
@@ -49,10 +50,32 @@ export function mannequinParts(app: App): HTMLElement {
 /** The built-in body whose skeleton an imported one is given. */
 let rigAs: 'female' | 'male' | null = null;
 
+/** Whether an imported body that brought a skeleton is given its own or the built-in one. */
+let ownSkeleton = true;
+
 function convert(app: App): (Node | null)[] {
   const body = rigAs ?? app.state.garment.avatar.body;
+  const file = fileJoints(app);
+  const own = Boolean(file) && ownSkeleton;
   return [
     h('p', { class: 'muted' }, t('pose.noSkeleton')),
+    file
+      ? field(
+          t('skeleton.which'),
+          segmented(
+            [
+              { value: 'own', label: t('skeleton.itsOwn') },
+              { value: 'builtin', label: t('skeleton.builtin') },
+            ],
+            own ? 'own' : 'builtin',
+            (v) => {
+              ownSkeleton = v === 'own';
+              app.setUi({});
+            },
+          ),
+        )
+      : null,
+    ...(file && own ? rolesPart(app, file) : []),
     field(
       t('rig.as'),
       segmented(
@@ -67,8 +90,8 @@ function convert(app: App): (Node | null)[] {
         },
       ),
     ),
-    h('div', { class: 'row' }, button(t('rig.give'), () => app.run('avatar.rig', { body }), { icon: 'joints', primary: true })),
-    h('p', { class: 'muted' }, t('rig.hint')),
+    h('div', { class: 'row' }, button(t('rig.give'), () => app.run('avatar.rig', { body, own }), { icon: 'joints', primary: true, disabled: own && !file?.ready })),
+    h('p', { class: 'muted' }, t(own ? 'skeleton.rigHint' : 'rig.hint')),
   ];
 }
 
@@ -103,6 +126,7 @@ function pose(app: App): (Node | null)[] {
     saved.length > 0 ? field(t('pose.saved'), h('div', { class: 'row' }, saved)) : null,
     h('p', { class: 'muted' }, t('pose.hint')),
     h('div', { class: 'row' }, button(t('pose.flip'), () => app.run('avatar.flip-pose'), { icon: 'flip' }), button(t('pose.reset'), () => app.run('avatar.reset-joints'), { icon: 'reset' }), button(t('pose.keep'), () => app.run('avatar.keep-pose', { name: free() }), { icon: 'pin' })),
+    app.state.garment.avatar.figure?.registered ? h('div', { class: 'row' }, button(t('skeleton.cameIn'), () => app.run('avatar.registered-pose'), { icon: 'reset' })) : null,
     h(
       'div',
       { class: 'row' },

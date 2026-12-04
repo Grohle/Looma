@@ -717,6 +717,119 @@ impl ShoeStyle {
     }
 }
 
+/// The skeleton a body brought from a file came with, in millimetres where the body stands, and how
+/// each point of its skin follows it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Bones {
+    pub joints: Vec<crate::meshio::FileJoint>,
+    /// Per point of the skin, joints and their shares out of 65535.
+    pub weights: Vec<Vec<(u16, u16)>>,
+}
+
+impl Bones {
+    /// Its compact binary form, in base64.
+    pub fn to_json(&self) -> Json {
+        let mut b: Vec<u8> = Vec::new();
+        b.extend((self.joints.len() as u32).to_le_bytes());
+        for j in &self.joints {
+            let name = j.name.as_bytes();
+            let name = &name[..name.len().min(255)];
+            b.push(name.len() as u8);
+            b.extend(name);
+            b.extend(j.parent.map_or(0xffff, |p| p as u16).to_le_bytes());
+            for c in [j.at.x, j.at.y, j.at.z] {
+                b.extend(c.to_le_bytes());
+            }
+        }
+        b.extend((self.weights.len() as u32).to_le_bytes());
+        for w in &self.weights {
+            b.push(w.len() as u8);
+            for &(joint, share) in w {
+                b.extend(joint.to_le_bytes());
+                b.extend(share.to_le_bytes());
+            }
+        }
+        Json::str(crate::base64::encode(&b))
+    }
+
+    /// Reads it back, for a skin of `points` points.
+    pub fn read(json: &Json, path: &str, points: usize) -> Result<Bones, ProjectError> {
+        let bad = |why: &str| damaged(path, why);
+        let bytes = json
+            .as_str()
+            .and_then(|t| crate::base64::decode(t).ok())
+            .ok_or_else(|| bad("is not a skeleton"))?;
+        let mut at = 0usize;
+        let mut take = |n: usize| -> Result<&[u8], ProjectError> {
+            let slice = bytes.get(at..at + n).ok_or_else(|| bad("is cut short"))?;
+            at += n;
+            Ok(slice)
+        };
+        let count = u32::from_le_bytes(take(4)?.try_into().unwrap_or([0; 4])) as usize;
+        if count == 0 || count > crate::meshio::skin_limit() {
+            return Err(bad("has no joints, or too many"));
+        }
+        let mut joints = Vec::with_capacity(count);
+        for _ in 0..count {
+            let n = take(1)?[0] as usize;
+            let name = String::from_utf8_lossy(take(n)?).into_owned();
+            let p = take(2)?;
+            let parent = u16::from_le_bytes([p[0], p[1]]);
+            let c = take(12)?;
+            let f = |k: usize| f32::from_le_bytes([c[k], c[k + 1], c[k + 2], c[k + 3]]);
+            let at = v3(f(0), f(4), f(8));
+            if ![at.x, at.y, at.z].iter().all(|v| v.is_finite() && v.abs() < 10_000.0) {
+                return Err(bad("puts a joint out of the room"));
+            }
+            let parent = (parent != 0xffff).then_some(parent as usize);
+            if parent.is_some_and(|p| p >= count) {
+                return Err(bad("hangs a joint from one that is not there"));
+            }
+            joints.push(crate::meshio::FileJoint { name, parent, at });
+        }
+        // A skeleton is a tree: going up from any joint ends.
+        for start in 0..count {
+            let (mut j, mut steps) = (Some(start), 0);
+            while let Some(k) = j {
+                steps += 1;
+                if steps > count {
+                    return Err(bad("hangs its joints in a ring"));
+                }
+                j = joints[k].parent;
+            }
+        }
+        if u32::from_le_bytes(take(4)?.try_into().unwrap_or([0; 4])) as usize != points {
+            return Err(bad("is not for this body's skin"));
+        }
+        let mut weights = Vec::with_capacity(points);
+        for _ in 0..points {
+            let n = take(1)?[0] as usize;
+            if n > 8 {
+                return Err(bad("ties a point of the skin to too many joints"));
+            }
+            let parts: Vec<(u16, u16)> = take(n * 4)?
+                .chunks(4)
+                .map(|c| (u16::from_le_bytes([c[0], c[1]]), u16::from_le_bytes([c[2], c[3]])))
+                .collect();
+            if parts.iter().any(|p| p.0 as usize >= count) {
+                return Err(bad("ties a point of the skin to a joint that is not there"));
+            }
+            weights.push(parts);
+        }
+        if at != bytes.len() {
+            return Err(bad("has more than a skeleton"));
+        }
+        Ok(Bones { joints, weights })
+    }
+}
+
+/// Which joint of a body's own skeleton plays each of the built-in joints' roles, by its index.
+pub type Mapping = [Option<u16>; JOINT_COUNT];
+
+/// The roles that must be played for the body to be posed: hips, shoulders, elbows, wrists, hip joints,
+/// knees and ankles.
+pub const REQUIRED: [usize; 13] = [0, 6, 7, 8, 14, 15, 16, 19, 20, 21, 27, 28, 29];
+
 /// A size of a table of sizes: the mannequin's measurements under a label.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SizeRow {
@@ -790,6 +903,11 @@ pub struct Figure {
     /// The skeleton of a body brought from a file, once it has been given one. It is stored with the
     /// body's mesh, not with the rest of the figure.
     pub rig: Option<std::sync::Arc<Rigging>>,
+    /// The skeleton a body brought from a file came with (stored with its mesh), which of its joints
+    /// plays which role, and the pose the body stood in when it was given a skeleton.
+    pub bones: Option<std::sync::Arc<Bones>>,
+    pub mapping: Mapping,
+    pub registered: Option<Pose>,
     pub hair: Option<Hair>,
     pub shoes: Option<Shoes>,
 }
@@ -806,6 +924,9 @@ impl Default for Figure {
             sizing: Sizing::default(),
             table: Vec::new(),
             rig: None,
+            bones: None,
+            mapping: [None; JOINT_COUNT],
+            registered: None,
             hair: None,
             shoes: None,
         }
@@ -847,6 +968,18 @@ impl Figure {
         }
         if !self.table.is_empty() {
             o.set("table", Json::Arr(self.table.iter().map(SizeRow::to_json).collect()));
+        }
+        if self.mapping.iter().any(Option::is_some) {
+            let mut m = Json::obj();
+            for (joint, k) in JOINTS.iter().zip(&self.mapping) {
+                if let Some(k) = k {
+                    m.set(joint.key, (*k as u32).into());
+                }
+            }
+            o.set("mapping", m);
+        }
+        if let Some(p) = &self.registered {
+            o.set("registered", p.to_json());
         }
         if let Some(h) = &self.hair {
             o.set(
@@ -932,6 +1065,27 @@ impl Figure {
                 rows
             },
             rig: None,
+            bones: None,
+            mapping: {
+                let mut m: Mapping = [None; JOINT_COUNT];
+                if let Some(Json::Obj(fields)) = o.json.get("mapping") {
+                    for (key, value) in fields {
+                        let here = format!("{path}.mapping.{key}");
+                        let role = joint_index(key).ok_or_else(|| damaged(&here, "is not a joint"))?;
+                        let k = value.as_u32().filter(|&k| (k as usize) < crate::meshio::skin_limit());
+                        m[role] =
+                            Some(k.ok_or_else(|| damaged(&here, "is not a joint of the body's skeleton"))?
+                                as u16);
+                    }
+                } else if o.json.get("mapping").is_some() {
+                    return Err(damaged(&o.at("mapping"), "is not a list of joints"));
+                }
+                m
+            },
+            registered: match o.json.get("registered") {
+                Some(p) => Some(Pose::read(p, &o.at("registered"))?),
+                None => None,
+            },
             hair: match o.json.get("hair") {
                 None => None,
                 Some(_) => {
@@ -966,6 +1120,21 @@ impl Figure {
             *slot = None;
         }
         figure
+    }
+
+    /// Lets go of what a body brought from a file had: its skeleton, its own, and which plays which role.
+    pub fn forget_file(&mut self) {
+        self.rig = None;
+        self.bones = None;
+        self.mapping = [None; JOINT_COUNT];
+        self.registered = None;
+    }
+
+    /// The same figure without what a body brought from a file had.
+    pub fn without_file(&self) -> Figure {
+        let mut f = self.clone();
+        f.forget_file();
+        f
     }
 
     /// Keeps a pose under a name, in place of the one that had it. `false` when there is no room.

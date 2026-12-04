@@ -10,7 +10,7 @@ use crate::doc::{
     Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings, Solver, Stage, Symbol, SymbolLine, Tack,
     TackEnd, TackLine, Taper, Twin, Unit, Weave,
 };
-use crate::figure::{Figure, Pose, Rigging};
+use crate::figure::{Bones, Figure, Pose, Rigging};
 use crate::json::Json;
 use crate::math::{v2, v3, Vec2, Vec3};
 use crate::meshio::TriMesh;
@@ -632,6 +632,9 @@ fn stored_json(doc: &Document) -> Json {
         avatar.set("mesh", mesh_json(mesh));
         if let Some(rig) = &doc.avatar.figure.rig {
             avatar.set("rig", rig.to_json());
+        }
+        if let Some(bones) = &doc.avatar.figure.bones {
+            avatar.set("bones", bones.to_json());
         }
     }
     json.set("avatar", avatar);
@@ -1463,6 +1466,18 @@ fn read_avatar(o: &Obj<'_>) -> Result<Avatar, ProjectError> {
         (Some(r), Some(mesh)) => Some(Arc::new(Rigging::read(r, &o.at("rig"), mesh.positions.len())?)),
         (Some(_), None) => return Err(damaged(&o.at("rig"), "is a skeleton for a body that is not there")),
     };
+    figure.bones = match (o.json.get("bones"), &custom) {
+        (None, _) => None,
+        (Some(b), Some(mesh)) => Some(Arc::new(Bones::read(b, &o.at("bones"), mesh.positions.len())?)),
+        (Some(_), None) => return Err(damaged(&o.at("bones"), "is a skeleton for a body that is not there")),
+    };
+    let joints = figure.bones.as_ref().map_or(0, |b| b.joints.len());
+    if figure.mapping.iter().flatten().any(|&k| k as usize >= joints) {
+        return Err(damaged(&o.at("figure.mapping"), "names a joint the body's skeleton does not have"));
+    }
+    if figure.registered.is_some() && figure.rig.is_none() {
+        return Err(damaged(&o.at("figure.registered"), "is a stance of a skeleton that is not there"));
+    }
     Ok(Avatar {
         body,
         height: o.num_or("height", limits::HEIGHT.0, limits::HEIGHT.1, base.height)?,

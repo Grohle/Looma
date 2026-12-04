@@ -160,19 +160,23 @@ impl Session {
             "avatar.table-remove" => self.table_remove(a),
             "avatar.wear" => self.wear(a),
             "avatar.load-table" => self.load_table(a),
-            _ => return None,
+            _ => return self.edit_skins(id, a),
         };
         Some(result.map(|()| self.table_json()))
     }
 
     pub(super) fn query_table(&mut self, id: &str) -> Option<CommandResult> {
-        (id == "avatar.table").then(|| {
-            let rows = &self.doc.avatar.figure.table;
-            if rows.is_empty() {
-                return Err(CommandError::refused("the garment keeps no sizes yet"));
-            }
-            Ok(self.table_json().with("text", Json::str(write_csv(rows))).with("extension", Json::str("csv")))
-        })
+        if id != "avatar.table" {
+            return self.query_skins(id);
+        }
+        let rows = &self.doc.avatar.figure.table;
+        if rows.is_empty() {
+            return Some(Err(CommandError::refused("the garment keeps no sizes yet")));
+        }
+        Some(Ok(self
+            .table_json()
+            .with("text", Json::str(write_csv(rows)))
+            .with("extension", Json::str("csv"))))
     }
 
     fn table_json(&self) -> Json {
@@ -301,7 +305,7 @@ impl Session {
     fn put_on(&mut self, row: &SizeRow) {
         let av = &mut self.doc.avatar;
         av.custom = None;
-        av.figure.rig = None;
+        av.figure.forget_file();
         av.body = row.body;
         (av.height, av.bust, av.waist, av.hip, av.inseam) =
             (row.height, row.bust, row.waist, row.hip, row.inseam);
