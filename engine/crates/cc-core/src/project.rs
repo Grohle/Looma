@@ -600,6 +600,7 @@ fn described(doc: &Document) -> Json {
         )
         .with("simulation", sim_json(&doc.sim))
         .with("trims", doc.trims.to_json())
+        .with("details", doc.details.to_json())
         .with("production", doc.production.to_json())
         .with("wind", crate::wind::to_json(&doc.wind))
         .with("more", doc.more.to_json())
@@ -1135,6 +1136,11 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
             .map_err(|e| ProjectError::Damaged(format!("garment.{e}")))?,
         None => Default::default(),
     };
+    let details = match g.json.get("details") {
+        Some(d) => crate::details::Details::read(d, &patterns, &mut ids)
+            .map_err(|e| ProjectError::Damaged(format!("garment.{e}")))?,
+        None => Default::default(),
+    };
     if let Some(a) = g.json.get("artwork") {
         artwork.read(a, &patterns, &fabrics, &mut ids)?;
     }
@@ -1195,6 +1201,7 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         tacks,
         twins,
         trims,
+        details,
         production,
         more,
         artwork,

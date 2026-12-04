@@ -75,6 +75,8 @@ const NAMES: &[(&str, &str)] = &[
     ("Tape", "Cinta"),
     ("Sketch", "Boceto"),
     ("Draft", "Boceto de mesa"),
+    ("Edge Paint", "Pintura de cantos"),
+    ("Seam Tape", "Cinta de costura"),
 ];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

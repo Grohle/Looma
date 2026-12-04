@@ -290,7 +290,8 @@ impl Session {
             if style == "thick" {
                 let own = self.doc.artwork.piece(piece.pattern).drawn;
                 let half = (self.doc.fabric(piece.fabric).unwrap_or(&fallback).thickness + own) * 0.5;
-                thicken(&mut d, triangles, piece.first_point, piece.point_count, half, look.faces);
+                let doubled = self.doc.details.doubled(piece.pattern);
+                thicken(&mut d, triangles, piece.first_point, piece.point_count, half, look.faces, doubled);
                 let sheet = triangles.len() as u32;
                 let sides = [sheet * u32::from(look.faces != 2), sheet * u32::from(look.faces != 1)];
                 parts = [sides[0], sides[0] + sides[1]];
@@ -892,9 +893,20 @@ pub(super) fn unit(map: &Map) -> &'static str {
     }
 }
 
-/// Adds a piece with its thickness: its outside, its inside and the rim that joins them.
-fn thicken(d: &mut Dressed, triangles: &[[u32; 3]], first: u32, count: u32, half: f32, faces: usize) {
+/// Adds a piece with its thickness: its outside, its inside and the rim that joins them. A doubled
+/// piece's rim is two: each face's edge turns in to a groove on the mid-plane, half the cloth deep,
+/// so the edge reads as two layers joined face to face rather than one thick cloth.
+fn thicken(
+    d: &mut Dressed,
+    triangles: &[[u32; 3]],
+    first: u32,
+    count: u32,
+    half: f32,
+    faces: usize,
+    doubled: bool,
+) {
     let (inner, colored) = (d.positions.len() as u32, !d.colors.is_empty());
+    let middle: Vec<Vec3> = d.positions[first as usize..(first + count) as usize].to_vec();
     for i in first as usize..(first + count) as usize {
         let (p, n) = (d.positions[i], d.normals[i]);
         d.positions[i] = p + n * half;
@@ -912,19 +924,61 @@ fn thicken(d: &mut Dressed, triangles: &[[u32; 3]], first: u32, count: u32, half
     if faces != 1 {
         d.triangles.extend(triangles.iter().map(|t| [within(t[0]), within(t[2]), within(t[1])]));
     }
-    // A side that only one triangle has is the edge of the piece.
-    let mut sides: Vec<(u32, u32, u32, u32)> = triangles
+    // A side that only one triangle has is the edge of the piece; the third corner of that
+    // triangle says which way is into the piece.
+    let mut sides: Vec<(u32, u32, u32, u32, u32)> = triangles
         .iter()
-        .flat_map(|t| (0..3).map(move |c| (t[c], t[(c + 1) % 3])))
-        .map(|(a, b)| (a.min(b), a.max(b), a, b))
+        .flat_map(|t| (0..3).map(move |c| (t[c], t[(c + 1) % 3], t[(c + 2) % 3])))
+        .map(|(a, b, far)| (a.min(b), a.max(b), a, b, far))
         .collect();
     sides.sort_unstable();
-    for (k, &(lo, hi, a, b)) in sides.iter().enumerate() {
-        let same = |o: Option<&(u32, u32, u32, u32)>| o.is_some_and(|o| (o.0, o.1) == (lo, hi));
-        let before = k.checked_sub(1).and_then(|k| sides.get(k));
-        if !(same(before) || same(sides.get(k + 1))) {
+    let edge: Vec<(u32, u32, u32)> = sides
+        .iter()
+        .enumerate()
+        .filter(|&(k, s)| {
+            let same = |o: Option<&(u32, u32, u32, u32, u32)>| o.is_some_and(|o| (o.0, o.1) == (s.0, s.1));
+            !(same(k.checked_sub(1).and_then(|k| sides.get(k))) || same(sides.get(k + 1)))
+        })
+        .map(|(_, s)| (s.2, s.3, s.4))
+        .collect();
+    if !doubled {
+        for &(a, b, _) in &edge {
             d.triangles.extend([[a, within(a), within(b)], [a, within(b), b]]);
         }
+        return;
+    }
+    // Which way is into the piece at each point of its edge, across the edge and along the cloth.
+    let mid = |i: u32| middle[(i - first) as usize];
+    let mut inward = vec![Vec3::ZERO; count as usize];
+    for &(a, b, far) in &edge {
+        let along = mid(b) - mid(a);
+        let n = (d.normals[a as usize] + d.normals[b as usize]).normalized();
+        let to = mid(far) - mid(a);
+        let across = to - along * (to.dot(along) / along.length_sq().max(1e-12)) - n * to.dot(n);
+        for i in [a, b] {
+            inward[(i - first) as usize] += across.normalized();
+        }
+    }
+    // The bottom of the groove: one point for each point of the piece, on its mid-plane.
+    let groove = d.positions.len() as u32;
+    for (k, i) in (first..first + count).enumerate() {
+        let into = inward[k].normalized();
+        d.positions.push(middle[k] + into * half);
+        d.normals.push(-into);
+        d.flat.push(d.flat[i as usize]);
+        if colored {
+            let c = d.colors[i as usize];
+            d.colors.push(c);
+        }
+    }
+    let g = |i: u32| groove + i - first;
+    for &(a, b, _) in &edge {
+        d.triangles.extend([
+            [a, g(a), g(b)],
+            [a, g(b), b],
+            [g(a), within(a), within(b)],
+            [g(a), within(b), g(b)],
+        ]);
     }
 }
 

@@ -701,6 +701,7 @@ impl Session {
             &place,
             (turn + (q.rotation - p.rotation).to_radians()).to_degrees(),
         );
+        self.doc.details.join(edge, to, next.id);
         let turned = (turn + (q.rotation - p.rotation).to_radians()).to_degrees();
         self.doc.artwork.join(q.id, p.id, &place, turned);
         self.doc.patterns.retain(|x| x.id != q.id);

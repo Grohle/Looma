@@ -30,6 +30,8 @@ pub struct Document {
     /// Pairs of pieces that are edited as one.
     pub twins: Vec<Twin>,
     pub trims: crate::trims::Trims,
+    /// Painted edges, seam taping, bonded interlining, solidified pieces. See `details`.
+    pub details: crate::details::Details,
     pub production: crate::production::Production,
     pub more: crate::more::More,
     /// Pictures, graphics and how the designs of the fabrics lie. See `artwork`.
@@ -1017,6 +1019,7 @@ impl Document {
             tacks: Vec::new(),
             twins: Vec::new(),
             trims: Default::default(),
+            details: Default::default(),
             production: Default::default(),
             more: Default::default(),
             artwork: Default::default(),
@@ -1112,6 +1115,7 @@ impl Document {
             *next - 1
         };
         self.trims.copy_piece(original, p.id, &renamed, &mut fresh);
+        self.details.copy_piece(original, p.id, &renamed, &mut fresh);
         self.artwork.copy_piece(original, p.id, &mut fresh);
         let now = |old: Id| renamed.iter().find(|(o, _)| *o == old).map_or(old, |(_, n)| *n);
         let mut names = renamed.clone();
@@ -1135,6 +1139,7 @@ impl Document {
     /// after the cut is now the edge that starts at `new`. A seam across the cut becomes two.
     pub fn split_seams(&mut self, edge: EdgeRef, at: f32, new: Id) {
         self.trims.split(edge.pattern, edge.point, at, new);
+        self.details.split(edge.pattern, edge.point, at, new);
         self.more.modular.split(edge, at, new);
         let after = EdgeRef { pattern: edge.pattern, point: new };
         let mut waiting = std::mem::take(&mut self.seams);
@@ -1194,6 +1199,7 @@ impl Document {
             }
         }
         self.trims.hand_over(from, to, edges, &there);
+        self.details.hand_over(from, to, edges);
         self.more.modular.hand_over(from, to, edges);
         let place = |pattern: &mut Id, at: Vec2| {
             if *pattern == from && there(at) {
@@ -1267,6 +1273,7 @@ impl Document {
     /// Keeps the trims in step with the pieces and the fabrics. See `Trims::settle`.
     pub fn settle_trims(&mut self) {
         self.trims.settle(&self.patterns, &self.fabrics);
+        self.details.settle(&self.patterns);
         self.settle_wares();
         self.artwork.settle(&self.patterns, &self.fabrics);
         let imported = self.avatar.custom.as_ref().map_or(0, |m| m.triangles.len() as u32);

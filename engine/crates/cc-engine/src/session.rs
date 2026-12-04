@@ -28,6 +28,7 @@ pub(crate) mod avatar;
 mod capture;
 pub(crate) mod design;
 pub mod desk;
+mod details;
 mod drafting;
 pub mod fabrics;
 pub mod files;
@@ -73,6 +74,8 @@ pub struct Session {
     design: design::Working,
     /// What is on the cloth, ready to follow it. See `trims::Plan`.
     trim_plan: Option<crate::trims::Plan>,
+    /// What the finished details keep between commands: the style new paint is given.
+    detail: details::DetailUi,
     /// How the fitting room is shown, and what is measured in it.
     seeing: seeing::Seeing,
     /// What a person keeps from one garment to the next.
@@ -157,6 +160,7 @@ impl Session {
             cloth: None,
             design: design::Working::default(),
             trim_plan: None,
+            detail: Default::default(),
             seeing: seeing::Seeing::default(),
             desk: desk::Desk::default(),
             textures: Default::default(),
@@ -191,6 +195,8 @@ impl Session {
                     self.moving.stands(drape.pose.unwrap_or_else(|| self.doc.avatar.figure.pose.clone()));
                     self.moving.sewn = drape.sewn;
                     self.cloth = Some(cloth);
+                    // What was solidified keeps the shape it was saved with.
+                    self.reapply_solidify();
                 }
             }
         }
@@ -239,6 +245,7 @@ impl Session {
             self.cloth = Some(cloth);
             self.hang_again();
             self.hold_ties();
+            self.reapply_solidify();
         }
         Ok(self.cloth.as_ref().expect("the cloth was just built"))
     }
@@ -350,6 +357,7 @@ impl Session {
             .with("view", self.look_json())
             .with("film", self.film_json())
             .with("preferences", self.seeing.preferences.to_json())
+            .with("detail", self.detail.to_json())
             .with("table", self.desk.table.to_json())
             .with("desk", self.desk.to_json())
     }
@@ -432,6 +440,7 @@ impl Session {
                 self.put_by(before);
             }
         } else if !same_behaviour(&before.fabrics, &self.doc.fabrics)
+            || before.details.felt() != self.doc.details.felt()
             || before.artwork.pieces.iter().map(|p| (p.pattern, p.collision)).ne(self
                 .doc
                 .artwork
@@ -461,6 +470,7 @@ impl Session {
                     fresh.adopt(&old);
                     self.cloth = Some(fresh);
                     self.hold_ties();
+                    self.reapply_solidify();
                 }
             }
         }
@@ -601,6 +611,7 @@ impl Session {
                 .or_else(|| self.session_timeline(other, a))
                 .or_else(|| self.session_strips(other, a))
                 .or_else(|| self.session_design(other, a))
+                .or_else(|| self.session_details(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
@@ -1481,6 +1492,7 @@ impl Session {
                 .or_else(|| self.edit_pattern_info(other, a))
                 .or_else(|| self.edit_avatar(other, a))
                 .or_else(|| self.edit_trims(other, a))
+                .or_else(|| self.edit_details(other, a))
                 .or_else(|| self.edit_wares(other, a))
                 .or_else(|| self.edit_production(other, a))
                 .or_else(|| self.edit_inner(other, a))
@@ -1519,6 +1531,7 @@ impl Session {
         }
         self.doc.production.mirrored(id, horizontal, renamed);
         self.doc.design.mirrored(id, renamed);
+        self.doc.details.mirror(id, renamed);
         for elastic in self.doc.elastics.iter_mut().filter(|e| e.edge.pattern == id) {
             if let Some(&(_, new)) = renamed.iter().find(|(old, _)| *old == elastic.edge.point) {
                 elastic.edge.point = new;
@@ -1561,6 +1574,7 @@ impl Session {
             self.doc.design.redrawn(copy.id, |q| v2(-q.x, q.y), |p| v3(-p.x, p.y, p.z));
             self.doc.design.mirrored(copy.id, &renamed);
             self.doc.trims.mirror(copy.id, true, &renamed);
+            self.doc.details.mirror(copy.id, &renamed);
             self.doc.artwork.mirror(copy.id, true);
             copy.placement.origin.x = -copy.placement.origin.x;
             copy.placement.yaw = -copy.placement.yaw;
@@ -1677,6 +1691,7 @@ impl Session {
             "catalog.stats" => Ok(catalog::stats()),
             other => self
                 .query_trims(other, a)
+                .or_else(|| self.query_details(other, a))
                 .or_else(|| self.query_wares(other, a))
                 .or_else(|| self.query_pattern_info(other, a))
                 .or_else(|| self.query_picking(other, a))

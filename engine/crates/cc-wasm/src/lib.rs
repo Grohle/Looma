@@ -203,6 +203,7 @@ impl Engine {
             .with("pieces", Json::Arr(pieces))
             .with("shapes", Json::Arr(shapes))
             .with("trimLines", cc_engine::trims::lines_json(self.session.doc()))
+            .with("detailLines", cc_engine::details::lines_json(self.session.doc()))
             .with("version", Json::str(cc_engine::VERSION));
         self.result = state.to_compact().into_bytes();
     }
@@ -353,6 +354,23 @@ impl Engine {
                     .with("shine", t.shine.into())
                     .with("item", t.look.0.into())
                     .with("slot", u32::from(t.look.1).into()),
+            );
+        }
+        // Edge paint is drawn on the cloth too, in the same buffers.
+        for t in self.session.paint_parts() {
+            let base = (self.trim_positions.len() / 3) as u32;
+            let first = self.trim_triangles.len() / 3;
+            self.trim_positions.extend(t.surface.positions.iter().flat_map(|p| [p.x, p.y, p.z]));
+            self.trim_normals.extend(t.surface.normals.iter().flat_map(|n| [n.x, n.y, n.z]));
+            self.trim_triangles.extend(t.surface.triangles.iter().flatten().map(|i| i + base));
+            ranges.push(
+                Json::obj()
+                    .with("kind", Json::str(t.kind))
+                    .with("id", t.id.into())
+                    .with("firstTriangle", first.into())
+                    .with("triangles", t.surface.triangles.len().into())
+                    .with("color", Json::str(cc_core::project::color_to_hex(t.color)))
+                    .with("shine", t.shine.into()),
             );
         }
         self.result = Json::Arr(ranges).to_compact().into_bytes();

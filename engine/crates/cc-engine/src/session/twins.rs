@@ -235,6 +235,7 @@ impl Session {
         }
         self.follow_seams(before);
         self.follow_trims(before);
+        self.follow_details(before);
         Ok(())
     }
 

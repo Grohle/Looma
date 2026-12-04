@@ -107,6 +107,13 @@ pub struct Cloth {
     /// Everything that acts on the cloth from outside it, whichever simulator moves it.
     held: Held,
     elastic: Vec<Link>,
+    /// Tapes along edges: strong links that keep their stretch and resist folding. Looma's
+    /// simulator only.
+    tapes: Vec<Link>,
+    /// Links across solidified pieces, from each point to others far from it, at the lengths they
+    /// had when the piece was solidified: what keeps its shape from folding the other way. Looma's
+    /// simulator only.
+    kept: Vec<Link>,
     /// What each point's fabric loses to its own friction besides what all cloth does, as a share of how
     /// fast its neighbours move against it. Empty when none does.
     damping: Vec<f32>,
@@ -533,6 +540,8 @@ impl Cloth {
             bend: Vec::new(),
             held: Held { skin: [1.0, 1.0], ..Held::default() },
             elastic: Vec::new(),
+            tapes: Vec::new(),
+            kept: Vec::new(),
             damping: Vec::new(),
             contacts: Contacts::default(),
             objects: Objects::default(),
@@ -567,14 +576,50 @@ impl Cloth {
             // Each point carries a third of the weight of every triangle around it.
             let mut mass = vec![0.0f32; mesh.points.len()];
             let density = fabric.weight.max(1.0) * 0.001; // kilograms per square metre
-            for t in &mesh.triangles {
-                let (a, b, c) =
-                    (mesh.points[t[0] as usize], mesh.points[t[1] as usize], mesh.points[t[2] as usize]);
-                let area_m2 = 0.5 * (b - a).cross(c - a).abs() * 1.0e-6;
-                for &i in t {
-                    mass[i as usize] += density * area_m2 / 3.0;
+                                                          // Bonded interlining, whole-piece or by shape: what each point's links gain in
+                                                          // resistance, and the grams per square metre a triangle of it weighs.
+            let whole = doc.details.bond_of(pattern.id).cloned();
+            let shapes: Vec<(cc_core::details::Bond, Vec<Vec2>)> = doc
+                .details
+                .shape_bonds(pattern.id)
+                .filter_map(|b| {
+                    let line = pattern.inner.iter().find(|l| Some(l.id) == b.shape).map(|l| l.polyline())?;
+                    Some((b.clone(), line))
+                })
+                .collect();
+            let extra = |p: Vec2| -> Option<(f32, f32)> {
+                if let Some(b) = &whole {
+                    return Some((b.stretch, b.bend));
                 }
-                cloth.triangles.push([t[0] + first, t[1] + first, t[2] + first]);
+                shapes
+                    .iter()
+                    .find(|(_, line)| geom::point_in_polygon(p, line))
+                    .map(|(b, _)| (b.stretch, b.bend))
+            };
+            let bonded: Vec<Option<(f32, f32)>> = mesh.points.iter().map(|&p| extra(p)).collect();
+            let bond_weight = |t: usize| -> f32 {
+                let [a, b, c] = mesh.triangles[t].map(|i| mesh.points[i as usize]);
+                let mid = (a + b + c) / 3.0;
+                if let Some(b) = &whole {
+                    return b.weight;
+                }
+                shapes
+                    .iter()
+                    .find(|(_, line)| geom::point_in_polygon(mid, line))
+                    .map_or(0.0, |(b, _)| b.weight)
+            };
+            for (t, tri) in mesh.triangles.iter().enumerate() {
+                let (a, b, c) = (
+                    mesh.points[tri[0] as usize],
+                    mesh.points[tri[1] as usize],
+                    mesh.points[tri[2] as usize],
+                );
+                let area_m2 = 0.5 * (b - a).cross(c - a).abs() * 1.0e-6;
+                let together = density + bond_weight(t) * 0.001;
+                for &i in tri {
+                    mass[i as usize] += together * area_m2 / 3.0;
+                }
+                cloth.triangles.push([tri[0] + first, tri[1] + first, tri[2] + first]);
             }
             let objects = crate::objects::loads(doc, pattern.id, mesh);
             let zips = crate::fasten::zip_loads(doc, pattern, mesh);
@@ -600,17 +645,26 @@ impl Cloth {
                 }
             }
             sides.sort_unstable();
+            // What a link gains from the bonded layer its ends lie in: the lesser of the two, so a
+            // link on the edge of a bonded shape gives half.
+            let gained = |a: u32, b: u32| -> (f32, f32) {
+                match (bonded[a as usize], bonded[b as usize]) {
+                    (Some(x), Some(y)) => (x.0.min(y.0), x.1.min(y.1)),
+                    _ => (0.0, 0.0),
+                }
+            };
             let mut i = 0;
             while i < sides.len() {
                 let (a, b, far) = sides[i];
                 let along = mesh.points[b as usize] - mesh.points[a as usize];
                 // Along the threads, not along the paper.
                 let threads = along.rotated(-pattern.cutting.grain.to_radians());
+                let (extra, _) = gained(a, b);
                 cloth.stretch.push(Link {
                     a: a + first,
                     b: b + first,
                     rest: along.length() * 0.001,
-                    compliance: stretch_compliance(stretch_resistance(fabric, threads)) * stiffer,
+                    compliance: stretch_compliance(stretch_resistance(fabric, threads) + extra) * stiffer,
                 });
                 if i + 1 < sides.len() && sides[i + 1].0 == a && sides[i + 1].1 == b {
                     let other = sides[i + 1].2;
@@ -620,11 +674,12 @@ impl Cloth {
                     let on_bias = 4.0 * d.x * d.x * d.y * d.y;
                     let resistance =
                         fabric.bend_bias.map_or(straight, |bias| straight + (bias - straight) * on_bias);
+                    let (_, extra) = gained(far, other);
                     cloth.bend.push(Link {
                         a: far + first,
                         b: other + first,
                         rest: mesh.points[far as usize].distance(mesh.points[other as usize]) * 0.001,
-                        compliance: bend_compliance(resistance) * stiffer,
+                        compliance: bend_compliance(resistance + extra) * stiffer,
                     });
                     i += 1;
                 }
@@ -725,6 +780,49 @@ impl Cloth {
         let drawn: std::collections::BTreeSet<(u32, u32)> =
             cloth.elastic.iter().map(|l| (l.a.min(l.b), l.a.max(l.b))).collect();
         cloth.stretch.retain(|l| !drawn.contains(&(l.a.min(l.b), l.a.max(l.b))));
+        // Tapes: the edge keeps the length it was drawn with, and resists folding along itself.
+        for tape in &doc.details.tapes {
+            let run = doc.details.tape_run(tape, &doc.patterns);
+            let Some(pi) = doc.patterns.iter().position(|p| p.id == run.pattern) else { continue };
+            let Some(p) = doc.patterns.get(pi) else { continue };
+            let first = cloth.pieces[pi].first_point;
+            let stiff = tape.stiffness();
+            let mut laid: Vec<u32> = Vec::new();
+            for (edge, span) in run.stretches(p).unwrap_or_default() {
+                let Some(ei) = p.edge_slot(edge) else { continue };
+                let Some(line) = p.line_of(edge) else { continue };
+                let within = |i: &u32| {
+                    let share = share_on_line(&line, meshes[pi].points[*i as usize]);
+                    share >= span[0] - 1e-4 && share <= span[1] + 1e-4
+                };
+                laid.extend(meshes[pi].edges[ei].iter().filter(|i| within(i)).map(|&i| i + first));
+            }
+            let flat = |a: u32, b: u32| cloth.flat[a as usize].distance(cloth.flat[b as usize]) * 0.001;
+            for pair in laid.windows(2) {
+                if pair[0] == pair[1] {
+                    continue;
+                }
+                cloth.tapes.push(Link {
+                    a: pair[0],
+                    b: pair[1],
+                    rest: flat(pair[0], pair[1]),
+                    compliance: stretch_compliance(stiff),
+                });
+            }
+            // A link across each pair of neighbours holds the edge straight.
+            for pair in laid.windows(3) {
+                cloth.tapes.push(Link {
+                    a: pair[0],
+                    b: pair[2],
+                    rest: flat(pair[0], pair[2]),
+                    compliance: bend_compliance(stiff),
+                });
+            }
+            // The tape keeps the length itself: the edge's own link steps aside.
+            let held: std::collections::BTreeSet<(u32, u32)> =
+                laid.windows(2).map(|w| (w[0].min(w[1]), w[0].max(w[1]))).collect();
+            cloth.stretch.retain(|l| !held.contains(&(l.a.min(l.b), l.a.max(l.b))));
+        }
         // Binding and piping, as strips of their own fabric sewn on.
         strips::add(&mut cloth, doc, meshes, &mut layer, &mut half);
         // Under a frozen trim the cloth stays where it is.
@@ -1156,13 +1254,27 @@ impl Cloth {
             // Stretch is solved twice, once in each direction along the list, so a pull at one end
             // of the cloth is felt at the other within the step whichever way the links are stored.
             self.lambda.clear();
-            self.lambda.resize(self.stretch.len().max(self.bend.len()).max(self.elastic.len()), 0.0);
+            self.lambda.resize(
+                self.stretch
+                    .len()
+                    .max(self.bend.len())
+                    .max(self.elastic.len())
+                    .max(self.tapes.len())
+                    .max(self.kept.len()),
+                0.0,
+            );
             solve_links(&mut self.pos, &self.inv_mass, &self.stretch, &mut self.lambda, inv_dt2, false);
             solve_links(&mut self.pos, &self.inv_mass, &self.stretch, &mut self.lambda, inv_dt2, true);
             self.lambda.fill(0.0);
             solve_links(&mut self.pos, &self.inv_mass, &self.bend, &mut self.lambda, inv_dt2, false);
             self.lambda.fill(0.0);
             solve_links(&mut self.pos, &self.inv_mass, &self.elastic, &mut self.lambda, inv_dt2, false);
+            self.lambda.fill(0.0);
+            // Both ways along, as stretch is, for a tape holds the length of all of its edge at once.
+            solve_links(&mut self.pos, &self.inv_mass, &self.tapes, &mut self.lambda, inv_dt2, false);
+            solve_links(&mut self.pos, &self.inv_mass, &self.tapes, &mut self.lambda, inv_dt2, true);
+            self.lambda.fill(0.0);
+            solve_links(&mut self.pos, &self.inv_mass, &self.kept, &mut self.lambda, inv_dt2, false);
             self.held.fold(&mut self.pos, &self.inv_mass, dt);
             self.held.pull_seams(&mut self.pos, &self.inv_mass, dt);
             self.objects.tie(&mut self.pos, &self.inv_mass, dt);
@@ -1336,6 +1448,51 @@ impl Cloth {
         self.strips.iter().map(|s| s.id).collect()
     }
 
+    /// How many links the tapes of the garment add. Looma's simulator only.
+    pub fn tape_links(&self) -> usize {
+        self.tapes.len()
+    }
+
+    /// Gives a piece the shape it has now: the length each of its links is at becomes the length it
+    /// keeps, links from each of its points to three others across the piece hold the shape from
+    /// folding the other way, and how little all of them give falls with `strength` (0 to 100).
+    /// Returns whether the piece is of this cloth. Looma's simulator only.
+    pub fn solidify(&mut self, pattern: Id, strength: f32) -> bool {
+        let Some(piece) = self.pieces.iter().find(|p| p.pattern == pattern) else {
+            return false;
+        };
+        let (first, count) = (piece.first_point, piece.point_count);
+        let strength = strength.clamp(0.0, 100.0);
+        let give = 10f32.powf(-5.0 * strength / 100.0);
+        let within = |i: u32| (first..first + count).contains(&i);
+        let now = &self.pos;
+        let redo = |links: &mut Vec<Link>| {
+            for l in links.iter_mut().filter(|l| within(l.a) && within(l.b)) {
+                l.rest = now[l.a as usize].distance(now[l.b as usize]);
+                l.compliance *= give;
+            }
+        };
+        redo(&mut self.stretch);
+        redo(&mut self.bend);
+        // Across the piece: to the points a third, a fifth and a seventh of the way on in its order,
+        // which lie far apart and not on one line, whatever the shape.
+        self.kept.retain(|l| !within(l.a));
+        if count > 3 {
+            let compliance = stretch_compliance(strength);
+            for k in 0..count {
+                for stride in [count / 3, count / 5 + 1, count / 7 + 2] {
+                    let (a, b) = (first + k, first + (k + stride) % count);
+                    if a != b {
+                        let rest = now[a as usize].distance(now[b as usize]);
+                        self.kept.push(Link { a, b, rest, compliance });
+                    }
+                }
+            }
+        }
+        self.repackshot = None;
+        true
+    }
+
     /// Takes the cloth along with a body that has moved or changed its shape, as skin carries what lies
     /// on it: each point goes where the skin it faces went, the less the further it is from it. Its own
     /// speed stays. Both bodies are the same mesh.
@@ -1415,6 +1572,22 @@ impl Cloth {
     pub fn is_sound(&self) -> bool {
         self.objects.is_sound() && self.pos.iter().all(|p| p.is_finite())
     }
+}
+
+/// Where a point of a polyline's plane lies along it, as a share of its length.
+fn share_on_line(line: &[Vec2], p: Vec2) -> f32 {
+    let total = geom::polyline_length(line);
+    let mut walked = 0.0;
+    let mut best = (f32::INFINITY, 0.0);
+    for s in line.windows(2) {
+        let (close, t) = geom::closest_on_segment(p, s[0], s[1]);
+        let d = close.distance(p);
+        if d < best.0 {
+            best = (d, walked + t * s[0].distance(s[1]));
+        }
+        walked += s[0].distance(s[1]);
+    }
+    best.1 / total.max(1e-3)
 }
 
 /// One pass over the links, in list order or backwards. `lambda` carries each link's accumulated
@@ -2062,5 +2235,179 @@ mod tests {
         }
         doc.sim.particle_distance = 40.0;
         assert!(!Cloth::build(&doc).unwrap().hang(&drape));
+    }
+
+    /// The weight of the cloth, in grams.
+    fn grams(cloth: &Cloth) -> f32 {
+        cloth.inv_mass.iter().filter(|&&w| w > 0.0).map(|w| 1000.0 / w).sum()
+    }
+
+    /// A strip of soft, heavy cloth hung by its top edge, with something done to it: how long it hangs
+    /// after three seconds, in millimetres.
+    fn hung(edit: impl Fn(&mut Document)) -> f32 {
+        let cloth = hanging(edit);
+        1300.0 - cloth.positions_mm().iter().map(|p| p.y).fold(f32::INFINITY, f32::min)
+    }
+
+    fn hanging(edit: impl Fn(&mut Document)) -> Cloth {
+        let mut doc = Document::new();
+        doc.sim.particle_distance = 25.0;
+        let f = &mut doc.fabrics[0];
+        (f.stretch_weft, f.stretch_warp, f.shear, f.weight) = (5.0, 5.0, 5.0, 400.0);
+        add(
+            &mut doc,
+            "Strip",
+            100.0,
+            600.0,
+            Placement { origin: v3(0.0, 1000.0, 0.0), ..Placement::default() },
+        );
+        edit(&mut doc);
+        let mut cloth = Cloth::build(&doc).unwrap();
+        for i in 0..cloth.point_count() {
+            if cloth.flat[i].y > 299.0 {
+                cloth.inv_mass[i] = 0.0;
+            }
+        }
+        for _ in 0..180 {
+            cloth.step(&doc, None);
+        }
+        cloth
+    }
+
+    fn bond(d: &mut Document, shape: Option<Id>, preset: cc_core::details::BondPreset) {
+        let mut b = cc_core::details::Bond {
+            pattern: d.patterns[0].id,
+            shape,
+            preset,
+            weight: 0.0,
+            stretch: 0.0,
+            bend: 0.0,
+        };
+        b.take_preset(preset);
+        d.details.bonds.push(b);
+    }
+
+    #[test]
+    fn a_bonded_piece_weighs_its_interlining_and_stretches_and_bends_less() {
+        use cc_core::details::BondPreset;
+        let built = |edit: &dyn Fn(&mut Document)| {
+            let mut doc = Document::new();
+            doc.sim.particle_distance = 20.0;
+            add(&mut doc, "Strip", 100.0, 400.0, level(1000.0));
+            edit(&mut doc);
+            Cloth::build(&doc).unwrap()
+        };
+        // The common fusible weighs 47 g/m²: on a strip of 100 by 400 mm, 1.88 g more.
+        let plain = built(&|_| ());
+        let whole = built(&|d| bond(d, None, BondPreset::Common));
+        let more = grams(&whole) - grams(&plain);
+        assert!((more - 1.88).abs() < 0.02, "the interlining weighs {more} g");
+        // Every link of it resists more: the fusible adds 20 to stretching and 45 to bending.
+        let stiffer = |a: &[Link], b: &[Link], by: f32| {
+            a.iter().zip(b).all(|(x, y)| (x.a, x.b) == (y.a, y.b) && y.compliance < x.compliance * by)
+        };
+        assert!(stiffer(&plain.stretch, &whole.stretch, 0.4) && stiffer(&plain.bend, &whole.bend, 0.05));
+        // A soft cloth hanging by its top stretches under its weight; bonded, much less, though it
+        // weighs more.
+        let (free, bonded) = (hung(|_| ()), hung(|d| bond(d, None, BondPreset::PocketBone)));
+        assert!(free > 610.0 && bonded < free - 8.0, "bonded, it hangs {bonded} mm; without, {free} mm");
+        // On a closed shape inside the piece, only what lies inside it: a square of 60 mm, 0.17 g.
+        let square = built(&|d| {
+            let pts = rectangle_points(60.0, 60.0)
+                .into_iter()
+                .map(|p| Point { id: d.new_id(), p, curve: Vec::new(), bezier: false })
+                .collect();
+            let id = d.new_id();
+            d.patterns[0].inner.push(cc_core::doc::Inner::new(id, pts, true));
+            bond(d, Some(id), BondPreset::Common);
+        });
+        let more = grams(&square) - grams(&plain);
+        assert!((0.12..0.22).contains(&more), "the bonded square weighs {more} g");
+    }
+
+    #[test]
+    fn a_taped_edge_keeps_its_length_under_the_weight() {
+        // Tape on both long sides of the strip, the edges that run down from where it is held.
+        let taped = |d: &mut Document| {
+            let pattern = d.patterns[0].id;
+            for k in [1, 3] {
+                let run = cc_core::trims::Run::edge(pattern, d.patterns[0].points[k].id);
+                let id = d.new_id();
+                d.details.tapes.push(cc_core::details::SeamTape {
+                    id,
+                    run,
+                    width: 15.0,
+                    preset: cc_core::details::TapePreset::Heavy,
+                    extend: [cc_core::details::TapeEnd::None; 2],
+                });
+            }
+        };
+        let mut doc = Document::new();
+        doc.sim.particle_distance = 25.0;
+        add(&mut doc, "Strip", 100.0, 600.0, level(1000.0));
+        taped(&mut doc);
+        let cloth = Cloth::build(&doc).unwrap();
+        // Two edges of 600 mm in steps of 25: a link for each step and one across each two.
+        assert!((88..100).contains(&cloth.tape_links()), "{} links", cloth.tape_links());
+        // Hung, the soft cloth stretches; its taped sides keep the length they were cut to, and so the
+        // strip hangs shorter.
+        let (free, held) = (hanging(|_| ()), hanging(taped));
+        let sides = |c: &Cloth| -> f32 {
+            let along = held.tapes.iter().filter(|l| l.rest < 0.03);
+            along.map(|l| c.pos[l.a as usize].distance(c.pos[l.b as usize]) * 1000.0).sum()
+        };
+        let (loose, firm) = (sides(&free), sides(&held));
+        assert!(loose > 1215.0, "untaped, the two sides are {loose} mm long");
+        assert!(
+            firm < 1215.0 && firm < loose - 15.0,
+            "taped, the two sides are {firm} mm long; untaped, {loose}"
+        );
+        let low = |c: &Cloth| 1300.0 - c.positions_mm().iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
+        assert!(low(&held) < low(&free) - 5.0, "taped, it hangs {}; without, {}", low(&held), low(&free));
+    }
+
+    #[test]
+    fn a_solidified_piece_keeps_the_shape_it_had() {
+        // A strip held by one end droops; then gravity turns upwards. Free, it swings up; solidified, it
+        // keeps the droop it had.
+        let flipped = |strength: Option<f32>| {
+            let mut doc = Document::new();
+            doc.sim.particle_distance = 20.0;
+            doc.fabrics[0].damping = 60.0;
+            let pattern = add(&mut doc, "Strip", 100.0, 200.0, level(1000.0));
+            let mut cloth = Cloth::build(&doc).unwrap();
+            for i in 0..cloth.point_count() {
+                if cloth.flat[i].y > 70.0 {
+                    cloth.inv_mass[i] = 0.0;
+                }
+            }
+            for _ in 0..240 {
+                cloth.step(&doc, None);
+            }
+            let low = |c: &Cloth| c.positions_mm().iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
+            let drooped = 1000.0 - low(&cloth);
+            assert!(drooped > 100.0, "the strip droops only {drooped} mm");
+            if let Some(strength) = strength {
+                assert!(cloth.solidify(pattern, strength));
+            }
+            doc.sim.gravity = -doc.sim.gravity;
+            for _ in 0..240 {
+                cloth.step(&doc, None);
+            }
+            assert!(cloth.is_sound());
+            (drooped, 1000.0 - low(&cloth))
+        };
+        let (before, free) = flipped(None);
+        assert!(free < before * 0.3, "free, the strip still hangs {free} mm down ({before} before)");
+        let (before, firm) = flipped(Some(100.0));
+        assert!(
+            (firm - before).abs() < before * 0.05,
+            "solidified, it hangs {firm} mm down ({before} before)"
+        );
+        let (_, loose) = flipped(Some(0.0));
+        assert!(loose < firm, "a weaker hold keeps less of it: {loose} against {firm}");
+        let mut doc = Document::new();
+        add(&mut doc, "Sheet", 100.0, 100.0, level(1000.0));
+        assert!(!Cloth::build(&doc).unwrap().solidify(999, 50.0), "no such piece");
     }
 }

@@ -592,7 +592,7 @@ impl Run {
     }
 
     /// The edge was cut in two at share `at`; the part after it starts at `new`.
-    fn split(&mut self, edge: Id, at: f32, new: Id) {
+    pub(crate) fn split(&mut self, edge: Id, at: f32, new: Id) {
         let after = |v: f32| ((v - at) / (1.0 - at)).clamp(0.0, 1.0);
         if self.from == edge {
             if self.from_at >= at - 1e-5 {
@@ -612,7 +612,7 @@ impl Run {
 
     /// The piece was mirrored: edges that were renamed run the other way now. Returns whether they were:
     /// an open line inside keeps its names and its way, and what was on its left is on its right.
-    fn mirror(&mut self, renamed: &[(Id, Id)]) -> bool {
+    pub(crate) fn mirror(&mut self, renamed: &[(Id, Id)]) -> bool {
         let now = |old: Id| renamed.iter().find(|(o, _)| *o == old).map(|(_, n)| *n);
         let (Some(from), Some(to)) = (now(self.to), now(self.from)) else { return false };
         (self.from_at, self.to_at) = (1.0 - self.to_at, 1.0 - self.from_at);
@@ -1085,7 +1085,7 @@ impl Run {
 /// Reads one object of the file, remembering where it is for what it says when it is wrong.
 pub struct Reader<'a> {
     pub(crate) json: &'a Json,
-    path: String,
+    pub(crate) path: String,
 }
 
 impl<'a> Reader<'a> {

@@ -5,6 +5,7 @@
 pub mod artwork;
 pub mod base64;
 pub mod design;
+pub mod details;
 pub mod doc;
 pub mod figure;
 pub mod fit;

@@ -5,9 +5,9 @@
 //! `Plan::parts` then builds what is seen from where the cloth is now, so that following it costs no
 //! searching.
 
-mod flat;
+pub(crate) mod flat;
 pub(crate) mod shapes;
-mod skin;
+pub(crate) mod skin;
 
 use cc_core::doc::{Document, Id, Pattern};
 use cc_core::geom;
