@@ -508,3 +508,5 @@ async function main() {
 }
 
 await main();
+// A socket of Chrome's left open would keep Node waiting after everything is done.
+process.exit(process.exitCode ?? 0);
