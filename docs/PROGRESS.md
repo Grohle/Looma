@@ -1,7 +1,7 @@
 # Progress
 
-**1287 of 3064** catalogued functions are built: **42.0 %**. Left: 1777,
-**58.0 %**.
+**1382 of 3064** catalogued functions are built: **45.1 %**. Left: 1682,
+**54.9 %**.
 
 Written by `tools/progress.sh`, never by hand. A function counts as built when a command of the
 engine names its catalogue key, so this is what `looma-cli catalog stats` says. The functions are not
@@ -26,6 +26,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | 2026-12-03 | 0.1.0 | 939 | 30.6 % | 69.4 % |
 | 2026-12-03 | 0.1.0 | 1261 | 41.2 % | 58.8 % |
 | 2026-12-04 | 0.1.0 | 1287 | 42.0 % | 58.0 % |
+| 2026-12-04 | 0.1.0 | 1382 | 45.1 % | 54.9 % |
 
 ## By area
 
@@ -37,17 +38,17 @@ than something to build, so the share is a measure of the way, not of the work.
 | `api` | 40 | 11 | 27.5 % |
 | `appendix` | 14 | 0 | 0.0 % |
 | `arrangement2d` | 36 | 28 | 77.8 % |
-| `arrangement3d` | 39 | 24 | 61.5 % |
-| `avatar` | 226 | 77 | 34.1 % |
-| `binding` | 25 | 13 | 52.0 % |
+| `arrangement3d` | 39 | 30 | 76.9 % |
+| `avatar` | 226 | 92 | 40.7 % |
+| `binding` | 25 | 22 | 88.0 % |
 | `bom` | 10 | 5 | 50.0 % |
-| `button` | 85 | 61 | 71.8 % |
+| `button` | 85 | 63 | 74.1 % |
 | `buttonhole` | 42 | 34 | 81.0 % |
 | `cloud` | 15 | 0 | 0.0 % |
 | `colorway` | 20 | 12 | 60.0 % |
 | `config` | 159 | 86 | 54.1 % |
 | `dart-pleat` | 21 | 6 | 28.6 % |
-| `design3d` | 130 | 0 | 0.0 % |
+| `design3d` | 130 | 34 | 26.2 % |
 | `details3d` | 119 | 3 | 2.5 % |
 | `display` | 80 | 49 | 61.2 % |
 | `emulator` | 16 | 7 | 43.8 % |
@@ -66,11 +67,11 @@ than something to build, so the share is a measure of the way, not of the work.
 | `measure3d` | 11 | 3 | 27.3 % |
 | `mesh` | 26 | 0 | 0.0 % |
 | `modular` | 52 | 35 | 67.3 % |
-| `pattern` | 36 | 14 | 38.9 % |
-| `pattern-edit` | 144 | 82 | 56.9 % |
+| `pattern` | 36 | 20 | 55.6 % |
+| `pattern-edit` | 144 | 90 | 62.5 % |
 | `pattern-info` | 67 | 27 | 40.3 % |
 | `pin` | 12 | 6 | 50.0 % |
-| `piping` | 22 | 12 | 54.5 % |
+| `piping` | 22 | 20 | 90.9 % |
 | `pom` | 33 | 25 | 75.8 % |
 | `preferences` | 107 | 47 | 43.9 % |
 | `print-layout` | 47 | 35 | 74.5 % |
@@ -82,4 +83,4 @@ than something to build, so the share is a measure of the way, not of the work.
 | `topstitch` | 62 | 42 | 67.7 % |
 | `trim` | 32 | 25 | 78.1 % |
 | `uv` | 29 | 17 | 58.6 % |
-| `zipper` | 55 | 24 | 43.6 % |
+| `zipper` | 55 | 31 | 56.4 % |
