@@ -53,6 +53,9 @@ pub(super) struct BodyCache {
     pub worn: Vec<Dress>,
     /// The skin with the hair and shoes on it, which the cloth rests on when they are worn.
     collider: Option<Surface>,
+    /// The surface as it is drawn, when it is divided to look smoother, and how many times.
+    pub drawn: Option<Surface>,
+    divide: u8,
     dressed: (Option<Hair>, Option<Shoes>),
 }
 
@@ -231,7 +234,11 @@ impl Session {
         let dressed = (avatar.figure.hair, avatar.figure.shoes);
         let mut old = self.body.take();
         if let Some(b) = &mut old {
-            if b.avatar.same_body(avatar) && b.pose == self.moving.now && b.cell == self.body_cell {
+            if b.avatar.same_body(avatar)
+                && b.pose == self.moving.now
+                && b.cell == self.body_cell
+                && b.divide == avatar.figure.divide
+            {
                 if b.dressed != dressed {
                     let d = dress(
                         &b.standing.surface,
@@ -257,9 +264,13 @@ impl Session {
         let pose = self.moving.now.clone();
         let (mesh, landmarks) = standing.posed(&pose);
         let d = dress(&standing.surface, &standing.landmarks, &mesh, dressed.0.as_ref(), dressed.1.as_ref());
+        let divide = avatar.figure.divide;
+        let drawn = (divide > 0).then(|| cc_sim::subdivide::smoother(&mesh, divide));
         self.body = Some(BodyCache {
             worn: d.worn,
             collider: d.collider,
+            drawn,
+            divide,
             dressed,
             standing,
             avatar: avatar.clone(),
@@ -278,6 +289,12 @@ impl Session {
     pub(super) fn worn_surfaces(&self) -> Vec<(cc_core::doc::Id, [f32; 3], Surface)> {
         let Some(body) = self.body.as_ref().filter(|_| self.doc.avatar.visible) else { return Vec::new() };
         body.worn.iter().map(|w| (0, w.color, w.surface.clone())).collect()
+    }
+
+    /// The body as it is drawn: divided to look smoother when the mannequin asks for it.
+    pub fn drawn_body(&mut self) -> &Surface {
+        let body = self.ensure_shape();
+        body.drawn.as_ref().unwrap_or(&body.mesh)
     }
 
     pub fn body_mesh(&mut self) -> &Surface {
@@ -879,6 +896,9 @@ impl Session {
         }
         if let Some(solid) = a.flag("solid")? {
             self.doc.avatar.figure.solid = solid;
+        }
+        if let Some(divide) = a.integer("divide", 0, cc_core::figure::MAX_DIVIDE as i64)? {
+            self.doc.avatar.figure.divide = divide as u8;
         }
         Ok(Json::obj())
     }

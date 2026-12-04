@@ -381,7 +381,7 @@ impl Engine {
     pub fn body_update(&mut self) -> u32 {
         let stamp = self.session.body_stamp();
         if self.body_stamp != Some(stamp) {
-            let mesh = self.session.body_mesh();
+            let mesh = self.session.drawn_body();
             self.body_positions.clear();
             self.body_positions.extend(mesh.positions.iter().flat_map(|p| [p.x, p.y, p.z]));
             self.body_normals.clear();

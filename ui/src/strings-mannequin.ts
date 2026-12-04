@@ -145,4 +145,11 @@ export const MANNEQUIN_STRINGS = {
   'tapes.hint.attach': ['Click an edge or a line inside a piece, then the tape. Delete lets a picked line go.', 'Haz clic en un borde o una línea interna de una pieza, y luego en la cinta. Supr suelta la línea elegida.'],
   'tapes.hint.attachTape': ['Now click the tape it is to be held on; Delete lets it go.', 'Ahora haz clic en la cinta donde sujetarla; Supr la suelta.'],
   'tape.labelled': ['Show its length', 'Mostrar su longitud'],
+  'skin.divide': ['Smoother surface', 'Superficie más suave'],
+  'skin.divide0': ['As it is', 'Tal cual'],
+  'skin.divideHint': ['Its triangles divided to be drawn smoother, under tight garments; the cloth rests on it as it was.', 'Sus triángulos divididos para dibujarlo más suave, bajo prendas ceñidas; la tela se apoya en él como era.'],
+  'joint.at': ['Where it is', 'Dónde está'],
+  'joint.atHint': ['Typed, the joint goes there, and those linked to it follow.', 'Al escribirlo, la articulación va allí, y las enlazadas la siguen.'],
+  'joint.scale': ['Scale', 'Escala'],
+  'joint.scaleHint': ['The whole skeleton, and the body with it.', 'Todo el esqueleto, y el cuerpo con él.'],
 } as const satisfies Record<string, readonly [string, string]>;

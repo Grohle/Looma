@@ -490,3 +490,22 @@ fn a_tape_on_the_mannequin_shows_its_length_or_not_and_keeps_it_in_its_file() {
     assert_ne!(bad, file);
     assert!(other.execute("measure.load", &Json::obj().with("text", Json::str(&bad))).is_err());
 }
+
+#[test]
+fn the_mannequin_is_drawn_smoother_and_the_cloth_rests_on_it_as_it_was() {
+    let mut s = session();
+    let coarse = s.body_mesh().clone();
+    assert_eq!(s.drawn_body().triangles.len(), coarse.triangles.len());
+    run(&mut s, "avatar.surface", r#"{"divide":1}"#);
+    let fine = s.drawn_body().clone();
+    assert_eq!(fine.triangles.len(), coarse.triangles.len() * 4);
+    assert_eq!(s.body_mesh().positions, coarse.positions, "what the cloth rests on stays");
+    let (a, b) = (coarse.bounds(), fine.bounds());
+    assert!((a.1.y - b.1.y).abs() < 6.0 && (a.1.x - b.1.x).abs() < 6.0, "{a:?} {b:?}");
+    run(&mut s, "avatar.surface", r#"{"divide":2}"#);
+    assert_eq!(s.drawn_body().triangles.len(), coarse.triangles.len() * 16);
+    assert_eq!(fails(&mut s, "avatar.surface", r#"{"divide":3}"#).code, "bad-argument");
+    reopened(&mut s);
+    run(&mut s, "avatar.surface", r#"{"divide":0}"#);
+    assert_eq!(s.drawn_body().triangles.len(), coarse.triangles.len());
+}

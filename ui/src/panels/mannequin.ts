@@ -4,7 +4,7 @@
 import type { App } from '../app';
 import { button, field, iconButton, numberField, segmented, select, slider, toggle } from '../controls';
 import { h } from '../dom';
-import { ANGLES, type FigureData, jointsOf, loadFile, type MeasurementData, type PosesData, type Posing } from '../mannequin';
+import { ANGLES, type FigureData, jointsOf, loadFile, type MeasurementData, type PosesData, type Posing, reachFor } from '../mannequin';
 import { t } from '../strings';
 import { formatLength, lengthField } from './inspector';
 import { sizeTable } from './size-table';
@@ -239,6 +239,24 @@ function joints(app: App): (Node | null)[] {
               ),
             ];
           }),
+          field(
+            t('joint.at'),
+            h(
+              'div',
+              { class: 'row axes' },
+              (['x', 'y', 'z'] as const).map((axis, k) =>
+                h('label', { class: 'axis' }, h('span', null, axis.toUpperCase()), lengthField(app, joint.at[k]!, { min: -3000, max: 3000 }, (v) => {
+                  const to = [...joint.at] as [number, number, number];
+                  to[k] = v;
+                  reachFor(app, joint.key, to, list, app.gesture());
+                })),
+              ),
+            ),
+            t('joint.atHint'),
+          ),
+          joint.key === 'hips' && !app.state.garment.avatar.imported
+            ? field(t('joint.scale'), numberField(100, { min: 70, max: 130, unit: '%' }, (v) => app.run('avatar.set', { height: (app.state.garment.avatar.height * v) / 100 })), t('joint.scaleHint'))
+            : null,
           keep('hold', t('joint.hold')),
           keep('still', t('joint.still')),
           h('div', { class: 'row' }, button(t('joint.resetOne'), () => app.run('avatar.reset-joints', { joint: joint.key, symmetric: p.symmetric }), { icon: 'reset' })),
@@ -386,6 +404,19 @@ function skin(app: App): (Node | null)[] {
     grip(t('skin.rest'), 'friction_rest', figure.skin?.hold ?? 1),
     grip(t('skin.sliding'), 'friction_sliding', figure.skin?.slide ?? 1),
     field(t('skin.solid'), toggle(figure.solid ?? true, (solid) => set({ solid }), t('skin.solid'))),
+    field(
+      t('skin.divide'),
+      segmented(
+        [
+          { value: '0', label: t('skin.divide0') },
+          { value: '1', label: '×4' },
+          { value: '2', label: '×16' },
+        ],
+        String(figure.divide ?? 0) as '0' | '1' | '2',
+        (v) => set({ divide: Number(v) }),
+      ),
+      t('skin.divideHint'),
+    ),
     field(t('skin.color'), h('div', { class: 'row' }, picker, color ? button(t('skin.plain'), () => set({ color: '' })) : null)),
   ];
 }

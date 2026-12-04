@@ -347,6 +347,26 @@ async function main() {
       await picture(`hair-shoes-${view}`);
     }
 
+    // The skin divided to be drawn smoother, and a joint moved by typing where it is.
+    await open('lang=en&theme=dark&layout=room&view=front');
+    await unfold('skin');
+    await run(`[...(${fieldSel('Smoother surface')}?.querySelectorAll('.seg button') ?? [])].find((b) => b.textContent === '×16')?.click()`);
+    await sleep(1500);
+    check('the skin is drawn divided', await run(`return [...(${fieldSel('Smoother surface')}?.querySelectorAll('.seg button') ?? [])].find((b) => b.textContent === '×16')?.getAttribute('aria-pressed') === 'true'`));
+    await picture('smoother');
+    await unfold('joints');
+    await press('Show joints', '[data-part="joints"]');
+    await run("const s = document.querySelector('[data-part=\"joints\"] select'); s.selectedIndex = [...s.options].findIndex((o) => o.textContent === 'Left wrist'); s.dispatchEvent(new Event('change'));");
+    await sleep(300);
+    const wristAt = () => run(`const e = document.querySelector('.joint[data-joint="left-wrist"]'); const r = e.getBoundingClientRect(); return [r.left, r.top];`);
+    const was = await wristAt();
+    const y = Number(await run(`return ${fieldSel('Where it is')}.querySelectorAll('input')[1].value`));
+    await run(`const i = ${fieldSel('Where it is')}.querySelectorAll('input')[1]; i.value = ${y + 15}; i.dispatchEvent(new Event('change', { bubbles: true }));`);
+    await sleep(800);
+    const now = await wristAt();
+    check('a joint goes where its place is typed', now[1] < was[1] - 20, `${was} then ${now}`);
+    await picture('joint-typed');
+
     // Tapes on the mannequin: round the waist, along a thigh, picked and deleted, a skirt's waist tied on.
     await open('block=skirt&lang=en&theme=dark&layout=room&view=front');
     await run("document.querySelector('.view-room .ov-tl [aria-label=\"Show joints\"]').click()");

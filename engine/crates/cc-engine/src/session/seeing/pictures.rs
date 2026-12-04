@@ -144,7 +144,10 @@ impl Session {
             Some(d) if d.colors.is_empty() => self.raised(d, &mut worn),
             _ => None,
         };
-        let (look, body) = (&self.seeing.look, &self.body.as_ref().expect("the body was just built").mesh);
+        let (look, body) = (&self.seeing.look, {
+            let b = self.body.as_ref().expect("the body was just built");
+            b.drawn.as_ref().unwrap_or(&b.mesh)
+        });
         let mut surfaces: Vec<Surface<'_>> = Vec::new();
         if body_shown {
             surfaces.push(Surface {

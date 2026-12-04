@@ -44,6 +44,7 @@ export interface FigureData {
   details?: Record<string, number>;
   table?: import('./panels/size-table').SizeRow[];
   registered?: Record<string, unknown>;
+  divide?: number;
   hair?: { style: 'short' | 'bob' | 'bun'; color: string };
   shoes?: { style: 'low' | 'boots'; heel: number; color: string; raised: boolean };
 }

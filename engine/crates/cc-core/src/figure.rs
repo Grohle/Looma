@@ -583,6 +583,8 @@ pub struct Rigging {
 
 /// The bones of the built-in skeleton, and its bones and marks together.
 pub const RIG_BONES: usize = 68;
+/// How many times a mannequin's drawn surface may be divided.
+pub const MAX_DIVIDE: u8 = 2;
 pub const RIG_POINTS: usize = 73;
 
 impl Rigging {
@@ -908,6 +910,8 @@ pub struct Figure {
     pub bones: Option<std::sync::Arc<Bones>>,
     pub mapping: Mapping,
     pub registered: Option<Pose>,
+    /// How many times its surface is divided where it is drawn, to look smoother: 0 to 2.
+    pub divide: u8,
     pub hair: Option<Hair>,
     pub shoes: Option<Shoes>,
 }
@@ -927,6 +931,7 @@ impl Default for Figure {
             bones: None,
             mapping: [None; JOINT_COUNT],
             registered: None,
+            divide: 0,
             hair: None,
             shoes: None,
         }
@@ -980,6 +985,9 @@ impl Figure {
         }
         if let Some(p) = &self.registered {
             o.set("registered", p.to_json());
+        }
+        if self.divide > 0 {
+            o.set("divide", (self.divide as u32).into());
         }
         if let Some(h) = &self.hair {
             o.set(
@@ -1086,6 +1094,7 @@ impl Figure {
                 Some(p) => Some(Pose::read(p, &o.at("registered"))?),
                 None => None,
             },
+            divide: o.num_or("divide", 0.0, MAX_DIVIDE as f32, 0.0)?.round() as u8,
             hair: match o.json.get("hair") {
                 None => None,
                 Some(_) => {
