@@ -1,7 +1,7 @@
 /* What gives way as room runs out. Each part measures itself, not the window: a panel can be wide
    in a small window and narrow in a large one. Labels go first and their icons stay; nothing is
    ever cut in half or laid over something else. */
-@container header (max-width: 1000px) {
+@container header (max-width: 1180px) {
   .search {
     width: auto;
   }
@@ -11,7 +11,7 @@
   }
 }
 
-@container header (max-width: 760px) {
+@container header (max-width: 900px) {
   .layout-switch .seg button span {
     display: none;
   }
