@@ -466,7 +466,7 @@ export class App {
   /** Brings a 3D model file in, as the mannequin or as an object to fasten to the garment. */
   async importModel(as: 'mannequin' | 'object'): Promise<void> {
     try {
-      const file = await this.host.openBinary(['obj', 'stl', 'ply', 'glb', 'gltf', 'repack']);
+      const file = await this.host.openBinary(['obj', 'stl', 'ply', 'glb', 'gltf', 'fbx', 'repack']);
       if (!file) return;
       const args = { data: toBase64(file.bytes), name: file.name };
       if (as === 'mannequin') {

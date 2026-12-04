@@ -7,6 +7,7 @@ pub mod base64;
 pub mod design;
 pub mod details;
 pub mod doc;
+pub mod fbx;
 pub mod figure;
 pub mod fit;
 pub mod gather;

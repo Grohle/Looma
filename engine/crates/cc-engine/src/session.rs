@@ -32,6 +32,7 @@ mod details;
 mod drafting;
 pub mod fabrics;
 pub mod files;
+mod formats;
 mod inner;
 mod layers;
 pub mod library;
@@ -1729,6 +1730,7 @@ impl Session {
                 .or_else(|| self.query_stage(other, a))
                 .or_else(|| self.query_design(other, a))
                 .or_else(|| self.query_wind(other, a))
+                .or_else(|| self.query_formats(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

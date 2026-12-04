@@ -1932,7 +1932,7 @@ pub const COMMANDS: &[CommandSpec] = &[
         ["Lists the sizing standards the mannequin can be made to, with their sizes, their sources and how far each can be trusted.", "Lista los estándares de tallas con los que se puede hacer el maniquí, con sus tallas, sus fuentes y la confianza de cada uno."], [], []),
     command!("avatar.import", Edit, ["Import mannequin", "Importar maniquí"],
         ["Uses a body from a 3D file as the mannequin. It must stand upright with its arms away from its sides; it is measured as it comes in.", "Usa como maniquí un cuerpo de un archivo 3D. Debe estar de pie con los brazos separados del cuerpo; se mide al entrar."],
-        [MODEL_DATA, MODEL_NAME, MODEL_UNIT, MODEL_UP], ["avatar.convert-to-avatar", "avatar.convert-to-avatar.load-body", "import.obj", "import.gltf"]),
+        [MODEL_DATA, MODEL_NAME, MODEL_UNIT, MODEL_UP], ["import.fbx", "import.body-scan", "avatar.convert-to-avatar", "avatar.convert-to-avatar.load-body", "import.obj", "import.gltf"]),
     command!("avatar.builtin", Edit, ["Use the built-in mannequin", "Usar el maniquí incorporado"],
         ["Goes back from an imported body to the built-in mannequin, with the measurements it had.", "Vuelve de un cuerpo importado al maniquí incorporado, con las medidas que tenía."], [], []),
     // ---- the mannequin's pose, finer measures, skin and movements (session/avatar.rs) -------
@@ -3397,6 +3397,19 @@ pub const COMMANDS: &[CommandSpec] = &[
         ["Draws a piece's cut edge as if two layers were joined face to face, in the thickness its fabric gives it, without layering two patterns. Off draws one thick edge. Seen when the garment is drawn with its thickness.", "Dibuja el canto de una pieza como si dos capas estuvieran unidas cara a cara, con el grosor que da su tejido, sin superponer dos patrones. Falso dibuja un canto grueso. Se ve cuando la prenda se dibuja con su grosor."],
         [PATTERN, opt("doubled", ParamKind::Bool, "False draws one thick edge.", "Falso dibuja un canto grueso.")],
         ["details3d.double-sided"]),
+    // ---- formats of other programs (session/formats.rs, formats/) ----------------------------
+    command!("export.fbx", Query, ["Export FBX", "Exportar FBX"],
+        ["The draped garment as an FBX scene, binary or as readable text: a mesh for each piece with its normals and the places of its pictures, its materials with their colours, and their pictures beside it in one ZIP. Millimetres, y up.", "La prenda drapeada como escena FBX, binaria o en texto legible: una malla por pieza con sus normales y los sitios de sus imágenes, sus materiales con sus colores, y sus imágenes al lado en un ZIP. Milímetros, y hacia arriba."],
+        [opt("avatar", ParamKind::Bool, "With the mannequin.", "Con el maniquí."), opt("thick", ParamKind::Bool, "Cloth with its thickness.", "La tela con su grosor."), opt("text", ParamKind::Bool, "Readable text instead of binary.", "Texto legible en lugar de binario.")],
+        ["file.format.fbx"]),
+    command!("export.animation", Query, ["Export the recorded movement", "Exportar el movimiento grabado"],
+        ["How the garment moved, as recorded: its mesh as OBJ with a vertex cache over it (Point Cache 2 or MDD), or one OBJ for each frame, all in one ZIP. Millimetres, y up.", "Cómo se movió la prenda, tal como se grabó: su malla en OBJ con una caché de vértices encima (Point Cache 2 o MDD), o un OBJ por fotograma, todo en un ZIP. Milímetros, y hacia arriba."],
+        [opt("format", ParamKind::Choice(&["pc2", "mdd", "obj-sequence"]), "A cache in Point Cache 2 or MDD, or an OBJ for each frame.", "Una caché en Point Cache 2 o MDD, o un OBJ por fotograma.")],
+        ["export.animation-cache", "export.obj-sequence", "file.format.pc2"]),
+    command!("export.usd", Query, ["Export USD", "Exportar USD"],
+        ["The draped garment as USD in its text form (.usda): a mesh for each piece, graphic and object, with its normals and the places of its pictures, and a preview material for each look, its pictures beside it in one ZIP. Millimetres, y up.", "La prenda drapeada como USD en su forma de texto (.usda): una malla por pieza, gráfico y objeto, con sus normales y los sitios de sus imágenes, y un material de vista previa por aspecto, con sus imágenes al lado en un ZIP. Milímetros, y hacia arriba."],
+        [opt("avatar", ParamKind::Bool, "With the mannequin.", "Con el maniquí."), opt("thick", ParamKind::Bool, "Cloth with its thickness.", "La tela con su grosor.")],
+        ["export.usd"]),
     // ---- history ----------------------------------------------------------------------------
     command!("edit.undo", Session, ["Undo", "Deshacer"], ["Takes back the last change.", "Deshace el último cambio."], [], []),
     command!("edit.redo", Session, ["Redo", "Rehacer"], ["Restores the change last undone.", "Rehace el último cambio deshecho."], [], []),

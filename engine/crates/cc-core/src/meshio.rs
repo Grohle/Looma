@@ -39,6 +39,8 @@ pub enum Format {
     Ply,
     /// Both the JSON form (`.gltf`) and the binary container (`.glb`).
     Gltf,
+    /// Binary and text, read in `fbx`.
+    Fbx,
 }
 
 impl Format {
@@ -48,6 +50,7 @@ impl Format {
             Format::Stl => "STL",
             Format::Ply => "PLY",
             Format::Gltf => "glTF",
+            Format::Fbx => "FBX",
         }
     }
 }
@@ -234,8 +237,10 @@ pub fn read(name: &str, bytes: &[u8]) -> Result<TriMesh, MeshError> {
         Some(Format::Stl) => read_stl(bytes),
         Some(Format::Ply) => read_ply(bytes),
         Some(Format::Gltf) => read_gltf(bytes),
+        Some(Format::Fbx) => crate::fbx::read(bytes).and_then(|nodes| crate::fbx::mesh(&nodes)),
         None => Err(MeshError {
-            message: "the file is not a 3D model this program reads (OBJ, STL, PLY, glTF or GLB)".to_string(),
+            message: "the file is not a 3D model this program reads (OBJ, STL, PLY, glTF, GLB or FBX)"
+                .to_string(),
         }),
     }
 }
@@ -245,6 +250,9 @@ pub fn read(name: &str, bytes: &[u8]) -> Result<TriMesh, MeshError> {
 const SNIFF: usize = 64 * 1024;
 
 fn by_content(bytes: &[u8]) -> Option<Format> {
+    if crate::fbx::is_fbx(bytes) {
+        return Some(Format::Fbx);
+    }
     if bytes.starts_with(b"glTF") {
         return Some(Format::Gltf);
     }
@@ -302,6 +310,7 @@ fn by_extension(name: &str) -> Option<Format> {
         "stl" => Some(Format::Stl),
         "ply" => Some(Format::Ply),
         "gltf" | "glb" => Some(Format::Gltf),
+        "fbx" => Some(Format::Fbx),
         _ => None,
     }
 }

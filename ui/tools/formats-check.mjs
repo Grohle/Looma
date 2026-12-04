@@ -197,6 +197,44 @@ async function main() {
     const json = gltf ? JSON.parse(readFileSync(gltf, 'utf8')) : null;
     check('the garment goes out as glTF text with everything inside it', json?.asset?.version === '2.0' && String(json?.buffers?.[0]?.uri).startsWith('data:application/octet-stream;base64,') && json.meshes.length >= shirt, String(json?.meshes?.length));
 
+    /** The first file of a ZIP the program wrote: stored as it is, after its local header. */
+    const first = (bytes) => {
+      if (bytes.readUInt32LE(0) !== 0x04034b50) return bytes;
+      const size = bytes.readUInt32LE(18);
+      const at = 30 + bytes.readUInt16LE(26) + bytes.readUInt16LE(28);
+      return bytes.subarray(at, at + size);
+    };
+    const saved = async (label, endings) => {
+      const t0 = files();
+      await menu(label);
+      for (const ending of endings) {
+        const found = await newFile(t0, ending);
+        if (found) return first(readFileSync(found));
+      }
+      return Buffer.alloc(0);
+    };
+    const fbx = await saved('Draped garment for animation programs (FBX)', ['.fbx', '.zip']);
+    check('the garment goes out as binary FBX', fbx.subarray(0, 18).toString('latin1') === 'Kaydara FBX Binary', fbx.subarray(0, 20).toString('latin1'));
+    writeFileSync(join(work, 'garment.fbx'), fbx);
+    const fbxText = await saved('Draped garment as readable FBX text', ['.fbx', '.zip']);
+    check('and as readable FBX text', fbxText.toString('utf8').startsWith('; FBX 7.4.0') && fbxText.toString('utf8').includes('Vertices: *'));
+    const usd = await saved('Draped garment as USD text (USDA, ZIP)', ['.usda', '.zip']);
+    check('and as USD text, with a mesh for each piece', usd.toString('utf8').startsWith('#usda 1.0') && usd.toString('utf8').split('def Mesh').length - 1 === shirt, String(usd.toString('utf8').split('def Mesh').length - 1));
+    const objects = await run("return document.querySelector('.panel-left').innerText");
+    await pick(join(work, 'garment.fbx'), async () => {
+      await run("document.querySelector('.panel-left button[aria-label=\"Add\"], .panel-left button[title=\"Add\"]')?.click()");
+      await sleep(100);
+      await press('Import object…', '.menu');
+    });
+    await sleep(500);
+    const after = await run("return document.querySelector('.panel-left').innerText");
+    check('an FBX file comes in as an object', /Objects\s*1/.test(after) && objects !== after, after.slice(0, 200));
+    await picture('fbx-object');
+    await run("[...document.querySelectorAll('.panel-left button')].find((b) => b.textContent.startsWith('Pieces'))?.click()");
+    await sleep(150);
+    await menu('Recorded movement as a point cache (OBJ and PC2, ZIP)');
+    check('the movement asks to be recorded first', (await run("return document.querySelector('.toasts').textContent")).includes('no recording'));
+
     // ---- patterns read from PDF, Illustrator and AAMA files -----------------------------------------
     for (const [file, what] of [['panel.pdf', 'PDF'], ['panel.ai', 'Illustrator, compressed']]) {
       const had = await pieces();
