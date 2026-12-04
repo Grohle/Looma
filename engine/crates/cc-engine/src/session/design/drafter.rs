@@ -13,6 +13,7 @@ use cc_core::figure::detail_index;
 use cc_core::geom;
 use cc_core::json::Json;
 use cc_core::math::{v2, v3, Vec2};
+use cc_core::production::{Graded, Rule, Size, SizeGroup, MAX_GROUPS, MAX_SIZES};
 use cc_sim::body::Landmarks;
 use std::collections::BTreeMap;
 
@@ -688,6 +689,7 @@ impl Session {
             "block.draft" => self.block_draft(a),
             "block.redraft" => self.block_redraft(a),
             "block.forget" => self.block_forget(a),
+            "block.grade" => self.block_grade(a),
             _ => return None,
         })
     }
@@ -1011,6 +1013,95 @@ impl Session {
             })
     }
 
+    /// Grades a drafted block: each size is drafted from its own values, and every corner of the pieces is
+    /// given how far it is in that size from where it is now, in a size group of its own.
+    fn block_grade(&mut self, a: &Args<'_>) -> CommandResult {
+        let d = self.drafted(a.need_id("drafted")?)?;
+        let block = BLOCKS
+            .iter()
+            .position(|b| *b == d.block)
+            .ok_or_else(|| refused("this version does not know the block"))?;
+        if !a.flag("force")?.unwrap_or(false) && !self.as_drafted(&d) {
+            return Err(refused("its pieces were changed by hand since they were drafted: grade them all the same with force, or draft them again first"));
+        }
+        let base = self.values_for(block, "", Some(&d), false)?;
+        let table = sizes_listed(a.text("sizes")?.unwrap_or(""))?;
+        if table.iter().filter(|s| s.1.is_none()).count() != 1 {
+            return Err(CommandError::bad(
+                "one size, and only one, is the block as drafted: give its name alone",
+            ));
+        }
+        if self.doc.production.groups.len() >= MAX_GROUPS {
+            return Err(refused("the garment already has as many size groups as it can hold"));
+        }
+        let lm = self.standing_landmarks();
+        let now = drawn(block, &base, &lm);
+        let group = self.doc.new_id();
+        let mut sizes = Vec::new();
+        let mut rules: Vec<Vec<Rule>> = d
+            .patterns
+            .iter()
+            .map(|&id| {
+                self.doc.pattern(id).map_or(Vec::new(), |p| {
+                    p.points.iter().map(|q| Rule { point: q.id, moves: Vec::new() }).collect()
+                })
+            })
+            .collect();
+        let mut base_id = 0;
+        for (name, values) in &table {
+            let id = self.doc.new_id();
+            sizes.push(Size { id, name: name.clone(), show: true });
+            let Some(values) = values else {
+                base_id = id;
+                continue;
+            };
+            // Each value in full, or by how much it differs from the block as drafted.
+            let text: Vec<String> = values
+                .iter()
+                .map(|(k, by, v)| {
+                    format!("{k}={}", if *by { base.get(k.as_str()).copied().unwrap_or(0.0) + v } else { *v })
+                })
+                .collect();
+            let these = self.values_for(block, &text.join(","), Some(&d), false)?;
+            let draw = drawn(block, &these, &lm);
+            let alike = draw.pieces.len() == now.pieces.len()
+                && draw.pieces.iter().zip(&now.pieces).all(|(x, y)| x.corners.len() == y.corners.len());
+            if !alike {
+                return Err(refused(&format!(
+                    "in {name} the block has other corners: give it the same darts and options"
+                )));
+            }
+            for ((piece, was), own) in draw.pieces.iter().zip(&now.pieces).zip(&mut rules) {
+                for ((c, w), rule) in piece.corners.iter().zip(&was.corners).zip(own.iter_mut()) {
+                    rule.set(id, c.0 - w.0);
+                }
+            }
+        }
+        let title = TITLES[block].0.to_string();
+        self.doc.production.groups.push(SizeGroup {
+            id: group,
+            name: title,
+            show: true,
+            base: base_id,
+            edited: base_id,
+            sizes: sizes.clone(),
+        });
+        self.doc.production.graded.retain(|g| !d.patterns.contains(&g.pattern));
+        for (&pattern, rules) in d.patterns.iter().zip(rules) {
+            let rules = rules.into_iter().filter(|r| !r.moves.is_empty()).collect();
+            self.doc.production.graded.push(Graded {
+                pattern,
+                group,
+                rules,
+                notches: Vec::new(),
+                stack: None,
+            });
+        }
+        Ok(Json::obj()
+            .with("group", group.into())
+            .with("sizes", Json::Arr(sizes.iter().map(|s| s.id.into()).collect())))
+    }
+
     /// Drafts a block again with other values: the same pieces, or new ones beside them.
     fn block_redraft(&mut self, a: &Args<'_>) -> CommandResult {
         let d = self.drafted(a.need_id("drafted")?)?;
@@ -1125,6 +1216,53 @@ impl Session {
             .with("asDrafted", untouched.into())
             .with("values", Json::Arr(rows.collect())))
     }
+}
+
+/// A size table written as `S: bust=840, waist=+20; M; L: bust=960`: each size by its name, with its values
+/// in full or, with a sign, by how much they differ from the block as drafted; the one without values is
+/// the block as it is.
+type SizeRow = (String, Option<Vec<(String, bool, f32)>>);
+
+fn sizes_listed(text: &str) -> Result<Vec<SizeRow>, CommandError> {
+    let rows: Vec<&str> = text.split([';', '\n']).map(str::trim).filter(|t| !t.is_empty()).collect();
+    if rows.len() < 2 || rows.len() > MAX_SIZES {
+        return Err(CommandError::bad(format!("give from 2 to {MAX_SIZES} sizes")));
+    }
+    let mut out: Vec<SizeRow> = Vec::new();
+    for row in rows {
+        let (name, values) = match row.split_once(':') {
+            Some((n, v)) => (n.trim(), Some(v)),
+            None => (row, None),
+        };
+        let name = cc_core::project::clean_name(name);
+        if name.is_empty() || out.iter().any(|o| o.0 == name) {
+            return Err(CommandError::bad(format!("'{row}' needs a name of its own")));
+        }
+        let values = match values {
+            None => None,
+            Some(v) => Some(
+                v.split(',')
+                    .map(str::trim)
+                    .filter(|t| !t.is_empty())
+                    .map(|t| {
+                        let wrong = || {
+                            CommandError::bad(format!("'{t}' is not a value written as bust=900 or bust=+40"))
+                        };
+                        let (k, v) = t.split_once('=').ok_or_else(wrong)?;
+                        let v = v.trim();
+                        let by = v.starts_with('+') || v.starts_with('-');
+                        let n: f32 = v.parse().map_err(|_| wrong())?;
+                        if !n.is_finite() {
+                            return Err(wrong());
+                        }
+                        Ok((k.trim().replace('_', "-"), by, n))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?,
+            ),
+        };
+        out.push((name, values));
+    }
+    Ok(out)
 }
 
 /// Values written as a list: `bust=900, waist=700`.

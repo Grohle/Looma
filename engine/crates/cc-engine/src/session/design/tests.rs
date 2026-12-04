@@ -1122,3 +1122,48 @@ fn the_outline_of_a_piece_is_given_where_it_hangs() {
     assert!((long - 1000.0).abs() < 2.0, "{long}");
     fails(&mut s, "draw.outline", r#"{"pattern":99999}"#);
 }
+
+#[test]
+fn a_drafted_block_is_graded_from_a_table_of_sizes() {
+    let mut s = session();
+    let out = run(&mut s, "block.draft", r#"{"block":"skirt"}"#);
+    let (drafted, pieces) = (id_of(&out, "drafted"), ids(&out, "patterns"));
+    let table = r#"S: hip=-40, waist=-40; M; L: hip=+40, waist=+40, length=620"#;
+    let out = run(&mut s, "block.grade", &format!(r#"{{"drafted":{drafted},"sizes":"{table}"}}"#));
+    let sizes = ids(&out, "sizes");
+    let group = s.doc().production.group(id_of(&out, "group")).unwrap().clone();
+    assert_eq!(group.sizes.iter().map(|x| x.name.as_str()).collect::<Vec<_>>(), ["S", "M", "L"]);
+    assert_eq!(group.base, sizes[1]);
+    // Each piece in L is the block drafted with L's values, corner for corner.
+    let value = |s: &Session, k: &str| s.doc().design.blocks[0].values.iter().find(|v| v.0 == k).unwrap().1;
+    let (hip, waist) = (value(&s, "hip"), value(&s, "waist"));
+    let again = format!(
+        r#"{{"drafted":{drafted},"values":"hip={},waist={},length=620","new":true}}"#,
+        hip + 40.0,
+        waist + 40.0
+    );
+    let as_new = run(&mut s, "block.redraft", &again);
+    let fresh = ids(&as_new, "patterns");
+    for (&p, &q) in pieces.iter().zip(&fresh) {
+        let graded = s.doc().production.graded.iter().find(|g| g.pattern == p).unwrap();
+        let large = cc_core::grade::in_size(piece(s.doc(), p), graded, sizes[2]);
+        let want = piece(s.doc(), q);
+        assert_eq!(large.points.len(), want.points.len());
+        for (a, b) in large.points.iter().zip(&want.points) {
+            assert!(a.p.distance(b.p) < 0.05, "{:?} against {:?}", a.p, b.p);
+        }
+        // And in S it is narrower.
+        let small = cc_core::grade::in_size(piece(s.doc(), p), graded, sizes[0]);
+        let wide = |pat: &Pattern| pat.bounds().1.x - pat.bounds().0.x;
+        assert!(wide(&small) < wide(piece(s.doc(), p)) - 5.0);
+    }
+    // Refused, and nothing changed.
+    for wrong in ["S: hip=-40; L: hip=+40", "M; L", "S: wings=3; M", "S: hip=1; M"] {
+        fails(&mut s, "block.grade", &format!(r#"{{"drafted":{drafted},"sizes":"{wrong}"}}"#));
+    }
+    let p = piece(s.doc(), pieces[0]).points[0].id;
+    run(&mut s, "point.move", &format!(r#"{{"pattern":{},"point":{p},"dx":3}}"#, pieces[0]));
+    fails(&mut s, "block.grade", &format!(r#"{{"drafted":{drafted},"sizes":"{table}"}}"#));
+    run(&mut s, "block.grade", &format!(r#"{{"drafted":{drafted},"sizes":"{table}","force":true}}"#));
+    assert_eq!(s.doc().production.groups.len(), 2);
+}
