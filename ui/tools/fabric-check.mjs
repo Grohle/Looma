@@ -662,6 +662,64 @@ async function main() {
     await sleep(200);
     check('a library colour is given to a colourway', (await run("return document.querySelector('.panel-right .color')?.value")) === '#c62828', await run("return document.querySelector('.panel-right .color')?.value"));
 
+    // ---- layers of a group, dragged in and in order; a picture deleted; pieces of the same fabric
+    await open('block=t-shirt&lang=en&theme=dark&layout=both');
+    const [tx3, ty3] = await box('.view-table');
+    const front3 = await run("const c = document.querySelector('.view-table canvas'); return [c.clientWidth * 0.26, c.clientHeight * 0.5];").then((p) => [tx3 + p[0], ty3 + p[1]]);
+    const placeGraphic = async (file, at) => {
+      await key('j', 'KeyJ');
+      next = [file];
+      await press('.help-card .chip', 'Add graphic…');
+      await sleep(500);
+      await click(at);
+      await until('the Add graphic window asks', "return !!document.querySelector('.add-graphic-window')");
+      await press('.add-graphic-window .btn', 'OK');
+      await sleep(200);
+    };
+    await placeGraphic('arrow.png', front3);
+    await press('.panel-left .tab', 'Graphics1');
+    const layers = () => run("return [...document.querySelectorAll('.panel-left .folder-head')].map((h) => [...h.parentElement.querySelectorAll('.list-row .row-name')].map((e) => e.textContent).join(','))");
+    next = ['lace.png', 'tartan_COL.png'];
+    await run("[...document.querySelectorAll('.panel-left .icon-btn')].find((b) => b.getAttribute('aria-label') === 'Add pictures as layers under it').click()");
+    await sleep(600);
+    const grouped = await layers();
+    check('pictures added to a graphic make a group, the graphic on top', grouped.length === 1 && grouped[0].split(',').length === 3 && grouped[0].startsWith('arrow'), JSON.stringify(grouped));
+    await run("const rows = [...document.querySelector('.panel-left .folder-head').parentElement.querySelectorAll('.list-row')]; const d = new DataTransfer(); rows[2].dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: d })); rows[0].dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: d })); rows[0].dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: d }));");
+    await sleep(300);
+    const reordered = (await layers())[0].split(',');
+    check('a layer dragged onto another goes over it', reordered[0] === grouped[0].split(',')[2], `${grouped[0]} → ${reordered}`);
+    await placeGraphic('arrow.png', [front3[0], front3[1] + 60]);
+    await press('.panel-left .tab', 'Graphics4');
+    await run("const head = document.querySelector('.panel-left .folder-head'); const free = [...document.querySelectorAll('.panel-left .list-row')].filter((r) => !head.parentElement.contains(r) && r.querySelector('.row-aux')).at(-1); const d = new DataTransfer(); free.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: d })); head.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: d })); head.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: d }));");
+    await sleep(300);
+    check('a graphic on its own dragged onto a group joins it', (await layers())[0].split(',').length === 4, JSON.stringify(await layers()));
+    const pictureRows = () => run("return [...document.querySelectorAll('.panel-left .icon-btn')].filter((b) => b.getAttribute('aria-label') === 'Delete this picture').length");
+    const picturesThen = await pictureRows();
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    next = ['broken.png'];
+    next = ['tartan_ROUGH.png'];
+    await run("[...document.querySelectorAll('.panel-right .field')].find((e) => e.querySelector('.field-label').textContent === 'Metal').querySelector('.map-field .icon-btn').click()");
+    await sleep(500);
+    await pick('Metal', 'No');
+    await press('.panel-left .tab', 'Graphics4');
+    check('a picture that nothing shows can be deleted', (await pictureRows()) === picturesThen + 1);
+    await run("[...document.querySelectorAll('.panel-left .fabric-row')].find((r) => r.textContent.includes('tartan_ROUGH')).querySelector('[aria-label=\"Delete this picture\"]').click()");
+    await sleep(200);
+    check('and it is gone', (await pictureRows()) === picturesThen);
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .btn', 'New fabric');
+    const trashes = () => run("return [...document.querySelectorAll('.panel-left .fabric-row')].map((r) => (r.querySelector('[aria-label=Delete]') ? 'x' : '-')).join('')");
+    check('a new fabric is added to the list, and only one no piece uses can be deleted there', (await trashes()) === '-x', await trashes());
+    await run("[...document.querySelectorAll('.panel-left .fabric-row')][1].querySelector('[aria-label=Delete]').click()");
+    await sleep(200);
+    check('deleted, it leaves the list', (await trashes()) === '-');
+    await press('.panel-left .tab', 'Pieces4');
+    await press('.panel-left .list-row .row-name', 'Front');
+    await press('.panel-right .btn', 'Same fabric');
+    const heading = await run("return document.querySelector('.panel-right .panel-title').textContent");
+    check('the pieces of the same fabric are chosen at once', /^4 /.test(heading), heading);
+
     // ---- buckling, grouped edits and what they do to the drape
     await open('block=t-shirt&lang=en&theme=dark&layout=both');
     await press('.panel-left .tab', 'Fabrics1');

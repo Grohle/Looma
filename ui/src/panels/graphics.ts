@@ -25,23 +25,52 @@ export function graphicsList(app: App, row: Row): (Node | null)[] {
       iconButton('plus', t('art.place'), () => place(x.id)),
     );
   });
-  const line = (g: GraphicData) =>
-    row(
+  const line = (g: GraphicData) => {
+    const el = row(
       chosenGraphics(app).includes(g.id),
       () => app.setUi({ selection: { kind: 'graphic', id: g.id }, art: { ...app.ui.art, also: [] } }),
       h('span', { class: 'row-name' }, styleOf(app, g.style)?.name ?? ''),
       h('span', { class: 'row-aux' }, patternName(app, g.pattern)),
     );
+    // Dragged onto a group, a graphic on its own joins it; within a group, onto another layer, it goes over it.
+    el.draggable = true;
+    el.addEventListener('dragstart', (e) => e.dataTransfer?.setData(GRAPHIC_DRAG, String(g.id)));
+    if (g.group !== null) {
+      el.addEventListener('dragover', (e) => {
+        if (e.dataTransfer?.types.includes(GRAPHIC_DRAG)) e.preventDefault();
+      });
+      el.addEventListener('drop', (e) => {
+        const id = Number(e.dataTransfer?.getData(GRAPHIC_DRAG));
+        const moved = graphicOf(app, id);
+        if (!moved || id === g.id) return;
+        e.preventDefault();
+        if (moved.group !== g.group) app.say(t('art.otherGroup'), true);
+        else app.run('graphic.order', { graphic: id, over: g.id });
+      });
+    }
+    return h(
+      'div',
+      { class: 'fabric-row' },
+      el,
+      g.group === null ? iconButton('plus', t('art.addLayers'), () => void addLayers(app, g)) : null,
+    );
+  };
   // From the one on top, as they are seen.
   const all = [...(a.graphics ?? [])].reverse();
   const groups = (a.groups ?? []).map((x) => {
     const name = h('input', { class: 'text-input folder-name', type: 'text', value: x.name, 'aria-label': t('common.name'), onchange: () => app.run('graphic.update-group', { group: x.id, name: name.value }) });
-    return h(
-      'div',
-      null,
-      h('div', { class: 'list-head folder-head' }, name, h('span', { class: 'tools' }, iconButton('lock', t('art.lockGroup'), () => app.run('graphic.update-group', { group: x.id, locked: !x.locked }), { pressed: x.locked }), iconButton('close', t('art.ungroup'), () => app.run('graphic.ungroup', { group: x.id })))),
-      all.filter((g) => g.group === x.id).map(line),
-    );
+    const head = h('div', { class: 'list-head folder-head' }, name, h('span', { class: 'tools' }, iconButton('lock', t('art.lockGroup'), () => app.run('graphic.update-group', { group: x.id, locked: !x.locked }), { pressed: x.locked }), iconButton('close', t('art.ungroup'), () => app.run('graphic.ungroup', { group: x.id }))));
+    head.addEventListener('dragover', (e) => {
+      if (e.dataTransfer?.types.includes(GRAPHIC_DRAG)) e.preventDefault();
+    });
+    head.addEventListener('drop', (e) => {
+      const g = graphicOf(app, Number(e.dataTransfer?.getData(GRAPHIC_DRAG)));
+      if (!g) return;
+      e.preventDefault();
+      if (g.group !== null) app.say(t('art.otherGroup'), true);
+      else app.run('graphic.update-group', { group: x.id, graphics: [g.id] });
+    });
+    return h('div', null, head, all.filter((g) => g.group === x.id).map(line));
   });
   return [
     h('div', { class: 'list-head' }, h('span', null, t('art.styles')), h('span', { class: 'tools' }, iconButton('plus', t('art.addGraphic'), () => void startGraphic(app)))),
@@ -52,6 +81,25 @@ export function graphicsList(app: App, row: Row): (Node | null)[] {
     styles.length === 0 ? h('p', { class: 'muted trim-block' }, t('art.none')) : null,
     ...pictures(app),
   ];
+}
+
+/** What is dragged when a graphic's row is. */
+const GRAPHIC_DRAG = 'looma/graphic';
+
+/** More pictures on a graphic, as layers under it: together they become a group, the graphic on top. */
+async function addLayers(app: App, g: GraphicData): Promise<void> {
+  const files = await choosePictures(app, true);
+  if (files.length === 0) return;
+  const gesture = app.gesture();
+  const made: number[] = [];
+  for (const file of files) {
+    const added = addPicture(app, file, gesture);
+    const layer = added && app.run<{ graphic: number }>('graphic.add', { pattern: g.pattern, image: added.image, x: g.at[0], y: g.at[1], gesture });
+    if (layer) made.push(layer.graphic);
+  }
+  if (made.length === 0) return;
+  app.run('graphic.group', { graphics: [g.id, ...made], gesture });
+  app.run('graphic.order', { graphic: g.id, to: 'top', gesture });
 }
 
 /** The pictures of the project, and what to do with them. */
@@ -70,6 +118,7 @@ function pictures(app: App): (Node | null)[] {
           h('div', { class: 'list-row', title: `${i.width} × ${i.height} px · ${i.size[0].toFixed(1)} × ${i.size[1].toFixed(1)} mm` }, h('span', { class: 'swatch map-thumb', style: thumb ? `background-image:url(${thumb})` : '' }), h('span', { class: 'row-name' }, i.name)),
           iconButton('reset', t('maps.replace'), () => void choosePictures(app).then(([x]) => x && replacePicture(app, i.id, x))),
           iconButton('export', t('art.savePicture'), () => void app.saveResult('image.file', { image: i.id })),
+          iconButton('trash', t('art.deletePicture'), () => app.run('image.delete', { image: i.id })),
         ),
         (files) => files[0] && replacePicture(app, i.id, files[0]),
       );

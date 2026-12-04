@@ -384,6 +384,20 @@ impl Session {
         let slots = own.clone();
         let now = own.iter().position(|&i| list[i].id == id).unwrap_or(0);
         let last = own.len() - 1;
+        // Just above another graphic of the piece: how the layers of a group are put in order.
+        if let Some(other) = a.id("over")? {
+            let Some(below) = own.iter().position(|&i| list[i].id == other) else {
+                return Err(refused("a graphic can only be put over another of the same piece"));
+            };
+            let moved = own.remove(now);
+            let below = if below > now { below - 1 } else { below };
+            own.insert(below + 1, moved);
+            let new: Vec<Graphic> = own.iter().map(|&i| list[i].clone()).collect();
+            for (slot, g) in slots.into_iter().zip(new) {
+                list[slot] = g;
+            }
+            return ok();
+        }
         let to = match a.choice("to")? {
             Some("up") => (now + 1).min(last),
             Some("down") => now.saturating_sub(1),

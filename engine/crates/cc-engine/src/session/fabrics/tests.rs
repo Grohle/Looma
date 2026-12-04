@@ -829,3 +829,24 @@ fn buckling_is_set_kept_in_the_file_and_left_to_the_threads_on_the_bias() {
         .fails("fabric.update", &format!(r#"{{"fabric":{f},"buckle_ratio":120}}"#))
         .contains("buckle_ratio"));
 }
+
+#[test]
+fn a_graphic_goes_just_above_another_of_its_piece() {
+    let mut b = Bench::new();
+    let (p, _) = b.piece(300.0, 400.0);
+    let (q, _) = b.piece(200.0, 200.0);
+    let image = add(&mut b, &quarters(), "q.png");
+    let put = |b: &mut Bench, on: Id| {
+        id(&b.run("graphic.add", &format!(r#"{{"pattern":{on},"image":{image}}}"#)), "graphic")
+    };
+    let (g1, g2, g3, other) = (put(&mut b, p), put(&mut b, p), put(&mut b, p), put(&mut b, q));
+    let order = |b: &Bench| b.doc().artwork.graphics.iter().map(|g| g.id).collect::<Vec<_>>();
+    // From the lowest: the third over the first, then the first over the second.
+    b.run("graphic.order", &format!(r#"{{"graphic":{g3},"over":{g1}}}"#));
+    assert_eq!(order(&b), [g1, g3, g2, other]);
+    b.run("graphic.order", &format!(r#"{{"graphic":{g1},"over":{g2}}}"#));
+    assert_eq!(order(&b), [g3, g2, g1, other]);
+    assert!(b
+        .fails("graphic.order", &format!(r#"{{"graphic":{g1},"over":{other}}}"#))
+        .contains("same piece"));
+}

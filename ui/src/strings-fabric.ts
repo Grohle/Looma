@@ -473,4 +473,7 @@ export const FABRIC_STRINGS = {
   'addGraphic.fromCentre': ['Its centre', 'Su centro'],
   'addGraphic.left': ['To the outline on the left', 'Al contorno por la izquierda'],
   'addGraphic.up': ['To the outline above', 'Al contorno por arriba'],
+  'art.otherGroup': ['A graphic of a group stays in its group: ungroup it first.', 'Un gráfico de un grupo se queda en su grupo: desagrúpalo antes.'],
+  'art.addLayers': ['Add pictures as layers under it', 'Añadir imágenes como capas debajo'],
+  'art.deletePicture': ['Delete this picture', 'Eliminar esta imagen'],
 } as const;
