@@ -1225,6 +1225,98 @@ async function main() {
     await press('Viewfinder', '.timeline');
     check('closed, the room is looked at from the camera again', await run("return document.querySelector('.finder').hidden && document.querySelectorAll('.finder-grip').length === 0"));
 
+    // ---- the animation workspace and clips -----------------------------------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=animation&settle=1&view=front');
+    await until('the timeline is there', "return document.querySelector('.timeline .track-field')", 10_000);
+    check('the animation workspace is the fitting room with the timeline under it', await run("return !document.querySelector('.timeline').hidden && getComputedStyle(document.querySelector('.view-table')).display === 'none' && getComputedStyle(document.querySelector('.view-room')).display !== 'none'"));
+    for (const [f, fov] of [[0, 28], [20, 40], [40, 30]]) {
+      await setFrameField('Frame', f);
+      await press('Key for the camera', '.timeline');
+      await run(`const r = [...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.includes('Field of view')); const i = r.querySelector('input'); i.value = '${fov}'; i.dispatchEvent(new Event('change', { bubbles: true }))`);
+      await sleep(120);
+    }
+    const clipRects = () => run("return [...document.querySelectorAll('.timeline .track-clip')].map((g) => { const r = g.querySelector('rect').getBoundingClientRect(); return [g.querySelector('title').textContent, r.left, r.right, r.top + r.height / 2]; })");
+    const clipField = (name) => run(`return [...document.querySelectorAll('.clip-form .track-field')].find((l) => l.firstChild.textContent === ${JSON.stringify(name)})?.querySelector('input')?.value ?? null`);
+    const clipMenuAt = async (i, words) => {
+      const c = (await clipRects())[i];
+      await run(`[...document.querySelectorAll('.timeline .track-clip')][${i}].dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: ${c[1] + 5}, clientY: ${c[3]} }))`);
+      await sleep(150);
+      await choose(words);
+    };
+    await run("document.querySelector('.timeline .track').focus()");
+    await key('a', 'KeyA', { modifiers: 2 });
+    await run("const k = document.querySelector('.timeline .track-key'); k.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))");
+    await sleep(150);
+    await choose('Make a clip of the keys chosen');
+    check('the keys chosen are made a clip', (await clipRects()).length === 1 && number(await clipField('Start')) === 0 && number(await clipField('End')) === 41, JSON.stringify(await clipRects()));
+    check('whose keys are taken with it', await run("return [...document.querySelectorAll('.timeline .track-key')].every((k) => k.classList.contains('in-clip'))"));
+    await run("const i = document.querySelector('.clip-form input'); i.value = 'Walk in'; i.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(150);
+    check('a clip is renamed in its properties', (await clipRects())[0][0].startsWith('Walk in'));
+    let cr = (await clipRects())[0];
+    await drag([(cr[1] + cr[2]) / 2, cr[3]], [(cr[1] + cr[2]) / 2 + 40, cr[3]]);
+    const movedStart = number(await clipField('Start'));
+    check('dragging its body moves it with its keys', movedStart > 0 && Math.min(...(await trackKeys())) === movedStart, `${movedStart} ${JSON.stringify(await trackKeys())}`);
+    cr = (await clipRects())[0];
+    await drag([cr[2] - 2, cr[3]], [cr[2] + 60, cr[3]]);
+    check('dragging its end makes it longer, its keys stretched', number(await clipField('End')) - number(await clipField('Start')) > 41 && Math.max(...(await trackKeys())) > movedStart + 40);
+    const mid = Math.round((number(await clipField('Start')) + number(await clipField('End'))) / 2);
+    await setFrameField('Frame', mid);
+    await clipMenuAt(0, 'Split here');
+    check('a clip is split at the frame looked at', (await clipRects()).length === 2);
+    cr = (await clipRects())[0];
+    await click(cr[1] + 5, cr[3]);
+    const second = (await clipRects())[1];
+    await click(second[1] + 5, second[3], { modifiers: 2 });
+    await clipMenuAt(0, 'Merge');
+    check('two clips are merged into one', (await clipRects()).length === 1);
+    await clipMenuAt(0, 'Copy');
+    await setFrameField('Frame', 200);
+    const ruler2 = await run("const r = document.querySelector('.timeline .track').getBoundingClientRect(); return [r.left, r.top]");
+    await run(`document.querySelector('.timeline .track').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: ${ruler2[0] + 300}, clientY: ${ruler2[1] + 50} }))`);
+    await sleep(150);
+    await choose('Paste the clip here');
+    check('a clip copied is pasted at the frame looked at', (await clipRects()).length === 2 && (await trackKeys()).includes(200));
+    await run(`document.querySelector('.timeline .track').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: ${ruler2[0] + 300}, clientY: ${ruler2[1] + 50} }))`);
+    await sleep(150);
+    await choose('Paste the clip here');
+    check('not where the frame is taken', (await clipRects()).length === 2 && (await run("return [...document.querySelectorAll('.toast')].map((t) => t.textContent).join()")).includes('already occupied'));
+    await clipMenuAt(1, 'Cut');
+    check('a clip cut goes with its keys', (await clipRects()).length === 1 && !(await trackKeys()).includes(200));
+    await setFrameField('Frame', 240);
+    await run(`document.querySelector('.timeline .track').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: ${ruler2[0] + 300}, clientY: ${ruler2[1] + 50} }))`);
+    await sleep(150);
+    await choose('Paste the clip here');
+    check('and comes back where it is pasted', (await clipRects()).length === 2 && (await trackKeys()).includes(240));
+    await clipMenuAt(1, 'Delete');
+    check('a clip is deleted with its keys', (await clipRects()).length === 1 && !(await trackKeys()).includes(240));
+    // Opened, its keys are its own to edit, and one put beyond it makes it grow.
+    await clipMenuAt(0, 'Edit the clip');
+    check('an open clip shows its keys to be edited', await run("return [...document.querySelectorAll('.timeline .track-key')].some((k) => !k.classList.contains('in-clip'))"));
+    const endBefore = number(await clipField('End'));
+    await setFrameField('Frame', endBefore + 10);
+    await press('Key for the camera', '.timeline');
+    check('a key put while it is open makes it grow to hold it', number(await clipField('End')) === endBefore + 11, `${endBefore} ${await clipField('End')}`);
+    await press('Back to the clip', '.timeline');
+    check('back to the clip, its keys are its again', await run("return [...document.querySelectorAll('.timeline .track-key')].every((k) => k.classList.contains('in-clip'))"));
+    // A camera movement loaded as a clip is named after its file.
+    clean();
+    await press('More', '.timeline');
+    await choose('Save the camera movement');
+    await sleep(600);
+    const moveFile = saved('.lcamera');
+    await press('More', '.timeline');
+    await give(join(downloads, moveFile[0] ?? 'none'), () => choose('Open a camera movement'));
+    check('a movement is loaded as a clip named after its file', (await clipRects()).length === 1 && (await clipRects())[0][0].startsWith(moveFile[0]?.replace(/\.lcamera$/, '') ?? '?'), JSON.stringify(await clipRects()));
+    await picture('clips');
+    // The arrows move the row chosen.
+    await run("[...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.trim().startsWith('Camera')).click()");
+    await run("document.querySelector('.timeline .track-names').focus()");
+    await key('ArrowDown');
+    check('the arrows move the row chosen', (await run("return document.querySelector('.timeline .track-name.chosen')?.textContent ?? ''")).includes('Looks at'));
+    await press('Hide the panel', '.timeline');
+    check('closing the timeline leaves the animation workspace', await run("return document.querySelector('.app').dataset.layout === 'room'"));
+
     // ---- graded sizes ------------------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=render&settle=1&view=front&bench=sizes');
     await run("let s = document.querySelectorAll('.bench select')[0]; s.selectedIndex = [...s.options].findIndex((o) => o.textContent.includes('S-M-L')); s.dispatchEvent(new Event('change', { bubbles: true }))");

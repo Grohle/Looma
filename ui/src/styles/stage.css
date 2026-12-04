@@ -700,3 +700,41 @@
   border-radius: 3px;
   font-size: var(--fs-aux);
 }
+
+/* Clips on the timeline: a block over the keys of an object, in one of six greys. */
+.track-clip rect {
+  stroke: var(--ink-1);
+  stroke-width: 1;
+  cursor: grab;
+}
+
+.track-clip.shade-0 rect { fill: color-mix(in srgb, var(--ink-0) 18%, transparent); }
+.track-clip.shade-1 rect { fill: color-mix(in srgb, var(--ink-0) 26%, transparent); }
+.track-clip.shade-2 rect { fill: color-mix(in srgb, var(--ink-0) 34%, transparent); }
+.track-clip.shade-3 rect { fill: color-mix(in srgb, var(--ink-0) 12%, transparent); }
+.track-clip.shade-4 rect { fill: color-mix(in srgb, var(--ink-0) 42%, transparent); }
+.track-clip.shade-5 rect { fill: color-mix(in srgb, var(--ink-0) 6%, transparent); }
+
+.track-clip.chosen rect {
+  stroke: var(--ink-0);
+  stroke-width: 2;
+}
+
+.track-clip.open rect {
+  stroke-dasharray: 4 3;
+}
+
+.track-clip-name {
+  fill: var(--ink-0);
+  font-size: var(--fs-aux);
+  pointer-events: none;
+}
+
+.track-key.in-clip {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.clip-form[hidden] {
+  display: none;
+}

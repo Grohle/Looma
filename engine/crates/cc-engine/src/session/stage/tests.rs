@@ -771,3 +771,91 @@ fn a_saved_view_goes_to_a_file_and_comes_back_added() {
     }
     assert!(b.fails("view.export", r#"{"view":99}"#).contains("99"));
 }
+
+#[test]
+fn clips_wrap_keys_and_are_moved_stretched_split_merged_copied_and_deleted() {
+    let mut b = Bench::new();
+    for f in [0, 10, 20, 30] {
+        b.run("timeline.key", &format!(r#"{{"of":"camera","property":"fov","frame":{f},"a":{}}}"#, 20 + f));
+    }
+    let frames = |b: &Bench| {
+        b.doc().stage.timeline.rows[0]
+            .layers
+            .iter()
+            .find(|l| l.property == "fov")
+            .unwrap()
+            .keys
+            .iter()
+            .map(|k| k.frame)
+            .collect::<Vec<_>>()
+    };
+    let clips = |b: &Bench| {
+        b.doc().stage.timeline.rows[0]
+            .clips
+            .iter()
+            .map(|c| (c.name.clone(), c.start, c.end))
+            .collect::<Vec<_>>()
+    };
+    let made = id(&b.run("timeline.clip", r#"{"of":"camera","from":0,"to":21,"name":"Walk in"}"#), "clip");
+    assert_eq!(clips(&b), [("Walk in".to_string(), 0.0, 21.0)]);
+    assert!(b.fails("timeline.clip", r#"{"of":"camera","from":15,"to":40}"#).contains("another clip"));
+    assert!(b.fails("timeline.clip", r#"{"of":"camera","from":40,"to":60}"#).contains("no keys"));
+    // Moved, its keys go with it; not onto another key.
+    b.run("timeline.clip-move", &format!(r#"{{"clip":{made},"by":5}}"#));
+    assert_eq!((frames(&b), clips(&b)[0].1), (vec![5.0, 15.0, 25.0, 30.0], 5.0));
+    assert!(b.fails("timeline.clip-move", &format!(r#"{{"clip":{made},"to":25}}"#)).contains("in the way"));
+    // Its length changed, its keys are stretched to fit.
+    b.run("timeline.clip-move", &format!(r#"{{"clip":{made},"to":40}}"#));
+    b.run("timeline.clip-update", &format!(r#"{{"clip":{made},"length":42,"shade":3}}"#));
+    assert_eq!(frames(&b), [30.0, 40.0, 60.0, 80.0]);
+    assert_eq!(
+        (clips(&b)[0].1, clips(&b)[0].2, b.doc().stage.timeline.rows[0].clips[0].shade),
+        (40.0, 82.0, 3)
+    );
+    // Split: a key on the cut keeps both halves' shape.
+    let value_at = |b: &Bench, f: f32| {
+        b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().at(f).unwrap()[0]
+    };
+    let before = value_at(&b, 50.0);
+    let second = id(&b.run("timeline.clip-split", &format!(r#"{{"clip":{made},"frame":50}}"#)), "clip");
+    assert_eq!((frames(&b), clips(&b).len()), (vec![30.0, 40.0, 50.0, 60.0, 80.0], 2));
+    assert!((value_at(&b, 50.0) - before).abs() < 1e-4);
+    assert!(b.fails("timeline.clip-split", &format!(r#"{{"clip":{made},"frame":70}}"#)).contains("inside"));
+    // Merged: the one chosen first is what they become.
+    b.run("timeline.clip-update", &format!(r#"{{"clip":{second},"name":"Turn"}}"#));
+    b.run("timeline.clip-merge", &format!(r#"{{"clips":[{second},{made}]}}"#));
+    assert_eq!(clips(&b), [("Turn".to_string(), 40.0, 82.0)]);
+    // Copied and pasted where the frame is free; refused where it is not.
+    b.run("timeline.clip-copy", &format!(r#"{{"clip":{second}}}"#));
+    let pasted = id(&b.run("timeline.clip-paste", r#"{"frame":100}"#), "clip");
+    assert_eq!(&frames(&b)[5..], [100.0, 110.0, 120.0, 140.0]);
+    assert!(b.fails("timeline.clip-paste", r#"{"frame":110}"#).contains("already occupied"));
+    // A key put while it is open: the clip grows to hold it.
+    b.run("timeline.clip-update", &format!(r#"{{"clip":{pasted},"hold":150}}"#));
+    assert_eq!(clips(&b)[1].2, 151.0);
+    // Deleted, its keys go too.
+    b.run("timeline.clip-delete", &format!(r#"{{"clips":[{pasted}]}}"#));
+    assert_eq!((frames(&b).len(), clips(&b).len()), (5, 1));
+    // A camera movement loaded as a clip is named after its file.
+    let file = b.run("timeline.save-camera", "{}");
+    let mut other = Bench::new();
+    other.run(
+        "timeline.load-camera",
+        &Json::obj()
+            .with("text", Json::str(text(&file, "text")))
+            .with("clip", Json::str("dolly"))
+            .to_compact(),
+    );
+    assert_eq!(
+        other.doc().stage.timeline.rows[0].clips.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(),
+        ["dolly"]
+    );
+    // Clips lying over each other in a file are refused.
+    let json = Json::parse(&b.0.project_text()).unwrap().to_compact();
+    let bad = json.replacen(
+        r#""start":40"#,
+        r#""start":40},{"id":999,"name":"x","start":45,"end":46,"shade":0"#,
+        1,
+    );
+    assert!(format!("{:?}", cc_core::project::read(&bad).expect_err("overlap")).contains("clips"));
+}

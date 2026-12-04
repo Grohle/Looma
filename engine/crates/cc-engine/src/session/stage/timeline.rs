@@ -38,6 +38,8 @@ pub struct Film {
     rest: Option<cc_core::project::Drape>,
     /// Counts what is put on show, so that whoever draws knows.
     shown: u32,
+    /// A clip copied, waiting to be pasted.
+    pub(super) clipboard: Option<super::clips::Copied>,
 }
 
 impl Film {
@@ -725,7 +727,12 @@ impl Session {
                 let text = a.text("file")?.ok_or_else(|| CommandError::bad("'file' is needed"))?;
                 let file = cc_core::base64::decode(text)
                     .map_err(|_| CommandError::bad("'file' must be a file's bytes in base64"))?;
-                self.read_camera_gltf(&file)
+                let read = self.read_camera_gltf(&file)?;
+                // Loaded as a clip, it is named after its file.
+                if let Some(name) = a.text("clip")?.filter(|n| !n.trim().is_empty()) {
+                    self.wrap_in_clip(Target::Camera, name)?;
+                }
+                Ok(read)
             })(),
             "timeline.load-camera" => (|| {
                 let json = Json::parse(a.text("text")?.unwrap_or(""))
@@ -759,6 +766,9 @@ impl Session {
                     }
                     let t = &mut self.doc.stage.timeline;
                     t.length = t.length.max(frame.ceil());
+                }
+                if let Some(name) = a.text("clip")?.filter(|n| !n.trim().is_empty()) {
+                    self.wrap_in_clip(Target::Camera, name)?;
                 }
                 Ok(Json::obj().with("keys", keys.len().into()))
             })(),
@@ -822,6 +832,9 @@ impl Session {
     }
 
     pub(in crate::session) fn session_timeline(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        if let Some(done) = self.session_clips(id, a) {
+            return Some(done);
+        }
         Some(match id {
             "timeline.record" => a.flag("on").and_then(|on| self.record(on.unwrap_or(true))),
             "timeline.seek" => a.need_number("frame", 0.0, MAX_FRAMES).and_then(|f| self.put_frame(f)),

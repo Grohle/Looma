@@ -44,7 +44,7 @@ export type Selection =
 /** The tools of the pattern table, with the names and keys a drawing program gives them. */
 export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'note', 'notch', 'symbol', 'allowance', 'trim', 'detail', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
 export type Tool = (typeof TOOLS)[number];
-export type Layout = 'both' | 'table' | 'room' | 'nest' | 'render';
+export type Layout = 'both' | 'table' | 'room' | 'nest' | 'render' | 'animation';
 export type Theme = 'dark' | 'light' | 'system';
 export type Tab = 'pieces' | 'seams' | 'fabrics' | 'graphics' | 'trims' | 'details' | 'objects';
 
@@ -259,7 +259,7 @@ export class App {
       const out: Partial<Pick<UiState, Kept>> = {};
       if (raw.lang === 'en' || raw.lang === 'es') out.lang = raw.lang;
       if (raw.theme === 'dark' || raw.theme === 'light' || raw.theme === 'system') out.theme = raw.theme;
-      if (raw.layout === 'both' || raw.layout === 'table' || raw.layout === 'room' || raw.layout === 'nest' || raw.layout === 'render') out.layout = raw.layout;
+      if (raw.layout === 'both' || raw.layout === 'table' || raw.layout === 'room' || raw.layout === 'nest' || raw.layout === 'render' || raw.layout === 'animation') out.layout = raw.layout;
       const measure = (key: 'leftWidth' | 'rightWidth' | 'split', range: { min: number; max: number }) => {
         const v = raw[key];
         if (typeof v === 'number' && Number.isFinite(v)) out[key] = clamp(v, range.min, range.max);

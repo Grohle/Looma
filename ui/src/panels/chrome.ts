@@ -207,6 +207,7 @@ export function header(app: App, view3d: () => View3d | null, openPlugins: () =>
           { value: 'room', label: t('layout.room'), icon: 'room' },
           { value: 'nest', label: t('layout.nest'), icon: 'nest' },
           { value: 'render', label: t('layout.render'), icon: 'camera' },
+          { value: 'animation', label: t('layout.animation'), icon: 'play' },
         ],
         app.ui.layout,
         (value) => app.setUi({ layout: value }),

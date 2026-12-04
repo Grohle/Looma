@@ -216,7 +216,8 @@ body {
 }
 
 .app[data-layout='table'] .views,
-.app[data-layout='room'] .views {
+.app[data-layout='room'] .views,
+.app[data-layout='animation'] .views {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -229,8 +230,10 @@ body {
 
 .app[data-layout='table'] .view-splitter,
 .app[data-layout='room'] .view-splitter,
+.app[data-layout='animation'] .view-splitter,
 .app[data-layout='table'] .view-room,
-.app[data-layout='room'] .view-table {
+.app[data-layout='room'] .view-table,
+.app[data-layout='animation'] .view-table {
   display: none;
 }
 

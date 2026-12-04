@@ -1,6 +1,7 @@
 //! Final renders, the lights and the studio, the timeline, and what people say of the garment. The data
 //! is `cc_core::stage`; light itself is in `trace`.
 
+mod clips;
 mod gltf;
 mod lights;
 mod review;
@@ -96,7 +97,10 @@ impl Session {
     }
 
     pub(super) fn edit_stage(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
-        self.edit_lights(id, a).or_else(|| self.edit_timeline(id, a)).or_else(|| self.edit_review(id, a))
+        self.edit_lights(id, a)
+            .or_else(|| self.edit_timeline(id, a))
+            .or_else(|| self.edit_review(id, a))
+            .or_else(|| self.edit_clips(id, a))
     }
 
     pub(super) fn query_stage(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {

@@ -113,7 +113,7 @@ async function boot(): Promise<void> {
   const queryTheme = params.get('theme');
   if (queryTheme === 'dark' || queryTheme === 'light') app.ui.theme = queryTheme;
   const queryLayout = params.get('layout');
-  if (queryLayout === 'both' || queryLayout === 'table' || queryLayout === 'room' || queryLayout === 'nest' || queryLayout === 'render') app.ui.layout = queryLayout as Layout;
+  if (queryLayout === 'both' || queryLayout === 'table' || queryLayout === 'room' || queryLayout === 'nest' || queryLayout === 'render' || queryLayout === 'animation') app.ui.layout = queryLayout as Layout;
   // What the address asks for is for this visit, like a choice made in the window.
   engine.execute('session.preferences', { theme: app.ui.theme });
   app.applyLang();
@@ -513,7 +513,7 @@ async function boot(): Promise<void> {
       { title: t('catalog.open'), about: t('catalog.about'), group: '', run: () => app.setUi({ catalog: true }) },
       ...(app.updates ? [{ title: t('update.open'), about: '', group: '', run: () => app.updates?.open() }] : []),
       ...TOOLS.map((tool) => ({ title: t(`tool.${tool}`), about: t(`help.${`${tool}1` as 'pen1'}`), group: t('palette.tools'), run: () => app.setUi({ tool, sewFrom: null }) })),
-      ...(['table', 'both', 'room', 'nest', 'render'] as const).map((layout) => ({ title: t(`layout.${layout}`), about: '', group: t('palette.view'), run: () => app.setUi({ layout }) })),
+      ...(['table', 'both', 'room', 'nest', 'render', 'animation'] as const).map((layout) => ({ title: t(`layout.${layout}`), about: '', group: t('palette.view'), run: () => app.setUi({ layout }) })),
       { title: 'English', about: '', group: '', run: () => app.setUi({ lang: 'en' }) },
       { title: 'Español', about: '', group: '', run: () => app.setUi({ lang: 'es' }) },
       { title: t('theme.dark'), about: '', group: '', run: () => app.setUi({ theme: 'dark' }) },
@@ -537,6 +537,8 @@ async function boot(): Promise<void> {
   const sync = (change: string) => {
     if (change === 'frame') return;
     applyFrame(app, shell);
+    // The animation workspace is the fitting room with the timeline under it.
+    if (app.ui.layout === 'animation') [app.ui.timeline, app.ui.bench] = [true, null];
     if (app.ui.bench && app.ui.timeline) app.ui.timeline = false;
     if (app.ui.bench || app.ui.timeline) shell.dataset.bench = app.ui.bench ?? 'timeline';
     else delete shell.dataset.bench;
