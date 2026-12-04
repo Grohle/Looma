@@ -110,8 +110,10 @@ what makes it look right, then what takes it to production.
 Some catalogue entries describe the reference product itself rather than a
 function to build (`account`, `install`, `appendix`, `guide`, parts of
 `cloud` and `ai`). They stay in the catalogue because the catalogue covers
-the whole manual, and are closed as "not applicable" when their phase is
-reached, with the reason written in the entry.
+the whole manual, and are closed as "not applicable", with the reason written
+in the entry (`closed`): the reference product's accounts, installers,
+licences, guides, online services and generative AI service. They are neither
+built nor left.
 
 ## Alongside the phases
 

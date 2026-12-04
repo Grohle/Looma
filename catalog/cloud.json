@@ -19,7 +19,11 @@
       "platform": "online-only",
       "sources": [
         4409433510937
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.download-file",
@@ -38,7 +42,11 @@
       "platform": "online-only",
       "sources": [
         4409433510937
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.library-tab",
@@ -57,7 +65,11 @@
       "platform": "online-only",
       "sources": [
         4409433510937
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.marketplace",
@@ -75,7 +87,11 @@
       "platform": "online-only",
       "sources": [
         900005601826
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.marketplace.browse",
@@ -94,7 +110,11 @@
       "platform": "online-only",
       "sources": [
         900005601826
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.marketplace.link-account",
@@ -114,7 +134,11 @@
       "platform": "online-only",
       "sources": [
         900005601826
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.marketplace.my-items",
@@ -134,7 +158,11 @@
       "platform": "online-only",
       "sources": [
         900005601826
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.omniverse.add-server",
@@ -156,7 +184,11 @@
       "platform": "online-only",
       "sources": [
         45594187423769
-      ]
+      ],
+      "closed": {
+        "reason": "Needs a server of NVIDIA Omniverse, an outside service that Looma does not depend on.",
+        "reason_es": "Necesita un servidor de NVIDIA Omniverse, un servicio ajeno del que Looma no depende."
+      }
     },
     {
       "key": "cloud.omniverse.connector",
@@ -178,7 +210,11 @@
       "platform": "online-only",
       "sources": [
         45594187423769
-      ]
+      ],
+      "closed": {
+        "reason": "Needs a server of NVIDIA Omniverse, an outside service that Looma does not depend on.",
+        "reason_es": "Necesita un servidor de NVIDIA Omniverse, un servicio ajeno del que Looma no depende."
+      }
     },
     {
       "key": "cloud.omniverse.join-session",
@@ -199,7 +235,11 @@
       "platform": "online-only",
       "sources": [
         45594187423769
-      ]
+      ],
+      "closed": {
+        "reason": "Needs a server of NVIDIA Omniverse, an outside service that Looma does not depend on.",
+        "reason_es": "Necesita un servidor de NVIDIA Omniverse, un servicio ajeno del que Looma no depende."
+      }
     },
     {
       "key": "cloud.omniverse.leave-session",
@@ -219,7 +259,11 @@
       "platform": "online-only",
       "sources": [
         45594187423769
-      ]
+      ],
+      "closed": {
+        "reason": "Needs a server of NVIDIA Omniverse, an outside service that Looma does not depend on.",
+        "reason_es": "Necesita un servidor de NVIDIA Omniverse, un servicio ajeno del que Looma no depende."
+      }
     },
     {
       "key": "cloud.open-previous-version",
@@ -242,7 +286,11 @@
       "platform": "online-only",
       "sources": [
         4409433510937
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.render",
@@ -264,7 +312,11 @@
       "sources": [
         360001546468,
         360007764594
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.tech-pack",
@@ -282,7 +334,11 @@
       "platform": "online-only",
       "sources": [
         360013304233
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     },
     {
       "key": "cloud.upload",
@@ -308,7 +364,11 @@
       "platform": "online-only",
       "sources": [
         115008906788
-      ]
+      ],
+      "closed": {
+        "reason": "Uses the reference vendor's companion web service or marketplace. Looma depends on no outside online service.",
+        "reason_es": "Usa el servicio web o la tienda del fabricante del producto de referencia. Looma no depende de ningún servicio en línea ajeno."
+      }
     }
   ]
 }

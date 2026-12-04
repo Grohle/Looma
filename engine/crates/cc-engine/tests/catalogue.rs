@@ -59,6 +59,13 @@ fn the_catalogue_follows_its_schema_and_covers_the_manual() {
             }
             assert!(text("name").chars().count() <= 48, "{key}: name longer than 48 characters");
             assert!(entry.get("where").and_then(Json::as_str).is_some(), "{key}: 'where' must be text");
+            if let Some(closed) = entry.get("closed") {
+                // Not applicable: it says why, in both languages.
+                for field in ["reason", "reason_es"] {
+                    let why = closed.get(field).and_then(Json::as_str).unwrap_or("");
+                    assert!(why.trim().len() >= 20, "{key}: a closed entry needs its {field}");
+                }
+            }
             let sources = entry.get("sources").and_then(Json::as_array).unwrap_or(&[]);
             assert!(!sources.is_empty(), "{key}: no sources");
             for s in sources {

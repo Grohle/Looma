@@ -23,7 +23,11 @@
       ],
       "sources": [
         360052611653
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.creators-field-guide",
@@ -40,7 +44,11 @@
       ],
       "sources": [
         360001242947
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.daz3d-avatar",
@@ -58,7 +66,11 @@
       ],
       "sources": [
         360052614013
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.fabric",
@@ -75,7 +87,11 @@
       ],
       "sources": [
         360001436227
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.fit-maps",
@@ -94,7 +110,11 @@
       ],
       "sources": [
         360052622933
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.material-type",
@@ -112,7 +132,11 @@
       ],
       "sources": [
         360010657193
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.quality-standard",
@@ -130,7 +154,11 @@
       ],
       "sources": [
         360001430908
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.sample-comparison",
@@ -147,7 +175,11 @@
       ],
       "sources": [
         360008168914
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     },
     {
       "key": "guide.trim",
@@ -165,7 +197,11 @@
       ],
       "sources": [
         360051846314
-      ]
+      ],
+      "closed": {
+        "reason": "A downloadable guide published by the reference product's vendor. Looma's own documentation is in its docs folder and in the application.",
+        "reason_es": "Una guía descargable publicada por el fabricante del producto de referencia. La documentación de Looma está en su carpeta docs y en la propia aplicación."
+      }
     }
   ]
 }

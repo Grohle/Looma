@@ -20,6 +20,10 @@ pub struct Entry {
     pub summary_es: String,
     /// Commands that implement it.
     pub commands: Vec<&'static str>,
+    /// Why it is not to be built, when it describes the reference product itself rather than a
+    /// function (its accounts, installers, online services); empty for every other entry.
+    pub closed: String,
+    pub closed_es: String,
 }
 
 static ENTRIES: OnceLock<Vec<Entry>> = OnceLock::new();
@@ -44,6 +48,8 @@ pub fn entries() -> &'static [Entry] {
                     reference: text(e, "ref"),
                     summary: text(e, "summary"),
                     summary_es: text(e, "summary_es"),
+                    closed: text(e, "closed"),
+                    closed_es: text(e, "closed_es"),
                     commands,
                     key,
                 }
@@ -78,6 +84,14 @@ fn entry_json(e: &Entry) -> Json {
         .with("summary", Json::str(&e.summary))
         .with("summary_es", Json::str(if e.summary_es.is_empty() { &e.summary } else { &e.summary_es }))
         .with("built", (!e.commands.is_empty()).into())
+        .with(
+            "closed",
+            if e.closed.is_empty() {
+                Json::Null
+            } else {
+                Json::obj().with("en", Json::str(&e.closed)).with("es", Json::str(&e.closed_es))
+            },
+        )
         .with("commands", Json::Arr(e.commands.iter().map(|c| Json::str(*c)).collect()))
 }
 
@@ -115,29 +129,36 @@ pub fn search(query: &str, area: Option<&str>, limit: usize) -> Json {
         .with("entries", Json::Arr(hits.into_iter().take(limit).map(|(_, e)| entry_json(e)).collect()))
 }
 
-/// Entries and built entries per area, and overall.
+/// Entries, built entries and entries closed as not applicable, per area and overall.
 pub fn stats() -> Json {
-    let mut areas: Vec<(String, usize, usize)> = Vec::new();
+    let mut areas: Vec<(String, usize, usize, usize)> = Vec::new();
     for e in entries() {
         let built = usize::from(!e.commands.is_empty());
+        let closed = usize::from(!e.closed.is_empty());
         match areas.iter_mut().find(|a| a.0 == e.area) {
             Some(a) => {
                 a.1 += 1;
                 a.2 += built;
+                a.3 += closed;
             }
-            None => areas.push((e.area.clone(), 1, built)),
+            None => areas.push((e.area.clone(), 1, built, closed)),
         }
     }
     areas.sort();
     let total: usize = areas.iter().map(|a| a.1).sum();
     let built: usize = areas.iter().map(|a| a.2).sum();
-    Json::obj().with("entries", total.into()).with("built", built.into()).with(
+    let closed: usize = areas.iter().map(|a| a.3).sum();
+    Json::obj().with("entries", total.into()).with("built", built.into()).with("closed", closed.into()).with(
         "areas",
         Json::Arr(
             areas
                 .into_iter()
-                .map(|(a, n, b)| {
-                    Json::obj().with("area", Json::str(a)).with("entries", n.into()).with("built", b.into())
+                .map(|(a, n, b, c)| {
+                    Json::obj()
+                        .with("area", Json::str(a))
+                        .with("entries", n.into())
+                        .with("built", b.into())
+                        .with("closed", c.into())
                 })
                 .collect(),
         ),
@@ -158,6 +179,19 @@ mod tests {
             es.get("total").and_then(Json::as_i64).unwrap_or(0) > 0,
             "Spanish names are searched without accents"
         );
+    }
+
+    #[test]
+    fn what_is_closed_is_built_by_no_command_and_says_why() {
+        let closed: Vec<&Entry> = entries().iter().filter(|e| !e.closed.is_empty()).collect();
+        assert!(!closed.is_empty());
+        for e in closed {
+            assert!(e.commands.is_empty(), "{} is closed as not applicable but {:?} build it", e.key, e.commands);
+            assert!(!e.closed_es.trim().is_empty(), "{} says why in English only", e.key);
+        }
+        let s = stats();
+        let n = |k: &str| s.get(k).and_then(Json::as_i64).unwrap_or(0);
+        assert!(n("built") + n("closed") <= n("entries"));
     }
 
     #[test]

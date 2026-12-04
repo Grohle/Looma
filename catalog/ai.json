@@ -27,7 +27,11 @@
       "since": "2025.1",
       "sources": [
         49988591822873
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.graphic-generator",
@@ -68,7 +72,11 @@
       "sources": [
         26546607526425,
         49988591822873
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.graphic-generator.apply",
@@ -86,7 +94,11 @@
       ],
       "sources": [
         26546607526425
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.history",
@@ -107,7 +119,11 @@
         24181031004313,
         26546607526425,
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.image-generator",
@@ -125,7 +141,11 @@
       "sources": [
         49988591822873,
         51513456442777
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.image-generator.flat-lay",
@@ -145,7 +165,11 @@
       ],
       "sources": [
         51513456442777
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.image-generator.generate",
@@ -170,7 +194,11 @@
       ],
       "sources": [
         51513456442777
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.image-generator.try-on",
@@ -194,7 +222,11 @@
       ],
       "sources": [
         51513456442777
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.maintain-prompt",
@@ -215,7 +247,11 @@
         24181031004313,
         26546607526425,
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.prompt-syntax",
@@ -236,7 +272,11 @@
         24181031004313,
         26546607526425,
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.random-prompt",
@@ -252,7 +292,11 @@
         24181031004313,
         26546607526425,
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render",
@@ -274,7 +318,11 @@
       "sources": [
         33832336587545,
         49988591822873
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.background-image",
@@ -298,7 +346,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.background-prompt",
@@ -323,7 +375,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.face-image",
@@ -349,7 +405,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.face-prompt",
@@ -384,7 +444,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.generate",
@@ -402,7 +466,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.refine",
@@ -426,7 +494,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.render.target-image",
@@ -451,7 +523,11 @@
       ],
       "sources": [
         33832336587545
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.studio",
@@ -477,7 +553,11 @@
       "since": "2025.1",
       "sources": [
         49988591822873
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.texture-generator",
@@ -527,7 +607,11 @@
       "sources": [
         24181031004313,
         49988591822873
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     },
     {
       "key": "ai.texture-generator.apply",
@@ -545,7 +629,11 @@
       ],
       "sources": [
         24181031004313
-      ]
+      ],
+      "closed": {
+        "reason": "Made by the reference vendor's online generative service. Looma depends on no outside service and has no generative model of its own.",
+        "reason_es": "Lo hace el servicio generativo en línea del fabricante del producto de referencia. Looma no depende de servicios ajenos ni tiene un modelo generativo propio."
+      }
     }
   ]
 }

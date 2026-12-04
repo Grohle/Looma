@@ -14,7 +14,11 @@
       "since": "4.0.0",
       "sources": [
         115012564767
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.check-computer-spec",
@@ -35,7 +39,11 @@
       "sources": [
         115012914627,
         360042411234
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.cpu-cores",
@@ -52,7 +60,11 @@
       ],
       "sources": [
         360001049088
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.disk-access-rights",
@@ -71,7 +83,11 @@
       ],
       "sources": [
         17074279996697
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.download-installer",
@@ -94,7 +110,11 @@
       "platform": "online-only",
       "sources": [
         115015356927
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.editions",
@@ -116,7 +136,11 @@
         115000615488,
         115013872467,
         4409404113177
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.file-corruption",
@@ -144,7 +168,11 @@
       ],
       "sources": [
         23206278838681
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.firewall",
@@ -158,7 +186,11 @@
       "where": "",
       "sources": [
         115012765927
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.firewall-allowlist",
@@ -180,7 +212,11 @@
       "sources": [
         115013872467,
         4422839218713
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.gpu-check",
@@ -201,7 +237,11 @@
       ],
       "sources": [
         115000296768
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.graphics-api",
@@ -220,7 +260,11 @@
       "since": "2026.2",
       "sources": [
         115000307168
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.intel-hd-graphics-crash",
@@ -237,7 +281,11 @@
       ],
       "sources": [
         360001315067
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.linux",
@@ -251,7 +299,11 @@
       "where": "",
       "sources": [
         115012535567
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.login-error-400",
@@ -270,7 +322,11 @@
       ],
       "sources": [
         36700555249561
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.login-firewall-option",
@@ -293,7 +349,11 @@
       ],
       "sources": [
         4422839218713
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.login-network-error",
@@ -315,7 +375,11 @@
       ],
       "sources": [
         115014278108
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.login-restricted-version",
@@ -333,7 +397,11 @@
       ],
       "sources": [
         17427559323673
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.offline-licence-files",
@@ -363,7 +431,11 @@
       ],
       "sources": [
         115000575127
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.performance",
@@ -473,7 +545,11 @@
       "since": "6.2",
       "sources": [
         4417463135129
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.remove-device",
@@ -499,7 +575,11 @@
         115013366908,
         1500000942261,
         4407180496665
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.silent-install",
@@ -545,7 +625,11 @@
       ],
       "sources": [
         4409404113177
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.system-requirements.macos",
@@ -570,7 +654,11 @@
       "platform": "macOS",
       "sources": [
         115000307168
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.system-requirements.unsupported",
@@ -592,7 +680,11 @@
       "sources": [
         115000307168,
         115013366908
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.system-requirements.windows",
@@ -619,7 +711,11 @@
       "platform": "Windows",
       "sources": [
         115000307168
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.uninstall",
@@ -642,7 +738,11 @@
       ],
       "sources": [
         16218721000601
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.vc-redistributable",
@@ -661,7 +761,11 @@
       "platform": "Windows",
       "sources": [
         360000730068
-      ]
+      ],
+      "closed": {
+        "reason": "About installing, licensing, signing in to or running the reference product on its supported systems. Looma's own requirements and installation are in its README.",
+        "reason_es": "Sobre instalar, licenciar, iniciar sesión o ejecutar el producto de referencia en sus sistemas admitidos. Los requisitos e instalación de Looma están en su README."
+      }
     },
     {
       "key": "install.vray.cpu-supporting",

@@ -23,7 +23,11 @@
         115012767527,
         115013509248,
         360038526653
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.certification",
@@ -45,7 +49,11 @@
       "sources": [
         40015910802585,
         40454245087129
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.community",
@@ -65,7 +73,11 @@
       "sources": [
         115012950648,
         7814962429977
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.company-info",
@@ -90,7 +102,11 @@
         4412234204313,
         5466393092249,
         13051111595417
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.deletion",
@@ -113,7 +129,11 @@
       "sources": [
         115012589787,
         8670318569113
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.device-limit",
@@ -133,7 +153,11 @@
       "platform": "online-only",
       "sources": [
         115013366908
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.email-change",
@@ -156,7 +180,11 @@
       "sources": [
         115012749308,
         31866962710169
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.feedback",
@@ -172,7 +200,11 @@
       "sources": [
         115012914667,
         115013068388
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.free-trial",
@@ -195,7 +227,11 @@
       "platform": "online-only",
       "sources": [
         115012788967
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.license-misuse",
@@ -218,7 +254,11 @@
         360050153133,
         4407180496665,
         4417209897881
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.license-types",
@@ -242,7 +282,11 @@
         115012951968,
         115012975668,
         115013509228
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.online-requirement",
@@ -258,7 +302,11 @@
       "sources": [
         115012975788,
         115013367028
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.password",
@@ -281,7 +329,11 @@
       "sources": [
         115012592067,
         29936192175129
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.payment-failures",
@@ -308,7 +360,11 @@
         12404983545625,
         12831441932313,
         27750325309593
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.payment-methods",
@@ -330,7 +386,11 @@
       "sources": [
         115012591307,
         115015378347
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.product-family",
@@ -348,7 +408,11 @@
       "platform": "online-only",
       "sources": [
         115012666547
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.promotions",
@@ -369,7 +433,11 @@
       "sources": [
         58672844648217,
         61169724318233
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.refunds",
@@ -392,7 +460,11 @@
       "sources": [
         115012642307,
         46600845755161
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.related-services",
@@ -414,7 +486,11 @@
         115012666347,
         115012950648,
         115013360027
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.sign-in",
@@ -441,7 +517,11 @@
         115012751568,
         115013872467,
         28934650069785
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.student-discount",
@@ -468,7 +548,11 @@
         115013366988,
         40583136004761,
         55158640025497
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.subscription",
@@ -498,7 +582,11 @@
         115012815567,
         115013068368,
         4413708564889
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.support",
@@ -526,7 +614,11 @@
         9607155864089,
         16017738240921,
         49470720823449
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.tax",
@@ -546,7 +638,11 @@
       "sources": [
         115013509248,
         360038855013
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.training",
@@ -573,7 +669,11 @@
         115013367048,
         115013367088,
         40454245087129
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.userpool.add-member",
@@ -603,7 +703,11 @@
       "since": "2024.2",
       "sources": [
         39085325361049
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.userpool.auto-add",
@@ -628,7 +732,11 @@
       "since": "2024.2",
       "sources": [
         39085325361049
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.userpool.concept",
@@ -653,7 +761,11 @@
       "platform": "online-auth licences only",
       "sources": [
         39085325361049
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     },
     {
       "key": "account.userpool.delete-member",
@@ -672,7 +784,11 @@
       "since": "2024.2",
       "sources": [
         39085325361049
-      ]
+      ],
+      "closed": {
+        "reason": "Describes the reference product's accounts, licences, billing and community. Looma has no accounts, licences or online services of its own.",
+        "reason_es": "Describe las cuentas, licencias, facturación y comunidad del producto de referencia. Looma no tiene cuentas, licencias ni servicios en línea propios."
+      }
     }
   ]
 }

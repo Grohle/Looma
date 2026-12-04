@@ -584,16 +584,18 @@ fn catalog(args: &[String]) -> Result<(), Failure> {
         }
         let n = |j: &Json, k: &str| j.get(k).and_then(Json::as_i64).unwrap_or(0);
         let mut out = format!(
-            "{} functions catalogued, {} built in this version\n\n",
+            "{} functions catalogued, {} built in this version, {} not applicable\n\n",
             n(&stats, "entries"),
-            n(&stats, "built")
+            n(&stats, "built"),
+            n(&stats, "closed")
         );
         for area in stats.get("areas").and_then(Json::as_array).unwrap_or(&[]) {
             out.push_str(&format!(
-                "  {:<16} {:>5}  built {:>3}\n",
+                "  {:<16} {:>5}  built {:>3}  closed {:>3}\n",
                 area.get("area").and_then(Json::as_str).unwrap_or(""),
                 n(area, "entries"),
-                n(area, "built")
+                n(area, "built"),
+                n(area, "closed")
             ));
         }
         return print(&out);
@@ -614,10 +616,17 @@ fn catalog(args: &[String]) -> Result<(), Failure> {
     for e in entries {
         let s = |k: &str| e.get(k).and_then(Json::as_str).unwrap_or("");
         let built = e.get("built").and_then(Json::as_bool).unwrap_or(false);
+        let closed = e.get("closed").is_some_and(|c| !matches!(c, Json::Null));
         let name = e.get("name").and_then(|n| n.get("en")).and_then(Json::as_str).unwrap_or("");
         out.push_str(&format!(
             "{} {:<44} {}\n    {}\n",
-            if built { "[built]  " } else { "[planned]" },
+            if built {
+                "[built]  "
+            } else if closed {
+                "[n/a]    "
+            } else {
+                "[planned]"
+            },
             s("key"),
             name,
             s("summary")

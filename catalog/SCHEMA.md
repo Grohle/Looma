@@ -40,6 +40,7 @@ batch of the manual, written while cataloguing.
 | `since`    | string          | no  | Version of the reference product that introduced or changed it, when the manual says so. |
 | `platform` | string          | no  | `desktop-only`, `online-only` or similar, when the manual limits it. |
 | `sources`  | array of number | yes | Article ids from `source-index.tsv` the entry was written from. At least one. |
+| `closed`   | object          | no  | Only for an entry that describes the reference product itself rather than a function to build (its accounts, installers, licences, online services): `{"reason": "…", "reason_es": "…"}`, why it is not applicable, in both languages. A closed entry is neither built nor left, and no command may name it. |
 
 ## Param
 
@@ -57,6 +58,8 @@ options in `range`, separated by ` | `.
 
 0. Whether a function is built is not written here. It is worked out: a
    function is built when a command of the engine's registry names its key.
+   Whether it is not applicable is written here, with its reason (`closed`),
+   because it is a decision about the entry, not a fact about the code.
 1. One entry per function a user can invoke or set, not per article. An
    article that documents six tools yields six entries; six articles on one
    tool yield one entry with six sources.
