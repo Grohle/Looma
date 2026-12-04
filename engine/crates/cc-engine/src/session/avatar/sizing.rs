@@ -85,9 +85,8 @@ impl Session {
             "avatar.cup" => self.choose_cup(a),
             "avatar.weight" => self.set_weight(a),
             "avatar.stature" => self.set_stature(a),
-            _ => return self.edit_size_table(id, a),
             "avatar.proportion" => self.set_proportion(a),
-            _ => return self.edit_table(id, a),
+            _ => return self.edit_size_table(id, a),
         };
         Some(result.map(|()| Json::obj().with("measurements", self.measurements_json())))
     }
