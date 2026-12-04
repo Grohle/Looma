@@ -5,6 +5,7 @@
 // engine has no business knowing: what is selected, which tool is in hand, how the window is
 // laid out.
 
+import { zip } from './zip';
 import { clamp, PANEL, SPLIT } from './panels/frame';
 import { CommandError, type CommandSpec, type EdgeRef, type Engine, type EngineState, type Label, type MaterialData, type PatternData, type PointData, type SizeStandard } from './engine';
 import { artGone, type ArtSelection, type ArtUi, freshArtUi } from './artwork';
@@ -445,8 +446,15 @@ export class App {
 
   async saveResult(command: string, args: Record<string, unknown> = {}): Promise<void> {
     try {
-      const result = this.engine.execute<{ text?: string; data?: string; extension: string }>(command, args);
+      const result = this.engine.execute<{ text?: string; data?: string; extension: string; files?: { name: string; data: string }[] }>(command, args);
       this.refresh();
+      // Files that go together (a model, its materials and pictures) are saved as one ZIP.
+      if (result.files) {
+        const packed = zip(result.files.map((f) => ({ name: f.name, bytes: Uint8Array.from(atob(f.data), (c) => c.charCodeAt(0)) })));
+        const target = await this.host.save(safeFileName(this.state.garment.name, 'zip'), packed);
+        if (target) this.say(t('file.saved', { name: target.name }));
+        return;
+      }
       const content = result.data === undefined ? (result.text ?? '') : Uint8Array.from(atob(result.data), (c) => c.charCodeAt(0));
       const target = await this.host.save(safeFileName(this.state.garment.name, result.extension), content);
       if (target) this.say(t('file.saved', { name: target.name }));
@@ -475,7 +483,7 @@ export class App {
   /** Brings flat pieces in from a drawing: the file first, then how it is to be read. */
   async importPatterns(): Promise<void> {
     try {
-      const file = await this.host.openBinary(['dxf', 'svg', 'plt', 'hpgl']);
+      const file = await this.host.openBinary(['dxf', 'aam', 'svg', 'plt', 'hpgl', 'pdf', 'ai']);
       if (file) this.askHow('import.patterns', { data: toBase64(file.bytes), name: file.name });
     } catch (error) {
       this.say(error instanceof Error ? error.message : String(error), true);

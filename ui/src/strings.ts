@@ -12,6 +12,7 @@ import { DETAIL_STRINGS } from './strings-details';
 import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
 import { FILE_STRINGS } from './strings-files';
+import { FORMAT_STRINGS } from './strings-formats';
 import { WARE_STRINGS } from './strings-wares';
 import { DESIGN_STRINGS } from './strings-design';
 import { PREFS_STRINGS } from './strings-prefs';
@@ -30,6 +31,7 @@ const TABLE = {
   ...PRODUCTION_STRINGS,
   ...NEST_STRINGS,
   ...FILE_STRINGS,
+  ...FORMAT_STRINGS,
   ...WARE_STRINGS,
   ...FABRIC_STRINGS,
   ...PREFS_STRINGS,

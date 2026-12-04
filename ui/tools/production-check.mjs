@@ -246,7 +246,7 @@ async function main() {
     await send('Page.setInterceptFileChooserDialog', { enabled: true });
     const before = await count('.panel-left .list-row');
     await run("document.querySelector('.brand').click()");
-    await press('Importar patrones (DXF, SVG, PLT)…', '.menu');
+    await press('Importar patrones (DXF, SVG, PLT, PDF, AI)…', '.menu');
     const { backendNodeId } = await chooser;
     await send('DOM.setFileInputFiles', { files: [join(out, 'files', files.find((f) => f.endsWith('.dxf')))], backendNodeId });
     await until('the form opens', "return document.querySelector('.form-window') !== null");

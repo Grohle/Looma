@@ -12,7 +12,7 @@ use cc_core::json::Json;
 use cc_core::math::{v2, Vec2};
 use cc_core::production::{Graded, Rule, Size, SizeGroup, MAX_SIZES};
 
-pub const MODELS: &[&str] = &["glb", "stl", "ply"];
+pub const MODELS: &[&str] = &["glb", "gltf", "stl", "ply"];
 pub const SIZES: &[&str] = &["drawn", "nested", "all"];
 pub const STYLES: &[&str] = &["plain", "blocks"];
 pub const MARKERS: &[&str] = &["svg", "dxf", "dwg", "pdf", "plt"];
@@ -47,7 +47,13 @@ impl Session {
         self.ensure_cloth()?;
         let body =
             if a.flag("avatar")?.unwrap_or(false) { Some(self.ensure_body().mesh.clone()) } else { None };
-        let (parts, pictures) = self.dressed_parts(body.as_ref(), thick, format == "glb")?;
+        let (parts, pictures) =
+            self.dressed_parts(body.as_ref(), thick, format == "glb" || format == "gltf")?;
+        if format == "gltf" {
+            // The text form, with all it needs inside it (formats/gltf.rs).
+            let glb = mesh3d::glb(&self.doc.name, &parts, &pictures);
+            return text_file(crate::formats::gltf::from_glb(&glb).map_err(refused)?, "gltf");
+        }
         let bytes = match format.as_str() {
             "stl" => mesh3d::stl(&parts),
             "ply" => mesh3d::ply(&self.doc.name, &parts),
@@ -213,7 +219,14 @@ impl Session {
         };
         let options = Options { unit, swap: a.flag("swap")?.unwrap_or(false) };
         let name = a.text("name")?.unwrap_or("").to_ascii_lowercase();
-        let read = if name.ends_with(".svg") || (name.is_empty() && text.contains("<svg")) {
+        let drawn = bytes.starts_with(b"%PDF")
+            || bytes.starts_with(b"%!PS")
+            || name.ends_with(".pdf")
+            || name.ends_with(".ai");
+        let read = if drawn {
+            // PDF, and Illustrator files, which are PDF inside (formats/pdfin.rs).
+            crate::formats::pdfin::read(&bytes, &options)
+        } else if name.ends_with(".svg") || (name.is_empty() && text.contains("<svg")) {
             patternin::svg(&text, &options)
         } else if name.ends_with(".plt") || name.ends_with(".hpgl") || text.trim_start().starts_with("IN;") {
             patternin::plt(&text, &options)

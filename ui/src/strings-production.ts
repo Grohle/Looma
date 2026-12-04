@@ -16,7 +16,7 @@ export const PRODUCTION_STRINGS = {
   'help.measure1': ['Click from place to place; click the last one again, or press Enter, to finish.', 'Haz clic de punto en punto; haz clic otra vez en el último, o pulsa Intro, para acabar.'],
   'help.measure2': ['Along the outline, between edges, or whole edges: choose it in the Measures tab.', 'Por el contorno, entre bordes o bordes enteros: se elige en la pestaña Medidas.'],
   'help.measure3': ['A measure follows its piece when the piece changes, and is read in every size.', 'La medida sigue a su pieza cuando cambia, y se lee en todas las tallas.'],
-  'files.importPatterns': ['Import patterns (DXF, SVG, PLT)…', 'Importar patrones (DXF, SVG, PLT)…'],
+  'files.importPatterns': ['Import patterns (DXF, SVG, PLT, PDF, AI)…', 'Importar patrones (DXF, SVG, PLT, PDF, AI)…'],
   'files.imported': ['{count} pieces brought in', '{count} piezas importadas'],
   'files.importedSome': ['{count} pieces brought in; {left} lines were left out', '{count} piezas importadas; {left} líneas se han dejado fuera'],
   'files.pdf': ['Patterns on paper, A4 (PDF)', 'Patrones en papel, A4 (PDF)'],

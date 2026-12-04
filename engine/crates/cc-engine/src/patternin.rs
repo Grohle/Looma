@@ -134,6 +134,53 @@ pub fn plt(text: &str, options: &Options) -> Result<Read, String> {
     assemble(read_plt(text)?, options.unit.unwrap_or(1.0), options.swap)
 }
 
+/// A path drawn with Bezier curves in another program, y up: where it starts, each span's two handles
+/// and its end, and whether it closes. `formats::pdfin` reads PDF and Illustrator drawings into these.
+pub struct DrawnPath {
+    pub start: Vec2,
+    pub spans: Vec<[Vec2; 3]>,
+    pub closed: bool,
+}
+
+/// Pieces from drawn paths, as an SVG drawing's are made: `unit` is millimetres in one unit of the file.
+pub fn paths(list: &[DrawnPath], unit: f32, swap: bool) -> Result<Read, String> {
+    let mut d = Drawing::default();
+    let down = |p: Vec2| v2(p.x, -p.y);
+    // Open lines, and closed ones drawn inside another, are lines of the piece they lie in.
+    let outline = |p: &DrawnPath| -> Vec<Vec2> {
+        std::iter::once(p.start).chain(p.spans.iter().map(|s| s[2])).collect()
+    };
+    let closed: Vec<(usize, Vec<Vec2>, f32)> = list
+        .iter()
+        .enumerate()
+        .filter(|(_, p)| p.closed)
+        .take(3_000)
+        .map(|(i, p)| {
+            let o = outline(p);
+            let a = geom::signed_area(&o).abs();
+            (i, o, a)
+        })
+        .collect();
+    for (i, p) in list.iter().enumerate() {
+        let inside = closed.iter().any(|(j, o, a)| {
+            *j != i
+                && *a > closed.iter().find(|c| c.0 == i).map_or(0.0, |c| c.2)
+                && geom::point_in_polygon(p.start, o)
+        });
+        let role = if !p.closed || inside { Role::Inner } else { Role::Other };
+        let path = Path {
+            start: down(p.start),
+            spans: p.spans.iter().map(|s| s.map(down)).collect(),
+            closed: p.closed,
+        };
+        add_path(&mut d, &path, Affine::NONE, role)?;
+    }
+    if d.shapes.is_empty() {
+        return Err("there are no lines in the drawing".to_string());
+    }
+    assemble(d, unit, swap)
+}
+
 // ---- making pieces ------------------------------------------------------------------------------
 
 /// Joins open lines end to end into closed ones where they meet.

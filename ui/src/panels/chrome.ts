@@ -1,6 +1,7 @@
 // The frame around the two views: header, the garment's contents on the left, the bar with the
 // one button that matters at the bottom, the tools floating over each view.
 
+import { exportMenu } from './formats';
 import { aroundMenu } from './around';
 import { toolBar } from './files';
 import { artGizmo, graphicCard } from '../art-tools';
@@ -111,6 +112,7 @@ export function header(app: App, view3d: () => View3d | null, openPlugins: () =>
       { label: t('files.pdf'), run: () => void app.exportAs('pdf', { paper: 'a4' }) },
       { label: t('files.plt'), run: () => void app.exportAs('plt') },
       { label: t('files.glb'), run: () => void app.exportAs('model', { format: 'glb' }) },
+      ...exportMenu(app),
       { label: t('files.stl'), run: () => void app.exportAs('model', { format: 'stl', thick: true }) },
       { label: t('files.ply'), run: () => void app.exportAs('model', { format: 'ply' }) },
       { label: t('file.exportTable'), run: () => void app.exportAs('pattern-table') },
