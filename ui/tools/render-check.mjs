@@ -1513,6 +1513,9 @@ async function main() {
     await sleep(200);
     await give(join(files, 'behind.png'), () => press('Add graphic…', '.panel-left'));
     await click((hx0 + hx1) / 2, hy - 40);
+    // The window that asks the graphic's size: as it is.
+    await until('the Add graphic window asks', "return !!document.querySelector('.add-graphic-window')");
+    await run("[...document.querySelectorAll('.add-graphic-window .btn')].find((b) => b.textContent.trim() === 'OK').click()");
     await sleep(300);
     await picture('graphic-placed');
     check('a graphic is put on a piece', (await run("return document.querySelectorAll('.panel-left .list-row').length")) >= 2);
