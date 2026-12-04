@@ -126,6 +126,7 @@ impl Session {
             "draw.pick" => self.draw_pick(a),
             "draw.preview" => self.draw_preview(a),
             "draw.line" => self.drawn_line(a),
+            "draw.outline" => self.drawn_outline(a),
             _ => return None,
         })
     }
@@ -676,6 +677,24 @@ impl Session {
             .with("length", geom::polyline_length(&l.polyline()).into())
             .with("edges", Json::Arr(edges.collect()))
             .with("points", Json::Arr(points)))
+    }
+
+    /// The outline of a piece as it lies on the cloth: each edge's way and the corners.
+    fn drawn_outline(&mut self, a: &Args<'_>) -> CommandResult {
+        let pattern = a.need_id("pattern")?;
+        self.pattern(pattern)?;
+        self.ensure_cloth()?;
+        let cloth = self.cloth.as_ref().expect("the cloth was just built");
+        let lie = Lie::of(cloth, &[pattern]).ok_or_else(|| refused("the piece has no cloth"))?;
+        let p = self.pattern(pattern)?;
+        let edges = (0..p.points.len())
+            .map(|i| path_json(&lie, &p.edge_polyline(i)).with("point", p.points[i].id.into()));
+        let corners =
+            p.points.iter().map(|q| Json::obj().with("point", q.id.into()).with("at", triple(lie.at(q.p).0)));
+        Ok(Json::obj()
+            .with("pattern", pattern.into())
+            .with("edges", Json::Arr(edges.collect()))
+            .with("points", Json::Arr(corners.collect())))
     }
 
     /// The baselines, where they lie on the cloth, as pairs of points.

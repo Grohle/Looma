@@ -135,6 +135,12 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
       }
     }
     if (tool === 'fold' && foldPath.length > 1) path(foldPath, 'design-picked');
+    if (tool === 'styleline' && outline) {
+      // The piece under the pointer: its outline and corners, and the place on an edge a line starts from.
+      for (const e of outline.edges) path(e, 'design-outline');
+      for (const p of outline.points) dot(p, 'design-corner', { r: 2.5 });
+      if (onEdge) dot(onEdge, 'design-point first');
+    }
     if (tool === 'edit-garment' || tool === 'pen-garment' || tool === 'base-pen') {
       const s = app.ui.selection;
       if (s?.kind === 'line') {
@@ -197,7 +203,7 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
     }
     draw();
   };
-  const finish = (closed: boolean) => {
+  const finish = (closed: boolean, becomes: string = design.becomes) => {
     const d = drawing;
     drawing = null;
     preview = null;
@@ -206,7 +212,7 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
       return;
     }
     if (d.on === 'garment') {
-      const made = app.run<{ lines: number[]; pieces: number[] }>('draw.on-garment', { ...lineArgs(d, null), closed, becomes: design.becomes, seen: design.tool === 'base-pen', reach: reach(d) });
+      const made = app.run<{ lines: number[]; pieces: number[] }>('draw.on-garment', { ...lineArgs(d, null), closed, becomes, seen: design.tool === 'base-pen', reach: reach(d) });
       const first = made?.lines[0];
       const owner = first === undefined ? undefined : app.state.garment.patterns.find((p) => p.inner?.some((l) => l.id === first));
       if (first !== undefined && owner) app.select({ kind: 'line', pattern: owner.id, id: first });
@@ -256,6 +262,57 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
     return q[2] > 0 && Math.hypot(q[0] - probe[0], q[1] - probe[1]) < NEAR_PX;
   };
 
+  // ---- the style line: from an edge of a piece, through it, to an edge, and the piece cut there ----
+  let outline: { pattern: number; revision: number; edges: Vec3[][]; points: Vec3[] } | null = null;
+  let onEdge: Vec3 | null = null;
+  let lastOnEdge = false;
+  const nearEdge = (hit: ClothHit) => hit.edge !== undefined && hit.at !== undefined && hit.edge.off <= Math.max(4, NEAR_PX * view.scaleAt(hit.at));
+  const showOutline = (hit: ClothHit | null) => {
+    if (!hit?.hit || hit.pattern === undefined) {
+      onEdge = null;
+      return;
+    }
+    if (outline?.pattern !== hit.pattern || outline.revision !== app.state.revision) {
+      const got = ask<{ edges: { path: number[] }[]; points: { at: Vec3 }[] }>(app, 'draw.outline', { pattern: hit.pattern });
+      outline = got ? { pattern: hit.pattern, revision: app.state.revision, edges: got.edges.map((e) => triples(e.path)), points: got.points.map((p) => p.at) } : null;
+    }
+    onEdge = nearEdge(hit) ? hit.at! : null;
+  };
+  const styleAt = (hit: ClothHit): Hold => {
+    const at = hit.at!;
+    const edge = nearEdge(hit);
+    const now = performance.now();
+    const d = drawing;
+    if (!d) {
+      if (!edge) {
+        app.say(t('design.styleStart'));
+        return still;
+      }
+      drawing = { on: 'garment', places: [at], curves: [], last: now };
+      lastOnEdge = true;
+      showPreview();
+      return still;
+    }
+    const last = d.places[d.places.length - 1]!;
+    const [lx, ly] = view.project(last);
+    const [ax, ay] = view.project(at);
+    if (now - d.last < 400 && Math.hypot(lx - ax, ly - ay) < NEAR_PX) {
+      // Twice on the same place: the line ends, on an edge; through the points between it is curved.
+      if (!lastOnEdge || d.places.length < 2) {
+        app.say(t('design.styleEnd'));
+        return still;
+      }
+      d.curves = d.places.map((_, i) => i).filter((i) => i > 0 && i < d.places.length - 1);
+      finish(false, 'cut');
+      return still;
+    }
+    d.places.push(at);
+    d.last = now;
+    lastOnEdge = edge;
+    showPreview();
+    return still;
+  };
+
   const grabGarment = (ray: Ray, tool: DesignTool): Hold | null => {
     const hit = clothAt(ray);
     if (!hit?.hit || !hit.at) return null;
@@ -263,6 +320,7 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
       placeAt('garment', hit.at);
       return still;
     }
+    if (tool === 'styleline') return styleAt(hit);
     // Picking and changing a line drawn on the garment.
     const line = hit.line;
     const pattern = hit.pattern!;
@@ -468,6 +526,18 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
       hoverTimer = window.requestAnimationFrame(() => follow(ray));
       return;
     }
+    if (design.tool === 'styleline') {
+      window.cancelAnimationFrame(hoverTimer);
+      hoverTimer = window.requestAnimationFrame(() => {
+        const hit = clothAt(ray);
+        showOutline(hit);
+        if (drawing) {
+          pointer = hit?.hit ? (hit.at ?? null) : null;
+          showPreview();
+        } else draw();
+      });
+      return;
+    }
     if (!drawing) return;
     // Asked again at most once a frame: finding the way over the skin takes a moment.
     window.cancelAnimationFrame(hoverTimer);
@@ -556,7 +626,8 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
       design.tool = 'none';
       design.fold = null;
     }
-    if (design.tool !== 'pen-garment' && design.tool !== 'base-pen' && drawing?.on === 'garment') drawing = null;
+    if (design.tool !== 'pen-garment' && design.tool !== 'base-pen' && design.tool !== 'styleline' && drawing?.on === 'garment') drawing = null;
+    if (design.tool !== 'styleline') outline = null;
     if (design.tool !== 'pen-avatar' && drawing?.on === 'avatar') drawing = null;
     if (design.tool !== 'fold') foldPath = [];
     if (design.tool === 'pencil' && design.guide) readGuide();

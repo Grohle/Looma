@@ -45,6 +45,17 @@
   opacity: 0.7;
 }
 
+.design-marks .design-outline {
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.design-marks .design-corner {
+  fill: var(--ink-0);
+  opacity: 0.7;
+}
+
 .design-marks .design-picked {
   stroke: var(--ink-0);
   stroke-width: 3;

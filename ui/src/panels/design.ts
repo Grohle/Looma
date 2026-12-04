@@ -27,7 +27,7 @@ function tools(app: App): HTMLElement {
   return section(
     t('design.tools'),
     h('p', { class: 'muted design-on' }, t('design.onGarment')),
-    row(DESIGN_TOOLS.filter((x) => x === 'pen-garment' || x === 'base-pen' || x === 'edit-garment' || x === 'fold')),
+    row(DESIGN_TOOLS.filter((x) => x === 'pen-garment' || x === 'base-pen' || x === 'styleline' || x === 'edit-garment' || x === 'fold')),
     h('p', { class: 'muted design-on' }, t('design.onAvatar')),
     row(DESIGN_TOOLS.filter((x) => onAvatar(x))),
     design.tool === 'none' ? null : h('p', { class: 'design-hint' }, t(`design.help.${design.tool}`)),

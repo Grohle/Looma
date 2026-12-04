@@ -255,6 +255,37 @@ async function main() {
     check('the garment is fitted to a larger mannequin again', bust && !/no draped|drape it first/.test(await toast()), `${bust} ${await toast()}`);
     await picture('redraped');
 
+    // ---- a style line across a piece -----------------------------------------------------------
+    await tool('Style line');
+    const edgeNear = async (x, ys) => {
+      for (const y of ys) {
+        await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+        await sleep(120);
+        if ((await count('.design-marks .design-point.first')) > 0) return [x, y];
+      }
+      return null;
+    };
+    const range = (from, to, step) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+    const top = await edgeNear(c[0] + 40, range(c[1] + 18, c[1] + 48, 2));
+    check('pointing at the garment shows the outline of the piece and where a line can start', top !== null && (await count('.design-outline')) >= 4, String(top));
+    await picture('styleline-outline');
+    const bottom = await edgeNear(c[0] + 45, range(at.hips[1] - 20, at.hips[1] + 30, 2));
+    const pieces0 = await pieces();
+    if (top && bottom) {
+      await click(top);
+      await click([c[0] + 32, (top[1] + bottom[1]) / 2]);
+      // A double click on the edge where it ends.
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: bottom[0], y: bottom[1] });
+      for (let k = 0; k < 2; k++) {
+        await mouse('mousePressed', ...bottom);
+        await mouse('mouseReleased', ...bottom);
+        await sleep(60);
+      }
+      await sleep(600);
+    }
+    check('a style line cuts the piece along it', (await pieces()) === pieces0 + 1, `${pieces0} -> ${await pieces()} ${await toast()} ${top} ${bottom}`);
+    await picture('styleline-cut');
+
     // ---- the pen on the mannequin ----------------------------------------------------------------
     const th = at['left-thigh'];
     const kn = at['left-knee'];

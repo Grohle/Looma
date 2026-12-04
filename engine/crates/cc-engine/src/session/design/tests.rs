@@ -1088,3 +1088,37 @@ fn pieces_are_turned_over_in_the_room_and_keep_their_drape() {
     let cloth = s.cloth().unwrap();
     assert!(cloth.speed < 600.0 && cloth.mean_strain() > -0.02, "{} {}", cloth.speed, cloth.mean_strain());
 }
+
+#[test]
+fn the_outline_of_a_piece_is_given_where_it_hangs() {
+    let mut s = session();
+    let (a, _) = panels(&mut s);
+    let out = run(&mut s, "draw.outline", &format!(r#"{{"pattern":{a}}}"#));
+    let points = out.get("points").and_then(Json::as_array).unwrap();
+    let edges = out.get("edges").and_then(Json::as_array).unwrap();
+    assert_eq!((points.len(), edges.len()), (4, 4));
+    // The rectangle stands at x -100, 200 wide and 300 high round y 1000, at z 600.
+    let corner = |j: &Json| {
+        let v: Vec<f32> =
+            j.get("at").and_then(Json::as_array).unwrap().iter().filter_map(Json::as_f32).collect();
+        v3(v[0], v[1], v[2])
+    };
+    let mut xs: Vec<f32> = points.iter().map(|p| corner(p).x).collect();
+    xs.sort_by(f32::total_cmp);
+    assert!((xs[0] + 200.0).abs() < 0.5 && xs[3].abs() < 0.5, "{xs:?}");
+    assert!(points.iter().all(|p| (corner(p).z - 600.0).abs() < 0.5));
+    let long: f32 = edges
+        .iter()
+        .map(|e| {
+            let v: Vec<f32> =
+                e.get("path").and_then(Json::as_array).unwrap().iter().filter_map(Json::as_f32).collect();
+            v.chunks_exact(3)
+                .collect::<Vec<_>>()
+                .windows(2)
+                .map(|w| v3(w[0][0], w[0][1], w[0][2]).distance(v3(w[1][0], w[1][1], w[1][2])))
+                .sum::<f32>()
+        })
+        .sum();
+    assert!((long - 1000.0).abs() < 2.0, "{long}");
+    fails(&mut s, "draw.outline", r#"{"pattern":99999}"#);
+}

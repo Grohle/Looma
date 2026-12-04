@@ -12,11 +12,11 @@ export type Vec3 = [number, number, number];
  * the camera sees it; pick and change what was drawn there; draw on the mannequin point by point or
  * freehand, rub sketches out, pick and move its points, choose its areas; fold a piece by hand.
  */
-export type DesignTool = 'none' | 'pen-garment' | 'base-pen' | 'edit-garment' | 'pen-avatar' | 'pencil' | 'eraser' | 'edit-avatar' | 'areas' | 'fold';
+export type DesignTool = 'none' | 'pen-garment' | 'base-pen' | 'styleline' | 'edit-garment' | 'pen-avatar' | 'pencil' | 'eraser' | 'edit-avatar' | 'areas' | 'fold';
 
 export type ActiveTool = Exclude<DesignTool, 'none'>;
 
-export const DESIGN_TOOLS: ActiveTool[] = ['pen-garment', 'base-pen', 'edit-garment', 'pen-avatar', 'pencil', 'eraser', 'edit-avatar', 'areas', 'fold'];
+export const DESIGN_TOOLS: ActiveTool[] = ['pen-garment', 'base-pen', 'styleline', 'edit-garment', 'pen-avatar', 'pencil', 'eraser', 'edit-avatar', 'areas', 'fold'];
 
 /** What a line drawn on the garment becomes. */
 export type Becomes = 'baseline' | 'inner' | 'cut' | 'cut-sew';
