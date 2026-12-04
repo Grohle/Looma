@@ -92,7 +92,7 @@ async function main() {
       await drag(a, b);
     }
     await key('b', 'KeyB');
-    check('the trims tool opens its list', (await run("return document.querySelectorAll('.panel-left .trim-tools .chip').length")) === 11);
+    check('the trims tool opens its list', (await run("return document.querySelectorAll('.panel-left .trim-tools .chip').length")) === 15);
     await picture('tool');
 
     await tool('Button');
