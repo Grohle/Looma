@@ -5,7 +5,8 @@
 import type { App } from '../app';
 import { button, iconButton, numberField, select } from '../controls';
 import { h, setChildren } from '../dom';
-import { Engine, type FabricData, type Mesh } from '../engine';
+import type { Drawing } from '../dress';
+import { Engine, type Mesh } from '../engine';
 import { safeFileName } from '../host';
 import { nest, production } from '../production';
 import { engineModule, Helper } from '../rendering';
@@ -183,7 +184,6 @@ export function openSizeReview(app: App): void {
     show();
   };
 
-  const fabrics = () => new Map(app.state.garment.fabrics.map((f: FabricData) => [f.id, f]));
   const dress = (pane: Pane) => {
     const { engine, view } = pane;
     if (!engine || !view) return;
@@ -192,7 +192,7 @@ export function openSizeReview(app: App): void {
     view.background = [0.5, 0.5, 0.5];
     view.setLook(state.view);
     view.setBody(engine.body(), state.garment.avatar.visible);
-    view.setCloth(state.garment.patterns.length > 0 ? engine.cloth(true) : null, fabrics());
+    view.setCloth(state.garment.patterns.length > 0 ? engine.cloth(true) : null, engine.execute<Drawing>('fabric.drawing'));
     const trims = engine.trims(true);
     view.setTrims(trims.mesh, trims.ranges);
     const props = engine.props();
@@ -221,7 +221,7 @@ export function openSizeReview(app: App): void {
       for (const p of shown) p.engine!.execute('view.map', { map: pressure ? 'pressure' : 'none' });
       v.setLook(first.state().view);
       v.setBody(joined(shown.map((p) => p.engine!.body()), distance, turn) ?? first.body(), first.state().garment.avatar.visible);
-      v.setCloth(joined(shown.map((p) => p.engine!.cloth(true)), distance, turn), fabrics());
+      v.setCloth(joined(shown.map((p) => p.engine!.cloth(true)), distance, turn), first.execute<Drawing>('fabric.drawing'));
       v.setTrims(null, []);
       v.setProps(null, []);
       v.cameraData = { ...camera, distance: Math.max(camera.distance, distance * shown.length * 1.6) };
