@@ -219,8 +219,11 @@ impl Session {
     }
 
     pub(super) fn edit_trims(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
-        if let Some(done) =
-            self.edit_puckers(id, a).or_else(|| self.edit_glue(id, a)).or_else(|| self.edit_volumes(id, a))
+        if let Some(done) = self
+            .edit_puckers(id, a)
+            .or_else(|| self.edit_glue(id, a))
+            .or_else(|| self.edit_volumes(id, a))
+            .or_else(|| self.edit_lacings(id, a))
         {
             return Some(done);
         }
@@ -1810,6 +1813,7 @@ impl Session {
 }
 
 mod glue;
+mod lacing;
 mod pucker;
 mod volume;
 

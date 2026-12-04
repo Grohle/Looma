@@ -8,6 +8,7 @@
 //! is millimetres, like the rest of the application.
 
 mod glue;
+mod lacing;
 mod strips;
 
 pub(crate) use strips::grain as strip_grain;
@@ -861,6 +862,8 @@ impl Cloth {
         strips::add(&mut cloth, doc, meshes, &mut layer, &mut half);
         // Pieces glued to others.
         glue::add(&mut cloth, doc, meshes, &mut layer, true);
+        // Laced cords, held in their holes.
+        lacing::add(&mut cloth, doc, meshes);
         // Under a frozen trim the cloth stays where it is.
         for i in crate::fasten::frozen(doc, meshes, &firsts) {
             cloth.inv_mass[i as usize] = 0.0;

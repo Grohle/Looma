@@ -12,6 +12,9 @@ import {
   followsEdges,
   pickFastener,
   glueAt,
+  holeAt,
+  laceAt,
+  lacingOf,
   placeAt,
   placedPart,
   type RunArgs,
@@ -109,7 +112,7 @@ export class TrimTable {
   /** The two ends of the selected topstitch, piping or binding, where they can be taken. */
   private ends(): { of: RunKind; id: number; at: [P, P] } | null {
     const s = this.app.ui.selection;
-    if (s?.kind !== 'trim' || s.of === 'fastener' || s.of === 'zipper' || s.of === 'glue' || s.ids.length !== 1) return null;
+    if (s?.kind !== 'trim' || s.of === 'fastener' || s.of === 'zipper' || s.of === 'glue' || s.of === 'lacing' || s.ids.length !== 1) return null;
     const t = this.app.state.garment.trims;
     const all = s.of === 'topstitch' ? t.topstitches : s.of === 'piping' ? t.pipings : s.of === 'puckering' ? t.puckering : t.bindings;
     const run = all.find((x) => x.id === s.ids[0])?.run;
@@ -250,6 +253,28 @@ export class TrimTable {
         ctx.globalAlpha = 1;
       }
     }
+    // The holes picked for a cord, or those of the lacing chosen, numbered in the order it takes them.
+    const lacing = s?.kind === 'trim' && s.of === 'lacing' ? trims.lacings.find((l) => l.id === s.ids[0]) : undefined;
+    const picked = app.ui.trim.tool === 'lace' && app.ui.trim.lace.length > 0 ? app.ui.trim.lace : (lacing?.holes.map((h) => h.line) ?? []);
+    picked.forEach((line, k) => {
+      const ring = this.holeRing(line);
+      if (!ring) return;
+      path(ring, true);
+      ctx.strokeStyle = view.ink;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      const middle = ring.reduce((a, q) => [a[0] + q[0] / ring.length, a[1] + q[1] / ring.length] as P, [0, 0] as P);
+      const [x, y] = view.toScreen(middle);
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = view.paper;
+      ctx.beginPath();
+      ctx.arc(x + 12, y - 12, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = view.ink;
+      ctx.fillText(String(k + 1), x + 12, y - 12);
+    });
     for (const slider of this.sliders()) {
       const [x, y] = view.toScreen(slider.at);
       ctx.beginPath();
@@ -489,6 +514,19 @@ export class TrimTable {
     }
   }
 
+  /** A hole's outline on the table. */
+  private holeRing(line: number): P[] | null {
+    const { app, view } = this;
+    for (const p of app.state.garment.patterns) {
+      const inner = app.state.shapes.find((s) => s.pattern === p.id)?.inner.find((i) => i.line === line);
+      if (!inner) continue;
+      const out: P[] = [];
+      for (const e of inner.edges) for (let i = 0; i + 1 < e.length; i += 2) out.push(view.toTable(p, [e[i]!, e[i + 1]!]));
+      return out;
+    }
+    return null;
+  }
+
   // ---- gestures -------------------------------------------------------------------------------
 
   /** A press with the trims tool. Returns false when the table should be moved instead. */
@@ -504,6 +542,18 @@ export class TrimTable {
       if (tool === 'glue' && !paste) glueAt(app, p.id, at[0], at[1]);
       else placeAt(app, p.id, at[0], at[1]);
       return true;
+    }
+    if (tool === 'lace' && !paste) {
+      // A hole is picked; a click on a cord chooses its lacing.
+      const hole = holeAt(app, q, (p, x) => view.fromTable(p, x));
+      if (hole) {
+        laceAt(app, hole.line);
+        return true;
+      }
+      const cord = view.pieceUnder(q);
+      const lacing = cord ? lacingOf(app, cord.id) : undefined;
+      if (lacing) app.setUi({ selection: { kind: 'trim', of: 'lacing', ids: [lacing.id] } });
+      return lacing !== undefined;
     }
     if (tool === 'fasten') {
       const f = this.fastenerAt(q);

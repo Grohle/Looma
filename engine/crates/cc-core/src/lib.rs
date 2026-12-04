@@ -17,6 +17,7 @@ pub mod grade;
 pub mod image;
 pub mod inflate;
 pub mod json;
+pub mod lacing;
 pub mod lightfiles;
 pub mod material;
 pub mod math;

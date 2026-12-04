@@ -14,6 +14,7 @@ import { PRODUCTION_STRINGS } from './strings-production';
 import { PUCKER_STRINGS } from './strings-pucker';
 import { GLUE_STRINGS } from './strings-glue';
 import { VOLUME_STRINGS } from './strings-volume';
+import { LACE_STRINGS } from './strings-lace';
 import { FILE_STRINGS } from './strings-files';
 import { FORMAT_STRINGS } from './strings-formats';
 import { WARE_STRINGS } from './strings-wares';
@@ -36,6 +37,7 @@ const TABLE = {
   ...PUCKER_STRINGS,
   ...GLUE_STRINGS,
   ...VOLUME_STRINGS,
+  ...LACE_STRINGS,
   ...FILE_STRINGS,
   ...FORMAT_STRINGS,
   ...WARE_STRINGS,

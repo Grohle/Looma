@@ -31,6 +31,7 @@ import {
 } from '../trims';
 import { formatLength, lengthField, patternName } from './inspector';
 import { glueInspector } from './glue';
+import { lacingInspector } from './lace';
 import { puckerInspector, puckerStyleFields } from './pucker';
 
 type Row = (selected: boolean, onClick: () => void, ...children: (Node | string | null)[]) => HTMLElement;
@@ -61,8 +62,8 @@ function toolChips(app: App): HTMLElement {
 }
 
 export function trimCard(app: App): (HTMLElement | null)[] {
-  const { tool, fasten, zip, paste } = app.ui.trim;
-  return [toolChips(app), h('p', null, paste ? t('trims.pasteHint') : fasten.length > 0 ? t('trims.fastenSecond') : zip ? t('trims.zipSecond') : t(`trimHelp.${tool}`))];
+  const { tool, fasten, zip, paste, lace } = app.ui.trim;
+  return [toolChips(app), h('p', null, paste ? t('trims.pasteHint') : fasten.length > 0 ? t('trims.fastenSecond') : zip ? t('trims.zipSecond') : tool === 'lace' && lace.length > 0 ? t('lace.picked', { count: lace.length }) : t(`trimHelp.${tool}`))];
 }
 
 // ---- the list ---------------------------------------------------------------------------------
@@ -151,6 +152,7 @@ export function trimsList(app: App, row: Row): (Node | null)[] {
     ...g.bindings.map((x) => item('binding', [x.id], app.state.garment.fabrics.find((f) => f.id === x.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
     ...g.zippers.map((x) => item('zipper', [x.id], colorOf(styleOf('zipper', x.style)), t('trimTool.zipper'), `${Math.round(x.slider * 100)} %`)),
     ...g.glues.map((x) => item('glue', [x.id], '#888888', x.name, `${patternName(app, x.piece)} → ${patternName(app, x.base)}`)),
+    ...g.lacings.map((x) => item('lacing', [x.id], app.state.garment.fabrics.find((f) => f.id === app.state.garment.patterns.find((p) => p.id === x.piece)?.fabric)?.color ?? '#cccccc', x.name, t('lace.count', { count: x.holes.length }))),
     ...g.puckering.map((x) => item('puckering', [x.id], app.state.garment.fabrics.find((f) => f.id === app.state.garment.patterns.find((p) => p.id === x.run.pattern)?.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
   ];
   const shown = (what: string, hidden: boolean, label: string) => field(label, toggle(!hidden, (visible) => app.run('trims.show', { what, visible }), label));
@@ -383,6 +385,7 @@ function itemInspector(app: App, s: TrimSelection): HTMLElement[] {
   const id = s.ids[0]!;
   if (s.of === 'puckering') return puckerInspector(app, s);
   if (s.of === 'glue') return glueInspector(app, s);
+  if (s.of === 'lacing') return lacingInspector(app, s);
   if (s.of === 'topstitch') {
     const x = g.trims.topstitches.find((y) => y.id === id);
     if (!x) return [];

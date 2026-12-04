@@ -513,6 +513,8 @@ pub struct Trims {
     pub glues: Vec<crate::glue::Glue>,
     /// What sets of pieces enclose, measured. See `volume.rs`.
     pub volumes: Vec<crate::volume::Volume>,
+    /// Cords through holes, each a piece of its own. See `lacing.rs`.
+    pub lacings: Vec<crate::lacing::Lacing>,
     /// Kinds not shown: buttons in the fitting room, piping in it, topstitches on the table.
     pub hide_buttons: bool,
     pub hide_piping: bool,
@@ -537,6 +539,7 @@ impl Default for Trims {
             puckers: Vec::new(),
             glues: Vec::new(),
             volumes: Vec::new(),
+            lacings: Vec::new(),
             hide_buttons: false,
             hide_piping: false,
             hide_stitches: false,
@@ -950,6 +953,12 @@ impl Trims {
                     .is_some_and(|p| g.shape.is_none_or(|s| p.inner.iter().any(|l| l.id == s && l.closed)))
         });
         self.zippers.retain(|z| alive(&z.a) && alive(&z.b));
+        // A lacing goes with its cord; a hole that is gone is left out, and with fewer than two the cord
+        // goes through nothing.
+        for l in self.lacings.iter_mut() {
+            l.holes.retain(|h| piece(h.pattern).is_some_and(|p| h.on(p)));
+        }
+        self.lacings.retain(|l| piece(l.piece).is_some() && l.holes.len() > 1);
         self.fasteners.retain(|f| piece(f.pattern).is_some());
         for f in self.fasteners.iter_mut() {
             let Some(row) = f.row else { continue };
@@ -1614,6 +1623,7 @@ impl Trims {
             .with("hidePuckering", self.hide_puckers.into())
             .with("glues", all!(glues, crate::glue::Glue::to_json))
             .with("volumes", all!(volumes, crate::volume::Volume::to_json))
+            .with("lacings", all!(lacings, crate::lacing::Lacing::to_json))
             .with(
                 "puckering",
                 all!(puckers, |x| Json::obj()
@@ -1846,6 +1856,10 @@ impl Trims {
             t.volumes.push(crate::volume::Volume::read(&o)?);
         }
         ids.extend(t.volumes.iter().map(|x| x.id));
+        for o in g.list("lacings", MAX_TRIMS)? {
+            t.lacings.push(crate::lacing::Lacing::read(&o, patterns)?);
+        }
+        ids.extend(t.lacings.iter().map(|x| x.id));
         Ok(t)
     }
 }

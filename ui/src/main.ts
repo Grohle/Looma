@@ -55,7 +55,7 @@ import { BENCHES } from './production';
 import { finishRow, toSeams } from './sewing';
 import { sewingLayer, type SewingLayer } from './sewing3d';
 import { type Lang, setLang, t } from './strings';
-import { cancelTrim, deleteTrims, setTrim } from './trims';
+import { cancelTrim, deleteTrims, finishLace, setTrim } from './trims';
 import { trimGrab } from './trims3d';
 import { deleteDetails } from './details';
 import { detailGrab } from './details3d';
@@ -781,7 +781,7 @@ async function boot(): Promise<void> {
       else if (app.ui.roomTool !== 'hand') app.setUi({ roomTool: 'hand' });
       else if (!cancelTrim(app) && !view2d.cancel()) app.setUi({ selection: null, tool: 'select' });
     } else if (key === 'enter') {
-      if (!view2d.more.finish() && !finishRow(app)) view2d.finishPath();
+      if (!finishLace(app) && !view2d.more.finish() && !finishRow(app)) view2d.finishPath();
     } else if (key === 'delete' || key === 'backspace') {
       if (app.ui.lastView === 'room' && app.ui.measure !== null && app.ui.roomCard === 'measures') {
         app.run('measure.delete', { measure: app.ui.measure });

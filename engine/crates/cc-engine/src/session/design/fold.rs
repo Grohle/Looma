@@ -248,7 +248,11 @@ impl Session {
 
     /// Makes a piece start with its points where a function says: its placement becomes the frame it lies
     /// in on average, and its shape is kept in it.
-    pub(super) fn start_in(&mut self, id: Id, place: &dyn Fn(Vec2) -> Vec3) -> Result<(), CommandError> {
+    pub(in crate::session) fn start_in(
+        &mut self,
+        id: Id,
+        place: &dyn Fn(Vec2) -> Vec3,
+    ) -> Result<(), CommandError> {
         let places = self.form_mesh(self.pattern(id)?)?.points.into_iter().map(place).collect();
         self.start_at(id, places)
     }
@@ -388,14 +392,18 @@ impl Session {
 
     /// The mesh a piece's starting shape is kept by.
     fn form_mesh(&self, p: &Pattern) -> Result<PatternMesh, CommandError> {
+        // A laced cord bends through its holes more tightly than a piece is shaped: it is kept as finely as
+        // its cloth is cut.
+        let cord = self.doc.trims.lacings.iter().any(|l| l.piece == p.id);
+        let step = if cord { p.particle_distance.unwrap_or(FORM).min(FORM) } else { FORM };
         let cuts: Vec<Vec<(f32, f32, usize)>> = (0..p.points.len())
             .map(|i| {
                 let long = geom::polyline_length(&p.edge_polyline(i));
-                vec![(0.0, 1.0, ((long / FORM).ceil() as usize).max(1))]
+                vec![(0.0, 1.0, ((long / step).ceil() as usize).max(1))]
             })
             .collect();
         let plain = Pattern { inner: Vec::new(), ..p.clone() };
-        mesh_pattern(&plain, FORM, &cuts).map_err(|e| refused(&e.to_string()))
+        mesh_pattern(&plain, step, &cuts).map_err(|e| refused(&e.to_string()))
     }
 
     /// The face of the cloth becomes its back, and the piece stays where it is.

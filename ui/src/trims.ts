@@ -211,6 +211,17 @@ export interface Volume {
   within: boolean | null;
 }
 
+/** A cord through holes of the pieces, in order; the cord is a piece of the garment. */
+export interface Lacing {
+  id: number;
+  name: string;
+  piece: number;
+  holes: { pattern: number; line: number; reversed: boolean; at: number }[];
+  curvature: number;
+  width: number;
+  tail: number;
+}
+
 export interface TrimsData {
   buttonStyles: ButtonStyle[];
   buttonholeStyles: HoleStyle[];
@@ -226,6 +237,7 @@ export interface TrimsData {
   puckering: Pucker[];
   glues: Glue[];
   volumes: Volume[];
+  lacings: Lacing[];
   hideButtons: boolean;
   hidePiping: boolean;
   hideTopstitches: boolean;
@@ -253,7 +265,7 @@ export interface TrimRange {
 }
 
 export type RunKind = 'topstitch' | 'piping' | 'binding' | 'puckering';
-export type TrimKind = 'fastener' | RunKind | 'zipper' | 'glue';
+export type TrimKind = 'fastener' | RunKind | 'zipper' | 'glue' | 'lacing';
 
 export interface TrimSelection {
   kind: 'trim';
@@ -268,7 +280,7 @@ export interface StyleSelection {
 }
 
 /** What the trims tool does with a click. */
-export const TRIM_TOOLS = ['move', 'button', 'buttonhole', 'stud', 'socket', 'fasten', 'topstitch', 'seam', 'piping', 'binding', 'zipper', 'pucker', 'pucker-seam', 'glue'] as const;
+export const TRIM_TOOLS = ['move', 'button', 'buttonhole', 'stud', 'socket', 'fasten', 'topstitch', 'seam', 'piping', 'binding', 'zipper', 'pucker', 'pucker-seam', 'glue', 'lace'] as const;
 export type TrimTool = (typeof TRIM_TOOLS)[number];
 
 /** A place on an edge: the edge, and how far along it (0 to 1). */
@@ -292,6 +304,8 @@ export interface TrimUi {
   /** What is waiting for its other half: buttons to fasten, or the first side of a zipper. */
   fasten: number[];
   zip: RunArgs | null;
+  /** The holes picked for a cord, in order, waiting for the last. */
+  lace: number[];
   /** Buttons waiting to be put down by a click. */
   paste: { ids: number[]; mirror: boolean } | null;
   /** Which distances to the edges are shown for a selected button. */
@@ -304,6 +318,7 @@ export function freshTrimUi(): TrimUi {
     style: { button: 0, buttonhole: 0, snap: 0, topstitch: 0, zipper: 0, puckering: 0 },
     fasten: [],
     zip: null,
+    lace: [],
     paste: null,
     measure: { left: false, right: false, up: false, down: false },
   };
@@ -333,7 +348,7 @@ export function kindOfPart(part: Part): StyleKind {
 
 /** Everything of a kind that can be selected. */
 export function itemsOf(trims: TrimsData, kind: TrimKind): { id: number }[] {
-  return { fastener: trims.fasteners, topstitch: trims.topstitches, piping: trims.pipings, binding: trims.bindings, zipper: trims.zippers, puckering: trims.puckering, glue: trims.glues }[kind];
+  return { fastener: trims.fasteners, topstitch: trims.topstitches, piping: trims.pipings, binding: trims.bindings, zipper: trims.zippers, puckering: trims.puckering, glue: trims.glues, lacing: trims.lacings }[kind];
 }
 
 /** Whether a selection of trims, or of a style of them, is no longer there. */
@@ -362,10 +377,82 @@ export function takeTrimTool(app: App, tool: TrimTool): void {
 
 /** Puts down whatever the trims tool has half done. Returns whether there was something. */
 export function cancelTrim(app: App): boolean {
-  const { fasten, zip, paste } = app.ui.trim;
-  if (fasten.length === 0 && !zip && !paste) return false;
-  setTrim(app, { fasten: [], zip: null, paste: null });
+  const { fasten, zip, paste, lace } = app.ui.trim;
+  if (fasten.length === 0 && !zip && !paste && lace.length === 0) return false;
+  setTrim(app, { fasten: [], zip: null, paste: null, lace: [] });
   return true;
+}
+
+/** The hole of a piece at a place on the table, if there is one: a closed line inside that cuts it away. */
+export function holeAt(app: App, q: [number, number], fromTable: (p: PatternData, q: [number, number]) => [number, number]): { pattern: number; line: number } | null {
+  for (const p of app.state.garment.patterns) {
+    const at = fromTable(p, q);
+    const shape = app.state.shapes.find((s) => s.pattern === p.id);
+    for (const l of p.inner ?? []) {
+      if (!l.hole || !l.closed) continue;
+      const ring = (shape?.inner.find((i) => i.line === l.id)?.edges ?? []).flatMap((e) => {
+        const out: [number, number][] = [];
+        for (let i = 0; i + 1 < e.length; i += 2) out.push([e[i]!, e[i + 1]!]);
+        return out;
+      });
+      if (ring.length > 2 && insidePolygon(at, ring)) return { pattern: p.id, line: l.id };
+    }
+  }
+  return null;
+}
+
+function insidePolygon(q: [number, number], ring: [number, number][]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [a, b] = [ring[i]!, ring[j]!];
+    if (a[1] > q[1] !== b[1] > q[1] && q[0] < ((b[0] - a[0]) * (q[1] - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
+  }
+  return inside;
+}
+
+/** The hole of a piece whose rim a place on it is near, within a third of the hole's size again. */
+export function holeNear(app: App, pattern: number, x: number, y: number): number | null {
+  const p = app.state.garment.patterns.find((q) => q.id === pattern);
+  const shape = app.state.shapes.find((s) => s.pattern === pattern);
+  let best: { line: number; d: number } | null = null;
+  for (const l of p?.inner ?? []) {
+    if (!l.hole || !l.closed) continue;
+    const flat = (shape?.inner.find((i) => i.line === l.id)?.edges ?? []).flat();
+    const xs = flat.filter((_, i) => i % 2 === 0);
+    const ys = flat.filter((_, i) => i % 2 === 1);
+    if (xs.length < 3) continue;
+    const [cx, cy] = [xs.reduce((a, v) => a + v, 0) / xs.length, ys.reduce((a, v) => a + v, 0) / ys.length];
+    const r = Math.max(...xs.map((v, i) => Math.hypot(v - cx, ys[i]! - cy)));
+    const d = Math.hypot(x - cx, y - cy);
+    if (d < r * 1.35 + 4 && (!best || d < best.d)) best = { line: l.id, d };
+  }
+  return best?.line ?? null;
+}
+
+/** A click with the lacing tool on a hole: picked next; on the last one picked again, the cord is made. */
+export function laceAt(app: App, line: number): void {
+  const { lace } = app.ui.trim;
+  if (lace.at(-1) === line) {
+    finishLace(app);
+    return;
+  }
+  if (lace.includes(line)) return;
+  setTrim(app, { lace: [...lace, line] });
+}
+
+/** Enter with the lacing tool: the cord goes through the holes picked, in order. */
+export function finishLace(app: App): boolean {
+  const { lace } = app.ui.trim;
+  if (app.ui.tool !== 'trim' || app.ui.trim.tool !== 'lace' || lace.length === 0) return false;
+  const made = lace.length > 1 ? app.run<{ lacing: number }>('lacing.add', { holes: lace }) : null;
+  setTrim(app, { lace: [] });
+  if (made) app.setUi({ selection: { kind: 'trim', of: 'lacing', ids: [made.lacing] } });
+  return true;
+}
+
+/** The lacing a piece is the cord of. */
+export function lacingOf(app: App, pattern: number): Lacing | undefined {
+  return app.state.garment.trims.lacings.find((l) => l.piece === pattern);
 }
 
 // ---- edges ------------------------------------------------------------------------------------
@@ -528,5 +615,6 @@ export function deleteTrims(app: App, s: TrimSelection): void {
   else if (s.of === 'topstitch') app.run('topstitch.delete', { topstitches: s.ids });
   else if (s.of === 'puckering') app.run('puckering.delete', { puckering: s.ids });
   else if (s.of === 'glue') for (const glue of s.ids) app.run('glue.delete', { glue });
+  else if (s.of === 'lacing') for (const lacing of s.ids) app.run('lacing.delete', { lacing });
   else for (const id of s.ids) app.run(`${s.of}.delete`, { [s.of]: id });
 }

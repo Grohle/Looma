@@ -47,6 +47,9 @@ const NAMES: &[(&str, &str)] = &[
     ("Zipper", "Cremallera"),
     ("Piping", "Vivo"),
     ("Binding", "Ribete"),
+    ("Puckering", "Frunce"),
+    ("Glue", "Pegado"),
+    ("Volume", "Volumen"),
     ("Roll", "Rollo"),
     ("Remnant", "Retal"),
     ("Ring", "Anilla"),
@@ -135,5 +138,14 @@ mod tests {
             }
         }
         assert_eq!(Language::Spanish.name("Bolsillo"), "Bolsillo");
+    }
+
+    #[test]
+    fn every_trim_the_engine_names_is_named_in_spanish_too() {
+        // The words new trims and their pieces are numbered after: puckering and glue were once named
+        // in English whatever the language.
+        for word in ["Piping", "Binding", "Puckering", "Glue", "Volume", "Lacing"] {
+            assert_ne!(Language::Spanish.name(word), word, "{word}");
+        }
     }
 }
