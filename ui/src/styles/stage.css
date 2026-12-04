@@ -547,3 +547,53 @@
 .sizes-grid[data-what='table'] .sizes-room {
   display: none;
 }
+
+/* The graph of the timeline: greys only, the parts of a value told apart by their dashes. */
+.graph-level {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.graph-curve {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+}
+
+.graph-curve.part-1 {
+  stroke-dasharray: 6 3;
+}
+
+.graph-curve.part-2 {
+  stroke-dasharray: 2 3;
+}
+
+.graph-curve.off {
+  stroke: var(--ink-2);
+}
+
+.graph-key {
+  fill: var(--bg-0);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  cursor: move;
+}
+
+.graph-key.chosen {
+  fill: var(--ink-0);
+}
+
+.graph-handle-line {
+  stroke: var(--ink-1);
+  stroke-width: 1;
+}
+
+.graph-handle {
+  fill: var(--bg-0);
+  stroke: var(--ink-1);
+  cursor: grab;
+}
+
+.graph-handle.broken {
+  fill: var(--ink-1);
+}

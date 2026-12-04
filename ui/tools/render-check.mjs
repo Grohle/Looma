@@ -1007,6 +1007,105 @@ async function main() {
     await sleep(200);
     check('going back to a version restores it', (await run("return document.querySelector('.panel-right input.color').value")) === cotton);
 
+    // ---- the graph of the keys -----------------------------------------------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=room&settle=1&view=front');
+    await fromMenu('Timeline');
+    for (const [f, fov] of [[0, 28], [40, 50], [80, 20]]) {
+      await setFrameField('Frame', f);
+      await press('Key for the camera', '.timeline');
+      await run(`const r = [...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.includes('Field of view')); const i = r.querySelector('input'); i.value = '${fov}'; i.dispatchEvent(new Event('change', { bubbles: true }))`);
+      await sleep(150);
+    }
+    await run("const s = [...document.querySelectorAll('.timeline select')][2]; s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(300);
+    check('the keys are drawn as curves of their values', (await run("return document.querySelectorAll('.graph-curve').length")) >= 7);
+    await run("[...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.includes('Field of view')).click()");
+    await sleep(300);
+    const gkeys = () => run("return [...document.querySelectorAll('.graph-key')].map((k) => k.querySelector('title').textContent)");
+    check('the rows chosen are the curves drawn', JSON.stringify(await gkeys()) === '["0: 28","40: 50","80: 20"]', JSON.stringify(await gkeys()));
+    await picture('graph');
+    const gat = async (i) => run(`const r = document.querySelectorAll('.graph-key')[${i}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]`);
+    // A key dragged moves in frames and value at once; Esc puts it back.
+    let g1 = await gat(1);
+    await move(...g1);
+    await mouse('mousePressed', ...g1);
+    await mouse('mouseMoved', g1[0] + 30, g1[1] - 30);
+    await key('Escape');
+    await mouse('mouseReleased', g1[0] + 30, g1[1] - 30);
+    await sleep(200);
+    check('Esc cancels a drag on the graph', JSON.stringify(await gkeys()) === '["0: 28","40: 50","80: 20"]', JSON.stringify(await gkeys()));
+    g1 = await gat(1);
+    await drag(g1, [g1[0] + 20, g1[1] - 25]);
+    const movedKeys = await gkeys();
+    const [mf, mv] = movedKeys[1].split(': ').map(Number);
+    check('a key is dragged in frames and value at once', mf > 40 && mv > 50, JSON.stringify(movedKeys));
+    // Its handles shape the curve; broken they move apart; given back, they are worked out.
+    const curveD = () => run("return [...document.querySelectorAll('.graph-curve')].map((c) => c.getAttribute('d')).join()");
+    const shapeBefore = await curveD();
+    const handle = await run("const h = [...document.querySelectorAll('.graph-handle')].pop(); const r = h.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]");
+    await drag(handle, [handle[0], handle[1] - 40]);
+    check('a handle dragged changes the curve', (await curveD()) !== shapeBefore);
+    const keyMenu2 = async (i, words) => {
+      const at = await gat(i);
+      await run(`document.querySelectorAll('.graph-key')[${i}].dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: ${at[0]}, clientY: ${at[1]} }))`);
+      await sleep(150);
+      await choose(words);
+    };
+    await keyMenu2(1, 'Break the handles');
+    check('the handles are broken apart', (await run("return document.querySelectorAll('.graph-handle.broken').length")) === 2);
+    await keyMenu2(1, 'Join the handles');
+    check('and joined again', (await run("return document.querySelectorAll('.graph-handle.broken').length")) === 0);
+    await keyMenu2(1, 'Handles worked out');
+    check('handles given back are worked out', (await curveD()) !== '' && (await run("return document.querySelectorAll('.graph-handle').length")) === 2);
+    await keyMenu2(0, 'Held');
+    const held2 = await curveD();
+    check('a held key keeps its value until the next, on the graph too', /L[\d.]+ [\d.]+L[\d.]+ ([\d.]+)/.test(held2) && held2 !== shapeBefore);
+    // Shown handles, picking, zoom and pan.
+    await run("document.querySelector('.timeline .track').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 900, clientY: 700 }))");
+    await sleep(150);
+    await choose('On every smooth key');
+    check('handles can be shown on every smooth key', (await run("return document.querySelectorAll('.graph-handle').length")) === 4);
+    await run("document.querySelector('.timeline .track').focus()");
+    await key('a', 'KeyA', { modifiers: 2 });
+    check('the keys in sight are picked', (await run("return document.querySelectorAll('.graph-key.chosen').length")) === 3);
+    check('and their timing has grips to stretch it', (await run("return document.querySelectorAll('.timeline .track-scale').length")) === 2);
+    await key('Escape');
+    check('Esc picks none', (await run("return document.querySelectorAll('.graph-key.chosen').length")) === 0);
+    await run("const c = [...document.querySelectorAll('.graph-curve')][0]; c.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
+    await sleep(150);
+    check('a double click picks the keys of its curve', (await run("return document.querySelectorAll('.graph-key.chosen').length")) === 3);
+    await key('Escape');
+    const [k0, k2] = [await gat(0), await gat(2)];
+    await drag([k0[0] - 10, Math.min(k0[1], k2[1]) - 10], [k0[0] + 10, Math.max(k0[1], k2[1]) + 10]);
+    check('a frame drawn on the graph picks the keys in it', (await run("return document.querySelectorAll('.graph-key.chosen').length")) === 1);
+    await key('c', 'KeyC', { modifiers: 2 });
+    await setFrameField('Frame', 100);
+    await run("document.querySelector('.timeline .track').focus()");
+    await key('v', 'KeyV', { modifiers: 2 });
+    check('a key copied on the graph is pasted at the frame looked at', (await gkeys()).length === 4, JSON.stringify(await gkeys()));
+    await run("[...document.querySelectorAll('.graph-key')].pop().dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))");
+    await run("window.dispatchEvent(new PointerEvent('pointerup'))");
+    await run("document.querySelector('.timeline .track').focus()");
+    await key('Delete');
+    check('and deleted', (await gkeys()).length === 3, JSON.stringify(await gkeys()));
+    const levels = () => run("return [...document.querySelectorAll('.timeline .track-number')].map((t) => t.textContent).join()");
+    const box3 = await box('.timeline .track');
+    const zoomed0 = await levels();
+    await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: box3[0] + 200, y: box3[1] + 150, deltaX: 0, deltaY: -300 });
+    await sleep(200);
+    const zoomed = await levels();
+    check('the wheel zooms the graph', zoomed !== zoomed0);
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: box3[0] + 200, y: box3[1] + 150, button: 'middle', buttons: 4, clickCount: 1 });
+    for (let i = 1; i <= 5; i++) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: box3[0] + 200 - i * 15, y: box3[1] + 150 + i * 6, button: 'middle', buttons: 4 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: box3[0] + 125, y: box3[1] + 180, button: 'middle', buttons: 0, clickCount: 1 });
+    await sleep(150);
+    check('the middle button pans the graph', (await levels()) !== zoomed);
+    await run("document.querySelector('.timeline .track').focus()");
+    await key('f', 'KeyF');
+    const fitted = await run("const t = document.querySelector('.timeline .track').getBoundingClientRect(); return [...document.querySelectorAll('.graph-key')].every((k) => { const r = k.getBoundingClientRect(); return r.left >= t.left && r.right <= t.right && r.top >= t.top && r.bottom <= t.bottom; })");
+    check('F frames every key', fitted);
+    await picture('graph-fitted');
+
     // ---- graded sizes ------------------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=render&settle=1&view=front&bench=sizes');
     await run("let s = document.querySelectorAll('.bench select')[0]; s.selectedIndex = [...s.options].findIndex((o) => o.textContent.includes('S-M-L')); s.dispatchEvent(new Event('change', { bubbles: true }))");

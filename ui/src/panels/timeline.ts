@@ -31,6 +31,8 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
   let auto = false;
   let film: 'avi' | 'apng' | 'gif' = 'avi';
   let seen: [number, number] = [0, 160];
+  /** The tracks as marks of keys, or the graph of their values. */
+  let mode: 'keys' | 'graph' = 'keys';
   /** The frames seen are those of the whole timeline when it is first opened. */
   let fitted = false;
   let filming: { stop: boolean } | null = null;
@@ -235,6 +237,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
 
   const draw = () => {
     svg.replaceChildren();
+    if (mode === 'graph') return drawGraph();
     const l = line();
     const all = shown();
     svg.setAttribute('height', String(RULER + Math.max(all.length, 3) * ROW));
@@ -352,6 +355,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     note.textContent = readout;
   };
   svg.addEventListener('pointerdown', (e) => {
+    if (mode === 'graph') return graphDown(e);
     if (e.button === 1) {
       const from = seen;
       const start = e.clientX;
@@ -401,6 +405,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     });
   });
   svg.addEventListener('wheel', (e) => {
+    if (mode === 'graph') return graphWheel(e);
     if (!e.ctrlKey) return;
     e.preventDefault();
     const c = at(e.clientX - svg.getBoundingClientRect().left);
@@ -411,6 +416,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
   }, { passive: false });
   svg.addEventListener('contextmenu', (e) => {
     e.preventDefault();
+    if (mode === 'graph') return graphMenu(e, null);
     const r = svg.getBoundingClientRect();
     const f = Math.max(0, Math.round(at(e.clientX - r.left)));
     const where = h('span', { style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px` });
@@ -440,6 +446,11 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
     else if (key === 'delete' && marks.size > 0) { if (app.run('timeline.delete-marks', { marks: [...marks] })) marks.clear(); }
     else if (ctrl && key === 'c' && keys.size > 0) copied = [...keys];
     else if (ctrl && key === 'v' && copied.length > 0) paste();
+    else if (ctrl && key === 'a' && mode === 'graph') {
+      // On the graph: the keys that are in sight.
+      for (const c of curves) for (const k of c.keys) if (k.frame >= seen[0] && k.frame <= seen[1]) keys.add(curveKey(c, k.frame));
+      draw();
+    } else if (key === 'f' && !ctrl && mode === 'graph') fit();
     else if (ctrl && key === 'a') {
       for (const row of line().rows) for (const l of row.layers) for (const k of l.keys) keys.add(keyName(row, l, k));
       draw();
@@ -466,6 +477,267 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
       { heading: t('timeline.way') },
       ...WAYS.map((way) => ({ label: t(`way.${way}`), run: () => app.run('timeline.key-way', { keys: list(keys), way }) })),
     ]);
+
+  // ---- the graph: each layer's numbers as curves over the frames -------------------------------------------
+  interface CurveKey { frame: number; way: Way; value: number[]; in: number[]; out: number[]; own: boolean; broken: boolean }
+  interface Curve { row: RowData; layer: LayerData; values: number[][]; keys: CurveKey[] }
+  const GRAPH = 280;
+  /** The values seen, low and high; worked out from what is drawn until the person moves them. */
+  let vseen: [number, number] | null = null;
+  let handles: 'all' | 'chosen' | 'none' = 'chosen';
+  let curves: Curve[] = [];
+  /** While keys are dragged on the graph: frames and value they move by, and of which part. */
+  let pull: { by: number; dv: number; part: number } | null = null;
+  const curveKey = (c: Curve, frame: number) => `${nameOf(c.row)}/${c.layer.property}@${frame}`;
+  const gy = (v: number) => {
+    const [lo, hi] = vseen ?? [0, 1];
+    return RULER + 8 + (1 - (v - lo) / (hi - lo || 1)) * (GRAPH - RULER - 16);
+  };
+  const vAt = (py: number) => {
+    const [lo, hi] = vseen ?? [0, 1];
+    return lo + (1 - (py - RULER - 8) / (GRAPH - RULER - 16)) * (hi - lo);
+  };
+  const loadCurves = () => {
+    const count = Math.max(2, Math.min(800, Math.round(width() / 3)));
+    curves = shown()
+      .filter((x): x is { row: RowData; layer: LayerData } => x.layer !== null && x.layer.keys.length > 0)
+      // The rows chosen, when there are any: values of another size would flatten them.
+      .filter(({ row, layer }) => rows.size === 0 || rows.has(nameOf(row)) || rows.has(`${nameOf(row)}/${layer.property}`))
+      .map(({ row, layer }) => ({ row, layer, ...app.engine.execute<{ values: number[][]; keys: CurveKey[] }>('timeline.curve', { ...args(row), property: layer.property, from: seen[0], to: seen[1], count }) }));
+  };
+  /** Frames and values to show every key of the curves drawn. */
+  const fit = () => {
+    const all = curves.flatMap((c) => c.keys);
+    if (all.length === 0) return;
+    const frames = all.map((k) => k.frame);
+    const lo = Math.min(...frames);
+    seen = [Math.max(0, lo - 5), Math.max(lo + 10, Math.max(...frames) + 5)];
+    loadCurves();
+    const v = curves.flatMap((c) => [...c.values.flat(), ...c.keys.flatMap((k) => k.value)]);
+    const [a, b] = [Math.min(...v), Math.max(...v)];
+    const pad = Math.max((b - a) * 0.1, 0.5);
+    vseen = [a - pad, b + pad];
+    draw();
+  };
+  const drawGraph = () => {
+    svg.setAttribute('height', String(GRAPH));
+    loadCurves();
+    if (!vseen) {
+      const v = curves.flatMap((c) => [...c.values.flat(), ...c.keys.flatMap((k) => k.value)]);
+      const [a, b] = v.length > 0 ? [Math.min(...v), Math.max(...v)] : [0, 1];
+      const pad = Math.max((b - a) * 0.1, 0.5);
+      vseen = [a - pad, b + pad];
+    }
+    const l = line();
+    el('rect', { class: 'track-range', x: x(l.start), y: 0, width: Math.max(0, x(l.end) - x(l.start)), height: GRAPH });
+    const step = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10_000].find((s) => (s / (seen[1] - seen[0])) * width() > 46) ?? 25_000;
+    for (let f = Math.ceil(seen[0] / step) * step; f <= seen[1]; f += step) {
+      el('path', { class: 'track-tick', d: `M${x(f)} ${RULER - 8}V${GRAPH}` });
+      if (x(f) + 3 + 7 * String(f).length <= width()) el('text', { class: 'track-number', x: x(f) + 3, y: RULER - 10 }).textContent = String(f);
+    }
+    // Lines across at round values, with their numbers on the left.
+    const [lo, hi] = vseen!;
+    const vstep = 10 ** Math.floor(Math.log10((hi - lo) / 4 || 1));
+    const nice = [1, 2, 5, 10].map((m) => m * vstep).find((s) => (hi - lo) / s <= 6) ?? vstep * 10;
+    for (let v = Math.ceil(lo / nice) * nice; v <= hi; v += nice) {
+      el('path', { class: 'graph-level', d: `M0 ${gy(v)}H${width()}` });
+      el('text', { class: 'track-number', x: 3, y: gy(v) - 3 }).textContent = String(Math.round(v * 1000) / 1000);
+    }
+    const looked = (k: CurveKey, c: Curve) => keys.has(curveKey(c, k.frame));
+    curves.forEach((c, ci) => {
+      const parts = c.values[0]?.length ?? 1;
+      for (let p = 0; p < parts; p++) {
+        const d = c.values.map((v, i) => `${i ? 'L' : 'M'}${x(seen[0] + ((seen[1] - seen[0]) * i) / Math.max(1, c.values.length - 1))} ${gy(v[p]!)}`).join('');
+        const path = el('path', { class: `graph-curve part-${p}${c.row.on && c.layer.on ? '' : ' off'}`, d });
+        el('title', {}, path).textContent = `${title(c.row)} · ${t(`property.${c.layer.property}` as 'property.aim')}${parts > 1 ? ` ${p + 1}` : ''}`;
+        // A double click on a curve picks all its keys.
+        path.addEventListener('dblclick', () => {
+          for (const k of c.keys) keys.add(curveKey(c, k.frame));
+          draw();
+        });
+        for (const k of c.keys) {
+          const chosen = looked(k, c);
+          const [kx, ky] = [x(k.frame + (chosen && pull ? pull.by : 0)), gy(k.value[p]! + (chosen && pull && pull.part === p ? pull.dv : 0))];
+          const show = k.way === 'cubic' && (handles === 'all' || (handles === 'chosen' && chosen));
+          if (show && !pull) for (const side of ['in', 'out'] as const) {
+            const slope = k[side][p]!;
+            const [dx, dy] = [x(k.frame + 1) - x(k.frame), gy(k.value[p]! + slope) - gy(k.value[p]!)];
+            const n = Math.hypot(dx, dy) || 1;
+            const sign = side === 'in' ? -1 : 1;
+            const [hx, hy] = [kx + (sign * dx * 40) / n, ky + (sign * dy * 40) / n];
+            el('path', { class: 'graph-handle-line', d: `M${kx} ${ky}L${hx} ${hy}` });
+            const grip = el('rect', { class: `graph-handle${k.broken ? ' broken' : ''}`, x: hx - 4, y: hy - 4, width: 8, height: 8 });
+            el('title', {}, grip).textContent = t(side === 'in' ? 'graph.handleIn' : 'graph.handleOut');
+            grip.addEventListener('pointerdown', (e) => dragHandle(e as PointerEvent, c, k, p, side));
+          }
+          const dot = el('circle', { class: `graph-key${chosen ? ' chosen' : ''}`, cx: kx, cy: ky, r: 5, 'data-curve': ci, 'data-part': p });
+          el('title', {}, dot).textContent = `${k.frame}: ${Math.round(k.value[p]! * 1000) / 1000}`;
+          dot.addEventListener('pointerdown', (e) => graphKeyDown(e as PointerEvent, c, k, p));
+          dot.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!looked(k, c)) {
+              keys.clear();
+              keys.add(curveKey(c, k.frame));
+              draw();
+            }
+            graphMenu(e as MouseEvent, { c, k, p });
+          });
+        }
+      }
+    });
+    const picked = [...keys].map((n) => Number(n.split('@')[1]));
+    if (keys.size > 1 && Math.max(...picked) > Math.min(...picked)) {
+      const [plo, phi] = [Math.min(...picked), Math.max(...picked)];
+      for (const right of [false, true]) {
+        const f = right ? phi : plo;
+        el('path', { class: 'track-scale', d: `M${x(squeeze ? squeeze.pivot + (f - squeeze.pivot) * squeeze.factor : f)} ${RULER}V${GRAPH}` }).addEventListener('pointerdown', (e) => dragGrip(e as PointerEvent, plo, phi, right));
+      }
+    }
+    el('path', { class: 'track-now', d: `M${x(frame())} 0V${GRAPH}` });
+    note.textContent = readout;
+  };
+
+  /** A key taken on the graph moves along the frames and in value; Esc or a right click puts it back. */
+  const graphKeyDown = (e: PointerEvent, c: Curve, k: CurveKey, p: number) => {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    const name = curveKey(c, k.frame);
+    if (e.ctrlKey || e.metaKey) {
+      if (!keys.delete(name)) keys.add(name);
+    } else if (e.shiftKey) keys.add(name);
+    else if (!keys.has(name)) {
+      keys.clear();
+      keys.add(name);
+    }
+    draw();
+    if (!keys.has(name)) return;
+    const r = svg.getBoundingClientRect();
+    const [f0, v0] = [at(e.clientX - r.left), vAt(e.clientY - r.top)];
+    const first = Math.min(...[...keys].map((n) => Number(n.split('@')[1])));
+    follow(
+      e,
+      (px, py) => {
+        pull = { by: Math.max(-first, Math.round(at(px) - f0)), dv: vAt(py) - v0, part: p };
+        readout = t('graph.moving', { by: pull.by, value: (Math.round(pull.dv * 1000) / 1000).toString() });
+        draw();
+      },
+      (cancelled) => {
+        const m = pull;
+        pull = null;
+        readout = '';
+        if (!cancelled && m && (m.by !== 0 || Math.abs(m.dv) > 1e-6)) {
+          const before = list(keys);
+          const moved = [...keys].map((n) => `${n.split('@')[0]}@${Number(n.split('@')[1]) + m.by}`);
+          if (app.run('timeline.move-keys', { keys: before, by: m.by, value: m.dv, part: m.part })) {
+            keys.clear();
+            moved.forEach((n) => keys.add(n));
+          }
+        }
+        render();
+      },
+    );
+  };
+  /** A handle sets the slope its key arrives or leaves with; both move together unless they were broken. */
+  const dragHandle = (e: PointerEvent, c: Curve, k: CurveKey, p: number, side: 'in' | 'out') => {
+    if (e.button !== 0) return;
+    const gesture = app.gesture();
+    follow(e, (px, py) => {
+      const df = at(px) - k.frame;
+      if ((side === 'out' && df <= 0.01) || (side === 'in' && df >= -0.01)) return;
+      const slope = (vAt(py) - k.value[p]!) / df;
+      app.run('timeline.tangent', { keys: curveKey(c, k.frame), part: p, [side]: Math.max(-1e6, Math.min(1e6, slope)), gesture }, true);
+    }, () => render());
+  };
+  const graphDown = (e: PointerEvent) => {
+    const r = svg.getBoundingClientRect();
+    const [x0, y0] = [e.clientX - r.left, e.clientY - r.top];
+    if (e.button === 1) {
+      // The middle button moves the graph both ways.
+      const [from, vfrom] = [seen, vseen!];
+      return follow(e, (px, py) => {
+        const by = ((x0 - px) / width()) * (from[1] - from[0]);
+        const back = Math.max(-from[0], by);
+        seen = [from[0] + back, from[1] + back];
+        const dv = ((py - y0) / (GRAPH - RULER - 16)) * (vfrom[1] - vfrom[0]);
+        vseen = [vfrom[0] + dv, vfrom[1] + dv];
+        draw();
+      }, () => undefined);
+    }
+    if (e.button !== 0) return;
+    if (y0 < RULER) {
+      const go = (px: number) => seek(Math.round(at(px)));
+      go(x0);
+      return follow(e, go, () => undefined);
+    }
+    const before = new Set(keys);
+    const add = e.shiftKey || e.ctrlKey;
+    const box = el('rect', { class: 'track-box' });
+    let used = false;
+    follow(e, (px, py) => {
+      used = true;
+      const [a, b, c, d] = [Math.min(x0, px), Math.max(x0, px), Math.min(y0, py), Math.max(y0, py)];
+      keys.clear();
+      if (add) before.forEach((n) => keys.add(n));
+      for (const cv of curves) for (const k of cv.keys) for (const v of k.value) {
+        const [kx, ky] = [x(k.frame), gy(v)];
+        if (kx >= a && kx <= b && ky >= c && ky <= d) {
+          const n = curveKey(cv, k.frame);
+          if (e.ctrlKey && before.has(n)) keys.delete(n);
+          else keys.add(n);
+        }
+      }
+      draw();
+      svg.appendChild(box);
+      for (const [k, v] of Object.entries({ x: a, y: c, width: b - a, height: d - c })) box.setAttribute(k, String(v));
+    }, (cancelled) => {
+      if (cancelled) {
+        keys.clear();
+        before.forEach((n) => keys.add(n));
+      } else if (!used && !add) keys.clear();
+      render();
+    });
+  };
+  /** The wheel zooms both ways about the pointer. */
+  const graphWheel = (e: WheelEvent) => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const [c, v] = [at(e.clientX - r.left), vAt(e.clientY - r.top)];
+    const k = Math.exp(e.deltaY * 0.002);
+    const lo = Math.max(0, c + (seen[0] - c) * k);
+    seen = [lo, Math.max(lo + 5, c + (seen[1] - c) * k)];
+    if (vseen) vseen = [v + (vseen[0] - v) * k, v + (vseen[1] - v) * k];
+    draw();
+  };
+  const graphMenu = (e: MouseEvent, on: { c: Curve; k: CurveKey; p: number } | null) => {
+    const where = h('span', { style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px` });
+    document.body.appendChild(where);
+    const tangent = (args: Record<string, unknown>) => app.run('timeline.tangent', { keys: list(keys), ...(on ? { part: on.p } : {}), ...args });
+    menu(where, [
+      ...(on
+        ? [
+            { label: t('timeline.copy'), kbd: 'Ctrl+C', run: () => { copied = [...keys]; } },
+            { label: t('timeline.paste'), kbd: 'Ctrl+V', disabled: copied.length === 0, run: paste },
+            { label: t('timeline.deleteKeys'), kbd: 'Del', run: removeKeys },
+            'line' as const,
+            { heading: t('timeline.way') },
+            ...WAYS.map((way) => ({ label: t(`way.${way}`), run: () => app.run('timeline.key-way', { keys: list(keys), way }) })),
+            'line' as const,
+            { label: t('graph.break'), run: () => tangent({ broken: true }) },
+            { label: t('graph.unify'), run: () => tangent({ broken: false }) },
+            { label: t('graph.reset'), run: () => tangent({ reset: true }) },
+            'line' as const,
+          ]
+        : []),
+      { label: t('graph.fit'), kbd: 'F', run: fit },
+      { label: t('graph.visible'), kbd: 'Ctrl+A', run: () => { for (const c of curves) for (const k of c.keys) if (k.frame >= seen[0] && k.frame <= seen[1]) keys.add(curveKey(c, k.frame)); draw(); } },
+      { label: t('graph.clear'), kbd: 'Esc', disabled: keys.size === 0, run: () => { keys.clear(); draw(); } },
+      'line',
+      { heading: t('graph.handles') },
+      ...(['all', 'chosen', 'none'] as const).map((v) => ({ label: t(`graph.handles.${v}`), icon: handles === v ? ('check' as const) : undefined, run: () => { handles = v; draw(); } })),
+    ]);
+    where.remove();
+  };
 
   // ---- marks ------------------------------------------------------------------------------------------
   const form = h('div', { class: 'mark-form floating', hidden: true });
@@ -579,6 +851,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
       iconButton('reset', t('timeline.repeat'), () => { repeat = !repeat; render(); }, { pressed: repeat }),
       select(SPEEDS.map((v) => ({ value: v, label: `${v < 1 ? `1/${1 / v}` : v}×` })), speed, (v) => { speed = v; }),
       select([{ value: 'real', label: t('timeline.real') }, { value: 'step', label: t('timeline.step') }], real ? 'real' : 'step', (v) => { real = v === 'real'; }),
+      select([{ value: 'keys', label: t('timeline.keysView') }, { value: 'graph', label: t('timeline.graphView') }], mode, (v) => { mode = v as typeof mode; vseen = null; render(); }),
       h('span', { class: 'ov-gap' }),
       h('label', { class: 'track-field' }, t('timeline.frame'), numberField(frame(), { min: 0, max: l.length, digits: frame() % 1 ? 2 : 0 }, seek)),
       h('label', { class: 'track-field' }, t('timeline.start'), numberField(l.start, { min: 0, max: l.end }, (start) => app.run('timeline.settings', { start }))),
@@ -617,7 +890,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
         const on = layer ? layer.on : row.on;
         const e = h(
           'div',
-          { class: `track-name${layer ? ' is-layer' : ''}${rows.has(n) ? ' chosen' : ''}`, onclick: (ev: MouseEvent) => { if ((ev.target as HTMLElement).closest('input, button')) return; if (!ev.shiftKey && !ev.ctrlKey) rows.clear(); if (!rows.delete(n)) rows.add(n); render(); }, oncontextmenu: (ev: Event) => { ev.preventDefault(); rowMenu(e, row, layer); } },
+          { class: `track-name${layer ? ' is-layer' : ''}${rows.has(n) ? ' chosen' : ''}`, onclick: (ev: MouseEvent) => { if ((ev.target as HTMLElement).closest('input, button')) return; if (!ev.shiftKey && !ev.ctrlKey) rows.clear(); if (!rows.delete(n)) rows.add(n); vseen = null; render(); }, oncontextmenu: (ev: Event) => { ev.preventDefault(); rowMenu(e, row, layer); } },
           layer ? null : iconButton('caret', t('timeline.open'), () => { if (!open.delete(nameOf(row))) open.add(nameOf(row)); render(); }, { pressed: open.has(nameOf(row)) }),
           iconButton(on ? 'eye' : 'eyeOff', t('timeline.active'), () => app.run('timeline.update-row', { ...args(row), ...(layer ? { property: layer.property } : {}), on: !on }), { pressed: on }),
           h('span', { class: 'row-name' }, layer ? t(`property.${layer.property}` as 'property.aim') : title(row)),

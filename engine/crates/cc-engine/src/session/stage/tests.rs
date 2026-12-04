@@ -526,3 +526,66 @@ fn the_sizes_to_review_are_those_of_the_grading() {
     assert_eq!((list.len(), text(&list[0], "name")), (1, "S"));
     assert!(text(&list[0], "key").starts_with("pair:"));
 }
+
+#[test]
+fn keys_are_moved_in_value_and_their_handles_shape_the_curve() {
+    let mut b = Bench::new();
+    for (f, v) in [(0, 30.0), (10, 40.0), (20, 30.0)] {
+        b.run("timeline.key", &format!(r#"{{"of":"camera","property":"fov","frame":{f},"a":{v}}}"#));
+    }
+    let fov = |b: &Bench, f: f32| {
+        b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().at(f).unwrap()[0]
+    };
+    let curve = |b: &mut Bench| {
+        b.run("timeline.curve", r#"{"of":"camera","property":"fov","from":0,"to":20,"count":21}"#)
+    };
+    // The curve is what the layer gives on each frame, and each key says its handles.
+    let c = curve(&mut b);
+    let values = c.get("values").and_then(Json::as_array).unwrap();
+    assert_eq!(values.len(), 21);
+    assert!((values[5].as_array().unwrap()[0].as_f32().unwrap() - fov(&b, 5.0)).abs() < 1e-4);
+    let middle = &c.get("keys").and_then(Json::as_array).unwrap()[1];
+    assert_eq!(
+        (middle.get("own"), middle.get("in").and_then(Json::as_array).unwrap()[0].as_f32()),
+        (Some(&Json::Bool(false)), Some(0.0))
+    );
+    // Moved on the graph: frames and value at once, and refused out of the property's range.
+    b.run("timeline.move-keys", r#"{"keys":"camera/fov@10","by":2,"value":5,"part":0}"#);
+    let l = b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().clone();
+    assert_eq!((l.keys[1].frame, l.keys[1].value[0]), (12.0, 45.0));
+    assert!(b
+        .fails("timeline.move-keys", r#"{"keys":"camera/fov@12","value":500}"#)
+        .contains("out of range"));
+    // A steeper handle out of the middle key lifts the curve just after it; joined, both sides follow.
+    let before = fov(&b, 14.0);
+    b.run("timeline.tangent", r#"{"keys":"camera/fov@12","out":3}"#);
+    let k = b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().keys[1];
+    assert_eq!(k.slopes.map(|s| (s.into[0], s.out[0], s.broken)), Some((3.0, 3.0, false)));
+    assert!(fov(&b, 14.0) > before + 1.0, "{before} {}", fov(&b, 14.0));
+    // Broken, a side moves alone; joined again, both take the middle way.
+    b.run("timeline.tangent", r#"{"keys":"camera/fov@12","broken":true,"in":-1}"#);
+    let s = b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().keys[1]
+        .slopes
+        .unwrap();
+    assert_eq!((s.into[0], s.out[0], s.broken), (-1.0, 3.0, true));
+    b.run("timeline.tangent", r#"{"keys":"camera/fov@12","broken":false}"#);
+    let s = b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().keys[1]
+        .slopes
+        .unwrap();
+    assert_eq!((s.into[0], s.out[0], s.broken), (1.0, 1.0, false));
+    // Written again, a key keeps its handles; given back, they are worked out.
+    b.run("timeline.key", r#"{"of":"camera","property":"fov","frame":12,"a":44}"#);
+    assert!(b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().keys[1]
+        .slopes
+        .is_some());
+    b.run("timeline.tangent", r#"{"keys":"camera/fov@12","reset":true}"#);
+    assert!(b.doc().stage.timeline.rows[0].layers.iter().find(|l| l.property == "fov").unwrap().keys[1]
+        .slopes
+        .is_none());
+    for (args, why) in
+        [(r#"{"keys":"camera/fov@3","out":1}"#, "no key"), (r#"{"keys":"camera/fov@12","out":1e9}"#, "out")]
+    {
+        let m = b.fails("timeline.tangent", args);
+        assert!(m.contains(why), "{m}");
+    }
+}

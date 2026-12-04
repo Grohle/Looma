@@ -586,7 +586,21 @@ pub struct Key {
     pub value: [f32; 3],
     /// How it goes on to the next key.
     pub way: Way,
+    /// Its own slopes for a smooth curve, in value a frame; without them they are worked out.
+    pub slopes: Option<Slopes>,
 }
+
+/// The handles of a key on the graph: the slope the curve arrives with and the one it leaves with, for
+/// each part, and whether they move apart or as one.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Slopes {
+    pub into: [f32; 3],
+    pub out: [f32; 3],
+    pub broken: bool,
+}
+
+/// The steepest a handle may be, in value a frame.
+pub const STEEPEST: f32 = 1e6;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Layer {
@@ -614,20 +628,28 @@ impl Layer {
             Way::Constant => a.value,
             Way::Linear => std::array::from_fn(|k| a.value[k] + (b.value[k] - a.value[k]) * t),
             Way::Cubic => {
-                // The slope at a key is that between its neighbours; at the ends it is that of the stretch.
-                let slope = |j: usize, k: usize| {
-                    let (p, n) = (&keys[j.saturating_sub(1)], &keys[(j + 1).min(keys.len() - 1)]);
-                    (n.value[k] - p.value[k]) / (n.frame - p.frame)
-                };
                 let (t2, t3, long) = (t * t, t * t * t, b.frame - a.frame);
+                let (leaves, arrives) = (self.slope(i, false), self.slope(i + 1, true));
                 std::array::from_fn(|k| {
                     (2.0 * t3 - 3.0 * t2 + 1.0) * a.value[k]
-                        + (t3 - 2.0 * t2 + t) * long * slope(i, k)
+                        + (t3 - 2.0 * t2 + t) * long * leaves[k]
                         + (3.0 * t2 - 2.0 * t3) * b.value[k]
-                        + (t3 - t2) * long * slope(i + 1, k)
+                        + (t3 - t2) * long * arrives[k]
                 })
             }
         })
+    }
+
+    /// The slope at key `j`, as the curve arrives at it or leaves it: its own handle's, or, worked out,
+    /// that between its neighbours (at the ends, that of the stretch).
+    pub fn slope(&self, j: usize, arriving: bool) -> [f32; 3] {
+        let keys = &self.keys;
+        if let Some(s) = keys[j].slopes {
+            return if arriving { s.into } else { s.out };
+        }
+        let (p, n) = (&keys[j.saturating_sub(1)], &keys[(j + 1).min(keys.len() - 1)]);
+        let long = n.frame - p.frame;
+        std::array::from_fn(|k| if long > 0.0 { (n.value[k] - p.value[k]) / long } else { 0.0 })
     }
 
     /// Puts a key in its place, over one that is on the same frame.
@@ -700,6 +722,15 @@ impl Timeline {
         let key = |k: &Key, parts: usize| {
             let mut list = vec![Json::f32(k.frame), Json::str(k.way.key())];
             list.extend(k.value[..parts].iter().map(|&v| Json::f32(v)));
+            if let Some(s) = k.slopes {
+                let side = |v: &[f32; 3]| Json::Arr(v[..parts].iter().map(|&x| Json::f32(x)).collect());
+                list.push(
+                    Json::obj()
+                        .with("in", side(&s.into))
+                        .with("out", side(&s.out))
+                        .with("broken", s.broken.into()),
+                );
+            }
             Json::Arr(list)
         };
         let rows = self.rows.iter().map(|r| {
@@ -764,13 +795,16 @@ impl Timeline {
                     Layer { property: name.to_string(), on: l.flag_or("on", true)?, keys: Vec::new() };
                 for (n, k) in l.list("keys", MAX_KEYS)?.iter().enumerate() {
                     let wrong = || damaged(&format!("{}.keys[{n}]", l.path), "is not a key in its place");
-                    let list =
-                        k.as_array().filter(|k| k.len() == 2 + property.parts.len()).ok_or_else(wrong)?;
+                    let parts = property.parts.len();
+                    let list = k
+                        .as_array()
+                        .filter(|k| k.len() == 2 + parts || k.len() == 3 + parts)
+                        .ok_or_else(wrong)?;
                     let frame =
                         list[0].as_f32().filter(|f| (0.0..=MAX_FRAMES).contains(f)).ok_or_else(wrong)?;
                     let way = list[1].as_str().and_then(Way::from_key).ok_or_else(wrong)?;
                     let mut value = [0.0; 3];
-                    for (v, x) in value.iter_mut().zip(&list[2..]) {
+                    for (v, x) in value.iter_mut().zip(&list[2..2 + parts]) {
                         *v = x
                             .as_f32()
                             .filter(|x| (property.lo..=property.hi).contains(x))
@@ -779,7 +813,26 @@ impl Timeline {
                     if layer.keys.last().is_some_and(|k| k.frame + SAME >= frame) {
                         return Err(wrong());
                     }
-                    layer.keys.push(Key { frame, value, way });
+                    let slopes = match list.get(2 + parts) {
+                        None => None,
+                        Some(h) => {
+                            let side = |key: &str| -> Option<[f32; 3]> {
+                                let l = h.get(key)?.as_array().filter(|l| l.len() == parts)?;
+                                let mut out = [0.0; 3];
+                                for (o, x) in out.iter_mut().zip(l) {
+                                    *o = x.as_f32().filter(|x| x.abs() <= STEEPEST)?;
+                                }
+                                Some(out)
+                            };
+                            let broken = h.get("broken").and_then(Json::as_bool).ok_or_else(wrong)?;
+                            Some(Slopes {
+                                into: side("in").ok_or_else(wrong)?,
+                                out: side("out").ok_or_else(wrong)?,
+                                broken,
+                            })
+                        }
+                    };
+                    layer.keys.push(Key { frame, value, way, slopes });
                     count += 1;
                 }
                 row.layers.push(layer);
@@ -1017,7 +1070,8 @@ mod tests {
     use super::*;
 
     fn layer(way: Way, keys: &[(f32, f32)]) -> Layer {
-        let keys = keys.iter().map(|&(frame, v)| Key { frame, value: [v, 0.0, 0.0], way }).collect();
+        let keys =
+            keys.iter().map(|&(frame, v)| Key { frame, value: [v, 0.0, 0.0], way, slopes: None }).collect();
         Layer { property: "fov".into(), on: true, keys }
     }
 
@@ -1044,7 +1098,7 @@ mod tests {
     fn a_key_put_on_another_takes_its_place() {
         let mut l = layer(Way::Linear, &[(0.0, 1.0), (10.0, 2.0)]);
         for (frame, v) in [(5.0, 9.0), (10.0, 7.0), (12.5, 3.0)] {
-            l.put(Key { frame, value: [v, 0.0, 0.0], way: Way::Cubic });
+            l.put(Key { frame, value: [v, 0.0, 0.0], way: Way::Cubic, slopes: None });
         }
         let all: Vec<(f32, f32)> = l.keys.iter().map(|k| (k.frame, k.value[0])).collect();
         assert_eq!(all, [(0.0, 1.0), (5.0, 9.0), (10.0, 7.0), (12.5, 3.0)]);

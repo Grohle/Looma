@@ -16,8 +16,8 @@ use cc_core::math::{v3, Vec3};
 use cc_core::project::clean_name;
 use cc_core::recording::Recording;
 use cc_core::stage::{
-    keyable, properties, Key, Layer, Light, Marker, Property, Row, Target, Way, MAX_FRAMES, MAX_KEYS,
-    MAX_MARKERS, MAX_ROWS, SAME,
+    keyable, properties, Key, Layer, Light, Marker, Property, Row, Slopes, Target, Way, MAX_FRAMES, MAX_KEYS,
+    MAX_MARKERS, MAX_ROWS, SAME, STEEPEST,
 };
 use cc_sim::cloth::Cloth;
 
@@ -396,10 +396,11 @@ impl Session {
                 property.lo, property.hi
             )));
         }
-        let old = layer.index(frame).map(|i| layer.keys[i].way);
-        // Switches jump; the rest goes smoothly.
+        let old = layer.index(frame).map(|i| (layer.keys[i].way, layer.keys[i].slopes));
+        // Switches jump; the rest goes smoothly. A key written again keeps its handles.
         let usual = if name == "on" { Way::Constant } else { Way::Cubic };
-        layer.put(Key { frame, value, way: way.or(old).unwrap_or(usual) });
+        let slopes = old.and_then(|o| o.1);
+        layer.put(Key { frame, value, way: way.or(old.map(|o| o.0)).unwrap_or(usual), slopes });
         let t = &mut self.doc.stage.timeline;
         t.length = t.length.max(frame.ceil());
         Ok(())
@@ -556,7 +557,22 @@ impl Session {
                     Some(to) => to - first,
                     None => a.number("by", -MAX_FRAMES, MAX_FRAMES)?.unwrap_or(0.0),
                 };
-                let taken = self.take_keys(&list)?;
+                let mut taken = self.take_keys(&list)?;
+                // On the graph a key moves in value too: one part of it.
+                if let Some(dv) = a.number("value", -1e7, 1e7)? {
+                    let part = a.number("part", 0.0, 2.0)?.unwrap_or(0.0) as usize;
+                    for (t, p, k) in &mut taken {
+                        let property = self.property(*t, p)?;
+                        let v = k.value[part.min(property.parts.len() - 1)] + dv;
+                        if !(property.lo..=property.hi).contains(&v) {
+                            return Err(CommandError::bad(format!(
+                                "{v} is out of range: '{p}' goes from {} to {}",
+                                property.lo, property.hi
+                            )));
+                        }
+                        k.value[part.min(property.parts.len() - 1)] = v;
+                    }
+                }
                 if copy {
                     for (t, p, k) in &taken {
                         self.layer_mut(*t, p)?.put(*k);
@@ -580,6 +596,55 @@ impl Session {
                 }
                 let taken = self.take_keys(&list)?;
                 self.retime(taken, |f| pivot + (f - pivot) * k)
+            })(),
+            "timeline.tangent" => (|| {
+                let part = a.number("part", 0.0, 2.0)?.unwrap_or(0.0) as usize;
+                let (into, out) =
+                    (a.number("in", -STEEPEST, STEEPEST)?, a.number("out", -STEEPEST, STEEPEST)?);
+                let (broken, reset) = (a.flag("broken")?, a.flag("reset")?.unwrap_or(false));
+                let list = named(a)?;
+                // The handles as they are now, worked out ones included, before any key is taken out.
+                let mut now = Vec::new();
+                for (t, p, f) in &list {
+                    let row = self.doc.stage.timeline.row(*t);
+                    let layer = row.and_then(|r| r.layers.iter().find(|l| l.property == *p));
+                    let found =
+                        layer.and_then(|l| l.index(*f).map(|j| (l.slope(j, true), l.slope(j, false))));
+                    now.push(found.ok_or_else(|| {
+                        CommandError::refused(format!("there is no key of {p} on frame {f}"))
+                    })?);
+                }
+                for ((t, p, mut k), (was_in, was_out)) in self.take_keys(&list)?.into_iter().zip(now) {
+                    k.slopes = if reset {
+                        None
+                    } else {
+                        let mut h = k.slopes.unwrap_or(Slopes { into: was_in, out: was_out, broken: false });
+                        if let Some(b) = broken {
+                            if h.broken && !b {
+                                // Joined again: both take the middle way.
+                                h.into = std::array::from_fn(|i| (h.into[i] + h.out[i]) * 0.5);
+                                h.out = h.into;
+                            }
+                            h.broken = b;
+                        }
+                        let i = part.min(2);
+                        if let Some(v) = into {
+                            h.into[i] = v;
+                            if !h.broken {
+                                h.out[i] = v;
+                            }
+                        }
+                        if let Some(v) = out {
+                            h.out[i] = v;
+                            if !h.broken {
+                                h.into[i] = v;
+                            }
+                        }
+                        Some(h)
+                    };
+                    self.layer_mut(t, &p)?.put(k);
+                }
+                nothing()
             })(),
             "timeline.key-way" => (|| {
                 let way = a
@@ -683,6 +748,7 @@ impl Session {
                             frame,
                             value: v,
                             way: way.unwrap_or(Way::Cubic),
+                            slopes: None,
                         });
                     }
                     let t = &mut self.doc.stage.timeline;
@@ -787,6 +853,38 @@ impl Session {
         Some(match id {
             "timeline.list" => Ok(self.timeline_list()),
             "timeline.film" => Ok(self.film_json()),
+            "timeline.curve" => (|| {
+                let (t, p) = (
+                    target(a)?,
+                    a.text("property")?.ok_or_else(|| CommandError::bad("'property' is needed"))?,
+                );
+                let property = self.property(t, p)?;
+                let row = self.doc.stage.timeline.row(t);
+                let layer = row.and_then(|r| r.layers.iter().find(|l| l.property == p));
+                let layer = layer.ok_or_else(|| CommandError::refused("that layer has no keys"))?;
+                let (from, to) =
+                    (a.need_number("from", 0.0, MAX_FRAMES)?, a.need_number("to", 0.0, MAX_FRAMES)?);
+                let count = a.number("count", 2.0, 4000.0)?.unwrap_or(200.0) as usize;
+                let parts = property.parts.len();
+                let nums = |v: &[f32]| Json::Arr(v[..parts].iter().map(|&x| Json::f32(x)).collect());
+                let values = (0..count).map(|i| {
+                    let f = from + (to - from) * i as f32 / (count - 1) as f32;
+                    nums(&layer.at(f).unwrap_or([0.0; 3]))
+                });
+                let keys = layer.keys.iter().enumerate().map(|(j, k)| {
+                    Json::obj()
+                        .with("frame", Json::f32(k.frame))
+                        .with("way", Json::str(k.way.key()))
+                        .with("value", nums(&k.value))
+                        .with("in", nums(&layer.slope(j, true)))
+                        .with("out", nums(&layer.slope(j, false)))
+                        .with("own", k.slopes.is_some().into())
+                        .with("broken", k.slopes.is_some_and(|s| s.broken).into())
+                });
+                Ok(Json::obj()
+                    .with("values", Json::Arr(values.collect()))
+                    .with("keys", Json::Arr(keys.collect())))
+            })(),
             "timeline.save-camera" => {
                 let t = &self.doc.stage.timeline;
                 let row = t.row(Target::Camera);
@@ -947,7 +1045,7 @@ fn baked(l: &Layer) -> Vec<Key> {
         .map(|f| f as f32)
         .filter_map(|frame| match l.index(frame) {
             Some(i) => Some(Key { frame, ..l.keys[i] }),
-            None => l.at(frame).map(|value| Key { frame, value, way: Way::Linear }),
+            None => l.at(frame).map(|value| Key { frame, value, way: Way::Linear, slopes: None }),
         })
         .collect()
 }
