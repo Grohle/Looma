@@ -2947,13 +2947,16 @@ mod tests {
             let near = before.iter().map(|q| q.distance(hem)).fold(f32::INFINITY, f32::min);
             assert!(near < 4.0, "{solver}: the hem is {near} mm from its binding");
             run(&mut s, "binding.update", &format!(r#"{{"binding":{b},"frozen":false}}"#));
-            run(&mut s, "sim.step", r#"{"frames":60}"#);
+            // A third of a second of falling: the hem meets the floor at half a second, nearly 4 m/s, and how
+            // cloth settles after that is chaos the binding has no part in (two plain pieces fail to settle
+            // there once in twenty sizes of mesh, with or without one).
+            run(&mut s, "sim.step", r#"{"frames":20}"#);
             let (lo, _) = bounds(&strip(&s, b));
             assert!(lo.y < before[2].y - 20.0, "{solver}: free, it falls: {}", lo.y);
-            // Still sewn on: every point of its middle row near the edge.
+            // Still sewn on as it falls: its middle row on the edge.
             let fold = exact(&s, p, v2(0.0, -150.0));
             let near = strip(&s, b).iter().map(|q| q.distance(fold)).fold(f32::INFINITY, f32::min);
-            assert!(near < 6.0, "{solver}: {near} mm from the edge");
+            assert!(near < 2.0, "{solver}: {near} mm from the edge");
         }
     }
 
