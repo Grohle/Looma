@@ -237,7 +237,9 @@ function byHand(app: App): HTMLElement {
           t(`design.lay.${how}`),
           () => {
             // Laid there, and taken there at once if the garment hangs.
-            if (app.run('arrange.superimpose', { pattern: one, how }) && (app.state.cloth.seconds ?? 0) > 0) app.run('cloth.move', { patterns: [one] });
+            const laid = app.run<{ waits: boolean }>('arrange.superimpose', { pattern: one, how });
+            if (laid?.waits) app.say(t('design.layWaits'));
+            else if (laid && (app.state.cloth.seconds ?? 0) > 0) app.run('cloth.move', { patterns: [one] });
           },
           { disabled: one === undefined },
         ),

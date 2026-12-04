@@ -84,6 +84,8 @@ export const DESIGN_STRINGS = {
   'design.foldSide.left': ['Turn the left side', 'Girar el lado izquierdo'],
   'design.foldSide.right': ['Turn the right side', 'Girar el lado derecho'],
   'design.foldPick': ['Click a line inside a piece or an edge.', 'Haz clic en una línea interna de una pieza o en un borde.'],
+  'design.foldWaits': ['Folded where it hangs, its seams would tear: it starts folded, and is folded so when it is draped again.', 'Plegada donde cuelga, se romperían sus costuras: empieza plegada, y se pliega así al volver a drapear.'],
+  'design.layWaits': ['Sewn to other pieces too, it cannot be laid there where it hangs without tearing them: it starts there when the garment is draped again.', 'Cosida también a otras piezas, no puede colocarse ahí donde cuelga sin romper esas costuras: empieza ahí al volver a drapear.'],
   'design.unfold': ['Take the folds out', 'Quitar los pliegues'],
   'design.lay.over': ['Over its partner', 'Encima de su pareja'],
   'design.lay.under': ['Under its partner', 'Debajo de su pareja'],

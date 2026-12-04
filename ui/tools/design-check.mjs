@@ -204,12 +204,14 @@ async function main() {
     await run("[...document.querySelectorAll('.panel-left .row-name')].find((x) => x.textContent === 'Left sleeve')?.click()");
     await sleep(300);
     await press('Over its partner');
-    check('a sleeve is laid over the piece it is sewn to', !/sewn|not/.test(await toast()), await toast());
+    // Sewn to the front and to the back, the sleeve that hangs starts there and is laid there when draped again.
+    const laid = (text) => text === '' || /when the garment is draped again/.test(text);
+    check('a sleeve is laid over the piece it is sewn to', laid(await toast()), await toast());
     await press('Under its partner');
     await press('Beside its partner');
-    check('and under it, and beside it', !/sewn|not/.test(await toast()), await toast());
+    check('and under it, and beside it', laid(await toast()), await toast());
     await press('Swap face and back');
-    check('its face and back are swapped', (await toast()) === '' || !/refused|cannot/.test(await toast()), await toast());
+    check('its face and back are swapped', laid(await toast()), await toast());
     await picture('by-hand');
     // The mannequin grows; the garment that hangs is fitted to it again.
     await run("document.querySelector('.view-room .ov-tl [aria-label=\"Mannequin\"]')?.click()");
