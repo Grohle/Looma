@@ -32,8 +32,6 @@ pub(super) struct Working {
     guides: Option<garment::Guides>,
     /// Pieces the edit at hand turned over, face for back: each is drawn as its mirror image.
     turned: Vec<cc_core::doc::Id>,
-    /// Pieces given another start by the edit at hand that go on hanging where they are.
-    kept: Vec<cc_core::doc::Id>,
 }
 
 impl Working {
@@ -44,7 +42,6 @@ impl Working {
     pub fn forget_cloth(&mut self) {
         self.by = None;
         self.turned.clear();
-        self.kept.clear();
     }
 }
 

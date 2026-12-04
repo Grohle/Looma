@@ -19,8 +19,6 @@ pub(in crate::session) struct PutBy {
     worn: Document,
     /// Pieces turned over since: a place of one is the old place's mirror image.
     turned: Vec<Id>,
-    /// Pieces that start elsewhere now but go on hanging where they were.
-    kept: Vec<Id>,
 }
 
 /// Where the cloth is at a place of its flat pieces.
@@ -123,10 +121,9 @@ impl Session {
     /// Keeps the cloth there is, while it hangs, for the one that will be cut anew.
     pub(in crate::session) fn put_by(&mut self, before: &Document) {
         let turned = std::mem::take(&mut self.design.turned);
-        let kept = std::mem::take(&mut self.design.kept);
         let Some(cloth) = self.cloth.take() else { return };
         self.design.by =
-            (cloth.time > 0.0).then(|| PutBy { cloth, worn: before.as_worn().into_owned(), turned, kept });
+            (cloth.time > 0.0).then(|| PutBy { cloth, worn: before.as_worn().into_owned(), turned });
     }
 
     /// The pieces of the old cloth that a piece was: itself, what it was cut from, or what was cut from it.
@@ -162,8 +159,7 @@ impl Session {
         let mut hangs: Vec<(Id, Lie<'_>, bool)> = Vec::new();
         for p in &now.patterns {
             let turned = old.turned.contains(&p.id);
-            let kept = old.kept.contains(&p.id);
-            if let Some(q) = old.worn.pattern(p.id).filter(|_| !turned && !kept) {
+            if let Some(q) = old.worn.pattern(p.id).filter(|_| !turned) {
                 let moved = same_pose && p.placement != q.placement;
                 let form = |d: &Document| d.design.forms.iter().find(|f| f.0 == p.id).map(|f| f.1.clone());
                 if moved || form(&now) != form(&old.worn) {

@@ -157,11 +157,8 @@ impl Session {
             l.fold = angle;
             l.guide = false;
         }
-        // A garment that hangs is folded where it hangs, unless that would take sewn edges away from what
-        // they are sewn to: thrown across the room, the seams would tear the garment through itself.
-        // Then the fold is where the piece starts, and it is folded so when it is draped again.
-        let waits = self.hangs() && self.tears_seams(&folds);
-        if self.hangs() && !waits {
+        // A garment that hangs is folded where it hangs; seams the fold takes apart draw it back together.
+        if self.hangs() {
             for b in &folds {
                 let Some(line) = self.pattern(b.pattern)?.drawn(b.along) else { continue };
                 let put: Option<Vec<Vec3>> = self.cloth.as_ref().and_then(|cloth| {
@@ -183,23 +180,7 @@ impl Session {
                 }
             }
         }
-        Ok(Json::obj()
-            .with("left", left.into())
-            .with("folds", self.doc.design.bends.len().into())
-            .with("waits", waits.into()))
-    }
-
-    /// Whether turning these folds would move one side of a seam and not the other.
-    fn tears_seams(&self, folds: &[Bend]) -> bool {
-        let flat = |q: Vec2| v3(q.x, q.y, 0.0);
-        let moves = |e: EdgeRef, span: [f32; 2]| -> bool {
-            let Some(b) = folds.iter().find(|b| b.pattern == e.pattern) else { return false };
-            let Some(p) = self.doc.pattern(e.pattern) else { return false };
-            let (Some(line), Some(stretch)) = (p.drawn(b.along), p.line_of(e.point)) else { return false };
-            let part = geom::resample(&geom::part(&stretch, span[0], span[1]), 6);
-            part.into_iter().any(|q| turn_over(&flat, &line, b.left, b.angle, q).distance(flat(q)) > 1.0)
-        };
-        self.doc.seams.iter().any(|s| moves(s.a, s.span_a) != moves(s.b, s.span_b))
+        Ok(Json::obj().with("left", left.into()).with("folds", self.doc.design.bends.len().into()))
     }
 
     fn fold_image(&self, t: &Twin, other: Id, b: Bend) -> Option<Bend> {
@@ -401,17 +382,7 @@ impl Session {
         // Worked out while the cloth is at hand; the piece then starts there.
         let places: Vec<Vec3> = self.form_mesh(&piece)?.points.into_iter().map(laid).collect();
         self.start_at(id, places)?;
-        // Sewn to others too, it cannot be taken there where it hangs without tearing those seams: it goes
-        // on hanging, and starts there when the garment is draped again.
-        let others = self.doc.seams.iter().any(|s| {
-            let ends = [s.a.pattern, s.b.pattern];
-            ends.contains(&id) && ends.iter().any(|&p| p != id && p != on)
-        });
-        let waits = self.hangs() && others;
-        if waits {
-            self.design.kept.push(id);
-        }
-        Ok(Json::obj().with("on", on.into()).with("turned", lay.over.into()).with("waits", waits.into()))
+        Ok(Json::obj().with("on", on.into()).with("turned", lay.over.into()))
     }
 
     /// The mesh a piece's starting shape is kept by.

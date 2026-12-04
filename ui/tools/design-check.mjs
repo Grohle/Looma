@@ -204,8 +204,7 @@ async function main() {
     await run("[...document.querySelectorAll('.panel-left .row-name')].find((x) => x.textContent === 'Left sleeve')?.click()");
     await sleep(300);
     await press('Over its partner');
-    // Sewn to the front and to the back, the sleeve that hangs starts there and is laid there when draped again.
-    const laid = (text) => text === '' || /when the garment is draped again/.test(text);
+    const laid = (text) => !/cannot|refused|is not sewn/.test(text);
     check('a sleeve is laid over the piece it is sewn to', laid(await toast()), await toast());
     await press('Under its partner');
     await press('Beside its partner');

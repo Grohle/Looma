@@ -952,9 +952,8 @@ fn drafted_blocks_are_worn() {
 
 #[test]
 fn a_sewn_piece_folded_where_it_hangs_comes_to_rest() {
-    // The upper front, cut off and sewn back, turned about its side seam where it hangs would go through
-    // the body, the back and the sleeves with its seams torn open; the cloth was thrown about until it
-    // crumpled, and each frame took longer than the last.
+    // The upper front, cut off and sewn back, turned about its side seam where it hangs: it goes through
+    // the body, the back and the sleeves with its seams torn open, and is drawn back and comes to rest.
     let mut s = session();
     run(&mut s, "block.add", r#"{"block":"t-shirt"}"#);
     run(&mut s, "sim.drape", "{}");
@@ -983,38 +982,44 @@ fn a_sewn_piece_folded_where_it_hangs_comes_to_rest() {
     run(&mut s, "sim.step", r#"{"frames":10}"#);
     let side = piece(s.doc(), upper).points[0].id;
     let hung = s.cloth().unwrap().positions_mm();
-    let out = run(&mut s, "arrange.fold", &format!(r#"{{"pattern":{upper},"point":{side},"angle":261}}"#));
-    // Its seams would be torn: it starts so, and is folded so when it is draped again.
-    assert_eq!(out.get("waits").and_then(Json::as_bool), Some(true));
+    run(&mut s, "arrange.fold", &format!(r#"{{"pattern":{upper},"point":{side},"angle":261}}"#));
     assert_eq!(s.doc().design.bends.len(), 1);
     let now = s.ensure_cloth().unwrap().positions_mm();
-    assert!(now.iter().zip(&hung).all(|(p, q)| p.distance(*q) < 0.01), "it went on hanging as it was");
-    run(&mut s, "sim.step", r#"{"frames":30}"#);
+    let far = now.iter().zip(&hung).map(|(p, q)| p.distance(*q)).fold(0.0f32, f32::max);
+    assert!(far > 100.0, "it was folded where it hangs: {far}");
+    let start = std::time::Instant::now();
+    run(&mut s, "sim.step", r#"{"frames":60}"#);
+    eprintln!("60 frames in {:.2?}", start.elapsed());
     let cloth = s.cloth().unwrap();
     eprintln!("folded and hung again: speed {} strain {}", cloth.speed, cloth.mean_strain());
     assert!(cloth.speed < 600.0 && cloth.mean_strain() > -0.02, "{} {}", cloth.speed, cloth.mean_strain());
 }
 
 #[test]
-fn a_piece_sewn_to_others_too_is_laid_when_draped_again() {
-    // A sleeve is sewn to the front and to the back: laid over one of them where it hangs, its other
-    // seams would be torn and the garment thrown through itself. It goes on hanging, and starts there.
+fn a_piece_sewn_to_others_too_is_laid_where_it_hangs() {
+    // A sleeve is sewn to the front and to the back: laid over the front where it hangs, its other seams
+    // are torn open; they draw it back, and the garment comes to rest.
     let mut s = session();
     run(&mut s, "sim.settings", r#"{"particle_distance":30}"#);
     run(&mut s, "block.add", r#"{"block":"t-shirt"}"#);
     run(&mut s, "sim.step", r#"{"frames":60}"#);
     let sleeve = s.doc().patterns[2].id;
     let hung = s.cloth().unwrap().positions_mm();
-    let out = run(&mut s, "arrange.superimpose", &format!(r#"{{"pattern":{sleeve},"how":"over"}}"#));
-    assert_eq!(out.get("waits").and_then(Json::as_bool), Some(true));
+    run(&mut s, "arrange.superimpose", &format!(r#"{{"pattern":{sleeve},"how":"over"}}"#));
     assert!(s.doc().design.form(sleeve).is_some(), "it starts laid over");
-    let now = s.ensure_cloth().unwrap();
-    assert!(now.time > 0.0 && now.positions_mm().iter().zip(&hung).all(|(p, q)| p.distance(*q) < 0.01));
-    // Put back to its start, there it is.
-    run(&mut s, "sim.reset", "{}");
-    let lie = super::hang::Lie::of(s.cloth().unwrap(), &[sleeve]).unwrap();
+    // Cut anew, the cloth goes on hanging, but for the sleeve, which is where it was laid.
+    s.ensure_cloth().unwrap();
     let start = s.doc().start(piece(s.doc(), sleeve)).at(v2(0.0, 0.0));
-    assert!(lie.at(v2(0.0, 0.0)).0.distance(start) < 1.0);
+    let front = s.doc().patterns[0].id;
+    let cloth = s.cloth().unwrap();
+    let lie = super::hang::Lie::of(cloth, &[sleeve]).unwrap();
+    assert!(cloth.time > 0.0 && lie.at(v2(0.0, 0.0)).0.distance(start) < 1.0);
+    let at = super::hang::Lie::of(cloth, &[front]).unwrap().at(v2(0.0, 0.0)).0;
+    assert!(hung.iter().any(|p| p.distance(at) < 20.0), "the front hangs where it hung");
+    run(&mut s, "sim.step", r#"{"frames":90}"#);
+    let cloth = s.cloth().unwrap();
+    eprintln!("laid over and hung again: speed {} strain {}", cloth.speed, cloth.mean_strain());
+    assert!(cloth.speed < 600.0 && cloth.mean_strain() > -0.02, "{} {}", cloth.speed, cloth.mean_strain());
 }
 
 /// The garment the browser check had made when it hung: a T-shirt with its front cut and sewn back, a
