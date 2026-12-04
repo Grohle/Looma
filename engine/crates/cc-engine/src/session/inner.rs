@@ -874,10 +874,10 @@ impl Session {
             let c = &mut p.cutting;
             let take = |n: &Id| edges.contains(n);
             marks.notches = c.notches.iter().filter(|n| take(&n.point)).cloned().collect();
-            marks.allowances = c.allowances.iter().filter(|w| take(&w.0)).cloned().collect();
+            marks.allowances = c.allowances.iter().filter(|w| take(&w.point)).cloned().collect();
             marks.notes = c.notes.iter().filter(|n| there(n.at)).cloned().collect();
             c.notches.retain(|n| !take(&n.point));
-            c.allowances.retain(|w| !take(&w.0));
+            c.allowances.retain(|w| !take(&w.point));
             c.notes.retain(|n| !there(n.at));
         }
         if let Some(p) = self.doc.pattern_mut(to) {

@@ -340,6 +340,108 @@ function cutting(app: App, p: PatternData): HTMLElement {
   );
 }
 
+/** A note picked on the table: its words, its turn and its place, and a copy or its removal. */
+function note(app: App, p: PatternData, id: number): HTMLElement[] {
+  const n = p.cutting?.notes.find((x) => x.id === id);
+  if (!n) return [];
+  const set = (args: Record<string, unknown>) => app.run('note.update', { note: n.id, ...args });
+  return [
+    section(
+      t('note.title'),
+      field(t('note.text'), textField(n.text, (text) => text.trim() && set({ text }))),
+      field(
+        t('note.place'),
+        h(
+          'span',
+          { class: 'row' },
+          numberField(n.at[0], { min: -10000, max: 10000, unit: 'mm' }, (x) => set({ x })),
+          numberField(n.at[1], { min: -10000, max: 10000, unit: 'mm' }, (y) => set({ y })),
+        ),
+      ),
+      field(t('note.angle'), numberField(n.angle, { min: -360, max: 360, unit: '°' }, (angle) => set({ angle }))),
+      h(
+        'div',
+        { class: 'row' },
+        button(t('note.duplicate'), () => app.run('note.duplicate', { note: n.id }), { icon: 'duplicate' }),
+        button(t('common.delete'), () => app.run('note.delete', { note: n.id }), { icon: 'trash' }),
+      ),
+      h('p', { class: 'muted' }, t('note.hint')),
+    ),
+  ];
+}
+
+/** A notch picked on the table: its shape and the details that place it. */
+function notch(app: App, p: PatternData, id: number): HTMLElement[] {
+  const n = p.cutting?.notches.find((x) => x.id === id);
+  if (!n) return [];
+  const set = (args: Record<string, unknown>) => app.run('notch.update', { notch: n.id, ...args });
+  return [
+    section(
+      t('notch.title'),
+      field(t('common.name'), textField(n.name, (name) => set({ name }))),
+      field(
+        t('notch.shape'),
+        select((['slit', 'wedge', 'tee', 'box'] as const).map((v) => ({ value: v, label: t(`notch.${v}`) })), n.shape, (shape) => set({ shape })),
+      ),
+      field(t('notch.angle'), numberField(n.angle, { min: -80, max: 80, unit: '°' }, (angle) => set({ angle }))),
+      field(t('notch.length'), numberField(n.length, { min: 0.5, max: 100, unit: 'mm' }, (length) => set({ length }))),
+      field(t('notch.place'), numberField(n.at * 100, { min: 0, max: 100, digits: 1, unit: '%' }, (v) => set({ at: v / 100 }))),
+      field(
+        t('notch.direction'),
+        select(
+          (['center', 'first', 'second'] as const).map((v) => ({ value: v, label: t(`notch.direction.${v}`) })),
+          n.direction,
+          (direction) => set({ direction }),
+        ),
+        t('notch.directionHint'),
+      ),
+      field(
+        t('notch.placement'),
+        select(
+          (['point', 'seamline', 'point-perpendicular', 'allowance-perpendicular'] as const).map((v) => ({ value: v, label: t(`notch.placement.${v}`) })),
+          n.placement,
+          (placement) => set({ placement }),
+        ),
+        t('notch.placementHint'),
+      ),
+      field(t('notch.flip'), toggle(n.flip, (flip) => set({ flip }), t('notch.flip'))),
+      h(
+        'div',
+        { class: 'row' },
+        button(t('notch.addPoint'), () => app.run('notch.add-point', { notch: n.id })),
+        n.wedge.length > 0 ? button(t('notch.restore'), () => app.run('notch.restore-wedge', { notch: n.id })) : null,
+        button(t('common.delete'), () => app.run('notch.delete', { notch: n.id }), { icon: 'trash' }),
+      ),
+      h('p', { class: 'muted' }, t('notch.hint')),
+    ),
+  ];
+}
+
+/** A production symbol picked on the table. */
+function symbol(app: App, p: PatternData, id: number): HTMLElement[] {
+  const s = p.cutting?.symbols.find((x) => x.id === id);
+  if (!s) return [];
+  const set = (args: Record<string, unknown>) => app.run('symbol.update', { symbol: s.id, ...args });
+  return [
+    section(
+      t('symbol.title'),
+      field(t('common.name'), textField(s.name, (name) => set({ name }))),
+      field(
+        t('symbol.line'),
+        select(
+          (['place-on-fold', 'grain'] as const).map((v) => ({ value: v, label: t(`symbol.line.${v}`) })),
+          s.line,
+          (line) => set({ line }),
+        ),
+      ),
+      field(t('notch.place'), numberField(s.at * 100, { min: 0, max: 100, digits: 1, unit: '%' }, (v) => set({ at: v / 100 }))),
+      field(t('notch.flip'), toggle(s.flip, (flip) => set({ flip }), t('notch.flip'))),
+      h('div', { class: 'row' }, button(t('common.delete'), () => app.run('symbol.delete', { symbol: s.id }), { icon: 'trash' })),
+      h('p', { class: 'muted' }, t('symbol.hint')),
+    ),
+  ];
+}
+
 function pattern(app: App, p: PatternData): HTMLElement[] {
   const g = app.state.garment;
   const flat = app.state.shapes.find((s) => s.pattern === p.id)?.edges.flat() ?? [];
@@ -519,10 +621,21 @@ function edge(app: App, p: PatternData, pointId: number): HTMLElement[] {
     section(
       t('edge.marks'),
       field(t('edge.allowance'), lengthField(app, p.cutting?.allowances.find((x) => x.point === pointId)?.width ?? 0, { min: 0, max: 200 }, (width) => app.run('edge.set-allowance', { ...ref, width }))),
+      field(
+        t('edge.corner'),
+        select(
+          (['extension', 'perpendicular'] as const).map((v) => ({ value: v, label: t(`allowanceCorner.${v}`) })),
+          p.cutting?.allowances.find((x) => x.point === pointId)?.corner ?? 'extension',
+          (corner) => app.run('allowance.set', { ...ref, corner }),
+        ),
+        t('edge.cornerHint'),
+      ),
       h(
         'div',
         { class: 'row' },
         button(t('edge.notch'), () => app.run('notch.add', { ...ref })),
+        button(t('edge.notchAtPoint'), () => app.run('notch.add-at-point', { ...ref })),
+        button(t('edge.symbol'), () => app.run('symbol.add', { ...ref })),
         button(t('edge.dart'), () => app.run('edge.add-dart', { ...ref, width: 20, depth: 80 })),
         button(t('edge.unfold'), () => app.run('pattern.unfold', { ...ref })),
         button(t('edge.level'), () => app.run('pattern.level', { ...ref, to: 'x' })),
@@ -732,6 +845,9 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string], r
     else if (s?.kind === 'pattern' && p) [content, heading] = [pattern(app, p), p.name];
     else if (s?.kind === 'point' && p) [content, heading] = [point(app, p, s.point), t('point.title')];
     else if (s?.kind === 'edge' && p) [content, heading] = [edge(app, p, s.point), t('edge.title')];
+    else if (s?.kind === 'note' && p) [content, heading] = [note(app, p, s.id), t('note.title')];
+    else if (s?.kind === 'notch' && p) [content, heading] = [notch(app, p, s.id), t('notch.title')];
+    else if (s?.kind === 'symbol' && p) [content, heading] = [symbol(app, p, s.id), t('symbol.title')];
     else if (s?.kind === 'line' && p) {
       const found = p.inner?.find((x) => x.id === s.id);
       if (found) [content, heading] = [line(app, found, p), t(found.closed ? 'line.shape' : 'line.title')];

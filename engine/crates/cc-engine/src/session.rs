@@ -33,6 +33,7 @@ mod inner;
 mod layers;
 pub mod library;
 mod modular;
+mod pattern_info;
 mod picking;
 pub(crate) mod production;
 #[cfg(test)]
@@ -1464,6 +1465,7 @@ impl Session {
             other => self
                 .edit_sewing(other, a)
                 .or_else(|| self.edit_drafting(other, a))
+                .or_else(|| self.edit_pattern_info(other, a))
                 .or_else(|| self.edit_avatar(other, a))
                 .or_else(|| self.edit_trims(other, a))
                 .or_else(|| self.edit_wares(other, a))
@@ -1662,6 +1664,7 @@ impl Session {
             other => self
                 .query_trims(other, a)
                 .or_else(|| self.query_wares(other, a))
+                .or_else(|| self.query_pattern_info(other, a))
                 .or_else(|| self.query_picking(other, a))
                 .or_else(|| self.query_tacks(other, a))
                 .or_else(|| self.query_sewing(other, a))
@@ -1933,7 +1936,13 @@ fn mirror_pattern(p: &mut Pattern, horizontal: bool) -> Vec<(Id, Id)> {
     for n in p.cutting.notches.iter_mut() {
         (n.point, n.at, n.angle) = (now(n.point), 1.0 - n.at, -n.angle);
     }
-    p.cutting.allowances.iter_mut().for_each(|w| w.0 = now(w.0));
+    for s in p.cutting.symbols.iter_mut() {
+        (s.point, s.at) = (now(s.point), 1.0 - s.at);
+    }
+    for n in p.cutting.notes.iter_mut() {
+        n.angle = -n.angle;
+    }
+    p.cutting.allowances.iter_mut().for_each(|w| w.point = now(w.point));
     p.cutting.grain = -p.cutting.grain;
     p.move_inner(m);
     for l in p.inner.iter_mut().filter(|l| l.closed) {

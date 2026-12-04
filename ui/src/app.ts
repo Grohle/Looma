@@ -24,6 +24,9 @@ export type Selection =
   | { kind: 'edge'; pattern: number; point: number }
   | { kind: 'seam'; id: number }
   | { kind: 'line'; pattern: number; id: number }
+  | { kind: 'note'; pattern: number; id: number }
+  | { kind: 'notch'; pattern: number; id: number }
+  | { kind: 'symbol'; pattern: number; id: number }
   | { kind: 'fabric'; id: number }
   | { kind: 'prop'; id: number }
   | { kind: 'pin'; id: number }
@@ -35,7 +38,7 @@ export type Selection =
   | null;
 
 /** The tools of the pattern table, with the names and keys a drawing program gives them. */
-export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'trim', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
+export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'note', 'notch', 'symbol', 'allowance', 'trim', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
 export type Tool = (typeof TOOLS)[number];
 export type Layout = 'both' | 'table' | 'room' | 'nest' | 'render';
 export type Theme = 'dark' | 'light' | 'system';
@@ -331,6 +334,9 @@ export class App {
       ((s.kind === 'pattern' && !pattern(s.id)) ||
         ((s.kind === 'point' || s.kind === 'edge') && !points(pattern(s.pattern)).some((p) => p.id === s.point)) ||
         (s.kind === 'line' && !pattern(s.pattern)?.inner?.some((l) => l.id === s.id)) ||
+        (s.kind === 'note' && !pattern(s.pattern)?.cutting?.notes.some((n) => n.id === s.id)) ||
+        (s.kind === 'notch' && !pattern(s.pattern)?.cutting?.notches.some((n) => n.id === s.id)) ||
+        (s.kind === 'symbol' && !pattern(s.pattern)?.cutting?.symbols.some((x) => x.id === s.id)) ||
         (s.kind === 'seam' && !g.seams.some((x) => x.id === s.id)) ||
         (s.kind === 'fabric' && !g.fabrics.some((x) => x.id === s.id)) ||
         ((s.kind === 'graphic' || s.kind === 'graphicStyle' || s.kind === 'print') && artGone(g.artwork, s)) ||

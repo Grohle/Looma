@@ -739,6 +739,9 @@ async function boot(): Promise<void> {
       else if (x?.kind === 'pin') for (const pin of [x.id, ...app.ui.also]) app.run('pin.delete', { pin });
       else if (x?.kind === 'tack') app.run('tack.delete', { tack: x.id });
       else if (x?.kind === 'line') app.run('line.delete', { line: x.id });
+      else if (x?.kind === 'note') app.run('note.delete', { note: x.id });
+      else if (x?.kind === 'notch') app.run('notch.delete', { notch: x.id });
+      else if (x?.kind === 'symbol') app.run('symbol.delete', { symbol: x.id });
       else if (x?.kind === 'edge') app.run('edge.set-curve', { pattern: x.pattern, point: x.point, through: [] });
     }
   });

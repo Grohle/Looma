@@ -3,7 +3,9 @@
 
 use super::Session;
 use crate::command::{Args, CommandError, CommandResult};
-use cc_core::doc::{limits, reverse, Cutting, EdgeRef, Id, Inner, Notch, Pattern, Point, Seam};
+use cc_core::doc::{
+    limits, reverse, Allowance, Cutting, EdgeRef, Id, Inner, Notch, Pattern, Point, Seam, Symbol,
+};
 use cc_core::geom;
 use cc_core::json::Json;
 use cc_core::math::{v2, Vec2};
@@ -132,7 +134,12 @@ impl Session {
                     for n in marks.notches.iter().filter(|n| n.point == from) {
                         cutting.notches.push(Notch { id: self.doc.new_id(), point: point.id, ..n.clone() });
                     }
-                    cutting.allowances.extend(sources[k].allowance(from).map(|w| (point.id, w)));
+                    for s in marks.symbols.iter().filter(|s| s.point == from) {
+                        cutting.symbols.push(Symbol { id: self.doc.new_id(), point: point.id, ..s.clone() });
+                    }
+                    cutting.allowances.extend(
+                        sources[k].allowance_at(from).map(|a| Allowance { point: point.id, ..a.clone() }),
+                    );
                 }
                 let name = self.next_name(&base.name);
                 let id = self.piece_from(base.id, points, name)?;
@@ -588,7 +595,8 @@ impl Session {
             self.doc.elastics.iter_mut().for_each(|e| moved(&mut e.edge));
             let p = self.pattern_mut(id)?;
             p.cutting.notches.iter_mut().filter(|x| x.point == far_id).for_each(|x| x.point = near_id);
-            p.cutting.allowances.iter_mut().filter(|x| x.0 == far_id).for_each(|x| x.0 = near_id);
+            p.cutting.symbols.iter_mut().filter(|x| x.point == far_id).for_each(|x| x.point = near_id);
+            p.cutting.allowances.iter_mut().filter(|x| x.point == far_id).for_each(|x| x.point = near_id);
         }
         if sewn {
             let id_seam = self.doc.new_id();

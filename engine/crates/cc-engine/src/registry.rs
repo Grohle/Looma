@@ -52,6 +52,31 @@ const TACK: Param = req("tack", ParamKind::Id, "The tack's id.", "El id de la pu
 const NOTCH: Param = req("notch", ParamKind::Id, "The notch's id.", "El id del piquete.");
 const LINE: Param = req("line", ParamKind::Id, "The inner line's id.", "El id de la línea interna.");
 const NOTE: Param = req("note", ParamKind::Id, "The note's id.", "El id de la nota.");
+const SYMBOL: Param = req("symbol", ParamKind::Id, "The symbol's id.", "El id del símbolo.");
+const NOTCH_DIRECTION: Param = opt(
+    "direction",
+    ParamKind::Choice(cc_core::doc::NotchDirection::KEYS),
+    "At a corner, midway between the two edges or leaning to one.",
+    "En una esquina, entre los dos bordes o hacia uno de ellos.",
+);
+const NOTCH_PLACEMENT: Param = opt(
+    "placement",
+    ParamKind::Choice(cc_core::doc::NotchPlacement::KEYS),
+    "Where it is drawn when the edge has a seam allowance.",
+    "Dónde se dibuja cuando el borde tiene margen de costura.",
+);
+const ALLOWANCE_CORNER: Param = opt(
+    "corner",
+    ParamKind::Choice(cc_core::doc::AllowanceCorner::KEYS),
+    "How the allowance turns the corner.",
+    "Cómo gira el margen en la esquina.",
+);
+const SYMBOL_LINE: Param = opt(
+    "line",
+    ParamKind::Choice(cc_core::doc::SymbolLine::KEYS),
+    "What the symbol says.",
+    "Lo que dice el símbolo.",
+);
 const PATTERNS: Param = req("patterns", ParamKind::Ids, "The patterns' ids.", "Los ids de los patrones.");
 const DIV_PARTS: Param =
     opt("parts", ParamKind::Integer, "In this many equal parts.", "En tantas partes iguales.");
@@ -999,9 +1024,10 @@ pub const COMMANDS: &[CommandSpec] = &[
         ["Marks an edge at exact places: in equal parts, every so many millimetres, or at a length or a ratio.", "Marca un borde en puntos exactos: en partes iguales, cada tantos milímetros, o a una longitud o proporción."],
         [PATTERN, POINT, DIV_PARTS, DIV_EVERY, DIV_FIRST, DIV_RATIO, DIV_BACK, NOTCH_SHAPE, NOTCH_LENGTH], ["pattern-info.notch.create-by-values", "pattern-info.notch.place-by-value"]),
     command!("notch.update", Edit, ["Edit notch", "Editar piquete"],
-        ["Moves a notch along its edge or changes its mark.", "Mueve un piquete por su borde o cambia su marca."],
-        [NOTCH, opt("at", ParamKind::Number, "Where on the edge, 0 to 1.", "Dónde en el borde, de 0 a 1."), NOTCH_SHAPE, NOTCH_LENGTH, opt("angle", ParamKind::Angle, "Degrees from square to the edge.", "Grados respecto a la perpendicular al borde."), NAME_OPT],
-        ["pattern-info.notch.move", "pattern-info.notch.length", "pattern-info.notch-property.type", "pattern-info.notch-property.length", "pattern-info.notch-property.angle", "pattern-info.notch-property.name"]),
+        ["Moves a notch along its edge or changes its mark, side, corner direction or place in the allowance.", "Mueve un piquete por su borde o cambia su marca, lado, dirección en la esquina o lugar en el margen."],
+        [NOTCH, opt("at", ParamKind::Number, "Where on the edge, 0 to 1.", "Dónde en el borde, de 0 a 1."), NOTCH_SHAPE, NOTCH_LENGTH, opt("angle", ParamKind::Angle, "Degrees from square to the edge.", "Grados respecto a la perpendicular al borde."), NAME_OPT,
+         opt("flip", ParamKind::Bool, "Draw it on the other side of the edge.", "Dibujarlo al otro lado del borde."), NOTCH_DIRECTION, NOTCH_PLACEMENT],
+        ["pattern-info.notch.move", "pattern-info.notch.length", "pattern-info.notch-property.type", "pattern-info.notch-property.length", "pattern-info.notch-property.angle", "pattern-info.notch-property.name", "pattern-info.notch.properties", "pattern-info.notch-property.flip", "pattern-info.notch-property.direction", "pattern-info.notch-property.placement"]),
     command!("notch.delete", Edit, ["Remove notch", "Quitar piquete"],
         ["Removes a notch.", "Quita un piquete."], [NOTCH], ["pattern-info.notch.delete"]),
     command!("note.add", Edit, ["Write on a pattern", "Escribir en un patrón"],
@@ -1012,6 +1038,45 @@ pub const COMMANDS: &[CommandSpec] = &[
         [NOTE, opt("text", ParamKind::Text, "The text.", "El texto."), opt("x", ParamKind::Length, "Where on the pattern, x.", "Dónde en el patrón, x."), opt("y", ParamKind::Length, "Where on the pattern, y.", "Dónde en el patrón, y."), opt("angle", ParamKind::Angle, "Its turn.", "Su giro.")], ["pattern-info.annotation.edit", "pattern-info.annotation.rotate"]),
     command!("note.delete", Edit, ["Remove note", "Quitar nota"],
         ["Removes a note.", "Quita una nota."], [NOTE], ["pattern-info.annotation.delete"]),
+    // ---- annotations, notches, symbols and allowances of a piece (session/pattern_info.rs) ----
+    command!("note.duplicate", Edit, ["Duplicate note", "Duplicar nota"],
+        ["Copies a note and places it where asked, or a little beside the original.", "Copia una nota y la coloca donde se pida, o un poco al lado de la original."],
+        [NOTE, opt("x", ParamKind::Length, "Where the copy goes on the pattern, x.", "Dónde va la copia en el patrón, x."), opt("y", ParamKind::Length, "And y.", "Y y.")], ["pattern-info.annotation.copy-paste"]),
+    command!("note.move", Edit, ["Move note", "Mover nota"],
+        ["Moves a note on its pattern by a distance.", "Mueve una nota por su patrón una distancia."],
+        [NOTE, req("dx", ParamKind::Length, "Across.", "A lo ancho."), req("dy", ParamKind::Length, "Up.", "A lo alto.")], ["pattern-info.select-move-annotation"]),
+    command!("notch.add-at-point", Edit, ["Notch a corner", "Piquete en una esquina"],
+        ["Puts a notch exactly on a corner of the outline.", "Pone un piquete exactamente en una esquina del contorno."],
+        [PATTERN, POINT, NOTCH_SHAPE, NOTCH_LENGTH], ["pattern-info.notch.add-at-point"]),
+    command!("notch.add-point", Edit, ["Point at a notch", "Punto en un piquete"],
+        ["Inserts a straight outline point where a notch is, and keeps the notch on it.", "Inserta un punto recto del contorno donde está un piquete, y mantiene el piquete en él."],
+        [NOTCH], ["pattern-info.notch.add-point"]),
+    command!("notch.flat-auto", Edit, ["Flatten wedge notches", "Aplanar piquetes en cuña"],
+        ["Finds the small wedge cut-outs of an outline and replaces each by a straight edge with a standard notch.", "Busca las pequeñas aberturas en cuña del contorno y sustituye cada una por un borde recto con un piquete estándar."],
+        [PATTERN], ["pattern-info.notch-convert.flat-auto"]),
+    command!("notch.flat-selected", Edit, ["Flatten these wedge points", "Aplanar estos puntos de cuña"],
+        ["Replaces the outline points chosen as a wedge by a straight edge with a standard notch.", "Sustituye los puntos del contorno elegidos como cuña por un borde recto con un piquete estándar."],
+        [PATTERN, req("points", ParamKind::Ids, "The points of the wedge, in order.", "Los puntos de la cuña, en orden.")], ["pattern-info.notch-convert.flat-selected"]),
+    command!("notch.restore-wedge", Edit, ["Rebuild wedge notch", "Reconstruir piquete en cuña"],
+        ["Turns a flattened notch back into the wedge cut it came from.", "Devuelve un piquete aplanado a la cuña de la que vino."],
+        [NOTCH], ["pattern-info.notch-convert.wedge"]),
+    command!("notch.pick", Query, ["Notch under a place", "Piquete en un lugar"],
+        ["The notch of a piece nearest a place of the pattern, within a distance.", "El piquete de una pieza más cercano a un lugar del patrón, dentro de una distancia."],
+        [PATTERN, req("x", ParamKind::Length, "The place, x.", "El lugar, x."), req("y", ParamKind::Length, "And y.", "Y y."), opt("reach", ParamKind::Length, "How near, 6 mm if not given.", "Cuán cerca, 6 mm si no se da.")], ["pattern-info.notch.select"]),
+    command!("symbol.add", Edit, ["Add pattern symbol", "Añadir símbolo de patrón"],
+        ["Puts a production symbol, such as place on fold, on an edge.", "Pone un símbolo de producción, como al doblez, en un borde."],
+        [PATTERN, POINT, opt("at", ParamKind::Number, "Where on the edge, 0 to 1.", "Dónde en el borde, de 0 a 1."), SYMBOL_LINE, NAME_OPT, opt("flip", ParamKind::Bool, "The other side of an inner line.", "El otro lado de una línea interna.")], ["pattern-info.symbol.create"]),
+    command!("symbol.update", Edit, ["Edit pattern symbol", "Editar símbolo de patrón"],
+        ["Changes a symbol's shape, place, name or side.", "Cambia la forma, el lugar, el nombre o el lado de un símbolo."],
+        [SYMBOL, opt("at", ParamKind::Number, "Where on the edge, 0 to 1.", "Dónde en el borde, de 0 a 1."), SYMBOL_LINE, NAME_OPT, opt("flip", ParamKind::Bool, "The other side of an inner line.", "El otro lado de una línea interna.")], ["pattern-info.pattern-symbol.line-type", "pattern-info.pattern-symbol.properties"]),
+    command!("symbol.delete", Edit, ["Remove pattern symbol", "Quitar símbolo de patrón"],
+        ["Removes a production symbol from its edge.", "Quita un símbolo de producción de su borde."], [SYMBOL], ["pattern-info.pattern-symbol.delete"]),
+    command!("symbol.pick", Query, ["Pattern symbol under a place", "Símbolo de patrón en un lugar"],
+        ["The symbol of a piece nearest a place of the pattern, within a distance.", "El símbolo de una pieza más cercano a un lugar del patrón, dentro de una distancia."],
+        [PATTERN, req("x", ParamKind::Length, "The place, x.", "El lugar, x."), req("y", ParamKind::Length, "And y.", "Y y."), opt("reach", ParamKind::Length, "How near, 8 mm if not given.", "Cuán cerca, 8 mm si no se da.")], ["pattern-info.pattern-symbol.select"]),
+    command!("allowance.set", Edit, ["Seam allowance corner", "Esquina del margen de costura"],
+        ["Sets the width and the corner construction of an edge's seam allowance, or of every edge's.", "Fija el ancho y la esquina del margen de costura de un borde, o de todos."],
+        [PATTERN, opt("point", ParamKind::Id, "Only the edge that starts here.", "Solo el borde que empieza aquí."), opt("width", ParamKind::Length, "Width; 0 removes it.", "Ancho; 0 lo quita."), ALLOWANCE_CORNER], ["pattern-info.seam-allowance.corner-type"]),
     // ---- lines inside a piece -----------------------------------------------------------------
     command!("line.add", Edit, ["Draw inner line", "Dibujar línea interna"],
         ["Draws a line, or a closed shape, inside a pattern: its points and, for each edge, two handles, in the pattern's own coordinates.", "Dibuja una línea, o una figura cerrada, dentro de un patrón: sus puntos y, por cada borde, dos tiradores, en las coordenadas del patrón."],
@@ -2624,7 +2689,7 @@ pub const COMMANDS: &[CommandSpec] = &[
          show("reference", "The outline a piece had before it was changed.", "El contorno que tenía una pieza antes de cambiarla."), show("modular", "The boxes of the structure.", "Las cajas de la estructura."), show("seam_rows", "Seams between boxes and pieces instead of those between pieces.", "Costuras entre cajas y piezas en lugar de las que hay entre piezas.")],
         ["config.display2d.show-2d-measurements", "config.display2d.show-angle", "config.display2d.show-annotations", "config.display2d.show-baselines", "config.display2d.show-grading", "config.display2d.show-grading-random-color", "config.display2d.show-grading-size",
          "config.display2d.show-grainline", "config.display2d.show-guideline", "config.display2d.show-line-length", "config.display2d.show-pattern-name", "config.display2d.show-reference-line", "config.display2d.show-ruler", "config.display2d.show-seam-allowance", "config.display2d.show-sewing",
-         "config.display2d.show-symmetric-lines", "display.show-2d-sewing", "display.show-reference-line", "preferences.grid.show-2d-grid", "modular.show-modular-sewing"]),
+         "config.display2d.show-symmetric-lines", "display.show-2d-sewing", "display.show-reference-line", "preferences.grid.show-2d-grid", "modular.show-modular-sewing", "pattern-info.annotation.show", "pattern-info.seam-allowance.show"]),
     command!("table.style", Session, ["Style of the table", "Estilo de la mesa"],
         ["How the flat pieces are filled: see-through, in their fabric, grey, a colour each, as a mesh or empty.", "Cómo se rellenan las piezas planas: translúcidas, en su tejido, grises, un color por pieza, como malla o vacías."],
         [req("style", ParamKind::Choice(crate::session::table::STYLES), "The style.", "El estilo.")],

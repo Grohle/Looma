@@ -5,9 +5,10 @@
 //! a newer version is refused rather than half understood.
 
 use crate::doc::{
-    limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, FabricInfo, Id, Inner, Look,
-    Measured, Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings,
-    Solver, Stage, Tack, TackEnd, TackLine, Taper, Twin, Unit, Weave,
+    limits, Allowance, AllowanceCorner, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric,
+    FabricInfo, Id, Inner, Look, Measured, Notch, NotchDirection, NotchPlacement, NotchShape, Note, Pattern,
+    Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings, Solver, Stage, Symbol, SymbolLine, Tack,
+    TackEnd, TackLine, Taper, Twin, Unit, Weave,
 };
 use crate::figure::{Figure, Pose, Rigging};
 use crate::json::Json;
@@ -291,6 +292,10 @@ fn cutting_json(c: &Cutting) -> Json {
             .with("length", n.length.into())
             .with("angle", n.angle.into())
             .with("name", Json::str(&n.name))
+            .with("flip", n.flip.into())
+            .with("direction", Json::str(n.direction.key()))
+            .with("placement", Json::str(n.placement.key()))
+            .with("wedge", Json::Arr(n.wedge.iter().map(|p| vec2_json(*p)).collect()))
     });
     let notes = c.notes.iter().map(|n| {
         Json::obj()
@@ -299,8 +304,21 @@ fn cutting_json(c: &Cutting) -> Json {
             .with("at", vec2_json(n.at))
             .with("angle", n.angle.into())
     });
-    let allowances =
-        c.allowances.iter().map(|(p, w)| Json::obj().with("point", (*p).into()).with("width", (*w).into()));
+    let symbols = c.symbols.iter().map(|s| {
+        Json::obj()
+            .with("id", s.id.into())
+            .with("point", s.point.into())
+            .with("at", s.at.into())
+            .with("line", Json::str(s.line.key()))
+            .with("name", Json::str(&s.name))
+            .with("flip", s.flip.into())
+    });
+    let allowances = c.allowances.iter().map(|a| {
+        Json::obj()
+            .with("point", a.point.into())
+            .with("width", a.width.into())
+            .with("corner", Json::str(a.corner.key()))
+    });
     Json::obj()
         .with("locked", c.locked.into())
         .with("grain", c.grain.into())
@@ -310,6 +328,7 @@ fn cutting_json(c: &Cutting) -> Json {
         .with("notches", Json::Arr(notches.collect()))
         .with("notes", Json::Arr(notes.collect()))
         .with("allowances", Json::Arr(allowances.collect()))
+        .with("symbols", Json::Arr(symbols.collect()))
 }
 
 fn read_cutting(o: &Obj<'_>, points: &[Point]) -> Result<Cutting, ProjectError> {
@@ -333,6 +352,15 @@ fn read_cutting(o: &Obj<'_>, points: &[Point]) -> Result<Cutting, ProjectError> 
     };
     for (i, n) in o.list("notches", limits::MAX_POINTS)?.iter().enumerate() {
         let n = Obj::new(n, format!("{}.notches[{i}]", o.path))?;
+        let wedge = n
+            .json
+            .get("wedge")
+            .and_then(Json::as_array)
+            .unwrap_or(&[])
+            .iter()
+            .enumerate()
+            .map(|(k, q)| read_vec2(q, &format!("{}.wedge[{k}]", n.path)))
+            .collect::<Result<Vec<_>, _>>()?;
         c.notches.push(Notch {
             id: n.id("id")?,
             point: edge(&n)?,
@@ -346,6 +374,20 @@ fn read_cutting(o: &Obj<'_>, points: &[Point]) -> Result<Cutting, ProjectError> 
             length: n.num_or("length", 0.5, 100.0, 5.0)?,
             angle: n.num_or("angle", -80.0, 80.0, 0.0)?,
             name: n.json.get("name").and_then(Json::as_str).unwrap_or("").chars().take(120).collect(),
+            flip: n.flag_or("flip", false)?,
+            direction: n
+                .json
+                .get("direction")
+                .and_then(Json::as_str)
+                .and_then(NotchDirection::from_key)
+                .unwrap_or(NotchDirection::Center),
+            placement: n
+                .json
+                .get("placement")
+                .and_then(Json::as_str)
+                .and_then(NotchPlacement::from_key)
+                .unwrap_or(NotchPlacement::Point),
+            wedge,
         });
     }
     for (i, n) in o.list("notes", limits::MAX_POINTS)?.iter().enumerate() {
@@ -359,7 +401,32 @@ fn read_cutting(o: &Obj<'_>, points: &[Point]) -> Result<Cutting, ProjectError> 
     }
     for (i, w) in o.list("allowances", limits::MAX_POINTS)?.iter().enumerate() {
         let w = Obj::new(w, format!("{}.allowances[{i}]", o.path))?;
-        c.allowances.push((edge(&w)?, w.num("width", 0.1, 200.0)?));
+        c.allowances.push(Allowance {
+            point: edge(&w)?,
+            width: w.num("width", 0.1, 200.0)?,
+            corner: w
+                .json
+                .get("corner")
+                .and_then(Json::as_str)
+                .and_then(AllowanceCorner::from_key)
+                .unwrap_or(AllowanceCorner::Extension),
+        });
+    }
+    for (i, s) in o.list("symbols", limits::MAX_POINTS)?.iter().enumerate() {
+        let s = Obj::new(s, format!("{}.symbols[{i}]", o.path))?;
+        c.symbols.push(Symbol {
+            id: s.id("id")?,
+            point: edge(&s)?,
+            at: s.num("at", 0.0, 1.0)?,
+            line: s
+                .json
+                .get("line")
+                .and_then(Json::as_str)
+                .and_then(SymbolLine::from_key)
+                .unwrap_or(SymbolLine::PlaceOnFold),
+            name: s.json.get("name").and_then(Json::as_str).unwrap_or("").chars().take(120).collect(),
+            flip: s.flag_or("flip", false)?,
+        });
     }
     Ok(c)
 }
@@ -859,6 +926,7 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         ids.push(pattern.id);
         ids.extend(pattern.cutting.notches.iter().map(|n| n.id));
         ids.extend(pattern.cutting.notes.iter().map(|n| n.id));
+        ids.extend(pattern.cutting.symbols.iter().map(|s| s.id));
         ids.extend(pattern.points.iter().map(|pt| pt.id));
         ids.extend(pattern.inner.iter().flat_map(|l| l.points.iter().map(|pt| pt.id).chain([l.id])));
         patterns.push(pattern);

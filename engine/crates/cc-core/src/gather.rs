@@ -146,7 +146,8 @@ impl Document {
             }
             p.cutting.notches.iter_mut().for_each(|n| (n.id, n.point) = (n.id + by, n.point + by));
             p.cutting.notes.iter_mut().for_each(|n| n.id += by);
-            p.cutting.allowances.iter_mut().for_each(|a| a.0 += by);
+            p.cutting.symbols.iter_mut().for_each(|s| (s.id, s.point) = (s.id + by, s.point + by));
+            p.cutting.allowances.iter_mut().for_each(|a| a.point += by);
         }
         for s in &mut d.seams {
             (s.id, s.group) = (s.id + by, s.group.map(|g| g + by));

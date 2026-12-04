@@ -2,7 +2,7 @@
 //! drawn as a half, and which pieces come out of one cut.
 
 use super::Session;
-use cc_core::doc::{reverse, Id, Notch, Pattern, Point, Role};
+use cc_core::doc::{reverse, Allowance, Id, Notch, Pattern, Point, Role, Symbol};
 use cc_core::geom;
 use cc_core::math::{v2, Vec2};
 use cc_core::production::{MirrorCut, OnFold};
@@ -74,7 +74,7 @@ fn half(p: &Pattern) -> Option<Pattern> {
         let id = u32::MAX - k as u32;
         out.push(Point { id, p: c.p, curve: c.controls.clone(), bezier: !c.controls.is_empty() });
         let Some(from) = p.points.get(c.stroke).map(|q| q.id) else { continue };
-        widths.extend(p.allowance(from).map(|w| (id, w)));
+        widths.extend(p.allowance_at(from).map(|a| Allowance { point: id, ..a.clone() }));
         if c.whole.is_some() {
             notches.extend(
                 p.cutting
@@ -100,7 +100,7 @@ fn on_edge(p: &Pattern, i: usize) -> Pattern {
     let mut out = p.clone();
     place(&mut out, |q| v2((q - s).dot(into), -(q - s).dot(d)));
     out.cutting.grain = 0.0;
-    out.cutting.allowances.retain(|w| w.0 != p.points[i].id);
+    out.cutting.allowances.retain(|a| a.point != p.points[i].id);
     out
 }
 
@@ -133,12 +133,16 @@ fn whole(p: &Pattern, i: usize) -> Pattern {
         Some(names.get(k + 1)?.1)
     };
     let widths = p.cutting.allowances.clone();
-    for (edge, w) in widths {
-        out.cutting.allowances.extend(image(edge).map(|e| (e, w)));
+    for w in widths {
+        out.cutting.allowances.extend(image(w.point).map(|point| Allowance { point, ..w.clone() }));
     }
     for x in p.cutting.notches.iter() {
         let Some(point) = image(x.point) else { continue };
         out.cutting.notches.push(Notch { point, at: 1.0 - x.at, angle: -x.angle, ..x.clone() });
+    }
+    for x in p.cutting.symbols.iter() {
+        let Some(point) = image(x.point) else { continue };
+        out.cutting.symbols.push(Symbol { point, at: 1.0 - x.at, ..x.clone() });
     }
     let copies: Vec<_> = p
         .inner
@@ -155,7 +159,7 @@ fn whole(p: &Pattern, i: usize) -> Pattern {
         .collect();
     out.inner.extend(copies);
     let gone = p.points[i].id;
-    out.cutting.allowances.retain(|w| w.0 != gone);
+    out.cutting.allowances.retain(|a| a.point != gone);
     out
 }
 

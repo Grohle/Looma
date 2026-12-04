@@ -3,7 +3,10 @@
 
 use super::Session;
 use crate::command::{Args, CommandError, CommandResult};
-use cc_core::doc::{limits, EdgeRef, Id, Notch, NotchShape, Note, Pattern, Point, Role, Seam, Stage};
+use cc_core::doc::{
+    limits, Allowance, AllowanceCorner, EdgeRef, Id, Notch, NotchShape, Note, Pattern, Point, Role, Seam,
+    Stage,
+};
 use cc_core::geom;
 use cc_core::json::Json;
 use cc_core::math::{v2, Vec2};
@@ -686,12 +689,12 @@ impl Session {
         whole.cutting.notes.append(&mut cutting.notes);
         // The marks of the edges that met go with them; the second piece's others come along.
         whole.cutting.notches.retain(|n| n.point != edge.point);
-        whole.cutting.allowances.retain(|(e, _)| *e != edge.point);
+        whole.cutting.allowances.retain(|a| a.point != edge.point);
         let now = |id: Id| if id == next.id { edge.point } else { id };
         let others = cutting.notches.drain(..).filter(|n| n.point != to.point);
         whole.cutting.notches.extend(others.map(|n| Notch { point: now(n.point), ..n }));
-        let others = cutting.allowances.drain(..).filter(|(e, _)| *e != to.point);
-        whole.cutting.allowances.extend(others.map(|(e, w)| (now(e), w)));
+        let others = cutting.allowances.drain(..).filter(|a| a.point != to.point);
+        whole.cutting.allowances.extend(others.map(|a| Allowance { point: now(a.point), ..a }));
         self.doc.trims.join(
             (edge, to),
             next.id,
@@ -856,9 +859,13 @@ impl Session {
         }
         let edges: Vec<Id> =
             p.points.iter().map(|q| q.id).filter(|id| only.is_none_or(|o| o == *id)).collect();
-        p.cutting.allowances.retain(|(e, _)| !edges.contains(e));
+        p.cutting.allowances.retain(|a| !edges.contains(&a.point));
         if width > 0.0 {
-            p.cutting.allowances.extend(edges.iter().map(|&e| (e, width)));
+            p.cutting.allowances.extend(edges.iter().map(|&point| Allowance {
+                point,
+                width,
+                corner: AllowanceCorner::Extension,
+            }));
         }
         Ok(Json::obj())
     }
@@ -873,15 +880,7 @@ impl Session {
             if p.cutting.notches.len() >= limits::MAX_POINTS {
                 return Err(refused("the piece already has as many notches as it can hold"));
             }
-            p.cutting.notches.push(Notch {
-                id,
-                point: edge.point,
-                at,
-                shape,
-                length,
-                angle: 0.0,
-                name: String::new(),
-            });
+            p.cutting.notches.push(Notch::new(id, edge.point, at, shape, length));
             made.push(Json::from(id));
         }
         Ok(Json::obj().with("notch", made[0].clone()).with("notches", Json::Arr(made)))
@@ -914,12 +913,18 @@ impl Session {
         let shape = a.choice("shape")?.and_then(NotchShape::from_key);
         let length = a.number("length", 0.5, 100.0)?;
         let angle = a.number("angle", -80.0, 80.0)?;
+        let flip = a.flag("flip")?;
+        let direction = a.choice("direction")?.and_then(cc_core::doc::NotchDirection::from_key);
+        let placement = a.choice("placement")?.and_then(cc_core::doc::NotchPlacement::from_key);
         let name = a.text("name")?.map(|t| t.chars().take(120).collect::<String>());
         let n = self.notch_mut(a.need_id("notch")?)?;
         n.at = at.unwrap_or(n.at);
         n.shape = shape.unwrap_or(n.shape);
         n.length = length.unwrap_or(n.length);
         n.angle = angle.unwrap_or(n.angle);
+        n.flip = flip.unwrap_or(n.flip);
+        n.direction = direction.unwrap_or(n.direction);
+        n.placement = placement.unwrap_or(n.placement);
         if let Some(name) = name {
             n.name = name;
         }

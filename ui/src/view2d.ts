@@ -155,6 +155,8 @@ export class View2d {
     | { kind: 'turn'; id: number; start: number; angle: number; gesture: string }
     | { kind: 'pattern'; id: number; last: P; gesture: string; moved: boolean }
     | { kind: 'line'; pattern: number; id: number; last: P; gesture: string; moved: boolean }
+    | { kind: 'note'; pattern: number; id: number; last: P; gesture: string; moved: boolean }
+    | { kind: 'notch'; pattern: number; id: number }
     | { kind: 'box'; from: P; to: P }
     | null = null;
   /** The piece being drawn with the pen, in table coordinates; on which piece, when it is a line inside one. */
@@ -361,6 +363,32 @@ export class View2d {
   }
 
   // ---- hit testing --------------------------------------------------------------------------
+
+  /** The note under a place on the table, if any. */
+  private noteAt(q: P): { pattern: number; id: number } | null {
+    const reach = 14 / this.scale;
+    for (const p of [...this.app.state.garment.patterns].reverse()) {
+      if (p.cutting?.locked) continue;
+      for (const n of p.cutting?.notes ?? []) {
+        if (dist(toTable(p, n.at), q) <= reach) return { pattern: p.id, id: n.id };
+      }
+    }
+    return null;
+  }
+
+  /** The notch under a place on the table, found by the engine in the piece's own coordinates. */
+  private notchAt(q: P, p: PatternData): number | null {
+    const at = fromTable(p, q);
+    const found = this.app.run<{ notch: number } | null>('notch.pick', { pattern: p.id, x: at[0], y: at[1], reach: 8 / this.scale });
+    return found?.notch ?? null;
+  }
+
+  /** The symbol under a place on the table, found by the engine in the piece's own coordinates. */
+  private symbolAt(q: P, p: PatternData): number | null {
+    const at = fromTable(p, q);
+    const found = this.app.run<{ symbol: number } | null>('symbol.pick', { pattern: p.id, x: at[0], y: at[1], reach: 10 / this.scale });
+    return found?.symbol ?? null;
+  }
 
   private hit(q: P, wantParts: boolean): Hit {
     const reach = 9 / this.scale;
@@ -729,16 +757,19 @@ export class View2d {
     }
   }
 
-  /** What is marked on a piece for cutting: its allowance, grain, notches and notes. */
+  /** What is marked on a piece for cutting: its allowance, grain, notches, notes and symbols. */
   private drawMarks(p: PatternData, path: (line: P[], close?: boolean) => void): void {
     const { ctx } = this;
     const cutting = p.cutting;
     if (!cutting) return;
+    const sel = this.app.ui.selection;
+    const chosen = (kind: 'note' | 'notch' | 'symbol', id: number) => sel?.kind === kind && sel.pattern === p.id && sel.id === id;
     ctx.strokeStyle = this.ink;
     ctx.fillStyle = this.ink;
     ctx.lineWidth = 1;
     const cut = pairs(this.app.state.shapes.find((x) => x.pattern === p.id)?.cut ?? []);
-    if (cut.length > 0 && this.look.shows('allowances')) {
+    const showsAllowance = this.look.shows('allowances') || this.app.ui.tool === 'allowance';
+    if (cut.length > 0 && showsAllowance) {
       path(cut.map((q) => toTable(p, q)), true);
       ctx.globalAlpha = 0.5;
       ctx.stroke();
@@ -759,32 +790,102 @@ export class View2d {
       if (!line) continue;
       const here = partOf(line, [0, Math.max(n.at, 0.001)]).at(-1)!;
       const near = partOf(line, [Math.max(0, Math.min(n.at, 0.99)), 1]);
-      const along = Math.atan2(near[1]![1] - near[0]![1], near[1]![0] - near[0]![0]) - Math.PI / 2 + (n.angle * Math.PI) / 180;
-      const at = (out: number, side: number): P => [here[0] + Math.cos(along) * out - Math.sin(along) * side, here[1] + Math.sin(along) * out + Math.cos(along) * side];
+      let along = Math.atan2(near[1]![1] - near[0]![1], near[1]![0] - near[0]![0]) - Math.PI / 2 + (n.angle * Math.PI) / 180;
+      // At a corner the notch may lean to one of the two edges; elsewhere it is square to its own.
+      const i = p.points.findIndex((q) => q.id === n.point);
+      if (i >= 0 && (n.at <= 0.001 || n.at >= 0.999)) {
+        const before = this.edgeLine({ pattern: p.id, point: p.points[(i + p.points.length - 1) % p.points.length]!.id });
+        const after = this.edgeLine({ pattern: p.id, point: n.point });
+        const end = (x: P[] | null): number | null => (x && x.length > 1 ? Math.atan2(x.at(-1)![1] - x.at(-2)![1], x.at(-1)![0] - x.at(-2)![0]) : null);
+        const start = (x: P[] | null): number | null => (x && x.length > 1 ? Math.atan2(x[1]![1] - x[0]![1], x[1]![0] - x[0]![0]) : null);
+        const a = end(before);
+        const b = start(after);
+        if (n.direction === 'first' && a !== null) along = a - Math.PI / 2 + (n.angle * Math.PI) / 180;
+        else if (n.direction === 'second' && b !== null) along = b - Math.PI / 2 + (n.angle * Math.PI) / 180;
+        else if (a !== null && b !== null) {
+          // Midway between the two outward directions.
+          const u = [Math.cos(a - Math.PI / 2), Math.sin(a - Math.PI / 2)];
+          const v = [Math.cos(b - Math.PI / 2), Math.sin(b - Math.PI / 2)];
+          along = Math.atan2(u[1]! + v[1]!, u[0]! + v[0]!) + (n.angle * Math.PI) / 180;
+        }
+      }
+      // `flip` draws the mark on the other side of the line.
+      if (n.flip) along += Math.PI;
       const long = this.look.notchLength(n.length);
       const half = long / 2;
-      const marks: Record<typeof n.shape, P[][]> = {
-        slit: [[at(0, 0), at(-long, 0)]],
-        wedge: [[at(0, -half), at(-long, 0), at(0, half)]],
-        tee: [[at(0, 0), at(-long, 0)], [at(-long, -half), at(-long, half)]],
-        box: [[at(0, -half), at(-long, -half), at(-long, half), at(0, half)]],
+      const at = (out: number, side: number, base: P = here): P => [base[0] + Math.cos(along) * out - Math.sin(along) * side, base[1] + Math.sin(along) * out + Math.cos(along) * side];
+      const marks: Record<typeof n.shape, (base: P) => P[][]> = {
+        slit: (b) => [[at(0, 0, b), at(-long, 0, b)]],
+        wedge: (b) => [[at(0, -half, b), at(-long, 0, b), at(0, half, b)]],
+        tee: (b) => [[at(0, 0, b), at(-long, 0, b)], [at(-long, -half, b), at(-long, half, b)]],
+        box: (b) => [[at(0, -half, b), at(-long, -half, b), at(-long, half, b), at(0, half, b)]],
       };
-      ctx.lineWidth = 1.5;
-      for (const mark of marks[n.shape]) {
-        path(mark);
-        ctx.stroke();
+      const mark = (base: P) => {
+        for (const line of marks[n.shape](base)) {
+          path(line);
+          ctx.stroke();
+        }
+      };
+      const allowance = cutting.allowances.find((x) => x.point === n.point)?.width ?? 0;
+      const outward = n.flip ? -1 : 1;
+      const onAllowance: P = [here[0] + Math.cos(along) * allowance * outward, here[1] + Math.sin(along) * allowance * outward];
+      ctx.lineWidth = chosen('notch', n.id) ? 2.5 : 1.5;
+      if (n.placement === 'allowance-perpendicular' && allowance > 0) {
+        mark(onAllowance);
+      } else {
+        mark(here);
+        if (allowance > 0) {
+          // A notch is repeated on the outer edge of the seam allowance, and a seamline notch joins
+          // the two with the direction of the outline.
+          if (n.placement === 'seamline') path([here, onAllowance]);
+          mark(onAllowance);
+        }
       }
     }
-    for (const n of this.look.shows('notes') ? cutting.notes : []) {
-      const [x, y] = this.toScreen(toTable(p, n.at));
+    for (const s of this.look.shows('notes') ? cutting.notes : []) {
+      const [x, y] = this.toScreen(toTable(p, s.at));
       ctx.save();
       ctx.translate(x, y);
-      ctx.rotate((-(n.angle + p.rotation) * Math.PI) / 180);
+      ctx.rotate((-(s.angle + p.rotation) * Math.PI) / 180);
       ctx.font = '400 11px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      n.text.split('\n').forEach((text, i) => ctx.fillText(text, 0, 16 + i * 14));
+      const lines = s.text.split('\n');
+      const wide = Math.max(...lines.map((text) => ctx.measureText(text).width));
+      if (chosen('note', s.id)) {
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-wide / 2 - 4, 10, wide + 8, lines.length * 14 + 4);
+      }
+      lines.forEach((text, i) => ctx.fillText(text, 0, 16 + i * 14));
       ctx.restore();
+    }
+    for (const s of this.look.shows('notes') ? cutting.symbols : []) {
+      const line = this.edgeLine({ pattern: p.id, point: s.point });
+      if (!line || line.length < 2) continue;
+      const here = partOf(line, [0, Math.max(s.at, 0.001)]).at(-1)!;
+      const near = partOf(line, [Math.max(0, Math.min(s.at, 0.99)), 1]);
+      const tangent = Math.atan2(near[1]![1] - near[0]![1], near[1]![0] - near[0]![0]);
+      const normal = tangent - Math.PI / 2 + (s.flip ? Math.PI : 0);
+      const long = this.look.notchLength(14);
+      const head: P = [here[0] + Math.cos(normal) * long, here[1] + Math.sin(normal) * long];
+      const along = (d: number): P => [here[0] + Math.cos(tangent) * d, here[1] + Math.sin(tangent) * d];
+      ctx.lineWidth = chosen('symbol', s.id) ? 2.5 : 1.5;
+      path([here, head]);
+      ctx.stroke();
+      if (s.line === 'place-on-fold') {
+        // A fold mark: the edge, and an arrow across it.
+        path([along(-long * 0.7), along(long * 0.7)]);
+        ctx.stroke();
+        path([head, [head[0] + Math.cos(normal + 2.5) * long * 0.4, head[1] + Math.sin(normal + 2.5) * long * 0.4]]);
+        path([head, [head[0] + Math.cos(normal - 2.5) * long * 0.4, head[1] + Math.sin(normal - 2.5) * long * 0.4]]);
+        ctx.stroke();
+      } else {
+        // Straight grain: an arrow with a head at each end.
+        const back: P = [here[0] - Math.cos(normal) * long * 0.15, here[1] - Math.sin(normal) * long * 0.15];
+        path([back, [back[0] + Math.cos(normal + 2.5) * long * 0.4, back[1] + Math.sin(normal + 2.5) * long * 0.4]]);
+        path([head, [head[0] + Math.cos(normal + 2.5) * long * 0.4, head[1] + Math.sin(normal + 2.5) * long * 0.4]]);
+        ctx.stroke();
+      }
     }
   }
 
@@ -1131,6 +1232,60 @@ export class View2d {
       }
       return;
     }
+    if (tool === 'note') {
+      const found = this.noteAt(q);
+      if (found) {
+        this.app.select({ kind: 'note', pattern: found.pattern, id: found.id });
+        this.drag = { kind: 'note', pattern: found.pattern, id: found.id, last: q, gesture: app.gesture(), moved: false };
+      } else {
+        this.app.select(null);
+      }
+      return;
+    }
+    if (tool === 'notch' || tool === 'symbol') {
+      const hit = this.hit(q, true);
+      if (hit?.kind !== 'edge') {
+        this.app.select(null);
+        return;
+      }
+      const p = this.pattern(hit.pattern);
+      if (!p) return;
+      if (tool === 'notch') {
+        const found = this.notchAt(q, p);
+        if (found) {
+          this.app.select({ kind: 'notch', pattern: p.id, id: found });
+          this.drag = { kind: 'notch', pattern: p.id, id: found };
+        } else {
+          const made = this.app.run<{ notch: number }>('notch.add', { pattern: p.id, point: hit.point, at: hit.at });
+          if (made) {
+            this.app.select({ kind: 'notch', pattern: p.id, id: made.notch });
+            this.drag = { kind: 'notch', pattern: p.id, id: made.notch };
+          }
+        }
+      } else {
+        const found = this.symbolAt(q, p);
+        if (found) this.app.select({ kind: 'symbol', pattern: p.id, id: found });
+        else {
+          const made = this.app.run<{ symbol: number }>('symbol.add', { pattern: p.id, point: hit.point, at: hit.at });
+          if (made) this.app.select({ kind: 'symbol', pattern: p.id, id: made.symbol });
+        }
+      }
+      return;
+    }
+    if (tool === 'allowance') {
+      const hit = this.hit(q, true);
+      if (hit?.kind !== 'edge') {
+        this.app.select(null);
+        return;
+      }
+      const p = this.pattern(hit.pattern);
+      if (!p) return;
+      if (!p.cutting?.allowances.some((a) => a.point === hit.point)) {
+        this.app.run('edge.set-allowance', { pattern: p.id, point: hit.point, width: 10 });
+      }
+      this.app.select({ kind: 'edge', pattern: p.id, point: hit.point });
+      return;
+    }
     if (tool === 'pen' && this.path.length > 0) {
       if (this.closes(q)) {
         this.finishPath(true);
@@ -1273,6 +1428,7 @@ export class View2d {
       return 'crosshair';
     }
     if (tool === 'add') return hover?.kind === 'edge' ? 'copy' : 'default';
+    if (tool === 'note' || tool === 'notch' || tool === 'symbol' || tool === 'allowance') return 'crosshair';
     if (hover?.kind === 'point' || hover?.kind === 'inner' || hover?.kind === 'handle' || hover?.kind === 'edge') return 'pointer';
     return tool === 'direct' || tool === 'remove' || tool === 'convert' || tool === 'bend' ? 'default' : 'crosshair';
   }
@@ -1358,6 +1514,24 @@ export class View2d {
         const [a, b] = [fromTable(p, drag.last), fromTable(p, q)];
         app.run('line.move', { line: drag.id, dx: b[0] - a[0], dy: b[1] - a[1], gesture: drag.gesture }, true);
         drag.last = q;
+        return;
+      }
+      case 'note': {
+        const p = this.pattern(drag.pattern);
+        if (!p || (!drag.moved && far(drag.last) < 2)) return;
+        drag.moved = true;
+        const [a, b] = [fromTable(p, drag.last), fromTable(p, q)];
+        app.run('note.move', { note: drag.id, dx: b[0] - a[0], dy: b[1] - a[1], gesture: drag.gesture }, true);
+        drag.last = q;
+        return;
+      }
+      case 'notch': {
+        const p = this.pattern(drag.pattern);
+        const n = p?.cutting?.notches.find((x) => x.id === drag.id);
+        const line = n && this.edgeLine({ pattern: drag.pattern, point: n.point });
+        if (!line) return;
+        const near = nearestOnPolyline(q, line);
+        app.run('notch.update', { notch: drag.id, at: near.at }, true);
         return;
       }
       case 'turn': {

@@ -5,7 +5,7 @@ use crate::command::{Args, CommandError, CommandResult};
 use crate::patternin::{self, Found, Options};
 use crate::sheet::{PieceHead, Sheet};
 use crate::{mesh3d, pdf, session};
-use cc_core::doc::{limits, Id, Inner, Notch, NotchShape, Note, Pattern, Point};
+use cc_core::doc::{limits, Allowance, AllowanceCorner, Id, Inner, Notch, NotchShape, Note, Pattern, Point};
 use cc_core::geom;
 use cc_core::grade;
 use cc_core::json::Json;
@@ -376,7 +376,11 @@ impl Session {
                 let (low, high) =
                     (far.iter().copied().fold(f32::MAX, f32::min), far.iter().copied().fold(0.0, f32::max));
                 if high - low < 1.0 && (0.1..=200.0).contains(&far[1]) {
-                    piece.cutting.allowances.push((piece.points[i].id, (far[1] * 10.0).round() / 10.0));
+                    piece.cutting.allowances.push(Allowance {
+                        point: piece.points[i].id,
+                        width: (far[1] * 10.0).round() / 10.0,
+                        corner: AllowanceCorner::Extension,
+                    });
                 }
             }
         }
@@ -394,16 +398,7 @@ impl Session {
                 continue;
             }
             let Some(id) = fresh.next() else { break };
-            let (point, shape) = (piece.points[i].id, NotchShape::Slit);
-            piece.cutting.notches.push(Notch {
-                id,
-                point,
-                at: t,
-                shape,
-                length: 5.0,
-                angle: 0.0,
-                name: String::new(),
-            });
+            piece.cutting.notches.push(Notch::new(id, piece.points[i].id, t, NotchShape::Slit, 5.0));
         }
         if let Some((a, b)) = f.grain {
             let d = b - a;
@@ -463,7 +458,7 @@ mod tests {
         assert_eq!((now.name.as_str(), now.cutting.count, now.cutting.grain), ("Panel", 2, 45.0));
         assert_eq!(now.points.len(), 4);
         assert!((now.area() - was.area()).abs() < 5.0, "{} {}", now.area(), was.area());
-        assert_eq!(now.cutting.allowances.iter().map(|w| w.1).collect::<Vec<_>>(), [12.0; 4]);
+        assert_eq!(now.cutting.allowances.iter().map(|w| w.width).collect::<Vec<_>>(), [12.0; 4]);
         assert_eq!(now.cutting.notches.len(), 1);
         let notch = |q: &Pattern| {
             let n = &q.cutting.notches[0];

@@ -18,7 +18,7 @@ function onWhat(app: App): On {
   const s = app.ui.selection;
   if (!s) return 'everything';
   if (s.kind === 'pattern') return 'pattern';
-  if (s.kind === 'point' || s.kind === 'edge') return 'point';
+  if (s.kind === 'point' || s.kind === 'edge' || s.kind === 'note' || s.kind === 'notch' || s.kind === 'symbol') return 'point';
   if (s.kind === 'line') return 'line';
   if (s.kind === 'seam') return 'seam';
   if (s.kind === 'fabric') return 'fabric';

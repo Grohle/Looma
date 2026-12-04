@@ -249,8 +249,10 @@ pub struct Cutting {
     pub stage: Stage,
     pub notches: Vec<Notch>,
     pub notes: Vec<Note>,
-    /// Width of the seam allowance outside an edge, by the point the edge starts at.
-    pub allowances: Vec<(Id, f32)>,
+    /// The seam allowances, by the edge they were put on.
+    pub allowances: Vec<Allowance>,
+    /// Production marks on an edge: cut on the fold, straight grain and the like.
+    pub symbols: Vec<Symbol>,
 }
 
 impl Default for Cutting {
@@ -264,6 +266,7 @@ impl Default for Cutting {
             notches: Vec::new(),
             notes: Vec::new(),
             allowances: Vec::new(),
+            symbols: Vec::new(),
         }
     }
 }
@@ -307,6 +310,27 @@ words!(
     /// The mark a notch makes.
     NotchShape { Slit = "slit", Wedge = "wedge", Tee = "tee", Box = "box" }
 );
+words!(
+    /// Which way a notch at a corner points: midway between the two edges, or leaning to one.
+    NotchDirection { Center = "center", First = "first", Second = "second" }
+);
+words!(
+    /// How a notch is drawn across a seam allowance.
+    NotchPlacement {
+        Point = "point",
+        Seamline = "seamline",
+        PointPerpendicular = "point-perpendicular",
+        AllowancePerpendicular = "allowance-perpendicular"
+    }
+);
+words!(
+    /// How the seam allowance turns a corner.
+    AllowanceCorner { Extension = "extension", Perpendicular = "perpendicular" }
+);
+words!(
+    /// What a production symbol on an edge says.
+    SymbolLine { PlaceOnFold = "place-on-fold", Grain = "grain" }
+);
 
 /// A mark on an edge that helps two pieces meet.
 #[derive(Clone, Debug, PartialEq)]
@@ -320,6 +344,56 @@ pub struct Notch {
     /// Degrees from square to the edge.
     pub angle: f32,
     pub name: String,
+    /// Drawn to the other side of the edge.
+    pub flip: bool,
+    /// At a corner: midway between the two edges, or leaning to one.
+    pub direction: NotchDirection,
+    /// Where the mark is drawn when the edge carries a seam allowance.
+    pub placement: NotchPlacement,
+    /// The points of a wedge cut in the outline that this notch replaced, from the edge's start
+    /// to its end. Empty unless it was flattened.
+    pub wedge: Vec<Vec2>,
+}
+
+impl Notch {
+    /// A plain notch, as the tool first puts it down.
+    pub fn new(id: Id, point: Id, at: f32, shape: NotchShape, length: f32) -> Notch {
+        Notch {
+            id,
+            point,
+            at,
+            shape,
+            length,
+            angle: 0.0,
+            name: String::new(),
+            flip: false,
+            direction: NotchDirection::Center,
+            placement: NotchPlacement::Point,
+            wedge: Vec::new(),
+        }
+    }
+}
+
+/// A seam allowance: how far outside an edge it lies and how it turns the corner at that edge's
+/// start point.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Allowance {
+    pub point: Id,
+    pub width: f32,
+    pub corner: AllowanceCorner,
+}
+
+/// A production instruction drawn on an edge, such as "place on fold".
+#[derive(Clone, Debug, PartialEq)]
+pub struct Symbol {
+    pub id: Id,
+    /// The edge, by the point it starts at, and the place along it.
+    pub point: Id,
+    pub at: f32,
+    pub line: SymbolLine,
+    pub name: String,
+    /// Drawn to the other side of an inner line.
+    pub flip: bool,
 }
 
 /// A text written on a piece.
@@ -1039,8 +1113,11 @@ impl Document {
         for n in &mut p.cutting.notches {
             (n.id, n.point) = (self.new_id(), now(n.point));
         }
+        for s in &mut p.cutting.symbols {
+            (s.id, s.point) = (self.new_id(), now(s.point));
+        }
         p.cutting.notes.iter_mut().for_each(|n| n.id = self.new_id());
-        p.cutting.allowances.iter_mut().for_each(|a| a.0 = now(a.0));
+        p.cutting.allowances.iter_mut().for_each(|a| a.point = now(a.point));
         self.production.copied(original, p.id, &renamed);
     }
 
@@ -1300,8 +1377,8 @@ impl Pattern {
         (p - self.position).rotated(-self.rotation.to_radians())
     }
 
-    /// Keeps the notches and the seam allowance of an edge where they are when it is cut at share
-    /// `at`: the part after the cut is now the edge that starts at `new`.
+    /// Keeps the notches, symbols and seam allowance of an edge where they are when it is cut at
+    /// share `at`: the part after the cut is now the edge that starts at `new`.
     pub fn split_marks(&mut self, edge: Id, at: f32, new: Id) {
         for n in self.cutting.notches.iter_mut().filter(|n| n.point == edge) {
             if n.at >= at {
@@ -1311,21 +1388,37 @@ impl Pattern {
                 n.at /= at;
             }
         }
-        if let Some(&(_, width)) = self.cutting.allowances.iter().find(|(p, _)| *p == edge) {
-            self.cutting.allowances.push((new, width));
+        for s in self.cutting.symbols.iter_mut().filter(|s| s.point == edge) {
+            if s.at >= at {
+                s.point = new;
+                s.at = ((s.at - at) / (1.0 - at)).clamp(0.0, 1.0);
+            } else {
+                s.at /= at;
+            }
+        }
+        if let Some(found) = self.cutting.allowances.iter().find(|a| a.point == edge) {
+            let mut copy = found.clone();
+            copy.point = new;
+            self.cutting.allowances.push(copy);
         }
     }
 
-    /// Drops the notches and allowances of edges that are gone.
+    /// Drops the notches, symbols and allowances of edges that are gone.
     pub fn drop_dangling_marks(&mut self) {
         let points: Vec<Id> = self.points.iter().map(|p| p.id).collect();
         self.cutting.notches.retain(|n| points.contains(&n.point));
-        self.cutting.allowances.retain(|(p, _)| points.contains(p));
+        self.cutting.symbols.retain(|s| points.contains(&s.point));
+        self.cutting.allowances.retain(|a| points.contains(&a.point));
     }
 
     /// The edge's seam allowance, if it has one.
     pub fn allowance(&self, point: Id) -> Option<f32> {
-        self.cutting.allowances.iter().find(|(p, _)| *p == point).map(|(_, w)| *w)
+        self.cutting.allowances.iter().find(|a| a.point == point).map(|a| a.width)
+    }
+
+    /// The edge's seam allowance with its corner, if it has one.
+    pub fn allowance_at(&self, point: Id) -> Option<&Allowance> {
+        self.cutting.allowances.iter().find(|a| a.point == point)
     }
 
     /// The line the piece is cut along: the outline moved out by each edge's allowance. Without any
@@ -1345,6 +1438,7 @@ impl Pattern {
         for i in 0..n {
             let (before, here) = (&moved[(i + n - 1) % n], &moved[i]);
             let (a, b) = (before[before.len() - 1], here[0]);
+            let corner = self.allowance_at(self.points[i].id).map(|x| x.corner);
             if a.distance(b) > 0.01 {
                 let along = |p: Vec2, q: Vec2| (p - q).normalized();
                 let (u, v) = (along(a, before[before.len() - 2]), along(b, here[1]));
@@ -1354,8 +1448,12 @@ impl Pattern {
                     .unwrap_or(0.0)
                     .max(self.allowance(self.points[(i + n - 1) % n].id).unwrap_or(0.0));
                 let t = if cross.abs() > 0.05 { (b - a).cross(v) / cross } else { f32::INFINITY };
-                // A mitre no longer than three widths; a sharper corner is cut across.
-                if t.abs() <= 3.0 * reach {
+                // A perpendicular corner steps straight from one allowance edge to the next; an
+                // extension meets where the two move out. A mitre no longer than three widths is
+                // taken; a sharper one is cut across.
+                if corner == Some(AllowanceCorner::Perpendicular) {
+                    out.extend([a, b]);
+                } else if t.abs() <= 3.0 * reach {
                     out.push(a + u * t);
                 } else {
                     out.extend([a, b]);

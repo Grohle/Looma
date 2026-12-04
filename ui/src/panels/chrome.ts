@@ -417,6 +417,10 @@ export const TOOL_BAR: ({ tool: Tool; icon: IconName; key: string } | null)[] = 
   { tool: 'ellipse', icon: 'ellipse', key: 'L' },
   null,
   { tool: 'sew', icon: 'sew', key: 'S' },
+  { tool: 'note', icon: 'info', key: 'O' },
+  { tool: 'notch', icon: 'seam', key: 'U' },
+  { tool: 'symbol', icon: 'pieces', key: 'Y' },
+  { tool: 'allowance', icon: 'inside', key: 'C' },
   { tool: 'trim', icon: 'button', key: 'B' },
   { tool: 'texture', icon: 'texture', key: 'T' },
   { tool: 'graphic', icon: 'picture', key: 'J' },
@@ -426,7 +430,7 @@ export const TOOL_BAR: ({ tool: Tool; icon: IconName; key: string } | null)[] = 
 ];
 
 /** How many sentences explain each tool. */
-const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, trim: 1, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
+const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, note: 2, notch: 2, symbol: 2, allowance: 2, trim: 1, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
 
 /** The tools of the pattern table down its left side, and the card that says how the one in hand works. */
 export function tableOverlay(app: App, view: View2d): HTMLElement[] {

@@ -260,6 +260,7 @@ impl Session {
         }
         names.extend(old.cutting.notches.iter().zip(&q.cutting.notches).map(|(a, b)| (a.id, b.id)));
         names.extend(old.cutting.notes.iter().zip(&q.cutting.notes).map(|(a, b)| (a.id, b.id)));
+        names.extend(old.cutting.symbols.iter().zip(&q.cutting.symbols).map(|(a, b)| (a.id, b.id)));
         let mut image = new.clone();
         let mut name = |doc: &mut Document, id: &mut Id| {
             *id = *names.entry(*id).or_insert_with(|| doc.new_id());
@@ -278,7 +279,11 @@ impl Session {
             name(&mut self.doc, &mut x.point);
         }
         image.cutting.notes.iter_mut().for_each(|x| name(&mut self.doc, &mut x.id));
-        image.cutting.allowances.iter_mut().for_each(|x| name(&mut self.doc, &mut x.0));
+        for x in image.cutting.symbols.iter_mut() {
+            name(&mut self.doc, &mut x.id);
+            name(&mut self.doc, &mut x.point);
+        }
+        image.cutting.allowances.iter_mut().for_each(|x| name(&mut self.doc, &mut x.point));
         // Points put on an edge cut the seams the twin has there.
         self.split_like(old, &new, twin, to, &names);
         if twin.mirrored {

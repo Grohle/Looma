@@ -118,6 +118,19 @@ export interface NotchData {
   length: number;
   angle: number;
   name: string;
+  flip: boolean;
+  direction: 'center' | 'first' | 'second';
+  placement: 'point' | 'seamline' | 'point-perpendicular' | 'allowance-perpendicular';
+  wedge: [number, number][];
+}
+
+export interface SymbolData {
+  id: number;
+  point: number;
+  at: number;
+  line: 'place-on-fold' | 'grain';
+  name: string;
+  flip: boolean;
 }
 
 /** What a piece carries for the cutting table; absent while nothing was set. */
@@ -129,7 +142,8 @@ export interface CuttingData {
   stage: 'drafting' | 'checked' | 'final';
   notches: NotchData[];
   notes: { id: number; text: string; at: [number, number]; angle: number }[];
-  allowances: { point: number; width: number }[];
+  allowances: { point: number; width: number; corner: 'extension' | 'perpendicular' }[];
+  symbols: SymbolData[];
 }
 
 export const SLOTS = ['color', 'normal', 'roughness', 'metalness', 'opacity', 'height', 'wash'] as const;
