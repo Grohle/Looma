@@ -34,6 +34,17 @@ export async function saveText(app: App, command: string): Promise<void> {
   }
 }
 
+/** One saved view as a file of its own, named after it. */
+async function saveView(app: App, view: number): Promise<void> {
+  try {
+    const made = app.engine.execute<{ text: string; extension: string; name: string }>('view.export', { view });
+    const target = await app.host.save(`${made.name.replace(/[<>:"/\\|?*]+/g, ' ').trim() || 'view'}.${made.extension}`, made.text);
+    if (target) app.say(t('file.saved', { name: target.name }));
+  } catch (error) {
+    app.say(error instanceof Error ? error.message : String(error), true);
+  }
+}
+
 async function openText(app: App, extension: string, command: string): Promise<void> {
   try {
     const file = await app.host.openBinary([extension]);
@@ -113,11 +124,12 @@ function displayCard(app: App, view: View3d): Node[] {
           iconButton('eye', v.name, () => run('view.recall', { view: v.id })),
           textField(v.name, (name) => run('view.rename', { view: v.id, name }), t('view.rename')),
           iconButton('save', t('view.overwrite'), () => run('view.overwrite', { view: v.id })),
+          iconButton('export', t('view.exportOne'), () => void saveView(app, v.id)),
           iconButton('trash', t('view.delete'), () => run('view.delete', { view: v.id })),
         ),
       ),
       h('div', { class: 'row' }, button(t('view.add'), () => run('view.save', { display: withDisplay.checked }), { icon: 'plus' }), h('label', { class: 'check' }, withDisplay, h('span', null, t('view.withDisplay')))),
-      h('div', { class: 'row' }, button(t('view.saveFile'), () => void saveText(app, 'view.settings')), button(t('view.openFile'), () => void openText(app, 'lview', 'view.load-settings')), button(t('view.deleteAll'), () => run('view.delete-all'), { disabled: look.views.length === 0 })),
+      h('div', { class: 'row' }, button(t('view.saveFile'), () => void saveText(app, 'view.settings')), button(t('view.openFile'), () => void openText(app, 'lview', 'view.load-settings')), button(t('view.importOne'), () => void openText(app, 'lview', 'view.import')), button(t('view.deleteAll'), () => run('view.delete-all'), { disabled: look.views.length === 0 })),
     ),
     section(
       t('view.light'),

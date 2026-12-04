@@ -687,3 +687,16 @@
   width: 100%;
   object-fit: contain;
 }
+
+.sizes-caption {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.sizes-chip {
+  padding: 0 var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: var(--fs-aux);
+}

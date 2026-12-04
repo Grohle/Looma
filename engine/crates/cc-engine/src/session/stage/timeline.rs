@@ -349,7 +349,7 @@ impl Session {
         if t.rows.len() >= MAX_ROWS {
             return refused("the timeline already has as many rows as it can hold");
         }
-        t.rows.push(Row { target, on: true, layers: Vec::new() });
+        t.rows.push(Row { target, on: true, layers: Vec::new(), clips: Vec::new() });
         Ok(t.rows.last_mut().expect("it was just added"))
     }
 

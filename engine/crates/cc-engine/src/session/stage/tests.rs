@@ -675,3 +675,99 @@ fn handles_read_from_a_file_are_checked() {
         assert!(format!("{e:?}").contains("keys[1]"), "{e:?}");
     }
 }
+
+#[test]
+fn the_drape_of_a_size_is_kept_and_known_to_go_stale() {
+    let (mut b, _) = cape();
+    let piece = b.doc().patterns[0].id;
+    b.run(
+        "size-group.add",
+        &format!(r#"{{"name":"Tops","sizes":"S, M, L","base":"M","patterns":[{piece}]}}"#),
+    );
+    let ids: Vec<u32> = b.doc().production.groups[0].sizes.iter().map(|s| s.id).collect();
+    let (s, l) = (format!("size:{}", ids[0]), format!("size:{}", ids[2]));
+    b.run("grade.wear", &format!(r#"{{"sizes":[{}]}}"#, ids[0]));
+    // Not draped yet: nothing to keep.
+    assert!(b.fails("review.keep-size", &format!(r#"{{"size":"{s}"}}"#)).contains("not draped"));
+    b.run("sim.drape", r#"{"max_frames":60}"#);
+    b.run("review.keep-size", &format!(r#"{{"size":"{s}"}}"#));
+    // Worn in S, the drape is no drape of L.
+    assert!(b.fails("review.keep-size", &format!(r#"{{"size":"{l}"}}"#)).contains("another size"));
+    let kept = |b: &mut Bench, key: &str| {
+        let all = b.run("review.sizes", "{}");
+        let me = all
+            .get("sizes")
+            .and_then(Json::as_array)
+            .unwrap()
+            .iter()
+            .find(|x| text(x, "key") == key)
+            .cloned()
+            .unwrap();
+        (me.get("kept") == Some(&Json::Bool(true)), me.get("current") == Some(&Json::Bool(true)))
+    };
+    assert_eq!(kept(&mut b, &s), (true, true));
+    assert_eq!(kept(&mut b, &l), (false, false));
+    // What is kept is the garment in S as it hung.
+    let state = b.run("review.size-state", &format!(r#"{{"size":"{s}"}}"#));
+    let (garment, drape) = cc_core::project::read_with(text(&state, "text")).unwrap();
+    assert_eq!((garment.production.worn.clone(), drape.is_some()), (vec![ids[0]], true));
+    // A drape a helper made in L is kept too.
+    let mut helper = Bench::new();
+    helper.run("project.load", &Json::obj().with("text", Json::str(b.0.project_text())).to_compact());
+    helper.run("grade.wear", &format!(r#"{{"sizes":[{}]}}"#, ids[2]));
+    helper.run("sim.drape", r#"{"max_frames":60}"#);
+    let made =
+        Json::obj().with("size", Json::str(&l)).with("text", Json::str(helper.0.project_text())).to_compact();
+    b.run("review.keep-size", &made);
+    assert_eq!((kept(&mut b, &l), b.doc().stage.fits.len()), ((true, true), 2));
+    // The garment changed: what is kept is of the garment as it was.
+    b.run("pattern.rename", &format!(r#"{{"pattern":{piece},"name":"Cape"}}"#));
+    assert_eq!(kept(&mut b, &s), (true, false));
+    assert!(b.fails("review.keep-size", &made).contains("as it was"));
+    b.run("review.forget-size", &format!(r#"{{"size":"{s}"}}"#));
+    assert!(b.fails("review.forget-size", &format!(r#"{{"size":"{s}"}}"#)).contains("no drape"));
+    // A size that goes takes its drape with it.
+    b.run("size.delete", &format!(r#"{{"size":{}}}"#, ids[2]));
+    assert!(b.doc().stage.fits.is_empty());
+}
+
+#[test]
+fn the_camera_angles_turn_it_round_or_where_it_stands() {
+    let mut b = Bench::new();
+    assert_eq!(b.doc().stage.studio.orientation, 0);
+    b.run("render.settings", r#"{"orientation":"standing"}"#);
+    assert_eq!(b.doc().stage.studio.orientation, 1);
+    let file = b.run("render.save-settings", "{}");
+    assert!(
+        text(&file, "text").contains(r#""orientation": "standing""#)
+            || text(&file, "text").contains(r#""orientation":"standing""#)
+    );
+    assert!(b.fails("render.settings", r#"{"orientation":"sideways"}"#).contains("orientation"));
+}
+
+#[test]
+fn a_saved_view_goes_to_a_file_and_comes_back_added() {
+    let mut b = Bench::new();
+    b.run("view.camera", r#"{"yaw":30,"distance":3000}"#);
+    let made = id(&b.run("view.save", r#"{"name":"Three quarter"}"#), "view");
+    b.run("view.set-focus", &format!(r#"{{"view":{made},"focus":2500}}"#));
+    let file = b.run("view.export", &format!(r#"{{"view":{made}}}"#));
+    assert_eq!(text(&file, "extension"), "lview");
+    b.run("view.camera", r#"{"yaw":90}"#);
+    b.run("view.save", r#"{"name":"Side"}"#);
+    let read = b.run("view.import", &Json::obj().with("text", Json::str(text(&file, "text"))).to_compact());
+    let views = &b.0.seeing.look.views;
+    assert_eq!(
+        views.iter().map(|v| v.name.as_str()).collect::<Vec<_>>(),
+        ["Three quarter", "Side", "Three quarter"]
+    );
+    assert_eq!((views[2].camera.yaw, views[2].camera.distance, views[2].focus), (30.0, 3000.0, Some(2500.0)));
+    assert_eq!(read.get("views").and_then(Json::as_array).map(<[Json]>::len), Some(1));
+    // The camera of now is not touched by opening views.
+    assert_eq!(b.0.seeing.look.camera.yaw, 90.0);
+    for (args, why) in [(r#"{"text":"{}"}"#, "no saved view"), (r#"{"text":"nothing"}"#, "not JSON")] {
+        let m = b.fails("view.import", args);
+        assert!(m.contains(why), "{m}");
+    }
+    assert!(b.fails("view.export", r#"{"view":99}"#).contains("99"));
+}

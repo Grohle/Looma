@@ -620,6 +620,7 @@ impl Session {
                 .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_files(other, a))
                 .or_else(|| self.session_timeline(other, a))
+                .or_else(|| self.session_review(other, a))
                 .or_else(|| self.session_strips(other, a))
                 .or_else(|| self.session_design(other, a))
                 .or_else(|| self.session_details(other, a))

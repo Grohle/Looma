@@ -61,6 +61,8 @@ export function renderUi(app: App): RenderUi {
   const r = new Rendering(app);
   const out: Output = { what: 'image', views: 'current', ways: 'worn', chosenWays: new Set(), sizes: 'worn', chosenSizes: new Set(), sheetWays: false, sheetViews: false, format: 'png', film: 'avi', count: 48, seconds: 4, direction: 'counterclockwise', region: 'play', fps: 24, name: 'garment', own: '', backdrop: null };
   let chosen = 0;
+  /** Several lights chosen at once: what is changed is changed in all of them. */
+  let several = new Set<number>();
   let live = false;
   let picking = false;
   let locked: CameraData | null = null;
@@ -368,6 +370,23 @@ export function renderUi(app: App): RenderUi {
     return el;
   };
 
+  /** What lights chosen together have in common, changed in all of them as one step. */
+  const severalFields = (list: LightData[]): HTMLElement => {
+    const all = (args: Record<string, unknown>) => {
+      const gesture = app.gesture();
+      for (const l of list) app.run('light.update', { light: l.id, ...args, gesture });
+    };
+    const first = list[0]!;
+    return section(
+      t('light.several', { count: list.length }),
+      field(t('light.on'), toggle(list.every((l) => l.on), (on) => all({ on }), t('light.on'))),
+      field(t('light.strength'), numberField(first.strength, { min: 0, max: 10_000, step: 0.1, digits: 2 }, (strength) => all({ strength }))),
+      field(t('light.color'), colorField(first.color, t('light.color'), (color) => all({ color }))),
+      field(t('light.shown'), toggle(list.every((l) => l.shown), (shown) => all({ shown }), t('light.shown'))),
+      button(t('light.deleteThese', { count: list.length }), () => { app.run('light.delete', { lights: list.map((l) => l.id) }); several = new Set(); }, { icon: 'trash' }),
+    );
+  };
+
   const lightFields = (l: LightData): HTMLElement => {
     const up = (args: Record<string, unknown>) => app.run('light.update', { light: l.id, ...args });
     const n = (label: string, name: keyof LightData, o: { min: number; max: number; step?: number; digits?: number; unit?: string }) => field(label, numberField(l[name] as number, o, (v) => up({ [name]: v })));
@@ -445,19 +464,39 @@ export function renderUi(app: App): RenderUi {
         section(
           t('render.lighting'),
           field(t('render.preset'), select([{ value: '', label: '—' }, ...LIGHTINGS.map((l) => ({ value: l as string, label: t(`lighting.${l}`) }))], '', (preset) => preset && app.run('light.preset', { preset }))),
-          h('div', { class: 'light-list' }, lights.map((l) => h('div', { class: `list-row${l.id === chosen ? ' selected' : ''}`, role: 'button', tabindex: 0, onclick: () => choose(l.id) }, h('span', { class: 'swatch', style: `background:${l.color}` }), h('span', { class: 'row-name' }, l.name), iconButton(l.on ? 'eye' : 'eyeOff', t('light.on'), (e) => { e.stopPropagation(); app.run('light.update', { light: l.id, on: !l.on }); }, { pressed: l.on })))),
-          h('div', { class: 'row' }, add, button(t('light.showAll'), () => app.run('light.show-all'), { icon: 'eye' })),
+          h('div', { class: 'light-list' }, lights.map((l) => h('div', { class: `list-row${l.id === chosen || several.has(l.id) ? ' selected' : ''}`, role: 'button', tabindex: 0, onclick: (e: MouseEvent) => {
+            // Ctrl or Shift adds a light to those chosen, or takes it away.
+            if (e.ctrlKey || e.metaKey || e.shiftKey) {
+              if (several.size === 0 && chosen) several.add(chosen);
+              if (!several.delete(l.id)) several.add(l.id);
+              app.setUi({});
+            } else {
+              several = new Set();
+              choose(l.id);
+            }
+          } }, h('span', { class: 'swatch', style: `background:${l.color}` }), h('span', { class: 'row-name' }, l.name), iconButton(l.on ? 'eye' : 'eyeOff', t('light.on'), (e) => { e.stopPropagation(); app.run('light.update', { light: l.id, on: !l.on }); }, { pressed: l.on })))),
+          h('div', { class: 'row' }, add, button(t('light.showAll'), () => app.run('light.show-all'), { icon: 'eye' }), button(t('light.chooseAll'), () => { several = new Set(lights.map((l) => l.id)); app.setUi({}); }, { icon: 'check' })),
           files('light.save', 'llights', 'light.load'),
         ),
-        here ? lightFields(here) : h('p', { class: 'muted render-note' }, t('light.pick')),
+        several.size > 1 ? severalFields(lights.filter((l) => several.has(l.id))) : here ? lightFields(here) : h('p', { class: 'muted render-note' }, t('light.pick')),
         section(t('render.floor'), flag(t('render.shadow'), 'shadow'), field(t('render.shadowStrength'), slider(app, s.shadow_strength, { min: 0, max: 1, step: 0.05, digits: 2 }, (shadow_strength, g) => set({ shadow_strength }, g)))),
       );
     } else if (tab.open === 'camera') {
       const c = app.state.view.camera;
-      const cam = (label: string, name: keyof CameraData, o: { min: number; max: number; digits?: number; unit?: string }) => field(label, numberField(c[name] as number, o, (v) => app.run('view.camera', { [name]: v })));
+      // Standing, the camera turns where it is: what it looks at moves round it instead.
+      const standing = s.orientation === 'standing';
+      const turnAt = (yaw: number, pitch: number) => {
+        const r = (a: number) => (a * Math.PI) / 180;
+        const dir = (y: number, p: number) => [Math.sin(r(y)) * Math.cos(r(p)), Math.sin(r(p)), Math.cos(r(y)) * Math.cos(r(p))];
+        const [d0, d1] = [dir(c.yaw, c.pitch), dir(yaw, pitch)];
+        const eye = [c.x + d0[0]! * c.distance, c.y + d0[1]! * c.distance, c.z + d0[2]! * c.distance];
+        app.run('view.camera', { x: eye[0]! - d1[0]! * c.distance, y: eye[1]! - d1[1]! * c.distance, z: eye[2]! - d1[2]! * c.distance, yaw, pitch });
+      };
+      const cam = (label: string, name: keyof CameraData, o: { min: number; max: number; digits?: number; unit?: string }) =>
+        field(label, numberField(c[name] as number, o, (v) => (standing && (name === 'yaw' || name === 'pitch') ? turnAt(name === 'yaw' ? v : c.yaw, name === 'pitch' ? v : c.pitch) : app.run('view.camera', { [name]: v }))));
       body.push(
         section(t('camera.lens'), field(t('camera.lens'), select([{ value: 'default', label: t('camera.default') }, { value: 'panorama', label: t('camera.panorama') }], s.panorama ? 'panorama' : 'default', (v) => set({ panorama: v === 'panorama' }))), cam(t('camera.fov'), 'fov', { min: 5, max: 100, digits: 1, unit: '°' })),
-        section(t('camera.orientation'), cam(t('camera.horizontal'), 'yaw', { min: -360, max: 720, digits: 1, unit: '°' }), cam(t('camera.vertical'), 'pitch', { min: -90, max: 90, digits: 1, unit: '°' }), cam(t('camera.distance'), 'distance', { min: 50, max: 50_000, unit: 'mm' })),
+        section(t('camera.orientation'), field(t('camera.turns'), select((['orbit', 'standing'] as const).map((value) => ({ value, label: t(`turnsAs.${value}`) })), s.orientation, (orientation) => set({ orientation }))), cam(t('camera.horizontal'), 'yaw', { min: -360, max: 720, digits: 1, unit: '°' }), cam(t('camera.vertical'), 'pitch', { min: -90, max: 90, digits: 1, unit: '°' }), cam(t('camera.distance'), 'distance', { min: 50, max: 50_000, unit: 'mm' })),
         section(t('camera.limits'), number(t('camera.near'), 'near', { min: 0.1, max: 100_000, digits: 1, unit: 'mm' }), number(t('camera.far'), 'far', { min: 1, max: 1e7, unit: 'mm' })),
         section(t('camera.exposure'), number('ISO', 'iso', { min: 1, max: 100_000 }), number(t('camera.shutter'), 'shutter', { min: 0.01, max: 100_000, digits: 1 }), number(t('camera.aperture'), 'f_number', { min: 0.5, max: 64, step: 0.1, digits: 1 })),
         section(t('camera.depth'), flag(t('camera.blur'), 'blur'), number(t('camera.focus'), 'focus', { min: 10, max: 100_000, unit: 'mm' }), h('p', { class: 'muted' }, t('camera.focusHint')), ...app.state.view.views.map((v) => field(v.name, numberField(v.focus ?? 0, { min: 0, max: 100_000, unit: 'mm' }, (focus) => app.run('view.set-focus', focus >= 10 ? { view: v.id, focus } : { view: v.id }))))),
@@ -466,6 +505,7 @@ export function renderUi(app: App): RenderUi {
     } else if (tab.open === 'quality') {
       const levels = (['low', 'medium', 'high', 'very-high'] as const).map((value) => ({ value, label: t(`quality.${value}`) }));
       body.push(
+        section(t('render.guide'), ...(['guide1', 'guide2', 'guide3', 'guide4'] as const).map((k) => h('p', { class: 'muted' }, t(`render.${k}`)))),
         section(t('render.finish'), number(t('render.noise'), 'noise', { min: 0.001, max: 0.1, step: 0.005, digits: 3 }), number(t('render.minutes'), 'minutes', { min: 0.05, max: 1440, step: 0.5, digits: 2, unit: 'min' })),
         section(
           t('render.quality'),

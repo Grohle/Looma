@@ -402,6 +402,20 @@ async function main() {
     check('the distance of the camera brings it nearer', (await again('a nearer camera')).spread > plain.spread);
     await set('Distance', 7708);
     await again('the camera back');
+    // Standing, the angles turn the camera where it is: the garment swings away from the middle.
+    const yaw0 = number(await value('Horizontal angle'));
+    await set('Horizontal angle', yaw0 + 12);
+    const orbiting = await again('turned round the garment');
+    await set('Horizontal angle', yaw0);
+    await again('back');
+    await set('The angles turn it', 'Where it stands');
+    await set('Horizontal angle', yaw0 + 12);
+    const standing = await again('turned where it stands');
+    await picture('camera-standing');
+    check('the angles can turn the camera where it stands instead of round the garment', standing.sum !== orbiting.sum && number(await value('Horizontal angle')) === yaw0 + 12);
+    await set('Horizontal angle', yaw0);
+    await set('The angles turn it', 'Round what it looks at');
+    await again('back round the garment');
     await inspect('the camera tab');
 
     // ---- quality -------------------------------------------------------------------------------
@@ -425,6 +439,7 @@ async function main() {
     await set('Brightest ray', 'No limit');
     await set('Light', 'Medium');
     await set('Materials', 'Medium');
+    check('the quality tab says how to make a render quicker or cleaner', (await run("return document.querySelector('.panel-right').innerText")).includes('A render stops when its noise'));
     await inspect('the quality tab');
     clean();
     await run("[...document.querySelectorAll('.panel-right button')].filter((b) => b.textContent.trim() === 'Save').pop().click()");
@@ -539,6 +554,22 @@ async function main() {
     check('a light is deleted', (await lights()).length === before - 1);
     await give(join(downloads, kept[0]), () => run("[...document.querySelectorAll('.panel-right button')].find((b) => b.textContent.trim() === 'Open').click()"));
     check('the lights come back from their file', (await lights()).length === before && (await lights()).includes('Hair light'), (await lights()).join());
+    // Every light chosen at once: one strength for all of them.
+    await press('Choose all', '.panel-right');
+    check('every light is chosen at once', (await run("return document.querySelectorAll('.light-list .list-row.selected').length")) === (await lights()).length);
+    await set('Strength', 3);
+    const strengths = [];
+    for (const i of [1, 2]) {
+      await run(`document.querySelectorAll('.light-list .list-row')[${i}].click()`);
+      await sleep(150);
+      strengths.push(number(await value('Strength')));
+    }
+    check('and changed together', strengths.every((v) => v === 3), JSON.stringify(strengths));
+    await run("document.querySelectorAll('.light-list .list-row')[1].dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }))");
+    await run("document.querySelectorAll('.light-list .list-row')[3].dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }))");
+    await sleep(150);
+    check('Ctrl adds lights to those chosen', (await run("return document.querySelector('.panel-right').textContent")).includes('3 lights'));
+    await run("document.querySelectorAll('.light-list .list-row')[1].click()");
     // A measured lamp and surroundings from a picture.
     await press('Add light', '.panel-right');
     await give(join(files, 'lamp.ies'), () => choose('Measured (IES)'));
@@ -905,7 +936,8 @@ async function main() {
     check('and comes back as keys on every frame it holds', (await trackKeys()).length > keyedBefore, `${keyedBefore} to ${(await trackKeys()).length}`);
     // Recording, and filming the room.
     await press('Record', '.timeline');
-    await sleep(6000);
+    // Long enough to be cut, however busy the machine is.
+    await until('a few frames are recorded', "return Number((document.querySelector('.timeline .track-note')?.textContent ?? '').match(/^(\\d+) frames/)?.[1] ?? 0) >= 8", 90_000).catch(() => undefined);
     await press('Stop recording', '.timeline');
     const recorded = await run("return document.querySelector('.track-head').textContent");
     check('recording keeps the frames of the cloth', /^[1-9]\d* frames/.test(recorded), recorded);
@@ -984,6 +1016,42 @@ async function main() {
     await run("[...document.querySelectorAll('.remark-box button')].find((x) => x.textContent.trim() === 'Delete').click()");
     await sleep(200);
     check('a remark is deleted', (await run("return document.querySelectorAll('.remark').length")) === 1);
+
+    // ---- display: the axes, views in files, the mannequin's own menu ---------------------------------
+    await open('block=t-shirt&lang=en&theme=dark&layout=room&settle=1&view=front');
+    await press('Display', '.view-room .ov-tl');
+    await set('Axes', false, '.room-card');
+    check('the axes and their two buttons are put away', await run("return document.querySelector('.navigator').hidden"));
+    await set('Axes', true, '.room-card');
+    check('and shown again', await run("return !document.querySelector('.navigator').hidden"));
+    const viewRows = () => run("return document.querySelectorAll('.room-card .saved-view').length");
+    const viewsBefore = await viewRows();
+    await press('Add this view', '.room-card');
+    await drag([900, 600], [960, 600]);
+    await press('Add this view', '.room-card');
+    clean();
+    await press('Save to file…', '.room-card');
+    await sleep(600);
+    const viewsFile = saved('.lview');
+    await press('Delete all', '.room-card');
+    const emptied = await viewRows();
+    await give(join(downloads, viewsFile[0] ?? 'none'), () => press('Open…', '.room-card'));
+    check('the saved views go to a file and come back', viewsFile.length === 1 && emptied === 0 && (await viewRows()) === viewsBefore + 2, `${viewsFile} ${emptied} ${await viewRows()}`);
+    clean();
+    await run("document.querySelector('.room-card .saved-view button[title=\"Save this view to a file\"]').click()");
+    await sleep(600);
+    const oneView = saved('.lview');
+    await give(join(downloads, oneView[0] ?? 'none'), () => press('Add views from a file…', '.room-card'));
+    check('one view is saved to a file and added from it', oneView.length === 1 && (await viewRows()) === viewsBefore + 3, `${oneView} ${await viewRows()}`);
+    await press('Display', '.view-room .ov-tl');
+    const withBody = (await run(LOOK('.view-room canvas'))).sum;
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 700, y: 150 });
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', x: 700, y: 150, button: 'right', buttons: 2, clickCount: 1 });
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 700, y: 150, button: 'right', buttons: 0, clickCount: 1 });
+    await sleep(200);
+    await choose('Hide the mannequin');
+    await sleep(300);
+    check('a right click on the mannequin hides it', (await run(LOOK('.view-room canvas'))).sum !== withBody);
 
     // ---- versions side by side -------------------------------------------------------------------
     await fromMenu('Versions side by side');
@@ -1256,7 +1324,7 @@ async function main() {
     await run("[...document.querySelectorAll('.sizes-save button')].find((b) => b.textContent.trim() === 'Save').click()");
     await sleep(1500);
     const sheetFile = saved('.png');
-    check('the review is saved as one picture', sheetFile.length === 1 && png(join(downloads, sheetFile[0])).width > 600, sheetFile.join());
+    check('the review is saved as one picture', sheetFile.length === 1 && png(join(downloads, sheetFile[0])).width > 600, `${sheetFile.join()} ${sheetFile.length ? JSON.stringify(png(join(downloads, sheetFile[0]))) : ''}`);
     clean();
     await press('Save picture', '.sizes-bar');
     await run("const f = document.querySelector('.sizes-save'); f.querySelectorAll('input[type=checkbox]')[0].click(); f.querySelectorAll('input[type=checkbox]')[1].click(); [...f.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Save').click()");
@@ -1267,6 +1335,87 @@ async function main() {
     await sleep(300);
     check('the review goes full screen', await run('return !!document.fullscreenElement'));
     await run('await document.exitFullscreen().catch(() => undefined)');
+    await sleep(300);
+
+    // Kept drapes: shown as they were kept, known when the garment changed, draped again.
+    const paneButton = (i, title) => run(`const b = document.querySelectorAll('.sizes-pane')[${i}]?.querySelector('button[title=${JSON.stringify(title)}]'); b?.click(); return !!b`);
+    const chipOf = (i) => run(`return document.querySelectorAll('.sizes-pane')[${i}]?.querySelector('.sizes-chip')?.textContent ?? ''`);
+    await run("const s = document.querySelectorAll('.sizes-bar select')[0]; s.selectedIndex = 0; s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(300);
+    check('a size’s drape is kept', (await paneButton(0, 'Keep this drape')) && (await chipOf(0)) === 'Kept', await chipOf(0));
+    const reopen = async () => {
+      await press('Cancel', '.sizes-window');
+      await fromMenu('Sizes side by side');
+      await sleep(300);
+    };
+    await reopen();
+    await until('the kept drape is shown', "return document.querySelectorAll('.sizes-pane')[0]?.querySelector('.sizes-chip')?.textContent === 'Kept'", 15_000).catch(() => undefined);
+    check('opened again, the kept drape is shown at once', (await chipOf(0)) === 'Kept' && (await run("return document.querySelectorAll('.sizes-pane')[0].dataset.waiting")) !== '1');
+    await until('the other sizes are draped', "return document.querySelectorAll('.sizes-pane[data-waiting=\"1\"]').length === 0", 180_000);
+    await press('Cancel', '.sizes-window');
+    // The garment changes: a note on a piece, and its name.
+    await run("[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Both').click()");
+    await sleep(400);
+    await run("document.querySelector('.panel-left .list-row').click()");
+    await sleep(200);
+    await run("const i = document.querySelector('.panel-right input[placeholder=\"Written on the piece\"]'); i.value = 'Fold here'; i.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(200);
+    // A graphic on the lowest piece, and a tape along its hem, found where the table shows them.
+    await run("document.querySelector('.bench .bench-head > .icon-btn')?.click()");
+    await sleep(300);
+    const hem = () => run(`const c = document.querySelector('.view-table canvas'); const g = c.getContext('2d'); const d = g.getImageData(0, 0, c.width, c.height).data; const k = c.width / c.getBoundingClientRect().width; const r = c.getBoundingClientRect();
+      const tools = [...document.querySelectorAll('.view-table .ov-tl')].reduce((m, e) => Math.max(m, e.getBoundingClientRect().right), r.left);
+      const from = Math.ceil((tools - r.left) * k) + 4;
+      for (let y = c.height - 1; y >= 0; y--) {
+        let best = null, lo = -1, last = -9;
+        for (let x = from; x <= c.width; x++) {
+          const i = (y * c.width + x) * 4;
+          const light = x < c.width && d[i] > 150 && d[i + 1] > 150 && d[i + 2] > 150;
+          if (light) { if (x - last > 3) lo = x; last = x; }
+          else if (lo >= 0 && x - last > 3) { if (!best || last - lo > best[1] - best[0]) best = [lo, last]; lo = -1; }
+        }
+        if (best && best[1] - best[0] > 30) return [r.left + best[0] / k, r.left + best[1] / k, r.top + y / k];
+      }
+      return null;`);
+    const [hx0, hx1, hy] = await hem();
+    await run("[...document.querySelectorAll('.panel-left .tab')].find((t) => t.textContent.trim().startsWith('Graphics')).click()");
+    await sleep(200);
+    await give(join(files, 'behind.png'), () => press('Add graphic…', '.panel-left'));
+    await click((hx0 + hx1) / 2, hy - 40);
+    await sleep(300);
+    await picture('graphic-placed');
+    check('a graphic is put on a piece', (await run("return document.querySelectorAll('.panel-left .list-row').length")) >= 2);
+    await fromMenu('Measures');
+    await press('Point to point', '.bench');
+    await sleep(300);
+    const [mx0, mx1, my] = await hem();
+    // Two places inside the piece on the right of the run found: a tape between them.
+    await click(mx0 + (mx1 - mx0) * 0.62, my - 25);
+    await click(mx0 + (mx1 - mx0) * 0.9, my - 25);
+    await run('document.activeElement?.blur()');
+    await key('Enter');
+    await sleep(200);
+    check('a tape is laid along the hem', (await run("return document.querySelectorAll('.bench-main tbody tr').length")) >= 1);
+    await run("[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Render').click()");
+    await sleep(300);
+    await fromMenu('Sizes side by side');
+    await until('the kept drape is shown', "return document.querySelectorAll('.sizes-pane')[0]?.querySelector('.sizes-chip')", 15_000).catch(() => undefined);
+    check('changed, the kept drape is out of date', (await chipOf(0)) === 'Out of date', await chipOf(0));
+    await paneButton(0, 'Drape it again');
+    await until('the size is draped again', "return document.querySelectorAll('.sizes-pane')[0].querySelector('button[title=\"Keep this drape\"]')", 120_000);
+    check('draped again, it can be kept again', (await chipOf(0)) === '');
+    await until('every size is there', "return document.querySelectorAll('.sizes-pane[data-waiting=\"1\"]').length === 0", 180_000);
+    // On the table: the note, the graphic's size and the tape's reading in each size.
+    await run("const s = document.querySelectorAll('.sizes-bar select')[0]; s.selectedIndex = 1; s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await sleep(400);
+    for (const [words, what] of [['Notes', 'notes written on the pieces'], ['Graphic sizes', 'the graphics with their size'], ['Measures', 'the measures with what they read in each size']]) {
+      const before2 = (await paneLook(0, 'sizes-table')).sum;
+      await press(words, '.sizes-bar');
+      await sleep(200);
+      check(`the review on the table shows ${what}`, (await paneLook(0, 'sizes-table')).sum !== before2);
+    }
+    await picture('sizes-table-marks');
+    check('a measure reads otherwise in another size', (await paneLook(0, 'sizes-table')).sum !== (await paneLook(4, 'sizes-table')).sum);
 
     // ---- in Spanish, and narrower ------------------------------------------------------------------
     for (const [width, height] of [[1060, 760], [760, 900], [390, 800]]) {

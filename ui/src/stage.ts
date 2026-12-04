@@ -67,6 +67,7 @@ export interface StudioData {
   shadow: boolean;
   shadow_strength: number;
   section_light: boolean;
+  orientation: 'orbit' | 'standing';
 }
 
 export type TargetKind = 'camera' | 'light' | 'simulation' | 'pin' | 'tack';
@@ -85,6 +86,7 @@ export interface RowData {
   id?: number;
   on: boolean;
   layers: LayerData[];
+  clips?: { id: number; name: string; start: number; end: number; shade: number }[];
 }
 
 export interface TimelineData {

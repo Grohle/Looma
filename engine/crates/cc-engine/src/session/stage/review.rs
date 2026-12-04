@@ -8,7 +8,7 @@ use cc_core::doc::{Document, Id};
 use cc_core::json::Json;
 use cc_core::math::{v2, Vec2, Vec3};
 use cc_core::project;
-use cc_core::stage::{clean_text, Remark, Version, MAX_REMARKS, MAX_VERSIONS};
+use cc_core::stage::{clean_text, Fit, Remark, Version, MAX_FITS, MAX_REMARKS, MAX_VERSIONS};
 use std::sync::Arc;
 
 /// `12 30.5 -8; 12 60 -8`: each a piece and a place on it.
@@ -106,6 +106,49 @@ impl Session {
                 v.note = note.unwrap_or_else(|| v.note.clone());
                 Ok(Json::obj())
             })(),
+            "review.keep-size" => (|| {
+                let key = a.text("size")?.ok_or_else(|| CommandError::bad("'size' is needed"))?.to_string();
+                let wanted = Fit::worn_of(&self.doc, &key)
+                    .ok_or_else(|| CommandError::refused(format!("the garment has no size {key}")))?;
+                // The drape is the garment's of now, or one a helper made of it in that size.
+                let (garment, drape) = match a.text("text")? {
+                    Some(text) => project::read_with(text)
+                        .map_err(|e| CommandError::refused(format!("that drape cannot be read: {e}")))?,
+                    None => {
+                        let drape = self.cloth.as_ref().filter(|c| c.time > 0.0).map(|c| c.drape());
+                        let drape = drape.map(|d| project::Drape { pose: self.away_pose(), ..d });
+                        (self.doc.clone(), drape)
+                    }
+                };
+                let drape = drape.ok_or_else(|| CommandError::refused("the garment is not draped yet"))?;
+                let mut worn = garment.production.worn.clone();
+                worn.sort_unstable();
+                let mut garment = garment;
+                garment.stage = cc_core::stage::Stage::default();
+                let fit = Fit { size: key.clone(), garment: Arc::new(garment), drape: Arc::new(drape) };
+                if worn != wanted || !fit.current(&self.doc) {
+                    return Err(CommandError::refused(
+                        "that drape is of another size, or of the garment as it was",
+                    ));
+                }
+                let fits = &mut self.doc.stage.fits;
+                fits.retain(|f| f.size != key);
+                if fits.len() >= MAX_FITS {
+                    return Err(CommandError::refused(format!("there are already {MAX_FITS} drapes kept")));
+                }
+                fits.push(fit);
+                Ok(Json::obj().with("kept", self.doc.stage.fits.len().into()))
+            })(),
+            "review.forget-size" => (|| {
+                let key = a.text("size")?.ok_or_else(|| CommandError::bad("'size' is needed"))?;
+                let fits = &mut self.doc.stage.fits;
+                let before = fits.len();
+                fits.retain(|f| f.size != key);
+                if fits.len() == before {
+                    return Err(CommandError::refused(format!("no drape of {key} is kept")));
+                }
+                Ok(Json::obj())
+            })(),
             "version.delete" => (|| {
                 let id = a.need_id("version")?;
                 self.version(id)?;
@@ -132,6 +175,26 @@ impl Session {
         Some(match id {
             "remark.list" => Ok(self.remark_list()),
             "review.sizes" => Ok(self.review_sizes()),
+            "view.export" => (|| {
+                let id = a.need_id("view")?;
+                let v = self.seeing.look.views.iter().find(|v| v.id == id);
+                let v = v.ok_or_else(|| CommandError::not_found("saved view", id))?;
+                // A view file holds views and nothing else of the display: opened, they are added.
+                let one = crate::look::Look { views: vec![v.clone()], ..Default::default() };
+                let views = one.to_json().get("views").cloned().unwrap_or(Json::Arr(Vec::new()));
+                let text = Json::obj().with("views", views).to_pretty();
+                Ok(Json::obj()
+                    .with("text", Json::str(text))
+                    .with("extension", Json::str("lview"))
+                    .with("name", Json::str(&v.name)))
+            })(),
+            "review.size-state" => (|| {
+                let key = a.text("size")?.ok_or_else(|| CommandError::bad("'size' is needed"))?;
+                let f = self.doc.stage.fits.iter().find(|f| f.size == key);
+                let f = f.ok_or_else(|| CommandError::refused(format!("no drape of {key} is kept")))?;
+                let text = project::write_with(&f.garment, Some(&f.drape));
+                Ok(Json::obj().with("text", Json::str(text)).with("current", f.current(&self.doc).into()))
+            })(),
             "version.open" => (|| {
                 let v = self.version(a.need_id("version")?)?;
                 let text = project::write_with(&v.garment, v.drape.as_deref());
@@ -140,6 +203,35 @@ impl Session {
             "version.compare" => (|| {
                 let v = self.version(a.need_id("version")?)?;
                 Ok(differences(&v.garment, &self.doc))
+            })(),
+            _ => return None,
+        })
+    }
+
+    /// What changes how the room is looked at, not the garment.
+    pub(crate) fn session_review(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        Some(match id {
+            "view.import" => (|| {
+                let json = Json::parse(a.text("text")?.unwrap_or(""))
+                    .map_err(|e| CommandError::refused(format!("the views are not JSON: {e}")))?;
+                if json.get("views").and_then(Json::as_array).is_none_or(|l| l.is_empty()) {
+                    return Err(CommandError::refused("the file holds no saved view"));
+                }
+                // Read as the settings are, then only its views are taken, after those there are.
+                let mut read = self.seeing.look.clone();
+                let views = Json::obj().with("views", json.get("views").cloned().unwrap_or(Json::Null));
+                read.read(&views).map_err(CommandError::refused)?;
+                let mut look = self.seeing.look.clone();
+                let mut added = Vec::new();
+                for v in read.views {
+                    let id = look.add_view(&v.name, v.camera, v.display).map_err(CommandError::refused)?;
+                    if let Some(made) = look.views.last_mut() {
+                        made.focus = v.focus;
+                    }
+                    added.push(Json::from(id));
+                }
+                self.seeing.look = look;
+                Ok(Json::obj().with("views", Json::Arr(added)))
             })(),
             _ => return None,
         })
@@ -190,6 +282,16 @@ impl Session {
                 })
                 .collect()
         };
+        // Whether each has a drape kept, and whether it is of the garment as it is now.
+        let list = list
+            .into_iter()
+            .map(|s| {
+                let key = s.get("key").and_then(Json::as_str).unwrap_or("").to_string();
+                let fit = self.doc.stage.fits.iter().find(|f| f.size == key);
+                s.with("kept", fit.is_some().into())
+                    .with("current", fit.is_some_and(|f| f.current(&self.doc)).into())
+            })
+            .collect();
         Json::obj().with("sizes", Json::Arr(list))
     }
 

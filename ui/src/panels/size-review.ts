@@ -8,7 +8,8 @@ import { h, setChildren } from '../dom';
 import type { Drawing } from '../dress';
 import { Engine, type Mesh } from '../engine';
 import { safeFileName } from '../host';
-import { nest, production } from '../production';
+import { artwork, sizeOf, styleOf } from '../artwork';
+import { nest, pomTable, production } from '../production';
 import { engineModule, Helper } from '../rendering';
 import type { CameraData, PictureFile } from '../seeing';
 import { t } from '../strings';
@@ -22,6 +23,9 @@ export interface Graded {
   key: string;
   name: string;
   wear: Record<string, unknown>;
+  /** A drape of the size is kept, and it is of the garment as it is now. */
+  kept?: boolean;
+  current?: boolean;
 }
 
 type Layout = 'wrap' | 'horizontal' | 'vertical' | 'panoramic';
@@ -66,6 +70,9 @@ interface Pane {
   table: HTMLCanvasElement;
   engine: Engine | null;
   view: View3d | null;
+  /** Its drape: being made, made now, kept, or kept of the garment as it was. */
+  state: 'draping' | 'fresh' | 'kept' | 'stale';
+  caption: HTMLElement;
 }
 
 /** Puts meshes side by side in one: each moved along x and turned about its own upright. */
@@ -112,7 +119,7 @@ export function openSizeReview(app: App): void {
   let apart = false;
   let pressure = false;
   let style: Style = 'fabric';
-  const info = { names: true, grain: true, lengths: false, notes: false };
+  const info = { names: true, grain: true, lengths: false, notes: false, measures: false, graphics: false };
   let distance = 900;
   let turn = 0;
   let hidden = new Set<string>();
@@ -142,7 +149,8 @@ export function openSizeReview(app: App): void {
     if (pane) return pane;
     const canvas = h('canvas', { class: 'view-canvas sizes-room', 'aria-label': size.name });
     const tableCanvas = h('canvas', { class: 'view-canvas sizes-table', 'aria-label': size.name });
-    const root = h('figure', { class: 'sizes-pane', 'data-size': size.key }, h('div', { class: 'sizes-picture' }, canvas, tableCanvas), h('figcaption', null, size.name));
+    const caption = h('figcaption', { class: 'sizes-caption' });
+    const root = h('figure', { class: 'sizes-pane', 'data-size': size.key }, h('div', { class: 'sizes-picture' }, canvas, tableCanvas), caption);
     root.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -151,20 +159,61 @@ export function openSizeReview(app: App): void {
         { label: t('sizeReview.showAll'), disabled: hidden.size === 0, run: () => { hidden = new Set(); show(); } },
       ]);
     });
-    pane = { size, root, canvas, table: tableCanvas, engine: null, view: null };
+    pane = { size, root, canvas, table: tableCanvas, engine: null, view: null, state: 'draping', caption };
+    describe(pane);
     panes.set(size.key, pane);
     tableNavigation(pane);
     return pane;
   };
 
+  /** What a pane says of its drape, with what can be done about it. */
+  const describe = (pane: Pane) => {
+    const key = pane.size.key;
+    const fail = (e: unknown) => app.say(e instanceof Error ? e.message : String(e), true);
+    setChildren(
+      pane.caption,
+      h('span', { class: 'sizes-name' }, pane.size.name),
+      pane.state === 'kept' || pane.state === 'stale' ? h('span', { class: 'sizes-chip' }, t(pane.state === 'kept' ? 'sizeReview.kept' : 'sizeReview.stale')) : null,
+      h('span', { class: 'spacer' }),
+      pane.state === 'fresh'
+        ? iconButton('save', t('sizeReview.keep'), () => {
+            if (app.run('review.keep-size', { size: key, text: texts.get(key) })) pane.state = 'kept';
+            describe(pane);
+          }, { size: 14 })
+        : null,
+      pane.state === 'kept'
+        ? iconButton('trash', t('sizeReview.forget'), () => {
+            if (app.run('review.forget-size', { size: key })) pane.state = 'fresh';
+            describe(pane);
+          }, { size: 14 })
+        : null,
+      pane.state === 'stale'
+        ? iconButton('reset', t('sizeReview.again'), () => {
+            pane.state = 'draping';
+            describe(pane);
+            void drapeSizes(app, [pane.size], (size, text) => void arrive(size, text, 'fresh').catch(fail), () => closed).catch(fail);
+          }, { size: 14 })
+        : null,
+    );
+    pane.root.dataset.waiting = pane.state === 'draping' && what === 'room' ? '1' : '';
+  };
+
   /** A garment draped in a size comes in: an engine of its own and a view of it. */
-  const arrive = async (size: Graded, text: string) => {
+  const arrive = async (size: Graded, text: string, state: Pane['state']) => {
     texts.set(size.key, text);
     const pane = paneOf(size);
     const engine = await Engine.fromModule(await engineModule());
     engine.execute('project.load', { text });
     engine.execute('view.load-settings', { text: app.engine.execute<{ text: string }>('view.settings').text });
     pane.engine = engine;
+    pane.state = state;
+    describe(pane);
+    // Draped again, the same view shows the new drape.
+    if (pane.view) {
+      dress(pane);
+      show();
+      return;
+    }
     try {
       const view = new View3d(pane.canvas);
       view.cameraData = camera;
@@ -232,7 +281,7 @@ export function openSizeReview(app: App): void {
 
   // ---- the pieces on the table ---------------------------------------------------------------------------
   const outlines = (size: Graded) => {
-    const ids = (size.wear.sizes as number[] | undefined) ?? (production(app).pairs?.find((x) => `pair:${x.id}` === size.key)?.sizes.map((s) => s[1]) ?? []);
+    const ids = idsOf(size);
     const graded = nest(app).pieces;
     return app.state.garment.patterns.map((p) => {
       const g = graded.find((x) => x.pattern === p.id);
@@ -263,6 +312,8 @@ export function openSizeReview(app: App): void {
     });
   };
 
+  /** The sizes of the grading a size of the review is made of. */
+  const idsOf = (size: Graded): number[] => (size.wear.sizes as number[] | undefined) ?? (production(app).pairs?.find((x) => `pair:${x.id}` === size.key)?.sizes.map((s) => s[1]) ?? []);
   const drawTable = (pane: Pane, transparent = false) => {
     const canvas = pane.table;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -276,6 +327,14 @@ export function openSizeReview(app: App): void {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
     const pieces = outlines(pane.size);
+    const ids = idsOf(pane.size);
+    const write = (text: string, x: number, y: number) => {
+      ctx.lineWidth = 3 * ratio;
+      ctx.strokeStyle = paper;
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = ink;
+      ctx.fillText(text, x, y);
+    };
     const all = pieces.flatMap((o) => o.points);
     if (all.length === 0) return;
     const [x0, x1, y0, y1] = [Math.min(...all.map((v) => v[0])), Math.max(...all.map((v) => v[0])), Math.min(...all.map((v) => v[1])), Math.max(...all.map((v) => v[1]))];
@@ -327,7 +386,50 @@ export function openSizeReview(app: App): void {
         });
       }
       if (info.notes) for (const n of p.cutting?.notes ?? []) label(n.text.split('\n')[0]!.slice(0, 40), ...at(place(n.at[0], n.at[1])));
+      // Graphics: their frame, and how large they are in this size.
+      if (info.graphics) {
+        for (const g of (artwork(app).graphics ?? []).filter((x) => x.pattern === p.id)) {
+          const style = g.perSize.find((x) => ids.includes(x[0]))?.[1] ?? g.style;
+          const [w, gh] = sizeOf(styleOf(app, style)?.material);
+          const a = (g.angle * Math.PI) / 180;
+          const corner = (u: number, v: number) => at(place(g.at[0] + (u * w * Math.cos(a) - v * gh * Math.sin(a)) / 2, g.at[1] + (u * w * Math.sin(a) + v * gh * Math.cos(a)) / 2));
+          ctx.beginPath();
+          [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)].forEach((c) => ctx.lineTo(...c));
+          ctx.closePath();
+          ctx.setLineDash([4 * ratio, 3 * ratio]);
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = ratio;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          const under = corner(0, -1);
+          label(`${(w / 10).toFixed(1)} × ${(gh / 10).toFixed(1)}`, under[0], under[1] + 12 * ratio);
+        }
+      }
     });
+    // Points of measure: their tape on the pieces, and what they read in this size.
+    if (info.measures) {
+      const table = pomTable(app);
+      const column = table.columns.findIndex((c) => ids.includes(c.size));
+      for (const row of table.rows) {
+        let end: [number, number] | null = null;
+        for (const l of row.lines) {
+          const piece = pieces.find((x) => x.p.id === l.pattern);
+          if (!piece) continue;
+          const line: [number, number][] = [];
+          for (let i = 0; i + 1 < l.line.length; i += 2) line.push(at(piece.place(l.line[i]!, l.line[i + 1]!)));
+          ctx.beginPath();
+          line.forEach((q) => ctx.lineTo(...q));
+          ctx.setLineDash([8 * ratio, 3 * ratio]);
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 1.5 * ratio;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          end = line.at(-1) ?? end;
+        }
+        const value = row.values[column >= 0 ? column : 0];
+        if (end && value !== null && value !== undefined) write((value / 10).toFixed(1), end[0], end[1] - 6 * ratio);
+      }
+    }
   };
 
   /** The wheel zooms where the pointer is, and a drag moves the table: every pane or only this one. */
@@ -386,7 +488,7 @@ export function openSizeReview(app: App): void {
     grid.style.setProperty('--pane-width', width > 0 ? `${width}px` : '');
     grid.style.setProperty('--pane-height', height > 0 ? `${height}px` : '');
     const list = sizes.filter((s) => !hidden.has(s.key)).map(paneOf);
-    for (const p of list) p.root.dataset.waiting = what === 'room' && !p.engine ? '1' : '';
+    for (const p of list) p.root.dataset.waiting = what === 'room' && p.state === 'draping' ? '1' : '';
     setChildren(grid, panorama3d ? panorama() : list.map((p) => p.root));
     render();
     requestAnimationFrame(draw);
@@ -491,7 +593,7 @@ export function openSizeReview(app: App): void {
       h('button', { class: 'btn', type: 'button', 'aria-pressed': String(apart), title: t('sizeReview.apartHint'), onclick: () => { apart = !apart; render(); } }, t('sizeReview.apart')),
       room ? h('button', { class: 'btn', type: 'button', 'aria-pressed': String(pressure), onclick: () => { pressure = !pressure; for (const p of panes.values()) dress(p); show(); } }, t('sizeReview.pressure')) : null,
       room ? null : h('label', { class: 'track-field' }, t('sizeReview.style'), select((['fabric', 'plain', 'pieces', 'outline'] as const).map((value) => ({ value, label: t(`sizeReview.style.${value}`) })), style, (v) => { style = v as Style; draw(); })),
-      ...(room ? [] : (['names', 'grain', 'lengths', 'notes'] as const).map((k) => h('button', { class: 'btn', type: 'button', 'aria-pressed': String(info[k]), onclick: () => { info[k] = !info[k]; render(); draw(); } }, t(`sizeReview.info.${k}`)))),
+      ...(room ? [] : (['names', 'grain', 'lengths', 'notes', 'measures', 'graphics'] as const).map((k) => h('button', { class: 'btn', type: 'button', 'aria-pressed': String(info[k]), onclick: () => { info[k] = !info[k]; render(); draw(); } }, t(`sizeReview.info.${k}`)))),
       iconButton('fullscreen', t('sizeReview.full'), () => { if (document.fullscreenElement) void document.exitFullscreen(); else void win.requestFullscreen?.().catch(() => undefined); }, { pressed: !!document.fullscreenElement }),
       saveButton,
     );
@@ -506,5 +608,11 @@ export function openSizeReview(app: App): void {
   document.body.appendChild(win);
   status.textContent = t('sizeReview.draping', { total: sizes.length });
   show();
-  void drapeSizes(app, sizes, (size, text) => void arrive(size, text).catch((e: unknown) => app.say(e instanceof Error ? e.message : String(e), true)), () => closed).catch((e: unknown) => app.say(e instanceof Error ? e.message : String(e), true));
+  // A size whose drape was kept is shown as it was kept; the others are draped now.
+  const fail = (e: unknown) => app.say(e instanceof Error ? e.message : String(e), true);
+  for (const size of sizes.filter((x) => x.kept)) {
+    const kept = app.engine.execute<{ text: string; current: boolean }>('review.size-state', { size: size.key });
+    void arrive(size, kept.text, kept.current ? 'kept' : 'stale').catch(fail);
+  }
+  void drapeSizes(app, sizes.filter((x) => !x.kept), (size, text) => void arrive(size, text, 'fresh').catch(fail), () => closed).catch(fail);
 }

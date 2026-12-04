@@ -18,6 +18,8 @@ pub const MAX_KEYS: usize = 20_000;
 pub const MAX_MARKERS: usize = 500;
 pub const MAX_REMARKS: usize = 1000;
 pub const MAX_VERSIONS: usize = 40;
+/// The most sizes whose drape is kept for the review of sizes.
+pub const MAX_FITS: usize = 64;
 /// The longest timeline, in frames: an hour at thirty a second.
 pub const MAX_FRAMES: f32 = 108_000.0;
 
@@ -225,6 +227,8 @@ fn color(o: &Obj<'_>, key: &str) -> Result<[f32; 3], ProjectError> {
 pub const QUALITIES: &[&str] = &["low", "medium", "high", "very-high"];
 pub const CAPS: &[&str] = &["none", "low", "medium", "high", "custom"];
 pub const CURVES: &[&str] = &["natural", "hsv-exponential", "reinhard"];
+/// How the camera's angles are taken: turning round what it looks at, or turning where it stands.
+pub const ORIENTATIONS: &[&str] = &["orbit", "standing"];
 
 /// The camera's lens and exposure, how carefully a render is made, and the picture it gives.
 #[derive(Clone, Debug, PartialEq)]
@@ -264,6 +268,8 @@ pub struct Studio {
     pub shadow_strength: f32,
     /// Whether a section lets the light in, or only the camera.
     pub section_light: bool,
+    /// How its angles turn the camera (see `ORIENTATIONS`).
+    pub orientation: usize,
 }
 
 impl Default for Studio {
@@ -301,6 +307,7 @@ impl Default for Studio {
             shadow: true,
             shadow_strength: 0.85,
             section_light: false,
+            orientation: 0,
         }
     }
 }
@@ -348,6 +355,7 @@ impl Studio {
                 ("material_quality", &mut self.material_quality, QUALITIES),
                 ("cap", &mut self.cap, CAPS),
                 ("curve", &mut self.curve, CURVES),
+                ("orientation", &mut self.orientation, ORIENTATIONS),
             ],
             vec![("top", &mut self.top), ("bottom", &mut self.bottom)],
         )
@@ -676,6 +684,30 @@ pub struct Row {
     pub target: Target,
     pub on: bool,
     pub layers: Vec<Layer>,
+    /// Blocks over runs of its keys, moved, cut and copied as one.
+    pub clips: Vec<Clip>,
+}
+
+/// A block over the keys of a row from `start` up to, not including, `end`: moved, stretched, split,
+/// merged, cut, copied and pasted as one. `shade` is one of six greys it is drawn in.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Clip {
+    pub id: Id,
+    pub name: String,
+    pub start: f32,
+    pub end: f32,
+    pub shade: u8,
+}
+
+/// The most clips a row may hold, and the greys they are drawn in.
+pub const MAX_CLIPS: usize = 100;
+pub const SHADES: u8 = 6;
+
+impl Row {
+    /// Whether a clip lies over the frames from `start` up to `end`, other than `but`.
+    pub fn clip_over(&self, start: f32, end: f32, but: Option<Id>) -> bool {
+        self.clips.iter().any(|c| Some(c.id) != but && c.start < end && start < c.end)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -747,7 +779,19 @@ impl Timeline {
             if let Some(id) = id {
                 o.set("id", id.into());
             }
-            o.with("on", r.on.into()).with("layers", Json::Arr(layers.collect()))
+            let o = o.with("on", r.on.into()).with("layers", Json::Arr(layers.collect()));
+            if r.clips.is_empty() {
+                return o;
+            }
+            let clips = r.clips.iter().map(|c| {
+                Json::obj()
+                    .with("id", c.id.into())
+                    .with("name", Json::str(&c.name))
+                    .with("start", Json::f32(c.start))
+                    .with("end", Json::f32(c.end))
+                    .with("shade", u32::from(c.shade).into())
+            });
+            o.with("clips", Json::Arr(clips.collect()))
         });
         let markers = self.markers.iter().map(|m| {
             Json::obj().with("id", m.id.into()).with("name", Json::str(&m.name)).with("frame", m.frame.into())
@@ -782,7 +826,27 @@ impl Timeline {
             if known.is_empty() || t.row(target).is_some() {
                 return Err(damaged(&r.at("id"), "names something that does not exist, or twice"));
             }
-            let mut row = Row { target, on: r.flag_or("on", true)?, layers: Vec::new() };
+            let mut row = Row { target, on: r.flag_or("on", true)?, layers: Vec::new(), clips: Vec::new() };
+            let clips = if r.json.get("clips").is_some() { r.list("clips", MAX_CLIPS)? } else { &[] };
+            for (j, c) in clips.iter().enumerate() {
+                let c = Obj::new(c, format!("{}.clips[{j}]", r.path))?;
+                let (start, end) = (c.num("start", 0.0, MAX_FRAMES)?, c.num("end", 0.0, MAX_FRAMES)?);
+                let clip = Clip {
+                    id: c.id("id")?,
+                    name: c.text("name")?,
+                    start,
+                    end,
+                    shade: c.num_or("shade", 0.0, f32::from(SHADES - 1), 0.0)? as u8,
+                };
+                let taken = t.rows.iter().chain([&row]).flat_map(|r| &r.clips).any(|x| x.id == clip.id);
+                if end <= start || row.clip_over(start, end, None) || taken {
+                    return Err(damaged(
+                        &c.path,
+                        "is empty, lies over another clip, or has the id of another",
+                    ));
+                }
+                row.clips.push(clip);
+            }
             for (j, l) in r.list("layers", 20)?.iter().enumerate() {
                 let l = Obj::new(l, format!("{}.layers[{j}]", r.path))?;
                 let name = l.req("property")?.as_str().unwrap_or("");
@@ -889,6 +953,56 @@ pub struct Version {
     pub drape: Option<Arc<Drape>>,
 }
 
+/// How the garment hung in one of its sizes, kept for the review of sizes: the garment as it was when it
+/// was draped, and its drape. `size` names the size as `review.sizes` does: `size:12` or `pair:3`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fit {
+    pub size: String,
+    pub garment: Arc<Document>,
+    pub drape: Arc<Drape>,
+}
+
+impl Fit {
+    /// The sizes a key names, as the production has them: one size, or the sizes of a pair.
+    pub fn sizes_of(doc: &Document, key: &str) -> Option<Vec<Id>> {
+        let (kind, id) = key.split_once(':')?;
+        let id: Id = id.parse().ok()?;
+        let p = &doc.production;
+        match kind {
+            "size" => p.group_of(id).map(|_| vec![id]),
+            "pair" => p.pairs.iter().find(|x| x.id == id).map(|x| x.sizes.iter().map(|s| s.1).collect()),
+            _ => None,
+        }
+    }
+
+    /// Whether the garment is still what was draped: the same in all but what is worn, the stage and the
+    /// kept drapes themselves.
+    pub fn current(&self, doc: &Document) -> bool {
+        let plain = |d: &Document| {
+            let mut d = d.clone();
+            d.stage = Stage::default();
+            d.production.worn.clear();
+            d
+        };
+        let mut now = plain(doc);
+        // A pair of sizes with a mannequin of its own was draped on it: the pair says what it is.
+        let own_body = self.size.strip_prefix("pair:").and_then(|id| id.parse::<Id>().ok());
+        if own_body.is_some_and(|id| doc.production.pairs.iter().any(|x| x.id == id && x.body.is_some())) {
+            now.avatar = self.garment.avatar.clone();
+        }
+        plain(&self.garment) == now
+    }
+
+    /// What `grade.wear` leaves worn for the sizes of a key: those that are not their group's base.
+    pub fn worn_of(doc: &Document, key: &str) -> Option<Vec<Id>> {
+        let sizes = Fit::sizes_of(doc, key)?;
+        let mut worn: Vec<Id> =
+            sizes.into_iter().filter(|s| doc.production.group_of(*s).is_some_and(|g| g.base != *s)).collect();
+        worn.sort_unstable();
+        Some(worn)
+    }
+}
+
 // ---- all of it ----------------------------------------------------------------------------------
 
 /// Everything about pictures, movement and remarks. Its ids are its own.
@@ -901,6 +1015,7 @@ pub struct Stage {
     pub timeline: Timeline,
     pub remarks: Vec<Remark>,
     pub versions: Vec<Version>,
+    pub fits: Vec<Fit>,
 }
 
 impl Stage {
@@ -908,6 +1023,7 @@ impl Stage {
     pub fn new_id(&self) -> Id {
         let lights = self.lights.iter().map(|l| l.id);
         let markers = self.timeline.markers.iter().map(|m| m.id);
+        let markers = markers.chain(self.timeline.rows.iter().flat_map(|r| &r.clips).map(|c| c.id));
         let remarks = self.remarks.iter().map(|r| r.id);
         let versions = self.versions.iter().map(|v| v.id);
         lights.chain(markers).chain(remarks).chain(versions).max().unwrap_or(0) + 1
@@ -945,6 +1061,17 @@ impl Stage {
             .with("dark", self.dark.into())
             .with("remarks", Json::Arr(remarks.collect()))
             .with("versions", Json::Arr(versions.collect()));
+        if !self.fits.is_empty() || !whole {
+            let fits = self.fits.iter().map(|f| {
+                let o = Json::obj().with("size", Json::str(&f.size));
+                if whole {
+                    o.with("garment", project::garment_json(&f.garment, Some(&f.drape)))
+                } else {
+                    o
+                }
+            });
+            o.set("fits", Json::Arr(fits.collect()));
+        }
         if !whole || self.studio != Studio::default() {
             o.set("studio", self.studio.to_json());
         }
@@ -1034,6 +1161,22 @@ impl Stage {
             }
             doc.stage.versions.push(version);
         }
+        let list = if o.json.get("fits").is_some() { o.list("fits", MAX_FITS)? } else { &[] };
+        for (i, f) in list.iter().enumerate() {
+            let path = format!("{}.fits[{i}]", o.path);
+            let f = Obj::new(f, path.clone())?;
+            if nested {
+                return Err(damaged(&path, "is inside another garment"));
+            }
+            let size = f.text("size")?;
+            if Fit::sizes_of(doc, &size).is_none() || doc.stage.fits.iter().any(|x| x.size == size) {
+                return Err(damaged(&f.at("size"), "names no size of the garment, or one twice"));
+            }
+            let (garment, drape) = project::read_garment(f.req("garment")?, true)
+                .map_err(|e| damaged(&path, &format!("cannot be read: {e}")))?;
+            let drape = drape.ok_or_else(|| damaged(&path, "has no drape"))?;
+            doc.stage.fits.push(Fit { size, garment: Arc::new(garment), drape: Arc::new(drape) });
+        }
         Ok(())
     }
 }
@@ -1054,6 +1197,8 @@ impl Document {
             r.places.retain(|p| self.pattern(p.0).is_some());
             !r.places.is_empty()
         });
+        // A kept drape goes with its size.
+        stage.fits.retain(|f| Fit::sizes_of(self, &f.size).is_some());
         self.stage = stage;
         let mut rows = std::mem::take(&mut self.stage.timeline.rows);
         rows.retain_mut(|r| {

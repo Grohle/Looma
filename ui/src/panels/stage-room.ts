@@ -241,6 +241,23 @@ export function stageRoom(app: App, view: View3d, light: () => number, choose: (
     draw();
   };
   view.canvas.addEventListener('dblclick', () => app.ui.roomTool === 'sketch' && finish(false));
+  // A right click on the mannequin, not a drag of the right button (which moves the view): its menu.
+  let pressed: [number, number] | null = null;
+  view.canvas.addEventListener('pointerdown', (e) => {
+    pressed = e.button === 2 ? [e.clientX, e.clientY] : null;
+  });
+  view.canvas.addEventListener('pointerup', (e) => {
+    const from = pressed;
+    pressed = null;
+    if (e.button !== 2 || !from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 4) return;
+    const ray = view.rayAt(e.clientX, e.clientY);
+    const hit = app.engine.execute<{ hit: boolean; on?: string }>('room.pick', { ox: ray.origin[0], oy: ray.origin[1], oz: ray.origin[2], dx: ray.direction[0], dy: ray.direction[1], dz: ray.direction[2] });
+    if (!hit.hit || hit.on !== 'mannequin') return;
+    const where = h('span', { style: `position:fixed;left:${e.clientX}px;top:${e.clientY}px` });
+    document.body.appendChild(where);
+    menu(where, [{ label: t('room.hideMannequin'), run: () => app.run('view.show', { mannequin: false }) }]);
+    where.remove();
+  });
   window.addEventListener('keydown', (e) => {
     const tool = app.ui.roomTool;
     if ((tool !== 'sketch' && tool !== 'note') || box.contains(e.target as Node) || (e.target as HTMLElement).closest?.('input, textarea, select')) return;
