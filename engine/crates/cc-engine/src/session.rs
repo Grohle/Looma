@@ -569,7 +569,6 @@ impl Session {
                 .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_files(other, a))
                 .or_else(|| self.session_timeline(other, a))
-                .or_else(|| self.session_seeing(other, a))
                 .or_else(|| self.session_strips(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
