@@ -643,6 +643,8 @@ fn a_flap_is_folded_before_it_is_draped_and_where_it_hangs() {
     assert!(s.doc().design.bends.is_empty(), "with the line goes its fold");
     // A linked piece is folded alike; and one that hangs, where it hangs.
     let b = id_of(&run(&mut s, "pattern.clone-linked", &format!(r#"{{"pattern":{a}}}"#)), "pattern");
+    // The copy starts where the piece is: put beside it, so that the two cloths do not push each other.
+    run(&mut s, "pattern.place", &format!(r#"{{"pattern":{b},"x":-400,"y":1000,"z":600}}"#));
     let line = id_of(
         &run(&mut s, "line.add", &format!(r#"{{"pattern":{a},"points":[[60,-150],[60,150]]}}"#)),
         "line",
