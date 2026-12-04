@@ -493,8 +493,7 @@ export function roomOverlay(app: App, view: View3d): HTMLElement[] {
       iconButton('room', t('room.threeQuarter'), () => view.look('three-quarter'), { kbd: '5', size: 20 }),
       h('span', { class: 'ov-gap' }),
       iconButton('sew', t('tool.sew'), () => app.setUi({ tool: app.ui.tool === 'sew' ? 'select' : 'sew', roomTool: 'hand', sewFrom: null }), { pressed: app.ui.tool === 'sew', kbd: 'S', size: 20 }),
-      iconButton('pin', t('room.pin'), () => app.setUi({ roomTool: pinning ? 'hand' : 'pin' }), { pressed: pinning, size: 20 }),
-      iconButton('tack', t('tack.tool'), () => app.setUi({ roomTool: app.ui.roomTool === 'tack' ? 'hand' : 'tack', tackClip: null }), { pressed: app.ui.roomTool === 'tack', size: 20 }),
+      iconButton('pin', t('room.pin'), () => app.setUi({ roomTool: pinning || app.ui.roomTool === 'tack' ? 'hand' : 'pin', tackClip: null }), { pressed: pinning || app.ui.roomTool === 'tack', size: 20 }),
       iconButton(visible ? 'eye' : 'eyeOff', t('avatar.show'), () => {
         // Hidden in the file or only here: showing it undoes both, hiding it is only of the view.
         if (!visible && !app.state.garment.avatar.visible) app.run('avatar.set', { visible: true });

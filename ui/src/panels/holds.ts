@@ -78,24 +78,27 @@ export function tackInspector(app: App, id: number): [HTMLElement[], string] | n
   ];
 }
 
-/** The bar over the room while the tack tool is in hand: a point or a line, and pasting. */
+/** The bar over the room while pins or tacks are in hand: which of them, and pasting. */
 export function tackBar(app: App): HTMLElement {
   const bar = h('div', { class: 'ov tack-bar', role: 'toolbar' });
   const render = () => {
-    bar.hidden = app.ui.roomTool !== 'tack';
+    const tool = app.ui.roomTool;
+    bar.hidden = tool !== 'tack' && tool !== 'pin';
     if (bar.hidden) return;
     const clip = app.ui.tackClip;
+    const way = tool === 'pin' ? 'pins' : app.ui.tackMode;
     setChildren(
       bar,
       segmented(
         [
+          { value: 'pins', label: t('room.pin') },
           { value: 'point', label: t('tack.byPoint') },
           { value: 'line', label: t('tack.byLine') },
         ],
-        app.ui.tackMode,
-        (tackMode) => app.setUi({ tackMode, tackClip: null }),
+        way,
+        (v) => app.setUi(v === 'pins' ? { roomTool: 'pin', tackClip: null } : { roomTool: 'tack', tackMode: v, tackClip: null }),
       ),
-      h('span', { class: 'muted' }, t(clip ? (clip.mirror ? 'tack.pastingMirror' : 'tack.pasting') : app.ui.tackMode === 'line' ? 'tack.lineHint' : 'tack.pointHint')),
+      h('span', { class: 'muted' }, t(clip ? (clip.mirror ? 'tack.pastingMirror' : 'tack.pasting') : way === 'pins' ? 'room.pinHint' : way === 'line' ? 'tack.lineHint' : 'tack.pointHint')),
       clip ? button(t('tack.stopPasting'), () => app.setUi({ tackClip: null })) : null,
     );
   };

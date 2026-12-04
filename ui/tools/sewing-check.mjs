@@ -277,7 +277,9 @@ async function main() {
     check('and taken out together', (await title()) !== 'Pin' && !/pins$/.test(await title()), await title());
 
     // Tacks: two points, a copy pasted, a line along an edge to the mannequin.
-    await press('Tacks');
+    const way = (words) => run(`[...document.querySelectorAll('.tack-bar button')].find((b) => b.textContent === ${JSON.stringify(words)}).click()`);
+    await way('Tacks');
+    await sleep(150);
     await click(...spot(0.47, 0.35));
     await click(...spot(0.53, 0.5));
     check('two clicks on the cloth tie a tack between them', (await title()) === 'Tack' && (await threads()) === 1, `${await title()} ${await threads()}`);
@@ -289,7 +291,7 @@ async function main() {
     await click(...spot(0.5, 0.85));
     check('a click off the cloth ties the first point to the mannequin', (await threads()) === 3, `${await threads()} ${await toast()}`);
     await picture('room-tacks');
-    await run(`[...document.querySelectorAll('.tack-bar button')].find((b) => b.textContent === 'Lines').click()`);
+    await way('Line tacks');
     await sleep(150);
     await drag(along(hem.line, 0.2), along(hem.line, 0.8), {}, 10);
     await click(...spot(0.5, 0.85));
@@ -300,7 +302,8 @@ async function main() {
     await key('Delete');
     check('Delete takes the tack picked out', (await threads()) === 3, String(await threads()));
     // Mirrored: a copy pasted the other way round, and pins and tacks on the symmetric piece.
-    await press('Points');
+    await way('Tacks');
+    await sleep(150);
     await click(...spot(0.47, 0.35));
     await press('Copy mirrored', '.panel-right');
     await click(...spot(0.53, 0.3));
@@ -311,7 +314,8 @@ async function main() {
     await click(...spot(0.47, 0.35));
     await press('On the symmetric piece', '.panel-right');
     check('a tack goes to the symmetric piece', (await title()) === 'Tack' && /copy/.test(await sentence()), `${await title()} ${await sentence()}`);
-    await press('Pins');
+    await way('Pins');
+    await sleep(150);
     await click(...spot(0.6, 0.4));
     await click(...spot(0.6, 0.4));
     await press('On the symmetric piece', '.panel-right');
