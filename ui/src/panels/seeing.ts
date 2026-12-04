@@ -233,6 +233,7 @@ function measuresCard(app: App): Node[] {
       m.kind === 'ring' ? field(t('tape.turn'), numberField(m.turn, { min: -360, max: 360, unit: '°' }, (turn) => set({ turn }))) : null,
       m.kind === 'ring' ? null : field(t('tape.marker'), numberField(m.marker, { min: 0, max: 60, unit: 'px' }, (marker) => set({ marker }))),
       field(t('tape.shown'), toggle(m.shown, (shown) => set({ shown }), t('tape.shown'))),
+      field(t('tape.labelled'), toggle(m.labelled !== false, (label) => set({ label }), t('tape.labelled'))),
       h('div', { class: 'row' }, button(t('tape.mirror'), () => run('measure.mirror', { measure: m.measure })), button(t('tape.delete'), () => run('measure.delete', { measure: m.measure }), { icon: 'trash' })),
     );
   };

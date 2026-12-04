@@ -407,6 +407,24 @@ async function main() {
     await sleep(400);
     check('and let go', (await ties()) === 0, String(await ties()));
 
+    // A tape measure round the mannequin, its length shown beside it or not.
+    await press('Tape measure', '.view-room .ov-tl');
+    await run(`const f = [...document.querySelectorAll('.room-card .field')].find((x) => x.querySelector('.field-label').textContent === 'On'); const s = f?.querySelector('select'); if (s) { s.selectedIndex = [...s.options].findIndex((o) => o.textContent === 'Mannequin'); s.dispatchEvent(new Event('change')); }`);
+    await sleep(200);
+    await press('Round', '.room-card');
+    await clickAt([chest[0], chest[1] - 30]);
+    await sleep(400);
+    const labels = () => count('.tape-label');
+    check('a tape measure round the mannequin is written with its length', (await labels()) === 1, String(await labels()));
+    const lengthField = `[...document.querySelectorAll('.room-card .field')].find((x) => x.querySelector('.field-label').textContent === 'Show its length')`;
+    if (!(await run(`return Boolean(${lengthField})`))) await run("document.querySelector('.room-card .list-row')?.click()");
+    await sleep(200);
+    await run(`${lengthField}?.querySelector('.toggle')?.click();`);
+    await sleep(400);
+    check('its length can be hidden, the tape still drawn', (await labels()) === 0 && (await count('.tape')) > 0, `${await labels()} ${await count('.tape')}`);
+    await picture('tape-no-length');
+    await press('Tape measure', '.view-room .ov-tl');
+
     // A body from a file, given a skeleton, posed.
     if (existsSync(cli)) {
       const scan = scannedBody();

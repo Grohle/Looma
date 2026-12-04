@@ -306,7 +306,7 @@ export function roomOverlayLayer(app: App, view: View3d, showCloth: () => void):
             el('rect', { x: p[0] - m.marker / 2, y: p[1] - m.marker / 2, width: m.marker, height: m.marker, class: 'tape-mark' });
           }
         }
-        if (look.show.lengths) label(m.label, formatLength(app, m.value), chosen);
+        if (look.show.lengths && m.labelled !== false) label(m.label, formatLength(app, m.value), chosen);
         if (!chosen) continue;
         // The ends of the chosen one are taken to another place by dragging them.
         const ends: [Vec3, '' | 'to_'][] = m.kind === 'line' ? [[pts[0]!, ''], [pts[pts.length - 1]!, 'to_']] : [[m.kind === 'ring' ? m.label : pts[0]!, '']];

@@ -464,3 +464,29 @@ fn the_upper_or_the_lower_body_follows_and_the_height_stays() {
     );
     reopened(&mut s);
 }
+
+#[test]
+fn a_tape_on_the_mannequin_shows_its_length_or_not_and_keeps_it_in_its_file() {
+    let mut s = session();
+    let l = s.standing_landmarks();
+    let ring = run(&mut s, "measure.ring", &format!(r#"{{"x":0,"y":{},"z":0,"on":"mannequin"}}"#, l.waist_y));
+    let id = ring.get("measure").and_then(Json::as_u32).unwrap();
+    let list = |s: &mut Session| {
+        run(s, "measure.list", "{}").get("measures").and_then(Json::as_array).unwrap()[0].clone()
+    };
+    assert_eq!(list(&mut s).get("labelled").and_then(Json::as_bool), Some(true));
+    let waist = list(&mut s).get("value").and_then(Json::as_f32).unwrap();
+    assert!((waist - s.doc().avatar.waist).abs() < 30.0, "the tape round the waist reads {waist}");
+    s.execute("measure.update", &Json::parse(&format!(r#"{{"measure":{id},"label":false}}"#)).unwrap())
+        .unwrap();
+    assert_eq!(list(&mut s).get("labelled").and_then(Json::as_bool), Some(false));
+    let file = run(&mut s, "measure.save", "{}").get("text").and_then(Json::as_str).unwrap().to_string();
+    let mut other = session();
+    other.execute("measure.load", &Json::obj().with("text", Json::str(&file))).unwrap();
+    assert_eq!(list(&mut other).get("labelled").and_then(Json::as_bool), Some(false));
+    let bad = file
+        .replace("\"labelled\": false", "\"labelled\": 3")
+        .replace("\"labelled\":false", "\"labelled\":3");
+    assert_ne!(bad, file);
+    assert!(other.execute("measure.load", &Json::obj().with("text", Json::str(&bad))).is_err());
+}

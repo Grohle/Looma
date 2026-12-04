@@ -43,6 +43,8 @@ pub struct Measure {
     turn: f32,
     /// Width in pixels of the squares that mark its ends.
     marker: f32,
+    /// Its length is written beside it.
+    labelled: bool,
 }
 
 /// What a measure shows and the line it follows, while it can be taken.
@@ -236,6 +238,7 @@ impl Session {
             .with("on", Json::str(ON[on]))
             .with("how", Json::str(HOW[m.how]))
             .with("shown", m.shown.into())
+            .with("labelled", m.labelled.into())
             .with("tilt", Json::f32(m.tilt))
             .with("turn", Json::f32(m.turn))
             .with("marker", Json::f32(m.marker));
@@ -315,6 +318,7 @@ impl Session {
                 tilt,
                 turn,
                 marker: MARKER.2,
+                labelled: true,
             },
         )
     }
@@ -328,6 +332,7 @@ impl Session {
             m.name = clean_name(name);
         }
         m.shown = a.flag("shown")?.unwrap_or(m.shown);
+        m.labelled = a.flag("label")?.unwrap_or(m.labelled);
         m.how = super::word(a, "how", HOW)?.unwrap_or(m.how);
         m.marker = a.number("marker", MARKER.0, MARKER.1)?.unwrap_or(m.marker);
         m.tilt = a.number("tilt", -90.0, 90.0)?.unwrap_or(m.tilt);
@@ -397,6 +402,7 @@ impl Session {
                     .with("kind", Json::str(KINDS[m.kind]))
                     .with("how", Json::str(HOW[m.how]))
                     .with("shown", m.shown.into())
+                    .with("labelled", m.labelled.into())
                     .with("tilt", Json::f32(m.tilt))
                     .with("turn", Json::f32(m.turn))
                     .with("marker", Json::f32(m.marker))
@@ -487,6 +493,10 @@ impl Session {
                     angle("marker", MARKER.1)?.max(0.0)
                 } else {
                     MARKER.2
+                },
+                labelled: match m.get("labelled") {
+                    None => true,
+                    Some(v) => v.as_bool().ok_or_else(|| format!("{here}.labelled is not true or false"))?,
                 },
             });
             next += 1;
@@ -700,6 +710,11 @@ impl Session {
 }
 
 impl Measure {
+    /// Whether its length is written beside it.
+    pub(super) fn is_labelled(&self) -> bool {
+        self.labelled
+    }
+
     pub(super) fn is_shown(&self) -> bool {
         self.shown
     }

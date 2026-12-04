@@ -258,7 +258,7 @@ impl Session {
             render::write(&mut pixels, shot.width as usize, (x - w / 2, y - h / 2), dots, text_color, text);
         };
         if look.shows("lengths") {
-            for (_, value, _, at) in &taped {
+            for (_, value, _, at) in taped.iter().filter(|(m, ..)| m.is_labelled()) {
                 let (x, y, z) = camera.project(*at, shot.width as f32, shot.height as f32);
                 if z > 0.0 {
                     tag(x as i32, y as i32, &self.length_text(*value));

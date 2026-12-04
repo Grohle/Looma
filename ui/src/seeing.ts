@@ -105,6 +105,8 @@ export interface MeasureData {
   on: 'garment' | 'mannequin';
   how: 'straight' | 'surface' | 'taut';
   shown: boolean;
+  /** Its length is written beside it; absent counts as so. */
+  labelled?: boolean;
   tilt: number;
   turn: number;
   /** Width in pixels of the squares at its ends. */

@@ -144,4 +144,5 @@ export const MANNEQUIN_STRINGS = {
   'tapes.hint.edit': ['Click a tape to pick it; Delete removes it.', 'Haz clic en una cinta para elegirla; Supr la elimina.'],
   'tapes.hint.attach': ['Click an edge or a line inside a piece, then the tape. Delete lets a picked line go.', 'Haz clic en un borde o una línea interna de una pieza, y luego en la cinta. Supr suelta la línea elegida.'],
   'tapes.hint.attachTape': ['Now click the tape it is to be held on; Delete lets it go.', 'Ahora haz clic en la cinta donde sujetarla; Supr la suelta.'],
+  'tape.labelled': ['Show its length', 'Mostrar su longitud'],
 } as const satisfies Record<string, readonly [string, string]>;
