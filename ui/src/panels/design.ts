@@ -3,7 +3,7 @@
 // garment, and the pieces folded, laid and turned by hand before they are draped.
 
 import type { App } from '../app';
-import { button, field, numberField, section, select, slider, textField, toggle } from '../controls';
+import { button, field, numberField, section, segmented, select, slider, textField, toggle } from '../controls';
 import { type ActiveTool, type Becomes, design, DESIGN_TOOLS, onAvatar, setDesign, skinAreas, skinLines } from '../design';
 import { h } from '../dom';
 import { t } from '../strings';
@@ -103,7 +103,14 @@ function avatarOptions(app: App): HTMLElement | null {
       field(t('design.guide'), toggle(design.guide, (v) => setDesign(app, { guide: v }), t('design.guide'))),
       field(t('design.detail'), select((['detailed', 'rough'] as const).map((value) => ({ value, label: t(`design.detail.${value}`) })), design.detail, (v) => setDesign(app, { detail: v }))),
       field(t('design.keepSketch'), toggle(design.keepSketch, (v) => setDesign(app, { keepSketch: v }), t('design.keepSketch'))),
-      h('div', { class: 'row' }, (['front', 'back'] as const).map((side) => button(t(`design.look.${side}`), () => setDesign(app, { look: side })))),
+      field(
+        t('design.viewpoint'),
+        segmented(
+          (['front', 'back'] as const).map((value) => ({ value, label: t(`design.look.${value}`) })),
+          design.viewpoint,
+          (side) => setDesign(app, { viewpoint: side, look: side }),
+        ),
+      ),
       h(
         'div',
         { class: 'row' },
@@ -134,7 +141,7 @@ export function layFlat(app: App): void {
   if (!made) return;
   const most = made.patterns.reduce((m, p) => Math.max(m, p.stretchMost), 0);
   const mean = made.patterns.reduce((m, p) => Math.max(m, p.stretchMean), 0);
-  app.say(t('design.laid', { pieces: made.patterns.length, seams: made.seams, mean: mean.toFixed(1), most: most.toFixed(1) }));
+  app.say(t(made.patterns.length === 1 ? 'design.laidOne' : 'design.laid', { pieces: made.patterns.length, seams: made.seams, mean: mean.toFixed(1), most: most.toFixed(1) }));
   setDesign(app, { areas: [] });
 }
 

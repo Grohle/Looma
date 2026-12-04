@@ -48,6 +48,8 @@ export interface DesignState {
   adding: 'point' | 'curve' | null;
   /** The camera is to look at the mannequin from the front or the back, for sketching. */
   look: 'front' | 'back' | null;
+  /** Where sketching looks from; the camera stays there while the pencil or the eraser is in hand. */
+  viewpoint: 'front' | 'back';
   /** The pen, the rectangle and the ellipse of the table draw drafts. */
   drafting: boolean;
   /** The draft picked on the table, and its point. */
@@ -76,6 +78,7 @@ export const design: DesignState = {
   eraser: 20,
   adding: null,
   look: null,
+  viewpoint: 'front',
   drafting: false,
   draft: null,
   draftPoint: null,

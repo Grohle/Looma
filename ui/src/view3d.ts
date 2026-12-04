@@ -270,6 +270,8 @@ export class View3d {
   private gridAt = 0;
   /** A tool is in hand that Shift means something to. */
   measuring = false;
+  /** The camera keeps where it looks from: only zooming moves it (sketching on the mannequin). */
+  fixed = false;
   /** The sewing tool is in hand: Alt and Ctrl mean something to it too. */
   sewing = false;
   /** After every drawing: what lies over the room follows it. */
@@ -987,8 +989,8 @@ export class View3d {
         const spread = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch > 0 && spread > 0) this.zoom(pinch / spread);
         pinch = spread;
-        this.pan(dx / 2, dy / 2);
-      } else {
+        if (!this.fixed) this.pan(dx / 2, dy / 2);
+      } else if (!this.fixed) {
         const way = this.wayOf({ button: p.button, shiftKey: e.shiftKey, altKey: e.altKey, ctrlKey: e.ctrlKey, pointerType: e.pointerType });
         if (way === 'pan') this.pan(dx, dy);
         else if (way === 'zoom') this.zoom(Math.exp((dy - dx) * 0.006));

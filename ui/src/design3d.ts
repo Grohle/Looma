@@ -468,8 +468,10 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
   let toolWas: DesignTool = 'none';
   app.subscribe((change) => {
     if (change === 'frame') return;
-    // Sketching starts from the front; the card turns the camera round when asked.
-    if (design.tool === 'pencil' && toolWas !== 'pencil' && toolWas !== 'eraser') design.look ??= 'front';
+    // Sketching looks from the front or the back, and the camera stays there but for zooming.
+    const sketching = design.tool === 'pencil' || design.tool === 'eraser';
+    if (sketching && toolWas !== 'pencil' && toolWas !== 'eraser') design.look ??= design.viewpoint;
+    view.fixed = sketching;
     toolWas = design.tool;
     if (design.look) {
       // Put down before the camera moves: moving it tells everyone again.

@@ -295,7 +295,18 @@ async function main() {
     await toggleField('Show its length');
 
     // ---- the pencil and the eraser ---------------------------------------------------------------
+    const view = () => run("await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return document.querySelector('.view-room canvas').toDataURL('image/jpeg', 0.5).length + ':' + document.querySelector('.view-room canvas').toDataURL('image/jpeg', 0.5).slice(-200)");
+    const empty = [at.chest[0] - 330, at.chest[1] - 120];
     await tool('Pencil');
+    await run("const b = [...document.querySelectorAll('.room-card .seg button')].find((x) => x.textContent.trim() === 'Back'); b?.click();");
+    await sleep(400);
+    await picture('pencil-from-back');
+    const back = await view();
+    await drag(empty, [empty[0] + 120, empty[1] + 40], 8);
+    check('sketching from the back, dragging the background does not turn the camera', (await view()) === back);
+    await run("const b = [...document.querySelectorAll('.room-card .seg button')].find((x) => x.textContent.trim() === 'Front'); b?.click();");
+    await sleep(400);
+    check('and it looks from the front again when asked', (await view()) !== back);
     const r = at['right-thigh'];
     await drag([r[0] - 20, r[1] + 40], [r[0] + 20, r[1] + 120], 14);
     check('the pencil sketches on the mannequin', (await lines()) === 5, `${await lines()} ${await toast()}`);
@@ -327,6 +338,33 @@ async function main() {
     check('a line of the mannequin is deleted', (await lines()) === was2 - 1);
     await press('Delete all');
     check('all of them are deleted', (await lines()) === 0, String(await lines()));
+
+    // Two areas side by side laid flat as one piece: a shape on the calf and a line across it.
+    await tool('Pen', 1);
+    const calf = [
+      [kn[0] - 2, kn[1] + 45],
+      [kn[0] + 22, kn[1] + 45],
+      [kn[0] + 27, kn[1] + 110],
+      [kn[0] + 5, kn[1] + 110],
+    ];
+    for (const p of calf) await click(p);
+    await click(calf[0]);
+    await click(calf[0]);
+    await click(calf[2]);
+    await key('Enter');
+    await picture('calf');
+    check('a shape and a line across it are drawn', (await lines()) === 2, String(await lines()));
+    await tool('Lay flat');
+    const third = (a, b, c) => [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3];
+    await click(third(calf[0], calf[1], calf[2]));
+    await click(third(calf[0], calf[2], calf[3]));
+    check('the two halves are chosen', /2 of \d+ areas chosen/.test(await card()), (await card()).slice(0, 300));
+    await toggleField('As one piece');
+    const before2 = await pieces();
+    await tool('Lay flat', 1);
+    check('the two areas are laid flat as one piece', (await pieces()) === before2 + 1 && /^One piece/.test(await toast()), `${before2} -> ${await pieces()} ${await toast()}`);
+    await picture('laid-flat-merged');
+    await toggleField('As one piece');
 
     // ---- the pattern drafter ----------------------------------------------------------------------
     await open('lang=en&theme=dark&layout=both');
