@@ -159,7 +159,6 @@ pub struct Look {
     pub map: Map,
     /// In the order of `SHOWN`.
     pub shown: [bool; SHOWN.len()],
-    pub shown: [bool; 15],
     pub hidden: Vec<Id>,
     /// Pieces shown alone, while something is: everything else steps aside.
     pub alone: Option<Vec<Id>>,
@@ -190,10 +189,7 @@ impl Default for Look {
                 colors: SPECTRUM,
             },
             // What a new garment is seen with; the rest is there when it is asked for.
-            shown: std::array::from_fn(|k| !matches!(k, 4 | 7 | 8 | 13..=17)),
-            shown: [
-                true, true, true, true, false, true, true, false, false, true, true, true, true, true, false,
-            ],
+            shown: std::array::from_fn(|k| !matches!(k, 4 | 7 | 8 | 13..=17 | 19)),
             hidden: Vec::new(),
             alone: None,
             background: None,

@@ -57,8 +57,7 @@ export interface UiState {
    * What a click does in the fitting room: take hold of the cloth, put a pin in it, measure it (between
    * two points, round it, up from the floor), read the map at a point, or stand the selection there.
    */
-  roomTool: 'hand' | 'pin' | 'line' | 'ring' | 'height' | 'probe' | 'place' | 'note' | 'sketch';
-  roomTool: 'hand' | 'pin' | 'tack' | 'line' | 'ring' | 'height' | 'probe' | 'place';
+  roomTool: 'hand' | 'pin' | 'tack' | 'line' | 'ring' | 'height' | 'probe' | 'place' | 'note' | 'sketch';
   /** The tack tool ties points, or lines along edges; a tack copied is pasted where the cloth is clicked. */
   tackMode: 'point' | 'line';
   tackClip: { tack: number; mirror: boolean } | null;

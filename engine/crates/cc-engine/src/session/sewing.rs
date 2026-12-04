@@ -355,8 +355,6 @@ impl Session {
             return Ok(TackEnd::Cloth { pattern: to, at });
         }
         // The mannequin's skin nearest to where the cloth is now.
-        let placed = self.doc.start(self.pattern(pattern)?).at(at);
-        let from = self.cloth.as_ref().and_then(|cloth| cloth.point_at(pattern, at)).unwrap_or(placed);
         let from = self.cloth_now(pattern, at)?;
         self.skin_near(from).map(TackEnd::Room)
     }
@@ -367,7 +365,8 @@ impl Session {
         pattern: Id,
         at: cc_core::math::Vec2,
     ) -> Result<cc_core::math::Vec3, CommandError> {
-        let placed = self.pattern(pattern)?.placement.apply(at);
+        // Before it is draped, where it starts: arranged, or in the shape it was drawn on the body with.
+        let placed = self.doc.start(self.pattern(pattern)?).at(at);
         Ok(self.cloth.as_ref().and_then(|cloth| cloth.point_at(pattern, at)).unwrap_or(placed))
     }
 

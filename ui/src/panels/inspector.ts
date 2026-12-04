@@ -11,7 +11,6 @@ import { toSeams } from '../sewing';
 import { t } from '../strings';
 import { fabricActions, fabricLooks, onPiece } from './fabrics';
 import { artInspector } from './graphics';
-import { pinInspector, tackInspector } from './holds';
 import { pinInspector, simulationFields, tackInspector } from './holds';
 import { pleatsSection } from '../pleats2d';
 import { layerButtons, seamActions } from './sewing';

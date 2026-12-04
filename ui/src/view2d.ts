@@ -438,17 +438,13 @@ export class View2d {
       path(this.outline(p), true);
       const fill = pieceFill(this.app.state.table, p, fabric?.color, this.ink);
       if (fill) {
-        ctx.globalAlpha = fill.alpha;
+        // A piece left out of the simulation is only just there.
+        ctx.globalAlpha = garment.simulation.heldOut.includes(p.id) ? Math.min(fill.alpha, 0.2) : fill.alpha;
         ctx.fillStyle = fill.color;
         ctx.fill();
         ctx.globalAlpha = 1;
       }
       this.drawWorn(p, path);
-      // A piece left out of the simulation is only just there.
-      ctx.globalAlpha = p.cutting?.locked || garment.simulation.heldOut.includes(p.id) ? 0.2 : 0.5;
-      ctx.fillStyle = fabric?.color ?? '#cccccc';
-      ctx.fill();
-      ctx.globalAlpha = 1;
       ctx.strokeStyle = this.ink;
       ctx.lineWidth = selected ? 2 : 1;
       // The twin of the selected piece, which follows it, is outlined too.
@@ -915,8 +911,7 @@ export class View2d {
 
   /** Abandons whatever is half done: a piece being drawn, an edge waiting for its partner. */
   cancel(): boolean {
-    if (this.more.cancel() || this.art.cancel()) return true;
-    if (this.pleats.cancel() || this.more.cancel()) return true;
+    if (this.pleats.cancel() || this.more.cancel() || this.art.cancel()) return true;
     const busy = this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst !== null || this.path.length > 0 || this.app.ui.sewFrom !== null || this.drag !== null || this.chosen.size > 0;
     const trims = this.trims.cancel();
     this.path = [];
@@ -1079,9 +1074,8 @@ export class View2d {
   }
 
   private down(q: P, e: PointerEvent): void {
-    if (this.more.down(q, e)) return;
-    if (this.drafts.down(q, e)) return;
     if (this.pleats.down(q) || this.more.down(q, e)) return;
+    if (this.drafts.down(q, e)) return;
     const app = this.app;
     const tool: Tool = app.ui.tool;
     this.shift = e.shiftKey;

@@ -7,10 +7,7 @@
 use crate::doc::{
     limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, FabricInfo, Id, Inner, Look,
     Measured, Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, Side, SimSettings,
-    Solver, Stage, Tack, TackEnd, Taper, Twin, Unit, Weave,
-    limits, Attach, Avatar, Body, Cutting, Document, EdgeRef, Elastic, Fabric, Id, Inner, Look, Measured,
-    Notch, NotchShape, Note, Pattern, Pin, Placement, Point, Prop, Role, Seam, SimSettings, Solver, Stage,
-    Tack, TackEnd, TackLine, Taper, Twin, Unit, Weave,
+    Solver, Stage, Tack, TackEnd, TackLine, Taper, Twin, Unit, Weave,
 };
 use crate::figure::{Figure, Pose, Rigging};
 use crate::json::Json;

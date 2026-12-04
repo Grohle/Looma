@@ -41,9 +41,9 @@ pub mod scripts;
 pub mod seeing;
 mod sewing;
 mod shapes;
+mod simulating;
 pub mod stage;
 pub mod table;
-mod simulating;
 mod tacks;
 mod trims;
 mod twins;
@@ -416,7 +416,7 @@ impl Session {
                 p.placement = q.placement;
             }
         }
-        if !same_cloth_shape(&was, &self.doc.as_worn()) {
+        if !same_cloth_shape(&was, &self.doc.as_worn()) || before.sim.held_out != self.doc.sim.held_out {
             if self.carried.is_some() {
                 // A layer copied over a piece: the cloth is made again round the old one.
                 self.cloth = None;
@@ -432,10 +432,6 @@ impl Session {
                 .pieces
                 .iter()
                 .map(|p| (p.pattern, p.collision)))
-        if !same_cloth_shape(&was, &self.doc.as_worn()) || before.sim.held_out != self.doc.sim.held_out {
-            self.cloth = None;
-            self.carry_drape();
-        } else if before.fabrics != self.doc.fabrics
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
