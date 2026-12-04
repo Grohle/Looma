@@ -1016,3 +1016,35 @@ fn a_piece_sewn_to_others_too_is_laid_when_draped_again() {
     let start = s.doc().start(piece(s.doc(), sleeve)).at(v2(0.0, 0.0));
     assert!(lie.at(v2(0.0, 0.0)).0.distance(start) < 1.0);
 }
+
+/// The garment the browser check had made when it hung: a T-shirt with its front cut and sewn back, a
+/// sleeve laid over its front and turned face for back, saved from the interface.
+const HUNG: &str = include_str!("../../../data/design-hang.looma");
+
+#[test]
+#[ignore = "slow: with the contacts of 2df7979 each frame takes up to seconds; run with --ignored --nocapture"]
+fn a_sleeve_moved_across_the_draped_garment_comes_to_rest() {
+    let mut s = Session::new();
+    s.load(HUNG).unwrap();
+    let start = std::time::Instant::now();
+    run(&mut s, "sim.drape", "{}");
+    eprintln!("draped in {:.2?}: {}", start.elapsed(), s.cloth_json().to_compact());
+    // The left sleeve, sewn to the front and the back, taken across the front and its cloth with it.
+    run(&mut s, "pattern.place", r#"{"pattern":29,"x":0,"y":1150,"z":160,"yaw":0}"#);
+    run(&mut s, "cloth.move", r#"{"patterns":[29]}"#);
+    // The cloth cut anew for the new place goes on hanging where it was; only the sleeve is moved.
+    eprintln!("moved: {}", s.cloth_json().to_compact());
+    let mut last = std::time::Instant::now();
+    let mut slowest = 0.0f32;
+    for frame in 1..=20 {
+        run(&mut s, "sim.step", r#"{"frames":1}"#);
+        let took = last.elapsed().as_secs_f32();
+        last = std::time::Instant::now();
+        slowest = slowest.max(took);
+        let c = s.cloth().unwrap();
+        eprintln!("frame {frame:2}: {took:.3} s, speed {:.0} mm/s, strain {:+.4}", c.speed, c.mean_strain());
+    }
+    let c = s.cloth().unwrap();
+    assert!(c.speed < 1000.0 && c.mean_strain() > -0.02, "speed {} strain {}", c.speed, c.mean_strain());
+    assert!(slowest < 0.5, "the slowest frame took {slowest} s");
+}
