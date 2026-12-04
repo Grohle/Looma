@@ -691,17 +691,11 @@ impl Cloth {
                 // Along the threads, not along the paper.
                 let threads = along.rotated(-pattern.cutting.grain.to_radians());
                 let (extra, _) = gained(a, b);
-                cloth.stretch.push(Link {
-                    a: a + first,
-                    b: b + first,
-                    rest: along.length() * 0.001,
-                    compliance: stretch_compliance(stretch_resistance(fabric, threads) + extra) * stiffer,
-                });
                 cloth.stretch.push(Link::new(
                     a + first,
                     b + first,
                     along.length() * 0.001,
-                    stretch_compliance(stretch_resistance(fabric, threads)) * stiffer,
+                    stretch_compliance(stretch_resistance(fabric, threads) + extra) * stiffer,
                 ));
                 if i + 1 < sides.len() && sides[i + 1].0 == a && sides[i + 1].1 == b {
                     let other = sides[i + 1].2;
@@ -711,18 +705,13 @@ impl Cloth {
                     let on_bias = 4.0 * d.x * d.x * d.y * d.y;
                     let resistance =
                         fabric.bend_bias.map_or(straight, |bias| straight + (bias - straight) * on_bias);
+                    // What a bond adds to the bending stiffens the fold before and after it gives way.
                     let (_, extra) = gained(far, other);
-                    cloth.bend.push(Link {
-                        a: far + first,
-                        b: other + first,
-                        rest: mesh.points[far as usize].distance(mesh.points[other as usize]) * 0.001,
-                        compliance: bend_compliance(resistance + extra) * stiffer,
-                    });
                     let mut link = Link::new(
                         far + first,
                         other + first,
                         mesh.points[far as usize].distance(mesh.points[other as usize]) * 0.001,
-                        bend_compliance(resistance) * stiffer,
+                        bend_compliance(resistance + extra) * stiffer,
                     );
                     (link.buckle, link.buckled) =
                         buckling(fabric, d.x * d.x, d.y * d.y, on_bias, link.compliance);
@@ -848,21 +837,16 @@ impl Cloth {
                 if pair[0] == pair[1] {
                     continue;
                 }
-                cloth.tapes.push(Link {
-                    a: pair[0],
-                    b: pair[1],
-                    rest: flat(pair[0], pair[1]),
-                    compliance: stretch_compliance(stiff),
-                });
+                cloth.tapes.push(Link::new(
+                    pair[0],
+                    pair[1],
+                    flat(pair[0], pair[1]),
+                    stretch_compliance(stiff),
+                ));
             }
             // A link across each pair of neighbours holds the edge straight.
             for pair in laid.windows(3) {
-                cloth.tapes.push(Link {
-                    a: pair[0],
-                    b: pair[2],
-                    rest: flat(pair[0], pair[2]),
-                    compliance: bend_compliance(stiff),
-                });
+                cloth.tapes.push(Link::new(pair[0], pair[2], flat(pair[0], pair[2]), bend_compliance(stiff)));
             }
             // The tape keeps the length itself: the edge's own link steps aside.
             let held: std::collections::BTreeSet<(u32, u32)> =
@@ -1530,7 +1514,7 @@ impl Cloth {
                     let (a, b) = (first + k, first + (k + stride) % count);
                     if a != b {
                         let rest = now[a as usize].distance(now[b as usize]);
-                        self.kept.push(Link { a, b, rest, compliance });
+                        self.kept.push(Link::new(a, b, rest, compliance));
                     }
                 }
             }
