@@ -1,5 +1,6 @@
 // The inspector: edits whatever is selected, and the garment itself when nothing is.
 
+import { physicalFields } from './physical';
 import { simulationFiles, tableSection } from './files';
 import { mannequinParts } from './mannequin';
 import { overallSize } from './sizing';
@@ -744,7 +745,6 @@ const WEAVES = ['smooth', 'plain', 'twill', 'twill31', 'satin', 'canvas', 'knit'
 
 function fabric(app: App, f: FabricData): HTMLElement[] {
   const set = (key: string) => (value: number, gesture: string) => app.run('fabric.update', { fabric: f.id, [key]: value, gesture }, true);
-  const resistance = (key: string, label: string, value: number, hint: string) => field(label, slider(app, value, { min: 0, max: 100 }, set(key)), hint);
   const color = h('input', {
     class: 'color',
     type: 'color',
@@ -800,13 +800,7 @@ function fabric(app: App, f: FabricData): HTMLElement[] {
         t('fabric.weight'),
         numberField(f.weight, { min: 10, max: 2000, unit: 'g/m²' }, (weight) => app.run('fabric.update', { fabric: f.id, weight })),
       ),
-      resistance('stretch_weft', t('fabric.stretchWeft'), f.stretchWeft, t('fabric.stretchHint')),
-      resistance('stretch_warp', t('fabric.stretchWarp'), f.stretchWarp, t('fabric.stretchHint')),
-      resistance('shear', t('fabric.shear'), f.shear, t('fabric.shearHint')),
-      resistance('bend_weft', t('fabric.bendWeft'), f.bendWeft, t('fabric.bendHint')),
-      resistance('bend_warp', t('fabric.bendWarp'), f.bendWarp, t('fabric.bendHint')),
-      resistance('bend_bias', t('fabric.bendBias'), f.bendBias ?? (f.bendWeft + f.bendWarp) / 2, t('fabric.bendBiasHint')),
-      resistance('damping', t('fabric.damping'), f.damping ?? 0, t('fabric.dampingHint')),
+      ...physicalFields(app, f),
       field(t('fabric.thickness'), numberField(f.thickness, { min: 0.05, max: 20, step: 0.05, digits: 2, unit: 'mm' }, (thickness) => app.run('fabric.update', { fabric: f.id, thickness })), t('piece.drawnHint')),
       field(t('fabric.friction'), slider(app, f.friction, { min: 0, max: 1, step: 0.01, digits: 2 }, set('friction')), t('fabric.frictionHint')),
     ),

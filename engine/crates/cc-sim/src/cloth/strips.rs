@@ -259,7 +259,7 @@ pub(super) fn add(
                     for r in 0..AROUND / 2 {
                         let (a, b) = (strip.at(c, r) as u32, strip.at(c, r + AROUND / 2) as u32);
                         let rest = 2.0 * radius * 0.001;
-                        cloth.stretch.push(Link { a, b, rest, compliance: stretch_compliance(100.0) });
+                        cloth.stretch.push(Link::new(a, b, rest, stretch_compliance(100.0)));
                     }
                     // Its flange, sewn into the seam, keeps the cord out beyond the edge: the far side of
                     // the tube stays as far from the piece's points as it would be in the piece's plane.
@@ -268,12 +268,7 @@ pub(super) fn add(
                     let inside = here + inward * width.max(mesh.spacing * 0.75);
                     for (corner, _) in held_at(inside) {
                         let rest = mesh.points[(corner - edge_first) as usize].distance(beyond) * 0.001;
-                        cloth.stretch.push(Link {
-                            a: far,
-                            b: corner,
-                            rest,
-                            compliance: stretch_compliance(100.0),
-                        });
+                        cloth.stretch.push(Link::new(far, corner, rest, stretch_compliance(100.0)));
                     }
                 }
                 Shape::Binding { .. } => {
@@ -287,7 +282,7 @@ pub(super) fn add(
                             let point = strip.at(c, r) as u32;
                             cloth.held.tacks.push((point, Tied::Point(corner), apart));
                             let compliance = stretch_compliance(60.0);
-                            cloth.stretch.push(Link { a: point, b: corner, rest: apart, compliance });
+                            cloth.stretch.push(Link::new(point, corner, apart, compliance));
                         }
                     }
                 }
@@ -331,22 +326,22 @@ fn links(cloth: &mut Cloth, first: u32, flat: &[Vec2], triangles: &[[u32; 3]], f
         let (a, b, far) = sides[i];
         let along = flat[b as usize] - flat[a as usize];
         let threads = along.rotated(-grain.to_radians());
-        cloth.stretch.push(Link {
-            a: a + first,
-            b: b + first,
-            rest: along.length() * 0.001,
-            compliance: stretch_compliance(stretch_resistance(fabric, threads)),
-        });
+        cloth.stretch.push(Link::new(
+            a + first,
+            b + first,
+            along.length() * 0.001,
+            stretch_compliance(stretch_resistance(fabric, threads)),
+        ));
         if i + 1 < sides.len() && sides[i + 1].0 == a && sides[i + 1].1 == b {
             let other = sides[i + 1].2;
             let d = threads.normalized();
             let resistance = fabric.bend_weft * d.y * d.y + fabric.bend_warp * d.x * d.x;
-            cloth.bend.push(Link {
-                a: far + first,
-                b: other + first,
-                rest: flat[far as usize].distance(flat[other as usize]) * 0.001,
-                compliance: bend_compliance(resistance),
-            });
+            cloth.bend.push(Link::new(
+                far + first,
+                other + first,
+                flat[far as usize].distance(flat[other as usize]) * 0.001,
+                bend_compliance(resistance),
+            ));
             i += 1;
         }
         i += 1;

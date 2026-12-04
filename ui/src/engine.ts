@@ -292,6 +292,12 @@ export interface FabricData {
   folder?: number;
   bendBias?: number;
   damping?: number;
+  /** Buckling: how readily a fold gives way (0 never), and the share of bending left once it has. */
+  buckleRatio?: number;
+  buckleRatioBias?: number;
+  buckleWeft?: number;
+  buckleWarp?: number;
+  buckleBias?: number;
   /** Present while the fabric behaves as one of a measured table says. */
   measured: { stretch: number; shear: number; bend: number; damping: number } | null;
 }

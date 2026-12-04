@@ -262,6 +262,20 @@ pub fn fabric_json(f: &Fabric) -> Json {
     if f.damping > 0.0 {
         o.set("damping", f.damping.into());
     }
+    if f.buckle_ratio > 0.0 {
+        o.set("buckleRatio", f.buckle_ratio.into());
+    }
+    let base = Fabric::new(0, "");
+    if f.buckle_weft != base.buckle_weft || f.buckle_warp != base.buckle_warp {
+        o.set("buckleWeft", f.buckle_weft.into());
+        o.set("buckleWarp", f.buckle_warp.into());
+    }
+    if let Some(v) = f.buckle_ratio_bias {
+        o.set("buckleRatioBias", v.into());
+    }
+    if let Some(v) = f.buckle_bias {
+        o.set("buckleBias", v.into());
+    }
     sides_json(look_json(o, &f.look), &f.sides).with(
         "measured",
         f.measured.map_or(Json::Null, |m| {
@@ -1306,6 +1320,17 @@ pub(crate) fn read_fabric(o: &Obj<'_>, images: &[Id]) -> Result<Fabric, ProjectE
             Some(_) => Some(o.num("bendBias", 0.0, 100.0)?),
         },
         damping: o.num_or("damping", 0.0, 100.0, 0.0)?,
+        buckle_ratio: o.num_or("buckleRatio", 0.0, 100.0, base.buckle_ratio)?,
+        buckle_ratio_bias: match o.json.get("buckleRatioBias") {
+            None | Some(Json::Null) => None,
+            Some(_) => Some(o.num("buckleRatioBias", 0.0, 100.0)?),
+        },
+        buckle_weft: o.num_or("buckleWeft", 0.0, 100.0, base.buckle_weft)?,
+        buckle_warp: o.num_or("buckleWarp", 0.0, 100.0, base.buckle_warp)?,
+        buckle_bias: match o.json.get("buckleBias") {
+            None | Some(Json::Null) => None,
+            Some(_) => Some(o.num("buckleBias", 0.0, 100.0)?),
+        },
         measured: match o.json.get("measured") {
             None | Some(Json::Null) => None,
             Some(m) => {

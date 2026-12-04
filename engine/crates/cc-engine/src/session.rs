@@ -132,7 +132,17 @@ fn same_cloth_shape(a: &Document, b: &Document) -> bool {
 fn same_behaviour(a: &[Fabric], b: &[Fabric]) -> bool {
     let moves = |f: &Fabric| {
         let threads = [f.stretch_weft, f.stretch_warp, f.shear, f.bend_weft, f.bend_warp];
-        (f.id, threads, [f.weight, f.thickness, f.friction, f.damping], f.bend_bias, f.measured)
+        let buckling = [f.buckle_ratio, f.buckle_weft, f.buckle_warp];
+        let buckling_bias = (f.buckle_ratio_bias, f.buckle_bias);
+        (
+            f.id,
+            threads,
+            [f.weight, f.thickness, f.friction, f.damping],
+            f.bend_bias,
+            f.measured,
+            buckling,
+            buckling_bias,
+        )
     };
     a.len() == b.len() && a.iter().zip(b).all(|(f, g)| moves(f) == moves(g))
 }
@@ -1079,6 +1089,9 @@ impl Session {
                 let friction = a.number("friction", 0.0, 1.0)?;
                 let (bias, damping) = (a.number("bend_bias", 0.0, 100.0)?, res("damping")?);
                 let even = a.flag("bias_from_threads")?.unwrap_or(false);
+                let buckle = [res("buckle_ratio")?, res("buckle_weft")?, res("buckle_warp")?];
+                let (buckle_ratio_bias, buckle_bias) = (res("buckle_ratio_bias")?, res("buckle_bias")?);
+                let buckle_even = a.flag("buckle_bias_from_threads")?.unwrap_or(false);
                 let weave = a.choice("weave")?.and_then(Weave::from_key);
                 let weft_color = match a.text("weft_color")? {
                     None => None,
@@ -1117,6 +1130,14 @@ impl Session {
                 f.friction = friction.unwrap_or(f.friction);
                 f.bend_bias = if even { None } else { bias.or(f.bend_bias) };
                 f.damping = damping.unwrap_or(f.damping);
+                f.buckle_ratio = buckle[0].unwrap_or(f.buckle_ratio);
+                f.buckle_weft = buckle[1].unwrap_or(f.buckle_weft);
+                f.buckle_warp = buckle[2].unwrap_or(f.buckle_warp);
+                if buckle_even {
+                    (f.buckle_ratio_bias, f.buckle_bias) = (None, None);
+                }
+                f.buckle_ratio_bias = buckle_ratio_bias.or(f.buckle_ratio_bias);
+                f.buckle_bias = buckle_bias.or(f.buckle_bias);
                 ok()
             }
             "fabric.apply-preset" => {

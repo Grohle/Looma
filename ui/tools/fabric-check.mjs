@@ -645,6 +645,42 @@ async function main() {
     await sleep(200);
     check('a library colour is given to a colourway', (await run("return document.querySelector('.panel-right .color')?.value")) === '#c62828', await run("return document.querySelector('.panel-right .color')?.value"));
 
+    // ---- buckling, grouped edits and what they do to the drape
+    await open('block=t-shirt&lang=en&theme=dark&layout=both');
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    const slide = async (text, v) => {
+      await run(`const r = ${label(text)}.querySelector('input[type=range]'); r.value = ${JSON.stringify(String(v))}; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change'));`);
+      await sleep(150);
+    };
+    const readout = (text) => run(`return ${label(text)}.querySelector('.slider-value').textContent`);
+    const drapeNow = async () => {
+      await run("[...document.querySelectorAll('.drape')].find((e) => e.offsetParent).click()");
+      await until('it is draped', "return document.querySelector('#app')?.dataset.settled === '1'", 240_000);
+      await sleep(300);
+      return shown('room');
+    };
+    const unbuckled = await drapeNow();
+    await press('.btn', 'Lay flat');
+    await sleep(300);
+    await slide('Buckling ratio', 100);
+    await slide('Buckling stiffness, across', 5);
+    await slide('Buckling stiffness, along', 5);
+    check('buckling is set in the inspector', (await readout('Buckling ratio')) === '100' && (await readout('Buckling stiffness, along')) === '5');
+    const buckled = await drapeNow();
+    check('and the cloth drapes otherwise', buckled !== unbuckled);
+    await picture('buckled');
+    await press('.btn', 'Lay flat');
+    await run(`${label('Grouped')}.querySelector('[role=switch]').click()`);
+    await sleep(200);
+    check('grouped, one slider for each kind of value', (await run("return [...document.querySelectorAll('.panel-right .field-label')].map((e) => e.textContent).filter((x) => ['Stretch and shear', 'Bending', 'Buckling'].includes(x)).length")) === 3);
+    const bentBefore = [await run(`return ${label('Bending')}.querySelector('.slider-value').textContent`)];
+    await slide('Bending', 70);
+    await run(`${label('Grouped')}.querySelector('[role=switch]').click()`);
+    await sleep(200);
+    const bends = [await readout('Bend across'), await readout('Bend along'), await readout('Bending, on the bias')];
+    check('which moves all its values together', bends.every((v) => Number(v) >= 60), `${bentBefore} → ${bends.join(' ')}`);
+
     // ---- Spanish, light, and a phone
     await open('block=t-shirt&lang=es&theme=light&layout=both');
     await press('.panel-left .tab', 'Tejidos1');

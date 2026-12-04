@@ -804,3 +804,28 @@ fn the_roll_shows_the_design_and_its_prints_repeating() {
     b.run("fabric.update", &format!(r##"{{"fabric":{f},"color":"#336699"}}"##));
     assert_eq!(roll_pixel(&ask(&mut b, ""), 3, 3), [0x33, 0x66, 0x99]);
 }
+
+#[test]
+fn buckling_is_set_kept_in_the_file_and_left_to_the_threads_on_the_bias() {
+    let mut b = Bench::new();
+    let f = b.doc().fabrics[0].id;
+    // As a fabric starts: folds never give way.
+    assert_eq!(b.doc().fabrics[0].buckle_ratio, 0.0);
+    b.run(
+        "fabric.update",
+        &format!(r#"{{"fabric":{f},"buckle_ratio":80,"buckle_ratio_bias":30,"buckle_weft":10,"buckle_warp":20,"buckle_bias":15}}"#),
+    );
+    let fab = &b.doc().fabrics[0];
+    assert_eq!(
+        (fab.buckle_ratio, fab.buckle_ratio_bias, fab.buckle_weft, fab.buckle_warp, fab.buckle_bias),
+        (80.0, Some(30.0), 10.0, 20.0, Some(15.0))
+    );
+    // In the file a fabric is written in, and read back the same (`run` reads every project back).
+    let file = b.run("fabric.file", &format!(r#"{{"fabric":{f}}}"#));
+    assert!(file.get("text").and_then(Json::as_str).unwrap().contains("buckleRatioBias"));
+    b.run("fabric.update", &format!(r#"{{"fabric":{f},"buckle_bias_from_threads":true}}"#));
+    assert_eq!((b.doc().fabrics[0].buckle_ratio_bias, b.doc().fabrics[0].buckle_bias), (None, None));
+    assert!(b
+        .fails("fabric.update", &format!(r#"{{"fabric":{f},"buckle_ratio":120}}"#))
+        .contains("buckle_ratio"));
+}

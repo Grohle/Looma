@@ -58,6 +58,16 @@ pub(crate) struct Link {
     pub b: u32,
     pub rest: f32,
     pub compliance: f32,
+    /// Shorter than its rest by more than this share, it has given way (a fold that buckled) and
+    /// `buckled` is its compliance; infinite for a link that never does.
+    pub buckle: f32,
+    pub buckled: f32,
+}
+
+impl Link {
+    pub(crate) fn new(a: u32, b: u32, rest: f32, compliance: f32) -> Link {
+        Link { a, b, rest, compliance, buckle: f32::INFINITY, buckled: compliance }
+    }
 }
 
 /// Two triangles that meet, `x0 x1 x2` and `x1 x0 x3`, and the angle they are to keep there.
@@ -148,6 +158,27 @@ fn stretch_compliance(resistance: f32) -> f32 {
 
 fn bend_compliance(resistance: f32) -> f32 {
     10f32.powf(2.0 - 4.0 * (resistance.clamp(0.0, 100.0) / 100.0))
+}
+
+/// How far a fold turns before it gives way at the lowest ratio that gives way at all: a right angle.
+const BUCKLE_AT: f32 = std::f32::consts::FRAC_PI_2;
+
+/// When a fold along a side whose threads lie `wx` across and `wy` along (squares of the direction) gives
+/// way, and how soft it is then: the fabric's buckling ratio and the share of its bending left.
+fn buckling(fabric: &Fabric, wx: f32, wy: f32, on_bias: f32, compliance: f32) -> (f32, f32) {
+    let ratio = fabric
+        .buckle_ratio_bias
+        .map_or(fabric.buckle_ratio, |b| fabric.buckle_ratio + (b - fabric.buckle_ratio) * on_bias);
+    if ratio <= 0.0 {
+        return (f32::INFINITY, compliance);
+    }
+    // Folding along the warp bends the weft, and the reverse.
+    let straight = fabric.buckle_weft * wy + fabric.buckle_warp * wx;
+    let share = fabric.buckle_bias.map_or(straight, |b| straight + (b - straight) * on_bias);
+    // A fold turned by an angle brings the far corners of its two triangles together by about
+    // 1 - cos(angle / 2) of their distance.
+    let angle = BUCKLE_AT * (1.0 - ratio.clamp(0.0, 100.0) / 100.0);
+    (1.0 - (angle * 0.5).cos(), compliance / (share.clamp(0.0, 100.0) / 100.0).max(0.001))
 }
 
 /// Resistance of a link lying along `dir` on the flat pattern: weft across, warp along, and the
@@ -666,6 +697,12 @@ impl Cloth {
                     rest: along.length() * 0.001,
                     compliance: stretch_compliance(stretch_resistance(fabric, threads) + extra) * stiffer,
                 });
+                cloth.stretch.push(Link::new(
+                    a + first,
+                    b + first,
+                    along.length() * 0.001,
+                    stretch_compliance(stretch_resistance(fabric, threads)) * stiffer,
+                ));
                 if i + 1 < sides.len() && sides[i + 1].0 == a && sides[i + 1].1 == b {
                     let other = sides[i + 1].2;
                     let d = threads.normalized();
@@ -681,6 +718,15 @@ impl Cloth {
                         rest: mesh.points[far as usize].distance(mesh.points[other as usize]) * 0.001,
                         compliance: bend_compliance(resistance + extra) * stiffer,
                     });
+                    let mut link = Link::new(
+                        far + first,
+                        other + first,
+                        mesh.points[far as usize].distance(mesh.points[other as usize]) * 0.001,
+                        bend_compliance(resistance) * stiffer,
+                    );
+                    (link.buckle, link.buckled) =
+                        buckling(fabric, d.x * d.x, d.y * d.y, on_bias, link.compliance);
+                    cloth.bend.push(link);
                     i += 1;
                 }
                 i += 1;
@@ -1096,7 +1142,7 @@ impl Cloth {
     /// Draws the cloth between two neighbouring points to a share of its length.
     fn draw_in(&mut self, a: u32, b: u32, ratio: f32, strength: f32) {
         let flat = self.flat[a as usize].distance(self.flat[b as usize]) * 0.001;
-        self.elastic.push(Link { a, b, rest: flat * ratio, compliance: stretch_compliance(strength) });
+        self.elastic.push(Link::new(a, b, flat * ratio, stretch_compliance(strength)));
     }
 
     /// Takes hold of the cloth around a point, as a hand would: the point and its neighbours
@@ -1616,7 +1662,8 @@ fn solve_links(
         if len < 1e-9 {
             continue;
         }
-        let soft = l.compliance * inv_dt2;
+        let compliance = if len < l.rest * (1.0 - l.buckle) { l.buckled } else { l.compliance };
+        let soft = compliance * inv_dt2;
         let step = (-(len - l.rest) - soft * lambda[i]) / (w + soft);
         lambda[i] += step;
         let push = d * (step / len);
@@ -1909,6 +1956,33 @@ mod tests {
         let swing = |damping: f32| shelf(|d| d.fabrics[0].damping = damping, 170.0, 240).1;
         let (free, held) = (swing(0.0), swing(100.0));
         assert!(held < free * 0.7, "{free} {held}");
+    }
+
+    #[test]
+    fn a_fold_that_buckles_gives_way() {
+        // A stiff strip held at one end; how far down its free end hangs.
+        let down = |ratio: f32, share: f32, bias: Option<f32>, grain: f32| {
+            let edit = |d: &mut Document| {
+                let f = &mut d.fabrics[0];
+                (f.bend_weft, f.bend_warp, f.weight, f.damping) = (80.0, 80.0, 30.0, 60.0);
+                (f.buckle_ratio, f.buckle_weft, f.buckle_warp, f.buckle_ratio_bias) =
+                    (ratio, share, share, bias);
+                d.patterns[0].cutting.grain = grain;
+            };
+            shelf(edit, -170.0, 240).0
+        };
+        let stiff = down(0.0, 50.0, None, 0.0);
+        // Giving way at once to a twentieth of its stiffness, it hangs much lower.
+        let soft = down(100.0, 5.0, None, 0.0);
+        assert!(soft > stiff * 1.15, "{stiff} {soft}");
+        // All of its stiffness kept where it gives way is no buckling at all.
+        assert!((down(100.0, 100.0, None, 0.0) - stiff).abs() < stiff * 0.02);
+        // Giving way later, it gives way less.
+        let later = down(90.0, 5.0, None, 0.0);
+        assert!(later > stiff && later < soft, "{stiff} {later} {soft}");
+        // A ratio of its own on the bias: cut on the bias, the strip keeps its fold when the bias does not buckle.
+        let biased = down(100.0, 5.0, Some(0.0), 45.0);
+        assert!(biased < down(100.0, 5.0, None, 45.0) * 0.95, "{biased}");
     }
 
     fn level(height: f32) -> Placement {

@@ -640,6 +640,15 @@ pub struct Fabric {
     pub bend_bias: Option<f32>,
     /// How much of its own movement the cloth loses to friction between its threads, 0 to 100.
     pub damping: f32,
+    /// How readily it gives way and folds once it is bent, 0 (never) to 100 (at once); the bias may have
+    /// its own.
+    pub buckle_ratio: f32,
+    pub buckle_ratio_bias: Option<f32>,
+    /// What share of its resistance to bending is left where it has given way, 0 to 100, across, along
+    /// and on the bias (none: what the two directions give).
+    pub buckle_weft: f32,
+    pub buckle_warp: f32,
+    pub buckle_bias: Option<f32>,
     /// Measured behaviour, when the fabric comes from a table of measured ones. Repackshot's
     /// simulator uses it as it is; changing a resistance by hand drops it.
     pub measured: Option<Measured>,
@@ -769,6 +778,11 @@ impl Fabric {
             folder: None,
             bend_bias: None,
             damping: 0.0,
+            buckle_ratio: 0.0,
+            buckle_ratio_bias: None,
+            buckle_weft: 50.0,
+            buckle_warp: 50.0,
+            buckle_bias: None,
             measured: None,
         }
     }
