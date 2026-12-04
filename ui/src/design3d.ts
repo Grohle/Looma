@@ -395,12 +395,9 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
     const start = view.project(hit.at!);
     const from = at.angle;
     const gesture = app.gesture();
-    const box = view.canvas.getBoundingClientRect();
-    let probe = start;
     return {
       move: (r) => {
-        probe = view.project([r.origin[0] + r.direction[0] * 1000, r.origin[1] + r.direction[1] * 1000, r.origin[2] + r.direction[2] * 1000]);
-        void box;
+        const probe = view.project([r.origin[0] + r.direction[0] * 1000, r.origin[1] + r.direction[1] * 1000, r.origin[2] + r.direction[2] * 1000]);
         const angle = Math.round(Math.max(0, Math.min(360, from + (start[1] - probe[1]) * 0.9)));
         if (app.run('arrange.fold', { ...held, angle, gesture }, true)) showCloth();
       },
