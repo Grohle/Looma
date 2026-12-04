@@ -342,14 +342,13 @@ impl Session {
         }
         if self.seeing.look.shows("lines") {
             out.push(("lines", self.inner_lines(false)));
-        }
-        if self.seeing.look.shows("baselines") {
-            out.push(("baselines", self.inner_lines(true)));
-            out.push(("lines", self.inner_lines()));
             let guides = self.guide_lines();
             if !guides.is_empty() {
                 out.push(("guides", guides));
             }
+        }
+        if self.seeing.look.shows("baselines") {
+            out.push(("baselines", self.inner_lines(true)));
         }
         out.extend(self.skin_lines());
         let look = &self.seeing.look;

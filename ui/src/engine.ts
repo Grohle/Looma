@@ -468,7 +468,7 @@ export interface ClothRun {
 
 /** Lines drawn in the room besides the surfaces: pairs of points. */
 export interface LineRange {
-  kind: 'seams' | 'lines' | 'edges' | 'section' | 'volumes' | 'threads' | 'baselines';
+  kind: 'seams' | 'lines' | 'edges' | 'guides' | 'section' | 'volumes' | 'threads' | 'baselines';
   first: number;
   points: number;
 }

@@ -24,8 +24,8 @@ const HISTORY_LIMIT: usize = 200;
 
 mod autosew;
 pub(crate) mod avatar;
-pub mod desk;
 pub(crate) mod design;
+pub mod desk;
 mod drafting;
 pub mod fabrics;
 pub mod files;
@@ -416,8 +416,14 @@ impl Session {
             }
         }
         if !same_cloth_shape(&was, &self.doc.as_worn()) {
-            self.cloth = None;
-            self.carry_drape();
+            if self.carried.is_some() {
+                // A layer copied over a piece: the cloth is made again round the old one.
+                self.cloth = None;
+                self.carry_drape();
+            } else {
+                // Kept while it hangs, for the cloth cut anew to start where it was.
+                self.put_by(before);
+            }
         } else if !same_behaviour(&before.fabrics, &self.doc.fabrics)
             || before.artwork.pieces.iter().map(|p| (p.pattern, p.collision)).ne(self
                 .doc
@@ -425,8 +431,6 @@ impl Session {
                 .pieces
                 .iter()
                 .map(|p| (p.pattern, p.collision)))
-            self.put_by(before);
-        } else if before.fabrics != self.doc.fabrics
             || before.pins != self.doc.pins
             || before.elastics != self.doc.elastics
             || before.tacks != self.doc.tacks
@@ -588,10 +592,8 @@ impl Session {
                 .or_else(|| self.session_files(other, a))
                 .or_else(|| self.session_timeline(other, a))
                 .or_else(|| self.session_strips(other, a))
+                .or_else(|| self.session_design(other, a))
                 .unwrap_or_else(|| {
-            other => {
-                let done = self.session_avatar(other, a).or_else(|| self.session_seeing(other, a));
-                done.or_else(|| self.session_design(other, a)).unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
         }
@@ -827,31 +829,6 @@ impl Session {
                 let horizontal = a.choice("axis")? != Some("vertical");
                 let p = self.pattern_mut(id)?;
                 let renamed = mirror_pattern(p, horizontal);
-                // Each edge is now named by the point that used to end it, and runs the other way:
-                // reversing the seam's direction once per affected side keeps the same points joined.
-                for seam in self.doc.seams.iter_mut() {
-                    for (side, span) in [(&mut seam.a, &mut seam.span_a), (&mut seam.b, &mut seam.span_b)] {
-                        if side.pattern == id {
-                            if let Some(&(_, new)) = renamed.iter().find(|(old, _)| *old == side.point) {
-                                side.point = new;
-                                seam.flip = !seam.flip;
-                                *span = [1.0 - span[1], 1.0 - span[0]];
-                            }
-                        }
-                    }
-                }
-                self.doc.production.mirrored(id, horizontal, &renamed);
-                self.doc.more.modular.mirrored(id, &renamed);
-                for elastic in self.doc.elastics.iter_mut().filter(|e| e.edge.pattern == id) {
-                    if let Some(&(_, new)) = renamed.iter().find(|(old, _)| *old == elastic.edge.point) {
-                        elastic.edge.point = new;
-                    }
-                }
-                for pin in self.doc.pins.iter_mut().filter(|p| p.pattern == id) {
-                    pin.at = if horizontal { v2(-pin.at.x, pin.at.y) } else { v2(pin.at.x, -pin.at.y) };
-                }
-                self.doc.trims.mirror(id, horizontal, &renamed);
-                self.doc.artwork.mirror(id, horizontal);
                 let over = |q: Vec2| if horizontal { v2(-q.x, q.y) } else { v2(q.x, -q.y) };
                 self.doc.design.redrawn(id, over, |p| p);
                 self.edges_flipped(id, horizontal, &renamed);
@@ -1531,6 +1508,8 @@ impl Session {
             pin.at = if horizontal { v2(-pin.at.x, pin.at.y) } else { v2(pin.at.x, -pin.at.y) };
         }
         self.doc.trims.mirror(id, horizontal, renamed);
+        self.doc.more.modular.mirrored(id, renamed);
+        self.doc.artwork.mirror(id, horizontal);
     }
 
     /// Puts a copy of a pattern, or its mirror image, beside it.

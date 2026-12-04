@@ -153,7 +153,7 @@ pub fn write_csv(rows: &[SizeRow]) -> String {
 }
 
 impl Session {
-    pub(super) fn edit_table(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+    pub(super) fn edit_size_table(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
         let result = match id {
             "avatar.table-add" => self.table_add(a),
             "avatar.table-set" => self.table_set(a),

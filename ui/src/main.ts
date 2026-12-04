@@ -367,24 +367,17 @@ async function boot(): Promise<void> {
     joints = jointsLayer(app, view);
     const threads = sewingLayer(app, view, askLength);
     sewing = threads;
-    const [marks, drawn] = [joints, view.onDraw];
-    view.onDraw = () => {
-      drawn?.();
-      marks.draw();
-      threads.draw();
-    };
-    view.onHover = (ray) => {
-      over.hover(ray);
-      threads.hover(ray);
     designing = designLayer(app, view, () => showCloth(true));
     const [marks, drawn, lines] = [joints, view.onDraw, designing];
     view.onDraw = () => {
       drawn?.();
       marks.draw();
+      threads.draw();
       lines.draw();
     };
     view.onHover = (ray) => {
       over.hover(ray);
+      threads.hover(ray);
       lines.hover(ray);
     };
     view.onCamera = () => {
@@ -430,10 +423,8 @@ async function boot(): Promise<void> {
   const timeline = timelinePanel(app, () => view3d, recordFilm);
 
   // ---- the window -----------------------------------------------------------------------------
-  const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
-  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, view3d ? sewBar(app) : null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d), view2d.drafts.node);
-  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, joints?.node ?? null, designing?.node ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, view3d ? sewBar(app) : null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(

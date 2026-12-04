@@ -209,7 +209,7 @@ impl Session {
     }
 
     /// What a command asks to be drawn, as lines of the pieces.
-    fn drawing(&mut self, a: &Args<'_>) -> Result<Vec<Drawn>, CommandError> {
+    fn drawn_args(&mut self, a: &Args<'_>) -> Result<Vec<Drawn>, CommandError> {
         let places = a.places("places", limits::MAX_POINTS)?;
         let curves = a.ids("curves", limits::MAX_POINTS)?;
         let closed = a.flag("closed")?.unwrap_or(false);
@@ -463,7 +463,7 @@ impl Session {
     }
 
     fn draw_on_garment(&mut self, a: &Args<'_>) -> CommandResult {
-        let lines = self.drawing(a)?;
+        let lines = self.drawn_args(a)?;
         let becomes = a.choice("becomes")?.unwrap_or("baseline");
         let mut made = Vec::new();
         for l in self.on_one_of_two(lines) {
@@ -486,7 +486,7 @@ impl Session {
     }
 
     fn draw_preview(&mut self, a: &Args<'_>) -> CommandResult {
-        let lines = self.drawing(a)?;
+        let lines = self.drawn_args(a)?;
         let Some(cloth) = self.cloth.as_ref() else { return Err(refused("there is no cloth")) };
         let mut length = 0.0;
         let mut out = Vec::new();
