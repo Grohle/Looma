@@ -186,7 +186,12 @@ mod tests {
         let closed: Vec<&Entry> = entries().iter().filter(|e| !e.closed.is_empty()).collect();
         assert!(!closed.is_empty());
         for e in closed {
-            assert!(e.commands.is_empty(), "{} is closed as not applicable but {:?} build it", e.key, e.commands);
+            assert!(
+                e.commands.is_empty(),
+                "{} is closed as not applicable but {:?} build it",
+                e.key,
+                e.commands
+            );
             assert!(!e.closed_es.trim().is_empty(), "{} says why in English only", e.key);
         }
         let s = stats();

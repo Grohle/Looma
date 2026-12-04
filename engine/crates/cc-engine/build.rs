@@ -33,8 +33,14 @@ fn main() {
                 .with("ref", field("ref"))
                 .with("summary", field("summary"))
                 .with("summary_es", field("summary_es"))
-                .with("closed", entry.get("closed").and_then(|c| c.get("reason")).cloned().unwrap_or(Json::Null))
-                .with("closed_es", entry.get("closed").and_then(|c| c.get("reason_es")).cloned().unwrap_or(Json::Null));
+                .with(
+                    "closed",
+                    entry.get("closed").and_then(|c| c.get("reason")).cloned().unwrap_or(Json::Null),
+                )
+                .with(
+                    "closed_es",
+                    entry.get("closed").and_then(|c| c.get("reason_es")).cloned().unwrap_or(Json::Null),
+                );
             entries.push((key.to_string(), slim));
         }
     }
