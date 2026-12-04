@@ -7,6 +7,7 @@ import { button, field, numberField, section, segmented, select, slider, textFie
 import { type ActiveTool, type Becomes, design, DESIGN_TOOLS, onAvatar, setDesign, skinAreas, skinLines } from '../design';
 import { h } from '../dom';
 import { t } from '../strings';
+import { copyPaste, copyPieces } from '../design3d';
 import { formatLength } from './inspector';
 
 function pressed(b: HTMLButtonElement, on: boolean): HTMLButtonElement {
@@ -215,6 +216,10 @@ function byHand(app: App): HTMLElement {
   const fold = design.fold;
   const bends = (app.state.garment as unknown as { design?: { bends?: { pattern: number; along: number; angle: number }[] } }).design?.bends ?? [];
   const along = fold?.line ?? fold?.point;
+  // Laid on its partner, and taken there at once if the garment hangs; the rest goes on hanging.
+  const lay = (how: 'over' | 'under' | 'side') => {
+    if (app.run('arrange.superimpose', { pattern: one, how }) && (app.state.cloth.seconds ?? 0) > 0) app.run('cloth.move', { patterns: [one] });
+  };
   const bend = bends.find((b) => b.along === along);
   return section(
     t('design.byHand'),
@@ -239,16 +244,21 @@ function byHand(app: App): HTMLElement {
     h(
       'div',
       { class: 'row' },
-      (['over', 'under', 'side'] as const).map((how) =>
-        button(
-          t(`design.lay.${how}`),
-          () => {
-            // Laid there, and taken there at once if the garment hangs.
-            if (app.run('arrange.superimpose', { pattern: one, how }) && (app.state.cloth.seconds ?? 0) > 0) app.run('cloth.move', { patterns: [one] });
-          },
-          { disabled: one === undefined },
-        ),
-      ),
+      (['over', 'under', 'side'] as const).map((how) => button(t(`design.lay.${how}`), () => lay(how), { disabled: one === undefined })),
+    ),
+    h('div', { class: 'row' }, button(t('design.atSeam'), () => lay('side'), { disabled: one === undefined, title: t('design.atSeamHint') })),
+    h(
+      'div',
+      { class: 'row' },
+      button(t('design.flipAcross'), () => app.run('arrange.flip', { patterns: picked }), { disabled: picked.length === 0 }),
+      button(t('design.flipUpside'), () => app.run('arrange.flip', { patterns: picked, axis: 'vertical' }), { disabled: picked.length === 0 }),
+    ),
+    h(
+      'div',
+      { class: 'row' },
+      button(t('design.copy'), () => copyPieces(app), { disabled: picked.length === 0, title: 'Ctrl+C' }),
+      button(t('design.paste'), () => copyPaste.paste(false), { disabled: design.copied.length === 0, title: 'Ctrl+V' }),
+      button(t('design.pasteMirror'), () => copyPaste.paste(true), { disabled: design.copied.length === 0, title: 'Ctrl+Shift+V' }),
     ),
     h('div', { class: 'row' }, button(t('design.swapFaces'), () => app.run('pattern.swap-faces', { patterns: picked }), { disabled: picked.length === 0 }), button(t('design.redrape'), () => app.run('cloth.redrape'), { disabled: (app.state.cloth.seconds ?? 0) === 0 })),
   );

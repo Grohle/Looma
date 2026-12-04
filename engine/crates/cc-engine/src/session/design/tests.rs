@@ -1054,3 +1054,37 @@ fn a_sleeve_moved_across_the_draped_garment_comes_to_rest() {
     // minute; at rest they take a second or two, and a machine busy with other tests leaves room enough.
     assert!(total < 15.0, "the twenty frames took {total} s");
 }
+
+#[test]
+fn pieces_are_turned_over_in_the_room_and_keep_their_drape() {
+    let mut s = session();
+    let a = id_of(&run(&mut s, "pattern.add-rectangle", r#"{"width":200,"height":300}"#), "pattern");
+    run(&mut s, "pattern.place", &format!(r#"{{"pattern":{a},"x":0,"y":1000,"z":600}}"#));
+    let at = |s: &Session| s.doc().start(piece(s.doc(), a)).at(v2(60.0, 40.0));
+    assert!(at(&s).distance(v3(60.0, 1040.0, 600.0)) < 0.01);
+    run(&mut s, "arrange.flip", &format!(r#"{{"patterns":[{a}]}}"#));
+    assert!(at(&s).distance(v3(-60.0, 1040.0, 600.0)) < 0.01, "{:?}", at(&s));
+    run(&mut s, "arrange.flip", &format!(r#"{{"patterns":[{a}],"axis":"vertical"}}"#));
+    assert!(at(&s).distance(v3(-60.0, 960.0, 600.0)) < 0.01, "{:?}", at(&s));
+    fails(&mut s, "arrange.flip", "{}");
+    fails(&mut s, "arrange.flip", r#"{"patterns":[99999]}"#);
+    // A sleeve that hangs is turned with its drape, about its middle, and the rest stays.
+    let mut s = session();
+    run(&mut s, "sim.settings", r#"{"particle_distance":30}"#);
+    run(&mut s, "block.add", r#"{"block":"t-shirt"}"#);
+    run(&mut s, "sim.step", r#"{"frames":60}"#);
+    let sleeve = s.doc().patterns[2].id;
+    let front = s.doc().patterns[0].id;
+    let (hung, front_was) = {
+        let c = s.cloth().unwrap();
+        (c.point_at(sleeve, v2(0.0, 0.0)).unwrap(), c.point_at(front, v2(0.0, 0.0)).unwrap())
+    };
+    run(&mut s, "arrange.flip", &format!(r#"{{"patterns":[{sleeve}]}}"#));
+    let cloth = s.ensure_cloth().unwrap();
+    assert!(cloth.time > 0.0, "it goes on hanging");
+    assert!(cloth.point_at(front, v2(0.0, 0.0)).unwrap().distance(front_was) < 0.5, "the front stays");
+    assert!(cloth.point_at(sleeve, v2(0.0, 0.0)).unwrap().distance(hung) > 5.0, "the sleeve was turned");
+    run(&mut s, "sim.step", r#"{"frames":60}"#);
+    let cloth = s.cloth().unwrap();
+    assert!(cloth.speed < 600.0 && cloth.mean_strain() > -0.02, "{} {}", cloth.speed, cloth.mean_strain());
+}

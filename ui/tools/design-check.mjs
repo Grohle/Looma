@@ -212,6 +212,40 @@ async function main() {
     await press('Swap face and back');
     check('its face and back are swapped', laid(await toast()), await toast());
     await picture('by-hand');
+    // Turned over and upside down where it hangs, and put back at its seam.
+    const roomView = () => run("await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return document.querySelector('.view-room canvas').toDataURL('image/jpeg', 0.5)");
+    const sleeveWas = await roomView();
+    await press('Turn over');
+    check('a piece is turned over in the room', (await roomView()) !== sleeveWas && laid(await toast()), await toast());
+    await press('Upside down');
+    await picture('turned-over');
+    await press('Place at its seam');
+    check('and placed at its seam again', laid(await toast()), await toast());
+    // Copied and pasted where the pointer is, and mirrored with the keyboard.
+    const np0 = await pieces();
+    await press('Copy');
+    await press('Paste');
+    check('a copy is pasted', (await pieces()) === np0 + 1 && /follows the pointer/.test(await toast()), `${np0} -> ${await pieces()} ${await toast()}`);
+    const spot = [at.chest[0] + 140, at.chest[1] + 160];
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: spot[0], y: spot[1] });
+    await sleep(500);
+    await picture('pasting');
+    const following = await roomView();
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: spot[0] - 120, y: spot[1] - 60 });
+    await sleep(500);
+    check('the copy follows the pointer', (await roomView()) !== following);
+    await click([spot[0] - 120, spot[1] - 60]);
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: spot[0], y: spot[1] });
+    await sleep(400);
+    const put = await roomView();
+    await sleep(300);
+    check('a click puts it down there', (await roomView()) === put);
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'V', code: 'KeyV', modifiers: 10, windowsVirtualKeyCode: 86 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'V', code: 'KeyV', modifiers: 10 });
+    await sleep(400);
+    check('Ctrl+Shift+V pastes a mirrored copy', (await pieces()) === np0 + 2, `${np0} -> ${await pieces()}`);
+    await key('Escape');
+    await picture('pasted');
     // The mannequin grows; the garment that hangs is fitted to it again.
     await run("document.querySelector('.view-room .ov-tl [aria-label=\"Mannequin\"]')?.click()");
     await sleep(300);

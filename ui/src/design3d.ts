@@ -41,6 +41,17 @@ interface Drawing {
   last: number;
 }
 
+/** What the card asks of the room: paste the pieces copied, mirrored or not. */
+export const copyPaste: { paste: (mirror: boolean) => void } = { paste: () => undefined };
+
+/** Keeps the pieces picked, to be pasted in the room. */
+export function copyPieces(app: App): void {
+  const s = app.ui.selection;
+  if (s?.kind !== 'pattern') return;
+  design.copied = [s.id, ...app.ui.also];
+  app.say(t('design.copied', { n: design.copied.length }));
+}
+
 export function designLayer(app: App, view: View3d, showCloth: () => void): DesignLayer {
   const svg = document.createElementNS(NS, 'svg');
   svg.classList.add('design-marks');
@@ -409,7 +420,41 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
     };
   };
 
+  // ---- copying pieces in the room and pasting them where the pointer is --------------------------
+  let pasting: { ids: number[]; gesture: string } | null = null;
+  const paste = (mirror: boolean) => {
+    const ids: number[] = [];
+    for (const id of design.copied) {
+      const made = app.run<{ pattern: number }>('pattern.duplicate', { pattern: id, mirror });
+      if (made) ids.push(made.pattern);
+    }
+    if (ids.length === 0) return;
+    app.setUi({ selection: { kind: 'pattern', id: ids[0]! }, also: ids.slice(1) });
+    pasting = { ids, gesture: app.gesture() };
+    app.say(t('design.pasteHint'));
+  };
+  copyPaste.paste = paste;
+  const follow = (ray: Ray) => {
+    const p = pasting;
+    if (!p) return;
+    const [first, ...rest] = p.ids;
+    const hit = ask<{ hit: boolean; x?: number; y?: number; z?: number; normal?: Vec3 }>(app, 'room.pick', { ...rayArgs(ray), except: first });
+    if (!hit?.hit || !hit.normal) return;
+    const was = app.state.garment.patterns.find((x) => x.id === first)?.placement.origin;
+    app.run('arrange.at', { pattern: first, x: hit.x, y: hit.y, z: hit.z, nx: hit.normal[0], ny: hit.normal[1], nz: hit.normal[2], gesture: p.gesture }, true);
+    const now = app.state.garment.patterns.find((x) => x.id === first)?.placement.origin;
+    // The others go along, the way they lay beside it.
+    if (was && now && rest.length > 0) app.run('arrange.move', { patterns: rest, dx: now[0] - was[0], dy: now[1] - was[1], dz: now[2] - was[2], gesture: p.gesture }, true);
+    showCloth();
+  };
+
   const grab = (ray: Ray): Hold | null | undefined => {
+    if (pasting) {
+      // The copies are put down where they are.
+      follow(ray);
+      pasting = null;
+      return still;
+    }
     const tool = design.tool;
     if (tool === 'none') return undefined;
     if (onAvatar(tool)) return grabAvatar(ray, tool);
@@ -418,6 +463,11 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
   };
 
   const hover = (ray: Ray) => {
+    if (pasting) {
+      window.cancelAnimationFrame(hoverTimer);
+      hoverTimer = window.requestAnimationFrame(() => follow(ray));
+      return;
+    }
     if (!drawing) return;
     // Asked again at most once a frame: finding the way over the skin takes a moment.
     window.cancelAnimationFrame(hoverTimer);
@@ -434,7 +484,29 @@ export function designLayer(app: App, view: View3d, showCloth: () => void): Desi
   window.addEventListener(
     'keydown',
     (e) => {
-      if (design.tool === 'none' || isTyping(e)) return;
+      if (isTyping(e)) return;
+      // Pieces copied and pasted in the room.
+      const room = app.ui.lastView === 'room';
+      const key = e.key.toLowerCase();
+      if (pasting && e.key === 'Escape') {
+        pasting = null;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (room && (e.ctrlKey || e.metaKey) && key === 'c' && app.ui.selection?.kind === 'pattern') {
+        copyPieces(app);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (room && (e.ctrlKey || e.metaKey) && key === 'v' && design.copied.length > 0) {
+        paste(e.shiftKey);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (design.tool === 'none') return;
       let used = true;
       if (drawing && e.key === 'Enter') finish(false);
       else if (drawing && e.key === 'Escape') {

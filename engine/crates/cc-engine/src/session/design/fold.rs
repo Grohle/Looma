@@ -63,6 +63,7 @@ impl Session {
             "arrange.unfold" => self.unfold_start(a),
             "arrange.superimpose" => self.superimpose(a),
             "pattern.swap-faces" => self.swap_faces(a),
+            "arrange.flip" => self.flip(a),
             _ => return None,
         })
     }
@@ -433,6 +434,44 @@ impl Session {
         }
         // A garment that hangs goes on hanging, inside out.
         self.design.turned = ids.clone();
+        Ok(Json::obj().with("pieces", ids.len().into()))
+    }
+
+    /// Turns pieces over by half a turn about their own up or across, as a rigid thing about their middle;
+    /// one that hangs keeps its drape, turned with it.
+    fn flip(&mut self, a: &Args<'_>) -> CommandResult {
+        let ids = a.ids("patterns", limits::MAX_PATTERNS)?;
+        if ids.is_empty() {
+            return Err(CommandError::bad("give the pieces to turn over"));
+        }
+        let across = a.choice("axis")?.unwrap_or("horizontal") == "vertical";
+        let hangs = self.hangs();
+        for &id in &ids {
+            let p = self.pattern(id)?.clone();
+            let f = p.placement.frame();
+            let axis = if across { f.x } else { f.y };
+            // Half a turn about a unit axis through a point.
+            let half = |v: Vec3| axis * (2.0 * v.dot(axis)) - v;
+            let (lo, hi) = p.bounds();
+            let middle = self.doc.start(&p).at((lo + hi) * 0.5);
+            let (yaw, pitch, roll) =
+                Frame { origin: f.origin, x: half(f.x), y: half(f.y), z: half(f.z) }.euler_deg();
+            let origin = middle + half(f.origin - middle);
+            self.pattern_mut(id)?.placement = Placement { origin, yaw, pitch, roll, ..p.placement };
+            if !hangs {
+                continue;
+            }
+            // The cloth as it hangs, about its own middle.
+            if let Some(cloth) = self.cloth.as_mut() {
+                let Some(piece) = cloth.pieces.iter().find(|q| q.pattern == id) else { continue };
+                let all = piece.first_point..piece.first_point + piece.point_count;
+                let at = cloth.positions_mm();
+                let centre =
+                    all.clone().fold(Vec3::ZERO, |s, i| s + at[i as usize]) / piece.point_count.max(1) as f32;
+                cloth.put(id, |_, now| centre + half(now - centre));
+                self.design.kept.push(id);
+            }
+        }
         Ok(Json::obj().with("pieces", ids.len().into()))
     }
 }
