@@ -72,6 +72,21 @@ Known limits that came with 0.1.1:
 - Cloth dropped about a metre onto the floor sometimes keeps moving instead of settling: about one
   case in twenty, with or without trims.
 
+### 0.1.2
+
+0.1.2 adds the colour window with palettes, the fabric library window, height maps that raise the
+cloth in pictures, a texture generator from a photograph; sizes side by side and renders in graded
+sizes, a graph of the animation keys, the camera's viewfinder and its movement in and out of glTF;
+hips, hip dips and the balance of trunk and legs on the mannequin, and cloth resting on hair and
+shoes; pins by the area, tacks along lines, pieces strengthened or left out of the simulation and
+pleats from the inspector; notches with their placement, wedge notches, production symbols, the
+corner of a seam allowance and notes moved on the table; snapshots of the table and the room, plotter
+output, a film of a turn, and files of their own for patterns, scenes, mannequins and trims. Cloth
+moved across a draped garment comes to rest again.
+
+Known limit that came with 0.1.2: cloth pulled far by hand in the fitting room can drag the whole
+garment off the shoulders and leave folds stuck together.
+
 ## Next, in order
 
 Order follows what a pattern maker needs first to make a real garment, then
