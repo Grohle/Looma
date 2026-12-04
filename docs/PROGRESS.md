@@ -1,7 +1,7 @@
 # Progress
 
-**1587 of 3064** catalogued functions are built: **51.8 %**. Not applicable:
-111. Left: 1366, **44.6 %**.
+**1696 of 3064** catalogued functions are built: **55.4 %**. Not applicable:
+111. Left: 1257, **41.0 %**.
 
 Written by `tools/progress.sh`, never by hand. A function counts as built when a command of the
 engine names its catalogue key, so this is what `looma-cli catalog stats` says. Entries that describe
@@ -33,6 +33,7 @@ the work.
 | 2026-12-04 | 0.1.0 | 1525 | 49.8 % | 50.2 % |
 | 2026-12-04 | 0.1.1 | 1545 | 50.4 % | 49.6 % |
 | 2026-12-04 | 0.1.1 | 1587 | 51.8 % | 44.6 % |
+| 2026-12-04 | 0.1.2 | 1696 | 55.4 % | 41.0 % |
 
 ## By area
 
@@ -44,36 +45,36 @@ the work.
 | `api` | 40 | 11 | 0 | 27.5 % |
 | `appendix` | 14 | 0 | 10 | 0.0 % |
 | `arrangement2d` | 36 | 28 | 0 | 77.8 % |
-| `arrangement3d` | 39 | 30 | 0 | 76.9 % |
-| `avatar` | 226 | 97 | 0 | 42.9 % |
+| `arrangement3d` | 39 | 36 | 0 | 92.3 % |
+| `avatar` | 226 | 119 | 0 | 52.7 % |
 | `binding` | 25 | 22 | 0 | 88.0 % |
 | `bom` | 10 | 5 | 0 | 50.0 % |
 | `button` | 85 | 63 | 0 | 74.1 % |
 | `buttonhole` | 42 | 34 | 0 | 81.0 % |
 | `cloud` | 15 | 0 | 15 | 0.0 % |
 | `colorway` | 20 | 12 | 0 | 60.0 % |
-| `config` | 159 | 86 | 0 | 54.1 % |
+| `config` | 159 | 94 | 0 | 59.1 % |
 | `dart-pleat` | 21 | 6 | 0 | 28.6 % |
-| `design3d` | 130 | 34 | 0 | 26.2 % |
+| `design3d` | 130 | 37 | 0 | 28.5 % |
 | `details3d` | 119 | 23 | 0 | 19.3 % |
 | `display` | 80 | 49 | 0 | 61.2 % |
 | `emulator` | 16 | 7 | 0 | 43.8 % |
-| `export` | 24 | 5 | 0 | 20.8 % |
-| `fabric` | 296 | 138 | 0 | 46.6 % |
-| `file` | 182 | 66 | 0 | 36.3 % |
+| `export` | 24 | 9 | 0 | 37.5 % |
+| `fabric` | 296 | 170 | 0 | 57.4 % |
+| `file` | 182 | 83 | 0 | 45.6 % |
 | `fit` | 12 | 10 | 0 | 83.3 % |
 | `gluing` | 40 | 0 | 0 | 0.0 % |
 | `grading` | 57 | 42 | 0 | 73.7 % |
-| `graphic` | 62 | 42 | 0 | 67.7 % |
+| `graphic` | 62 | 49 | 0 | 79.0 % |
 | `guide` | 9 | 0 | 9 | 0.0 % |
-| `import` | 30 | 8 | 0 | 26.7 % |
+| `import` | 30 | 14 | 0 | 46.7 % |
 | `install` | 36 | 0 | 26 | 0.0 % |
-| `interface` | 21 | 15 | 0 | 71.4 % |
+| `interface` | 21 | 17 | 0 | 81.0 % |
 | `lacing` | 5 | 0 | 0 | 0.0 % |
 | `measure3d` | 11 | 3 | 0 | 27.3 % |
 | `mesh` | 26 | 1 | 0 | 3.8 % |
 | `modular` | 52 | 35 | 0 | 67.3 % |
-| `pattern` | 36 | 20 | 0 | 55.6 % |
+| `pattern` | 36 | 22 | 0 | 61.1 % |
 | `pattern-edit` | 144 | 90 | 0 | 62.5 % |
 | `pattern-info` | 67 | 47 | 0 | 70.1 % |
 | `pin` | 12 | 11 | 0 | 91.7 % |
