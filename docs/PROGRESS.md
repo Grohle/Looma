@@ -1,7 +1,7 @@
 # Progress
 
-**1525 of 3064** catalogued functions are built: **49.8 %**. Left: 1539,
-**50.2 %**.
+**1545 of 3064** catalogued functions are built: **50.4 %**. Left: 1519,
+**49.6 %**.
 
 Written by `tools/progress.sh`, never by hand. A function counts as built when a command of the
 engine names its catalogue key, so this is what `looma-cli catalog stats` says. The functions are not
@@ -29,6 +29,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | 2026-12-04 | 0.1.0 | 1382 | 45.1 % | 54.9 % |
 | 2026-12-04 | 0.1.0 | 1499 | 48.9 % | 51.1 % |
 | 2026-12-04 | 0.1.0 | 1525 | 49.8 % | 50.2 % |
+| 2026-12-04 | 0.1.1 | 1545 | 50.4 % | 49.6 % |
 
 ## By area
 
@@ -71,7 +72,7 @@ than something to build, so the share is a measure of the way, not of the work.
 | `modular` | 52 | 35 | 67.3 % |
 | `pattern` | 36 | 20 | 55.6 % |
 | `pattern-edit` | 144 | 90 | 62.5 % |
-| `pattern-info` | 67 | 27 | 40.3 % |
+| `pattern-info` | 67 | 47 | 70.1 % |
 | `pin` | 12 | 11 | 91.7 % |
 | `piping` | 22 | 20 | 90.9 % |
 | `pom` | 33 | 25 | 75.8 % |
