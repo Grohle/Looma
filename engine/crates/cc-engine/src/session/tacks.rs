@@ -404,13 +404,19 @@ mod tests {
             cloth.point_at(p[1].0, v2(-100.0, 0.0)).unwrap(),
         );
         assert!(a.distance(b) < 12.0, "{}", a.distance(b));
+        // Turned round, each thread goes to the place the opposite one went to, wherever the cloth hangs.
+        let ends = |s: &mut Session| -> Vec<Vec3> {
+            let places = run(s, "cloth.tacks", "{}");
+            let to = places.get("tacks").and_then(Json::as_array).unwrap()[0].get("to").cloned().unwrap();
+            to.as_array().unwrap().iter().map(at).collect()
+        };
+        let straight = ends(&mut s);
         run(&mut s, "tack.reverse", &format!(r#"{{"tack":{tack}}}"#));
-        let places = run(&mut s, "cloth.tacks", "{}");
-        let to = places.get("tacks").and_then(Json::as_array).unwrap()[0]
-            .get("to")
-            .and_then(Json::as_array)
-            .unwrap();
-        assert!(at(&to[16]).y > at(&to[0]).y, "crossed, the bottom end comes first");
+        let crossed = ends(&mut s);
+        assert_eq!(crossed.len(), straight.len());
+        for (k, q) in crossed.iter().enumerate() {
+            assert!(q.distance(straight[straight.len() - 1 - k]) < 0.01, "{k}: {q:?}");
+        }
         // A stretch to itself, an edge that is not there, a point tack turned round: refused.
         fails(
             &mut s,
