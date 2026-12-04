@@ -24,8 +24,7 @@ const SIZES: { name: string; width: number; height: number; ppi?: number }[] = [
 const bytesOf = (base64: string) => Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
 
 export function openPictures(app: App): void {
-  const form = { what: 'current' as 'current' | 'sides' | 'views' | 'turntable', width: 1200, height: 1600, ratio: true, ppi: 0, background: 'studio' as 'studio' | 'room' | 'clear', clean: true, strip: false, layout: 'horizontal' as 'horizontal' | 'vertical' | 'box', count: 36, direction: 'counterclockwise' as 'counterclockwise' | 'clockwise' };
-  const form = { page: false, what: 'current' as 'current' | 'sides' | 'views' | 'turntable', width: 1200, height: 1600, ratio: true, ppi: 0, background: 'studio' as 'studio' | 'room' | 'clear', clean: true, strip: false, count: 36, direction: 'counterclockwise' as 'counterclockwise' | 'clockwise' };
+  const form = { page: false, what: 'current' as 'current' | 'sides' | 'views' | 'turntable', width: 1200, height: 1600, ratio: true, ppi: 0, background: 'studio' as 'studio' | 'room' | 'clear', clean: true, strip: false, layout: 'horizontal' as 'horizontal' | 'vertical' | 'box', count: 36, direction: 'counterclockwise' as 'counterclockwise' | 'clockwise' };
   const body = h('div', { class: 'picture-form' });
   const progress = h('span', { class: 'muted' });
   const make = h('button', { class: 'btn btn-primary', type: 'button', onclick: () => void go() }, t('picture.make'));
