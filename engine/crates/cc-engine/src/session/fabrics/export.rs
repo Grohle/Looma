@@ -118,6 +118,14 @@ impl Session {
             if a.flag("avatar")?.unwrap_or(false) { Some(self.ensure_body().mesh.clone()) } else { None };
         let (mut parts, mut pictures) =
             self.dressed_parts(body.as_ref(), a.flag("thick")?.unwrap_or(false), true)?;
+        // Only the pieces asked for, with what is printed on them.
+        let only = a.ids("patterns", 2000)?;
+        if !only.is_empty() {
+            parts.retain(|p| p.pattern.is_none_or(|id| only.contains(&id)));
+            if !parts.iter().any(|p| p.cloth) {
+                return Err(refused("none of those pieces is in the cloth"));
+            }
+        }
         if a.flag("one_sheet")?.unwrap_or(false) {
             let size = a.integer("size", 256, 4096)?.unwrap_or(2048) as usize;
             pictures = self.onto_sheet(&mut parts, size);

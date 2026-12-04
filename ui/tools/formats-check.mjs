@@ -191,6 +191,12 @@ async function main() {
     check('the garment goes out as OBJ with its materials, in one ZIP', names.includes('garment.obj') && names.includes('garment.mtl'), names.join());
     const obj = zipped ? readFileSync(zipped).toString('latin1') : '';
     check('the OBJ names its material file and has faces', obj.includes('mtllib garment.mtl') && /\nf \d+\/\d+\/\d+/.test(obj));
+    await run("document.querySelector('.panel-left .list-row').click()");
+    before = files();
+    await menu('Selected pieces with their materials and pictures (OBJ, ZIP)');
+    const alone = await newFile(before, '.zip');
+    const groups = alone ? (readFileSync(alone).toString('latin1').match(/\no part/g) ?? []).length : 0;
+    check('the selected piece goes out alone', groups === 1, String(groups));
     before = files();
     await menu('Draped garment, all in one text file (glTF)');
     const gltf = await newFile(before, '.gltf');
@@ -261,6 +267,21 @@ async function main() {
     await until('the form closes', "return document.querySelector('.form-window') === null", 5000);
     check('an AAMA file named .aam is read as the DXF it is', (await pieces()) === had * 2, `${had} ${await pieces()}`);
     await picture('imported');
+    // ---- a turn all round, with a web page to look at it ---------------------------------------------
+    await open('block=t-shirt&lang=en&layout=room');
+    await menu('Pictures…');
+    await set('What', 'Turntable');
+    await set('Width', 300);
+    await set('How many', 4);
+    await set('With a web page to look at them', true);
+    before = files();
+    await press('Make and save…');
+    await until('the turn is drawn', "return !document.querySelector('.window')", 60_000);
+    const turn = await newFile(before, '.zip');
+    const zipped2 = turn ? readFileSync(turn).toString('latin1') : '';
+    const shots = (zipped2.match(/\.png/g) ?? []).length;
+    check('a turn is saved with a page to look at it', zipped2.includes('index.html') && zipped2.includes('<input id="turn" type="range" min="0" max="3"'), String(shots));
+
     // ---- the tool bar, rearranged by dragging, and a key that goes round a group --------------------
     await open('lang=en&layout=table');
     await run("document.querySelector('.tool-bar button[aria-label=\"Rearrange the tools by dragging them\"]').click()");

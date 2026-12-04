@@ -1,6 +1,7 @@
 // Pictures of the fitting room, drawn by the engine: this view, the sides, the saved views or a
 // turn all round, at any size. Several go in one ZIP file.
 
+import { webPage } from './formats';
 import type { App } from '../app';
 import { button, field, numberField, select, toggle } from '../controls';
 import { h, setChildren } from '../dom';
@@ -24,6 +25,7 @@ const bytesOf = (base64: string) => Uint8Array.from(atob(base64), (c) => c.charC
 
 export function openPictures(app: App): void {
   const form = { what: 'current' as 'current' | 'sides' | 'views' | 'turntable', width: 1200, height: 1600, ratio: true, ppi: 0, background: 'studio' as 'studio' | 'room' | 'clear', clean: true, strip: false, layout: 'horizontal' as 'horizontal' | 'vertical' | 'box', count: 36, direction: 'counterclockwise' as 'counterclockwise' | 'clockwise' };
+  const form = { page: false, what: 'current' as 'current' | 'sides' | 'views' | 'turntable', width: 1200, height: 1600, ratio: true, ppi: 0, background: 'studio' as 'studio' | 'room' | 'clear', clean: true, strip: false, count: 36, direction: 'counterclockwise' as 'counterclockwise' | 'clockwise' };
   const body = h('div', { class: 'picture-form' });
   const progress = h('span', { class: 'muted' });
   const make = h('button', { class: 'btn btn-primary', type: 'button', onclick: () => void go() }, t('picture.make'));
@@ -65,6 +67,7 @@ export function openPictures(app: App): void {
       field(t('picture.ppi'), numberField(form.ppi, { min: 0, max: 2400 }, (ppi) => set({ ppi }))),
       field(t('picture.background'), select((['studio', 'room', 'clear'] as const).map((value) => ({ value, label: t(`background.${value}`) })), form.background, (background) => set({ background }))),
       field(t('picture.clean'), toggle(form.clean, (clean) => set({ clean }), t('picture.clean'))),
+      field(t('formats.page'), toggle(form.page, (page) => set({ page }), t('formats.page'))),
       form.what === 'sides' || form.what === 'views' ? field(t('picture.strip'), toggle(form.strip, (strip) => set({ strip }), t('picture.strip'))) : null,
       (form.what === 'sides' || form.what === 'views') && form.strip ? field(t('picture.layout'), select((['horizontal', 'vertical', 'box'] as const).map((value) => ({ value, label: t(`sheet.${value}`) })), form.layout, (layout) => set({ layout }))) : null,
       form.what === 'turntable' ? field(t('picture.count'), numberField(form.count, { min: 2, max: 360 }, (count) => set({ count }))) : null,
@@ -107,6 +110,8 @@ export function openPictures(app: App): void {
       if (closed) return;
       const name = app.state.garment.name;
       const all = files.map((f) => ({ name: f.name, bytes: bytesOf(f.data) }));
+      // A page beside them to look at them in a browser (formats.ts).
+      if (form.page) all.push({ name: 'index.html', bytes: webPage(name, all.map((f) => f.name), form.what === 'turntable') });
       const target = all.length === 1 ? await app.host.save(safeFileName(name, 'png'), all[0]!.bytes) : await app.host.save(safeFileName(name, 'zip'), zip(all));
       if (target) {
         app.say(t('file.saved', { name: target.name }));

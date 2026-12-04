@@ -178,3 +178,21 @@ fn the_recorded_movement_goes_out_as_a_cache_over_its_mesh_and_as_frames() {
     let sequence = run(&mut s, "export.animation", r#"{"format":"obj-sequence"}"#);
     assert_eq!(sequence.get("files").and_then(Json::as_array).unwrap().len(), frames);
 }
+
+#[test]
+fn the_selected_pieces_go_out_alone_with_their_materials() {
+    let mut s = Session::new();
+    s.body_cell = 20.0;
+    run(&mut s, "block.add", r#"{"block":"skirt"}"#);
+    let first = s.doc().patterns[0].id;
+    let own = {
+        let c = s.ensure_cloth().unwrap();
+        c.pieces.iter().find(|p| p.pattern == first).map(|p| p.triangle_count as usize).unwrap()
+    };
+    let made = run(&mut s, "export.obj-set", &format!(r#"{{"patterns":[{first}]}}"#));
+    let files = made.get("files").and_then(Json::as_array).unwrap();
+    let obj = cc_core::base64::decode(files[0].get("data").and_then(Json::as_str).unwrap()).unwrap();
+    let mesh = cc_core::meshio::read("garment.obj", &obj).unwrap();
+    assert_eq!(mesh.triangles.len(), own);
+    assert!(s.execute("export.obj-set", &Json::parse(r#"{"patterns":[99999]}"#).unwrap()).is_err());
+}
