@@ -11,6 +11,7 @@ import { openEmulator } from './emulator';
 import { openLibrary, takesLibrary } from './library';
 import { dropPictures } from './maptype';
 import { openGenerator } from './generator';
+import { openTextureEditor } from './texteditor';
 import { lengthField } from './inspector';
 import { openUvEditor } from './uv';
 
@@ -297,7 +298,7 @@ export function fabricLooks(app: App, f: FabricData): HTMLElement[] {
           has('color') && slot !== 'color' && slot !== 'wash' ? () => app.run('fabric.generate-maps', { ...on, slot }) : null,
         ),
       ),
-      h('div', { class: 'row' }, button(t('generator.open'), () => openGenerator(app, f.id)), has('color') ? button(t('maps.makeAll'), () => app.run('fabric.generate-maps', on)) : null, picture ? button(t('maps.replace'), () => void choosePictures(app).then(([x]) => x && replacePicture(app, picture.id, x))) : null),
+      h('div', { class: 'row' }, button(t('generator.open'), () => openGenerator(app, f.id)), button(t('texEditor.open'), () => openTextureEditor(app, f.id)), has('color') ? button(t('maps.makeAll'), () => app.run('fabric.generate-maps', on)) : null, picture ? button(t('maps.replace'), () => void choosePictures(app).then(([x]) => x && replacePicture(app, picture.id, x))) : null),
       has('color') || has('normal') ? field(t('material.relief'), slider(app, m.relief ?? 0, { min: 0, max: 4, step: 0.05, digits: 2 }, (relief, gesture) => set({ relief, gesture }, true)), t('material.reliefHint')) : null,
       has('height') ? field(t('material.height'), numberField(m.height ?? 0, { min: 0, max: 50, step: 0.1, digits: 2, unit: 'mm' }, (height) => set({ height })), t('material.heightHint')) : null,
       has('height') ? field(t('material.clip'), slider(app, m.clip ?? 0, { min: 0, max: 1, step: 0.01, digits: 2 }, (clip, gesture) => set({ clip, gesture }, true))) : null,

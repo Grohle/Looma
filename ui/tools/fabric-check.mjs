@@ -720,6 +720,91 @@ async function main() {
     const heading = await run("return document.querySelector('.panel-right .panel-title').textContent");
     check('the pieces of the same fabric are chosen at once', /^4 /.test(heading), heading);
 
+    // ---- the texture editor
+    await open('block=t-shirt&lang=en&theme=dark&layout=both');
+    await press('.panel-left .tab', 'Fabrics1');
+    await press('.panel-left .list-row .row-name', 'Cotton');
+    await press('.panel-right .btn', 'Texture editor…');
+    check('the texture editor opens and says how to start', /Add a picture to start/.test(await run("return document.querySelector('.tex-window').textContent")));
+    next = ['arrow.png', 'lace.png'];
+    await run("document.querySelector('.tex-window .tex-layers .icon-btn').click()");
+    await sleep(700);
+    const texLayers = () => run("return [...document.querySelectorAll('.tex-layer .row-name')].map((e) => e.textContent)");
+    check('pictures become layers, the last on top', JSON.stringify(await texLayers()) === '["lace","arrow"]', JSON.stringify(await texLayers()));
+    const texView = () => run("return document.querySelector('.tex-view').toDataURL()");
+    const texTiled = () => run("return document.querySelector('.tex-tiled').toDataURL()");
+    const texField = (text) => `[...document.querySelectorAll('.tex-props .field')].find((e) => e.querySelector('.field-label').textContent === ${JSON.stringify(text)})`;
+    const texType = async (text, v) => {
+      await run(`const i = ${texField(text)}.querySelector('input'); i.value = ${JSON.stringify(String(v))}; i.dispatchEvent(new Event('change'));`);
+      await sleep(250);
+    };
+    const texPick = async (text, option) => {
+      await run(`const s = ${texField(text)}.querySelector('select'); s.selectedIndex = [...s.options].findIndex((o) => o.textContent === ${JSON.stringify(option)}); s.dispatchEvent(new Event('change'));`);
+      await sleep(250);
+    };
+    const texFlip = async (text) => {
+      await run(`${texField(text)}.querySelector('[role=switch]').click()`);
+      await sleep(250);
+    };
+    const changes = async (what, act) => {
+      const before = await texView();
+      await act();
+      check(what, (await texView()) !== before);
+    };
+    await changes('a layer is hidden and shown with its eye', () => run("document.querySelector('.tex-layer .icon-btn').click(); return new Promise((r) => setTimeout(r, 250));"));
+    await run("document.querySelector('.tex-layer .icon-btn').click()");
+    await sleep(250);
+    await changes('it is moved on the canvas', () => texType('X', 10));
+    await changes('resized', () => texType('Width', 20));
+    await changes('turned', () => texType('Angle', 30));
+    await changes('flipped', () => press('.tex-props .btn', 'Flip across'));
+    await changes('blended', () => texPick('Blend', 'Multiply'));
+    await changes('made see-through', () => run(`const r = ${texField('Opacity')}.querySelector('input[type=range]'); r.value = '0.4'; r.dispatchEvent(new Event('input')); return new Promise((done) => setTimeout(done, 250));`));
+    await changes('without its own colour', () => texFlip('Take away its own colour'));
+    await changes('repeated across the canvas', () => texFlip('Repeat across the canvas'));
+    await changes('with room between the copies', () => texType('Space across', 8));
+    await changes('wrapped at the edges', () => texFlip('Wrap at the edges'));
+    await press('.tex-props .btn', 'Find its colours');
+    const swatchCount = await run("return [...document.querySelectorAll('.tex-props input[type=color]')].filter((i) => (i.getAttribute('aria-label') ?? '').startsWith('Becomes')).length");
+    check('its colours are found for the colour switch', swatchCount >= 2, String(swatchCount));
+    await changes('and one of them changed', () => run("const i = [...document.querySelectorAll('.tex-props input[type=color]')].find((x) => (x.getAttribute('aria-label') ?? '').startsWith('Becomes')); i.value = '#00ff00'; i.dispatchEvent(new Event('change')); return new Promise((r) => setTimeout(r, 300));"));
+    await run("document.querySelector('.tex-layer .icon-btn[aria-label=Lock]').click()");
+    await sleep(150);
+    check('a locked layer cannot be changed or deleted', await run(`return ${texField('X')}.querySelector('input').disabled && [...document.querySelectorAll('.tex-side .btn')].find((b) => b.textContent.trim() === 'Delete').disabled`));
+    await run("document.querySelector('.tex-layer .icon-btn[aria-label=Lock]').click()");
+    await sleep(150);
+    await run("document.querySelector('.tex-layer .row-name').dispatchEvent(new MouseEvent('dblclick', { bubbles: true }))");
+    await run("const i = document.querySelector('.tex-layer input'); i.value = 'Top'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));");
+    await sleep(150);
+    check('a layer is renamed with a double click', (await texLayers())[0] === 'Top');
+    await changes('layers are put in order by dragging', () => run("const [a, b] = document.querySelectorAll('.tex-layer'); const d = new DataTransfer(); b.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: d })); a.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: d })); a.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: d })); return new Promise((r) => setTimeout(r, 300));"));
+    check('the dragged layer is on top', JSON.stringify(await texLayers()) === '["arrow","Top"]', JSON.stringify(await texLayers()));
+    await press('.tex-side .btn', 'Duplicate');
+    check('a layer is duplicated', (await texLayers()).length === 3);
+    await press('.tex-side .btn', 'Delete');
+    check('and deleted', (await texLayers()).length === 2);
+    await texPick('Unit', 'mm');
+    const widthMm = Number(await run(`return ${texField('Width')}.querySelector('input').value`));
+    await changes('the canvas changes size', () => texType('Width', widthMm * 2));
+    await changes('and background', () => run("const i = [...document.querySelectorAll('.tex-props .field')].find((e) => e.querySelector('.field-label').textContent === 'Background').querySelector('input'); i.value = '#203040'; i.dispatchEvent(new Event('change')); return new Promise((r) => setTimeout(r, 300));"));
+    await changes('which can be clear', () => texFlip('Clear background'));
+    await changes('it is fitted to a layer', () => press('.tex-props .btn', 'Fit the canvas to the layer').then(() => sleep(300)));
+    const tiled1 = await texTiled();
+    await texPick('Repeats', '3 × 3');
+    check('the repeated view shows as many repeats as asked', (await texTiled()) !== tiled1);
+    const tiled2 = await texTiled();
+    await texFlip('Show where it repeats');
+    check('with or without where it repeats', (await texTiled()) !== tiled2);
+    await picture('texture-editor');
+    const keptTex = await run('return window.kept.length');
+    await press('.tex-window .btn', 'Save image…');
+    await sleep(500);
+    const texPng = await run('const b = await window.kept.at(-1).arrayBuffer(); return [...new Uint8Array(b).slice(1, 4)];');
+    check('the texture is saved as a picture', (await run('return window.kept.length')) === keptTex + 1 && String.fromCharCode(...texPng) === 'PNG');
+    await press('.tex-window .btn', 'Apply');
+    await sleep(400);
+    check('applied, the fabric wears it', /_COL\.png/.test(await run("return [...document.querySelectorAll('.panel-right .map-field select')][0].selectedOptions[0].textContent")));
+
     // ---- buckling, grouped edits and what they do to the drape
     await open('block=t-shirt&lang=en&theme=dark&layout=both');
     await press('.panel-left .tab', 'Fabrics1');

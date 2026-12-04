@@ -7,6 +7,7 @@
 //! the fitting room and the pictures show the same.
 
 mod colors;
+mod compose;
 mod export;
 mod files;
 mod graphics;
@@ -34,6 +35,7 @@ use cc_core::project::{color_from_hex, color_to_hex};
 use cc_core::trims::Face;
 
 pub use colors::MODES as COLOR_MODES;
+pub use compose::BLENDS;
 pub use files::PARTS;
 pub use graphics::ORDERS;
 pub use looks::SIDES;
@@ -106,6 +108,7 @@ impl Session {
                     .or_else(|| self.query_roll(id, a))
                     .or_else(|| self.query_colors(id, a))
                     .or_else(|| self.query_seamless(id, a))
+                    .or_else(|| self.query_compose(id, a))
                     .or_else(|| self.query_graphics(id, a))
                     .or_else(|| self.query_uv(id, a))
             }
