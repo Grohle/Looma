@@ -463,6 +463,7 @@ impl Session {
             || before.tacks != self.doc.tacks
             || before.trims.holds() != self.doc.trims.holds()
             || trims::strips_felt(before) != trims::strips_felt(&self.doc)
+            || trims::glue_felt(before) != trims::glue_felt(&self.doc)
             || !before.props.iter().map(wares::felt).eq(self.doc.props.iter().map(wares::felt))
             || before.seams != self.doc.seams
             || before.design.ties != self.doc.design.ties

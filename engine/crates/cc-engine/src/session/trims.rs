@@ -154,6 +154,13 @@ fn inside(p: &Pattern, at: Vec2) -> bool {
     geom::point_in_polygon(at, &outline) || geom::distance_to_polygon(at, &outline) < 0.5
 }
 
+/// What of glue the simulation feels: the glues, and where their pieces lie on the table, which says
+/// where each point is bonded.
+pub(super) fn glue_felt(doc: &Document) -> Vec<(cc_core::glue::Glue, [(cc_core::math::Vec2, f32); 2])> {
+    let at = |id: Id| doc.pattern(id).map_or((Vec2::ZERO, 0.0), |p| (p.position, p.rotation));
+    doc.trims.glues.iter().map(|g| (g.clone(), [at(g.piece), at(g.base)])).collect()
+}
+
 /// What of binding and piping the simulation feels: when it changes the cloth is tied anew.
 pub(super) fn strips_felt(doc: &Document) -> impl PartialEq + '_ {
     let t = &doc.trims;
@@ -212,7 +219,7 @@ impl Session {
     }
 
     pub(super) fn edit_trims(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
-        if let Some(done) = self.edit_puckers(id, a) {
+        if let Some(done) = self.edit_puckers(id, a).or_else(|| self.edit_glue(id, a)) {
             return Some(done);
         }
         Some(match id {
@@ -1797,6 +1804,7 @@ impl Session {
     }
 }
 
+mod glue;
 mod pucker;
 
 #[cfg(test)]

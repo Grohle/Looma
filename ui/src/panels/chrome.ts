@@ -264,6 +264,7 @@ export function leftPanel(app: App): HTMLElement {
     root.setAttribute('aria-label', t('left.title'));
     const counts: Record<Tab, number> = { pieces: g.patterns.length, seams: g.seams.length, fabrics: g.fabrics.length, graphics: g.artwork.graphics?.length ?? 0, trims: g.trims.fasteners.length + g.trims.topstitches.length + g.trims.pipings.length + g.trims.bindings.length + g.trims.zippers.length, details: g.details.paints.length + g.details.tapes.length + g.details.bonds.length, objects: g.props.length };
     const counts: Record<Tab, number> = { pieces: g.patterns.length, seams: g.seams.length, fabrics: g.fabrics.length, graphics: g.artwork.graphics?.length ?? 0, trims: g.trims.fasteners.length + g.trims.topstitches.length + g.trims.pipings.length + g.trims.bindings.length + g.trims.zippers.length + g.trims.puckering.length, objects: g.props.length };
+    const counts: Record<Tab, number> = { pieces: g.patterns.length, seams: g.seams.length, fabrics: g.fabrics.length, graphics: g.artwork.graphics?.length ?? 0, trims: g.trims.fasteners.length + g.trims.topstitches.length + g.trims.pipings.length + g.trims.bindings.length + g.trims.zippers.length + g.trims.puckering.length + g.trims.glues.length, objects: g.props.length };
     setChildren(
       tabs,
       (['pieces', 'seams', 'fabrics', 'graphics', 'trims', 'details', 'objects'] as Tab[]).map((tab) =>

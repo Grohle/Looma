@@ -30,6 +30,7 @@ import {
   type ZipStyle,
 } from '../trims';
 import { formatLength, lengthField, patternName } from './inspector';
+import { glueInspector } from './glue';
 import { puckerInspector, puckerStyleFields } from './pucker';
 
 type Row = (selected: boolean, onClick: () => void, ...children: (Node | string | null)[]) => HTMLElement;
@@ -149,6 +150,7 @@ export function trimsList(app: App, row: Row): (Node | null)[] {
     ...g.pipings.map((x) => item('piping', [x.id], app.state.garment.fabrics.find((f) => f.id === x.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
     ...g.bindings.map((x) => item('binding', [x.id], app.state.garment.fabrics.find((f) => f.id === x.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
     ...g.zippers.map((x) => item('zipper', [x.id], colorOf(styleOf('zipper', x.style)), t('trimTool.zipper'), `${Math.round(x.slider * 100)} %`)),
+    ...g.glues.map((x) => item('glue', [x.id], '#888888', x.name, `${patternName(app, x.piece)} → ${patternName(app, x.base)}`)),
     ...g.puckering.map((x) => item('puckering', [x.id], app.state.garment.fabrics.find((f) => f.id === app.state.garment.patterns.find((p) => p.id === x.run.pattern)?.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
   ];
   const shown = (what: string, hidden: boolean, label: string) => field(label, toggle(!hidden, (visible) => app.run('trims.show', { what, visible }), label));
@@ -380,6 +382,7 @@ function itemInspector(app: App, s: TrimSelection): HTMLElement[] {
   const fabrics = g.fabrics.map((f) => ({ value: f.id, label: f.name }));
   const id = s.ids[0]!;
   if (s.of === 'puckering') return puckerInspector(app, s);
+  if (s.of === 'glue') return glueInspector(app, s);
   if (s.of === 'topstitch') {
     const x = g.trims.topstitches.find((y) => y.id === id);
     if (!x) return [];

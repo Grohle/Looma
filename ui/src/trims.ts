@@ -185,6 +185,17 @@ export interface Pucker {
   sides: 'one' | 'other' | 'both';
 }
 
+export interface Glue {
+  id: number;
+  name: string;
+  piece: number;
+  base: number;
+  shape: number | null;
+  strength: number;
+  thickness: number;
+  flip: [boolean, boolean];
+}
+
 export interface TrimsData {
   buttonStyles: ButtonStyle[];
   buttonholeStyles: HoleStyle[];
@@ -198,6 +209,7 @@ export interface TrimsData {
   bindings: Binding[];
   zippers: Zipper[];
   puckering: Pucker[];
+  glues: Glue[];
   hideButtons: boolean;
   hidePiping: boolean;
   hideTopstitches: boolean;
@@ -206,7 +218,7 @@ export interface TrimsData {
 
 /** The lines the table draws trims along, in each pattern's own coordinates. */
 export interface TrimLine {
-  kind: RunKind | 'zipper';
+  kind: RunKind | 'zipper' | 'glue';
   id: number;
   pattern: number;
   lines: number[][];
@@ -225,7 +237,7 @@ export interface TrimRange {
 }
 
 export type RunKind = 'topstitch' | 'piping' | 'binding' | 'puckering';
-export type TrimKind = 'fastener' | RunKind | 'zipper';
+export type TrimKind = 'fastener' | RunKind | 'zipper' | 'glue';
 
 export interface TrimSelection {
   kind: 'trim';
@@ -240,7 +252,7 @@ export interface StyleSelection {
 }
 
 /** What the trims tool does with a click. */
-export const TRIM_TOOLS = ['move', 'button', 'buttonhole', 'stud', 'socket', 'fasten', 'topstitch', 'seam', 'piping', 'binding', 'zipper', 'pucker', 'pucker-seam'] as const;
+export const TRIM_TOOLS = ['move', 'button', 'buttonhole', 'stud', 'socket', 'fasten', 'topstitch', 'seam', 'piping', 'binding', 'zipper', 'pucker', 'pucker-seam', 'glue'] as const;
 export type TrimTool = (typeof TRIM_TOOLS)[number];
 
 /** A place on an edge: the edge, and how far along it (0 to 1). */
@@ -305,7 +317,7 @@ export function kindOfPart(part: Part): StyleKind {
 
 /** Everything of a kind that can be selected. */
 export function itemsOf(trims: TrimsData, kind: TrimKind): { id: number }[] {
-  return { fastener: trims.fasteners, topstitch: trims.topstitches, piping: trims.pipings, binding: trims.bindings, zipper: trims.zippers, puckering: trims.puckering }[kind];
+  return { fastener: trims.fasteners, topstitch: trims.topstitches, piping: trims.pipings, binding: trims.bindings, zipper: trims.zippers, puckering: trims.puckering, glue: trims.glues }[kind];
 }
 
 /** Whether a selection of trims, or of a style of them, is no longer there. */
@@ -444,6 +456,12 @@ export function placeAt(app: App, pattern: number, x: number, y: number): void {
   if (made) app.setUi({ selection: { kind: 'trim', of: 'fastener', ids: [made.fastener] } });
 }
 
+/** A click with the glue tool on a piece: it is glued where it lies over another on the table. */
+export function glueAt(app: App, pattern: number, x: number, y: number): void {
+  const made = app.run<{ glue: number }>('glue.add', { pattern, x, y });
+  if (made) app.setUi({ selection: { kind: 'trim', of: 'glue', ids: [made.glue] } });
+}
+
 /** Those made in one row with a fastener, or it alone. */
 export function groupOf(trims: TrimsData, id: number): number[] {
   const group = trims.fasteners.find((f) => f.id === id)?.row?.group;
@@ -493,5 +511,6 @@ export function deleteTrims(app: App, s: TrimSelection): void {
   if (s.of === 'fastener') app.run('fastener.delete', { fasteners: s.ids });
   else if (s.of === 'topstitch') app.run('topstitch.delete', { topstitches: s.ids });
   else if (s.of === 'puckering') app.run('puckering.delete', { puckering: s.ids });
+  else if (s.of === 'glue') for (const glue of s.ids) app.run('glue.delete', { glue });
   else for (const id of s.ids) app.run(`${s.of}.delete`, { [s.of]: id });
 }

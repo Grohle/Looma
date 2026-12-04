@@ -11,6 +11,7 @@ import {
   type Fastener,
   followsEdges,
   pickFastener,
+  glueAt,
   placeAt,
   placedPart,
   type RunArgs,
@@ -95,7 +96,7 @@ export class TrimTable {
   }
 
   /** The topstitch, piping, binding or zipper under a place. */
-  private lineAt(q: P): { of: RunKind | 'zipper'; id: number; line: P[]; at: number } | null {
+  private lineAt(q: P): { of: RunKind | 'zipper' | 'glue'; id: number; line: P[]; at: number } | null {
     for (const x of [...this.app.state.trimLines].reverse()) {
       for (const line of this.lines(x)) {
         const n = this.view.nearest(q, line);
@@ -108,7 +109,7 @@ export class TrimTable {
   /** The two ends of the selected topstitch, piping or binding, where they can be taken. */
   private ends(): { of: RunKind; id: number; at: [P, P] } | null {
     const s = this.app.ui.selection;
-    if (s?.kind !== 'trim' || s.of === 'fastener' || s.of === 'zipper' || s.ids.length !== 1) return null;
+    if (s?.kind !== 'trim' || s.of === 'fastener' || s.of === 'zipper' || s.of === 'glue' || s.ids.length !== 1) return null;
     const t = this.app.state.garment.trims;
     const all = s.of === 'topstitch' ? t.topstitches : s.of === 'piping' ? t.pipings : s.of === 'puckering' ? t.puckering : t.bindings;
     const run = all.find((x) => x.id === s.ids[0])?.run;
@@ -192,6 +193,20 @@ export class TrimTable {
         ctx.strokeStyle = view.ink;
         ctx.lineWidth = 1;
         if (on.cover === 'under') ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (x.kind === 'glue') {
+        // The area glued, shaded, its outline dashed.
+        if (!lines[0]) continue;
+        if (chosen('glue', x.id)) halo(lines[0]);
+        path(lines[0], true);
+        ctx.fillStyle = view.ink;
+        ctx.globalAlpha = 0.12;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = view.ink;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 3]);
         ctx.stroke();
         ctx.setLineDash([]);
       } else if (x.kind === 'puckering') {
@@ -482,11 +497,12 @@ export class TrimTable {
     this.pointer = q;
     const { tool, paste } = app.ui.trim;
     const near = (at: P) => Math.hypot(at[0] - q[0], at[1] - q[1]) * view.scale <= 9;
-    if (paste || placedPart(tool)) {
+    if (paste || placedPart(tool) || tool === 'glue') {
       const p = view.pieceUnder(q);
       if (!p) return false;
       const at = view.fromTable(p, q);
-      placeAt(app, p.id, at[0], at[1]);
+      if (tool === 'glue' && !paste) glueAt(app, p.id, at[0], at[1]);
+      else placeAt(app, p.id, at[0], at[1]);
       return true;
     }
     if (tool === 'fasten') {

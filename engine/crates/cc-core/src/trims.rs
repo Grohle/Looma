@@ -509,6 +509,8 @@ pub struct Trims {
     pub bindings: Vec<Binding>,
     pub zippers: Vec<Zipper>,
     pub puckers: Vec<Pucker>,
+    /// Pieces glued over an area to others. See `glue.rs`.
+    pub glues: Vec<crate::glue::Glue>,
     /// Kinds not shown: buttons in the fitting room, piping in it, topstitches on the table.
     pub hide_buttons: bool,
     pub hide_piping: bool,
@@ -531,6 +533,7 @@ impl Default for Trims {
             bindings: Vec::new(),
             zippers: Vec::new(),
             puckers: Vec::new(),
+            glues: Vec::new(),
             hide_buttons: false,
             hide_piping: false,
             hide_stitches: false,
@@ -937,6 +940,12 @@ impl Trims {
         self.pipings.retain(|p| alive(&p.run));
         self.bindings.retain(|b| alive(&b.run));
         self.puckers.retain(|x| alive(&x.run));
+        // A glue goes with either of its pieces, or with the shape that was its area.
+        self.glues.retain(|g| {
+            piece(g.base).is_some()
+                && piece(g.piece)
+                    .is_some_and(|p| g.shape.is_none_or(|s| p.inner.iter().any(|l| l.id == s && l.closed)))
+        });
         self.zippers.retain(|z| alive(&z.a) && alive(&z.b));
         self.fasteners.retain(|f| piece(f.pattern).is_some());
         for f in self.fasteners.iter_mut() {
@@ -1600,6 +1609,7 @@ impl Trims {
             .with("hidePiping", self.hide_piping.into())
             .with("hideTopstitches", self.hide_stitches.into())
             .with("hidePuckering", self.hide_puckers.into())
+            .with("glues", all!(glues, crate::glue::Glue::to_json))
             .with(
                 "puckering",
                 all!(puckers, |x| Json::obj()
@@ -1824,6 +1834,10 @@ impl Trims {
             });
         }
         ids.extend(t.puckers.iter().map(|x| x.id));
+        for o in g.list("glues", MAX_TRIMS)? {
+            t.glues.push(crate::glue::Glue::read(&o, patterns)?);
+        }
+        ids.extend(t.glues.iter().map(|x| x.id));
         Ok(t)
     }
 }

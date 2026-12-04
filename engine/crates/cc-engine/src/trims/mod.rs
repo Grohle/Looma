@@ -905,6 +905,13 @@ pub fn lines_json(doc: &Document) -> Json {
             );
         }
     }
+    for g in &t.glues {
+        if let Some(p) = doc.pattern(g.piece) {
+            let mut area = g.area(p);
+            area.extend(area.first().copied());
+            add("glue", g.id, p.id, vec![area]);
+        }
+    }
     for x in &t.puckers {
         if let Some(p) = doc.pattern(x.run.pattern) {
             // The line it follows, then the two sides of its band.

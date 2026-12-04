@@ -1,7 +1,7 @@
 // The trims tool in the fitting room: the same clicks as on the table, on the hanging cloth.
 
 import type { App } from './app';
-import { fastenAt, followsEdges, pickFastener, placeAt, placedPart, runBetween, trimAlong, wholeEdge } from './trims';
+import { fastenAt, followsEdges, glueAt, pickFastener, placeAt, placedPart, runBetween, trimAlong, wholeEdge } from './trims';
 import type { Hold, Ray } from './view3d';
 
 interface Touched {
@@ -24,6 +24,10 @@ export function trimGrab(app: App, rayArgs: (ray: Ray) => Record<string, unknown
   const hit = pick(ray);
   if (!hit.hit) return null;
   const nothing: Hold = { move: () => undefined, end: () => undefined };
+  if (tool === 'glue' && !paste) {
+    glueAt(app, hit.pattern, hit.x, hit.y);
+    return nothing;
+  }
   if (paste || placedPart(tool)) {
     placeAt(app, hit.pattern, hit.x, hit.y);
     return nothing;

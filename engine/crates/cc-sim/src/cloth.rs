@@ -7,6 +7,7 @@
 //! Inside this module lengths are metres and masses kilograms; everything that enters or leaves
 //! is millimetres, like the rest of the application.
 
+mod glue;
 mod strips;
 
 pub(crate) use strips::grain as strip_grain;
@@ -135,6 +136,8 @@ pub struct Cloth {
     /// The cloth as Repackshot's simulator has it, while that is the one in use.
     repackshot: Option<repackshot::Sheet>,
     /// Binding and piping sewn on as cloth, after the pieces.
+    /// Points of glued pieces and where they are bonded.
+    glued: Vec<glue::Bond>,
     strips: Vec<strips::Strip>,
     /// Scratch space of the solver: one multiplier per link, reset at every step.
     lambda: Vec<f32>,
@@ -579,6 +582,7 @@ impl Cloth {
             laden: Vec::new(),
             repackshot: None,
             strips: Vec::new(),
+            glued: Vec::new(),
             lambda: Vec::new(),
             frame_start: Vec::new(),
             time: 0.0,
@@ -855,6 +859,8 @@ impl Cloth {
         }
         // Binding and piping, as strips of their own fabric sewn on.
         strips::add(&mut cloth, doc, meshes, &mut layer, &mut half);
+        // Pieces glued to others.
+        glue::add(&mut cloth, doc, meshes, &mut layer, true);
         // Under a frozen trim the cloth stays where it is.
         for i in crate::fasten::frozen(doc, meshes, &firsts) {
             cloth.inv_mass[i as usize] = 0.0;
@@ -1453,6 +1459,10 @@ impl Cloth {
                 strips::place(self, s);
             }
         }
+        // A glue made, turned or flipped lays its piece where it is bonded now, not dragged there through
+        // the cloth in between.
+        let moved: Vec<glue::Bond> = self.glued.iter().filter(|b| !old.glued.contains(b)).cloned().collect();
+        glue::lay(self, &moved);
         self.held.sewing = old.held.sewing;
         self.repackshot = None;
         self.objects.adopt(&old.objects);

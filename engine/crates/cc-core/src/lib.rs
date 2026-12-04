@@ -12,6 +12,7 @@ pub mod figure;
 pub mod fit;
 pub mod gather;
 pub mod geom;
+pub mod glue;
 pub mod grade;
 pub mod image;
 pub mod inflate;
