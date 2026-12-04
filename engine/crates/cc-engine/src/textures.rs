@@ -8,7 +8,7 @@
 use cc_core::artwork::{Artwork, Image, Ink, Print, Repeat};
 use cc_core::doc::Id;
 use cc_core::image::{self, Pixels};
-use cc_core::material::{Kind, Material, Recolor, Slot, Wash};
+use cc_core::material::{Kind, Material, Recolor, Slot, Wash, WashBlend};
 use std::fmt::Write as _;
 use std::sync::Arc;
 
@@ -173,7 +173,8 @@ impl Store {
                     add(self, m, Slot::Height);
                     let _ = write!(key, "{}.", m.clip);
                 }
-                let _ = write!(key, "{}{:?}{:?}{}", m.by_alpha, m.recolor, m.wash, ink.key());
+                let _ =
+                    write!(key, "{}{:?}{:?}{:?}{}", m.by_alpha, m.recolor, m.wash, m.wash_blend, ink.key());
                 if m.recolor == Recolor::Grey {
                     let _ = write!(key, "{:?}", m.shadow);
                 }
@@ -481,7 +482,16 @@ fn washed(p: &mut Pixels, m: &Material, map: Option<&Pixels>) {
         // Towards the undyed yarn, with a little of its own shade left.
         let l = f32::from(light([px[0], px[1], px[2], 0]));
         for (v, pale) in px.iter_mut().zip([226.0, 231.0, 236.0]) {
-            *v = (f32::from(*v) + (pale * (0.82 + 0.18 * l / 255.0) - f32::from(*v)) * amount) as u8;
+            let (b, s) = (f32::from(*v) / 255.0, pale * (0.82 + 0.18 * l / 255.0) / 255.0);
+            // What the wash makes of this yarn, laid as the blend says, as far as the wash goes.
+            let washed = match m.wash_blend {
+                WashBlend::Normal => s,
+                WashBlend::Screen => 1.0 - (1.0 - b) * (1.0 - s),
+                WashBlend::Overlay if b < 0.5 => 2.0 * b * s,
+                WashBlend::Overlay => 1.0 - 2.0 * (1.0 - b) * (1.0 - s),
+                WashBlend::SoftLight => (1.0 - 2.0 * s) * b * b + 2.0 * s * b,
+            };
+            *v = ((b + (washed - b) * amount) * 255.0).clamp(0.0, 255.0) as u8;
         }
     }
 }

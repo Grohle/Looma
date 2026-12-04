@@ -405,6 +405,8 @@ pub(super) fn edit_material(m: &mut Material, a: &Args<'_>, flat: bool) -> Resul
         a.number("shadow_brightness", 0.0, 4.0)?.unwrap_or(m.shadow[1]),
     ];
     m.wash = a.choice("wash")?.and_then(Wash::from_key).unwrap_or(m.wash);
+    m.wash_blend =
+        a.choice("wash_blend")?.and_then(cc_core::material::WashBlend::from_key).unwrap_or(m.wash_blend);
     for (k, &(name, lo, hi, _)) in m.kind.amounts().iter().enumerate() {
         m.amounts[k] = a.number(name, lo, hi)?.unwrap_or(m.amounts[k]);
     }

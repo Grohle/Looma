@@ -517,4 +517,10 @@ export const FABRIC_STRINGS = {
   'texEditor.becomes': ['Becomes, instead of', 'Pasa a ser, en lugar de'],
   'texEditor.save': ['Save image…', 'Guardar imagen…'],
   'texEditor.apply': ['Apply', 'Aplicar'],
+  'material.washBlend': ['Wash blend', 'Fusión del lavado'],
+  'material.washBlendHint': ['How the wash is laid over the dyed yarn; overlay keeps the most of the indigo under it.', 'Cómo se aplica el lavado sobre el hilo teñido; superponer conserva más del índigo debajo.'],
+  'washBlend.normal': ['Normal', 'Normal'],
+  'washBlend.overlay': ['Overlay', 'Superponer'],
+  'washBlend.screen': ['Screen', 'Trama'],
+  'washBlend.soft-light': ['Soft light', 'Luz suave'],
 } as const;

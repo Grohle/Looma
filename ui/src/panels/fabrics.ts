@@ -244,6 +244,7 @@ export function materialFields(app: App, id: string, m: MaterialJson, roughness:
   return [
     field(t('material.kind'), select(KINDS.map((value) => ({ value, label: t(`kind.${value}`) })), kind, (value) => set({ kind: value })), t('material.kindHint')),
     kind === 'denim' ? field(t('material.wash'), select(WASHES.map((value) => ({ value, label: t(`wash.${value}`) })), (m.wash ?? 'unwashed') as (typeof WASHES)[number], (wash) => set({ wash })), t('material.washHint')) : null,
+    kind === 'denim' ? field(t('material.washBlend'), select((['normal', 'overlay', 'screen', 'soft-light'] as const).map((value) => ({ value, label: t(`washBlend.${value}`) })), m.washBlend ?? 'normal', (wash_blend) => set({ wash_blend })), t('material.washBlendHint')) : null,
     ...(AMOUNTS[kind] ?? []).map((a, k) => share(a.name, m.amounts?.[k] ?? 0, a)),
     ...Array.from({ length: COLORS[kind] ?? 0 }, (_, k) => tint(['color_one', 'color_two', 'color_three', 'color_four', 'color_five'][k] ?? 'color_one', m.colors?.[k] ?? '#ffffff', t(kind === 'toon' ? (k === 0 ? 'material.shade' : 'material.rim') : 'material.colorOf', { n: k + 1 }))),
     field(t('fabric.roughness'), slider(app, roughness, { min: 0, max: 1, step: 0.01, digits: 2 }, setRoughness)),

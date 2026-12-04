@@ -850,3 +850,41 @@ fn a_graphic_goes_just_above_another_of_its_piece() {
         .fails("graphic.order", &format!(r#"{{"graphic":{g1},"over":{other}}}"#))
         .contains("same piece"));
 }
+
+#[test]
+fn a_denim_wash_is_laid_as_its_blend_says() {
+    let mut b = Bench::new();
+    let (p, _) = b.piece(300.0, 400.0);
+    let f = b.doc().fabrics[0].id;
+    let indigo = file(16, 16, |_, _| [40, 60, 120, 255]);
+    let image = add(&mut b, &indigo, "indigo.png");
+    b.run("fabric.set-map", &format!(r#"{{"fabric":{f},"image":{image}}}"#));
+    b.run("fabric.set-material", &format!(r#"{{"fabric":{f},"kind":"denim","wash":"bleach","cycle":1}}"#));
+    // The mean of the colour picture over the piece.
+    let mean = |b: &mut Bench| {
+        let mut sum = [0u32; 3];
+        for i in 0..8 {
+            for j in 0..8 {
+                let c = seen(b, p, v2(20.0 + 30.0 * i as f32, 20.0 + 40.0 * j as f32));
+                (0..3).for_each(|k| sum[k] += u32::from(c[k]));
+            }
+        }
+        sum.map(|s| s / 64)
+    };
+    let normal = mean(&mut b);
+    b.run("fabric.set-material", &format!(r#"{{"fabric":{f},"wash_blend":"overlay"}}"#));
+    assert_eq!(b.doc().fabrics[0].look.material.wash_blend, cc_core::material::WashBlend::Overlay);
+    let overlay = mean(&mut b);
+    b.run("fabric.set-material", &format!(r#"{{"fabric":{f},"wash_blend":"screen"}}"#));
+    let screen = mean(&mut b);
+    // Bleached, plain blending takes the yarn nearly white; overlay keeps more of its blue under the wash,
+    // screen only lightens it.
+    assert!(
+        normal[0] > 150 && overlay[0] < normal[0] && screen[2] >= 120,
+        "{normal:?} {overlay:?} {screen:?}"
+    );
+    assert!(overlay != screen && screen != normal);
+    assert!(b
+        .fails("fabric.set-material", &format!(r#"{{"fabric":{f},"wash_blend":"glow"}}"#))
+        .contains("wash_blend"));
+}

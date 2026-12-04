@@ -749,7 +749,13 @@ async function main() {
     const changes = async (what, act) => {
       const before = await texView();
       await act();
-      check(what, (await texView()) !== before);
+      // The picture is made again on the next frame and drawn once it is loaded: wait for it.
+      let now = await texView();
+      for (let i = 0; i < 30 && now === before; i++) {
+        await sleep(100);
+        now = await texView();
+      }
+      check(what, now !== before);
     };
     await changes('a layer is hidden and shown with its eye', () => run("document.querySelector('.tex-layer .icon-btn').click(); return new Promise((r) => setTimeout(r, 250));"));
     await run("document.querySelector('.tex-layer .icon-btn').click()");
@@ -809,6 +815,16 @@ async function main() {
     await open('block=t-shirt&lang=en&theme=dark&layout=both');
     await press('.panel-left .tab', 'Fabrics1');
     await press('.panel-left .list-row .row-name', 'Cotton');
+    next = ['tartan_COL.png'];
+    await run("[...document.querySelectorAll('.panel-right .map-field .icon-btn')].find((b) => b.title === 'Choose pictures').click()");
+    await sleep(600);
+    await pick('Kind', 'Denim');
+    await pick('Washed', 'Bleach');
+    const washedNormal = await shown('room');
+    await pick('Wash blend', 'Overlay');
+    await sleep(300);
+    check('a denim wash is laid as its blend says', (await shown('room')) !== washedNormal);
+    await pick('Kind', 'Cotton (matte)');
     const slide = async (text, v) => {
       await run(`const r = ${label(text)}.querySelector('input[type=range]'); r.value = ${JSON.stringify(String(v))}; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change'));`);
       await sleep(150);

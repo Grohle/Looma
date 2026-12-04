@@ -43,6 +43,10 @@ words!(
         Bleach = "bleach", Ozone = "ozone", Custom = "custom"
     }
 );
+words!(
+    /// How a denim wash is laid over the dyed yarn.
+    WashBlend { Normal = "normal", Overlay = "overlay", Screen = "screen", SoftLight = "soft-light" }
+);
 
 pub const SLOTS: usize = 7;
 /// How large a repeat may be.
@@ -136,6 +140,7 @@ pub struct Material {
     /// the picture covers across and up.
     pub unified: Option<[f32; 2]>,
     pub wash: Wash,
+    pub wash_blend: WashBlend,
     pub colors: [[f32; 3]; 5],
     pub amounts: [f32; 4],
 }
@@ -165,6 +170,7 @@ impl Default for Material {
             flip: [false; 2],
             unified: None,
             wash: Wash::Unwashed,
+            wash_blend: WashBlend::Normal,
             colors,
             amounts,
         }
@@ -303,6 +309,7 @@ impl Material {
             "unified": unified =>
                 self.unified.map_or(Json::Null, |u| Json::Arr(u.iter().map(|&v| Json::f32(v)).collect())),
             "wash": wash => Json::str(self.wash.key()),
+            "washBlend": wash_blend => Json::str(self.wash_blend.key()),
             "colors": colors => Json::Arr(self.colors.iter().map(|&c| hex(c)).collect()),
             "amounts": amounts => Json::Arr(self.amounts.iter().map(|&v| Json::f32(v)).collect()),
         );
@@ -402,6 +409,7 @@ impl Material {
                 Some(_) => Some(pair("unified", 0.01, 1.0, [1.0; 2])?),
             },
             wash: Wash::from_key(word("wash")).unwrap_or(Wash::Unwashed),
+            wash_blend: WashBlend::from_key(word("washBlend")).unwrap_or(WashBlend::Normal),
             colors,
             amounts,
         })

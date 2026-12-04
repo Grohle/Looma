@@ -446,7 +446,7 @@ const ART_FACE: Param = opt(
     "Por el derecho, el revés o ambos.",
 );
 /// What a material can be told.
-const MATERIAL: [Param; 33] = [
+const MATERIAL: [Param; 34] = [
     opt("kind", ParamKind::Choice(mt::Kind::KEYS), "How it answers the light.", "Cómo responde a la luz."),
     opt("metalness", ParamKind::Number, "0 is cloth, 1 is metal.", "0 es tela, 1 es metal."),
     opt(
@@ -513,6 +513,12 @@ const MATERIAL: [Param; 33] = [
         "En gris: lo claras que son, de 0 a 4.",
     ),
     opt("wash", ParamKind::Choice(mt::Wash::KEYS), "Denim: how it was washed.", "Vaquero: cómo se lavó."),
+    opt(
+        "wash_blend",
+        ParamKind::Choice(mt::WashBlend::KEYS),
+        "Denim: how the wash is laid over the yarn.",
+        "Vaquero: cómo se aplica el lavado sobre el hilo.",
+    ),
     opt(
         "cycle",
         ParamKind::Number,
@@ -1294,7 +1300,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     command!("fabric.set-material", Edit, ["Edit material", "Editar material"],
         ["Changes what a side of a fabric is made of to the eye: its kind, metal, reflection, transparency, light, relief and colours.", "Cambia de qué parece hecha una cara de un tejido: su clase, metal, reflejo, transparencia, luz, relieve y colores."],
         SET_MATERIAL,
-        ["fabric.material.type", "fabric.material-type.fabric-matte", "fabric.material-type.fabric-shiny", "fabric.material-type.fabric-silk-satin", "fabric.material-type.silk-satin", "fabric.material-type.fabric-velvet", "fabric.material-type.velvet", "fabric.material-type.leather", "fabric.material-type.metal", "fabric.material-type.plastic", "fabric.material-type.glass", "fabric.material-type.denim", "fabric.material-type.iridescence", "fabric.material-type.glitter", "fabric.material-type.toon", "fabric.material.metalness", "fabric.material.roughness", "fabric.material.opacity", "fabric.material.reflection-intensity", "fabric.specular-color", "fabric.emission-color", "fabric.material.desaturate", "fabric.desaturation", "fabric.material.color-switch", "fabric.normal-map-intensity", "fabric.glitter.number", "fabric.glitter.saturation-variation", "fabric.toon.shade", "fabric.toon.rim-light", "fabric.denim.wet-wash", "fabric.denim.cycle-duration", "fabric.denim.absorbency", "fabric.denim.wash-map", "fabric.material.displacement-map"]),
+        ["fabric.material.type", "fabric.material-type.fabric-matte", "fabric.material-type.fabric-shiny", "fabric.material-type.fabric-silk-satin", "fabric.material-type.silk-satin", "fabric.material-type.fabric-velvet", "fabric.material-type.velvet", "fabric.material-type.leather", "fabric.material-type.metal", "fabric.material-type.plastic", "fabric.material-type.glass", "fabric.material-type.denim", "fabric.material-type.iridescence", "fabric.material-type.glitter", "fabric.material-type.toon", "fabric.material.metalness", "fabric.material.roughness", "fabric.material.opacity", "fabric.material.reflection-intensity", "fabric.specular-color", "fabric.emission-color", "fabric.material.desaturate", "fabric.desaturation", "fabric.material.color-switch", "fabric.normal-map-intensity", "fabric.glitter.number", "fabric.glitter.saturation-variation", "fabric.toon.shade", "fabric.toon.rim-light", "fabric.denim.wet-wash", "fabric.denim.cycle-duration", "fabric.denim.absorbency", "fabric.denim.wash-map", "fabric.denim.blend", "fabric.material.displacement-map"]),
     command!("fabric.set-side", Edit, ["Back and edge of fabric", "Revés y canto del tejido"],
         ["Gives the back or the cut edge of a fabric a look of its own, changes it, or makes it like the front again.", "Da al revés o al canto de un tejido un aspecto propio, lo cambia o lo iguala otra vez al derecho."],
         [FABRIC, SIDE, opt("own", ParamKind::Bool, "Whether it has a look of its own.", "Si tiene un aspecto propio."), opt("same_color", ParamKind::Bool, "Its colour follows the front's.", "Su color sigue al del derecho."), opt("color", ParamKind::Color, "Its colour.", "Su color."), opt("weft_color", ParamKind::Color, "Colour of its crossing threads.", "Color de sus hilos de trama."), opt("weave", ParamKind::Choice(WEAVES), "Its weave.", "Su ligamento."), opt("depth", ParamKind::Number, "Depth of the weave, 0 to 1.", "Profundidad del ligamento, de 0 a 1."), opt("fuzz", ParamKind::Number, "Loose fibres, 0 to 1.", "Pelusa, de 0 a 1."), opt("roughness", ParamKind::Number, "0 shines, 1 is matte.", "0 brilla, 1 es mate.")],

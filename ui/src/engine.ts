@@ -173,6 +173,7 @@ export interface MaterialJson {
   flip?: [boolean, boolean];
   unified?: [number, number];
   wash?: string;
+  washBlend?: 'normal' | 'overlay' | 'screen' | 'soft-light';
   colors?: string[];
   amounts?: number[];
   maps?: Partial<Record<Slot, number>>;
