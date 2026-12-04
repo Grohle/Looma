@@ -54,6 +54,8 @@ Known limits of 0.1.0, each of which a phase below removes:
   strain 1.0 and 0.9 % against 0.1 %). A coarse second mesh and over-relaxed links were tried and
   won back only a sixth of that, at the cost of every garment hanging otherwise, so they were left
   out.
+- Cloth dropped about a metre onto the floor sometimes keeps moving instead of settling: about one
+  case in twenty, with or without trims.
 
 ## Next, in order
 
