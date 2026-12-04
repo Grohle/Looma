@@ -35,7 +35,6 @@ Known limits of 0.1.0, each of which a phase below removes:
 
 - Two edges of cloth can cross where no corner meets a triangle; cloth that starts tangled stays
   tangled; with Repackshot's simulator narrow shoulder straps may settle a little high.
-- Fabrics have a colour but no texture.
 - Nesting looks for good markers, not for the best there is, and on doubled fabric only lays on
   rectangles. A copy in DXF follows the public descriptions of the AAMA and ASTM layers and has not
   been tried in other CAD programs; a copy in DWG has been read back with LibreDWG, not opened in
@@ -49,6 +48,22 @@ Known limits of 0.1.0, each of which a phase below removes:
 - The desktop window is a browser's application window, not our own.
 - The catalogue's Spanish summaries are machine-translated and unreviewed; options and behaviour
   notes are in English only.
+
+### 0.1.1
+
+0.1.1 adds drafts and a pattern drafter on the table; sewing what lies together, seams through
+several layers, pleats sewn fold by fold and layer copies; sewing on the draped garment; layers that
+touch put right instead of thrown apart; a fuller mannequin with sizing from the bust, the under bust
+with cups or the weight and height from the neck or the inseam, a table of sizes, a skeleton for
+imported bodies, and hair, shoes and heels; fabrics with textures, graphics, prints, a fabric library,
+a UV editor and a fabric emulator; trims as objects with threads, ready-made trims, binding and piping
+as strips of their own cloth, and zippers weighted and named; drawing and designing in 3D from the
+fitting room; a path-traced final render with lights, a timeline, remarks and kept versions; and round
+the garment, the sheet, history, parts saved into other garments, a workshop package, blocks and their
+library, scripts, settings kept between visits, an arranged tool bar and table guidelines.
+
+Known limits that came with 0.1.1:
+
 - With its usual 12 passes a frame the quick simulator leaves long garments longer than their cloth
   is: the T-shirt's hem hangs 28 mm lower and the dress's 113 mm lower than with 48 passes (mean
   strain 1.0 and 0.9 % against 0.1 %). A coarse second mesh and over-relaxed links were tried and

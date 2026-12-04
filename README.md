@@ -21,7 +21,7 @@ It is free for noncommercial use (see [Licence](#licence)).
 
 ![The interface: pattern table, fitting room and inspector](docs/media/ui-dark.png)
 
-## What it does today (0.1.0)
+## What it does today (0.1.1)
 
 The whole pipeline works from end to end, on a growing set of functions:
 [docs/PROGRESS.md](docs/PROGRESS.md) says how many of the

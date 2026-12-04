@@ -19,7 +19,7 @@ is not `127.0.0.1:<port>` or `localhost:<port>` (421), any `/api/` request with 
 
 | Request | Body | Answer |
 |---|---|---|
-| `GET /api/info` | | `{"app":"looma","version":"0.1.0","platform":"linux"\|"windows","dialogs":true\|false}` |
+| `GET /api/info` | | `{"app":"looma","version":"0.1.1","platform":"linux"\|"windows","dialogs":true\|false}` |
 | `POST /api/dialog/open` | `{"extensions":["looma"]}` | `{"grant":"<id>","name":"shirt.looma"}` or `{"cancelled":true}` |
 | `POST /api/dialog/save` | `{"suggested":"shirt.looma","extensions":["looma"]}` | `{"grant":"<id>","name":"shirt.looma"}` or `{"cancelled":true}` |
 | `GET /api/file?grant=<id>` | | the file's bytes |
