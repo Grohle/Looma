@@ -197,6 +197,17 @@ export function openColorWindow(app: App, start: string, label: string, done: (c
   };
 
   const eyedropper = () => {
+    // Where the browser has its own, it takes a colour from anywhere on the screen, other windows too.
+    const native = (window as { EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper;
+    if (native) {
+      box.style.display = 'none';
+      void new native()
+        .open()
+        .then((r) => set(rgbToHsv(hexToRgb(r.sRGBHex))))
+        .catch(() => undefined)
+        .finally(() => (box.style.display = ''));
+      return;
+    }
     box.style.display = 'none';
     document.body.classList.add('is-sampling');
     const finish = (color: string | null) => {

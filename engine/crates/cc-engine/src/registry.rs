@@ -1386,7 +1386,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     command!("color.palettes", Query, ["Colour palettes", "Paletas de colores"],
         ["The custom palette of the project and the palettes of the library, the ready-made ones first.", "La paleta personalizada del proyecto y las paletas de la biblioteca, primero las que vienen hechas."],
         [],
-        ["fabric.color-window.window", "fabric.color-palette", "fabric.palette-library", "fabric.color-window.palette-library", "fabric.color-window.search", "fabric.color-window.edit-color", "fabric.color-window.view", "fabric.color-palette-display", "fabric.color-window.swatch-size"]),
+        ["fabric.color-window.window", "fabric.color-palette", "fabric.palette-library", "fabric.color-window.palette-library", "fabric.color-window.search", "fabric.color-window.edit-color", "fabric.color-window.eyedropper", "fabric.color-window.view", "fabric.color-palette-display", "fabric.color-window.swatch-size"]),
     command!("color.add", Edit, ["Add colour to palette", "Añadir color a la paleta"],
         ["Adds a colour to the end of the custom palette; one without a name is called by its code.", "Añade un color al final de la paleta personalizada; uno sin nombre se llama por su código."],
         [req("color", ParamKind::Color, "The colour, as #rrggbb.", "El color, como #rrggbb."), NAME_OPT],

@@ -439,8 +439,14 @@ async function main() {
     await press('.color-window .btn', 'Copy the palette');
     check('and is copied into the custom palette', (await swatches()).length === 4);
     await picture('colors');
-    // The eyedropper takes the colour of whatever is clicked; here the Drape button.
-    await run("document.querySelector('.color-browser .icon-btn').click()");
+    // With the browser's own eyedropper, the colour is taken from anywhere on the screen.
+    await run("window.EyeDropper = class { open() { return new Promise((done) => setTimeout(() => done({ sRGBHex: '#123456' }), 100)); } }; document.querySelector('.color-browser .icon-btn').click()");
+    await sleep(50);
+    check('the browser’s eyedropper is used where there is one', await run("return document.querySelector('.color-window').closest('.backdrop').style.display === 'none'"));
+    await sleep(300);
+    check('and gives its colour to the window', (await run("return document.querySelector('.color-numbers input[type=text]').value")) === '#123456');
+    // Without it, the colour of whatever is clicked in the application; here the Drape button.
+    await run("delete window.EyeDropper; document.querySelector('.color-browser .icon-btn').click()");
     await sleep(100);
     check('the eyedropper puts the window aside', await run("return document.querySelector('.color-window').closest('.backdrop').style.display === 'none'"));
     const drapeAt = await run("const r = [...document.querySelectorAll('.drape')].find((e) => e.offsetParent).getBoundingClientRect(); return [r.left + 6, r.top + r.height / 2];");

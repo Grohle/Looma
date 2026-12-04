@@ -375,7 +375,7 @@ export const FABRIC_STRINGS = {
   'colorWindow.before': ['As it was', 'Como era'],
   'colorWindow.now': ['As it will be', 'Como será'],
   'colorWindow.code': ['Code', 'Código'],
-  'colorWindow.eyedropper': ['Eyedropper: click anywhere in the window to take its colour; Esc to stop', 'Cuentagotas: haz clic en cualquier sitio de la ventana para tomar su color; Esc para parar'],
+  'colorWindow.eyedropper': ['Eyedropper: click anywhere on the screen to take its colour (in browsers without one, anywhere in this window); Esc to stop', 'Cuentagotas: haz clic en cualquier sitio de la pantalla para tomar su color (en navegadores sin uno, en cualquier sitio de esta ventana); Esc para parar'],
   'colorWindow.ok': ['OK', 'Aceptar'],
   'colorWindow.custom': ['Custom palette', 'Paleta personalizada'],
   'colorWindow.emptyCustom': ['Empty. Add the colour above, or copy colours from the library.', 'Vacía. Añade el color de arriba, o copia colores de la biblioteca.'],
