@@ -56,6 +56,8 @@ import { sewingLayer, type SewingLayer } from './sewing3d';
 import { type Lang, setLang, t } from './strings';
 import { cancelTrim, deleteTrims, setTrim } from './trims';
 import { trimGrab } from './trims3d';
+import { deleteDetails } from './details';
+import { detailGrab } from './details3d';
 import { tieGrab, tintProps } from './wares';
 import { artGizmo, artGrab } from './art-tools';
 import { chosenGraphics, copyGraphics } from './artwork';
@@ -325,6 +327,7 @@ async function boot(): Promise<void> {
     try {
       if (app.ui.ware.tying) return tieGrab(app, rayArgs, ray);
       if (app.ui.tool === 'trim') return trimGrab(app, rayArgs, ray);
+      if (app.ui.tool === 'detail') return detailGrab(app, rayArgs, ray);
       if (app.ui.tool === 'texture' || app.ui.tool === 'graphic') return artGrab(app, rayArgs, ray);
       if (app.ui.tool === 'sew' && app.ui.roomTool === 'hand') return sewing?.grab(ray) ?? null;
       if (app.ui.roomTool === 'pin' || app.ui.roomTool === 'tack') return holds?.grab(ray) ?? null;
@@ -614,11 +617,11 @@ async function boot(): Promise<void> {
 
   // ---- keyboard -------------------------------------------------------------------------------
   const s = () => app.ui.selection;
-  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : tool === 'texture' ? app.setUi({ tool }) : tool === 'graphic' ? app.setUi({ tool, tab: 'graphics' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' && tool !== 'sew' ? 'both' : app.ui.layout }));
+  const layoutFor = (tool: (typeof TOOLS)[number]) => (tool === 'trim' ? app.setUi({ tool, tab: 'trims' }) : tool === 'detail' ? app.setUi({ tool, tab: 'details', layout: app.ui.layout === 'room' ? 'both' : app.ui.layout }) : tool === 'texture' ? app.setUi({ tool }) : tool === 'graphic' ? app.setUi({ tool, tab: 'graphics' }) : app.setUi({ tool, sewFrom: null, layout: app.ui.layout === 'room' && tool !== 'sew' ? 'both' : app.ui.layout }));
   /** Makes the last change again on what is selected now. */
   const repeat = () => {
     const x = s();
-    const args = !x || x.kind === 'avatar' || x.kind === 'line' || x.kind === 'trim' || x.kind === 'trimStyle' || x.kind === 'graphic' || x.kind === 'graphicStyle' || x.kind === 'print' ? {} : 'point' in x ? { pattern: x.pattern, point: x.point } : { [x.kind]: x.id };
+    const args = !x || x.kind === 'avatar' || x.kind === 'line' || x.kind === 'trim' || x.kind === 'trimStyle' || x.kind === 'paint' || x.kind === 'tape' || x.kind === 'paintStyle' || x.kind === 'graphic' || x.kind === 'graphicStyle' || x.kind === 'print' ? {} : 'point' in x ? { pattern: x.pattern, point: x.point } : { [x.kind]: x.id };
     const done = app.run<{ en: string; es: string }>('edit.repeat', args);
     if (done) app.say(app.label(done));
   };
@@ -761,6 +764,7 @@ async function boot(): Promise<void> {
       if (x?.kind === 'pattern') app.run('pattern.delete', { pattern: x.id });
       else if (x?.kind === 'point') app.run('point.delete', { pattern: x.pattern, point: x.point });
       else if (x?.kind === 'trim') deleteTrims(app, x);
+      else if (x?.kind === 'paint' || x?.kind === 'tape') deleteDetails(app, x);
       else if (x?.kind === 'graphic') app.run('graphic.delete', { graphics: chosenGraphics(app) });
       else if (x?.kind === 'print') app.run('print.delete', { print: x.id });
       else if (x?.kind === 'fabric' && !app.state.garment.patterns.some((p) => p.fabric === x.id)) app.run('fabric.delete', { fabric: x.id });

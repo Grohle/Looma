@@ -17,6 +17,7 @@ import type { View3d } from '../view3d';
 import { rail, resizer, togglePanel, togglePanels } from './frame';
 import { autoSewButton, sewCard } from './sewing';
 import { trimCard, trimsList } from './trims';
+import { detailCard, detailsList } from './details';
 import { openPictures } from './pictures';
 import { openReview } from './review';
 import { openDrafter } from './drafter';
@@ -241,13 +242,13 @@ export function leftPanel(app: App): HTMLElement {
     const made = app.run<{ fabric: number }>('fabric.add');
     if (made) app.setUi({ tab: 'fabrics', selection: { kind: 'fabric', id: made.fabric } });
   };
-  const TAB_ICONS: Record<Tab, IconName> = { pieces: 'pieces', seams: 'seam', fabrics: 'fabric', graphics: 'picture', trims: 'button', objects: 'arrange' };
+  const TAB_ICONS: Record<Tab, IconName> = { pieces: 'pieces', seams: 'seam', fabrics: 'fabric', graphics: 'picture', trims: 'button', details: 'paint', objects: 'arrange' };
   const heading = h('h2', { class: 'panel-title' });
   const root = h(
     'aside',
     { class: 'panel panel-left' },
     h('div', { class: 'panel-main' }, h('div', { class: 'panel-head' }, heading, h('div', { class: 'tools' }, add, iconButton('panelLeft', t('frame.hide'), () => togglePanel(app, 'left'), { kbd: 'Tab' }))), tabs, list),
-    rail(app, 'left', () => (['pieces', 'seams', 'fabrics', 'graphics', 'trims', 'objects'] as Tab[]).map((tab) => ({ icon: TAB_ICONS[tab], label: t(`left.${tab}`), run: () => app.setUi({ tab }) }))),
+    rail(app, 'left', () => (['pieces', 'seams', 'fabrics', 'graphics', 'trims', 'details', 'objects'] as Tab[]).map((tab) => ({ icon: TAB_ICONS[tab], label: t(`left.${tab}`), run: () => app.setUi({ tab }) }))),
     resizer(app, 'left'),
   );
 
@@ -258,10 +259,10 @@ export function leftPanel(app: App): HTMLElement {
     const s = app.ui.selection;
     heading.textContent = t('left.title');
     root.setAttribute('aria-label', t('left.title'));
-    const counts: Record<Tab, number> = { pieces: g.patterns.length, seams: g.seams.length, fabrics: g.fabrics.length, graphics: g.artwork.graphics?.length ?? 0, trims: g.trims.fasteners.length + g.trims.topstitches.length + g.trims.pipings.length + g.trims.bindings.length + g.trims.zippers.length, objects: g.props.length };
+    const counts: Record<Tab, number> = { pieces: g.patterns.length, seams: g.seams.length, fabrics: g.fabrics.length, graphics: g.artwork.graphics?.length ?? 0, trims: g.trims.fasteners.length + g.trims.topstitches.length + g.trims.pipings.length + g.trims.bindings.length + g.trims.zippers.length, details: g.details.paints.length + g.details.tapes.length + g.details.bonds.length, objects: g.props.length };
     setChildren(
       tabs,
-      (['pieces', 'seams', 'fabrics', 'graphics', 'trims', 'objects'] as Tab[]).map((tab) =>
+      (['pieces', 'seams', 'fabrics', 'graphics', 'trims', 'details', 'objects'] as Tab[]).map((tab) =>
         h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(app.ui.tab === tab), title: t(`left.${tab}`), onclick: () => app.setUi({ tab }) }, h('span', { class: 'tab-name' }, t(`left.${tab}`)), h('span', { class: 'count' }, String(counts[tab]))),
       ),
     );
@@ -303,6 +304,8 @@ export function leftPanel(app: App): HTMLElement {
       setChildren(list, graphicsList(app, row));
     } else if (app.ui.tab === 'trims') {
       setChildren(list, trimsList(app, row));
+    } else if (app.ui.tab === 'details') {
+      setChildren(list, detailsList(app, row));
     } else if (app.ui.tab === 'objects') {
       setChildren(list, objectsList(app));
     } else {
@@ -422,6 +425,7 @@ export const TOOL_BAR: ({ tool: Tool; icon: IconName; key: string } | null)[] = 
   { tool: 'symbol', icon: 'pieces', key: 'Y' },
   { tool: 'allowance', icon: 'inside', key: 'C' },
   { tool: 'trim', icon: 'button', key: 'B' },
+  { tool: 'detail', icon: 'paint', key: 'E' },
   { tool: 'texture', icon: 'texture', key: 'T' },
   { tool: 'graphic', icon: 'picture', key: 'J' },
   { tool: 'grade', icon: 'grade', key: 'G' },
@@ -431,6 +435,7 @@ export const TOOL_BAR: ({ tool: Tool; icon: IconName; key: string } | null)[] = 
 
 /** How many sentences explain each tool. */
 const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, note: 2, notch: 2, symbol: 2, allowance: 2, trim: 1, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
+const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, trim: 1, detail: 3, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
 
 /** The tools of the pattern table down its left side, and the card that says how the one in hand works. */
 export function tableOverlay(app: App, view: View2d): HTMLElement[] {
@@ -447,7 +452,7 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
       toolBar(
         app,
         (shown, more) => {
-          const pick = (x: Tool) => app.setUi({ tool: x, sewFrom: null, ...(x === 'trim' ? { tab: 'trims' } : x === 'graphic' ? { tab: 'graphics' } : {}) });
+          const pick = (x: Tool) => app.setUi({ tool: x, sewFrom: null, ...(x === 'trim' ? { tab: 'trims' } : x === 'detail' ? { tab: 'details' } : x === 'graphic' ? { tab: 'graphics' } : {}) });
           const of = (x: Tool) => TOOL_BAR.find((b) => b?.tool === x)!;
           const b = iconButton(of(shown).icon, t(`tool.${shown}`), () => pick(shown), { pressed: tool === shown, kbd: of(shown).key, size: 20 });
           if (more.length === 0) return b;
@@ -472,7 +477,7 @@ export function tableOverlay(app: App, view: View2d): HTMLElement[] {
       card,
       h('div', { class: 'help-head' }, h('strong', null, t(`tool.${tool}`)), h('kbd', null, key), iconButton('close', t('help.hide'), () => app.setUi({ help: false }), { size: 14 })),
       app.ui.inside && (tool === 'pen' || tool === 'rectangle' || tool === 'ellipse') ? h('p', null, t(tool === 'pen' ? 'help.insidePen' : 'help.inside')) : null,
-      tool === 'trim' ? trimCard(app) : tool === 'graphic' ? graphicCard(app) : tool === 'sew' && !waiting ? sewCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
+      tool === 'trim' ? trimCard(app) : tool === 'detail' ? detailCard(app) : tool === 'graphic' ? graphicCard(app) : tool === 'sew' && !waiting ? sewCard(app) : waiting ? h('p', null, t(waiting)) : Array.from({ length: HELP_LINES[tool] }, (_, i) => h('p', null, t(`help.${`${tool}${i + 1}` as 'pen1'}`))),
     );
   };
   app.subscribe((change) => {

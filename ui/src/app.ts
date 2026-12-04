@@ -15,6 +15,7 @@ import type { MeasureData } from './seeing';
 import type { Bench, MeasureMode } from './production';
 import { type Lang, setLang, t } from './strings';
 import { freshTrimUi, type StyleSelection, tidyTrimUi, trimGone, type TrimSelection, type TrimUi } from './trims';
+import { type DetailSelection, type DetailUi, detailGone, freshDetailUi, tidyDetailUi } from './details';
 import type { Updates } from './updates';
 import { freshWareUi, type WareUi } from './wares';
 
@@ -34,16 +35,18 @@ export type Selection =
   | { kind: 'wind'; id: number }
   | TrimSelection
   | StyleSelection
+  | DetailSelection
   | ArtSelection
   | { kind: 'avatar' }
   | null;
 
 /** The tools of the pattern table, with the names and keys a drawing program gives them. */
 export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'note', 'notch', 'symbol', 'allowance', 'trim', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
+export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'trim', 'detail', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
 export type Tool = (typeof TOOLS)[number];
 export type Layout = 'both' | 'table' | 'room' | 'nest' | 'render';
 export type Theme = 'dark' | 'light' | 'system';
-export type Tab = 'pieces' | 'seams' | 'fabrics' | 'graphics' | 'trims' | 'objects';
+export type Tab = 'pieces' | 'seams' | 'fabrics' | 'graphics' | 'trims' | 'details' | 'objects';
 
 /** Part of an edge: where it starts and ends as shares of the edge's length. */
 export interface Stretch extends EdgeRef {
@@ -105,6 +108,8 @@ export interface UiState {
   help: boolean;
   /** What the trims tool is doing. See trims.ts. */
   trim: TrimUi;
+  /** What the details tool is doing. See details.ts. */
+  detail: DetailUi;
   /** The tools of textures and graphics, and the list of fabrics. See artwork.ts. */
   art: ArtUi;
   /** The timeline, under the views, and what the stage marks in the fitting room. */
@@ -217,6 +222,7 @@ export class App {
       rightHidden: saved.rightHidden ?? false,
       help: saved.help ?? true,
       trim: freshTrimUi(),
+      detail: freshDetailUi(),
       art: freshArtUi(),
       timeline: false,
       cameraPath: true,
@@ -342,12 +348,14 @@ export class App {
         (s.kind === 'fabric' && !g.fabrics.some((x) => x.id === s.id)) ||
         ((s.kind === 'graphic' || s.kind === 'graphicStyle' || s.kind === 'print') && artGone(g.artwork, s)) ||
         ((s.kind === 'trim' || s.kind === 'trimStyle') && trimGone(g, s)) ||
+        ((s.kind === 'paint' || s.kind === 'tape' || s.kind === 'paintStyle') && detailGone(g, s)) ||
         (s.kind === 'prop' && !g.props.some((x) => x.id === s.id)) ||
         (s.kind === 'wind' && !g.wind.some((x) => x.id === s.id)) ||
         (s.kind === 'pin' && !g.pins.some((x) => x.id === s.id)) ||
         (s.kind === 'tack' && !(g as unknown as { tacks?: { id: number }[] }).tacks?.some((x) => x.id === s.id)));
     if (gone) this.ui.selection = null;
     tidyTrimUi(g, this.ui.trim);
+    tidyDetailUi(g, this.ui.detail);
     this.emit('state');
   }
 

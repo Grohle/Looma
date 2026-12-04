@@ -8,6 +8,7 @@ import { NEST_STRINGS } from './strings-nest';
 import { STAGE_STRINGS } from './strings-stage';
 import { SEWING_STRINGS } from './strings-sewing';
 import { TRIM_STRINGS } from './strings-trims';
+import { DETAIL_STRINGS } from './strings-details';
 import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
 import { FILE_STRINGS } from './strings-files';
@@ -23,6 +24,7 @@ const TABLE = {
   ...PLUGIN_STRINGS,
   ...SEWING_STRINGS,
   ...TRIM_STRINGS,
+  ...DETAIL_STRINGS,
   ...SEEING_STRINGS,
   ...STAGE_STRINGS,
   ...PRODUCTION_STRINGS,

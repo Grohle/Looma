@@ -16,6 +16,7 @@ import { askLength, type UnevenSeam, unevenSeams } from './panels/sewing';
 import { type EdgePlace, flipOf, gripSeam, moveGrip, pickSeam, type SeamGrip, sewAt, sidesOf, stretchOf } from './sewing';
 import { t } from './strings';
 import { TrimTable } from './trims2d';
+import { DetailTable } from './details2d';
 import { TableTools } from './table-tools';
 import { pieceFill, TableLookLayer } from './table-look';
 import { PleatTool } from './pleats2d';
@@ -178,6 +179,8 @@ export class View2d {
   /** Told when a piece dragged on the table is let go (a garment of blocks puts it in the box it lands in). */
   onDropped: (pattern: number) => void = () => undefined;
   readonly trims: TrimTable;
+  /** The finished details on the table: paint, tape and bonds. */
+  readonly details: DetailTable;
   /** The tools of textures and graphics. */
   readonly art: ArtTable;
   /** The drafts on the table, and their card. */
@@ -193,6 +196,7 @@ export class View2d {
     private app: App,
   ) {
     this.trims = new TrimTable(app, this);
+    this.details = new DetailTable(app, this);
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('the 2D canvas is not available');
     this.ctx = ctx;
@@ -525,6 +529,7 @@ export class View2d {
     });
 
     this.trims.draw(ctx, path);
+    this.details.draw(ctx, path);
     drawHolds(this.app, ctx, (q) => this.toScreen(q), this.ink);
     drawMesh(this.app, ctx, (q) => this.toScreen(q), this.ink);
     const drawing = ui.tool === 'direct' || ui.tool === 'pen' || ui.tool === 'add' || ui.tool === 'remove' || ui.tool === 'convert' || ui.tool === 'bend';
@@ -1017,12 +1022,13 @@ export class View2d {
     if (this.pleats.cancel() || this.more.cancel() || this.art.cancel()) return true;
     const busy = this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst !== null || this.path.length > 0 || this.app.ui.sewFrom !== null || this.drag !== null || this.chosen.size > 0;
     const trims = this.trims.cancel();
+    const details = this.details.cancel();
     this.path = [];
     this.drag = null;
     this.chosen.clear();
     if (this.app.ui.sewFrom || this.app.ui.sewRow.length > 0 || this.app.ui.sewFirst) this.app.setUi({ sewFrom: null, sewRow: [], sewFirst: null });
     this.draw();
-    return busy || trims;
+    return busy || trims || details;
   }
 
   /** Closes the piece being drawn with the pen. */
@@ -1195,6 +1201,10 @@ export class View2d {
     if (tool === 'hand') return pan();
     if (tool === 'trim') {
       if (!this.trims.down(q, e)) pan();
+      return;
+    }
+    if (tool === 'detail') {
+      this.details.down(q, e);
       return;
     }
     if (this.art.active()) {
@@ -1455,6 +1465,11 @@ export class View2d {
       this.canvas.style.cursor = this.trims.cursor();
       return;
     }
+    if (!drag && app.ui.tool === 'detail') {
+      this.details.move(q);
+      this.canvas.style.cursor = this.details.cursor();
+      return;
+    }
     if (!drag) {
       const tool = app.ui.tool;
       const hover = tool === 'rectangle' || tool === 'ellipse' || tool === 'hand' ? null : this.hit(q, tool !== 'select');
@@ -1648,6 +1663,7 @@ export class View2d {
     const drag = this.drag;
     this.drag = null;
     if (!drag && this.app.ui.tool === 'trim') return this.trims.up();
+    if (!drag && this.app.ui.tool === 'detail') return this.details.up();
     if (drag?.kind === 'pattern' && drag.moved) this.onDropped(drag.id);
     if (drag?.kind === 'box') {
       const [w, h] = [Math.abs(drag.to[0] - drag.from[0]), Math.abs(drag.to[1] - drag.from[1])];

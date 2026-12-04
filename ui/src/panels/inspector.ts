@@ -16,6 +16,7 @@ import { pleatsSection } from '../pleats2d';
 import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
 import { windInspector } from '../wind';
+import { bondSection, bondShapeSection, detailInspector, solidifySections } from './details';
 import { rail, resizer, togglePanel } from './frame';
 import { pickedProps } from '../wares';
 import { pieceToTrim, severalProps, wareSections } from './wares';
@@ -518,6 +519,8 @@ function pattern(app: App, p: PatternData): HTMLElement[] {
     section(t('choose.title'), h('div', { class: 'row' }, ...(['sewn', 'fabric', 'layer', 'particle-distance'] as const).map((how) => button(t(`choose.${how}`), () => app.choose(how))))),
     onPiece(app, p.id, p.cutting?.grain ?? 0),
     cutting(app, p),
+    bondSection(app, p),
+    ...solidifySections(app, p),
     section(
       t('pattern.arrange'),
       h('p', { class: 'muted' }, t('pattern.arrangeHint')),
@@ -690,6 +693,7 @@ function line(app: App, l: InnerData, p: PatternData): HTMLElement[] {
       field(t('line.guide'), toggle(l.guide, (guide) => set({ guide }), t('line.guide')), t('line.guideHint')),
       field(t('cutting.locked'), toggle(l.locked, (locked) => app.run('line.lock', { line: l.id, locked }), t('cutting.locked'))),
     ),
+    ...(l.closed ? [bondShapeSection(app, p, l)!] : []),
     section(
       t('common.actions'),
       h(
@@ -870,6 +874,7 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string], r
     }
     if (s?.kind === 'graphic' || s?.kind === 'graphicStyle' || s?.kind === 'print') [content, heading] = artInspector(app, s);
     if (s?.kind === 'trim' || s?.kind === 'trimStyle') [content, heading] = trimInspector(app, s);
+    if (s?.kind === 'paint' || s?.kind === 'tape' || s?.kind === 'paintStyle') [content, heading] = detailInspector(app, s);
     if (s?.kind === 'pin' || s?.kind === 'tack') [content, heading] = (s.kind === 'pin' ? pinInspector(app, s.id) : tackInspector(app, s.id)) ?? [content, heading];
     if (s?.kind === 'wind') [content, heading] = windInspector(app, s.id) ?? [content, heading];
     if (content.length === 0) content = garment(app);

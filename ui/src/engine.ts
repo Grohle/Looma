@@ -6,6 +6,7 @@
 
 import type { FigureData } from './mannequin';
 import type { TrimLine, TrimRange, TrimsData } from './trims';
+import type { DetailLine, DetailsData } from './details';
 import type { LookData, Preferences } from './seeing';
 import type { ProductionData } from './production';
 import type { DeskData, MoreData, TableLook } from './desk';
@@ -373,6 +374,7 @@ export interface GarmentData {
   avatar: AvatarData;
   simulation: SimData;
   trims: TrimsData;
+  details: DetailsData;
   production?: ProductionData;
   /** The sheet, the states, the guidelines and the blocks (desk.ts). */
   more: MoreData;
@@ -450,6 +452,9 @@ export interface EngineState {
   pieces: PieceInfo[];
   shapes: ShapeData[];
   trimLines: TrimLine[];
+  detailLines: DetailLine[];
+  /** The edge paint style the session has chosen for new paint. */
+  detail: { paintStyle: number };
   version: string;
   /** How the fitting room is shown, and what the person prefers. */
   view: LookData;
