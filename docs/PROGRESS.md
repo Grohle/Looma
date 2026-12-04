@@ -1,7 +1,7 @@
 # Progress
 
-**1696 of 3064** catalogued functions are built: **55.4 %**. Not applicable:
-111. Left: 1257, **41.0 %**.
+**1787 of 3064** catalogued functions are built: **58.3 %**. Not applicable:
+111. Left: 1166, **38.1 %**.
 
 Written by `tools/progress.sh`, never by hand. A function counts as built when a command of the
 engine names its catalogue key, so this is what `looma-cli catalog stats` says. Entries that describe
@@ -34,6 +34,7 @@ the work.
 | 2026-12-04 | 0.1.1 | 1545 | 50.4 % | 49.6 % |
 | 2026-12-04 | 0.1.1 | 1587 | 51.8 % | 44.6 % |
 | 2026-12-04 | 0.1.2 | 1696 | 55.4 % | 41.0 % |
+| 2026-12-04 | 0.1.2 | 1787 | 58.3 % | 38.1 % |
 
 ## By area
 
@@ -41,7 +42,7 @@ the work.
 |---|---|---|---|---|
 | `account` | 29 | 0 | 29 | 0.0 % |
 | `ai` | 22 | 0 | 22 | 0.0 % |
-| `animation` | 130 | 99 | 0 | 76.2 % |
+| `animation` | 130 | 116 | 0 | 89.2 % |
 | `api` | 40 | 11 | 0 | 27.5 % |
 | `appendix` | 14 | 0 | 10 | 0.0 % |
 | `arrangement2d` | 36 | 28 | 0 | 77.8 % |
@@ -57,21 +58,21 @@ the work.
 | `dart-pleat` | 21 | 6 | 0 | 28.6 % |
 | `design3d` | 130 | 37 | 0 | 28.5 % |
 | `details3d` | 119 | 23 | 0 | 19.3 % |
-| `display` | 80 | 49 | 0 | 61.2 % |
+| `display` | 80 | 56 | 0 | 70.0 % |
 | `emulator` | 16 | 7 | 0 | 43.8 % |
 | `export` | 24 | 9 | 0 | 37.5 % |
 | `fabric` | 296 | 170 | 0 | 57.4 % |
 | `file` | 182 | 83 | 0 | 45.6 % |
 | `fit` | 12 | 10 | 0 | 83.3 % |
-| `gluing` | 40 | 0 | 0 | 0.0 % |
+| `gluing` | 40 | 12 | 0 | 30.0 % |
 | `grading` | 57 | 42 | 0 | 73.7 % |
 | `graphic` | 62 | 49 | 0 | 79.0 % |
 | `guide` | 9 | 0 | 9 | 0.0 % |
 | `import` | 30 | 14 | 0 | 46.7 % |
-| `install` | 36 | 0 | 26 | 0.0 % |
+| `install` | 36 | 3 | 26 | 8.3 % |
 | `interface` | 21 | 17 | 0 | 81.0 % |
-| `lacing` | 5 | 0 | 0 | 0.0 % |
-| `measure3d` | 11 | 3 | 0 | 27.3 % |
+| `lacing` | 5 | 4 | 0 | 80.0 % |
+| `measure3d` | 11 | 10 | 0 | 90.9 % |
 | `mesh` | 26 | 1 | 0 | 3.8 % |
 | `modular` | 52 | 35 | 0 | 67.3 % |
 | `pattern` | 36 | 22 | 0 | 61.1 % |
@@ -82,9 +83,9 @@ the work.
 | `pom` | 33 | 25 | 0 | 75.8 % |
 | `preferences` | 107 | 69 | 0 | 64.5 % |
 | `print-layout` | 47 | 35 | 0 | 74.5 % |
-| `puckering` | 40 | 0 | 0 | 0.0 % |
-| `render` | 103 | 88 | 0 | 85.4 % |
-| `review` | 32 | 23 | 0 | 71.9 % |
+| `puckering` | 40 | 32 | 0 | 80.0 % |
+| `render` | 103 | 92 | 0 | 89.3 % |
+| `review` | 32 | 28 | 0 | 87.5 % |
 | `sewing` | 74 | 57 | 0 | 77.0 % |
 | `simulation` | 48 | 16 | 0 | 33.3 % |
 | `topstitch` | 62 | 42 | 0 | 67.7 % |
