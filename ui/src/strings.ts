@@ -11,6 +11,7 @@ import { TRIM_STRINGS } from './strings-trims';
 import { DETAIL_STRINGS } from './strings-details';
 import { FABRIC_STRINGS } from './strings-fabric';
 import { PRODUCTION_STRINGS } from './strings-production';
+import { PUCKER_STRINGS } from './strings-pucker';
 import { FILE_STRINGS } from './strings-files';
 import { FORMAT_STRINGS } from './strings-formats';
 import { WARE_STRINGS } from './strings-wares';
@@ -30,6 +31,7 @@ const TABLE = {
   ...STAGE_STRINGS,
   ...PRODUCTION_STRINGS,
   ...NEST_STRINGS,
+  ...PUCKER_STRINGS,
   ...FILE_STRINGS,
   ...FORMAT_STRINGS,
   ...WARE_STRINGS,

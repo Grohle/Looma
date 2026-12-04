@@ -4,8 +4,9 @@
 import type { App } from './app';
 import type { EdgeRef, GarmentData, PatternData } from './engine';
 
-export type StyleKind = 'button' | 'buttonhole' | 'snap' | 'topstitch' | 'zipper';
-export const STYLE_KINDS: StyleKind[] = ['button', 'buttonhole', 'snap', 'topstitch', 'zipper'];
+export type StyleKind = 'button' | 'buttonhole' | 'snap' | 'topstitch' | 'zipper' | 'puckering';
+/** In the engine's order: a default style's number depends on it. */
+export const STYLE_KINDS: StyleKind[] = ['button', 'buttonhole', 'snap', 'topstitch', 'zipper', 'puckering'];
 export type Part = 'button' | 'buttonhole' | 'stud' | 'socket';
 
 export interface ButtonStyle {
@@ -162,20 +163,45 @@ export interface Zipper {
   hide: [boolean, boolean, boolean];
 }
 
+export interface PuckerStyle {
+  id: number;
+  name: string;
+  look: 'cotton' | 'denim' | 'leather' | 'nylon' | 'polyester';
+  width: number;
+  density: number;
+  intensity: number;
+  face: 'front' | 'back' | 'both';
+}
+
+export interface Pucker {
+  id: number;
+  name: string;
+  run: Run;
+  style: number;
+  extend: [boolean, boolean];
+  offset: number;
+  within: boolean;
+  lift: number;
+  sides: 'one' | 'other' | 'both';
+}
+
 export interface TrimsData {
   buttonStyles: ButtonStyle[];
   buttonholeStyles: HoleStyle[];
   snapStyles: SnapStyle[];
   topstitchStyles: StitchStyle[];
   zipperStyles: ZipStyle[];
+  puckeringStyles: PuckerStyle[];
   fasteners: Fastener[];
   topstitches: Topstitch[];
   pipings: Piping[];
   bindings: Binding[];
   zippers: Zipper[];
+  puckering: Pucker[];
   hideButtons: boolean;
   hidePiping: boolean;
   hideTopstitches: boolean;
+  hidePuckering: boolean;
 }
 
 /** The lines the table draws trims along, in each pattern's own coordinates. */
@@ -198,7 +224,7 @@ export interface TrimRange {
   slot: number;
 }
 
-export type RunKind = 'topstitch' | 'piping' | 'binding';
+export type RunKind = 'topstitch' | 'piping' | 'binding' | 'puckering';
 export type TrimKind = 'fastener' | RunKind | 'zipper';
 
 export interface TrimSelection {
@@ -214,7 +240,7 @@ export interface StyleSelection {
 }
 
 /** What the trims tool does with a click. */
-export const TRIM_TOOLS = ['move', 'button', 'buttonhole', 'stud', 'socket', 'fasten', 'topstitch', 'seam', 'piping', 'binding', 'zipper'] as const;
+export const TRIM_TOOLS = ['move', 'button', 'buttonhole', 'stud', 'socket', 'fasten', 'topstitch', 'seam', 'piping', 'binding', 'zipper', 'pucker', 'pucker-seam'] as const;
 export type TrimTool = (typeof TRIM_TOOLS)[number];
 
 /** A place on an edge: the edge, and how far along it (0 to 1). */
@@ -247,7 +273,7 @@ export interface TrimUi {
 export function freshTrimUi(): TrimUi {
   return {
     tool: 'button',
-    style: { button: 0, buttonhole: 0, snap: 0, topstitch: 0, zipper: 0 },
+    style: { button: 0, buttonhole: 0, snap: 0, topstitch: 0, zipper: 0, puckering: 0 },
     fasten: [],
     zip: null,
     paste: null,
@@ -256,7 +282,7 @@ export function freshTrimUi(): TrimUi {
 }
 
 export function stylesOf(trims: TrimsData, kind: StyleKind): { id: number; name: string }[] {
-  return { button: trims.buttonStyles, buttonhole: trims.buttonholeStyles, snap: trims.snapStyles, topstitch: trims.topstitchStyles, zipper: trims.zipperStyles }[kind];
+  return { button: trims.buttonStyles, buttonhole: trims.buttonholeStyles, snap: trims.snapStyles, topstitch: trims.topstitchStyles, zipper: trims.zipperStyles, puckering: trims.puckeringStyles }[kind];
 }
 
 /** What the engine calls the default style of the first kind where things need a number of their own. */
@@ -279,7 +305,7 @@ export function kindOfPart(part: Part): StyleKind {
 
 /** Everything of a kind that can be selected. */
 export function itemsOf(trims: TrimsData, kind: TrimKind): { id: number }[] {
-  return { fastener: trims.fasteners, topstitch: trims.topstitches, piping: trims.pipings, binding: trims.bindings, zipper: trims.zippers }[kind];
+  return { fastener: trims.fasteners, topstitch: trims.topstitches, piping: trims.pipings, binding: trims.bindings, zipper: trims.zippers, puckering: trims.puckering }[kind];
 }
 
 /** Whether a selection of trims, or of a style of them, is no longer there. */
@@ -362,6 +388,8 @@ export function trimAlong(app: App, run: RunArgs): void {
   else if (tool === 'piping') chosen('piping', app.run<{ piping: number }>('piping.add', run)?.piping);
   else if (tool === 'binding') chosen('binding', app.run<{ binding: number }>('binding.add', run)?.binding);
   else if (tool === 'seam') topstitchSeam(app, run);
+  else if (tool === 'pucker') chosen('puckering', app.run<{ puckering: number }>('puckering.add', { ...run, style: style.puckering })?.puckering);
+  else if (tool === 'pucker-seam') topstitchSeam(app, run, 'puckering');
   else if (tool === 'zipper' && !zip) setTrim(app, { zip: run });
   else if (tool === 'zipper' && zip) {
     const half = (r: RunArgs, side: 'a' | 'b') => ({ [`pattern_${side}`]: r.pattern, [`point_${side}`]: r.point, [`from_${side}`]: r.from, [`to_${side}`]: r.to });
@@ -371,8 +399,8 @@ export function trimAlong(app: App, run: RunArgs): void {
   }
 }
 
-/** Along the seam a stretch of edge is sewn with, on both its sides. */
-function topstitchSeam(app: App, run: RunArgs): void {
+/** Along the seam a stretch of edge is sewn with, on both its sides: topstitches, or puckering. */
+function topstitchSeam(app: App, run: RunArgs, of: 'topstitch' | 'puckering' = 'topstitch'): void {
   const on = (e: EdgeRef) => e.pattern === run.pattern && e.point === run.point;
   const middle = run.to_point === run.point ? (run.from + run.to) / 2 : run.from;
   const inside = (span: [number, number]) => middle >= span[0] - 1e-3 && middle <= span[1] + 1e-3;
@@ -384,13 +412,14 @@ function topstitchSeam(app: App, run: RunArgs): void {
     const u = Math.max(0, Math.min(1, (v - span[0]) / (span[1] - span[0])));
     return first || seam.flip ? u : 1 - u;
   };
-  const made = app.run<{ topstitches: number[] }>('topstitch.add-seam', { seam: seam.id, from: share(run.from), to: share(run.to_point === run.point ? run.to : 1), style: app.ui.trim.style.topstitch });
-  if (made) app.setUi({ selection: { kind: 'trim', of: 'topstitch', ids: made.topstitches } });
+  const args = { seam: seam.id, from: share(run.from), to: share(run.to_point === run.point ? run.to : 1), style: app.ui.trim.style[of] };
+  const made = of === 'topstitch' ? app.run<{ topstitches: number[] }>('topstitch.add-seam', args)?.topstitches : app.run<{ puckering: number[] }>('puckering.add-seam', args)?.puckering;
+  if (made) app.setUi({ selection: { kind: 'trim', of, ids: made } });
 }
 
 /** Tools that work along edges. */
 export function followsEdges(tool: TrimTool): boolean {
-  return tool === 'topstitch' || tool === 'seam' || tool === 'piping' || tool === 'binding' || tool === 'zipper';
+  return tool === 'topstitch' || tool === 'seam' || tool === 'piping' || tool === 'binding' || tool === 'zipper' || tool === 'pucker' || tool === 'pucker-seam';
 }
 
 /** Tools that put something at a point. */
@@ -463,5 +492,6 @@ export function fastenBox(app: App, ids: number[]): void {
 export function deleteTrims(app: App, s: TrimSelection): void {
   if (s.of === 'fastener') app.run('fastener.delete', { fasteners: s.ids });
   else if (s.of === 'topstitch') app.run('topstitch.delete', { topstitches: s.ids });
+  else if (s.of === 'puckering') app.run('puckering.delete', { puckering: s.ids });
   else for (const id of s.ids) app.run(`${s.of}.delete`, { [s.of]: id });
 }

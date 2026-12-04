@@ -144,7 +144,8 @@ pub fn any(doc: &Document) -> bool {
         && t.stitches.is_empty()
         && t.pipings.is_empty()
         && t.bindings.is_empty()
-        && t.zippers.is_empty())
+        && t.zippers.is_empty()
+        && t.puckers.is_empty())
 }
 
 impl Plan {
@@ -217,6 +218,9 @@ impl Plan {
         }
         for z in &t.zippers {
             plan.zipper(&work, z);
+        }
+        for x in t.puckers.iter().filter(|_| !t.hide_puckers) {
+            plan.pucker(&work, x);
         }
         plan
     }
@@ -447,6 +451,55 @@ impl Plan {
             };
             let rows = flat::stitch_rows(p, &on, &s);
             self.stitch(work, "binding", b.id, p, &rows, &s, up - work.thickness(p.id) * 0.5);
+        }
+    }
+
+    /// A band of wrinkles beside a line, on the face of the cloth its style says: rows across the band,
+    /// each standing off the cloth by as much as the wrinkle is high there. The wrinkles fade towards the
+    /// band's two sides, so that it goes into the cloth around it.
+    fn pucker(&mut self, work: &Work<'_>, x: &cc_core::trims::Pucker) {
+        let Some(p) = work.doc.pattern(x.run.pattern) else { return };
+        let style = work.doc.trims.pucker_style(x.style);
+        let w = style.width;
+        let period = 100.0 / style.density.max(0.1);
+        let faces: &[f32] = match style.face {
+            Face::Front => &[1.0],
+            Face::Back => &[-1.0],
+            Face::Both => &[1.0, -1.0],
+        };
+        let base = work.thickness(p.id) * 0.5 + 0.15 + x.lift;
+        let across: Vec<f32> = (0..=8).map(|k| w * (k as f32 / 8.0 - 0.5)).collect();
+        // Its middle line: as far from the line followed as the offset says, on the side or sides asked.
+        let middle = pucker_near(x, w) + w * 0.5;
+        {
+            for line in pucker_lines(p, x, middle) {
+                let stations = flat::stations(&line, period / 6.0, false);
+                let mut along = vec![0.0f32; stations.len()];
+                for k in 1..stations.len() {
+                    along[k] = along[k - 1] + stations[k].0.distance(stations[k - 1].0);
+                }
+                for &face in faces {
+                    let rows = across
+                        .iter()
+                        .map(|&u| {
+                            // Highest in the middle of the band, nothing at its sides; leaning a little, as
+                            // drawn-in cloth does.
+                            let fade = (1.0 - (2.0 * u / w).powi(2)).max(0.0);
+                            stations
+                                .iter()
+                                .zip(&along)
+                                .filter_map(|(&(q, d), &s)| {
+                                    let wave = (std::f32::consts::TAU * (s / period + 0.25 * u / w)).cos();
+                                    let high = base + style.intensity * 0.5 * (1.0 + wave) * fade;
+                                    Some((work.skin.find(p.id, q + d * u)?, Vec2::ZERO, face * high))
+                                })
+                                .collect()
+                        })
+                        .collect();
+                    let color = work.cloth_color(p.fabric);
+                    self.strips.push(Strip { kind: "puckering", id: x.id, look: (p.fabric, 0), color, rows });
+                }
+            }
         }
     }
 
@@ -790,6 +843,31 @@ fn facing(origin: Vec3, normal: Vec3, along: Vec3) -> Frame {
 
 /// What the table draws of the trims, on the flat pieces: `[{kind, id, pattern, lines}]`, each line a
 /// flat list of coordinates.
+/// The lines a puckering's band has at a distance from the line it follows, one for each side it is on.
+fn pucker_lines(p: &Pattern, x: &cc_core::trims::Pucker, by: f32) -> Vec<Vec<Vec2>> {
+    use cc_core::trims::Sides;
+    let sides: &[bool] = match x.sides {
+        Sides::One => &[false],
+        Sides::Other => &[true],
+        Sides::Both => &[false, true],
+    };
+    sides
+        .iter()
+        .map(|&other| flat::band_line(p, &x.run, other, by, x.extend))
+        .filter(|l| l.len() > 1)
+        .collect()
+}
+
+/// How far from its line a puckering's band begins: its offset, or, when its width is counted in the
+/// offset, that much less, though never across the line.
+fn pucker_near(x: &cc_core::trims::Pucker, width: f32) -> f32 {
+    if x.within {
+        (x.offset - width).max(0.0)
+    } else {
+        x.offset
+    }
+}
+
 pub fn lines_json(doc: &Document) -> Json {
     let mut out = Vec::new();
     let mut add = |kind: &str, id: Id, pattern: Id, lines: Vec<Vec<Vec2>>| {
@@ -825,6 +903,17 @@ pub fn lines_json(doc: &Document) -> Json {
                 p.id,
                 vec![b.run.line(p), flat::inset(p, &b.run, b.width, square, [false; 2])],
             );
+        }
+    }
+    for x in &t.puckers {
+        if let Some(p) = doc.pattern(x.run.pattern) {
+            // The line it follows, then the two sides of its band.
+            let w = t.pucker_style(x.style).width;
+            let near = pucker_near(x, w);
+            let mut lines = vec![x.run.line(p)];
+            lines.extend(pucker_lines(p, x, near.max(0.01)));
+            lines.extend(pucker_lines(p, x, near + w));
+            add("puckering", x.id, p.id, lines);
         }
     }
     for z in &t.zippers {

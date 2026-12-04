@@ -235,7 +235,8 @@ impl Session {
                     let each = if by == Some(Unit::Piece) { on.len() as f32 } else { length };
                     ("topstitch", Unit::Metre, each, format!("{:.2} mm", style.thread))
                 }
-                StyleKind::Hole => continue,
+                // Puckering is a look of the cloth: nothing is bought for it.
+                StyleKind::Hole | StyleKind::Pucker => continue,
             };
             let number = if s.number.is_empty() { note } else { format!("{}, {note}", s.number) };
             add(section, s.item, &s.name, number, s.color, unit, each);

@@ -12,6 +12,7 @@ import {
   type ButtonStyle,
   type Fastener,
   type HoleStyle,
+  type PuckerStyle,
   type Piping,
   itemsOf,
   kindOfPart,
@@ -29,6 +30,7 @@ import {
   type ZipStyle,
 } from '../trims';
 import { formatLength, lengthField, patternName } from './inspector';
+import { puckerInspector, puckerStyleFields } from './pucker';
 
 type Row = (selected: boolean, onClick: () => void, ...children: (Node | string | null)[]) => HTMLElement;
 
@@ -90,7 +92,7 @@ function takers(app: App, kind: StyleKind): number[] {
   const s = app.ui.selection;
   const g = app.state.garment.trims;
   if (s?.kind !== 'trim') return [];
-  if (s.of === 'topstitch' || s.of === 'zipper') return s.of === kind ? s.ids : [];
+  if (s.of === 'topstitch' || s.of === 'zipper' || s.of === 'puckering') return s.of === kind ? s.ids : [];
   if (s.of !== 'fastener') return [];
   return g.fasteners.filter((f) => s.ids.includes(f.id) && kindOfPart(f.part) === kind).map((f) => f.id);
 }
@@ -147,6 +149,7 @@ export function trimsList(app: App, row: Row): (Node | null)[] {
     ...g.pipings.map((x) => item('piping', [x.id], app.state.garment.fabrics.find((f) => f.id === x.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
     ...g.bindings.map((x) => item('binding', [x.id], app.state.garment.fabrics.find((f) => f.id === x.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
     ...g.zippers.map((x) => item('zipper', [x.id], colorOf(styleOf('zipper', x.style)), t('trimTool.zipper'), `${Math.round(x.slider * 100)} %`)),
+    ...g.puckering.map((x) => item('puckering', [x.id], app.state.garment.fabrics.find((f) => f.id === app.state.garment.patterns.find((p) => p.id === x.run.pattern)?.fabric)?.color ?? '#cccccc', x.name, patternName(app, x.run.pattern))),
   ];
   const shown = (what: string, hidden: boolean, label: string) => field(label, toggle(!hidden, (visible) => app.run('trims.show', { what, visible }), label));
   return [
@@ -154,7 +157,7 @@ export function trimsList(app: App, row: Row): (Node | null)[] {
     onGarment.length > 0 ? h('div', { class: 'list-head' }, h('span', null, t('trims.onGarment'))) : null,
     ...onGarment,
     ...styles,
-    h('div', { class: 'trim-block' }, shown('buttons', g.hideButtons, t('trims.showButtons')), shown('piping', g.hidePiping, t('trims.showPiping')), shown('topstitches-2d', g.hideTopstitches, t('trims.showStitches')), g.pipings.some((p) => p.hidden) ? button(t('trims.showAllPiping'), () => app.run('piping.show-all')) : null, g.pipings.some((p) => p.active) ? button(t('trims.drapeAllPiping'), () => app.run('piping.refresh')) : null),
+    h('div', { class: 'trim-block' }, shown('buttons', g.hideButtons, t('trims.showButtons')), shown('piping', g.hidePiping, t('trims.showPiping')), shown('topstitches-2d', g.hideTopstitches, t('trims.showStitches')), shown('puckering', g.hidePuckering, t('pucker.show')), g.pipings.some((p) => p.hidden) ? button(t('trims.showAllPiping'), () => app.run('piping.show-all')) : null, g.pipings.some((p) => p.active) ? button(t('trims.drapeAllPiping'), () => app.run('piping.refresh')) : null),
   ];
 }
 
@@ -165,6 +168,7 @@ function styleFields(app: App, kind: StyleKind, style: object & { id: number; na
   const colour = (key: string, value: string, label = t('fabric.color')) => field(label, colorInput(value, label, (c) => set({ [key]: c, gesture: `trim-${key}-${style.id}` }, true)));
   const word = <T extends string>(key: string, options: readonly T[], value: T, label: string, name: (v: T) => string) => field(label, select(options.map((v) => ({ value: v, label: name(v) })), value, (v) => set({ [key]: v })));
   const share = (key: string, value: number, label: string) => field(label, numberField(value * 100, { min: 30, max: 300, unit: '%' }, (v) => set({ [key]: v / 100 })));
+  if (kind === 'puckering') return puckerStyleFields(app, style as PuckerStyle);
   if (kind === 'button') {
     const s = style as ButtonStyle;
     return [
@@ -375,6 +379,7 @@ function itemInspector(app: App, s: TrimSelection): HTMLElement[] {
   const g = app.state.garment;
   const fabrics = g.fabrics.map((f) => ({ value: f.id, label: f.name }));
   const id = s.ids[0]!;
+  if (s.of === 'puckering') return puckerInspector(app, s);
   if (s.of === 'topstitch') {
     const x = g.trims.topstitches.find((y) => y.id === id);
     if (!x) return [];

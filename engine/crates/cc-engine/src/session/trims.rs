@@ -11,8 +11,8 @@ use cc_core::math::{v2, Vec2};
 use cc_core::project::{clean_name, color_from_hex};
 use cc_core::trims::{
     ranges, thread_thickness, Binding, ButtonShape, ButtonStyle, Corner, Cover, Face, Fastener, HoleShape,
-    HoleStyle, InRow, Part, Piping, Reader, Run, SnapStyle, StitchKind, StitchStyle, StyleKind, Teeth,
-    Thread, Topstitch, Trims, ZipStyle, Zipper, MAX_STYLES, MAX_TRIMS,
+    HoleStyle, InRow, Part, Piping, PuckerStyle, Reader, Run, SnapStyle, StitchKind, StitchStyle, StyleKind,
+    Teeth, Thread, Topstitch, Trims, ZipStyle, Zipper, MAX_STYLES, MAX_TRIMS,
 };
 
 /// What says that a file holds one trim style.
@@ -79,6 +79,10 @@ macro_rules! of_kind {
                 let $list = &mut $trims.zip_styles;
                 $body
             }
+            StyleKind::Pucker => {
+                let $list = &mut $trims.pucker_styles;
+                $body
+            }
         }
     };
 }
@@ -93,7 +97,7 @@ macro_rules! fresh {
         fn fresh(&self, id: Id, name: &str) -> Self { $style::new(id, name) }
     })* };
 }
-fresh!(ButtonStyle, HoleStyle, SnapStyle, StitchStyle, ZipStyle);
+fresh!(ButtonStyle, HoleStyle, SnapStyle, StitchStyle, ZipStyle, PuckerStyle);
 
 /// Reads a style of the kind it is called on from a file's object.
 trait Reread: Sized {
@@ -105,7 +109,7 @@ macro_rules! reread {
         fn reread(&self, o: &Reader<'_>, id: Id) -> Result<Self, String> { $style::read(o, id) }
     })* };
 }
-reread!(ButtonStyle, HoleStyle, SnapStyle, StitchStyle, ZipStyle);
+reread!(ButtonStyle, HoleStyle, SnapStyle, StitchStyle, ZipStyle, PuckerStyle);
 
 /// What goes along edges and can be put on another piece.
 trait Along: Clone + PartialEq {
@@ -208,6 +212,9 @@ impl Session {
     }
 
     pub(super) fn edit_trims(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        if let Some(done) = self.edit_puckers(id, a) {
+            return Some(done);
+        }
         Some(match id {
             "trim-style.add" | "trim-style.copy" => self.style_add(a, id == "trim-style.copy"),
             "trim-style.delete" => self.style_delete(a),
@@ -263,6 +270,9 @@ impl Session {
     }
 
     pub(super) fn query_trims(&mut self, id: &str, a: &Args<'_>) -> Option<CommandResult> {
+        if let Some(found) = self.query_puckers(id, a) {
+            return Some(found);
+        }
         Some(match id {
             "trim-style.save" => self.style_save(a),
             "fastener.measure" => self.fastener_measure(a),
@@ -314,6 +324,7 @@ impl Session {
             StyleKind::Snap => "Snap",
             StyleKind::Stitch => "Topstitch",
             StyleKind::Zip => "Zipper",
+            StyleKind::Pucker => "Puckering",
         };
         let word = self.language.name(word).to_string();
         let names: Vec<String> =
@@ -395,6 +406,7 @@ impl Session {
             let fits = match kind {
                 StyleKind::Stitch => t.stitches.iter().any(|s| s.id == item),
                 StyleKind::Zip => t.zippers.iter().any(|z| z.id == item),
+                StyleKind::Pucker => t.puckers.iter().any(|x| x.id == item),
                 _ => t.fastener(item).is_some_and(|f| f.part.style_kind() == kind),
             };
             if !fits {
@@ -411,6 +423,7 @@ impl Session {
         t.fasteners.iter_mut().filter(|f| items.contains(&f.id)).for_each(|f| f.style = style);
         t.stitches.iter_mut().filter(|s| items.contains(&s.id)).for_each(|s| s.style = style);
         t.zippers.iter_mut().filter(|z| items.contains(&z.id)).for_each(|z| z.style = style);
+        t.puckers.iter_mut().filter(|x| items.contains(&x.id)).for_each(|x| x.style = style);
         Ok(Json::obj().with("style", style.into()))
     }
 
@@ -1591,6 +1604,7 @@ impl Session {
         match a.choice("what")?.unwrap_or("buttons") {
             "piping" => t.hide_piping = hide,
             "topstitches-2d" => t.hide_stitches = hide,
+            "puckering" => t.hide_puckers = hide,
             _ => t.hide_buttons = hide,
         }
         done()
@@ -1782,6 +1796,8 @@ impl Session {
         Ok(out)
     }
 }
+
+mod pucker;
 
 #[cfg(test)]
 mod tests {

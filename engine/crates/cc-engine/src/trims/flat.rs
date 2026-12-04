@@ -5,6 +5,33 @@ use cc_core::geom;
 use cc_core::math::{v2, Vec2};
 use cc_core::trims::{Corner, Run, StitchStyle, Topstitch};
 
+/// A line at a distance beside a run, on its left or on its other side, its ends `extend`ed carried
+/// to the outline however far it is.
+pub fn band_line(p: &Pattern, run: &Run, other_side: bool, by: f32, extend: [bool; 2]) -> Vec<Vec2> {
+    let mut lines = run.lines(p);
+    let mut extend = extend;
+    if other_side {
+        lines = lines.iter().rev().map(|l| l.iter().rev().copied().collect()).collect();
+        extend.swap(0, 1);
+    }
+    let mut out = inset_lines(p, lines, by, Corner::Curved, [false; 2]);
+    if out.len() < 2 || run.closed(p) {
+        return out;
+    }
+    let outline = p.outline();
+    let (lo, hi) = geom::bounds(&outline);
+    let reach = lo.distance(hi) + 10.0;
+    if extend[0] {
+        out.reverse();
+        to_outline(&mut out, &outline, reach);
+        out.reverse();
+    }
+    if extend[1] {
+        to_outline(&mut out, &outline, reach);
+    }
+    out
+}
+
 /// The rows of a topstitch, each a line on its piece, outermost first.
 pub fn stitch_rows(p: &Pattern, s: &Topstitch, style: &StitchStyle) -> Vec<Vec<Vec2>> {
     (0..style.rows)
@@ -79,13 +106,14 @@ fn inset_lines(p: &Pattern, lines: Vec<Vec<Vec2>>, by: f32, corner: Corner, exte
     }
     if !closed && by > 0.0 {
         let outline = p.outline();
+        let reach = 3.0 * by + 20.0;
         if extend[0] {
             out.reverse();
-            to_outline(&mut out, &outline, by);
+            to_outline(&mut out, &outline, reach);
             out.reverse();
         }
         if extend[1] {
-            to_outline(&mut out, &outline, by);
+            to_outline(&mut out, &outline, reach);
         }
     }
     out.dedup_by(|a, b| a.distance(*b) < 1e-3);
@@ -151,7 +179,7 @@ fn round(line: &mut Vec<Vec2>, i: usize, reach: f32) {
 
 /// Brings the end of a line to the outline: cut back to where it left the piece, or taken on to where
 /// it would. One that meets nothing near is left as it is.
-fn to_outline(line: &mut Vec<Vec2>, outline: &[Vec2], by: f32) {
+fn to_outline(line: &mut Vec<Vec2>, outline: &[Vec2], reach: f32) {
     let n = line.len();
     let end = line[n - 1];
     if geom::distance_to_polygon(end, outline) < 0.02 {
@@ -159,7 +187,7 @@ fn to_outline(line: &mut Vec<Vec2>, outline: &[Vec2], by: f32) {
     }
     let ahead = (end - line[n - 2]).normalized();
     let mut longer = line.clone();
-    longer.push(end + ahead * (3.0 * by + 20.0));
+    longer.push(end + ahead * reach);
     // From somewhere surely inside: the end itself if it is, or as far back as it takes.
     let sides = || outline.iter().zip(outline.iter().cycle().skip(1));
     let inside = |p: Vec2| geom::point_in_polygon(p, outline);

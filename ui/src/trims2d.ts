@@ -45,7 +45,7 @@ type Drag =
   | { kind: 'buttons'; last: P; from: P; gesture: string; moved: boolean; id: number }
   | { kind: 'run'; from: EdgePlace; to: EdgePlace }
   | { kind: 'end'; of: RunKind; id: number; start: boolean; gesture: string }
-  | { kind: 'shift'; id: number; at: number; gesture: string }
+  | { kind: 'shift'; of: 'topstitch' | 'puckering'; id: number; at: number; gesture: string }
   | { kind: 'slider'; id: number; line: P[]; gesture: string }
   | { kind: 'box'; from: P; to: P };
 
@@ -110,7 +110,7 @@ export class TrimTable {
     const s = this.app.ui.selection;
     if (s?.kind !== 'trim' || s.of === 'fastener' || s.of === 'zipper' || s.ids.length !== 1) return null;
     const t = this.app.state.garment.trims;
-    const all = s.of === 'topstitch' ? t.topstitches : s.of === 'piping' ? t.pipings : t.bindings;
+    const all = s.of === 'topstitch' ? t.topstitches : s.of === 'piping' ? t.pipings : s.of === 'puckering' ? t.puckering : t.bindings;
     const run = all.find((x) => x.id === s.ids[0])?.run;
     const [from, to] = run ? [this.view.edgeLine({ pattern: run.pattern, point: run.from }), this.view.edgeLine({ pattern: run.pattern, point: run.to })] : [null, null];
     if (!run || !from || !to) return null;
@@ -194,6 +194,32 @@ export class TrimTable {
         if (on.cover === 'under') ctx.setLineDash([4, 3]);
         ctx.stroke();
         ctx.setLineDash([]);
+      } else if (x.kind === 'puckering') {
+        // The line it follows, and its band beside it on each side it is on: a near and a far side each.
+        const on = trims.puckering.find((t) => t.id === x.id);
+        if (!on || !lines[0]) continue;
+        if (chosen('puckering', x.id)) halo(lines[0]);
+        const sides = (lines.length - 1) / 2;
+        ctx.globalAlpha = trims.hidePuckering ? 0.25 : 1;
+        for (let k = 0; k < sides; k++) {
+          const [near, far] = [lines[1 + k], lines[1 + sides + k]];
+          if (!near || !far) continue;
+          path([...near, ...[...far].reverse()], true);
+          ctx.fillStyle = view.ink;
+          ctx.globalAlpha *= 0.18;
+          ctx.fill();
+          ctx.globalAlpha = trims.hidePuckering ? 0.25 : 1;
+          // Its wrinkles, as short strokes across the band.
+          ctx.strokeStyle = view.ink;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 3]);
+          path(near);
+          ctx.stroke();
+          path(far);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.globalAlpha = 1;
       } else {
         const on = trims.zippers.find((t) => t.id === x.id);
         const style = trims.zipperStyles.find((t) => t.id === on?.style) ?? trims.zipperStyles[0];
@@ -495,11 +521,13 @@ export class TrimTable {
     const line = this.lineAt(q);
     if (line) {
       const s = app.ui.selection;
-      const more = e.shiftKey && line.of === 'topstitch' && s?.kind === 'trim' && s.of === 'topstitch';
+      const slides = line.of === 'topstitch' || line.of === 'puckering' ? line.of : null;
+      const more = e.shiftKey && slides !== null && s?.kind === 'trim' && s.of === slides;
       app.setUi({ selection: { kind: 'trim', of: line.of, ids: more ? [...new Set([...s.ids, line.id])] : [line.id] } });
-      const run = app.state.garment.trims.topstitches.find((x) => x.id === line.id)?.run;
+      const t = app.state.garment.trims;
+      const run = (slides === 'puckering' ? t.puckering : t.topstitches).find((x) => x.id === line.id)?.run;
       const under = view.edgeUnder(q);
-      if (line.of === 'topstitch' && !more && run && run.from === run.to && under?.point === run.from) this.drag = { kind: 'shift', id: line.id, at: under.at, gesture: app.gesture() };
+      if (slides && !more && run && run.from === run.to && under?.point === run.from) this.drag = { kind: 'shift', of: slides, id: line.id, at: under.at, gesture: app.gesture() };
       return true;
     }
     this.drag = { kind: 'box', from: q, to: q };
@@ -529,18 +557,20 @@ export class TrimTable {
       app.run('zipper.update', { zipper: drag.id, slider: view.nearest(q, drag.line).at, gesture: drag.gesture }, true);
     } else if (drag.kind === 'end') {
       const t = app.state.garment.trims;
-      const run = (drag.of === 'topstitch' ? t.topstitches : drag.of === 'piping' ? t.pipings : t.bindings).find((x) => x.id === drag.id)?.run;
+      const run = (drag.of === 'topstitch' ? t.topstitches : drag.of === 'piping' ? t.pipings : drag.of === 'puckering' ? t.puckering : t.bindings).find((x) => x.id === drag.id)?.run;
       const to = run && this.onPath(q, { pattern: run.pattern, point: run.from, at: 0 });
       if (!to) return;
-      const ids = drag.of === 'topstitch' ? { topstitches: [drag.id] } : { [drag.of]: drag.id };
+      const ids = drag.of === 'topstitch' ? { topstitches: [drag.id] } : drag.of === 'puckering' ? { puckering: [drag.id] } : { [drag.of]: drag.id };
       app.run(`${drag.of}.update`, { ...ids, ...(drag.start ? { point: to.point, from: to.at } : { to_point: to.point, to: to.at }), gesture: drag.gesture }, true);
     } else {
-      const run = app.state.garment.trims.topstitches.find((x) => x.id === drag.id)?.run;
+      const t = app.state.garment.trims;
+      const run = (drag.of === 'puckering' ? t.puckering : t.topstitches).find((x) => x.id === drag.id)?.run;
       const line = run && view.edgeLine({ pattern: run.pattern, point: run.from });
       if (!run || !line) return;
       const at = view.nearest(q, line).at;
       const by = Math.max(-run.fromAt, Math.min(1 - run.toAt, at - drag.at));
-      if (by !== 0 && app.run('topstitch.update', { topstitches: [drag.id], from: run.fromAt + by, to: run.toAt + by, gesture: drag.gesture }, true)) drag.at += by;
+      const ids = drag.of === 'puckering' ? { puckering: [drag.id] } : { topstitches: [drag.id] };
+      if (by !== 0 && app.run(`${drag.of}.update`, { ...ids, from: run.fromAt + by, to: run.toAt + by, gesture: drag.gesture }, true)) drag.at += by;
     }
     view.draw();
   }

@@ -19,7 +19,7 @@ pub const MAX_STYLES: usize = 500;
 
 words!(
     /// The kinds of style.
-    StyleKind { Button = "button", Hole = "buttonhole", Snap = "snap", Stitch = "topstitch", Zip = "zipper" }
+    StyleKind { Button = "button", Hole = "buttonhole", Snap = "snap", Stitch = "topstitch", Zip = "zipper", Pucker = "puckering" }
 );
 words!(
     /// What a fastener is. A button goes with a hole and a stud with a socket.
@@ -38,6 +38,75 @@ words!(
 words!(
     StitchKind { Run = "run", Zigzag = "zigzag", Overlock = "overlock", Bars = "bars" }
 );
+words!(
+    /// The fabric a puckering imitates: each wrinkles its own way.
+    PuckerLook { Cotton = "cotton", Denim = "denim", Leather = "leather", Nylon = "nylon", Polyester = "polyester" }
+);
+words!(
+    /// Which side of its line a puckering is on: the side a topstitch would be, the other, or both.
+    Sides { One = "one", Other = "other", Both = "both" }
+);
+
+/// How a puckering looks: a band of wrinkles beside a line.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PuckerStyle {
+    pub id: Id,
+    pub name: String,
+    pub look: PuckerLook,
+    /// Across the band, in millimetres.
+    pub width: f32,
+    /// Wrinkles in every 100 mm along it.
+    pub density: f32,
+    /// How high the wrinkles stand, in millimetres.
+    pub intensity: f32,
+    pub face: Face,
+}
+
+impl PuckerStyle {
+    pub fn new(id: Id, name: &str) -> PuckerStyle {
+        let mut s = PuckerStyle {
+            id,
+            name: name.into(),
+            look: PuckerLook::Cotton,
+            width: 0.0,
+            density: 0.0,
+            intensity: 0.0,
+            face: Face::Both,
+        };
+        s.wear(PuckerLook::Cotton);
+        s
+    }
+
+    /// The width, density and height of wrinkle each fabric has by itself.
+    pub fn wear(&mut self, look: PuckerLook) {
+        (self.width, self.density, self.intensity) = match look {
+            PuckerLook::Cotton => (10.0, 14.0, 0.8),
+            PuckerLook::Denim => (14.0, 9.0, 1.4),
+            PuckerLook::Leather => (12.0, 6.0, 1.6),
+            PuckerLook::Nylon => (8.0, 20.0, 0.6),
+            PuckerLook::Polyester => (9.0, 17.0, 0.7),
+        };
+        self.look = look;
+    }
+}
+
+/// Puckering along part of an outline or of a line inside a piece.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Pucker {
+    pub id: Id,
+    pub name: String,
+    pub run: Run,
+    pub style: Id,
+    /// Whether its start and its end are brought to the outline.
+    pub extend: [bool; 2],
+    /// From the line to the band.
+    pub offset: f32,
+    /// The offset is to the far side of the band, its width within it.
+    pub within: bool,
+    /// How far off the cloth.
+    pub lift: f32,
+    pub sides: Sides,
+}
 words!(
     Face { Front = "front", Back = "back", Both = "both" }
 );
@@ -433,15 +502,18 @@ pub struct Trims {
     pub snap_styles: Vec<SnapStyle>,
     pub stitch_styles: Vec<StitchStyle>,
     pub zip_styles: Vec<ZipStyle>,
+    pub pucker_styles: Vec<PuckerStyle>,
     pub fasteners: Vec<Fastener>,
     pub stitches: Vec<Topstitch>,
     pub pipings: Vec<Piping>,
     pub bindings: Vec<Binding>,
     pub zippers: Vec<Zipper>,
+    pub puckers: Vec<Pucker>,
     /// Kinds not shown: buttons in the fitting room, piping in it, topstitches on the table.
     pub hide_buttons: bool,
     pub hide_piping: bool,
     pub hide_stitches: bool,
+    pub hide_puckers: bool,
 }
 
 impl Default for Trims {
@@ -452,14 +524,17 @@ impl Default for Trims {
             snap_styles: vec![SnapStyle::new(0, "Default Snap")],
             stitch_styles: vec![StitchStyle::new(0, "Default Topstitch")],
             zip_styles: vec![ZipStyle::new(0, "Default Zipper")],
+            pucker_styles: vec![PuckerStyle::new(0, "Default Puckering")],
             fasteners: Vec::new(),
             stitches: Vec::new(),
             pipings: Vec::new(),
             bindings: Vec::new(),
             zippers: Vec::new(),
+            puckers: Vec::new(),
             hide_buttons: false,
             hide_piping: false,
             hide_stitches: false,
+            hide_puckers: false,
         }
     }
 }
@@ -477,6 +552,9 @@ pub mod ranges {
     pub const STITCH_SPACE: (f32, f32) = (-20.0, 100.0);
     pub const STITCH_THREAD: (f32, f32) = (0.05, 5.0);
     pub const STITCH_WIDTH: (f32, f32) = (0.5, 30.0);
+    pub const PUCKER_WIDTH: (f32, f32) = (2.0, 60.0);
+    pub const PUCKER_DENSITY: (f32, f32) = (2.0, 60.0);
+    pub const PUCKER_INTENSITY: (f32, f32) = (0.05, 5.0);
     pub const ROWS: (f32, f32) = (1.0, 10.0);
     pub const ROW_GAP: (f32, f32) = (0.2, 100.0);
     pub const OFFSET: (f32, f32) = (0.0, 200.0);
@@ -718,6 +796,8 @@ impl Trims {
                 x.tape_color = more[0].unwrap_or(x.tape_color);
                 x.pull_color = more[1].unwrap_or(x.pull_color);
             }),
+            // Puckering takes the colour of the cloth it is on.
+            StyleKind::Pucker => {}
         }
     }
 
@@ -735,6 +815,10 @@ impl Trims {
 
     pub fn stitch_style(&self, id: Id) -> &StitchStyle {
         self.stitch_styles.iter().find(|s| s.id == id).unwrap_or(&self.stitch_styles[0])
+    }
+
+    pub fn pucker_style(&self, id: Id) -> &PuckerStyle {
+        self.pucker_styles.iter().find(|s| s.id == id).unwrap_or(&self.pucker_styles[0])
     }
 
     pub fn zip_style(&self, id: Id) -> &ZipStyle {
@@ -814,6 +898,7 @@ impl Trims {
             StyleKind::Snap => self.snap_styles.iter().map(|s| s.id).collect(),
             StyleKind::Stitch => self.stitch_styles.iter().map(|s| s.id).collect(),
             StyleKind::Zip => self.zip_styles.iter().map(|s| s.id).collect(),
+            StyleKind::Pucker => self.pucker_styles.iter().map(|s| s.id).collect(),
         }
     }
 
@@ -825,6 +910,7 @@ impl Trims {
                     + self.bindings.iter().filter(|b| b.stitch == Some(id)).count()
             }
             StyleKind::Zip => self.zippers.iter().filter(|z| z.style == id).count(),
+            StyleKind::Pucker => self.puckers.iter().filter(|x| x.style == id).count(),
             _ => self.fasteners.iter().filter(|f| f.part.style_kind() == kind && f.style == id).count(),
         }
     }
@@ -838,6 +924,7 @@ impl Trims {
             .map(|s| &mut s.run)
             .chain(self.pipings.iter_mut().map(|p| &mut p.run))
             .chain(self.bindings.iter_mut().map(|b| &mut b.run))
+            .chain(self.puckers.iter_mut().map(|x| &mut x.run))
             .chain(halves)
     }
 
@@ -849,6 +936,7 @@ impl Trims {
         self.stitches.retain(|s| alive(&s.run));
         self.pipings.retain(|p| alive(&p.run));
         self.bindings.retain(|b| alive(&b.run));
+        self.puckers.retain(|x| alive(&x.run));
         self.zippers.retain(|z| alive(&z.a) && alive(&z.b));
         self.fasteners.retain(|f| piece(f.pattern).is_some());
         for f in self.fasteners.iter_mut() {
@@ -897,6 +985,18 @@ impl Trims {
         }
         for p in self.pipings.iter_mut().filter(|p| p.run.pattern == pattern) {
             p.run.mirror(renamed);
+        }
+        for x in self.puckers.iter_mut().filter(|x| x.run.pattern == pattern) {
+            if x.run.mirror(renamed) {
+                x.extend.swap(0, 1);
+            } else {
+                // An open line inside keeps its way, so what was on its left is on its right.
+                x.sides = match x.sides {
+                    Sides::One => Sides::Other,
+                    Sides::Other => Sides::One,
+                    Sides::Both => Sides::Both,
+                };
+            }
         }
         for b in self.bindings.iter_mut().filter(|b| b.run.pattern == pattern) {
             b.run.mirror(renamed);
@@ -972,6 +1072,7 @@ impl Trims {
         cut!(stitches);
         cut!(pipings);
         cut!(bindings);
+        cut!(puckers);
     }
 
     pub fn scale(&mut self, pattern: Id, fx: f32, fy: f32) {
@@ -991,6 +1092,7 @@ impl Trims {
         self.stitches.retain(|s| whole(&s.run));
         self.pipings.retain(|p| whole(&p.run));
         self.bindings.retain(|x| whole(&x.run));
+        self.puckers.retain(|x| whole(&x.run));
         self.zippers.retain(|z| whole(&z.a) && whole(&z.b));
         for f in self.fasteners.iter_mut() {
             f.row = f.row.filter(|r| r.point != a.point && r.point != b.point);
@@ -1047,6 +1149,7 @@ impl Trims {
         copy!(stitches);
         copy!(pipings);
         copy!(bindings);
+        copy!(puckers);
     }
 }
 
@@ -1376,6 +1479,23 @@ style_io!(
     }
 );
 
+style_io!(
+    PuckerStyle,
+    |s| |j: Json| j
+        .with("look", Json::str(s.look.key()))
+        .with("width", s.width.into())
+        .with("density", s.density.into())
+        .with("intensity", s.intensity.into())
+        .with("face", Json::str(s.face.key())),
+    |o, d| {
+        look: o.word("look", PuckerLook::from_key, d.look)?,
+        width: o.num("width", ranges::PUCKER_WIDTH, d.width)?,
+        density: o.num("density", ranges::PUCKER_DENSITY, d.density)?,
+        intensity: o.num("intensity", ranges::PUCKER_INTENSITY, d.intensity)?,
+        face: o.word("face", Face::from_key, d.face)?,
+    }
+);
+
 fn fastener_json(f: &Fastener) -> Json {
     Json::obj()
         .with("id", f.id.into())
@@ -1416,6 +1536,7 @@ impl Trims {
             .with("snapStyles", all!(snap_styles, SnapStyle::to_json))
             .with("topstitchStyles", all!(stitch_styles, StitchStyle::to_json))
             .with("zipperStyles", all!(zip_styles, ZipStyle::to_json))
+            .with("puckeringStyles", all!(pucker_styles, PuckerStyle::to_json))
             .with("fasteners", all!(fasteners, fastener_json))
             .with(
                 "topstitches",
@@ -1478,6 +1599,20 @@ impl Trims {
             .with("hideButtons", self.hide_buttons.into())
             .with("hidePiping", self.hide_piping.into())
             .with("hideTopstitches", self.hide_stitches.into())
+            .with("hidePuckering", self.hide_puckers.into())
+            .with(
+                "puckering",
+                all!(puckers, |x| Json::obj()
+                    .with("id", x.id.into())
+                    .with("name", Json::str(&x.name))
+                    .with("run", x.run.to_json())
+                    .with("style", x.style.into())
+                    .with("extend", flags(x.extend))
+                    .with("offset", x.offset.into())
+                    .with("within", x.within.into())
+                    .with("lift", x.lift.into())
+                    .with("sides", Json::str(x.sides.key()))),
+            )
     }
 
     /// Reads it from a project file, trusting nothing. `ids` receives every identifier used, so that
@@ -1515,6 +1650,7 @@ impl Trims {
         styles!(snap_styles, "snapStyles", SnapStyle);
         styles!(stitch_styles, "topstitchStyles", StitchStyle);
         styles!(zip_styles, "zipperStyles", ZipStyle);
+        styles!(pucker_styles, "puckeringStyles", PuckerStyle);
         let style = |t: &Trims, o: &Reader<'_>, key: &str, kind: StyleKind| -> Result<Id, String> {
             match o.json.get(key).map_or(Some(0), Json::as_u32) {
                 Some(id) if t.style_ids(kind).contains(&id) => Ok(id),
@@ -1668,6 +1804,26 @@ impl Trims {
         t.hide_buttons = g.flag("hideButtons", false)?;
         t.hide_piping = g.flag("hidePiping", false)?;
         t.hide_stitches = g.flag("hideTopstitches", false)?;
+        t.hide_puckers = g.flag("hidePuckering", false)?;
+        for o in g.list("puckering", MAX_TRIMS)? {
+            let extend = match o.json.get("extend").map(Json::as_array) {
+                None => [false; 2],
+                Some(Some([a, b])) => [a.as_bool().unwrap_or(false), b.as_bool().unwrap_or(false)],
+                Some(_) => return o.wrong("extend", "is not a pair of true or false"),
+            };
+            t.puckers.push(Pucker {
+                id: o.id("id")?,
+                name: clean_name(&o.text("name")),
+                run: o.run("run", patterns)?,
+                style: style(&t, &o, "style", StyleKind::Pucker)?,
+                extend,
+                offset: o.num("offset", ranges::OFFSET, 0.0)?,
+                within: o.flag("within", false)?,
+                lift: o.num("lift", ranges::LIFT, 0.0)?,
+                sides: o.word("sides", Sides::from_key, Sides::One)?,
+            });
+        }
+        ids.extend(t.puckers.iter().map(|x| x.id));
         Ok(t)
     }
 }
