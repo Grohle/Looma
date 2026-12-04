@@ -196,3 +196,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.design-marks .tape-tied {
+  stroke-dasharray: 10 3;
+}

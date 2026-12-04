@@ -64,6 +64,7 @@ import { chosenGraphics, copyGraphics } from './artwork';
 import { copyFabric, pasteFabric } from './panels/fabrics';
 import { type DesignLayer, designLayer } from './design3d';
 import { type FileJointsLayer, fileJointsLayer } from './panels/skeleton';
+import { type TapesLayer, tapesLayer } from './tapes3d';
 import { installColorWindow } from './panels/colors';
 import { takesMaps } from './panels/maptype';
 import { View2d } from './view2d';
@@ -135,6 +136,7 @@ async function boot(): Promise<void> {
   let windMarks: Node | null = null;
   let designing: DesignLayer | null = null;
   let ownJoints: FileJointsLayer | null = null;
+  let taping: TapesLayer | null = null;
   let finderNodes: Node[] = [];
   let finderOpen = false;
   try {
@@ -318,6 +320,8 @@ async function boot(): Promise<void> {
   const grab = (ray: Ray): Hold | null => {
     if (!view3d) return null;
     if (stage?.click(ray)) return { move: () => undefined, end: () => undefined };
+    const taped = taping?.grab(ray);
+    if (taped !== undefined) return taped;
     const drawn = designing?.grab(ray);
     if (drawn !== undefined) return drawn;
     const own = overlay?.grab(ray);
@@ -387,6 +391,8 @@ async function boot(): Promise<void> {
     joints = jointsLayer(app, view);
     ownJoints = fileJointsLayer(app, view);
     const theirs = ownJoints;
+    taping = tapesLayer(app, view, () => showCloth(true));
+    const tapeMarks = taping;
     const threads = sewingLayer(app, view, askLength);
     sewing = threads;
     designing = designLayer(app, view, () => showCloth(true));
@@ -397,12 +403,14 @@ async function boot(): Promise<void> {
       drawn?.();
       marks.draw();
       theirs.draw();
+      tapeMarks.draw();
       threads.draw();
       lines.draw();
       held.draw();
     };
     view.onHover = (ray) => {
       over.hover(ray);
+      tapeMarks.hover(ray);
       threads.hover(ray);
       lines.hover(ray);
     };
@@ -465,6 +473,7 @@ async function boot(): Promise<void> {
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d), view2d.drafts.node);
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null, windMarks ?? null);
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, ownJoints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, ownJoints?.node ?? null, taping?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(

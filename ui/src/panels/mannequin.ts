@@ -9,6 +9,7 @@ import { t } from '../strings';
 import { formatLength, lengthField } from './inspector';
 import { sizeTable } from './size-table';
 import { fileJoints, rolesPart } from './skeleton';
+import { tapesPart } from '../tapes3d';
 
 /** Parts a person folded open stay open while the panel is drawn again. */
 const open = new Set<string>(['pose', 'convert']);
@@ -40,6 +41,7 @@ export function mannequinParts(app: App): HTMLElement {
     posable ? part('joints', t('joint.title'), () => joints(app)) : null,
     posable ? part('motion', t('motion.title'), () => motion(app)) : null,
     imported ? null : part('details', t('detail.title'), () => details(app)),
+    part('tapes', t('tapes.title'), () => tapesPart(app)),
     part('table', t('table.title'), () => sizeTable(app)),
     part('looks', t('looks.title'), () => looks(app)),
     part('skin', t('skin.title'), () => skin(app)),

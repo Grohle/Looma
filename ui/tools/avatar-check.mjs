@@ -347,6 +347,66 @@ async function main() {
       await picture(`hair-shoes-${view}`);
     }
 
+    // Tapes on the mannequin: round the waist, along a thigh, picked and deleted, a skirt's waist tied on.
+    await open('block=skirt&lang=en&theme=dark&layout=room&view=front');
+    await run("document.querySelector('.view-room .ov-tl [aria-label=\"Show joints\"]').click()");
+    await sleep(300);
+    const mark = (key) => run(`const e = document.querySelector('.joint[data-joint="${key}"]'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];`);
+    const at = {};
+    for (const k of ['waist', 'hips', 'left-thigh', 'left-knee', 'chest']) at[k] = await mark(k);
+    await run("document.querySelector('.view-room .ov-tl [aria-label=\"Show joints\"]').click()");
+    await sleep(200);
+    const clickAt = async ([x, y]) => {
+      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
+      await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 });
+      await sleep(150);
+    };
+    const tapeRows = () => count('[data-tape-row]');
+    await unfold('tapes');
+    await run(`document.querySelector('[data-tape-tool="linear"]').click()`);
+    await sleep(200);
+    const th = at['left-thigh'];
+    const kn = at['left-knee'];
+    for (const p of [[th[0] + 10, th[1] + 40], [kn[0] + 10, (th[1] + kn[1]) / 2], [kn[0] + 10, kn[1] - 30]]) await clickAt(p);
+    await clickAt([kn[0] + 10, kn[1] - 30]);
+    await sleep(400);
+    check('a tape along clicked points', (await tapeRows()) === 1, String(await tapeRows()));
+    await run(`document.querySelector('[data-tape-tool="ring"]').click()`);
+    await sleep(200);
+    const chest = at.chest;
+    for (const p of [[chest[0], chest[1] + 15], [chest[0] + 40, chest[1] + 15], [chest[0], chest[1] + 15]]) await clickAt(p);
+    await sleep(400);
+    check('a tape round the body in three clicks', (await tapeRows()) === 2, String(await tapeRows()));
+    const lengths = await run(`return [...document.querySelectorAll('[data-tape-row] .chip')].map((b) => parseFloat(b.textContent.split('·')[1]))`);
+    check('its length is about a girth of the body there', lengths[1] > 55 && lengths[1] < 110, String(lengths));
+    await picture('tapes');
+    // Picked and deleted, the one along the thigh.
+    await run(`document.querySelector('[data-tape-tool="edit"]').click()`);
+    await sleep(200);
+    await clickAt([kn[0] + 10, (th[1] + kn[1]) / 2]);
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Delete', code: 'Delete' });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Delete', code: 'Delete' });
+    await sleep(400);
+    check('a tape picked on the body is deleted', (await tapeRows()) === 1, String(await tapeRows()));
+    // The skirt's waist, then the tape: tied.
+    await run(`document.querySelector('[data-tape-tool="attach"]').click()`);
+    await sleep(200);
+    const waist = at.waist;
+    const ties = () => run(`return [...document.querySelectorAll('[data-part="tapes"] button')].filter((b) => b.textContent.trim() === 'Let go').length`);
+    let tied = 0;
+    for (let dy = -70; dy <= 60 && tied === 0; dy += 5) {
+      await clickAt([waist[0] + 5, waist[1] + dy]);
+      if (!(await run(`return document.querySelector('[data-tape-hint="attach"]')?.textContent.startsWith('Now') ?? false`))) continue;
+      await clickAt([chest[0], chest[1] + 15]);
+      tied = await ties();
+    }
+    check('a line of the skirt is tied to the tape', tied === 1, String(tied));
+    await picture('tied');
+    await run(`[...document.querySelectorAll('[data-part="tapes"] button')].find((b) => b.textContent.trim() === 'Let go')?.click()`);
+    await sleep(400);
+    check('and let go', (await ties()) === 0, String(await ties()));
+
     // A body from a file, given a skeleton, posed.
     if (existsSync(cli)) {
       const scan = scannedBody();
