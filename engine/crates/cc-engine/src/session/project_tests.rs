@@ -62,7 +62,26 @@ fn survives(s: &Session) {
     let mut back = Session::new();
     back.load(&text).unwrap_or_else(|e| panic!("{e}"));
     assert_eq!(back.doc, s.doc);
-    assert_eq!(back.project_text(), text);
+    // The cloth is kept in millimetres and simulated in metres: read and written again, where it hangs
+    // may move by the last bit of a number, and by nothing more.
+    let again = back.project_text();
+    let (_, was) = cc_core::project::read_with(&text).unwrap();
+    let (_, now) = cc_core::project::read_with(&again).unwrap();
+    match (was, now) {
+        (Some(a), Some(b)) => {
+            assert_eq!(
+                (a.triangles, a.checksum, a.positions.len()),
+                (b.triangles, b.checksum, b.positions.len())
+            );
+            assert!(a.positions.iter().zip(&b.positions).all(|(p, q)| p.distance(*q) < 1e-3));
+            let still = |t: &str| {
+                t.split('\n').filter(|l| !l.contains("\"positions\"")).collect::<Vec<_>>().join("\n")
+            };
+            assert_eq!(still(&again), still(&text));
+        }
+        (None, None) => assert_eq!(again, text),
+        _ => panic!("the drape was lost or appeared"),
+    }
 }
 
 #[test]

@@ -322,8 +322,9 @@
   .view-room .view-title {
     display: none;
   }
+  /* The tools of the room take two rows here: the axes stand under both. */
   .navigator {
-    top: calc(var(--control-lg) + var(--s5) + var(--s2));
+    top: calc(2 * var(--control-lg) + var(--s5) + var(--s3));
   }
 }
 
