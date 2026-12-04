@@ -377,8 +377,9 @@ async function main() {
     // ---- the colour window and its palettes
     writeFileSync(join(out, 'autumn.gpl'), 'GIMP Palette\nName: Autumn\n150 60 30 Rust\n200 150 60 Mustard\n');
     await press('.panel-left .list-row .row-name', 'Cotton');
+    await sleep(500);
     const chipAt = await run("const r = [...document.querySelectorAll('.panel-right .field')].find((e) => e.querySelector('.field-label').textContent === 'Colour').querySelector('input[type=color]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];");
-    await sleep(300);
+    await run("document.activeElement?.blur()");
     await click(chipAt);
     await until('the colour window opens', "return !!document.querySelector('.color-window')");
     check('a colour chip opens the colour window', await run("return !!document.querySelector('.color-window')"));
@@ -527,6 +528,49 @@ async function main() {
     await sleep(300);
     check('a picture dropped on a fabric of the list asks too', await run("return !!document.querySelector('.map-type-window')"));
     await press('.map-type-window .btn', 'Cancel');
+
+    // ---- the texture generator
+    writeFileSync(join(out, 'photo.png'), png(200, 160, (x, y) => {
+      const v = Math.round(255 * Math.max(0, Math.min(1, (0.5 + 0.25 * Math.sin((x * 2 * Math.PI) / 37) + 0.2 * Math.cos((y * 2 * Math.PI) / 23)) * (0.55 + (0.45 * x) / 200))));
+      return [v, Math.round(v * 0.8), Math.round(v * 0.6), 255];
+    }));
+    await press('.panel-right .btn', 'Texture generator…');
+    check('the texture generator opens and says how to start', /Open a photograph/.test(await run("return document.querySelector('.generator-window').textContent")));
+    next = ['photo.png'];
+    await press('.generator-window .btn', 'Open…');
+    await sleep(500);
+    const genInfo = () => run("return document.querySelector('.generator-info').textContent");
+    check('the photograph opens with its size and resolution', /200 × 160 px at 150 ppi/.test(await genInfo()), await genInfo());
+    // A box from (40, 30) to (80, 56) of the photograph.
+    const onPhoto = await run("const c = document.querySelector('.generator-source'); const r = c.getBoundingClientRect(); const k = Math.min(c.clientWidth / 200, c.clientHeight / 160); const ox = (c.clientWidth - 200 * k) / 2, oy = (c.clientHeight - 160 * k) / 2; return [r.left + ox, r.top + oy, k];");
+    const onBox = (x, y) => [onPhoto[0] + x * onPhoto[2] + 0.2, onPhoto[1] + y * onPhoto[2] + 0.2];
+    await drag(onBox(40, 30), onBox(80, 56));
+    await sleep(300);
+    check('a box round the repeat finds its true size', /repeat 37 × 23 px/.test(await genInfo()), await genInfo());
+    const previewOf = () => run("return document.querySelector('.generator-preview').toDataURL().length");
+    const withGrid = await previewOf();
+    await run("[...document.querySelectorAll('.generator-window .field')].find((e) => e.querySelector('.field-label').textContent === 'Show the repeat grid').querySelector('[role=switch]').click()");
+    await sleep(200);
+    check('the repeat grid can be hidden', (await previewOf()) !== withGrid);
+    await run("const s = [...document.querySelectorAll('.generator-window .field')].find((e) => e.querySelector('.field-label').textContent === 'Way').querySelector('select'); s.selectedIndex = 1; s.dispatchEvent(new Event('change'));");
+    await sleep(300);
+    check('by hand the box is taken as it is', /repeat 40 × 26 px/.test(await genInfo()), await genInfo());
+    await run("const s = [...document.querySelectorAll('.generator-window .field')].find((e) => e.querySelector('.field-label').textContent === 'Way').querySelector('select'); s.selectedIndex = 0; s.dispatchEvent(new Event('change'));");
+    await sleep(300);
+    await run("[...document.querySelectorAll('.generator-window .field')].find((e) => e.querySelector('.field-label').textContent === 'Make a normal map too').querySelector('[role=switch]').click()");
+    await sleep(300);
+    await picture('generator');
+    const keptGen = await run('return window.kept.length');
+    await press('.generator-window .btn', 'Save…');
+    await sleep(500);
+    const zipped = await run('const b = await window.kept.at(-1).arrayBuffer(); return [...new Uint8Array(b).slice(0, 2)];');
+    check('the texture and its normal map are saved together', (await run('return window.kept.length')) === keptGen + 1 && zipped[0] === 0x50 && zipped[1] === 0x4b);
+    await press('.generator-window .btn', 'Apply and close');
+    await sleep(400);
+    const mapNames = await run("return [...document.querySelectorAll('.panel-right .map-field select')].map((s) => s.selectedOptions[0]?.textContent).join('|')");
+    check('applied, the fabric wears the texture and its relief', mapNames.startsWith('photo_COL.png|photo_NRM.png'), mapNames);
+    check('as large as the part of the photograph it came from', Math.abs(Number(await value('Width')) - (37 / 150) * 2.54) < 0.05, await value('Width'));
+    check('the photograph itself is not kept', !(await run("return [...[...document.querySelectorAll('.panel-right .map-field select')][0].options].some((o) => o.textContent === 'photo.png')")));
 
     // ---- the fabric library
     const fabricCount = () => run("return Number([...document.querySelectorAll('.panel-left .tab')].find((x) => x.querySelector('.tab-name').textContent === 'Fabrics').querySelector('.count').textContent)");

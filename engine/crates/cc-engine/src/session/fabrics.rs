@@ -15,6 +15,7 @@ mod measured;
 mod pieces;
 mod relief;
 mod roll;
+mod seamless;
 mod uv;
 
 use super::seeing::Run;
@@ -37,6 +38,7 @@ pub use files::PARTS;
 pub use graphics::ORDERS;
 pub use looks::SIDES;
 pub use pieces::AXES;
+pub use seamless::{KINDS as SEAMLESS_KINDS, MAPS as SEAMLESS_MAPS};
 pub use uv::TILES;
 
 pub(super) fn ok() -> CommandResult {
@@ -103,6 +105,7 @@ impl Session {
                     .query_shelf(id, a)
                     .or_else(|| self.query_roll(id, a))
                     .or_else(|| self.query_colors(id, a))
+                    .or_else(|| self.query_seamless(id, a))
                     .or_else(|| self.query_graphics(id, a))
                     .or_else(|| self.query_uv(id, a))
             }
