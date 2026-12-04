@@ -35,6 +35,8 @@ pub struct Document {
     /// Pictures, graphics and how the designs of the fabrics lie. See `artwork`.
     pub artwork: crate::artwork::Artwork,
     pub stage: crate::stage::Stage,
+    /// The wind that blows on the cloth while it is simulated, one controller at a time.
+    pub wind: Vec<crate::wind::Wind>,
     /// What is drawn in three dimensions, how pieces start there, and drafts.
     pub design: crate::design::Design,
     pub avatar: Avatar,
@@ -941,6 +943,9 @@ pub struct SimSettings {
     pub collision_gap: f32,
     /// Fraction of speed the cloth loses per second to the air, 0 to 1.
     pub air_damping: f32,
+    /// Whether the floor stops the cloth, and how high the floor is, in millimetres.
+    pub ground: bool,
+    pub ground_height: f32,
     /// Pieces made much stiffer for a while, whatever their fabric, so that they fold where their
     /// lines say and come apart when they lie tangled.
     pub strengthened: Vec<Id>,
@@ -959,6 +964,8 @@ impl Default for SimSettings {
             substeps: 12,
             collision_gap: 3.0,
             air_damping: 0.35,
+            ground: true,
+            ground_height: 0.0,
             strengthened: Vec::new(),
             held_out: Vec::new(),
             muted: Vec::new(),
@@ -976,6 +983,8 @@ pub mod limits {
     pub const MAX_PINS: usize = 2_000;
     pub const THREADS: (f32, f32) = (1.0, 200.0);
     pub const COLLISION_GAP: (f32, f32) = (0.5, 20.0);
+    /// How high or low the floor of the room may be, in millimetres.
+    pub const GROUND_HEIGHT: (f32, f32) = (-2000.0, 2000.0);
     pub const FABRIC_WEIGHT: (f32, f32) = (10.0, 2000.0);
     pub const FABRIC_THICKNESS: (f32, f32) = (0.05, 20.0);
     /// A pattern coordinate, in millimetres: ten metres either way.
@@ -1012,6 +1021,7 @@ impl Document {
             more: Default::default(),
             artwork: Default::default(),
             stage: Default::default(),
+            wind: Default::default(),
             design: Default::default(),
             avatar: Avatar::preset(Body::Female),
             sim: SimSettings::default(),

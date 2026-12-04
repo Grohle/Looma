@@ -8,16 +8,22 @@ use crate::registry::{self, UNITS};
 use cc_core::doc::Unit;
 use cc_core::json::Json;
 
+use registry::{CURRENCIES, LANGUAGES, SMOOTHING};
+
 pub const THEMES: &[&str] = &["dark", "light", "system"];
 pub const GIZMOS: &[&str] = &["one", "divided"];
 pub const AXES: &[&str] = &["room", "piece", "screen"];
 /// Whose way of moving the view with the mouse: Looma's, or those of two known programs.
 pub const NAVIGATION: &[&str] = &["looma", "maya", "3ds-max"];
+/// The combinations that can be given to turning, moving sideways and zooming. See `registry::BINDINGS`.
+pub const BINDINGS: &[&str] = crate::registry::BINDINGS;
 const MAX_SHORTCUTS: usize = 500;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Preferences {
     theme: usize,
+    /// The language the interface itself is written in; none is whatever the browser speaks.
+    language: Option<usize>,
     /// The unit new garments are shown in; none leaves the garment's own.
     unit: Option<usize>,
     /// Decimals of the lengths shown, for millimetres, centimetres and inches.
@@ -41,6 +47,17 @@ pub struct Preferences {
     /// Pieces put on an arrangement point stay flat unless they are told otherwise.
     pub flat: bool,
     navigation: usize,
+    /// The combinations that turn the room, move it sideways and zoom, when they are not the
+    /// preset's own.
+    rotate: Option<usize>,
+    pan: Option<usize>,
+    zoom: Option<usize>,
+    /// Pixels per point the views draw with: 1 is the display's own sharpness.
+    antialias: usize,
+    /// What the bill of materials counts its money in.
+    currency: usize,
+    /// Whether folding a piece in the room gives its line the same fold angle.
+    pub sync_fold: bool,
     /// Functions and the keys a person gave them; no keys is a function without any.
     shortcuts: Vec<(String, String)>,
 }
@@ -49,6 +66,7 @@ impl Default for Preferences {
     fn default() -> Preferences {
         Preferences {
             theme: 2,
+            language: None,
             unit: None,
             decimals: [0, 1, 2],
             step_table: 1.0,
@@ -64,6 +82,12 @@ impl Default for Preferences {
             point_size: 12.0,
             flat: false,
             navigation: 0,
+            rotate: None,
+            pan: None,
+            zoom: None,
+            antialias: 0,
+            currency: 0,
+            sync_fold: true,
             shortcuts: Vec::new(),
         }
     }
@@ -84,6 +108,7 @@ impl Preferences {
         });
         Json::obj()
             .with("theme", Json::str(THEMES[self.theme]))
+            .with("language", self.language.map_or(Json::Null, |l| Json::str(LANGUAGES[l])))
             .with("unit", self.unit.map_or(Json::Null, |u| Json::str(UNITS[u])))
             .with("decimals", Json::Arr(self.decimals.iter().map(|&d| d.into()).collect()))
             .with("step_table", Json::f32(self.step_table))
@@ -99,6 +124,12 @@ impl Preferences {
             .with("point_size", Json::f32(self.point_size))
             .with("flat", self.flat.into())
             .with("navigation", Json::str(NAVIGATION[self.navigation]))
+            .with("rotate", self.rotate.map_or(Json::Null, |r| Json::str(BINDINGS[r])))
+            .with("pan", self.pan.map_or(Json::Null, |r| Json::str(BINDINGS[r])))
+            .with("zoom", self.zoom.map_or(Json::Null, |r| Json::str(BINDINGS[r])))
+            .with("antialias", Json::str(SMOOTHING[self.antialias]))
+            .with("currency", Json::str(CURRENCIES[self.currency]))
+            .with("sync_fold", self.sync_fold.into())
             .with("shortcuts", Json::Arr(keys.collect()))
     }
 }
@@ -148,6 +179,9 @@ impl Session {
             self.seeing.preferences.clone()
         };
         p.theme = super::word(a, "theme", THEMES)?.unwrap_or(p.theme);
+        if let Some(l) = super::word(a, "language", LANGUAGES)? {
+            p.language = Some(l);
+        }
         p.unit = super::word(a, "unit", UNITS)?.or(p.unit);
         if let Some(d) = a.integer("decimals", 0, 5)? {
             // For the unit given with it, or the one in use.
@@ -171,6 +205,15 @@ impl Session {
         p.point_size = a.number("point_size", 4.0, 40.0)?.unwrap_or(p.point_size);
         p.flat = a.flag("flat")?.unwrap_or(p.flat);
         p.navigation = super::word(a, "navigation", NAVIGATION)?.unwrap_or(p.navigation);
+        // A combination given takes the place of the preset's own; 'preset' gives it back.
+        for (name, into) in [("rotate", &mut p.rotate), ("pan", &mut p.pan), ("zoom", &mut p.zoom)] {
+            if let Some(word) = a.choice(name)? {
+                *into = (word != "preset").then(|| BINDINGS.iter().position(|b| *b == word).unwrap_or(0));
+            }
+        }
+        p.antialias = super::word(a, "antialias", SMOOTHING)?.unwrap_or(p.antialias);
+        p.currency = super::word(a, "currency", CURRENCIES)?.unwrap_or(p.currency);
+        p.sync_fold = a.flag("sync_fold")?.unwrap_or(p.sync_fold);
         self.seeing.preferences = p;
         Ok(self.seeing.preferences.to_json())
     }

@@ -567,6 +567,8 @@ pub fn sim_json(s: &SimSettings) -> Json {
         .with("selfCollision", s.self_collision.into())
         .with("collisionGap", s.collision_gap.into())
         .with("airDamping", s.air_damping.into())
+        .with("ground", s.ground.into())
+        .with("groundHeight", s.ground_height.into())
         .with("strengthened", Json::Arr(s.strengthened.iter().map(|&id| id.into()).collect()))
         .with("heldOut", Json::Arr(s.held_out.iter().map(|&id| id.into()).collect()))
         .with("muted", Json::Arr(s.muted.iter().map(|&id| id.into()).collect()))
@@ -599,6 +601,7 @@ fn described(doc: &Document) -> Json {
         .with("simulation", sim_json(&doc.sim))
         .with("trims", doc.trims.to_json())
         .with("production", doc.production.to_json())
+        .with("wind", crate::wind::to_json(&doc.wind))
         .with("more", doc.more.to_json())
         .with("artwork", doc.artwork.to_json(false))
         .with("design", doc.design.to_json(false))
@@ -639,6 +642,7 @@ pub fn garment_json(doc: &Document, drape: Option<&Drape>) -> Json {
 pub(crate) fn read_garment(json: &Json, nested: bool) -> Result<(Document, Option<Drape>), ProjectError> {
     let mut doc = read_document(json)?;
     crate::stage::Stage::read(json.get("stage"), &mut doc, nested)?;
+    doc.wind = crate::wind::read(json.get("wind"), "garment.wind")?;
     Ok((doc, json.get("drape").and_then(Drape::read)))
 }
 
@@ -1195,6 +1199,7 @@ pub fn read_document(json: &Json) -> Result<Document, ProjectError> {
         more,
         artwork,
         stage: Default::default(),
+        wind: Default::default(),
         design,
         avatar,
         sim,
@@ -1461,6 +1466,13 @@ fn read_sim(o: &Obj<'_>) -> Result<SimSettings, ProjectError> {
             base.collision_gap,
         )?,
         air_damping: o.num_or("airDamping", 0.0, 1.0, base.air_damping)?,
+        ground: o.flag_or("ground", true)?,
+        ground_height: o.num_or(
+            "groundHeight",
+            limits::GROUND_HEIGHT.0,
+            limits::GROUND_HEIGHT.1,
+            base.ground_height,
+        )?,
         strengthened: read_ids(o, "strengthened")?,
         held_out: read_ids(o, "heldOut")?,
         muted: read_ids(o, "muted")?,

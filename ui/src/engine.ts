@@ -375,6 +375,28 @@ export interface GarmentData {
   more: MoreData;
   artwork: ArtworkData;
   stage: StageData;
+  /** The wind controllers of the room, as the engine keeps them. */
+  wind: WindData[];
+}
+
+/** One wind controller: what blows on the cloth while it is simulated. */
+export interface WindData {
+  id: number;
+  name: string;
+  kind: 'spherical' | 'planar';
+  on: boolean;
+  x: number;
+  y: number;
+  z: number;
+  /** The one way a planar wind blows: round from the front, and up or down, in degrees. */
+  turn: number;
+  tilt: number;
+  strength: number;
+  decay: number;
+  frequency: number;
+  turbulence: number;
+  /** How far it reaches in millimetres; null is the whole room. */
+  reach: number | null;
 }
 
 export interface ClothInfo {

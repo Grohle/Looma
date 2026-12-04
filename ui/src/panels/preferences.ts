@@ -12,6 +12,8 @@ import { fold, modal } from './palette';
 
 const KEY = 'looma-preferences';
 const LOOK_KEY = 'looma-view';
+/** The combinations a way of moving the view can be given, as the engine takes them. */
+const BINDINGS = ['preset', 'left', 'middle', 'right', 'shift-left', 'ctrl-left', 'alt-left', 'shift-middle', 'ctrl-middle', 'alt-middle', 'shift-right', 'ctrl-right', 'alt-right'] as const;
 
 function kept(key: string): Record<string, unknown> | null {
   try {
@@ -104,6 +106,10 @@ export function openPreferences(app: App, functions: KeyFunction[], autosave: Au
 
   const set = (args: Record<string, unknown>) => {
     app.run('session.preferences', args);
+    render();
+  };
+  const setTable = (args: Record<string, unknown>) => {
+    app.run('table.settings', args);
     render();
   };
   let query = '';
@@ -203,6 +209,8 @@ export function openPreferences(app: App, functions: KeyFunction[], autosave: Au
           set({ unit });
         })),
         ...units.map((unit, i) => field(t('prefs.decimals', { unit }), numberField(p.decimals[i as 0]!, { min: 0, max: 5 }, (decimals) => set({ decimals, decimals_of: unit })))),
+        field(t('prefs.sharpness'), select(words(['1', '2', '4'] as const, (v) => v), p.antialias, (antialias) => set({ antialias })), t('prefs.sharpnessHint')),
+        field(t('prefs.currency'), select((['none', 'usd', 'eur', 'gbp', 'jpy', 'cny', 'inr', 'brl'] as const).map((v) => ({ value: v, label: v === 'none' ? t('prefs.currency.none') : v.toUpperCase() })), p.currency, (currency) => set({ currency }))),
       ),
       section(
         t('prefs.moving'),
@@ -211,11 +219,20 @@ export function openPreferences(app: App, functions: KeyFunction[], autosave: Au
         field(t('prefs.gizmo'), select(words(['one', 'divided'] as const, (v) => t(`gizmo.${v}`)), p.gizmo, (gizmo) => set({ gizmo }))),
         field(t('arrange.axes'), select(words(['room', 'piece', 'screen'] as const, (v) => t(`axes.${v}`)), p.axes, (axes) => set({ axes }))),
         field(t('prefs.navigation'), select(words(['looma', 'maya', '3ds-max'] as const, (v) => ({ looma: 'Looma', maya: 'Maya', '3ds-max': '3ds Max' })[v]), p.navigation, (navigation) => set({ navigation }))),
+        field(t('prefs.rotate'), select(words(BINDINGS, (v) => t(`prefs.binding.${v}`)), (p.rotate ?? 'preset') as (typeof BINDINGS)[number], (rotate) => set({ rotate }))),
+        field(t('prefs.pan'), select(words(BINDINGS, (v) => t(`prefs.binding.${v}`)), (p.pan ?? 'preset') as (typeof BINDINGS)[number], (pan) => set({ pan }))),
+        field(t('prefs.zoom'), select(words(BINDINGS, (v) => t(`prefs.binding.${v}`)), (p.zoom ?? 'preset') as (typeof BINDINGS)[number], (zoom) => set({ zoom }))),
+        field(t('prefs.syncFold'), toggle(p.sync_fold, (sync_fold) => set({ sync_fold }), t('prefs.syncFold'))),
         field(t('prefs.focus'), toggle(p.focus, (focus) => set({ focus }), t('prefs.focus'))),
         p.focus ? field(t('prefs.unfocus'), toggle(p.unfocus, (unfocus) => set({ unfocus }), t('prefs.unfocus'))) : null,
         field(t('prefs.viewDistance'), numberField(p.view_distance ?? 0, { min: 0, max: 50000, unit: 'mm' }, (view_distance) => set({ view_distance }))),
         field(t('prefs.pointSize'), numberField(p.point_size, { min: 4, max: 40, unit: 'px' }, (point_size) => set({ point_size }))),
         field(t('prefs.flat'), toggle(p.flat, (flat) => set({ flat }), t('prefs.flat'))),
+      ),
+      section(
+        t('prefs.table'),
+        field(t('prefs.snapPattern'), toggle(app.state.table.snap_pattern, (snap_pattern) => setTable({ snap_pattern }), t('prefs.snapPatternHint'))),
+        field(t('prefs.smartGuide'), toggle(app.state.table.smart_guide, (smart_guide) => setTable({ smart_guide }), t('prefs.smartGuideHint'))),
       ),
       section(
         t('prefs.autosave'),

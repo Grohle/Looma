@@ -37,6 +37,8 @@ pub mod library;
 mod modular;
 mod pattern_info;
 mod picking;
+#[cfg(test)]
+mod prefs_tests;
 pub(crate) mod production;
 #[cfg(test)]
 mod project_tests;
@@ -51,6 +53,7 @@ mod tacks;
 mod trims;
 mod twins;
 pub(crate) mod wares;
+mod wind;
 
 struct Entry {
     doc: Document,
@@ -1462,6 +1465,12 @@ impl Session {
                 if let Some(v) = a.number("air_damping", 0.0, 1.0)? {
                     s.air_damping = v;
                 }
+                s.ground = a.flag("ground")?.unwrap_or(s.ground);
+                if let Some(v) =
+                    a.number("ground_height", limits::GROUND_HEIGHT.0, limits::GROUND_HEIGHT.1)?
+                {
+                    s.ground_height = v;
+                }
                 ok()
             }
             other => self
@@ -1486,6 +1495,7 @@ impl Session {
                 .or_else(|| self.edit_fabrics(other, a))
                 .or_else(|| self.edit_stage(other, a))
                 .or_else(|| self.edit_design(other, a))
+                .or_else(|| self.edit_wind(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),
@@ -1682,6 +1692,7 @@ impl Session {
                 .or_else(|| self.query_fabrics(other, a))
                 .or_else(|| self.query_stage(other, a))
                 .or_else(|| self.query_design(other, a))
+                .or_else(|| self.query_wind(other, a))
                 .unwrap_or_else(|| {
                     Err(CommandError::new("unknown-command", format!("'{other}' has no handler")))
                 }),

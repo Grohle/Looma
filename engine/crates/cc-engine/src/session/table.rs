@@ -52,6 +52,10 @@ pub struct Table {
     /// What the pointer is drawn to: the grid, the points of other pieces, the points and lines of the
     /// piece being worked on.
     pub snap_grid: bool,
+    /// The pointer is drawn to the points and the lines of the pieces while shapes and seams are drawn.
+    pub snap_pattern: bool,
+    /// Temporary guides through nearby points while drawing and moving, and what is drawn follows them.
+    pub smart_guide: bool,
     /// The table moves by itself when something is drawn or dragged to its edge.
     pub pan: bool,
     /// The rulers' own unit; none is the garment's.
@@ -75,6 +79,8 @@ impl Default for Table {
             step: 10.0,
             adapt: true,
             snap_grid: false,
+            snap_pattern: true,
+            smart_guide: true,
             pan: true,
             unit: None,
             origin: Vec2::ZERO,
@@ -107,6 +113,8 @@ impl Table {
             .with("grid", Json::f32(self.step))
             .with("adapt", self.adapt.into())
             .with("snap_grid", self.snap_grid.into())
+            .with("snap_pattern", self.snap_pattern.into())
+            .with("smart_guide", self.smart_guide.into())
             .with("pan", self.pan.into())
             .with("ruler_unit", self.unit.map_or(Json::Null, |u| Json::str(UNITS[u])))
             .with("origin", points(&[self.origin]))
@@ -138,6 +146,8 @@ impl Session {
         t.step = a.number("grid", 0.5, 1000.0)?.unwrap_or(t.step);
         t.adapt = a.flag("adapt")?.unwrap_or(t.adapt);
         t.snap_grid = a.flag("snap_grid")?.unwrap_or(t.snap_grid);
+        t.snap_pattern = a.flag("snap_pattern")?.unwrap_or(t.snap_pattern);
+        t.smart_guide = a.flag("smart_guide")?.unwrap_or(t.smart_guide);
         t.pan = a.flag("pan")?.unwrap_or(t.pan);
         t.unit = match a.choice("ruler_unit")? {
             None => t.unit,

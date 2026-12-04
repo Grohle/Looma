@@ -122,7 +122,8 @@ impl Session {
     fn fold(&mut self, a: &Args<'_>) -> CommandResult {
         let (pattern, along, line) = self.fold_line(a)?;
         let angle = a.need_number("angle", 0.0, 360.0)?;
-        let keep = a.flag("sync")?.unwrap_or(true);
+        // Not given: whatever the person prefers, as the fold tool of the room leaves it.
+        let keep = a.flag("sync")?.unwrap_or(self.seeing.preferences.sync_fold);
         let before = self.doc.design.bends.iter().find(|b| b.pattern == pattern && b.along == along).copied();
         let edge = self.pattern(pattern)?.point_index(along).is_some();
         let left = match a.choice("side")?.unwrap_or("auto") {

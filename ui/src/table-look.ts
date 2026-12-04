@@ -60,9 +60,17 @@ export function pieceFill(look: TableLook | undefined, p: PatternData, fabric: s
 
 type Drag = { kind: 'guide'; id: number; gesture: string; horizontal: boolean; made: boolean } | { kind: 'origin' } | null;
 
+/** A guide line the smart guide is holding the pointer or a moved piece to, for drawing. */
+interface ActiveGuide {
+  at: number;
+  horizontal: boolean;
+}
+
 export class TableLookLayer {
   private drag: Drag = null;
   private asked = -1;
+  /** The guides the smart guide is holding to right now, drawn while they last. */
+  private guides: ActiveGuide[] = [];
 
   constructor(
     private app: App,
@@ -81,12 +89,124 @@ export class TableLookLayer {
     return this.look?.ruler_unit ?? this.app.state.garment.unit;
   }
 
-  /** The pointer's place for drafting and moving: on the grid when it is asked for. */
+  /** The corner points of every piece, where they stand on the table. */
+  private corners(except: number[] = []): { pattern: number; at: P }[] {
+    const out: { pattern: number; at: P }[] = [];
+    for (const p of this.app.state.garment.patterns) {
+      if (except.includes(p.id)) continue;
+      const shape = this.app.state.shapes.find((s) => s.pattern === p.id);
+      if (!shape) continue;
+      for (const edge of shape.edges) {
+        if (edge.length >= 2) out.push({ pattern: p.id, at: onTable(p, [edge[0]!, edge[1]!]) });
+      }
+    }
+    return out;
+  }
+
+  /** The nearest place on the pieces' edges to a point of the table, and how far off it is. */
+  private nearestEdge(q: P, except: number[] = []): { at: P; far: number } | null {
+    let best: { at: P; far: number } | null = null;
+    for (const p of this.app.state.garment.patterns) {
+      if (except.includes(p.id)) continue;
+      const shape = this.app.state.shapes.find((s) => s.pattern === p.id);
+      if (!shape) continue;
+      for (const edge of shape.edges) {
+        const line = flatPairs(edge).map((c) => onTable(p, c));
+        for (let i = 1; i < line.length; i++) {
+          const [a, b] = [line[i - 1]!, line[i]!];
+          const dx = b[0] - a[0];
+          const dy = b[1] - a[1];
+          const t = dx === 0 && dy === 0 ? 0 : Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+          const at: P = [a[0] + dx * t, a[1] + dy * t];
+          const far = Math.hypot(at[0] - q[0], at[1] - q[1]);
+          if (!best || far < best.far) best = { at, far };
+        }
+      }
+    }
+    return best;
+  }
+
+  /** The pointer's place for drafting and moving: on the grid when it is asked for, drawn to the
+   *  points and lines of the pieces, and held to guides through nearby points while it works. */
   snap(q: P): P {
     const look = this.look;
-    if (!look?.snap_grid) return q;
-    const step = look.grid;
-    return [Math.round(q[0] / step) * step, Math.round(q[1] / step) * step];
+    if (!look) return q;
+    let out = q;
+    if (look.snap_grid) {
+      const step = look.grid;
+      out = [Math.round(out[0] / step) * step, Math.round(out[1] / step) * step];
+    }
+    if (!look.snap_pattern && !look.smart_guide) {
+      this.guides = [];
+      return out;
+    }
+    // How far the pointer reaches for points and lines, in millimetres of the table.
+    const reach = 8 / this.board.scale;
+    if (look.snap_pattern) {
+      // The nearest point of a piece, then the nearest place on one of its lines.
+      let near: P | null = null;
+      let far = reach;
+      for (const c of this.corners()) {
+        const d = Math.hypot(c.at[0] - out[0], c.at[1] - out[1]);
+        if (d < far) {
+          far = d;
+          near = c.at;
+        }
+      }
+      if (near) out = near;
+      else {
+        const edge = this.nearestEdge(out);
+        if (edge && edge.far < reach) out = edge.at;
+      }
+    }
+    if (look.smart_guide) {
+      // A guide through a nearby point, level or upright: the pointer is held to it.
+      this.guides = [];
+      const hold = reach * 1.5;
+      for (const c of this.corners()) {
+        for (const horizontal of [false, true] as const) {
+          const off = Math.abs(out[horizontal ? 1 : 0] - c.at[horizontal ? 1 : 0]);
+          if (off > 0 && off < hold) {
+            out = horizontal ? [out[0], c.at[1]] : [c.at[0], out[1]];
+            this.guides.push({ at: c.at[horizontal ? 1 : 0], horizontal });
+          }
+        }
+      }
+    } else {
+      this.guides = [];
+    }
+    return out;
+  }
+
+  /** While pieces are moved: the small shifts that line their corners up with other pieces' points.
+   *  The guides that did it are drawn while the move lasts. */
+  moveSnap(ids: number[], dx: number, dy: number): [number, number] {
+    const look = this.look;
+    this.guides = [];
+    if (!look?.smart_guide) return [dx, dy];
+    const hold = 10 / this.board.scale;
+    let caught = false;
+    for (const id of ids) {
+      const p = this.app.state.garment.patterns.find((x) => x.id === id);
+      const shape = this.app.state.shapes.find((s) => s.pattern === id);
+      if (!p || !shape) continue;
+      for (const edge of shape.edges) {
+        if (edge.length < 2) continue;
+        const own = onTable({ ...p, position: [p.position[0] + dx, p.position[1] + dy] }, [edge[0]!, edge[1]!]);
+        for (const c of this.corners(ids)) {
+          for (const horizontal of [false, true] as const) {
+            const off = c.at[horizontal ? 1 : 0] - own[horizontal ? 1 : 0];
+            if (Math.abs(off) > 1e-9 && Math.abs(off) < hold) {
+              if (horizontal) dy += off;
+              else dx += off;
+              this.guides.push({ at: c.at[horizontal ? 1 : 0], horizontal });
+              caught = true;
+            }
+          }
+        }
+      }
+    }
+    return caught ? [dx, dy] : [dx, dy];
   }
 
   /** Brings into the view what `table.frame` asked for, once each time it is asked. */
@@ -187,6 +307,21 @@ export class TableLookLayer {
       }
     }
     if (look.show.rulers) this.drawRulers(ctx);
+    if (this.guides.length > 0) {
+      // The guides the smart guide is holding to right now: level or upright, across the view.
+      const [w, h] = [board.canvas.clientWidth, board.canvas.clientHeight];
+      const [x0, y1] = board.toWorld(0, 0);
+      const [x1, y0] = board.toWorld(w, h);
+      for (const g of this.guides) {
+        path(g.horizontal ? [[x0, g.at], [x1, g.at]] : [[g.at, y0], [g.at, y1]]);
+        ctx.globalAlpha = 0.5;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+    }
   }
 
   private label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number): void {
@@ -453,6 +588,13 @@ export class TableLookLayer {
     if (drag.kind === 'guide' && this.look?.show.rulers && (drag.horizontal ? y < RULER : x < RULER)) this.app.run('guide.delete', { guide: drag.id });
     this.board.draw();
     return true;
+  }
+
+  /** The smart guide's own lines go too, once the pointer lets go. */
+  rest(): void {
+    if (this.guides.length === 0) return;
+    this.guides = [];
+    this.board.draw();
   }
 
   /** While something is dragged to the edge of the table, the table moves to follow it. */

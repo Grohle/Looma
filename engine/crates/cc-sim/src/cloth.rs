@@ -173,6 +173,10 @@ pub(crate) struct Held {
     pub friction: Vec<f32>,
     /// What each point adds to the distance kept from the body, metres.
     pub over: Vec<f32>,
+    /// The floor of the room as the cloth meets it, in metres; none and the cloth falls through.
+    pub floor: Option<f32>,
+    /// The wind that blows while the cloth is simulated, as each controller has it.
+    pub wind: Vec<Blow>,
     /// True while the seams are still closing and gravity is held back.
     pub sewing: bool,
     /// Seconds left in which a garment just sewn may still slide into place.
@@ -186,6 +190,56 @@ pub(crate) struct Held {
 pub(crate) enum Tied {
     Point(u32),
     Place(Vec3),
+}
+
+/// One wind controller as the cloth feels it: everything in metres and seconds.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct Blow {
+    /// Where it stands.
+    pub at: Vec3,
+    /// The one way a planar wind blows, of unit length.
+    pub dir: Vec3,
+    /// Whether it radiates from where it stands instead of blowing one way.
+    pub spherical: bool,
+    /// Acceleration at its own place, metres per second squared.
+    pub strength: f32,
+    /// 0 to 1: how fast it fades with distance.
+    pub decay: f32,
+    /// Seconds of the cycle it swells and drops over; 0 is steady.
+    pub period: f32,
+    /// 0 to 1: how erratic it is.
+    pub wild: f32,
+    /// Metres it reaches; none is the whole room.
+    pub reach: Option<f32>,
+}
+
+/// A whole number turned into a share of one, the same on every machine.
+fn share(seed: u32) -> f32 {
+    let x = seed.wrapping_mul(2_654_435_761).rotate_left(13).wrapping_add(0x6D2B79F5);
+    ((x >> 8) & 0xFF_FFFF) as f32 / ((1u32 << 24) - 1) as f32
+}
+
+/// The wind controllers of the document as the cloth feels them: millimetres to metres, degrees to a
+/// direction, and the 0 to 100 of the room to an acceleration.
+pub(crate) fn blows(winds: &[cc_core::wind::Wind]) -> Vec<Blow> {
+    const HARDEST: f32 = 25.0;
+    winds
+        .iter()
+        .filter(|w| w.on)
+        .map(|w| {
+            let (turn, tilt) = (w.turn.to_radians(), w.tilt.to_radians());
+            Blow {
+                at: w.at * 0.001,
+                dir: v3(turn.sin() * tilt.cos(), tilt.sin(), turn.cos() * tilt.cos()),
+                spherical: w.kind == cc_core::wind::WindKind::Spherical,
+                strength: w.strength / 100.0 * HARDEST,
+                decay: w.decay / 100.0,
+                period: w.frequency,
+                wild: w.turbulence / 100.0,
+                reach: w.reach.map(|r| r * 0.001),
+            }
+        })
+        .collect()
 }
 
 /// A point touching the body or the floor: the way out, and whether it has nowhere to go.
@@ -296,6 +350,47 @@ impl Held {
         }
     }
 
+    /// The wind at a point of the cloth, as the acceleration it gives it. Point `i` at `at`, when the
+    /// room's clock says `t`: the same wind at the same time always pushes the same way.
+    pub fn blowing(&self, i: usize, at: Vec3, t: f32) -> Vec3 {
+        let mut sum = Vec3::ZERO;
+        for w in &self.wind {
+            let way = at - w.at;
+            let far = way.length();
+            if let Some(reach) = w.reach {
+                if far > reach {
+                    continue;
+                }
+            }
+            // Spherical wind radiates from where the controller stands; planar blows one way from
+            // wherever it is.
+            let dir = if w.spherical {
+                if far < 1e-6 {
+                    continue;
+                }
+                way / far
+            } else {
+                w.dir
+            };
+            // How much is left of it this far out: at decay 0 it never weakens, and it fades ever
+            // faster the higher the decay.
+            let fade = 1.0 / (1.0 + w.decay * far * far);
+            let mut strength = w.strength * fade;
+            if w.period > 0.0 {
+                // The cycle it swells and drops over, in time with the room's own clock.
+                strength *= 0.5 + 0.5 * (std::f32::consts::TAU * t / w.period).sin();
+            }
+            if w.wild > 0.0 {
+                // Erratic, and never the same twice, but the same every time it is run again.
+                let frame = (t * 60.0).round() as u32;
+                let n = share(i as u32 ^ frame.wrapping_mul(0x9E37_79B1));
+                strength *= 1.0 + w.wild * (2.0 * n - 1.0);
+            }
+            sum += dir * strength.max(0.0);
+        }
+        sum
+    }
+
     /// Keeps the points out of the body and the floor, with dry friction (its usual self times
     /// `grip`), and no faster than `max_move`.
     #[allow(clippy::too_many_arguments)]
@@ -343,10 +438,12 @@ impl Held {
                     }
                 }
             }
-            if p.y < gap {
-                skin = [1.0, 1.0];
-                touching = Some((Vec3::Y, gap - p.y));
-                p.y = gap;
+            if let Some(least) = self.floor.map(|floor| floor + gap) {
+                if p.y < least {
+                    skin = [1.0, 1.0];
+                    touching = Some((Vec3::Y, least - p.y));
+                    p.y = least;
+                }
             }
             if let Some((n, depth)) = touching {
                 // Dry friction: the surface holds the point against sliding by up to the
@@ -953,6 +1050,9 @@ impl Cloth {
         }
         self.held.easing = (self.held.easing - FRAME).max(0.0);
         self.held.skin = [doc.avatar.figure.skin.hold, doc.avatar.figure.skin.slide];
+        // The floor the cloth stops on, and the wind that blows on it while it moves.
+        self.held.floor = doc.sim.ground.then_some(doc.sim.ground_height * 0.001);
+        self.held.wind = blows(&doc.wind);
         self.held.tie(&self.pos);
         self.frame_start.clone_from(&self.pos);
         match doc.sim.solver {
@@ -992,6 +1092,15 @@ impl Cloth {
             gap: doc.sim.collision_gap * 0.001,
             laden: &self.laden,
         };
+        // That simulator takes the wind as it finds the cloth at the start of the frame.
+        if !self.held.wind.is_empty() {
+            let t = self.time;
+            for i in 0..self.pos.len() {
+                if self.inv_mass[i] != 0.0 {
+                    self.vel[i] += self.held.blowing(i, self.pos[i], t) * FRAME;
+                }
+            }
+        }
         self.objects.gather(&self.pos, &self.triangles);
         sheet.frame(&world, &mut self.contacts, &mut self.objects, &mut self.pos, &mut self.vel);
         self.prev.clone_from(&self.pos);
@@ -1027,6 +1136,8 @@ impl Cloth {
         self.objects.gather(&self.pos, &self.triangles);
         let mut touches: Vec<Touch> = Vec::new();
         let mut eased = vec![Vec3::ZERO; self.pos.len()];
+        let wind = !self.held.wind.is_empty();
+        let clock = self.time;
         for _ in 0..substeps {
             self.objects.advance(gravity, dt);
             for i in 0..self.pos.len() {
@@ -1034,7 +1145,8 @@ impl Cloth {
                 if self.inv_mass[i] == 0.0 {
                     continue;
                 }
-                self.vel[i] = (self.vel[i] + gravity * dt) * keep;
+                let blow = if wind { self.held.blowing(i, self.pos[i], clock) } else { Vec3::ZERO };
+                self.vel[i] = (self.vel[i] + (gravity + blow) * dt) * keep;
                 self.pos[i] += self.vel[i] * dt;
             }
             self.held.hold_pins(&mut self.pos, dt);

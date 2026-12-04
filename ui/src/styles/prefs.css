@@ -1,0 +1,49 @@
+/* What the wind puts over the fitting room, and the preference rows that have a look of their own.
+   Ink and overlay only, like every other mark over the room. */
+
+.wind-line {
+  fill: none;
+  stroke: var(--ink-1);
+  stroke-width: 1.5;
+}
+
+.wind-body,
+.wind-turn,
+.wind-grip {
+  fill: var(--overlay);
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+  pointer-events: all;
+  cursor: grab;
+}
+
+.wind-turn,
+.wind-grip {
+  cursor: nwse-resize;
+}
+
+.wind.chosen .wind-body {
+  fill: var(--ink-0);
+}
+
+.wind.off {
+  opacity: 0.4;
+}
+
+.wind-ring {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+  opacity: 0.5;
+}
+
+.wind-name {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-0);
+  stroke: var(--bg-0);
+  stroke-width: 3px;
+  paint-order: stroke;
+}

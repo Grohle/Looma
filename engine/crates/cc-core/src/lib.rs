@@ -27,6 +27,7 @@ pub mod stage;
 pub mod swatches;
 pub mod trims;
 pub mod ware;
+pub mod wind;
 
 /// Version of the application, the same for every crate of the workspace.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

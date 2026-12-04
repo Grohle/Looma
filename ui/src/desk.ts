@@ -19,6 +19,10 @@ export interface TableLook {
   grid: number;
   adapt: boolean;
   snap_grid: boolean;
+  /** The pointer is drawn to the points and lines of the pieces. */
+  snap_pattern: boolean;
+  /** Temporary guides through nearby points while drawing and moving. */
+  smart_guide: boolean;
   pan: boolean;
   ruler_unit: 'mm' | 'cm' | 'in' | null;
   origin: [number, number];

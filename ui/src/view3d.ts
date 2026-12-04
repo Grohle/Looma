@@ -261,6 +261,10 @@ export class View3d {
   /** How far the ready-made views stand; null leaves the distance as it is. */
   viewDistance: number | null = null;
   navigation: Preferences['navigation'] = 'looma';
+  /** Combinations that take the place of the preset's own for turning, moving and zooming. */
+  bindings: { rotate: string | null; pan: string | null; zoom: string | null } = { rotate: null, pan: null, zoom: null };
+  /** Pixels per point beyond the display's own sharpness: more is smoother and slower. */
+  smoothing = 1;
   /** A tool is in hand that Shift means something to. */
   measuring = false;
   /** The sewing tool is in hand: Alt and Ctrl mean something to it too. */
@@ -640,7 +644,7 @@ export class View3d {
   draw(): void {
     const gl = this.gl;
     const canvas = this.canvas;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min((window.devicePixelRatio || 1) * this.smoothing, 4);
     const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
     const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
     if (canvas.width !== width || canvas.height !== height) {
@@ -999,6 +1003,20 @@ export class View3d {
   /** What a button means: Looma's own way, or Maya's or 3ds Max's for people used to them. */
   private wayOf(e: { button: number; shiftKey: boolean; altKey: boolean; ctrlKey: boolean; pointerType?: string }): Way {
     if (e.pointerType === 'touch') return 'use';
+    // A combination of the person's own comes before whatever the preset would do with it.
+    const mine = (name: 'rotate' | 'pan' | 'zoom') => {
+      const word = this.bindings[name];
+      if (!word || word === 'preset') return false;
+      const parts = word.split('-');
+      const button = parts[parts.length - 1] === 'middle' ? 1 : parts[parts.length - 1] === 'right' ? 2 : 0;
+      const held =
+        parts.length < 2 ||
+        (parts[0] === 'shift' ? e.shiftKey : parts[0] === 'ctrl' ? e.ctrlKey : parts[0] === 'alt' ? e.altKey : true);
+      return held && e.button === button;
+    };
+    if (mine('rotate')) return 'rotate';
+    if (mine('pan')) return 'pan';
+    if (mine('zoom')) return 'zoom';
     if (this.navigation === 'maya') {
       if (e.altKey) return e.button === 0 ? 'rotate' : e.button === 1 ? 'pan' : 'zoom';
       return e.button === 0 ? 'use' : 'pan';

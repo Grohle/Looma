@@ -18,6 +18,7 @@ import './styles/nest.css';
 import './styles/files.css';
 import './styles/wares.css';
 import './styles/stage.css';
+import './styles/prefs.css';
 import './styles/design.css';
 import './styles/responsive.css';
 
@@ -38,6 +39,7 @@ import { openReview } from './panels/review';
 import { openSizeReview } from './panels/size-review';
 import { roomCard } from './panels/seeing';
 import { type StageRoom, stageRoom } from './panels/stage-room';
+import { windRoom } from './panels/wind-room';
 import { timelinePanel } from './panels/timeline';
 import { viewfinder } from './panels/viewfinder';
 import { applyFrame, togglePanels, viewSplitter } from './panels/frame';
@@ -127,6 +129,7 @@ async function boot(): Promise<void> {
   let holds: HoldsLayer | null = null;
   let overlay: RoomOverlay | null = null;
   let stage: StageRoom | null = null;
+  let windMarks: Node | null = null;
   let designing: DesignLayer | null = null;
   let finderNodes: Node[] = [];
   let finderOpen = false;
@@ -420,16 +423,21 @@ async function boot(): Promise<void> {
   if (view3d) {
     const marks = stageRoom(app, view3d, rendering.light, rendering.choose);
     stage = marks;
+    // The wind of the room, over the same canvas: markers that are taken to move and turned.
+    const winds = windRoom(app, view3d);
+    windMarks = winds.node;
     const drawn = view3d.onDraw;
     const finder = viewfinder(app, view3d);
     finderNodes = finder.nodes;
     view3d.onDraw = () => {
       drawn?.();
       marks.draw();
+      winds.draw();
       finder.draw();
     };
     app.subscribe(() => {
       marks.refresh();
+      winds.draw();
       finder.refresh();
     });
   }
@@ -447,7 +455,7 @@ async function boot(): Promise<void> {
 
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d), view2d.drafts.node);
-  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null, windMarks ?? null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
@@ -465,6 +473,10 @@ async function boot(): Promise<void> {
     mountPalette(app, () => [
       { title: t('drape.start'), about: t('status.flat'), group: t('key.space'), run: toggleDrape },
       { title: t('drape.reset'), about: t('drape.resetHint'), group: '', run: resetDrape },
+      { title: t('wind.add'), about: t('wind.addAbout'), group: t('wind.title'), run: () => {
+        const made = app.run<{ wind: number }>('wind.add');
+        if (made) app.select({ kind: 'wind', id: made.wind });
+      } },
       { title: t('file.open'), about: '', group: t('palette.file'), run: () => void app.open() },
       { title: t('file.save'), about: '', group: t('palette.file'), run: () => void app.save() },
       { title: t('file.exportRepackshot'), about: '', group: t('palette.file'), run: () => void app.exportAs('repackshot') },
@@ -514,14 +526,21 @@ async function boot(): Promise<void> {
     if (app.ui.drawer) shell.dataset.drawer = app.ui.drawer;
     else delete shell.dataset.drawer;
     const { preferences: prefs, view: look } = app.state;
+    // How sharp the views are drawn with, as the person prefers.
+    view2d.smoothing = Number(prefs.antialias) || 1;
     // The theme is a preference like the others: whichever side changes it, the other follows.
     if (prefs.theme !== theme && change === 'state') app.ui.theme = prefs.theme;
     if (app.ui.theme !== prefs.theme) app.state.preferences = engine.execute('session.preferences', { theme: app.ui.theme });
+    // So is the language of the interface.
+    if (prefs.language && prefs.language !== app.ui.lang) app.setUi({ lang: prefs.language });
+    else if (app.ui.lang !== prefs.language) app.state.preferences = engine.execute('session.preferences', { language: app.ui.lang });
     shell.dataset.card = app.ui.roomCard ?? '';
     shell.dataset.legend = look.map.kind !== 'none' && look.show.legend ? '1' : '';
     if (view3d) {
       view3d.navigation = prefs.navigation;
+      view3d.bindings = { rotate: prefs.rotate, pan: prefs.pan, zoom: prefs.zoom };
       view3d.viewDistance = prefs.view_distance;
+      view3d.smoothing = Number(prefs.antialias) || 1;
       view3d.measuring = app.ui.roomTool === 'line' || app.ui.roomTool === 'pin' || app.ui.roomTool === 'tack' || app.ui.tool === 'sew';
       view3d.sewing = app.ui.tool === 'sew' && app.ui.roomTool === 'hand';
       view3d.setLook(look);

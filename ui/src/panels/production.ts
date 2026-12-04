@@ -625,7 +625,10 @@ function materialsTab(app: App): Tab {
     const ways = production(app).colorways ?? [];
     if (!ways.some((c) => c.id === colorway)) colorway = production(app).colorway ?? 0;
     const bill = bomReport(app, colorway || undefined);
-    const money = (v: number) => v.toFixed(2);
+    // What the money is counted in, as the person prefers; none is a bare number.
+    const currency = app.state.preferences.currency;
+    const sign = currency === 'none' ? '' : { usd: '$', eur: '€', gbp: '£', jpy: '¥', cny: '¥', inr: '₹', brl: 'R$' }[currency] ?? '';
+    const money = (v: number) => `${sign}${v.toFixed(2)}`;
     const units = { fabric: ['m', 'm2', 'kg'], object: ['piece', 'm'], elastic: ['m', 'piece'], button: ['piece'], snap: ['piece'], zipper: ['piece', 'm'], topstitch: ['m', 'piece'], piping: ['m', 'piece'], binding: ['m', 'piece'] } as const;
     setChildren(
       root,

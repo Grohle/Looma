@@ -15,6 +15,7 @@ import { pinInspector, simulationFields, tackInspector } from './holds';
 import { pleatsSection } from '../pleats2d';
 import { layerButtons, seamActions } from './sewing';
 import { edgeTrims, trimInspector } from './trims';
+import { windInspector } from '../wind';
 import { rail, resizer, togglePanel } from './frame';
 import { pickedProps } from '../wares';
 import { pieceToTrim, severalProps, wareSections } from './wares';
@@ -866,6 +867,7 @@ export function inspectorPanel(app: App, nest?: () => [HTMLElement[], string], r
     if (s?.kind === 'graphic' || s?.kind === 'graphicStyle' || s?.kind === 'print') [content, heading] = artInspector(app, s);
     if (s?.kind === 'trim' || s?.kind === 'trimStyle') [content, heading] = trimInspector(app, s);
     if (s?.kind === 'pin' || s?.kind === 'tack') [content, heading] = (s.kind === 'pin' ? pinInspector(app, s.id) : tackInspector(app, s.id)) ?? [content, heading];
+    if (s?.kind === 'wind') [content, heading] = windInspector(app, s.id) ?? [content, heading];
     if (content.length === 0) content = garment(app);
     title.textContent = heading;
     title.title = heading;

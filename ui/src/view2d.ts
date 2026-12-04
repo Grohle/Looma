@@ -137,6 +137,8 @@ export class View2d {
   private pleats: PleatTool;
   /** Pixels per millimetre, and the table point at the canvas centre. */
   scale = 0.5;
+  /** Pixels per point beyond the display's own sharpness, as the person prefers. */
+  smoothing = 1;
   centre: P = [0, 0];
   private ctx: CanvasRenderingContext2D;
   private hover: Hit = null;
@@ -434,7 +436,7 @@ export class View2d {
 
   draw(): void {
     const { ctx, canvas } = this;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min((window.devicePixelRatio || 1) * this.smoothing, 4);
     const [w, h] = [canvas.clientWidth, canvas.clientHeight];
     if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
       canvas.width = Math.round(w * ratio);
@@ -1156,7 +1158,11 @@ export class View2d {
       this.pointers.delete(e.pointerId);
       this.pinch = 0;
       const [x, y] = at(e);
-      if (this.pointers.size === 0 && !this.look.up(x, y)) this.up();
+      if (this.pointers.size === 0) {
+        if (!this.look.up(x, y)) this.up();
+        // The smart guide's lines last only as long as the pointer is held.
+        this.look.rest();
+      }
     };
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('pointercancel', up);
@@ -1503,7 +1509,9 @@ export class View2d {
         {
           const chosen = app.ui.selection;
           const all = chosen?.kind === 'pattern' && (chosen.id === drag.id || app.ui.also.includes(drag.id)) ? [chosen.id, ...app.ui.also] : [drag.id];
-          for (const pattern of all) app.run('pattern.move', { pattern, dx, dy, gesture: drag.gesture }, true);
+          // The smart guide lines the corners of what is moved up with the points of the others.
+          const [sx, sy] = this.look.moveSnap(all, dx, dy);
+          for (const pattern of all) app.run('pattern.move', { pattern, dx: sx, dy: sy, gesture: drag.gesture }, true);
         }
         return;
       }

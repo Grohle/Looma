@@ -31,6 +31,7 @@ export type Selection =
   | { kind: 'prop'; id: number }
   | { kind: 'pin'; id: number }
   | { kind: 'tack'; id: number }
+  | { kind: 'wind'; id: number }
   | TrimSelection
   | StyleSelection
   | ArtSelection
@@ -342,6 +343,7 @@ export class App {
         ((s.kind === 'graphic' || s.kind === 'graphicStyle' || s.kind === 'print') && artGone(g.artwork, s)) ||
         ((s.kind === 'trim' || s.kind === 'trimStyle') && trimGone(g, s)) ||
         (s.kind === 'prop' && !g.props.some((x) => x.id === s.id)) ||
+        (s.kind === 'wind' && !g.wind.some((x) => x.id === s.id)) ||
         (s.kind === 'pin' && !g.pins.some((x) => x.id === s.id)) ||
         (s.kind === 'tack' && !(g as unknown as { tacks?: { id: number }[] }).tacks?.some((x) => x.id === s.id)));
     if (gone) this.ui.selection = null;

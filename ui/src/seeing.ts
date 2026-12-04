@@ -67,6 +67,8 @@ export interface LookData {
 
 export interface Preferences {
   theme: 'dark' | 'light' | 'system';
+  /** The language the interface itself is written in; null is whatever the browser speaks. */
+  language: 'en' | 'es' | null;
   unit: 'mm' | 'cm' | 'in' | null;
   /** For millimetres, centimetres and inches. */
   decimals: [number, number, number];
@@ -83,6 +85,16 @@ export interface Preferences {
   point_size: number;
   flat: boolean;
   navigation: 'looma' | 'maya' | '3ds-max';
+  /** Combinations that take the place of the preset's own; null follows the preset. */
+  rotate: string | null;
+  pan: string | null;
+  zoom: string | null;
+  /** Pixels per point the views draw with. */
+  antialias: '1' | '2' | '4';
+  /** What the bill of materials counts its money in. */
+  currency: string;
+  /** Whether folding in the room writes the angle on the line. */
+  sync_fold: boolean;
   shortcuts: { function: string; keys: string }[];
 }
 
