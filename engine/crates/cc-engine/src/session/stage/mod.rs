@@ -1,6 +1,7 @@
 //! Final renders, the lights and the studio, the timeline, and what people say of the garment. The data
 //! is `cc_core::stage`; light itself is in `trace`.
 
+mod gltf;
 mod lights;
 mod review;
 mod scene;

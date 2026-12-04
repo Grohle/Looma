@@ -353,7 +353,7 @@ impl Session {
         Ok(t.rows.last_mut().expect("it was just added"))
     }
 
-    fn layer_mut(&mut self, target: Target, name: &str) -> Result<&mut Layer, CommandError> {
+    pub(super) fn layer_mut(&mut self, target: Target, name: &str) -> Result<&mut Layer, CommandError> {
         self.property(target, name)?;
         let row = self.row_mut(target)?;
         if let Some(i) = row.layers.iter().position(|l| l.property == name) {
@@ -721,6 +721,12 @@ impl Session {
                 }
                 nothing()
             })(),
+            "timeline.import-camera" => (|| {
+                let text = a.text("file")?.ok_or_else(|| CommandError::bad("'file' is needed"))?;
+                let file = cc_core::base64::decode(text)
+                    .map_err(|_| CommandError::bad("'file' must be a file's bytes in base64"))?;
+                self.read_camera_gltf(&file)
+            })(),
             "timeline.load-camera" => (|| {
                 let json = Json::parse(a.text("text")?.unwrap_or(""))
                     .map_err(|e| CommandError::refused(format!("the file is not JSON: {e}")))?;
@@ -924,6 +930,7 @@ impl Session {
                 Ok(Json::obj().with("path", Json::Arr(list)))
             }
             "timeline.video" => self.timeline_video(a),
+            "timeline.export-camera" => self.camera_gltf(),
             _ => return None,
         })
     }

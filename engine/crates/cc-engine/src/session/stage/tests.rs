@@ -589,3 +589,89 @@ fn keys_are_moved_in_value_and_their_handles_shape_the_curve() {
         assert!(m.contains(why), "{m}");
     }
 }
+
+#[test]
+fn the_camera_goes_out_as_gltf_and_comes_back_as_keys() {
+    let mut b = Bench::new();
+    b.run("timeline.key", r#"{"of":"camera","property":"orbit","frame":0,"a":0,"b":5}"#);
+    b.run("timeline.key", r#"{"of":"camera","property":"orbit","frame":30,"a":90,"b":20}"#);
+    let out = b.run("timeline.export-camera", "{}");
+    let gltf = Json::parse(text(&out, "text")).unwrap();
+    assert_eq!((text(&out, "extension"), num(&out, "frames")), ("gltf", 31.0));
+    assert_eq!(gltf.get("asset").and_then(|a| a.get("version")).and_then(Json::as_str), Some("2.0"));
+    let accessors = gltf.get("accessors").and_then(Json::as_array).unwrap();
+    assert!(accessors.iter().all(|a| a.get("count").and_then(Json::as_u32) == Some(31)));
+    // The first place written is the camera's eye at its first key, in metres.
+    let uri =
+        gltf.get("buffers").and_then(Json::as_array).unwrap()[0].get("uri").and_then(Json::as_str).unwrap();
+    let data = cc_core::base64::decode(uri.split_once(";base64,").unwrap().1).unwrap();
+    let at = |i: usize| f32::from_le_bytes([data[i], data[i + 1], data[i + 2], data[i + 3]]);
+    let eye = b.0.camera_at(0.0).unwrap().frame().0;
+    assert!((v3(at(31 * 4), at(31 * 4 + 4), at(31 * 4 + 8)) * 1000.0 - eye).length() < 0.5);
+    // Read into another garment, the camera passes the same places looking the same way.
+    let mut other = Bench::new();
+    let file = cc_core::base64::encode(text(&out, "text").as_bytes());
+    let read = other.run("timeline.import-camera", &format!(r#"{{"file":"{file}"}}"#));
+    assert_eq!(num(&read, "keys"), 31.0);
+    for f in [0.0, 12.0, 30.0] {
+        let (a, c) = (b.0.camera_at(f).unwrap(), other.0.camera_at(f).unwrap());
+        assert!((a.frame().0 - c.frame().0).length() < 1.0, "{f}");
+        assert!(a.frame().3.dot(c.frame().3) > 0.9999, "{f}");
+    }
+    // A GLB holds the same in a binary chunk.
+    let mut json = gltf.clone();
+    json.set("buffers", Json::Arr(vec![Json::obj().with("byteLength", data.len().into())]));
+    let mut head = json.to_compact().into_bytes();
+    while !head.len().is_multiple_of(4) {
+        head.push(b' ');
+    }
+    let mut glb = b"glTF".to_vec();
+    glb.extend(2u32.to_le_bytes());
+    glb.extend(((12 + 8 + head.len() + 8 + data.len()) as u32).to_le_bytes());
+    glb.extend((head.len() as u32).to_le_bytes());
+    glb.extend(0x4E4F_534Au32.to_le_bytes());
+    glb.extend(&head);
+    glb.extend((data.len() as u32).to_le_bytes());
+    glb.extend(0x004E_4942u32.to_le_bytes());
+    glb.extend(&data);
+    let mut third = Bench::new();
+    third.run("timeline.import-camera", &format!(r#"{{"file":"{}"}}"#, cc_core::base64::encode(&glb)));
+    assert!(
+        (third.0.camera_at(30.0).unwrap().frame().0 - b.0.camera_at(30.0).unwrap().frame().0).length() < 1.0
+    );
+    // What cannot be used is refused, and leaves the keys as they were.
+    let refuse = |b: &mut Bench, file: &str, why: &str| {
+        let m = b.fails(
+            "timeline.import-camera",
+            &format!(r#"{{"file":"{}"}}"#, cc_core::base64::encode(file.as_bytes())),
+        );
+        assert!(m.contains(why), "{m}");
+    };
+    refuse(&mut third, "not json", "not glTF");
+    refuse(&mut third, r#"{"asset":{"version":"2.0"},"nodes":[{"name":"box"}]}"#, "no camera");
+    refuse(
+        &mut third,
+        &text(&out, "text").replace("data:application/octet-stream;base64,", "camera.bin#"),
+        "another file",
+    );
+    assert!(Bench::new().fails("timeline.export-camera", "{}").contains("no keys"));
+}
+
+#[test]
+fn handles_read_from_a_file_are_checked() {
+    let mut b = Bench::new();
+    b.run("timeline.key", r#"{"of":"camera","property":"fov","frame":0,"a":30}"#);
+    b.run("timeline.key", r#"{"of":"camera","property":"fov","frame":10,"a":40}"#);
+    b.run("timeline.tangent", r#"{"keys":"camera/fov@10","out":2}"#);
+    let text = Json::parse(&b.0.project_text()).unwrap().to_compact();
+    assert!(text.contains(r#""broken":false"#), "{text}");
+    for (from, to) in [
+        (r#""broken":false"#, r#""broken":3"#),
+        (r#""out":[2]"#, r#""out":[2,1]"#),
+        (r#""out":[2]"#, r#""out":[2e9]"#),
+    ] {
+        let bad = text.replacen(from, to, 1);
+        let e = cc_core::project::read(&bad).expect_err(to);
+        assert!(format!("{e:?}").contains("keys[1]"), "{e:?}");
+    }
+}

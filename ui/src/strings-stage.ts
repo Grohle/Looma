@@ -355,4 +355,6 @@ export const STAGE_STRINGS = {
   'finder.camera': ['The camera: click it to move it', 'La cámara: púlsala para moverla'],
   'finder.target': ['Where it looks: click it to move it', 'Adónde mira: púlsalo para moverlo'],
   'finder.together': ['Move the camera and where it looks together', 'Mover a la vez la cámara y adónde mira'],
+  'timeline.exportGltf': ['Export the camera movement (glTF)', 'Exportar el movimiento de cámara (glTF)'],
+  'timeline.importGltf': ['Import a camera movement (glTF, GLB)', 'Importar un movimiento de cámara (glTF, GLB)'],
 } as const;

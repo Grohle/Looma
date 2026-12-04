@@ -892,6 +892,17 @@ async function main() {
     await press('More', '.timeline');
     await give(join(downloads, motion[0]), () => choose('Open a camera movement'));
     check('and read back', (await trackKeys()).includes(30));
+    clean();
+    await press('More', '.timeline');
+    await choose('Export the camera movement (glTF)');
+    await sleep(800);
+    const gltfFile = saved('.gltf');
+    const gltf = gltfFile.length === 1 ? JSON.parse(readFileSync(join(downloads, gltfFile[0]), 'utf8')) : null;
+    check('the camera movement goes out as glTF, a camera node moved and turned', gltf?.asset?.version === '2.0' && gltf.nodes[0].camera === 0 && gltf.animations[0].channels.length === 2, gltfFile.join());
+    const keyedBefore = (await trackKeys()).length;
+    await press('More', '.timeline');
+    await give(join(downloads, gltfFile[0]), () => choose('Import a camera movement (glTF, GLB)'));
+    check('and comes back as keys on every frame it holds', (await trackKeys()).length > keyedBefore, `${keyedBefore} to ${(await trackKeys()).length}`);
     // Recording, and filming the room.
     await press('Record', '.timeline');
     await sleep(6000);

@@ -68,12 +68,16 @@ counts them.
 - **The final render** (Render, beside the fitting room): a path tracer of the engine's own
   that clears up as you look, follows the camera or holds it, and renders a region. Lights
   of six kinds taken and turned in the room, presets, measured lamps (IES) and surroundings
-  from a picture (HDR); a camera with exposure, depth of field and a panoramic lens; pictures,
-  turns, films (AVI, animated PNG, GIF) and the timeline, in every colourway and saved view.
+  from a picture (HDR), a dome at a distance; a camera with exposure, depth of field and a
+  panoramic lens; pictures, turns, films (AVI, animated PNG, GIF) and the timeline, in the
+  colourways and graded sizes ticked, over a picture of your own if you like.
 - **The timeline**, under the views: record the cloth as it is simulated, play it, key the
-  camera, the lights, gravity and pins, move and scale keys, marks, and film the room.
-- **Remarks and versions**: notes and lines drawn on the cloth, and kept versions of the
-  garment side by side with what differs between them.
+  camera, the lights, gravity and pins, move and scale keys, marks, and film the room. Keys
+  as marks or as curves with handles; the camera seen in the room through its viewfinder and
+  moved with a gizmo; its movement out to and in from glTF.
+- **Remarks and reviews**: notes and lines drawn on the cloth; kept versions of the garment
+  side by side with what differs between them; and every graded size draped side by side, or
+  laid on the table, in rows, a row, a column or all in one room.
 - **Preferences**: every key can be changed, steps, decimals, mouse, copies saved by
   themselves and offered again if the garment was left without saving.
 - **Lines inside a piece** (I, then the pen, the rectangle or the ellipse): sew to

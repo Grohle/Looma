@@ -4,7 +4,7 @@
 import type { App } from '../app';
 import { button, iconButton, numberField, select, textField } from '../controls';
 import { h, setChildren } from '../dom';
-import { safeFileName } from '../host';
+import { safeFileName, toBase64 } from '../host';
 import type { KeyData, LayerData, RowData, TargetData, TimelineData, Way } from '../stage';
 import { t } from '../strings';
 import type { View3d } from '../view3d';
@@ -837,6 +837,8 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
       { label: t('timeline.path'), icon: app.ui.cameraPath ? 'check' : undefined, run: () => app.setUi({ cameraPath: !app.ui.cameraPath }) },
       { label: t('timeline.saveCamera'), run: () => void saveText(app, 'timeline.save-camera') },
       { label: t('timeline.openCamera'), run: () => void app.host.openBinary(['lcamera']).then((x) => x && app.run('timeline.load-camera', { text: new TextDecoder().decode(x.bytes) })) },
+      { label: t('timeline.exportGltf'), run: () => void saveText(app, 'timeline.export-camera') },
+      { label: t('timeline.importGltf'), run: () => void app.host.openBinary(['gltf', 'glb']).then((x) => x && app.run('timeline.import-camera', { file: toBase64(x.bytes) })) },
       'line',
       { heading: t('timeline.filmAs') },
       ...(['avi', 'apng', 'gif'] as const).map((k) => ({ label: t(`film.${k}`), icon: film === k ? ('check' as const) : undefined, run: () => { film = k; } })),
