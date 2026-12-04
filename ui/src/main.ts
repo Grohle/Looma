@@ -510,6 +510,9 @@ async function boot(): Promise<void> {
 
   let lang = app.ui.lang;
   let theme = app.ui.theme;
+  // The language the engine was last seen to keep: a language asked for in the address is for this
+  // visit, one kept from before is followed otherwise.
+  let spoken = queryLang === 'es' || queryLang === 'en' ? app.state.preferences.language : null;
   let revision = -1;
   /** The change the garment last went along with: one stopped halfway is not started again by itself. */
   let followed = '';
@@ -531,9 +534,14 @@ async function boot(): Promise<void> {
     // The theme is a preference like the others: whichever side changes it, the other follows.
     if (prefs.theme !== theme && change === 'state') app.ui.theme = prefs.theme;
     if (app.ui.theme !== prefs.theme) app.state.preferences = engine.execute('session.preferences', { theme: app.ui.theme });
-    // So is the language of the interface.
-    if (prefs.language && prefs.language !== app.ui.lang) app.setUi({ lang: prefs.language });
-    else if (app.ui.lang !== prefs.language) app.state.preferences = engine.execute('session.preferences', { language: app.ui.lang });
+    // So is the language of the interface: whichever side changed it last, the other follows.
+    if (prefs.language && prefs.language !== spoken) {
+      spoken = prefs.language;
+      if (app.ui.lang !== spoken) app.setUi({ lang: spoken });
+    } else if (app.ui.lang !== prefs.language) {
+      app.state.preferences = engine.execute('session.preferences', { language: app.ui.lang });
+      spoken = app.ui.lang;
+    }
     shell.dataset.card = app.ui.roomCard ?? '';
     shell.dataset.legend = look.map.kind !== 'none' && look.show.legend ? '1' : '';
     if (view3d) {
@@ -541,6 +549,8 @@ async function boot(): Promise<void> {
       view3d.bindings = { rotate: prefs.rotate, pan: prefs.pan, zoom: prefs.zoom };
       view3d.viewDistance = prefs.view_distance;
       view3d.smoothing = Number(prefs.antialias) || 1;
+      // The floor is drawn where it stops the cloth, and not at all when it does not.
+      view3d.floor = app.state.garment.simulation.ground ? app.state.garment.simulation.groundHeight : null;
       view3d.measuring = app.ui.roomTool === 'line' || app.ui.roomTool === 'pin' || app.ui.roomTool === 'tack' || app.ui.tool === 'sew';
       view3d.sewing = app.ui.tool === 'sew' && app.ui.roomTool === 'hand';
       view3d.setLook(look);

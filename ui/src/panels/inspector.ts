@@ -302,6 +302,8 @@ function garment(app: App): HTMLElement[] {
         numberField(sim.collisionGap, { min: 0.5, max: 20, step: 0.5, digits: 1, unit: 'mm' }, (collision_gap) => app.run('sim.settings', { collision_gap })),
         t('sim.gapHint'),
       ),
+      field(t('sim.floor'), toggle(sim.ground, (ground) => app.run('sim.settings', { ground }), t('sim.floor')), t('sim.floorHint')),
+      sim.ground ? field(t('sim.floorHeight'), lengthField(app, sim.groundHeight, { min: -2000, max: 2000 }, (ground_height) => app.run('sim.settings', { ground_height }))) : null,
       simulationFiles(app),
     ),
     tableSection(app),
@@ -649,6 +651,8 @@ function edge(app: App, p: PatternData, pointId: number): HTMLElement[] {
             { class: 'row' },
             select((['slit', 'wedge', 'tee', 'box'] as const).map((v) => ({ value: v, label: t(`notch.${v}`) })), n.shape, (shape) => app.run('notch.update', { notch: n.id, shape })),
             numberField(n.at * 100, { min: 0, max: 100, digits: 1, unit: '%' }, (v) => app.run('notch.update', { notch: n.id, at: v / 100 })),
+            // Its length only matters while notches are drawn at their real length.
+            app.state.table.notches === 'actual' ? h('span', { class: 'notch-length', title: t('notch.length') }, lengthField(app, n.length, { min: 0.5, max: 100 }, (length) => app.run('notch.update', { notch: n.id, length }))) : null,
             iconButton('trash', t('common.delete'), () => app.run('notch.delete', { notch: n.id })),
           ),
         ),

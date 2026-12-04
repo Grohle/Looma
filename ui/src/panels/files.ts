@@ -444,7 +444,8 @@ export function tableSection(app: App): HTMLElement {
     t('look.title'),
     field(t('look.style'), select(TABLE_STYLES.map((value) => ({ value, label: t(`look.style.${value}`) })), look.style, (style) => app.run('table.style', { style }))),
     field(t('look.grid'), numberField(look.grid, { min: 0.5, max: 1000, step: 1, digits: 1, unit: 'mm' }, (grid) => set({ grid }))),
-    field(t('look.adapt'), toggle(look.adapt, (adapt) => set({ adapt }), t('look.adapt'))),
+    // Whether the grid follows the zoom only matters while it is drawn.
+    look.show.grid ? field(t('look.adapt'), toggle(look.adapt, (adapt) => set({ adapt }), t('look.adapt'))) : null,
     field(t('look.snap'), toggle(look.snap_grid, (snap_grid) => set({ snap_grid }), t('look.snap'))),
     field(t('look.pan'), toggle(look.pan, (pan) => set({ pan }), t('look.pan'))),
     field(t('look.unit'), select([{ value: '', label: t('look.unitGarment') }, ...(['mm', 'cm', 'in'] as const).map((value) => ({ value: value as string, label: value }))], look.ruler_unit ?? '', (u) => set({ ruler_unit: u || app.state.garment.unit }))),

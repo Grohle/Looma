@@ -260,6 +260,69 @@ fn the_wind_moves_the_cloth_only_where_it_reaches() {
 }
 
 #[test]
+fn the_wind_blows_by_its_kind_strength_fading_gusts_and_turbulence() {
+    let mut s = Session::new();
+    sheet(&mut s);
+    run(&mut s, "sim.step", args(r#"{"frames":1}"#));
+    run(&mut s, "sim.step", args(r#"{"frames":30}"#));
+    let calm = mean_x(&s);
+    // How far one wind alone carries the sheet across, beyond its own drift, in millimetres.
+    let blown = |s: &mut Session, wind: &str| -> f32 {
+        let all: Vec<Json> = s.doc.wind.iter().map(|w| Json::from(w.id)).collect();
+        if !all.is_empty() {
+            run(s, "wind.delete", Json::obj().with("winds", Json::Arr(all)));
+        }
+        run(s, "wind.add", args(wind));
+        run(s, "sim.reset", Json::Null);
+        run(s, "sim.step", args(r#"{"frames":30}"#));
+        mean_x(s) - calm
+    };
+    // One way: to the right at 90, to the left at 270, and harder the stronger it is.
+    let soft =
+        blown(&mut s, r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":90,"strength":30,"decay":0}"#);
+    let hard =
+        blown(&mut s, r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":90,"strength":60,"decay":0}"#);
+    let back =
+        blown(&mut s, r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":270,"strength":60,"decay":0}"#);
+    assert!(soft > 10.0 && hard > 1.6 * soft, "strength 30 carried it {soft} mm, 60 {hard} mm");
+    assert!(back < -10.0 && (back + hard).abs() < 0.2 * hard, "the other way it went {back} mm");
+    // From where it stands, outwards: from the left it blows right, from the right it blows left,
+    // whatever its direction says.
+    let left =
+        blown(&mut s, r#"{"kind":"spherical","x":-1000,"y":500,"z":600,"turn":270,"strength":60,"decay":0}"#);
+    let right =
+        blown(&mut s, r#"{"kind":"spherical","x":1000,"y":500,"z":600,"turn":270,"strength":60,"decay":0}"#);
+    assert!(left > 10.0 && right < -10.0, "spherical from the left {left} mm, from the right {right} mm");
+    // Fading along its way: two metres off, a wind that fades carries it less far, and bends down in
+    // an arc, so that it pushes the sheet lower than a wind that goes straight on.
+    let mean_y = |s: &Session| {
+        let all = places(s);
+        all.iter().map(|p| p.y).sum::<f32>() / all.len().max(1) as f32
+    };
+    blown(&mut s, r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":90,"strength":60,"decay":0}"#);
+    let straight = mean_y(&s);
+    let faded =
+        blown(&mut s, r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":90,"strength":60,"decay":50}"#);
+    let arched = mean_y(&s);
+    assert!(faded > 1.0 && faded < 0.6 * hard, "fading, it carried it {faded} mm against {hard} mm");
+    assert!(arched < straight - 5.0, "fading, it left the sheet at {arched} mm against {straight} mm");
+    // Gusts: over a four-second cycle it swells and drops, so in its first half second it blows
+    // less than a steady wind but still blows.
+    let gusty = blown(
+        &mut s,
+        r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":90,"strength":60,"decay":0,"frequency":4}"#,
+    );
+    assert!(gusty > 1.0 && gusty < 0.98 * hard, "gusting, it carried it {gusty} mm against {hard} mm");
+    // Turbulence: erratic, so not as the steady wind, but the same each time it is run.
+    let wild =
+        r#"{"kind":"planar","x":-2000,"y":500,"z":600,"turn":90,"strength":60,"decay":0,"turbulence":100}"#;
+    let first = blown(&mut s, wild);
+    let again = blown(&mut s, wild);
+    assert!((first - hard).abs() > 0.5, "turbulence changed nothing: {first} mm against {hard} mm");
+    assert_eq!(first, again, "turbulence is not the same when run again");
+}
+
+#[test]
 fn preferences_of_the_interface_are_kept_and_checked() {
     let mut s = Session::new();
     let made = run(

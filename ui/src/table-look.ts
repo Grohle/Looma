@@ -58,7 +58,7 @@ export function pieceFill(look: TableLook | undefined, p: PatternData, fabric: s
   }
 }
 
-type Drag = { kind: 'guide'; id: number; gesture: string; horizontal: boolean; made: boolean } | { kind: 'origin' } | null;
+type Drag = { kind: 'guide'; id: number; gesture: string; horizontal: boolean; made: boolean } | { kind: 'origin'; from: P } | null;
 
 /** A guide line the smart guide is holding the pointer or a moved piece to, for drawing. */
 interface ActiveGuide {
@@ -128,7 +128,7 @@ export class TableLookLayer {
 
   /** The pointer's place for drafting and moving: on the grid when it is asked for, drawn to the
    *  points and lines of the pieces, and held to guides through nearby points while it works. */
-  snap(q: P): P {
+  snap(q: P, pieces = true): P {
     const look = this.look;
     if (!look) return q;
     let out = q;
@@ -136,7 +136,8 @@ export class TableLookLayer {
       const step = look.grid;
       out = [Math.round(out[0] / step) * step, Math.round(out[1] / step) * step];
     }
-    if (!look.snap_pattern && !look.smart_guide) {
+    // While pieces are moved the pointer is not drawn to them: the smart guide lines them up instead.
+    if (!pieces || (!look.snap_pattern && !look.smart_guide)) {
       this.guides = [];
       return out;
     }
@@ -161,31 +162,39 @@ export class TableLookLayer {
     }
     if (look.smart_guide) {
       // A guide through a nearby point, level or upright: the pointer is held to it.
+      // The nearest line through a point of a piece, across and down, within reach.
       this.guides = [];
       const hold = reach * 1.5;
+      const best: [number | null, number | null] = [null, null];
       for (const c of this.corners()) {
-        for (const horizontal of [false, true] as const) {
-          const off = Math.abs(out[horizontal ? 1 : 0] - c.at[horizontal ? 1 : 0]);
-          if (off > 0 && off < hold) {
-            out = horizontal ? [out[0], c.at[1]] : [c.at[0], out[1]];
-            this.guides.push({ at: c.at[horizontal ? 1 : 0], horizontal });
-          }
+        for (const k of [0, 1] as const) {
+          const off = Math.abs(out[k] - c.at[k]);
+          if (off < hold && (best[k] === null || off < Math.abs(out[k] - best[k]!))) best[k] = c.at[k];
         }
       }
+      best.forEach((at, k) => {
+        if (at === null) return;
+        out = k === 0 ? [at, out[1]] : [out[0], at];
+        this.guides.push({ at, horizontal: k === 1 });
+      });
     } else {
       this.guides = [];
     }
     return out;
   }
 
-  /** While pieces are moved: the small shifts that line their corners up with other pieces' points.
-   *  The guides that did it are drawn while the move lasts. */
+  /** While pieces are moved: where they go when the smart guide lines their corners up with the
+   *  points of the other pieces. `dx` and `dy` say where the pointer would take them from where they
+   *  are; on each axis the nearest point within reach holds them, once. The guides that do it are
+   *  drawn while the move lasts. */
   moveSnap(ids: number[], dx: number, dy: number): [number, number] {
     const look = this.look;
     this.guides = [];
     if (!look?.smart_guide) return [dx, dy];
     const hold = 10 / this.board.scale;
-    let caught = false;
+    const others = this.corners(ids);
+    // The nearest line through another piece's point, across and down.
+    const best: [{ off: number; at: number } | null, { off: number; at: number } | null] = [null, null];
     for (const id of ids) {
       const p = this.app.state.garment.patterns.find((x) => x.id === id);
       const shape = this.app.state.shapes.find((s) => s.pattern === id);
@@ -193,20 +202,16 @@ export class TableLookLayer {
       for (const edge of shape.edges) {
         if (edge.length < 2) continue;
         const own = onTable({ ...p, position: [p.position[0] + dx, p.position[1] + dy] }, [edge[0]!, edge[1]!]);
-        for (const c of this.corners(ids)) {
-          for (const horizontal of [false, true] as const) {
-            const off = c.at[horizontal ? 1 : 0] - own[horizontal ? 1 : 0];
-            if (Math.abs(off) > 1e-9 && Math.abs(off) < hold) {
-              if (horizontal) dy += off;
-              else dx += off;
-              this.guides.push({ at: c.at[horizontal ? 1 : 0], horizontal });
-              caught = true;
-            }
+        for (const c of others) {
+          for (const k of [0, 1] as const) {
+            const off = c.at[k] - own[k];
+            if (Math.abs(off) < hold && (!best[k] || Math.abs(off) < Math.abs(best[k]!.off))) best[k] = { off, at: c.at[k] };
           }
         }
       }
     }
-    return caught ? [dx, dy] : [dx, dy];
+    best.forEach((b, k) => b && this.guides.push({ at: b.at, horizontal: k === 1 }));
+    return [dx + (best[0]?.off ?? 0), dy + (best[1]?.off ?? 0)];
   }
 
   /** Brings into the view what `table.frame` asked for, once each time it is asked. */
@@ -469,10 +474,7 @@ export class TableLookLayer {
     ctx.fillStyle = board.ink;
     ctx.lineWidth = 1;
     ctx.globalAlpha = 0.8;
-    // A number where there is room for one, every 1, 2 or 5 units times a power of ten.
-    const steps = [1, 2, 5].flatMap((s) => [0.1, 1, 10, 100, 1000].map((k) => s * k)).sort((a, b) => a - b);
-    const step = (steps.find((s) => s * per * board.scale >= 60) ?? 10000) * per;
-    const minor = step / (String(step / per).startsWith('2') ? 4 : 5);
+    const [step, minor] = this.graduation();
     ctx.font = '400 9px Inter, system-ui, sans-serif';
     const [x0, y1] = board.toWorld(RULER, RULER);
     const [x1, y0] = board.toWorld(w, h);
@@ -537,7 +539,7 @@ export class TableLookLayer {
     const { app, board } = this;
     const rulers = look.show.rulers;
     if (rulers && x < RULER && y < RULER) {
-      this.drag = { kind: 'origin' };
+      this.drag = { kind: 'origin', from: look.origin };
       return true;
     }
     if (rulers && (y < RULER || x < RULER)) {
@@ -557,7 +559,7 @@ export class TableLookLayer {
     return true;
   }
 
-  move(x: number, y: number): boolean {
+  move(x: number, y: number, shift = false): boolean {
     const drag = this.drag;
     const { app, board } = this;
     if (!drag) {
@@ -572,11 +574,31 @@ export class TableLookLayer {
     }
     const q = this.snap(board.toWorld(x, y));
     if (drag.kind === 'origin') {
-      app.run('table.settings', { origin_x: q[0], origin_y: q[1] }, true);
+      // With Shift the zero goes to the nearest mark of the rulers as they are.
+      const mark = this.graduation()[1];
+      const from = drag.from;
+      const at = shift ? q.map((v, k) => Math.round((v - from[k]!) / mark) * mark + from[k]!) : q;
+      app.run('table.settings', { origin_x: at[0], origin_y: at[1] }, true);
     } else {
       const g = app.state.garment.more?.guides.find((x) => x.id === drag.id);
       if (g) app.run('guide.update', { guide: drag.id, ...(drag.horizontal ? { y: q[1] } : { x: q[0] }), gesture: drag.gesture }, true);
     }
+    return true;
+  }
+
+  /** The rulers' numbered step and their smallest marks, in millimetres: a number where there is
+   *  room for one, every 1, 2 or 5 units times a power of ten. */
+  private graduation(): [number, number] {
+    const per = PER_UNIT[this.unit];
+    const steps = [1, 2, 5].flatMap((s) => [0.1, 1, 10, 100, 1000].map((k) => s * k)).sort((a, b) => a - b);
+    const step = (steps.find((s) => s * per * this.board.scale >= 60) ?? 10000) * per;
+    return [step, step / (String(step / per).startsWith('2') ? 4 : 5)];
+  }
+
+  /** A double click where the rulers meet puts their zero back where it was. */
+  reset(x: number, y: number): boolean {
+    if (!this.look?.show.rulers || x >= RULER || y >= RULER) return false;
+    this.app.run('table.settings', { origin_x: 0, origin_y: 0 });
     return true;
   }
 

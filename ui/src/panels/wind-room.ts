@@ -53,8 +53,8 @@ export function windRoom(app: App, view: View3d): WindRoom {
     const g = el('g', { class: `wind${chosen ? ' chosen' : ''}${w.on ? '' : ' off'}` });
     let rim: number | null = null;
     if (w.reach !== null) {
-      // The region the wind reaches, drawn at once at whatever size it is.
-      rim = Math.max(12, w.reach * view.scaleAt(at));
+      // The region the wind reaches, drawn at once at whatever size it is (scaleAt is millimetres a pixel).
+      rim = Math.max(12, w.reach / view.scaleAt(at));
       el('circle', { class: 'wind-ring', cx: p[0], cy: p[1], r: rim }, g);
     }
     const body = el('circle', { class: 'wind-body', cx: p[0], cy: p[1], r: 9 }, g);

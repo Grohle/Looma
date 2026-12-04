@@ -265,6 +265,9 @@ export class View3d {
   bindings: { rotate: string | null; pan: string | null; zoom: string | null } = { rotate: null, pan: null, zoom: null };
   /** Pixels per point beyond the display's own sharpness: more is smoother and slower. */
   smoothing = 1;
+  /** How high the floor stands, in millimetres; null when it does not stop the cloth and is not drawn. */
+  floor: number | null = 0;
+  private gridAt = 0;
   /** A tool is in hand that Shift means something to. */
   measuring = false;
   /** The sewing tool is in hand: Alt and Ctrl mean something to it too. */
@@ -318,12 +321,12 @@ export class View3d {
     return { vao, positions, normals, flat, colors, indices, sides: null, sideBuffer: null, sideCount: 0, triangles: new Uint32Array(), version: 0, count: 0 };
   }
 
-  /** A floor grid: a line every 100 mm, two metres across. */
-  private makeGrid(): { vao: WebGLVertexArrayObject; count: number } {
+  /** A floor grid: a line every 100 mm, two metres across, at the floor's height. */
+  private makeGrid(y = 0): { vao: WebGLVertexArrayObject; count: number } {
     const gl = this.gl;
     const points: number[] = [];
     for (let i = -10; i <= 10; i++) {
-      points.push(i * 100, 0, -1000, i * 100, 0, 1000, -1000, 0, i * 100, 1000, 0, i * 100);
+      points.push(i * 100, y, -1000, i * 100, y, 1000, -1000, y, i * 100, 1000, y, i * 100);
     }
     const vao = gl.createVertexArray();
     const buffer = gl.createBuffer();
@@ -686,7 +689,13 @@ export class View3d {
       gl.uniform3fv(line('cutAway'), whole ? [0, 0, 0] : cut.away);
     };
     const faint = ([0, 1, 2] as const).map((i) => under[i] + (ink[i] - under[i]) * 0.1) as Vec3;
-    if (look?.show.grid ?? true) {
+    if ((look?.show.grid ?? true) && this.floor !== null) {
+      if (this.floor !== this.gridAt) {
+        // The floor was raised or lowered: its lines go where it now stands.
+        gl.deleteVertexArray(this.grid.vao);
+        this.grid = this.makeGrid(this.floor);
+        this.gridAt = this.floor;
+      }
       // The floor's lines are the background with a little ink mixed in, drawn opaque: no blending,
       // so they look the same whatever the canvas does with its alpha channel.
       useLines(faint, 0);
@@ -1009,9 +1018,9 @@ export class View3d {
       if (!word || word === 'preset') return false;
       const parts = word.split('-');
       const button = parts[parts.length - 1] === 'middle' ? 1 : parts[parts.length - 1] === 'right' ? 2 : 0;
+      // A button alone is that button with no key held, so that the preset keeps its combinations.
       const held =
-        parts.length < 2 ||
-        (parts[0] === 'shift' ? e.shiftKey : parts[0] === 'ctrl' ? e.ctrlKey : parts[0] === 'alt' ? e.altKey : true);
+        parts.length < 2 ? !e.shiftKey && !e.ctrlKey && !e.altKey : parts[0] === 'shift' ? e.shiftKey : parts[0] === 'ctrl' ? e.ctrlKey : parts[0] === 'alt' ? e.altKey : true;
       return held && e.button === button;
     };
     if (mine('rotate')) return 'rotate';

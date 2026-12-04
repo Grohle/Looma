@@ -372,6 +372,9 @@ impl Held {
             } else {
                 w.dir
             };
+            // At decay 0 it goes straight on; the higher the decay, the sooner it bends down in an
+            // arc, as a stream of air sinks when it slows.
+            let dir = if w.decay > 0.0 { (dir - Vec3::Y * (w.decay * far)).normalized() } else { dir };
             // How much is left of it this far out: at decay 0 it never weakens, and it fades ever
             // faster the higher the decay.
             let fade = 1.0 / (1.0 + w.decay * far * far);

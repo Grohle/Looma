@@ -155,7 +155,7 @@ export class View2d {
     | { kind: 'pen'; index: number }
     | { kind: 'scale'; id: number; grip: P; last: P; gesture: string }
     | { kind: 'turn'; id: number; start: number; angle: number; gesture: string }
-    | { kind: 'pattern'; id: number; last: P; gesture: string; moved: boolean }
+    | { kind: 'pattern'; id: number; last: P; gesture: string; moved: boolean; free: P; applied: P }
     | { kind: 'line'; pattern: number; id: number; last: P; gesture: string; moved: boolean }
     | { kind: 'note'; pattern: number; id: number; last: P; gesture: string; moved: boolean }
     | { kind: 'notch'; pattern: number; id: number }
@@ -1135,8 +1135,8 @@ export class View2d {
       const previous = this.pointers.get(e.pointerId);
       if (previous) this.pointers.set(e.pointerId, [x, y]);
       // Drafting and moving go to the grid when that is asked for; finding what is under the pointer does not.
-      const placing = this.drag ? ['pattern', 'nodes', 'box', 'pen'].includes(this.drag.kind) : this.path.length > 0;
-      this.pointerTable = placing ? this.look.snap(this.toWorld(x, y)) : this.toWorld(x, y);
+      const placing = this.drag ? ['pattern', 'nodes', 'box', 'pen', 'line'].includes(this.drag.kind) : this.path.length > 0;
+      this.pointerTable = placing ? this.look.snap(this.toWorld(x, y), this.drag?.kind !== 'pattern') : this.toWorld(x, y);
       this.shift = e.shiftKey;
       this.alt = e.altKey;
       if (this.pointers.size >= 2 && previous) {
@@ -1150,8 +1150,9 @@ export class View2d {
         this.draw();
         return;
       }
-      if (!this.drag && this.look.move(x, y)) return;
-      if (this.drag && this.drag.kind !== 'pan') this.look.pan(x, y);
+      if (!this.drag && this.look.move(x, y, e.shiftKey)) return;
+      // The table follows the pointer to its edge while something is dragged or a path is drawn.
+      if ((this.drag && this.drag.kind !== 'pan') || this.path.length > 0) this.look.pan(x, y);
       this.move(this.pointerTable, x, y);
     });
     const up = (e: PointerEvent) => {
@@ -1169,6 +1170,7 @@ export class View2d {
     canvas.addEventListener('dblclick', (e) => {
       // With the selection tool, a double click goes into the piece, as in any drawing program.
       const [x, y] = at(e);
+      if (this.look.reset(x, y)) return;
       const hit = this.hit(this.toWorld(x, y), false);
       if (this.app.ui.tool === 'select' && hit?.kind === 'pattern') this.app.setUi({ tool: 'direct', selection: { kind: 'pattern', id: hit.id } });
     });
@@ -1231,7 +1233,7 @@ export class View2d {
         this.drag = { kind: 'line', pattern: hit.pattern, id: hit.id, last: q, gesture: app.gesture(), moved: false };
       } else if (hit?.kind === 'pattern') {
         if (chosen?.kind !== 'pattern' || (chosen.id !== hit.id && !app.ui.also.includes(hit.id))) app.select({ kind: 'pattern', id: hit.id });
-        this.drag = { kind: 'pattern', id: hit.id, last: q, gesture: app.gesture(), moved: false };
+        this.drag = { kind: 'pattern', id: hit.id, last: q, gesture: app.gesture(), moved: false, free: [0, 0], applied: [0, 0] };
       } else {
         app.select(null);
         pan();
@@ -1509,9 +1511,12 @@ export class View2d {
         {
           const chosen = app.ui.selection;
           const all = chosen?.kind === 'pattern' && (chosen.id === drag.id || app.ui.also.includes(drag.id)) ? [chosen.id, ...app.ui.also] : [drag.id];
-          // The smart guide lines the corners of what is moved up with the points of the others.
-          const [sx, sy] = this.look.moveSnap(all, dx, dy);
-          for (const pattern of all) app.run('pattern.move', { pattern, dx: sx, dy: sy, gesture: drag.gesture }, true);
+          // The smart guide lines the corners of what is moved up with the points of the others,
+          // from where the pointer alone would have taken them.
+          drag.free = [drag.free[0] + dx, drag.free[1] + dy];
+          const [sx, sy] = this.look.moveSnap(all, drag.free[0] - drag.applied[0], drag.free[1] - drag.applied[1]);
+          drag.applied = [drag.applied[0] + sx, drag.applied[1] + sy];
+          if (sx !== 0 || sy !== 0) for (const pattern of all) app.run('pattern.move', { pattern, dx: sx, dy: sy, gesture: drag.gesture }, true);
         }
         return;
       }

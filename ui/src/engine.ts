@@ -350,6 +350,9 @@ export interface SimData {
   substeps: number;
   collisionGap: number;
   airDamping: number;
+  /** Whether the floor stops the cloth, and how high it stands in millimetres. */
+  ground: boolean;
+  groundHeight: number;
   /** Pieces made much stiffer for a while, pieces left out, and the seams switched off with them. */
   strengthened: number[];
   heldOut: number[];

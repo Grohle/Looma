@@ -29,6 +29,11 @@ export const PREFS_STRINGS = {
   'prefs.smartGuideHint': ['Temporary guides while drawing and moving; what is drawn follows them.', 'Guías pasajeras al dibujar y mover; lo dibujado las sigue.'],
   'prefs.syncFold': ['Folding in the room writes the angle on the line', 'Plegar en la sala escribe el ángulo en la línea'],
 
+  'notch.length': ['Length of the notch', 'Longitud del piquete'],
+  'sim.floor': ['The floor stops the cloth', 'El suelo detiene la tela'],
+  'sim.floorHint': ['Without it, what is not held keeps falling for as long as it is simulated.', 'Sin él, lo que no está sujeto sigue cayendo mientras se simula.'],
+  'sim.floorHeight': ['Floor height', 'Altura del suelo'],
+
   'wind.title': ['Wind', 'Viento'],
   'wind.on': ['Blowing', 'Soplando'],
   'wind.off': ['Still', 'En calma'],
