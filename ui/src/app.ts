@@ -41,8 +41,7 @@ export type Selection =
   | null;
 
 /** The tools of the pattern table, with the names and keys a drawing program gives them. */
-export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'note', 'notch', 'symbol', 'allowance', 'trim', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
-export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'trim', 'detail', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
+export const TOOLS = ['select', 'direct', 'pen', 'add', 'remove', 'convert', 'bend', 'rectangle', 'ellipse', 'sew', 'note', 'notch', 'symbol', 'allowance', 'trim', 'detail', 'texture', 'graphic', 'grade', 'measure', 'hand'] as const;
 export type Tool = (typeof TOOLS)[number];
 export type Layout = 'both' | 'table' | 'room' | 'nest' | 'render';
 export type Theme = 'dark' | 'light' | 'system';

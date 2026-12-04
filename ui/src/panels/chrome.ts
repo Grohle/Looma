@@ -434,8 +434,7 @@ export const TOOL_BAR: ({ tool: Tool; icon: IconName; key: string } | null)[] = 
 ];
 
 /** How many sentences explain each tool. */
-const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, note: 2, notch: 2, symbol: 2, allowance: 2, trim: 1, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
-const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, trim: 1, detail: 3, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
+const HELP_LINES: Record<Tool, number> = { select: 4, direct: 4, pen: 4, add: 2, remove: 1, convert: 3, bend: 2, rectangle: 1, ellipse: 1, sew: 4, note: 2, notch: 2, symbol: 2, allowance: 2, trim: 1, detail: 3, texture: 3, graphic: 1, grade: 3, measure: 3, hand: 1 };
 
 /** The tools of the pattern table down its left side, and the card that says how the one in hand works. */
 export function tableOverlay(app: App, view: View2d): HTMLElement[] {
