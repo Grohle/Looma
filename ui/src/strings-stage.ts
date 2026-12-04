@@ -349,4 +349,10 @@ export const STAGE_STRINGS = {
   'graph.handles.all': ['On every smooth key', 'En cada clave suave'],
   'graph.handles.chosen': ['On the keys chosen', 'En las claves elegidas'],
   'graph.handles.none': ['None', 'Ninguno'],
+  'finder.open': ['Viewfinder', 'Visor'],
+  'finder.hint': ['Show the animated camera in the room, with its gizmo and what it sees', 'Mostrar la cámara animada en el probador, con su gizmo y lo que ve'],
+  'finder.title': ['What the camera sees', 'Lo que ve la cámara'],
+  'finder.camera': ['The camera: click it to move it', 'La cámara: púlsala para moverla'],
+  'finder.target': ['Where it looks: click it to move it', 'Adónde mira: púlsalo para moverlo'],
+  'finder.together': ['Move the camera and where it looks together', 'Mover a la vez la cámara y adónde mira'],
 } as const;

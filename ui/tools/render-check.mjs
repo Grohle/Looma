@@ -1106,6 +1106,46 @@ async function main() {
     check('F frames every key', fitted);
     await picture('graph-fitted');
 
+    // ---- the camera's viewfinder ---------------------------------------------------------------------
+    await run("const s = [...document.querySelectorAll('.timeline select')][2]; s.selectedIndex = 0; s.dispatchEvent(new Event('change', { bubbles: true }))");
+    await setFrameField('Frame', 40);
+    const rowValues = (name) => run(`return [...[...document.querySelectorAll('.timeline .track-name')].find((e) => e.textContent.includes(${JSON.stringify(name)})).querySelectorAll('input')].map((i) => Number(i.value.replace(',', '.')))`);
+    await press('Viewfinder', '.timeline');
+    await until('the camera’s picture is made', "return document.querySelector('.finder-picture').src.startsWith('data:image/png')", 15_000);
+    check('the viewfinder shows what the camera sees', await run("const i = document.querySelector('.finder-picture'); return !document.querySelector('.finder').hidden && i.naturalWidth > 50"));
+    const angles0 = await rowValues('Angles');
+    for (let i = 0; i < 4; i++) await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 600, y: 250, deltaX: 0, deltaY: 300 });
+    await sleep(300);
+    await drag([500, 350], [380, 320]);
+    await sleep(300);
+    check('the room is turned without moving the camera', JSON.stringify(await rowValues('Angles')) === JSON.stringify(angles0));
+    check('the camera is drawn in the room with where it looks', (await run("return document.querySelectorAll('.finder-grip').length")) === 2 && (await run("return document.querySelectorAll('.finder-body').length")) >= 1);
+    await picture('viewfinder');
+    const gripAt = (i) => run(`const r = document.querySelectorAll('.finder-grip')[${i}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]`);
+    await click(...(await gripAt(0)));
+    check('clicking the camera shows a gizmo with three arrows', (await run("return document.querySelectorAll('.finder-axis').length")) === 3);
+    const arrow = (name) => run(`const g = [...document.querySelectorAll('.finder-axis')].find((g) => g.textContent === ${JSON.stringify(name)}); const c = g.querySelector('circle').getBoundingClientRect(); const p = g.querySelector('path').getAttribute('d').match(/M([\\d.-]+) ([\\d.-]+)L([\\d.-]+) ([\\d.-]+)/).slice(1).map(Number); return [c.left + c.width / 2, c.top + c.height / 2, p[2] - p[0], p[3] - p[1]]`);
+    const [aim0, distance0, src0] = [await rowValues('Looks at'), await rowValues('Distance'), await run("return document.querySelector('.finder-picture').src")];
+    let arrowTip = await arrow('X');
+    await drag([arrowTip[0], arrowTip[1]], [arrowTip[0] + arrowTip[2] * 0.8, arrowTip[1] + arrowTip[3] * 0.8]);
+    await sleep(400);
+    check('dragging an arrow moves the camera and keys it where it is looked at', JSON.stringify(await rowValues('Looks at')) === JSON.stringify(aim0) && JSON.stringify(await rowValues('Distance')) !== JSON.stringify(distance0), `${await rowValues('Distance')} ${distance0}`);
+    await until('the camera’s picture follows', `return document.querySelector('.finder-picture').src !== ${JSON.stringify(src0)}`, 10_000).catch(() => undefined);
+    check('and its picture follows', (await run("return document.querySelector('.finder-picture').src")) !== src0);
+    await press('Move the camera and where it looks together', '.finder');
+    const distance1 = await rowValues('Distance');
+    arrowTip = await arrow('Y');
+    await drag([arrowTip[0], arrowTip[1]], [arrowTip[0] + arrowTip[2] * 0.8, arrowTip[1] + arrowTip[3] * 0.8]);
+    await sleep(300);
+    const aim1 = await rowValues('Looks at');
+    check('together, where it looks moves with it and the distance stays', aim1[1] !== aim0[1] && Math.abs((await rowValues('Distance'))[0] - distance1[0]) < 1, `${aim1} ${await rowValues('Distance')} ${distance1}`);
+    const wide0 = await run("return document.querySelector('.finder-picture').naturalHeight");
+    await run("const f = document.querySelector('.finder'); f.style.width = '320px'; f.style.height = '440px'");
+    await until('a larger picture', `return document.querySelector('.finder-picture').naturalHeight > ${wide0}`, 10_000).catch(() => undefined);
+    check('the viewfinder is made larger by its corner, with a larger picture', (await run("return document.querySelector('.finder-picture').naturalHeight")) > wide0);
+    await press('Viewfinder', '.timeline');
+    check('closed, the room is looked at from the camera again', await run("return document.querySelector('.finder').hidden && document.querySelectorAll('.finder-grip').length === 0"));
+
     // ---- graded sizes ------------------------------------------------------------------------------
     await open('block=t-shirt&lang=en&theme=dark&layout=render&settle=1&view=front&bench=sizes');
     await run("let s = document.querySelectorAll('.bench select')[0]; s.selectedIndex = [...s.options].findIndex((o) => o.textContent.includes('S-M-L')); s.dispatchEvent(new Event('change', { bubbles: true }))");

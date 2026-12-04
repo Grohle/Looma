@@ -106,6 +106,8 @@ export interface UiState {
   /** The timeline, under the views, and what the stage marks in the fitting room. */
   timeline: boolean;
   cameraPath: boolean;
+  /** The camera that is animated, drawn in the room with its gizmo and its own picture. */
+  viewfinder: boolean;
   lamps: boolean;
   remarks: boolean;
   palette: boolean;
@@ -214,6 +216,7 @@ export class App {
       art: freshArtUi(),
       timeline: false,
       cameraPath: true,
+      viewfinder: false,
       lamps: true,
       remarks: true,
       palette: false,

@@ -862,6 +862,7 @@ export function timelinePanel(app: App, view: () => View3d | null, record: (on: 
       h('span', { class: 'ov-gap' }),
       h('button', { class: 'btn', type: 'button', 'aria-pressed': String(auto), title: t('timeline.autoHint'), onclick: () => { auto = !auto; render(); } }, t('timeline.auto')),
       iconButton('pin', t('timeline.keyAll'), () => app.run('timeline.key', { all: true, frame: Math.round(frame()) }), { disabled: l.rows.length === 0 }),
+      h('button', { class: 'btn', type: 'button', 'aria-pressed': String(app.ui.viewfinder), title: t('finder.hint'), onclick: () => app.setUi({ viewfinder: !app.ui.viewfinder }) }, t('finder.open')),
       iconButton('camera', t('timeline.keyCamera'), () => {
         open.add('camera');
         app.run('timeline.key', { of: 'camera', frame: Math.round(frame()) });

@@ -39,6 +39,7 @@ import { openSizeReview } from './panels/size-review';
 import { roomCard } from './panels/seeing';
 import { type StageRoom, stageRoom } from './panels/stage-room';
 import { timelinePanel } from './panels/timeline';
+import { viewfinder } from './panels/viewfinder';
 import { applyFrame, togglePanels, viewSplitter } from './panels/frame';
 import { pluginsUi } from './panels/plugins';
 import { productionPanel } from './panels/production';
@@ -127,6 +128,8 @@ async function boot(): Promise<void> {
   let overlay: RoomOverlay | null = null;
   let stage: StageRoom | null = null;
   let designing: DesignLayer | null = null;
+  let finderNodes: Node[] = [];
+  let finderOpen = false;
   try {
     view3d = new View3d(roomCanvas);
   } catch {
@@ -393,6 +396,8 @@ async function boot(): Promise<void> {
       lines.hover(ray);
     };
     view.onCamera = () => {
+      // With the viewfinder open the room is looked at from anywhere: the camera is moved by its gizmo.
+      if (app.ui.viewfinder) return;
       const c = view.cameraData;
       c.yaw = ((c.yaw % 360) + 360) % 360;
       app.state.view.camera = engine.execute('view.camera', { ...c });
@@ -416,11 +421,17 @@ async function boot(): Promise<void> {
     const marks = stageRoom(app, view3d, rendering.light, rendering.choose);
     stage = marks;
     const drawn = view3d.onDraw;
+    const finder = viewfinder(app, view3d);
+    finderNodes = finder.nodes;
     view3d.onDraw = () => {
       drawn?.();
       marks.draw();
+      finder.draw();
     };
-    app.subscribe(() => marks.refresh());
+    app.subscribe(() => {
+      marks.refresh();
+      finder.refresh();
+    });
   }
   // Recording is simulating with the film running; whichever ends first ends the other.
   const recordFilm = (on: boolean): boolean => {
@@ -437,6 +448,8 @@ async function boot(): Promise<void> {
   // ---- the window -----------------------------------------------------------------------------
   const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d), view2d.drafts.node);
   const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, view3d ? roomMarks(app, roomCanvas) : null, overlay?.nodes ?? null, joints?.node ?? null, sewing?.node ?? null, designing?.node ?? null, holds?.node ?? null, view3d ? sewBar(app) : null, view3d ? tackBar(app) : null, stage?.nodes ?? null, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null, view3d ? artGizmo(app) : null);
+  const tablePane = h('div', { class: 'view view-table', onpointerdown: () => (app.ui.lastView = 'table') }, tableCanvas, tableOverlay(app, view2d));
+  const roomPane = h('div', { class: 'view view-room', onpointerdown: () => (app.ui.lastView = 'room') }, roomNote ?? roomCanvas, overlay?.nodes ?? null, joints?.node ?? null, stage?.nodes ?? null, ...finderNodes, view3d ? roomOverlay(app, view3d) : null, view3d ? roomCard(app, view3d) : null);
   const nestPane = nestView(app, nesting, menu);
   const views: HTMLElement = h('main', { class: 'views' }, tablePane, rendering.view, viewSplitter(app, () => views), roomPane, nestPane.root);
   const shell = h(
@@ -517,7 +530,10 @@ async function boot(): Promise<void> {
       // Pins put in or taken out show at once, not with the next cloth.
       if (change === 'state') view3d.setPins(app.state.garment.pins.map((p) => p.to));
       const now = JSON.stringify(look.camera);
-      if (now !== camera) {
+      // Closing the viewfinder brings the room back to the camera.
+      if (finderOpen && !app.ui.viewfinder) camera = '';
+      finderOpen = app.ui.viewfinder;
+      if (now !== camera && !app.ui.viewfinder) {
         camera = now;
         view3d.cameraData = look.camera;
       }

@@ -597,3 +597,93 @@
 .graph-handle.broken {
   fill: var(--ink-1);
 }
+
+/* The viewfinder: the animated camera in the room, its gizmo, and its picture in a corner. */
+.finder-body,
+.finder-aim {
+  fill: none;
+  stroke: var(--ink-0);
+  stroke-width: 1.5;
+}
+
+.finder-aim {
+  stroke-dasharray: 5 4;
+  stroke-width: 1;
+}
+
+.finder-grip,
+.finder-axis {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.finder-grip {
+  fill: var(--bg-0);
+  stroke: var(--ink-0);
+  stroke-width: 2;
+}
+
+.finder-grip.chosen {
+  fill: var(--ink-0);
+}
+
+.finder-axis path {
+  stroke: var(--ink-0);
+  stroke-width: 3;
+}
+
+.finder-axis circle {
+  fill: var(--ink-0);
+}
+
+.finder-axis text {
+  fill: var(--ink-0);
+  font-size: var(--fs-aux);
+  font-weight: 600;
+}
+
+.finder {
+  position: absolute;
+  right: var(--s3);
+  bottom: var(--s3);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  height: 290px;
+  min-width: 120px;
+  min-height: 160px;
+  max-width: calc(100% - 2 * var(--s3));
+  max-height: calc(100% - 2 * var(--s3));
+  resize: both;
+  overflow: hidden;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+}
+
+.finder[hidden] {
+  display: none;
+}
+
+.finder-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1) var(--s2);
+}
+
+.finder-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-aux);
+}
+
+.finder-picture {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
