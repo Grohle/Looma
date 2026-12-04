@@ -79,7 +79,7 @@ function colorsTab(app: App, view: () => View3d | null): Tab {
   };
   const nameOf = (item: number) => {
     const style = styleOfItem(app.state.garment.trims, item);
-    return style ? styleName(style.kind, style) : (app.state.garment.fabrics.find((f) => f.id === item)?.name ?? app.state.garment.props.find((x) => x.id === item)?.name ?? '');
+    return style ? styleName(style.kind, style) : (app.state.garment.fabrics.find((f) => f.id === item)?.name ?? app.state.garment.props.find((x) => x.id === item)?.name ?? app.state.garment.artwork.styles?.find((x) => x.id === item)?.name ?? '');
   };
 
   const render = () => {
@@ -139,6 +139,11 @@ function colorsTab(app: App, view: () => View3d | null): Tab {
                       const style = styleOfItem(app.state.garment.trims, l.item);
                       if (style) {
                         app.setUi({ tab: 'trims', selection: { kind: 'trimStyle', of: style.kind, id: style.id } });
+                        return;
+                      }
+                      // A graphic's style, with the colour it has in this colourway.
+                      if (app.state.garment.artwork.styles?.some((x) => x.id === l.item)) {
+                        app.setUi({ tab: 'graphics', selection: { kind: 'graphicStyle', id: l.item } });
                         return;
                       }
                       const fabric = app.state.garment.fabrics.some((f) => f.id === l.item);

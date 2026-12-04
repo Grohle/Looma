@@ -46,7 +46,7 @@ async function main() {
     let next = [];
     on('Page.javascriptDialogOpening', () => void send('Page.handleJavaScriptDialog', { accept: true }).catch(() => undefined));
     on('Runtime.exceptionThrown', (e) => errors.push(e.exceptionDetails.exception?.description ?? e.exceptionDetails.text));
-    on('Page.fileChooserOpened', (e) => void send('DOM.setFileInputFiles', { files: next.map((n) => join(out, n)), backendNodeId: e.backendNodeId }));
+    on('Page.fileChooserOpened', (e) => void send('DOM.setFileInputFiles', { files: next.map((n) => join(out, n)), backendNodeId: e.backendNodeId }).catch((error) => console.log(`the chooser went before its files: ${error.message}`)));
     await send('Page.enable');
     await send('Runtime.enable');
     await send('DOM.enable');
@@ -719,6 +719,24 @@ async function main() {
     await press('.panel-right .btn', 'Same fabric');
     const heading = await run("return document.querySelector('.panel-right .panel-title').textContent");
     check('the pieces of the same fabric are chosen at once', /^4 /.test(heading), heading);
+    // Each layer of the group takes its own colour in each colourway.
+    await run("document.querySelector('.brand').click()");
+    await sleep(150);
+    await press('.menu-item', 'Colourways');
+    await sleep(300);
+    await run("[...document.querySelectorAll('.bench .btn')].find((b) => b.textContent.trim() === 'New colourway').click()");
+    await sleep(300);
+    const wayItems = await run("return [...document.querySelectorAll('.way')[1].querySelectorAll('.way-item .row-name')].map((e) => e.textContent)");
+    check('the layers of a group are listed in every colourway by their names', wayItems.includes('lace') && wayItems.includes('arrow'), JSON.stringify(wayItems));
+    await run("[...document.querySelectorAll('.way')[1].querySelectorAll('.way-item')].find((b) => b.textContent.includes('lace')).click()");
+    await sleep(200);
+    await run("const i = document.querySelector('.bench .color'); i.value = '#aa3355'; i.dispatchEvent(new Event('change'));");
+    await sleep(300);
+    const styleColor = () => run("return [...document.querySelectorAll('.panel-right .field')].find((e) => e.querySelector('.field-label').textContent === 'Colour' && e.querySelector('input[type=color]'))?.querySelector('input[type=color]')?.value");
+    check('picked there, the layer’s style opens with that colourway’s colour', (await styleColor()) === '#aa3355', `${await styleColor()} ${await run("return document.querySelector('.panel-right .panel-title')?.textContent + ' | ' + [...document.querySelectorAll('.panel-right .field-label')].map((e) => e.textContent).slice(0, 12).join(',')")}`);
+    await run("document.querySelectorAll('.way')[0].querySelector('.way-wear').click()");
+    await sleep(300);
+    check('and the other colourway keeps its own', (await styleColor()) !== '#aa3355', await styleColor());
 
     // ---- the texture editor
     await open('block=t-shirt&lang=en&theme=dark&layout=both');
@@ -815,9 +833,10 @@ async function main() {
     await open('block=t-shirt&lang=en&theme=dark&layout=both');
     await press('.panel-left .tab', 'Fabrics1');
     await press('.panel-left .list-row .row-name', 'Cotton');
+    await sleep(500);
     next = ['tartan_COL.png'];
     await run("[...document.querySelectorAll('.panel-right .map-field .icon-btn')].find((b) => b.title === 'Choose pictures').click()");
-    await sleep(600);
+    await sleep(800);
     await pick('Kind', 'Denim');
     await pick('Washed', 'Bleach');
     const washedNormal = await shown('room');
