@@ -173,6 +173,8 @@ impl Session {
         let sewn = self.moving.sewn;
         self.moving.stands(pose);
         self.moving.sewn = sewn;
+    }
+
     /// Whether the mannequin has joints: the built-in one, or one from a file that was given a skeleton.
     pub(super) fn has_skeleton(&self) -> bool {
         self.doc.avatar.custom.is_none() || self.doc.avatar.figure.rig.is_some()
