@@ -73,6 +73,7 @@ function convert(app: App): (Node | null)[] {
 }
 
 let handsOnly = false;
+let keyframe = false;
 let alone = false;
 let seconds = 0.5;
 
@@ -105,7 +106,7 @@ function pose(app: App): (Node | null)[] {
     h(
       'div',
       { class: 'row' },
-      button(t('pose.open'), () => void loadFile(app, 'lpose', 'avatar.load-pose', { hands: handsOnly }), { icon: 'open' }),
+      button(t('pose.open'), () => void loadFile(app, 'lpose', 'avatar.load-pose', { hands: handsOnly, keyframe }), { icon: 'open' }),
       button(t('pose.save'), () => void app.saveResult('avatar.save-pose', { hands: handsOnly }), { icon: 'save' }),
     ),
     field(
@@ -114,6 +115,14 @@ function pose(app: App): (Node | null)[] {
         handsOnly = v;
         app.setUi({});
       }, t('pose.hands')),
+    ),
+    field(
+      t('pose.keyframe'),
+      toggle(keyframe, (v) => {
+        keyframe = v;
+        app.setUi({});
+      }, t('pose.keyframe')),
+      t('pose.keyframeHint'),
     ),
     field(t('pose.place'), h('div', { class: 'row axes' }, at('x', 0), at('y', 1), at('z', 2))),
     field(
@@ -330,6 +339,12 @@ function looks(app: App): (Node | null)[] {
     shoes ? field(t('looks.heel'), lengthField(app, shoes.heel, { min: 0, max: 150 }, (heel) => app.run('avatar.shoes', { heel }))) : null,
     shoes ? colour(shoes.color, t('looks.shoesColor'), 'avatar.shoes') : null,
     shoes && posable ? field(t('looks.raised'), toggle(shoes.raised, (raised) => app.run('avatar.heels', { raised }), t('looks.raised')), t('looks.raisedHint')) : null,
+    h(
+      'div',
+      { class: 'row' },
+      button(t('avatar.fileOpen'), () => void loadFile(app, 'looma', 'avatar.open-file'), { icon: 'open' }),
+      button(t('avatar.fileSave'), () => void app.saveResult('avatar.save-file'), { icon: 'save' }),
+    ),
   ];
 }
 

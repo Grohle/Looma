@@ -564,15 +564,83 @@ impl Session {
                 }
             }
         }
+        // A pose opened from a file can also be kept as a key of the movement.
+        let keyframe = id == "avatar.load-pose" && a.flag("keyframe")?.unwrap_or(false);
+        if keyframe {
+            self.room_for_keyframe()?;
+        }
         // Turning a joint or bringing one to a place always takes the garment along.
         let alone = !matches!(id, "avatar.joint" | "avatar.reach") && a.flag("garment")? == Some(false);
         self.doc.avatar.figure.pose = pose;
+        if keyframe {
+            self.keep_keyframe();
+        }
         if alone {
             // The garment stays where it is: the mannequin is there at once.
             let there = self.doc.avatar.figure.pose.clone();
             self.moving.stands(there);
         }
         self.pose_json()
+    }
+
+    /// The time of the frame being looked at, in seconds from the start of the movement.
+    fn keyframe_seconds(&self) -> f32 {
+        let fps = self.doc.stage.timeline.fps.clamp(1.0, 240.0);
+        self.film.frame.unwrap_or(0.0).max(0.0) / fps
+    }
+
+    /// The key of the movement already at that time, if there is one. A key's seconds are those
+    /// taken to reach it from the one before, so its time is the sum of them up to it.
+    fn keyframe_slot(&self) -> Option<usize> {
+        let now = self.keyframe_seconds();
+        let motion = self.doc.avatar.figure.motion.as_ref()?;
+        let mut end = 0.0;
+        motion.beats.iter().position(|b| {
+            end += b.seconds;
+            (end - now).abs() <= BEAT.0
+        })
+    }
+
+    /// Refuses before the pose changes when the movement has no room for another key.
+    fn room_for_keyframe(&self) -> Result<(), CommandError> {
+        if self.keyframe_slot().is_none() {
+            let full = self.doc.avatar.figure.motion.as_ref().is_some_and(|m| m.beats.len() >= MAX_BEATS);
+            if full {
+                return Err(refused("the movement already has as many keys as it can hold"));
+            }
+        }
+        Ok(())
+    }
+
+    /// Keeps the pose now in place as a key of the movement at the frame being looked at: the key
+    /// already there is the only one replaced; a new one splits the time between its neighbours.
+    fn keep_keyframe(&mut self) {
+        let now = self.keyframe_seconds();
+        let slot = self.keyframe_slot();
+        let pose = self.doc.avatar.figure.pose.clone();
+        let name = self.language.name("Movement");
+        let motion = self
+            .doc
+            .avatar
+            .figure
+            .motion
+            .get_or_insert_with(|| Motion { name: name.into(), ..Motion::default() });
+        if let Some(k) = slot {
+            motion.beats[k].pose = pose;
+            return;
+        }
+        let mut end = 0.0;
+        for k in 0..motion.beats.len() {
+            let next = end + motion.beats[k].seconds;
+            if now < next {
+                let first = (now - end).clamp(BEAT.0, BEAT.1);
+                motion.beats[k].seconds = (next - end - first).clamp(BEAT.0, BEAT.1);
+                motion.beats.insert(k, Beat { pose, seconds: first });
+                return;
+            }
+            end = next;
+        }
+        motion.beats.push(Beat { pose, seconds: (now - end).clamp(BEAT.0, BEAT.1) });
     }
 
     /// The pose in which a joint is where it was asked to be.

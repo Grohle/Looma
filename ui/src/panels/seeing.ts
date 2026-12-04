@@ -53,6 +53,7 @@ function displayCard(app: App, view: View3d): Node[] {
   const run = (command: string, args: Record<string, unknown> = {}) => app.run(command, args);
   const picked = selected(app);
   const prop = app.ui.selection?.kind === 'prop' ? [app.ui.selection.id] : [];
+  const scene = app.state.garment.props.filter((p) => !p.attach);
   const some = { ...(picked.length > 0 ? { patterns: picked } : {}), ...(prop.length > 0 ? { objects: prop } : {}) };
   const none = picked.length + prop.length === 0;
   const aspect = view.canvas.clientWidth / Math.max(view.canvas.clientHeight, 1);
@@ -90,7 +91,11 @@ function displayCard(app: App, view: View3d): Node[] {
       look.hidden.length > 0 ? h('p', { class: 'muted' }, t('view.hiddenCount', { count: look.hidden.length })) : null,
       h('div', { class: 'row' }, button(t(look.alone ? 'view.unisolate' : 'view.isolate'), () => run('view.isolate', { patterns: picked }))),
     ),
-    section(t('view.showTitle'), ...SHOWN.map((what) => field(t(`show.${what}`), toggle(look.show[what], (on) => run('view.show', { [what]: on }), t(`show.${what}`))))),
+    section(
+      t('view.showTitle'),
+      ...SHOWN.map((what) => field(t(`show.${what}`), toggle(look.show[what], (on) => run('view.show', { [what]: on }), t(`show.${what}`)))),
+      scene.length > 0 ? field(t('scene.show'), toggle(scene.some((p) => !p.ware.hidden), (on) => run('scene-props.show', { on }), t('scene.show'))) : null,
+    ),
     section(
       t('view.camera'),
       h('div', { class: 'row' }, button(t('view.frameAll'), () => run('view.frame', { aspect })), button(t('view.frameSelected'), () => run('view.frame', { ...some, aspect }), { disabled: none }), button(t('view.focus'), () => run('view.focus', some), { disabled: none }), button(t('view.default'), () => run('view.reset-camera'))),

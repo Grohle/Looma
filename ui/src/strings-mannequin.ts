@@ -19,6 +19,8 @@ export const MANNEQUIN_STRINGS = {
   'pose.open': ['Open…', 'Abrir…'],
   'pose.save': ['Save…', 'Guardar…'],
   'pose.hands': ['Only the hands', 'Solo las manos'],
+  'pose.keyframe': ['Keep as an animation key', 'Guardar como clave de animación'],
+  'pose.keyframeHint': ['The opened pose becomes a key of the movement at the current frame. A key already on that frame is the one replaced.', 'La pose abierta se guarda como clave del movimiento en el fotograma actual. Se sustituye la clave que ya haya en ese fotograma.'],
   'pose.place': ['Place', 'Lugar'],
   'pose.center': ['To the centre', 'Al centro'],
   'pose.ground': ['To the floor', 'Al suelo'],

@@ -212,7 +212,7 @@ export const SEEING_STRINGS = {
   'background.room': ['As in the room', 'Como el probador'],
   'background.clear': ['Transparent', 'Transparente'],
   'picture.clean': ['Without grid or pins', 'Sin cuadrícula ni alfileres'],
-  'picture.strip': ['One more with all in a row', 'Otra con todas en fila'],
+  'picture.strip': ['One more with all of them on one sheet', 'Otra con todas en una hoja'],
   'picture.count': ['How many', 'Cuántas'],
   'picture.direction': ['Turns', 'Gira'],
   'turns.counterclockwise': ['Anticlockwise', 'Antihorario'],

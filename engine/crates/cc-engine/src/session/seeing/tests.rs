@@ -613,6 +613,10 @@ fn pictures_show_what_the_room_shows() {
     let files = sides.get("files").and_then(Json::as_array).unwrap();
     assert_eq!(files.len(), 5);
     assert_eq!(size(&picture(&sides, 4)), (480, 160, 3));
+    let column = run(&mut s, "picture.views", &format!(r#"{{{small},"strip":true,"layout":"vertical"}}"#));
+    assert_eq!(size(&picture(&column, 4)), (120, 640, 3));
+    let boxed = run(&mut s, "picture.views", &format!(r#"{{{small},"strip":true,"layout":"box"}}"#));
+    assert_eq!(size(&picture(&boxed, 4)), (240, 320, 3));
     run(&mut s, "view.save", r#"{"name":"A/B"}"#);
     let views = run(&mut s, "picture.views", &format!("{{{small}}}"));
     assert_eq!(word(&views.get("files").and_then(Json::as_array).unwrap()[0], "name"), "01 A-B.png");

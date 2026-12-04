@@ -90,6 +90,21 @@ impl Session {
         render::opaque(&pixels)
     }
 
+    /// One picture of the room turning, for a film: RGBA, on its background or see-through.
+    pub(in crate::session) fn turn_frame(
+        &mut self,
+        yaw: f32,
+        width: u32,
+        height: u32,
+        clear: bool,
+    ) -> Vec<u8> {
+        let (width, height) = (width.clamp(16, 4096), height.clamp(16, 4096));
+        let background = if clear { None } else { Some(self.seeing.look.background.unwrap_or(STUDIO)) };
+        let shot = Shot { width, height, background, clean: true, ppi: None };
+        let camera = self.framed(yaw, 4.0, &shot);
+        self.draw(&camera, &shot)
+    }
+
     /// The room as a camera sees it, on its background and without the marks that help to work: RGBA.
     pub fn room_picture(&mut self, camera: &Camera, width: u32, height: u32) -> Vec<u8> {
         let background = Some(self.seeing.look.background.unwrap_or(STUDIO));
@@ -345,10 +360,10 @@ impl Session {
         Ok((v.name.clone(), v.camera, v.display.clone()))
     }
 
-    fn file(&self, name: String, shot: &Shot, width: u32, pixels: &[u8]) -> Json {
+    fn file(&self, name: String, shot: &Shot, width: u32, height: u32, pixels: &[u8]) -> Json {
         let png = match shot.background {
-            None => png::encode(width, shot.height, 4, pixels),
-            Some(_) => png::encode(width, shot.height, 3, &render::opaque(pixels)),
+            None => png::encode(width, height, 4, pixels),
+            Some(_) => png::encode(width, height, 3, &render::opaque(pixels)),
         };
         let data = cc_core::base64::encode(&with_ppi(png, shot.ppi));
         Json::obj().with("name", Json::str(name)).with("data", Json::str(data))
@@ -362,7 +377,7 @@ impl Session {
             None => self.seeing.look.camera,
         };
         let pixels = self.draw(&camera, &shot);
-        let file = self.file(format!("{side}.png"), &shot, shot.width, &pixels);
+        let file = self.file(format!("{side}.png"), &shot, shot.width, shot.height, &pixels);
         Ok(Json::obj().with("files", Json::Arr(vec![file])))
     }
 
@@ -385,12 +400,23 @@ impl Session {
                 shots.push((side.to_string(), self.framed(yaw, pitch, &shot), None));
             }
         }
-        let wide = shot.width as u64 * shots.len() as u64;
-        if strip && (wide > 60_000 || wide * shot.height as u64 > 4 * MAX_PIXELS) {
-            return Err(CommandError::refused("the views in a row would make too large a picture"));
+        let layout = a.choice("layout")?.unwrap_or("horizontal");
+        let n = shots.len();
+        let (columns, rows) = match layout {
+            "vertical" => (1, n),
+            "box" => {
+                let columns = (n as f64).sqrt().ceil() as usize;
+                (columns.max(1), n.div_ceil(columns.max(1)))
+            }
+            _ => (n.max(1), 1),
+        };
+        let wide = shot.width as u64 * columns as u64;
+        let high = shot.height as u64 * rows as u64;
+        if strip && (wide > 60_000 || wide * high > 4 * MAX_PIXELS) {
+            return Err(CommandError::refused("the views on one sheet would make too large a picture"));
         }
         let before = self.seeing.look.clone();
-        let (mut files, mut row) = (Vec::new(), Vec::new());
+        let (mut files, mut sheet) = (Vec::new(), Vec::new());
         for (k, (name, camera, display)) in shots.iter().enumerate() {
             if let Some(d) = display {
                 self.seeing.look.read_display(d).map_err(CommandError::refused)?;
@@ -401,18 +427,40 @@ impl Session {
                 .chars()
                 .map(|c| if c.is_alphanumeric() || " -_".contains(c) { c } else { '-' })
                 .collect();
-            files.push(self.file(format!("{:02} {safe}.png", k + 1), &shot, shot.width, &pixels));
+            files.push(self.file(
+                format!("{:02} {safe}.png", k + 1),
+                &shot,
+                shot.width,
+                shot.height,
+                &pixels,
+            ));
             if strip {
-                row.push(pixels);
+                sheet.push(pixels);
             }
         }
         if strip {
-            let stride = shot.width as usize * 4;
-            let mut all = Vec::with_capacity(stride * row.len() * shot.height as usize);
-            for y in 0..shot.height as usize {
-                row.iter().for_each(|p| all.extend_from_slice(&p[y * stride..(y + 1) * stride]));
+            // The sheet, with a colour of the background in the cells no view covers.
+            let empty = match shot.background {
+                Some((top, _)) => {
+                    let c = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
+                    [c(top[0]), c(top[1]), c(top[2]), 255]
+                }
+                None => [0, 0, 0, 0],
+            };
+            let (w, h) = (shot.width as usize, shot.height as usize);
+            let stride = w * 4;
+            let mut all = vec![0u8; (wide * high * 4) as usize];
+            for p in all.chunks_exact_mut(4) {
+                p.copy_from_slice(&empty);
             }
-            files.push(self.file("all.png".to_string(), &shot, wide as u32, &all));
+            for (k, pixels) in sheet.iter().enumerate() {
+                let (column, row) = (k % columns, k / columns);
+                for y in 0..h {
+                    let to = ((row * h + y) * wide as usize + column * w) * 4;
+                    all[to..to + stride].copy_from_slice(&pixels[y * stride..(y + 1) * stride]);
+                }
+            }
+            files.push(self.file("all.png".to_string(), &shot, wide as u32, high as u32, &all));
         }
         Ok(Json::obj().with("files", Json::Arr(files)))
     }
@@ -439,7 +487,7 @@ impl Session {
             let yaw = (from + sign * 360.0 * (k - 1) as f32 / count as f32).rem_euclid(360.0);
             let camera = self.framed(yaw, pitch, &shot);
             let pixels = self.draw(&camera, &shot);
-            files.push(self.file(format!("turntable-{k:03}.png"), &shot, shot.width, &pixels));
+            files.push(self.file(format!("turntable-{k:03}.png"), &shot, shot.width, shot.height, &pixels));
         }
         Ok(Json::obj().with("count", (count as u32).into()).with("files", Json::Arr(files)))
     }

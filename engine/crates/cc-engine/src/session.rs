@@ -22,8 +22,10 @@ use std::sync::Arc;
 /// Undo entries kept. Older ones are forgotten.
 const HISTORY_LIMIT: usize = 200;
 
+mod archive;
 mod autosew;
 pub(crate) mod avatar;
+mod capture;
 pub(crate) mod design;
 pub mod desk;
 mod drafting;
@@ -1463,7 +1465,9 @@ impl Session {
                 ok()
             }
             other => self
-                .edit_sewing(other, a)
+                .edit_archive(other, a)
+                .or_else(|| self.edit_capture(other, a))
+                .or_else(|| self.edit_sewing(other, a))
                 .or_else(|| self.edit_drafting(other, a))
                 .or_else(|| self.edit_pattern_info(other, a))
                 .or_else(|| self.edit_avatar(other, a))
@@ -1671,6 +1675,8 @@ impl Session {
                 .or_else(|| self.query_avatar(other, a))
                 .or_else(|| self.query_production(other, a))
                 .or_else(|| self.query_seeing(other, a))
+                .or_else(|| self.query_archive(other, a))
+                .or_else(|| self.query_capture(other, a))
                 .or_else(|| self.query_project(other, a))
                 .or_else(|| self.query_desk(other, a))
                 .or_else(|| self.query_fabrics(other, a))
